@@ -49,12 +49,28 @@ export function ReportSimulation() {
           "Do you accept and want to continue?"
       );
       if (!accepted) return;
-      // Hook your real payment (Stripe etc.) here before continuing
+
+      setStatus({ type: "thinking", message: "Creating payment invoice…" });
+      try {
+        const r = await fetch("/api/payments/simulation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile, reason }),
+        });
+        const j = await r.json();
+        if (!r.ok || !j.invoiceUrl) {
+          setStatus({ type: "error", message: j.error || "Could not create invoice. Try again later." });
+          return;
+        }
+        window.location.href = j.invoiceUrl;
+        return;
+      } catch {
+        setStatus({ type: "error", message: "Network error while creating the invoice." });
+        return;
+      }
     }
 
     setStatus({ type: "thinking", message: "Processing simulation…" });
-
-    // Fake delay
     await new Promise((r) => setTimeout(r, 2000));
 
     const ref = "SIM-" + Math.random().toString(36).slice(2, 10).toUpperCase();
