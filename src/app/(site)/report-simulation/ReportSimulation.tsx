@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
 // ============================================================
 // EDIT THE DISCLAIMER TEXT BELOW — this is the only place
@@ -20,6 +21,7 @@ or on the player’s official Steam profile.
 // ============================================================
 
 export function ReportSimulation() {
+  const searchParams = useSearchParams();
   const [profile, setProfile] = useState("");
   const [reason, setReason] = useState("Aim Hacking");
   const [details, setDetails] = useState("");
@@ -27,6 +29,11 @@ export function ReportSimulation() {
     type: "idle" | "thinking" | "done" | "error";
     message: string;
   }>({ type: "idle", message: "" });
+
+  useEffect(() => {
+    const id = searchParams.get("id");
+    if (id) setProfile(decodeURIComponent(id));
+  }, [searchParams]);
 
   async function handleReport(isMass: boolean) {
     if (!profile.trim()) {
