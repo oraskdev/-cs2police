@@ -8,18 +8,17 @@ const DB = process.env.DATABASE_URL ?? "postgresql://cs2:cs2@localhost:5432/cs2p
 const sql = (q: string) => execSync(`psql "${DB}" -qAtc "${q.replace(/"/g, '\\"')}"`).toString().trim();
 
 test.describe.serial("admin control centre", () => {
-  test("owner must pass independent two-factor before any admin page renders; then every module loads", async ({ browser, baseURL }) => {
+  test("two-factor is optional; once enrolled it gates the session; every module loads", async ({ browser, baseURL }) => {
     test.setTimeout(120_000);
     sql(`update "User" set "totpSecretEnc"=null, "totpEnabledAt"=null where "steamId"='${OWNER}'; delete from "RateLimit" where key like 'totp:%'`);
     const ctx = await browser.newContext({ baseURL });
     expect((await ctx.request.post("/api/auth/test-login", { data: { steamId: OWNER } })).status()).toBe(200);
     const page = await ctx.newPage();
 
-    // Gate: no admin data before 2FA; admin APIs refuse too.
+    // Two-factor is optional: an owner who has not enrolled reaches the panel directly.
     await page.goto("/admin/users");
-    await expect(page.getByRole("heading", { name: "Two-factor verification" })).toBeVisible();
-    await expect(page.locator("main")).not.toContainText("Suspended");
-    expect((await ctx.request.get("/api/admin/users/export")).status()).toBeGreaterThanOrEqual(400);
+    await expect(page.getByRole("heading", { name: "Two-factor verification" })).toHaveCount(0);
+    await expect(page).toHaveURL(/\/admin\/users$/);
 
     // Wrong code is rejected and audited; right code enrols.
     const setup = await (await ctx.request.get("/api/admin/mfa")).json();
@@ -94,8 +93,9 @@ test.describe("super-administrator sign-in", () => {
     await page.locator("#np-b").fill("e2e-new-owner-passphrase");
     await page.getByRole("button", { name: "Set password and continue" }).click();
 
-    // Then the independent second factor, with recovery codes shown once.
-    await expect(page).toHaveURL(/\/admin\/mfa$/);
+    // The panel opens without a second factor; enrolling is a choice, with recovery codes shown once.
+    await expect(page).toHaveURL(/\/admin$/);
+    await page.goto("/admin/mfa");
     const secret = (await page.locator("span.mono.break-all").innerText()).trim();
     await page.locator("#mfa-code").fill(authenticator.generate(secret));
     await page.getByRole("button", { name: /Enable two-factor/ }).click();

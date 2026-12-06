@@ -22,7 +22,8 @@ export async function adminPage(perm: Permission = "admin.access"): Promise<Auth
   if (!a) redirect("/admin/login");
   if (!can(a.user.role, "admin.access")) notFound();
   if (a.user.mustChangePassword) redirect("/admin/password");
-  if (!a.user.totpEnabledAt || !mfaFresh(a.session)) redirect("/admin/mfa");
+  // Two-factor is optional (owner decision, 2026-12-06): enforced only for accounts that have enrolled.
+  if (a.user.totpEnabledAt && !mfaFresh(a.session)) redirect("/admin/mfa");
   if (!can(a.user.role, perm)) notFound();
   return a;
 }

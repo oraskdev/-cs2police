@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!a) redirect("/admin/login");
   if (!can(a.user.role, "admin.access")) notFound();
   if (a.user.mustChangePassword) redirect("/admin/password");
-  const verified = !!a.user.totpEnabledAt && !!a.session.mfaVerifiedAt;
+  const verified = !a.user.totpEnabledAt || !!a.session.mfaVerifiedAt;
   const nav = verified ? ADMIN_NAV.filter((n) => can(a.user.role, n.perm)).map(({ href, label, group }) => ({ href, label, group })) : [];
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">

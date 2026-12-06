@@ -683,3 +683,10 @@ Other actions you will see: `owner.bootstrap`, `user.signup`, `user.self_delete`
 
 **Export CSV** (owner only, fresh authenticator code) exports the current filter, up to 10,000 rows, and is itself
 audited.
+
+
+## Two-factor is optional
+
+Since 2026-12-06 the admin panel no longer forces an authenticator. Turn it on for your account at
+`/admin/account` → "Two-factor authentication". Once on, a code is asked at every sign-in and before sensitive
+actions. Leaving it off means the password is the only protection for the whole panel.

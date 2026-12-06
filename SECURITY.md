@@ -47,9 +47,12 @@ against other users' accounts or data. We acknowledge reports within 72 hours.
   trigger and a partial unique index guarantee the account cannot be deleted, suspended, demoted or duplicated.
 - **Owner by Steam (second route)**: the account whose SteamID equals `OWNER_STEAM_ID` becomes owner, at sign-in.
   There is no UI or API path to create a second owner. Role changes require owner, a reason, and fresh MFA.
-- **Admin MFA**: staff must enrol TOTP (independent of Steam Guard) before any admin page renders. Sensitive
+- **Admin MFA (optional since 2026-12-06, owner decision)**: staff may enrol TOTP (independent of Steam Guard) at
+  `/admin/account`. It is no longer required: an account that has not enrolled is protected by its sign-in only,
+  which is weaker and not recommended for the owner. For accounts that have enrolled, every session must pass it. Sensitive
   permissions (`SENSITIVE` in `rbac.ts`: role assignment, deletion, export, bulk actions, entitlements, finance,
-  settings, audit export, staff management) additionally require a TOTP re-check within the last 10 minutes.
+  settings, audit export, staff management) additionally require a TOTP re-check within the last 10 minutes
+  (enrolled accounts only).
   TOTP secrets are stored encrypted (AES-256-GCM). TOTP attempts are limited to 8 per 10 minutes per user.
   Ten single-use recovery codes are issued at enrolment (stored as hashes, regenerated at `/admin/account`).
   With no codes left, staff are reset by the owner; the super-administrator by a database operator (`OPERATIONS.md`).
