@@ -38,6 +38,9 @@ export const SETTING_DEFAULTS = {
   "inventory.crawl_delay_ms": 3000,
   "inventory.crawl_daily_cap": 2000,
   "inventory.crawl_queue_cap": 200000,
+  // Giveaway: people who joined through the owner's social channels, as reported by the owner. Shown separately
+  // from verified on-site entries and never added to them. 0 hides it.
+  "giveaway.social_joined": 0,
   // Retention (days)
   "retention.evidence_days": 90,
   "retention.pageviews_days": 400,

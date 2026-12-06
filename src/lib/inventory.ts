@@ -164,7 +164,7 @@ function pageUrl(source: Source, steamId: string, start: string | null): string 
   }
   const qs = new URLSearchParams({ l: "english", count: "2000" });
   if (start) qs.set("start_assetid", start);
-  return `${COMMUNITY}/${steamId}/730/2?${qs}`;
+  return `${env.inventoryRelayUrl ?? COMMUNITY}/${steamId}/730/2?${qs}`;
 }
 
 async function fetchPages(source: Source, steamId: string, opts: FetchOpts): Promise<Pages> {
@@ -178,7 +178,7 @@ async function fetchPages(source: Source, steamId: string, opts: FetchOpts): Pro
     let res: Response;
     opts.onRequest?.();
     try {
-      res = await providerFetch(provider, pageUrl(source, steamId, start), { headers: { Accept: "application/json" } }, { timeoutMs: 15_000, retries: source === "steam_api" ? opts.retries ?? 1 : 0 });
+      res = await providerFetch(provider, pageUrl(source, steamId, start), { headers: { Accept: "application/json", ...(source === "community" && env.inventoryRelayUrl && env.inventoryRelayKey ? { "X-Relay-Key": env.inventoryRelayKey } : {}) } }, { timeoutMs: 15_000, retries: source === "steam_api" ? opts.retries ?? 1 : 0 });
     } catch (e) {
       console.warn(`inventory.fetch ${source} failed: ${String(((e as Error)?.cause as Error | undefined)?.message ?? (e as Error)?.message).slice(0, 160)}`);
       return { kind: "error", rateLimited: was429(e) };
@@ -220,7 +220,8 @@ export async function fetchInventory(steamId: string, opts: FetchOpts = {}): Pro
   if (community.kind === "items") return { ok: true, source: "community", assets: community.assets, descriptions: community.descriptions, truncated: community.truncated };
   if (community.kind === "empty") return { ok: false, state: "empty" };
   if (community.kind === "denied" || community.kind === "blank") return { ok: false, state: "private" };
-  return { ok: false, state: official && (official.kind === "blank" || official.kind === "denied") ? "private" : "steam_error" };
+  // The community endpoint failed (timeout, 429, 5xx): that says nothing about privacy, so never call it private.
+  return { ok: false, state: "steam_error", rateLimited: community.kind === "error" && community.rateLimited };
 }
 
 // ——————————————————————————— Valuation with a 6-hour cache ———————————————————————————
@@ -540,6 +541,7 @@ const sleep = (ms: number) => (ms > 0 ? new Promise<void>((r) => setTimeout(r, m
  * one stopped. With no seed accounts it does nothing.
  */
 export async function discoverInventories(opts: { delayMs?: number } = {}): Promise<Record<string, unknown>> {
+  for (const id of env.inventorySeeds) await enqueueSeed(id, { seed: true });
   const gate = await openRun();
   if (!gate.ok) return { skipped: gate.reason, ...(gate.until ? { until: gate.until } : {}) };
   const { st, L } = gate;

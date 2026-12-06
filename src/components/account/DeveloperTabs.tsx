@@ -93,6 +93,23 @@ export async function ApiKeysTab({ userId }: { userId: string }) {
   const active = keys.filter((k) => !k.revokedAt);
   return (
     <>
+      <Section id="ak-uses" title="What the API does" lead="A key lets your own code ask CS2Police for answers as JSON. It is for developers; if you only want a tool on your page, use the Widgets tab instead, no key needed.">
+        <ul className="grid min-w-0 grid-cols-1 gap-2 md:grid-cols-2">
+          {([
+            ["Convert any SteamID", "Turn a profile ID into SteamID64, SteamID2, SteamID3 and the profile link, for a bot command or a sign-up form.", "/api/v1/steamid?input=76561198000100001"],
+            ["Convert sensitivity between games", "Give a player their CS2 sensitivity from Valorant, Apex and other games on your settings page.", "/api/v1/sensitivity/convert?from=valorant&to=cs2&sens=0.4&dpi=800"],
+            ["Calculate eDPI and cm/360", "Show a team roster’s effective sensitivity from DPI and in-game sens.", "/api/v1/edpi?dpi=800&sens=1.5"],
+            ["Look up console commands", "Search the verified CS2 command reference from a Discord bot or a wiki.", "/api/v1/commands?q=crosshair%20gap&limit=2"],
+          ] as const).map(([t, d, ex]) => (
+            <li key={t} className="min-w-0 rounded-xl border border-line p-3">
+              <p className="font-semibold text-silver">{t}</p>
+              <p className="mt-1 text-sm text-mute">{d}</p>
+              <p className="mono mt-2 break-all text-xs text-dim">GET {ex}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="hint">The API does not look up players’ bans or inventories and cannot file reports. Full reference with responses: <Link className="text-blue-2 underline underline-offset-2" href="/developers">developer API documentation</Link>.</p>
+      </Section>
       <Section id="ak-new" title="Create an API key" lead={<>Keys are for the free, read-only <Link className="text-blue-2 underline underline-offset-2" href="/developers">CS2Police developer API</Link>. Each key allows {API_V1_LIMIT_PER_MIN} requests per minute and {n(API_V1_LIMIT_PER_DAY)} per day (UTC).</>}>
         <ApiKeyCreateForm remaining={API_KEY_MAX_PER_USER - active.length} />
         <p className="hint">{active.length} of {API_KEY_MAX_PER_USER} active keys. Treat a key like a password: keep it on your server, not in public page source.</p>

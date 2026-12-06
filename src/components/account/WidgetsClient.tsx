@@ -159,9 +159,9 @@ export function ApiKeyCreateForm({ remaining }: { remaining: number }) {
       )}
       {remaining <= 0 ? <p className="text-sm text-mute">You have the maximum number of active keys. Revoke one to create another.</p> : (
         <form onSubmit={submit} noValidate>
-          <label className="label" htmlFor={id}>Key name (only you see it)</label>
+          <label className="label" htmlFor={id}>Label for this key: where will you use it? (only you see it)</label>
           <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
-            <input ref={input} id={id} className="input min-w-0 sm:max-w-sm" maxLength={60} value={name} onChange={(e) => { setName(e.target.value); setErr(null); }} placeholder="Discord bot" autoComplete="off" aria-invalid={!!err} />
+            <input ref={input} id={id} className="input min-w-0 sm:max-w-sm" maxLength={60} value={name} onChange={(e) => { setName(e.target.value); setErr(null); }} placeholder="e.g. My team website" autoComplete="off" aria-invalid={!!err} />
             <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Creating…" : "Create API key"}</button>
           </div>
           <p className="mt-2 min-h-5 text-sm">{err && <span role="alert" className="text-danger">{err}</span>}</p>

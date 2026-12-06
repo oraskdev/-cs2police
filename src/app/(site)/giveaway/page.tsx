@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { publicGiveaway, type PublicGiveaway, WINNER_RESPONSE_DAYS } from "@/lib/giveaway";
 import { Crumbs, Notice } from "@/components/ui";
+import { getSetting } from "@/lib/settings";
 import { JsonLd } from "@/components/JsonLd";
 import { Countdown } from "@/components/giveaway/Countdown";
 import { EntryPanel } from "@/components/giveaway/EntryPanel";
@@ -45,6 +46,7 @@ function faq(g: PublicGiveaway) {
 
 export default async function GiveawayPage() {
   const g = await load();
+  const social = await getSetting("giveaway.social_joined");
   const crumbs = <Crumbs items={[{ name: "Home", href: "/" }, { name: "Giveaway" }]} />;
   const ld = <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Giveaway", path: PATH }])} />;
 
@@ -92,6 +94,11 @@ export default async function GiveawayPage() {
                 <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} /></dd>
               </div>
             </dl>
+            {social > 0 && (
+              <p className="rounded-xl border border-line-2 bg-[#0c1524] p-3 text-sm text-mute sm:col-span-2">
+                <span className="mono text-xl font-bold text-silver">{social.toLocaleString("en-US")}+</span> people have joined on our social channels, as counted by CS2Police. Only entries made on this page with a Steam sign-in are in the draw, and those are the figure shown under “Entries”.
+              </p>
+            )}
           </div>
         </div>
 
