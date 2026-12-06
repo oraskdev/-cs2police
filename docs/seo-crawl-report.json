@@ -1,7 +1,7 @@
 {
   "origin": "http://localhost:3000",
   "canonicalOrigin": "http://localhost:3000",
-  "crawledAt": "2026-12-06T13:27:48.487Z",
+  "crawledAt": "2026-12-06T13:53:08.357Z",
   "sitemapUrls": 266,
   "perSitemap": {
     "pages.xml": 19,
@@ -23,8 +23,8 @@
     "/guides/steam-account-security-for-cs2-players: title 73 chars",
     "/guides/what-to-do-if-you-are-falsely-banned-or-reported: title 71 chars",
     "/guides/fix-cs2-crashing-on-startup: title 71 chars",
-    "/guides/fix-cs2-rubberbanding-and-teleporting: title 73 chars",
     "/guides/cs2-secure-mode-and-trusted-launch-errors: title 71 chars",
+    "/guides/fix-cs2-rubberbanding-and-teleporting: title 73 chars",
     "/guides/cs2-utility-basics: title 73 chars",
     "/commands/snd-mute-mvp-music-live-players: title 72 chars",
     "/commands/cl-hud-telemetry-net-misdelivery-show: title 72 chars",

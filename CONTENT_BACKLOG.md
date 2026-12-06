@@ -17,7 +17,7 @@ No traffic, search-volume or ranking figures appear here. Priorities are editori
 
 | Section | URL pattern | Live, indexable pages | Source of the count |
 |---|---|---:|---|
-| Tools | `/<slug>` | 51 | `LIVE_TOOLS` in `src/tools/registry.ts` (57 defined, 6 unavailable) |
+| Tools | `/<slug>` | 51 | `LIVE_TOOLS` in `src/tools/registry.ts` (57 defined: 4 unavailable, 2 in the optional FACEIT module) |
 | Guides | `/guides/<slug>` | 36 | `GUIDES` in `src/content/guides` (18 in `a/`, 18 in `b/`) |
 | Console commands | `/commands/<slug>` | 150 | `COMMANDS` in `src/content/commands` (150 unique slugs) |
 | Maps | `/maps/<slug>` | 10 | `MAPS` in `src/content/maps` (7 Active Duty, 3 reserve; 342 callouts) |
@@ -29,7 +29,8 @@ The 19 static pages: `/`, `/tools`, `/cs2-report-bot`, `/guides`, `/news`, `/map
 
 **Exists but deliberately not counted and not indexed:**
 
-- Six unavailable tools (`faceit-profile-finder`, `faceit-stats`, `cs2-inventory-lookup`, `cs2-inventory-value`, `cs2-skin-price-comparison`, `cs2-tournament-calendar`): noindex, out of the sitemap.
+- Two optional-module tools (`faceit-profile-finder`, `faceit-stats`): 404 until the FACEIT module is enabled in the admin panel, then indexable.
+- Four unavailable tools (`cs2-inventory-lookup`, `cs2-inventory-value`, `cs2-skin-price-comparison`, `cs2-tournament-calendar`): noindex, out of the sitemap.
 - `/pro-settings`: noindex, 0 verified entries.
 - `/embed/<slug>` (7 embeddable calculators): noindex by design.
 - Sitemap sections `lineups`, `settings` and `languages`: valid and empty.
@@ -499,7 +500,7 @@ Example pages per locale (the 20 candidates, by English title):
 ## Considered and not planned
 
 - **One page per map callout.** The dataset has 342 callouts, each with a one-sentence description. Separate pages would be thin and would compete with the map pages. Callouts stay on `/maps/<slug>`.
-- **Pages for the six unavailable tools** (FACEIT, inventory, skin prices, tournament calendar). They stay noindex until a permitted, licensed data source is connected. They are not in this backlog because the blocker is a data licence, not writing.
+- **Pages for the four unavailable tools** (inventory, skin prices, tournament calendar). They stay noindex until a permitted, licensed data source is connected. They are not in this backlog because the blocker is a data licence, not writing.
 - **Skin and item price pages.** No licensed price feed is connected; the site does not scrape restricted services.
 - **Auto-generated "best settings for `<hardware>`" pages.** No measured benchmark data exists, and the two hardware advisors are already labelled heuristic.
 

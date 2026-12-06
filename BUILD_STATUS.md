@@ -1,0 +1,99 @@
+# Build status
+
+Last updated: 2026-12-06. Live at **https://cs2police.com**. This file states what is shipped, what is deliberately
+off, what is not built, and what needs the owner. Evidence for every "verified" is in `TEST_REPORT.md` and `SEO_AUDIT.md`.
+
+## Shipped and verified in production
+
+| Area | State |
+|---|---|
+| Public site | Server-rendered, canonical host with TLS, 266 indexable URLs, 0 crawl errors |
+| Tools | **51 working tools** (10 Steam and reporting, 13 gameplay, 27 settings and config, 1 economy), each with tests, formula or data source, and last-reviewed date |
+| Reporting | Report assistant that prepares a private case and sends the user to Steam's own report screens. Nothing is submitted automatically, no ban is promised, there are no public accusation pages |
+| Steam data | Profile and ban lookups from the official Steam Web API, labelled account-wide with fetch time |
+| Reference content | 36 guides, 150 console command pages with search, 10 map callout pages |
+| Accounts | Steam OpenID sign-in, dashboard, private cases, watchlist, saved configs, data export, account deletion |
+| Admin control centre | 35 screens: overview, search, users, user metrics, staff and roles, support, cases, abuse, ban monitoring, finance, orders, webhooks, analytics, SEO, growth, content, social queue, tools, jobs, system, settings, audit. Role-based access (owner, admin, support, content editor, analyst), mandatory authenticator app, re-authentication for sensitive actions, append-only audit log |
+| SEO and AI discovery | Sitemap index, structured data, canonical tags, hreflang infrastructure, `robots.txt` that admits AI crawlers, `llms.txt`, IndexNow, share images |
+| Growth worker | Background jobs: official patch-note fetch with AI-drafted summaries held for human approval, ban-status monitoring for watchlists, IndexNow pings, social post drafts, retention cleanup, alerting |
+| Distribution | Installable web app, embeddable calculators, RSS, Discord slash commands (registered, endpoint verified by Discord), Telegram bot `@CS2PoliceBot` (webhook set), browser extension source in `extension/` |
+| Measurement | Cookieless first-party analytics; Google Tag Manager and Microsoft Clarity on public pages only |
+| Email | Sending domain verified (DKIM, SPF); DMARC record published |
+| Quality | 825 unit and integration tests, 14 end-to-end tests, Lighthouse mobile performance 94–98, accessibility 100, SEO 100 |
+
+## Built, but switched off on purpose
+
+| Feature | Why it is off | How to turn it on |
+|---|---|---|
+| **Paid Enhanced Report ($2.99, NOWPayments)** | Real crypto charges need the owner's explicit approval and a legal review of the refund policy. Fully implemented and tested against a mocked provider; never exercised with real money | `ADMIN_GUIDE.md` section 6. The switch refuses to turn on without a reason and configured keys |
+| **FACEIT module** (profile finder, stats) | FACEIT has not issued an API key. The pages answer 404 and are not linked or listed anywhere | `/admin/tools` → add the key → switch on (`ADMIN_GUIDE.md`). Not yet tested against the live FACEIT API |
+| Email notifications | No message has been sent to a real inbox yet | `flag.email_notifications` in `/admin/settings` after a test send |
+| Automatic publishing of AI news drafts | Drafts must be reviewed by a person | Leave off unless the owner accepts unreviewed publishing |
+| Evidence file uploads | Needs malware scanning and private storage first | Not available as a switch |
+
+## Declared but unavailable (honest "unavailable" pages, not indexed, not counted)
+
+`cs2-inventory-lookup`, `cs2-inventory-value`, `cs2-skin-price-comparison`, `cs2-tournament-calendar`. Each needs a
+licensed or permitted data source (inventory and price data, tournament schedules) that does not exist yet.
+
+## Not built
+
+| Item from the specification | Status |
+|---|---|
+| News, lineups and pro-settings content | Sections and sitemaps exist and are empty. No invented entries were published. News fills as Valve posts updates and drafts are approved |
+| Translations | hreflang and locale infrastructure only; English content only |
+| Automatic posting to X, Discord channels or Telegram channels | Drafts are generated for approval; nothing is posted automatically |
+| Promo codes, media uploads in the CMS, scheduled publishing | Not implemented |
+| Separate staging environment | Not created (budget). CI plus a local production build stand in for it; production and test never share a database or secrets |
+| Published browser extension | Source is ready; publishing needs the owner's Chrome Web Store account |
+| Recovery codes for staff two-factor | Not implemented; a lost authenticator is reset by the owner (`ADMIN_GUIDE.md`) |
+
+## Owner actions
+
+In priority order.
+
+1. **Set `OWNER_STEAM_ID` in Render** (cs2police → Environment) to your 17-digit SteamID64. Until then nobody can
+   reach the admin area in production. After the redeploy, sign in with Steam and enrol your authenticator app at `/admin`.
+2. **Rotate the credentials that were pasted into the chat**: Discord bot token, Telegram bot token, and the API
+   keys supplied at the start (Steam, Resend, NOWPayments, Spaceship, Render, Anthropic). Steps per key are in
+   `OPERATIONS.md`.
+3. **Search engines:** press Verify in Google Search Console and Bing Webmaster Tools, then submit
+   `https://cs2police.com/sitemap.xml`. For Yandex, add the site and send the DNS TXT verification value.
+4. **Decide on a cookie consent banner.** Google Tag Manager and Clarity load on public pages without one. Clarity
+   records sessions; for EU and UK visitors this normally requires consent. Until decided, the tags can be removed
+   by clearing `GTM_ID` and `CLARITY_ID` in Render.
+5. **Legal review** of the privacy notice, terms, refund policy and governing-law clause before taking payments.
+6. **Approve live payments** explicitly, then follow `ADMIN_GUIDE.md` section 6, starting with one small real order.
+7. **Domain renewal:** `cs2police.com` is registered for one year with auto-renew off. Turn auto-renew on at Spaceship.
+8. **Set a spending alert** in Render billing.
+9. **FACEIT:** when the key arrives, add it at `/admin/tools` and run the two checks described there.
+10. **Repository:** all work is on branch `claude/magical-edison-qsx6fb`, which is the repository's only branch. No
+    pull request could be opened because there is no base branch. Rename it to `main` (and update the branch in Render) when convenient.
+
+## Cost
+
+| Item | Cost |
+|---|---|
+| Render web service (starter) | about $7 / month |
+| Render Postgres (basic 256 MB) | about $6–7 / month |
+| Domain, 1 year | one-off, see the Spaceship order |
+| Steam API, Resend, Discord, Telegram, Clarity, Tag Manager | $0 at current usage |
+| Anthropic API | usage-based, a few cents per patch-note draft |
+
+Run rate is about **$14 / month**, under the $30–80 target and inside the $100 initial budget. Confirm actual
+charges on the Render and Spaceship billing pages; they were not readable from this deployment.
+
+## Security follow-ups
+
+- Nonce-based Content Security Policy (inline scripts are currently allowed because the framework and the two analytics tags need them).
+- Upgrade Prisma 6 → 7 to clear 4 advisories in its command-line tooling (`TEST_REPORT.md`).
+- External penetration test.
+- A CDN or web application firewall in front of the origin, and an off-site copy of database backups.
+- Staff two-factor recovery codes.
+
+## Known caveats
+
+- Some reference values rest on community documentation that could not be re-read automatically (a few launch
+  options; PUBG, Apex Legends and zoom-sensitivity conversions). Treat those values as best available, not confirmed.
+- Lighthouse was run with the analytics tags blocked; real-visitor performance will be somewhat lower.
+- The site is new: there are no rankings, backlinks or traffic figures to report, and none are claimed.

@@ -18,7 +18,9 @@ PostgreSQL database.
   **off by default**.
 - **An admin control centre** at `/admin` with role-based access, mandatory TOTP and an append-only audit log.
 - **Distribution surfaces:** installable PWA, iframe embeds under `/embed`, an RSS feed, a Manifest V3 browser
-  extension in `extension/`, and Discord/Telegram endpoints that stay disabled until credentials and flags are set.
+  extension in `extension/`, a Discord app (slash commands) and a Telegram bot (`@CS2PoliceBot`), both live in production.
+- **An optional FACEIT module** that is invisible (pages answer 404) until an API key is added and the module is
+  switched on at `/admin/tools`.
 
 ## What it is not
 

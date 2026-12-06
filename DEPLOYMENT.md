@@ -34,7 +34,8 @@ Required: `DATABASE_URL` (Render **internal** connection string), `PUBLIC_ORIGIN
 `STEAM_API_KEY`.
 
 Set in production: `RESEND_API_KEY`, `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET`, `ANTHROPIC_API_KEY`,
-`WORKER_INPROCESS=1`, `GTM_ID`, `CLARITY_ID`, `NODE_VERSION`, `NEXT_TELEMETRY_DISABLED=1`.
+`WORKER_INPROCESS=1`, `GTM_ID`, `CLARITY_ID`, `NODE_VERSION`, `NEXT_TELEMETRY_DISABLED=1`, `DISCORD_PUBLIC_KEY`,
+`TELEGRAM_BOT_TOKEN`, `INDEXNOW_KEY`.
 
 **Not set yet (owner action): `OWNER_STEAM_ID`.** Until it is set, nobody can become owner and the admin area
 is unreachable for everyone. Set it to the owner's 17-digit SteamID64 in Render → cs2police → Environment,
@@ -42,8 +43,8 @@ let the service redeploy, sign in with Steam, then enrol the authenticator at `/
 
 Never set in production: `ALLOW_TEST_LOGIN` (and it is ignored unless the origin is `http://localhost`).
 
-Optional, off until supplied: `DISCORD_PUBLIC_KEY`, `TELEGRAM_BOT_TOKEN`, `FACEIT_API_KEY`,
-`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (search-engine ownership is already verified by DNS).
+Optional, off until supplied: `FACEIT_API_KEY` (the key can instead be added in the admin panel at
+`/admin/tools`, where the FACEIT module is also switched on), `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (search-engine ownership is already verified by DNS).
 See `.env.example` for the full list with comments.
 
 ## DNS records at Spaceship
@@ -61,6 +62,17 @@ See `.env.example` for the full list with comments.
 | TXT | `_dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r` | DMARC policy |
 
 There is no MX record for the apex: the domain does not receive mail. Contact goes through the on-site forms.
+
+## Connected channels
+
+- **Discord**: application `1579125530534355129`; four slash commands registered globally with
+  `scripts/register-discord.ts`; interactions endpoint `https://cs2police.com/api/discord/interactions`
+  (Ed25519-verified, replies are visible only to the person who ran the command).
+- **Telegram**: `@CS2PoliceBot`; webhook `https://cs2police.com/api/telegram/webhook`, authenticated with a secret
+  token derived from `SESSION_SECRET` (re-register the webhook if that secret is rotated; see `OPERATIONS.md`).
+- **Email**: the Resend sending domain is verified (DKIM and SPF).
+- **Search engines**: Google and Bing ownership records are in DNS; the sitemap to submit is
+  `https://cs2police.com/sitemap.xml`.
 
 ## Canonical host, TLS and redirects
 

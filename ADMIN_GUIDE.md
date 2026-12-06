@@ -379,6 +379,26 @@ changes through a code deployment.
 | Clear cache | Deletes cached provider data for that tool. The Steam profile and vanity caches are shared by all Steam tools | `tool.cache_clear` |
 | Refresh data | Queues the tool's background job where one exists (player count, ban tracker) | `tool.refresh` |
 
+#### Optional module: FACEIT
+
+The card at the top of `/admin/tools` controls the FACEIT integration. It is off until you add a key, so the
+public site shows no FACEIT pages, links or sitemap entries, and never contacts FACEIT.
+
+To turn it on once FACEIT has approved your developer account:
+
+1. In the FACEIT developer portal create a **server-side Data API key**.
+2. `/admin/tools` → **Add API key** → paste the key and give a reason. The key is tested against FACEIT first
+   and saved only if FACEIT accepts it. It is stored encrypted and is never displayed or logged.
+   (Alternative: set `FACEIT_API_KEY` in the hosting environment; the card then shows "Set in the hosting environment".)
+3. **Switch module on**. `/faceit-profile-finder` and `/faceit-stats` become public, indexable, and join the tools
+   directory, sitemap and `llms.txt`.
+4. Run a lookup on each page with a Steam profile you know has a FACEIT account and confirm the result. The
+   integration was built against FACEIT's published Data API v4 but **could not be tested against the live API**
+   before a key existed, so this first check matters. If anything looks wrong, switch the module off again.
+
+**Switch module off** hides everything again immediately. **Remove saved key** deletes the stored key and switches
+the module off. All four actions are owner-only, need a fresh authenticator check, and are written to the audit log.
+
 ### Jobs & workers (`/admin/jobs`, `/admin/jobs/[id]`)
 
 Permission: `jobs.read` to view, `jobs.manage` to act. Details are in [OPERATIONS.md](OPERATIONS.md#the-worker).
@@ -484,9 +504,9 @@ Only the owner can change settings. Each change needs a fresh authenticator code
 | `flag.news_auto_publish` | `false` | Off (recommended): every AI draft waits for a human. On: drafts that pass the validator publish without review |
 | `flag.ai_drafts` | `true` | Off: official posts are still fetched but no AI draft is queued. Drafts also need `ANTHROPIC_API_KEY` |
 | `flag.inventory_lookup` | `false` | Reserved for inventory-based tools. No code reads this flag yet |
-| `flag.faceit` | `false` | Reserved for a FACEIT integration. No code reads this flag yet |
-| `flag.discord` | `false` | Off: the Discord interactions endpoint answers 404 even if credentials are set |
-| `flag.telegram` | `false` | Off: the Telegram webhook answers 404 even if a token is set |
+| `flag.faceit` | `false` | Switch for the optional FACEIT module. Off: the two FACEIT tool pages and `/api/faceit` answer 404, and nothing is requested from FACEIT. It can only be turned on from `/admin/tools` once an API key is configured |
+| `flag.discord` | `true` | Kill switch. The Discord endpoint only works when `DISCORD_PUBLIC_KEY` is set in the hosting environment (it is, in production). Off: the endpoint answers 404 |
+| `flag.telegram` | `true` | Kill switch. The Telegram webhook only works when `TELEGRAM_BOT_TOKEN` is set (it is, in production). Off: the webhook answers 404 |
 | `flag.signups` | `true` | Off: new accounts cannot be created; existing users can still sign in. The owner bootstrap is exempt |
 | `flag.maintenance` | `false` | Maintenance mode. When on, every public page answers HTTP 503 with a short "back shortly" page and `Retry-After`; `/admin`, `/signin` and the API stay reachable so staff can turn it off. Takes effect within about a minute (the proxy caches the switch for 60 seconds) |
 | `flag.jobs_paused` | `false` | On: the worker claims no jobs and enqueues no schedules; the heartbeat continues. Also on the Jobs page |

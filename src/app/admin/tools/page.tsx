@@ -39,9 +39,9 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
       <PageHead title="Tool registry" lead="Every tool defined in the code registry, with operational overrides. Tool metadata itself changes through a code deployment." />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Live tools" value={live.length - disabledN} href="/admin/tools?status=live" sub="Shipped and enabled — the number we report" />
-        <Kpi label="Unavailable" value={ALL_TOOLS.length - live.length} href="/admin/tools?status=unavailable" sub="Never counted as shipped (includes optional-module tools)" />
+        <Kpi label="Unavailable" value={ALL_TOOLS.filter((t) => t.status !== "live" && !t.module).length} href="/admin/tools?status=unavailable" sub="Never counted as shipped" />
         <Kpi label="Disabled by override" value={disabledN} href="/admin/tools?status=disabled" sub="Live in code, switched off here" />
-        <Kpi label="In registry" value={ALL_TOOLS.length} href="/admin/tools" sub="Live + unavailable" />
+        <Kpi label="In registry" value={ALL_TOOLS.length} href="/admin/tools" sub={`Live + unavailable + ${ALL_TOOLS.filter((t) => t.module).length} optional-module tools`} />
       </div>
 
       <div className="mb-4" id="faceit">
@@ -87,8 +87,8 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
                     <td className="whitespace-nowrap">{CATEGORY_LABEL[t.category]}</td>
                     <td>{!isLive ? <><span className="badge">Unavailable</span><span className="mt-1 block max-w-[220px] text-xs text-dim">{t.module ? (fc.enabled ? "Optional module is on: this tool is public" : "Optional module (FACEIT) is off") : t.unavailableReason ?? "No reason recorded"}</span></> : o.disabled ? <span className="badge badge-warn">Disabled</span> : <span className="badge badge-ok">Live</span>}</td>
                     <td className="mono whitespace-nowrap">{t.updated}</td>
-                    <td className="max-w-[200px]">{t.tests.length ? <ul className="mono space-y-0.5 break-all text-xs text-mute">{t.tests.map((x) => <li key={x}>{x}</li>)}</ul> : <span className="text-xs text-dim">None listed</span>}</td>
-                    <td className="max-w-[240px] text-xs text-mute">{t.dataDeps.join("; ") || "—"}</td>
+                    <td className="min-w-[230px]">{t.tests.length ? <ul className="mono space-y-0.5 break-all text-xs text-mute">{t.tests.map((x) => <li key={x}>{x}</li>)}</ul> : <span className="text-xs text-dim">None listed</span>}</td>
+                    <td className="min-w-[200px] max-w-[260px] text-xs text-mute">{t.dataDeps.join("; ") || "—"}</td>
                     <td className="max-w-[220px] text-xs">{o.notice ? <p><span className="text-dim">Notice:</span> {o.notice}</p> : null}{o.featuredOrder ? <p><span className="text-dim">Featured order:</span> <span className="mono">{o.featuredOrder}</span></p> : null}{!o.notice && !o.featuredOrder && !o.disabled ? <span className="text-dim">None</span> : null}</td>
                     <td className="min-w-[230px]">
                       <span className="flex flex-wrap items-start gap-2">

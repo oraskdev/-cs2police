@@ -15,7 +15,7 @@ import { MAPS } from "@/content/maps";
 export const revalidate = 300;
 
 export const metadata = pageMeta({
-  title: `${SITE_NAME} — Report CS2 Cheaters the Right Way | ${TAGLINE}`,
+  title: `${SITE_NAME}: Report CS2 Cheaters the Right Way, Free Tools`,
   absoluteTitle: true,
   ogTitle: "Report CS2 cheaters the right way",
   description: "Check a Steam profile, see VAC and game bans, and prepare a clear CS2 cheater report you submit yourself. Plus 50+ free CS2 tools. Independent, no fake promises.",

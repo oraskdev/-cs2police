@@ -40,7 +40,7 @@ if (origin.startsWith("http://localhost")) {
       execSync(`psql "${process.env.DATABASE_URL ?? "postgresql://cs2:cs2@localhost:5432/cs2police"}" -qc "update \\"User\\" set \\"totpSecretEnc\\"=null, \\"totpEnabledAt\\"=null where role='OWNER'; delete from \\"RateLimit\\" where key like 'totp:%'"`);
       const m = await (await ctx.request.get("/api/admin/mfa")).json();
       if (m.secret) await ctx.request.post("/api/admin/mfa", { data: { code: authenticator.generate(m.secret) }, headers: { Origin: origin } });
-      for (const [path, name] of [["/dashboard", "dashboard"], ["/dashboard?tab=cases", "dashboard-cases"], ["/lookup/76561197960287930", "profile-result"], ["/admin", "admin"], ["/admin/users", "admin-users"], ["/admin/finance", "admin-finance"], ["/admin/analytics", "admin-analytics"], ["/admin/content", "admin-content"], ["/admin/jobs", "admin-jobs"], ["/admin/settings", "admin-settings"], ["/admin/audit", "admin-audit"]]) {
+      for (const [path, name] of [["/dashboard", "dashboard"], ["/dashboard?tab=cases", "dashboard-cases"], ["/lookup/76561197960287930", "profile-result"], ["/checkout", "checkout"], ["/admin", "admin"], ["/admin/tools", "admin-tools"], ["/admin/users", "admin-users"], ["/admin/finance", "admin-finance"], ["/admin/analytics", "admin-analytics"], ["/admin/content", "admin-content"], ["/admin/jobs", "admin-jobs"], ["/admin/settings", "admin-settings"], ["/admin/audit", "admin-audit"]]) {
         const o = await shot(ctx, path, `${name}-${tag}`);
         report.push({ page: path, width: w, horizontalOverflowPx: Math.max(0, o) });
       }

@@ -142,7 +142,7 @@ Not indexable, listed for completeness: `/pro-settings` (noindex, not in the sit
 |---|---|---|---|---|
 | `/cs2-float-calculator` | cs2 float calculator | cs2 trade up float calculator, cs2 wear ranges, factory new float, trade up contract float | tool | Tool: CS2 Float Calculator |
 
-Six further tools are defined but `status: "unavailable"`; they are noindex, out of the sitemap, not counted and have no target keywords: `faceit-profile-finder`, `faceit-stats`, `cs2-inventory-lookup`, `cs2-inventory-value`, `cs2-skin-price-comparison`, `cs2-tournament-calendar`.
+Four further tools are defined but `status: "unavailable"`; they are noindex, out of the sitemap, not counted and have no target keywords. Two more (`faceit-profile-finder`, `faceit-stats`) belong to the optional FACEIT module: they answer 404 and do not exist publicly until the owner adds an API key and switches the module on in the admin panel, at which point they become indexable and join the sitemap. The four unavailable tools: `cs2-inventory-lookup`, `cs2-inventory-value`, `cs2-skin-price-comparison`, `cs2-tournament-calendar`.
 
 ### 2.3 Guides (36, URL pattern `/guides/<slug>`)
 
@@ -431,7 +431,7 @@ Rule for new pages: a page is not finished until its hub lists it and at least t
 ## 6. Content quality rules
 
 1. **No thin pages.** A sitemap URL with under 250 words of server-rendered text fails the release crawl.
-2. **Unavailable tools are not indexed.** `status: "unavailable"` means an honest unavailable state, noindex, no sitemap entry, not counted in any published total. Six tools are in this state today.
+2. **Unavailable tools are not indexed.** `status: "unavailable"` means an honest unavailable state, noindex, no sitemap entry, not counted in any published total. Four tools are in this state today; the two FACEIT tools are an optional module that returns 404 until enabled.
 3. **Pro settings stays noindex** and out of the sitemap until verified entries exist. Each entry needs a primary source (the player's own config, stream or an official team post) and a "verified on" date. The page currently shows "0 verified entries published".
 4. **Empty sections stay empty.** The `lineups`, `settings` and `languages` sitemaps are valid and empty rather than filled with placeholders.
 5. **Unique title, description and H1** on every page. Duplicates fail the crawl.

@@ -277,7 +277,8 @@ After any leak, run `npm run secret-scan` locally and remove the secret from whe
 | `RESEND_API_KEY` | Resend dashboard: create a sending-only key, delete the old one | Email fails until deployed; notifications fall back to in-app or are marked failed |
 | `DISCORD_BOT_TOKEN` | Discord Developer Portal → Bot → Reset Token | Only relevant when the Discord integration is enabled |
 | `TELEGRAM_BOT_TOKEN` | Revoke through Telegram's BotFather and set the new token | Only relevant when the Telegram integration is enabled |
-| `FACEIT_API_KEY`, `OPENAI_API_KEY` | Regenerate at the provider | No code uses these keys at the time of writing |
+| FACEIT key | Regenerate in the FACEIT developer portal, then `/admin/tools` → Replace API key (or update `FACEIT_API_KEY` if it was set in the environment) | Only relevant when the optional FACEIT module is on |
+| `OPENAI_API_KEY` | Regenerate at the provider | No code uses this key at the time of writing |
 | `INDEXNOW_KEY` | See [IndexNow key](#indexnow-key) | — |
 | `DATABASE_URL` (database password) | Rotate the credentials in the Render dashboard and update the variable | The service cannot reach the database until the variable matches |
 | `OWNER_STEAM_ID`, `DISCORD_PUBLIC_KEY`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `GTM_ID`, `CLARITY_ID` | Not secrets | — |
