@@ -243,7 +243,8 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
     return { ok: false, state: "steam_error", rateLimited: was429(e) };
   }
   if (res.status === 403) return { ok: false, state: "private" };
-  if (!res.ok) { console.warn(`inventory.fetch steamwebapi HTTP ${res.status}`); return { ok: false, state: "steam_error" }; }
+  // 402 = the plan's daily quota is used up; treat it like a 429 so background jobs back off.
+  if (!res.ok) { console.warn(`inventory.fetch steamwebapi HTTP ${res.status}`); return { ok: false, state: "steam_error", rateLimited: res.status === 402 || res.status === 429 }; }
   let parsed: ReturnType<typeof parseSteamWebApiItems>;
   try { parsed = parseSteamWebApiItems(await res.json()); } catch { parsed = null; }
   if (!parsed) return { ok: false, state: "steam_error" };
@@ -253,7 +254,11 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
 
 export async function fetchInventory(steamId: string, opts: FetchOpts = {}): Promise<FetchedInventory> {
   if (!isSteamId64(steamId)) throw new Error("invalid SteamID64");
-  if (env.steamWebApiComKey) return fetchViaSteamWebApi(steamId, opts);
+  if (env.steamWebApiComKey) {
+    const viaKey = await fetchViaSteamWebApi(steamId, opts);
+    // Quota used up or provider down: fall back to Steam directly rather than failing the lookup.
+    if (viaKey.ok || viaKey.state !== "steam_error") return viaKey;
+  }
   const official: Pages | null = env.steamApiKey ? await fetchPages("steam_api", steamId, opts) : null;
   if (official?.kind === "items") return { ok: true, source: "steam_api", assets: official.assets, descriptions: official.descriptions, truncated: official.truncated };
   if (official?.kind === "empty") return { ok: false, state: "empty" };
