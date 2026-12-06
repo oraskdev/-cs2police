@@ -4,7 +4,7 @@ import { flag } from "@/lib/settings";
 import { discordCommand, verifyDiscord } from "@/lib/distribution";
 import { db } from "@/lib/db";
 
-/** Discord slash-command webhook. Disabled (404) until the flag is on and the app's public key is configured. */
+/** Discord slash-command webhook. 404 until the application public key is configured; `flag.discord` is the kill switch. */
 export async function POST(req: NextRequest) {
   if (!env.discordPublicKey || !(await flag("flag.discord"))) return new Response("Not found", { status: 404 });
   const raw = await req.text();

@@ -14,7 +14,7 @@ export const SETTING_DEFAULTS = {
   "flag.ai_drafts": true,
   "flag.inventory_lookup": false,
   "flag.faceit": false,
-  "flag.discord": false,
+  "flag.discord": true, // kill switch only: the endpoint also needs DISCORD_PUBLIC_KEY, which is the real opt-in
   "flag.telegram": false,
   "flag.signups": true,
   "flag.maintenance": false,

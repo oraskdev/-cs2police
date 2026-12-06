@@ -1,5 +1,12 @@
 # CS2Police architecture & contributor conventions
 
+## Architecture diagram
+
+![Architecture](architecture.svg)
+
+One Next.js web service on Render talks to one private PostgreSQL database and to a fixed set of external
+providers. The Google tag and Microsoft Clarity are loaded by the browser on public pages only.
+
 Stack: Next.js 16 (App Router, React 19, TypeScript strict), Tailwind CSS v4 (tokens in `src/app/globals.css`),
 PostgreSQL + Prisma 6, Vitest (unit/integration), Playwright (E2E). One web service; the durable job worker
 runs in-process (`WORKER_INPROCESS=1`) or standalone (`npm run worker`).

@@ -1,0 +1,112 @@
+# Deployment
+
+Production runs on Render (Frankfurt) with the domain and DNS at Spaceship. This file records exactly what is
+deployed, how it was set up, and how to repeat or change it. Runbooks for day-to-day operation are in
+`OPERATIONS.md`.
+
+## What is running
+
+| Piece | Where | Notes |
+|---|---|---|
+| Web app + worker | Render web service `cs2police` (`srv-dcalvph7lnhs73c12ht0`), plan **starter**, region Frankfurt | Next.js server; the job worker runs in the same process (`WORKER_INPROCESS=1`) |
+| Database | Render Postgres 16 `cs2police-db` (`dpg-dcali4h7lnhs73bvplig-a`), plan **basic 256 MB**, 1 GB disk | No external IP allow-list entries: reachable only from Render's private network |
+| Domain | `cs2police.com`, registered at Spaceship for 1 year (registered 2026-12-06, **auto-renew off**, WHOIS privacy on) | Nameservers `launch1.spaceship.net`, `launch2.spaceship.net` |
+| Email | Resend, sending domain `cs2police.com` (EU region) | Used only for opted-in notifications and support replies; `flag.email_notifications` is off by default |
+| Source | GitHub `oraskdev/-cs2police`, branch `claude/magical-edison-qsx6fb` | Auto-deploy on push to that branch |
+
+Staging: there is no separate staging service (budget). Pre-production verification is the CI pipeline plus a
+local production build against a separate local database; production and local/test never share a database,
+session secret or encryption key.
+
+## Build and start
+
+- Build command: `npm ci --include=dev && npm run build` (`prisma generate && next build`).
+  The build does not need database access; pages that read the database fall back and revalidate at runtime.
+- Start command: `npm run start:prod` → `prisma migrate deploy && next start -p $PORT`.
+  Migrations are forward-only and run before the server accepts traffic.
+- Health check path: `/api/health` (process liveness). `/api/ready` also checks the database.
+- Node version: `NODE_VERSION=22.12.0`.
+
+## Environment variables (names only — values live in Render, never in the repo)
+
+Required: `DATABASE_URL` (Render **internal** connection string), `PUBLIC_ORIGIN=https://cs2police.com`,
+`SESSION_SECRET`, `ENCRYPTION_KEY` (both generated with `openssl rand -hex 32`, unique to production),
+`STEAM_API_KEY`.
+
+Set in production: `RESEND_API_KEY`, `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET`, `ANTHROPIC_API_KEY`,
+`WORKER_INPROCESS=1`, `GTM_ID`, `CLARITY_ID`, `NODE_VERSION`, `NEXT_TELEMETRY_DISABLED=1`.
+
+**Not set yet (owner action): `OWNER_STEAM_ID`.** Until it is set, nobody can become owner and the admin area
+is unreachable for everyone. Set it to the owner's 17-digit SteamID64 in Render → cs2police → Environment,
+let the service redeploy, sign in with Steam, then enrol the authenticator at `/admin`.
+
+Never set in production: `ALLOW_TEST_LOGIN` (and it is ignored unless the origin is `http://localhost`).
+
+Optional, off until supplied: `DISCORD_PUBLIC_KEY`, `TELEGRAM_BOT_TOKEN`, `FACEIT_API_KEY`,
+`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (search-engine ownership is already verified by DNS).
+See `.env.example` for the full list with comments.
+
+## DNS records at Spaceship
+
+| Type | Name | Value | Purpose |
+|---|---|---|---|
+| A | `@` | `216.24.57.1` | Render load balancer (apex) |
+| CNAME | `www` | `cs2police.onrender.com` | www → app (app 301s to the apex) |
+| TXT | `@` | `google-site-verification=…` | Google Search Console ownership (added at the owner's request) |
+| CNAME | `ec001398e1f1d4764988bc13f7dc5009` | `verify.bing.com` | Bing Webmaster ownership (added at the owner's request) |
+| TXT | `resend._domainkey` | DKIM public key | Email signing (Resend) |
+| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` (priority 10) | Bounce handling (Resend) |
+| TXT | `send` | `v=spf1 include:amazonses.com ~all` | SPF for the sending subdomain |
+| CNAME | `rsend` | `send.forge.rmta.net` | Resend tracking/return host |
+| TXT | `_dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r` | DMARC policy |
+
+There is no MX record for the apex: the domain does not receive mail. Contact goes through the on-site forms.
+
+## Canonical host, TLS and redirects
+
+- Render issues and renews TLS certificates for `cs2police.com` and `www.cs2police.com` automatically.
+- `src/proxy.ts` 301-redirects any other host (`www.`, `cs2police.onrender.com`) and plain HTTP to
+  `https://cs2police.com`, lower-cases public paths, strips trailing slashes, and sends HSTS.
+- Results of the production redirect and header checks are in `TEST_REPORT.md`.
+
+## Deploying a change
+
+1. Push to `claude/magical-edison-qsx6fb` (or change the service's branch to `main` once one exists).
+2. CI (`.github/workflows/ci.yml`) runs secret scan, migrations, lint, typecheck, unit + integration tests,
+   production build, SEO crawl and end-to-end tests.
+3. Render builds and deploys automatically; a failed build or failed health check leaves the previous version
+   serving.
+4. Verify: `curl https://cs2police.com/api/health` shows the new commit id; run
+   `CRAWL_CANONICAL=https://cs2police.com npx tsx scripts/seo-crawl.ts https://cs2police.com`.
+
+## Rollback
+
+Render dashboard → cs2police → Deploys → pick the last good deploy → **Rollback**. Database migrations are
+additive; a rollback of code does not roll back the schema, so never ship a migration that drops or renames a
+column the previous release still reads.
+
+## Recreating from scratch
+
+1. Create a Render Postgres 16 instance; leave the external allow-list empty.
+2. Create a Render Node web service from the repository with the build/start commands above, health check
+   `/api/health`, and the environment variables listed above (generate new `SESSION_SECRET`/`ENCRYPTION_KEY`
+   only if there is no existing data to decrypt).
+3. Add custom domains `cs2police.com` and `www.cs2police.com`; create the A and CNAME records.
+4. Add the domain in Resend and create the DKIM/SPF/MX records it lists.
+5. Nothing to configure for the payment webhook URL: each invoice is created with `ipn_callback_url` set to
+   `https://cs2police.com/api/payments/nowpayments/ipn`. The IPN secret in NOWPayments must match `NOWPAYMENTS_IPN_SECRET`.
+6. Set `OWNER_STEAM_ID`, sign in, enrol two-factor, review `/admin/settings`.
+
+## Cost
+
+| Item | Cost |
+|---|---|
+| Domain `cs2police.com`, 1 year | one-off, charged by Spaceship at registration (see the Spaceship order for the exact amount) |
+| Render web service, starter | about $7 / month |
+| Render Postgres, basic 256 MB + 1 GB disk | about $6–7 / month |
+| Resend, Steam Web API, NOWPayments account | $0 at current usage (NOWPayments takes a percentage per paid invoice) |
+| Anthropic API | usage-based; only used for news drafts when Valve publishes notes |
+
+Expected run rate is roughly **$14 / month**, inside the $30–80 target, with headroom for a larger database
+or a separate worker. Render bills pro-rata; confirm actual charges on the Render billing page. Set a spend
+alert there — the API used for this deployment cannot configure billing alerts.
