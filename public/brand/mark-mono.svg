@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CS2Police mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- CS2Police original brand asset. Not affiliated with Valve, Steam or any law-enforcement body. -->
+  <title>CS2Police mark, single colour (inherits currentColor)</title>
+  <path d="M32 3 56 11v19c0 15.5-9.6 26-24 31C17.6 56 8 45.5 8 30V11Z" stroke-width="3"/>
+  <circle cx="32" cy="30" r="11" stroke-width="2.5"/>
+  <path d="M32 13v9M32 38v9M15 30h9M40 30h9" stroke-width="2.5"/>
+  <path d="m27 30 3.6 3.6L37.5 26.5" stroke-width="3"/>
+</svg>

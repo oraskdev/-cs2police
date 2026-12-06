@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="CS2Police social preview template">
+  <!-- CS2Police original brand asset. Not affiliated with Valve, Steam or any law-enforcement body. -->
+  <title>CS2Police social preview template, 1080×1080</title>
+  <desc>Replace the two placeholder headline lines and delete the dashed guide before exporting. Keep the logo, tagline and independence line.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BA6FF"/><stop offset="1" stop-color="#1F5FD1"/></linearGradient>
+    <radialGradient id="glow" cx="85%" cy="0%" r="75%"><stop offset="0" stop-color="#428DFF" stop-opacity=".28"/><stop offset="1" stop-color="#428DFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="m"><rect width="1080" height="1080" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B111B"/>
+  <g stroke="#428DFF" stroke-opacity=".09" stroke-width="1" mask="url(#m)"><path d="M0 0V1080" /><path d="M60 0V1080" /><path d="M120 0V1080" /><path d="M180 0V1080" /><path d="M240 0V1080" /><path d="M300 0V1080" /><path d="M360 0V1080" /><path d="M420 0V1080" /><path d="M480 0V1080" /><path d="M540 0V1080" /><path d="M600 0V1080" /><path d="M660 0V1080" /><path d="M720 0V1080" /><path d="M780 0V1080" /><path d="M840 0V1080" /><path d="M900 0V1080" /><path d="M960 0V1080" /><path d="M1020 0V1080" /><path d="M1080 0V1080" /><path d="M0 0H1080" /><path d="M0 60H1080" /><path d="M0 120H1080" /><path d="M0 180H1080" /><path d="M0 240H1080" /><path d="M0 300H1080" /><path d="M0 360H1080" /><path d="M0 420H1080" /><path d="M0 480H1080" /><path d="M0 540H1080" /><path d="M0 600H1080" /><path d="M0 660H1080" /><path d="M0 720H1080" /><path d="M0 780H1080" /><path d="M0 840H1080" /><path d="M0 900H1080" /><path d="M0 960H1080" /><path d="M0 1020H1080" /><path d="M0 1080H1080" /></g>
+  <rect width="1080" height="1080" fill="url(#glow)"/>
+  <!-- Logo -->
+  <g transform="translate(72 64) scale(1.25)">
+    <path d="M32 3 56 11v19c0 15.5-9.6 26-24 31C17.6 56 8 45.5 8 30V11Z" fill="#0B111B" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="30" r="11" fill="none" stroke="#E6EDF7" stroke-width="2.5"/>
+    <path d="M32 13v9M32 38v9M15 30h9M40 30h9" stroke="#E6EDF7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m27 30 3.6 3.6L37.5 26.5" fill="none" stroke="#428DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="168" y="124" font-family="'Chakra Petch', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="54" letter-spacing="-0.5" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#E6EDF7">CS2<tspan fill="#428DFF">POLICE</tspan></text>
+  <!-- Headline area: placeholder text, replace both lines (Chakra Petch Bold) -->
+  <rect id="headline-guide" x="72" y="300" width="936" height="420" rx="14" fill="#142238" fill-opacity=".55" stroke="#33507D" stroke-width="2" stroke-dasharray="10 8"/>
+  <text id="headline-line-1" x="108" y="450" font-family="'Chakra Petch', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="76" fill="#E6EDF7">Headline goes here</text>
+  <text id="headline-line-2" x="108" y="550" font-family="'Chakra Petch', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="76" fill="#428DFF">second line, optional</text>
+  <!-- Footer -->
+  <path d="M72 952H1008" stroke="#24385A" stroke-width="2"/>
+  <text x="72" y="1002" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="30" letter-spacing="4" fill="#6BA6FF">PLAY FAIR. FIGHT CHEATERS.</text>
+  <text x="72" y="1038" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#A3B3CC">cs2police.com · Independent community service — not affiliated with Valve or Steam</text>
+</svg>

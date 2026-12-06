@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 64" role="img" aria-label="CS2Police">
+  <!-- CS2Police original brand asset. Not affiliated with Valve, Steam or any law-enforcement body. -->
+  <title>CS2Police logo, horizontal (for light backgrounds)</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BA6FF"/><stop offset="1" stop-color="#1F5FD1"/></linearGradient></defs>
+  <g>
+    <path d="M32 3 56 11v19c0 15.5-9.6 26-24 31C17.6 56 8 45.5 8 30V11Z" fill="#0B111B" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="30" r="11" fill="none" stroke="#E6EDF7" stroke-width="2.5"/>
+    <path d="M32 13v9M32 38v9M15 30h9M40 30h9" stroke="#E6EDF7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m27 30 3.6 3.6L37.5 26.5" fill="none" stroke="#428DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="74" y="47" font-family="'Chakra Petch', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="46" letter-spacing="-0.5" textLength="292" lengthAdjust="spacingAndGlyphs" fill="#0B111B">CS2<tspan fill="#1F5FD1">POLICE</tspan></text>
+</svg>
