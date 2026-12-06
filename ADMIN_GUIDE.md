@@ -21,18 +21,37 @@ Contents:
 
 ## 1. Getting in
 
-### Owner bootstrap
+### Super-administrator (email and password)
 
-1. Set the environment variable `OWNER_STEAM_ID` to the owner's SteamID64 (17 digits) on the web service and deploy.
+The owner signs in at **`/admin/login`** with an email address and password. This account does not depend on Steam.
+
+1. The account is created once, automatically, from two environment variables on the web service:
+   `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD` (12+ characters). Read the initial password in the
+   hosting dashboard (Render → cs2police → Environment). After the account exists these variables are ignored;
+   you can delete them.
+2. Sign in at `/admin/login`. You are sent straight to **Set your own password**: nothing else in the admin area
+   opens until the initial password is replaced (at least 12 characters, different from the initial one).
+3. You are then sent to `/admin/mfa`. Scan the QR code with an authenticator app and enter the 6-digit code.
+4. **Ten recovery codes** are shown once. Save them somewhere safe, away from the device with the authenticator.
+
+Protection: this account always has the owner role. It cannot be deleted, suspended, restricted, demoted or have
+its second factor reset by anyone else, and the database itself refuses those changes. Only one such account can exist.
+
+**Forgot the password:** `/admin/forgot` emails a single-use link, valid 30 minutes, to the administrator
+address. The authenticator code is still required afterwards. **Change it later:** `/admin/account` (the
+**Security** button in the top bar). Changing or resetting the password signs out every other session.
+
+Passwords are stored only as Argon2id hashes. Sign-in is limited to 6 attempts per email and 10 per network
+address in 15 minutes.
+
+### Owner by Steam account (optional, second route)
+
+1. Set the environment variable `OWNER_STEAM_ID` to a SteamID64 (17 digits) on the web service and deploy.
 2. Sign in with Steam on the site. When the SteamID that Steam verifies equals `OWNER_STEAM_ID`, the account is
    created as (or upgraded to) `OWNER`. The audit log records `owner.bootstrap`.
-3. Open `/admin`. Because no second factor is enrolled yet, you are redirected to `/admin/mfa`.
-4. Scan the QR code with an authenticator app (or type the key shown), then enter the 6-digit code. The first
-   correct code enables two-factor authentication (`mfa.enabled` in the audit log) and verifies the current session.
+3. Open `/admin`; enrol the authenticator as above.
 
 The secret and QR code are shown only while enrolment is incomplete. Once enabled they are never shown again.
-
-The owner bootstrap also works when sign-ups are paused (`flag.signups` off).
 
 ### Staff
 
@@ -45,21 +64,22 @@ they open `/admin` and enrol their own authenticator, exactly as above.
 - Staff sessions last **12 hours** (normal users: 30 days).
 - Each new session must pass a TOTP check at `/admin/mfa` before any admin page renders.
 - Codes are limited to 8 attempts per 10 minutes per user. A wrong code is recorded as `mfa.failed`.
-- Anonymous visitors to `/admin` are sent to sign-in. Signed-in non-staff get a 404; the admin area is not disclosed.
+- Anonymous visitors to `/admin` are sent to `/admin/login` (password sign-in, with a link to Steam sign-in for staff). Signed-in non-staff get a 404; the admin area is not disclosed.
   Staff who open a page their role cannot use also get a 404.
 
 ### Lost authenticator
 
-There are **no recovery codes**.
-
-- **Staff member:** the owner opens `/admin/staff` and uses **Reset 2FA** on that person (reason and fresh
-  authenticator code required). This clears their secret, ends all their sessions and records `staff.2fa_reset`.
-  They enrol again at their next visit to `/admin`. Nobody can reset their own second factor.
-- **Owner:** nobody in the application can reset the owner. A database operator clears the two columns for the
-  owner's row, after which the owner enrols again at `/admin`:
+- **Use a recovery code.** On `/admin/mfa` choose "Lost your authenticator? Use a recovery code". Each of the ten
+  codes works once. Create a fresh set at `/admin/account` (this cancels the old ones); the page shows how many
+  are left.
+- **Staff member with no codes left:** the owner opens `/admin/staff` and uses **Reset 2FA** on that person
+  (reason and fresh authenticator code required). This clears their secret, ends all their sessions and records
+  `staff.2fa_reset`. They enrol again at their next visit to `/admin`. Nobody can reset their own second factor.
+- **Super-administrator with no authenticator and no codes left:** nobody in the application can reset this
+  account. A database operator clears the second factor, after which the owner enrols again:
 
   ```sql
-  UPDATE "User" SET "totpSecretEnc" = NULL, "totpEnabledAt" = NULL WHERE "steamId" = '<owner SteamID64>';
+  UPDATE "User" SET "totpSecretEnc" = NULL, "totpEnabledAt" = NULL, "recoveryCodeHashes" = '{}' WHERE "isSuperAdmin";
   ```
 
   See [OPERATIONS.md](OPERATIONS.md#owner-lost-their-authenticator) for how to do this safely.

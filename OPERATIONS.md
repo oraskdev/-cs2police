@@ -316,7 +316,7 @@ so that they enrol again.
 
 ### Owner lost their authenticator
 
-There are no recovery codes, and nobody can reset the owner inside the application.
+Try a recovery code first (`/admin/mfa` → "Use a recovery code"). If none are left, nobody can reset the owner inside the application.
 
 1. Confirm the request really comes from the owner, out of band.
 2. Connect to the production database. It accepts connections from the private network only; see
@@ -324,11 +324,11 @@ There are no recovery codes, and nobody can reset the owner inside the applicati
 3. Clear the second factor for the owner's row only:
 
    ```sql
-   UPDATE "User" SET "totpSecretEnc" = NULL, "totpEnabledAt" = NULL
-   WHERE "steamId" = '<owner SteamID64>' AND "role" = 'OWNER';
+   UPDATE "User" SET "totpSecretEnc" = NULL, "totpEnabledAt" = NULL, "recoveryCodeHashes" = '{}'
+   WHERE "isSuperAdmin";   -- or: WHERE "steamId" = '<owner SteamID64>' AND "role" = 'OWNER' for a Steam-based owner
    ```
 
-4. The owner signs in with Steam, opens `/admin` and enrols a new authenticator.
+4. The owner signs in at `/admin/login` (or with Steam), opens `/admin` and enrols a new authenticator.
 5. Record the intervention. This change is made outside the application, so it is **not** in the audit log.
 
 For any other staff member, the owner uses **Reset 2FA** at `/admin/staff` instead.

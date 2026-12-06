@@ -37,9 +37,10 @@ Set in production: `RESEND_API_KEY`, `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SEC
 `WORKER_INPROCESS=1`, `GTM_ID`, `CLARITY_ID`, `NODE_VERSION`, `NEXT_TELEMETRY_DISABLED=1`, `DISCORD_PUBLIC_KEY`,
 `TELEGRAM_BOT_TOKEN`, `INDEXNOW_KEY`.
 
-**Not set yet (owner action): `OWNER_STEAM_ID`.** Until it is set, nobody can become owner and the admin area
-is unreachable for everyone. Set it to the owner's 17-digit SteamID64 in Render → cs2police → Environment,
-let the service redeploy, sign in with Steam, then enrol the authenticator at `/admin`.
+Super-administrator: `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD` are set in Render. They create the
+owner account once; the owner signs in at `/admin/login`, must replace the password immediately, then enrols an
+authenticator. Verified in production on 2026-12-06 up to the forced password change. The variables are ignored
+once the account exists and can be removed afterwards. `OWNER_STEAM_ID` (owner by Steam account) is optional and not set.
 
 Never set in production: `ALLOW_TEST_LOGIN` (and it is ignored unless the origin is `http://localhost`).
 

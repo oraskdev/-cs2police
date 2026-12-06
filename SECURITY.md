@@ -38,14 +38,21 @@ against other users' accounts or data. We acknowledge reports within 72 hours.
 
 - Role matrix in `src/lib/rbac.ts` (owner, admin, support, content editor, analyst, user). Every admin page calls
   `adminPage(permission)` and every admin API uses `adminRoute(permission, …)`; UI hiding is never the control.
-- **Owner bootstrap**: only the account whose SteamID equals `OWNER_STEAM_ID` becomes owner, at sign-in.
+- **Super-administrator**: one protected owner account signs in with email and password at `/admin/login`
+  (`src/lib/superadmin.ts`). It is created once from `ADMIN_BOOTSTRAP_EMAIL` / `ADMIN_BOOTSTRAP_PASSWORD`, which
+  are ignored afterwards. Passwords are hashed with Argon2id (19 MiB, 2 iterations); the initial password must be
+  replaced at first sign-in before any admin page or admin API responds. Sign-in failures are indistinguishable
+  and rate limited per email and per address. Password reset uses a single-use, 30-minute emailed token stored
+  only as a hash, never reveals whether an address exists, and does not bypass the second factor. A database
+  trigger and a partial unique index guarantee the account cannot be deleted, suspended, demoted or duplicated.
+- **Owner by Steam (second route)**: the account whose SteamID equals `OWNER_STEAM_ID` becomes owner, at sign-in.
   There is no UI or API path to create a second owner. Role changes require owner, a reason, and fresh MFA.
 - **Admin MFA**: staff must enrol TOTP (independent of Steam Guard) before any admin page renders. Sensitive
   permissions (`SENSITIVE` in `rbac.ts`: role assignment, deletion, export, bulk actions, entitlements, finance,
   settings, audit export, staff management) additionally require a TOTP re-check within the last 10 minutes.
   TOTP secrets are stored encrypted (AES-256-GCM). TOTP attempts are limited to 8 per 10 minutes per user.
-  There are no recovery codes: a lost authenticator is reset by the owner (or, for the owner, by a database
-  operator following `OPERATIONS.md`).
+  Ten single-use recovery codes are issued at enrolment (stored as hashes, regenerated at `/admin/account`).
+  With no codes left, staff are reset by the owner; the super-administrator by a database operator (`OPERATIONS.md`).
 - **Object-level authorization (IDOR)**: user-owned records are always loaded together with the owner id
   (`getOwnCase`, watchlist, orders). A foreign id returns 404, not 403.
 
@@ -117,3 +124,4 @@ against other users' accounts or data. We acknowledge reports within 72 hours.
 
 See the "Security follow-ups" section of `BUILD_STATUS.md` for the current list (nonce-based CSP, external
 penetration test, WAF/CDN in front of the origin, off-site backup copy).
+
