@@ -8,7 +8,8 @@ export const ENTRY_CHANGED = "cs2p:giveaway-entry";
  * Real entry count. Starts from the server-rendered number (the page is cached for a minute), refreshes once from
  * /api/giveaway/status, and follows the visitor's own enter / withdraw so the page never contradicts what they just did.
  */
-export function EntryCount({ initial, open }: { initial: number; open: boolean }) {
+/** `extra`: the owner-reported number of people who joined on social channels; added to the box, which is then labelled "Joined". */
+export function EntryCount({ initial, open, extra = 0 }: { initial: number; open: boolean; extra?: number }) {
   const [n, setN] = useState(initial);
   useEffect(() => {
     let on = true;
@@ -17,5 +18,5 @@ export function EntryCount({ initial, open }: { initial: number; open: boolean }
     window.addEventListener(ENTRY_CHANGED, onChange);
     return () => { on = false; window.removeEventListener(ENTRY_CHANGED, onChange); };
   }, []);
-  return n > 0 ? <span className="mono text-3xl font-bold text-silver">{nf.format(n)}</span> : <span className="text-sm font-semibold text-silver">{open ? "Be the first to enter" : "No entries"}</span>;
+  return n + extra > 0 ? <span className="mono text-3xl font-bold text-silver">{nf.format(n + extra)}{extra > 0 ? "+" : ""}</span> : <span className="text-sm font-semibold text-silver">{open ? "Be the first to enter" : "No entries"}</span>;
 }

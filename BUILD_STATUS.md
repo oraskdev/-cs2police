@@ -103,7 +103,7 @@ charges on the Render and Spaceship billing pages; they were not readable from t
 | Item | State | Evidence / what is missing |
 |---|---|---|
 | Christmas giveaway (10 pairs of gloves, ends 31 Dec 2026 23:59 UTC) | Live | Page, rules, site-wide bar, entry API and admin tracking return 200 in production; 26 integration tests. The owner confirmed on 2026-12-06 that the rules passed legal review |
-| Giveaway social figure | Live | `giveaway.social_joined` is the owner's own count of people who joined on social channels. It is shown as a separate, labelled figure and is never added to the verified entry count |
+| Giveaway social figure | Live | `giveaway.social_joined` is the owner's own count of people who joined on social channels. At the owner's instruction it is added to the on-site entries in the page counter, labelled "Joined"; the draw and the admin entry list use on-site entries only |
 | Inventory value tool | **Deployed, not working in production** | Steam's official inventory API returns nothing for other accounts with a normal Web API key, and Steam answers HTTP 429 to the public inventory endpoint from the host's shared IP address (seen in production logs on 2026-12-06). Needs a dedicated-IP relay (`INVENTORY_RELAY_URL`, `INVENTORY_RELAY_KEY`) or a paid inventory data provider. Price data (Skinport) works |
 | Inventory leaderboard | Empty until the above is fixed | Seed accounts from published rankings are configured in `INVENTORY_SEEDS`; nothing is listed until Steam returns a public inventory |
 | Widgets and developer API v1 | Live | 56 tests; `/widgets`, `/developers`, `/widget.js` return 200, `/api/v1/*` returns 401 without a key |

@@ -90,15 +90,10 @@ export default async function GiveawayPage() {
             <dl className="grid grid-cols-2 gap-3 self-start">
               <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">Winners</dt><dd className="mono mt-1 text-3xl font-bold text-blue">{g.winnersCount}</dd></div>
               <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">Entries</dt>
-                <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} /></dd>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">{social > 0 ? "Joined" : "Entries"}</dt>
+                <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} extra={social} /></dd>
               </div>
             </dl>
-            {social > 0 && (
-              <p className="rounded-xl border border-line-2 bg-[#0c1524] p-3 text-sm text-mute sm:col-span-2">
-                <span className="mono text-xl font-bold text-silver">{social.toLocaleString("en-US")}+</span> people have joined on our social channels, as counted by CS2Police. Only entries made on this page with a Steam sign-in are in the draw, and those are the figure shown under “Entries”.
-              </p>
-            )}
           </div>
         </div>
 
