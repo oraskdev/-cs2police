@@ -8,7 +8,7 @@ export function HeroForm() {
   const [v, setV] = useState("");
   const go = (path: string) => { if (v.trim()) router.push(`${path}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`); };
   return (
-    <form className="cut relative bg-[linear-gradient(135deg,#33507d,#24385a_40%,#428dff)] p-px" onSubmit={(e) => { e.preventDefault(); go("/report-cs2-player"); }}>
+    <form className="cut relative bg-[linear-gradient(135deg,#33507d,#24385a_40%,#428dff)] p-px" onSubmit={(e) => { e.preventDefault(); go("/report-simulation"); }}>
       <div className="cut bg-ink-2 p-4 md:p-5">
         <label htmlFor="hero-in" className="eyebrow block">Steam profile URL or SteamID</label>
         <div className="mt-2 flex flex-col gap-2 md:flex-row">
