@@ -63,8 +63,8 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
   const timeline: Ev[] = [
     { at: u.createdAt, label: "Account created" },
     ...sessions.map((s) => ({ at: s.createdAt, label: "Signed in", detail: "new session" })),
-    ...cases.map((c) => ({ at: c.createdAt, label: `Case ${c.publicId} created`, detail: c.status, href: `/admin/cases?q=${c.publicId}` })),
-    ...orders.map((o) => ({ at: o.createdAt, label: `Order ${o.publicId}`, detail: `${o.status} · ${usd(o.priceUsdCents)}`, href: `/admin/finance/orders?q=${o.publicId}` })),
+    ...cases.map((c) => ({ at: c.createdAt, label: `Case ${c.publicId} created`, detail: c.status, href: `/admin/cases/${c.id}` })),
+    ...orders.map((o) => ({ at: o.createdAt, label: `Order ${o.publicId}`, detail: `${o.status} · ${usd(o.priceUsdCents)}`, href: `/admin/finance/orders/${o.id}` })),
     ...tickets.map((t) => ({ at: t.createdAt, label: `Support ticket ${t.publicId}`, detail: t.category, href: `/admin/support/${t.id}` })),
     ...auditRows.filter((a) => a.action !== "user.signup").map((a) => ({ at: a.createdAt, label: a.actorId === u.id ? a.action : `Staff action: ${a.action}`, detail: a.actorId === u.id ? undefined : `by ${nameOf(a.actorId)}${a.reason ? ` — ${a.reason}` : ""}` })),
   ].sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 40);
@@ -248,7 +248,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
                   <tbody>
                     {cases.map((c) => (
                       <tr key={c.id}>
-                        <th scope="row" className="!normal-case !tracking-normal"><Link className="mono text-sm text-blue-2 hover:underline" href={`/admin/cases?q=${c.publicId}`}>{c.publicId}</Link></th>
+                        <th scope="row" className="!normal-case !tracking-normal"><Link className="mono text-sm text-blue-2 hover:underline" href={`/admin/cases/${c.id}`}>{c.publicId}</Link></th>
                         <td>{c.reason}</td>
                         <td><span className="badge">{c.status.replaceAll("_", " ")}</span> {c.enhanced && <span className="badge badge-blue">Enhanced</span>} {c.removedAt && <span className="badge badge-danger">Removed</span>}</td>
                         <td className="mono whitespace-nowrap text-xs">{fmtD(c.createdAt)}</td>
@@ -262,7 +262,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
         )}
 
         {P.finance && (
-          <Card title="Payment records">
+          <Card title="Payment records" actions={<Link className="btn btn-ghost btn-sm" href={`/admin/finance/orders?user=${u.id}`}>All orders by this user</Link>}>
             {orders.length === 0 ? <Empty>No orders for this account.</Empty> : (
               <div className="table-wrap">
                 <table className="table">
@@ -271,7 +271,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
                   <tbody>
                     {orders.map((o) => (
                       <tr key={o.id}>
-                        <th scope="row" className="!normal-case !tracking-normal"><Link className="mono text-sm text-blue-2 hover:underline" href={`/admin/finance/orders?q=${o.publicId}`}>{o.publicId}</Link></th>
+                        <th scope="row" className="!normal-case !tracking-normal"><Link className="mono text-sm text-blue-2 hover:underline" href={`/admin/finance/orders/${o.id}`}>{o.publicId}</Link></th>
                         <td><span className={`badge ${o.status === "CONFIRMED" ? "badge-ok" : o.status === "FAILED" || o.status === "EXPIRED" ? "badge-danger" : ""}`}>{o.status.replaceAll("_", " ")}</span></td>
                         <td className="mono">{usd(o.priceUsdCents)}</td><td className="mono uppercase">{o.payCurrency ?? "—"}</td>
                         <td className="mono whitespace-nowrap text-xs">{fmtD(o.createdAt)}</td><td className="mono whitespace-nowrap text-xs">{fmtD(o.confirmedAt)}</td>

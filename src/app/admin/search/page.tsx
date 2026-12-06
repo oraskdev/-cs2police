@@ -59,7 +59,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 <ul className="divide-y divide-line">
                   {cases.map((c) => (
                     <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                      <Link href={`/admin/cases?q=${c.publicId}`} className="mono font-semibold text-blue-2 hover:underline">{c.publicId}</Link>
+                      <Link href={`/admin/cases/${c.id}`} className="mono font-semibold text-blue-2 hover:underline">{c.publicId}</Link>
                       <span className="flex flex-wrap items-center gap-2"><span className="badge">{c.status.replaceAll("_", " ")}</span>{c.removedAt && <span className="badge badge-danger">Removed</span>}{P.users && <Link className="text-xs text-blue-2 hover:underline" href={`/admin/users/${c.reporterId}`}>Reporter</Link>}<span className="mono text-xs text-dim">{fmtD(c.createdAt)}</span></span>
                     </li>
                   ))}
@@ -73,7 +73,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 <ul className="divide-y divide-line">
                   {orders.map((o) => (
                     <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                      <Link href={`/admin/finance/orders?q=${o.publicId}`} className="mono font-semibold text-blue-2 hover:underline">{o.publicId}</Link>
+                      <Link href={`/admin/finance/orders/${o.id}`} className="mono font-semibold text-blue-2 hover:underline">{o.publicId}</Link>
                       <span className="flex flex-wrap items-center gap-2"><span className="badge">{o.status.replaceAll("_", " ")}</span><span className="mono text-sm">{usd(o.priceUsdCents)}</span>{P.users && <Link className="text-xs text-blue-2 hover:underline" href={`/admin/users/${o.userId}`}>Customer</Link>}<span className="mono text-xs text-dim">{fmtD(o.createdAt)}</span></span>
                     </li>
                   ))}

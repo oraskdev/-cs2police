@@ -20,6 +20,8 @@ type Props = {
 
 const words = (t: string) => t.replace(/[#*`>\-|]/g, " ").split(/\s+/).filter(Boolean).length;
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/, "") || "update";
+/** datetime-local fields are entered and stored as UTC. */
+const utc = (s: string) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s) ? `${s}:00Z` : s);
 const pathFor = (type: string, slug: string) => (type === "NEWS" ? `/news/${slug}` : type === "GUIDE" ? `/guides/${slug}` : `/${slug}`);
 
 function Meter({ len, min, max, unit = "characters" }: { len: number; min: number; max: number; unit?: string }) {
@@ -70,7 +72,7 @@ export function ContentEditor({ id, initial, status, origin, locales, canWrite, 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setMsg(null);
-    const r = await call<{ id: string; version: number }>(id ? `/api/admin/content/${id}` : "/api/admin/content", id ? "PATCH" : "POST", { ...v, note });
+    const r = await call<{ id: string; version: number }>(id ? `/api/admin/content/${id}` : "/api/admin/content", id ? "PATCH" : "POST", { ...v, sourcePublishedAt: utc(v.sourcePublishedAt), scheduledFor: utc(v.scheduledFor), note });
     setBusy(false);
     if (!r.ok) return setMsg({ ok: false, text: r.error });
     setDirty(false); setNote("");

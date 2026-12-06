@@ -62,7 +62,7 @@ export default async function Page() {
 
         <h2>What happens if you break these rules</h2>
         <p>Depending on what happened, we may remove the content involved, restrict report preparation or checkout on your account, suspend the account or close it. Serious cases — threats, doxxing, coordinated harassment — lead to immediate suspension. A purchase does not exempt an account from these rules.</p>
-        <p>If you think we got it wrong, you can appeal through the <Link href="/contact">contact form</Link> using the category “Account appeal”. A different staff member will look at it where possible.</p>
+        <p>If you think we got it wrong, you can appeal through the <Link href="/contact">contact form</Link> using the category “Account appeal”.</p>
 
         <h2>Report misuse</h2>
         <p>If you see CS2Police being used to target someone — including you — tell us through <Link href="/report-abuse">Report abuse</Link>. You do not need an account.</p>

@@ -39,7 +39,7 @@ export default function Page() {
         <p>Calculators, converters, command references and guides are provided for information. We cite primary sources and test the formulas, but games change with updates and mistakes are possible. Check important values in-game. If you spot an error, tell us through the <Link href="/contact">contact form</Link> — our corrections policy is on the <Link href="/about">about page</Link>.</p>
 
         <h2>News and AI-assisted drafts</h2>
-        <p>News items about game updates are based on Valve’s public announcements and link to the source. Some are drafted with AI assistance and pass an automated source check and editorial review before publication; they are labelled accordingly. The original Valve announcement is always the authority.</p>
+        <p>News items about game updates are based on Valve’s public announcements and link to the source. Some are drafted with AI assistance; those drafts must pass an automated check against the source and, by default, are reviewed by a human editor before publication. The original Valve announcement is always the authority.</p>
 
         <h2>Payments</h2>
         <p>Cryptocurrency payments are irreversible on the network, subject to network fees we do not control, and processed by a third-party provider. See the <Link href="/refund-policy">Payments &amp; refunds policy</Link>.</p>
