@@ -5,7 +5,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/acceptable-use";
 export const metadata = docMeta({
   title: "Acceptable Use Policy: Rules for Using CS2Police",
-  description: "What is not allowed on CS2Police: harassment, mass or coordinated reporting, false reports, automation and scraping — and how we enforce the rules and handle appeals.",
+  description: "What is not allowed on CS2Police: harassment, mass or coordinated reporting, false reports, automation and scraping — plus enforcement and appeals.",
   path: PATH,
 });
 export const revalidate = 3600;

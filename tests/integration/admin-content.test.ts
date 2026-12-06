@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { HttpError } from "@/lib/session";
-import { createContent, createRedirect, createTranslation, deleteRedirect, editSocialDraft, lineDiff, publishIssues, reviewSocialDraft, rollbackContent, saveContent, transitionContent, validateRedirect, type Actor } from "@/lib/admin/content";
+import { auditContent, auditTools, moderateSourceItem, createContent, createRedirect, createTranslation, deleteRedirect, editSocialDraft, lineDiff, publishIssues, reviewSocialDraft, rollbackContent, saveContent, transitionContent, validateRedirect, type Actor } from "@/lib/admin/content";
 
 const SLUG = "t-admin-content";
 const actor: Actor = { id: "t-content-actor", role: "ADMIN", log: (a) => audit({ ...a, actorId: "t-content-actor", actorRole: "ADMIN" }) };
@@ -163,5 +163,36 @@ describe("social queue", () => {
     expect(e).toMatchObject({ status: "DRAFT", body: "t-admin-social edited", reviewedBy: null });
     expect(await code(editSocialDraft(d.id, "t-admin-social " + "x".repeat(300), actor))).toBe("validation");
     expect((await reviewSocialDraft(d.id, "reject", actor)).status).toBe("REJECTED");
+  });
+});
+
+describe("local SEO audit and feed moderation", () => {
+  it("flags duplicate titles, short descriptions, thin tools, excluded tools and weak internal linking", async () => {
+    const base = { title: "A unique title", description: "d".repeat(130), h1: "H1 a", summary: "word ".repeat(300), sections: [], howTo: [], faq: [], related: ["b", "c"], status: "live" };
+    const tools = [
+      { ...base, slug: "a" },
+      { ...base, slug: "b", h1: "H1 b", description: "too short", related: ["a"] },
+      { ...base, slug: "c", h1: "H1 c", title: "Another title", description: "e".repeat(130), summary: "thin", related: ["a"] },
+      { ...base, slug: "d", status: "unavailable", unavailableReason: "No data source" },
+    ] as never;
+    const r = auditTools(tools);
+    const kinds = r.issues.map((i) => i.kind);
+    expect(kinds).toEqual(expect.arrayContaining(["Duplicate title", "Description length", "Thin content"]));
+    expect(r.excluded).toEqual([{ slug: "d", reason: "No data source" }]);
+    expect(r.inbound.map((x) => x.slug).sort()).toEqual(["a", "b", "c"]);
+    expect(Array.isArray(await auditContent())).toBe(true);
+  });
+  it("ignores, restores and queues a draft job once per feed item", async () => {
+    const s = await db.sourceItem.create({ data: { feed: "t-admin-feed", externalId: `x-${Date.now()}`, url: "https://example.com/p", title: "Synthetic post", hash: "h", raw: "raw" } });
+    try {
+      expect((await moderateSourceItem(s.id, "ignore", actor)).state).toBe("IGNORED");
+      expect((await moderateSourceItem(s.id, "restore", actor)).state).toBe("NEW");
+      expect((await moderateSourceItem(s.id, "draft", actor)).queued).toBe(true);
+      expect((await moderateSourceItem(s.id, "draft", actor)).queued).toBe(false); // already queued
+      expect(await db.job.count({ where: { idempotencyKey: `draft:${s.id}` } })).toBe(1);
+    } finally {
+      await db.job.deleteMany({ where: { idempotencyKey: `draft:${s.id}` } });
+      await db.sourceItem.delete({ where: { id: s.id } });
+    }
   });
 });

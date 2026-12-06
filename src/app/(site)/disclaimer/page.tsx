@@ -4,7 +4,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/disclaimer";
 export const metadata = docMeta({
   title: "Disclaimer: Independence, Data Limits and No Guarantees",
-  description: "CS2Police is not affiliated with Valve or Steam, cannot guarantee bans, shows Steam data as provided by Steam, and labels heuristic results as uncertain. Read the limits.",
+  description: "CS2Police is not affiliated with Valve or Steam, cannot guarantee bans, shows Steam data as provided by Steam and labels heuristic results as uncertain.",
   path: PATH,
 });
 

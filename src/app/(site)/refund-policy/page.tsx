@@ -5,7 +5,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/refund-policy";
 export const metadata = docMeta({
   title: "Payments and Refunds Policy for the Enhanced Report",
-  description: "How paying for the CS2Police Enhanced Report works: one-time price, crypto invoices via NOWPayments, delivery, underpayments, overpayments and how to request a refund.",
+  description: "How paying for the CS2Police Enhanced Report works: one-time price, crypto invoices via NOWPayments, delivery, underpayments, overpayments and refunds.",
   path: PATH,
 });
 export const revalidate = 3600;

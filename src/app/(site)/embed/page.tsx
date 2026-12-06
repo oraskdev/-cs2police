@@ -6,7 +6,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/embed";
 export const metadata = docMeta({
   title: "Embed CS2Police Calculators on Your Website",
-  description: "Add a free CS2 calculator to your site with one iframe: eDPI, cm/360, DPI, sensitivity, frame time, float and SteamID converters. Copy the snippet and attribution.",
+  description: "Add a free CS2 calculator to your site with one iframe: eDPI, cm/360, DPI, sensitivity, frame time, float and SteamID tools. Copy the snippet and credit.",
   path: PATH,
 });
 

@@ -122,7 +122,7 @@ export const steamTools: ToolMeta[] = [
         NO_GUILT,
       ] },
       { heading: "Ban timing", body: [
-        "Valve applies VAC bans with a delay, often weeks after the detection, so “no VAC bans” today says nothing about a detection that has not been actioned yet. If you want to know when a public ban record changes, the ban tracker can watch an account privately for you.",
+        "Valve does not publish how long passes between a detection and a ban, so “no VAC bans” today says nothing about what may be recorded later. If you want to know when a public ban record changes, the ban tracker can watch an account privately for you.",
       ] },
     ],
     faq: [

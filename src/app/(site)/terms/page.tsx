@@ -4,7 +4,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/terms";
 export const metadata = docMeta({
   title: "Terms of Use for CS2Police Tools and Accounts",
-  description: "The terms for using CS2Police: what the service is and is not, Steam sign-in, private cases, the optional Enhanced Report, acceptable use and limits of liability.",
+  description: "The terms for using CS2Police: what the service is and is not, Steam sign-in, private cases, the optional Enhanced Report, acceptable use and liability.",
   path: PATH,
 });
 

@@ -5,8 +5,8 @@ import { AbuseForm } from "./AbuseForm";
 
 const PATH = "/report-abuse";
 export const metadata = docMeta({
-  title: "Report Abuse or Misuse of CS2Police",
-  description: "Tell us if CS2Police is being used to harass, target or falsely report someone. No account needed. We remove abusive content and restrict users who misuse the service.",
+  title: "Report Abuse or Misuse of the CS2Police Service",
+  description: "Tell us if CS2Police is being used to harass, target or falsely report someone. No account needed. We remove abusive content and restrict abusive users.",
   path: PATH,
 });
 

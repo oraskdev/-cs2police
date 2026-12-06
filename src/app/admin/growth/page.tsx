@@ -21,7 +21,7 @@ async function Distribution() {
   const rows: Dist[] = [
     { name: "Discord", state: discordCreds && discordFlag ? "configured" : "not configured", detail: `Credentials (DISCORD_BOT_TOKEN + DISCORD_PUBLIC_KEY): ${discordCreds ? "configured" : "missing"} · flag.discord: ${discordFlag ? "on" : "off"}` },
     { name: "Telegram", state: integ.TELEGRAM_BOT_TOKEN === "configured" && telegramFlag ? "configured" : "not configured", detail: `Credential (TELEGRAM_BOT_TOKEN): ${integ.TELEGRAM_BOT_TOKEN} · flag.telegram: ${telegramFlag ? "on" : "off"}` },
-    { name: "Browser extension", state: "not configured", detail: "No browser extension is published; there is nothing to connect or measure." },
+    { name: "Browser extension", state: "not configured", detail: "The Manifest V3 extension is built in /extension but not submitted to the Chrome Web Store or AMO (needs the owner\u2019s developer accounts). Visits arrive with utm_source=extension once it is." },
     { name: "Embeds", state: embed.ok ? "configured" : "not configured", detail: `Self-check of /embed: ${http(embed)}. Embed traffic is attributed when links carry utm_medium=embed.` },
     { name: "RSS feed", state: rss.ok ? "configured" : "not configured", detail: `Self-check of /news/rss.xml: ${http(rss)}` },
     { name: "PWA (installable app)", state: manifest.ok && sw.ok ? "configured" : "not configured", detail: `Self-check of /manifest.webmanifest: ${http(manifest)} · /sw.js: ${http(sw)}` },

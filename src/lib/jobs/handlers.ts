@@ -146,6 +146,7 @@ export const handlers: Record<string, Handler> = {
       db.session.deleteMany({ where: { OR: [{ expiresAt: { lt: new Date(now.getTime() - 30 * 86400_000) } }, { revokedAt: { lt: new Date(now.getTime() - 30 * 86400_000) } }] } }),
       db.case.deleteMany({ where: { status: "ARCHIVED", archivedAt: { lt: new Date(now.getTime() - archDays * 86400_000) } } }),
       db.errorLog.deleteMany({ where: { ts: { lt: new Date(now.getTime() - 60 * 86400_000) } } }),
+      db.job.deleteMany({ where: { status: "DISCARDED", createdAt: { lt: new Date(now.getTime() - 30 * 86400_000) } } }),
       db.job.deleteMany({ where: { status: "DONE", finishedAt: { lt: new Date(now.getTime() - 14 * 86400_000) } } }),
     ]);
     await db.steamProfileCache.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });

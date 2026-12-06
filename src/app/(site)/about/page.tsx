@@ -7,7 +7,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/about";
 export const metadata = docMeta({
   title: "About CS2Police: Who We Are and How We Work",
-  description: "CS2Police is an independent community project for CS2 players. Read our data sources, how tools are verified, editorial standards, AI policy and corrections process.",
+  description: "CS2Police is an independent community project for CS2 players: our data sources, how tools are verified, editorial standards, AI policy and corrections.",
   path: PATH,
 });
 

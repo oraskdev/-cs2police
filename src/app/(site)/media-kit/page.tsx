@@ -4,7 +4,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/media-kit";
 export const metadata = docMeta({
   title: "CS2Police Media Kit: Logo, Colours and Brand Rules",
-  description: "Download the CS2Police logo, wordmark and social templates, and see the brand colours, typography, naming rules and the independence statement to use when writing about us.",
+  description: "Download the CS2Police logo, wordmark and social templates, and see the brand colours, typography, naming rules and independence statement for coverage.",
   path: PATH,
 });
 

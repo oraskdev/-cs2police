@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { HttpError } from "@/lib/session";
 import { getSetting, invalidateSettings, SETTING_DEFAULTS } from "@/lib/settings";
-import { discardJob, redactSecrets, resetSetting, retryJob, runScheduleNow, SCHEDULE_MIN_SEC, SETTING_META, setJobsPaused, setToolOverride, updateSchedule, updateSetting, validateSetting, type Actor } from "@/lib/admin/ops";
+import { apiUsage, dbPing, dbStatus, jobAlerts, settingsView, discardJob, redactSecrets, resetSetting, retryJob, runScheduleNow, SCHEDULE_MIN_SEC, SETTING_META, setJobsPaused, setToolOverride, updateSchedule, updateSetting, validateSetting, type Actor } from "@/lib/admin/ops";
 
 const actor: Actor = { id: "t-ops-actor", role: "OWNER", log: (a) => audit({ ...a, actorId: "t-ops-actor", actorRole: "OWNER" }) };
 const TYPE = "t-ops.schedule";
@@ -140,5 +140,24 @@ describe("jobs", () => {
     expect(out.url).toBe("https://api.example.com/x?key=[redacted]&format=json");
     expect(out.auth).toBe("Bearer [redacted]");
     expect(out.hex).toBe("[redacted]");
+  });
+});
+
+describe("system and settings views", () => {
+  it("reads database status, usage, alerts and the settings view without exposing the webhook URL", async () => {
+    expect((await dbPing()).ok).toBe(true);
+    const s = await dbStatus();
+    expect(s.sizeBytes).toBeGreaterThan(0);
+    expect(s.lastMigration?.name).toMatch(/^\d{14}_/);
+    expect(s.tables.every((t) => typeof t.rows === "number")).toBe(true);
+    expect((await apiUsage(14)).days).toHaveLength(14);
+    const a = await jobAlerts();
+    expect(typeof a.dead).toBe("number");
+    await updateSetting("alerts.webhook_url", "https://discord.com/api/webhooks/123/anothersecrettoken", actor);
+    const view = await settingsView();
+    expect(view).toHaveLength(Object.keys(SETTING_DEFAULTS).length);
+    const hook = view.find((v) => v.key === "alerts.webhook_url")!;
+    expect(hook.isSet).toBe(true);
+    expect(JSON.stringify(view)).not.toContain("anothersecret");
   });
 });

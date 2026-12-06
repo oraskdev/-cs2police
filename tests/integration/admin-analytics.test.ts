@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "@/lib/db";
-import { breakdown, channels, funnel, parseRange, pctChange, realtimeVisitors, reportFunnel, summary, toolUsage, zonedMidnightUtc, type Opts, type Win } from "@/lib/admin/analytics";
+import { aiReferrals, breakdown, campaigns, checkoutFunnel, dailySeries, decayingPages, DIMENSIONS, errorsByKind, registrationsSeries, signupsByChannel, topSearches, type Dimension, channels, funnel, parseRange, pctChange, realtimeVisitors, reportFunnel, summary, toolUsage, zonedMidnightUtc, type Opts, type Win } from "@/lib/admin/analytics";
 
 // Synthetic data lives in a window far in the past so it never mixes with other suites' rows.
 const BASE = Date.UTC(2001, 2, 10, 12, 0, 0);
@@ -90,6 +90,32 @@ describe("admin analytics aggregation", () => {
     expect(f[2].fromPrev).toBe(0.5);
     const withStaff = await reportFunnel(WIN, { ...DEF, includeStaff: true });
     expect(withStaff.map((s) => s.count).slice(0, 3)).toEqual([3, 3, 1]);
+  });
+});
+
+describe("every dashboard query executes against the schema", () => {
+  it("runs all breakdowns, series and growth queries", async () => {
+    const r = parseRange({ from: "2001-03-10", to: "2001-03-10", tz: "Europe/Berlin" }, new Date("2001-03-12T00:00:00Z"));
+    for (const d of Object.keys(DIMENSIONS) as Dimension[]) {
+      const t = await breakdown(d, WIN, DEF, 1, 10);
+      expect(Array.isArray(t.rows), d).toBe(true);
+      expect(typeof t.total, d).toBe("number");
+    }
+    const utm = await breakdown("utm", WIN, DEF, 1, 10);
+    expect(utm.rows).toEqual([{ source: "newsletter", medium: "email", campaign: "launch", views: 1, visitors: 1 }]);
+    const days = await dailySeries(WIN, DEF, "2001-03-10", 1);
+    expect(days).toEqual([{ day: "2001-03-10", pageviews: 4, visitors: 2 }]);
+    expect((await dailySeries(r.cur, r, r.from, r.days))[0].pageviews).toBe(4); // 12:00 UTC is still the 10th in Berlin
+    expect(await registrationsSeries(WIN, DEF, "2001-03-10", 1)).toEqual([{ day: "2001-03-10", n: 0 }]);
+    expect(await errorsByKind(WIN)).toEqual([]);
+    expect(await topSearches(WIN, DEF)).toEqual([]);
+    expect(await topSearches(WIN, DEF, true)).toEqual([]);
+    expect(await aiReferrals(WIN, DEF)).toEqual([]);
+    expect(await decayingPages(r)).toEqual([]);
+    expect(await signupsByChannel(WIN)).toEqual([]);
+    expect((await checkoutFunnel(WIN)).map((s) => s.count)).toEqual([0, 0, 0]);
+    const c = await campaigns(WIN, DEF);
+    expect(c).toEqual([{ source: "newsletter", medium: "email", campaign: "launch", visitors: 1, signups: 0, orders: 0, signupRate: 0, orderRate: null }]);
   });
 });
 

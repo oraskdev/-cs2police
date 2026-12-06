@@ -40,7 +40,7 @@ export default function Page() {
           <ul>
             <li><strong>Reports are signals, not verdicts.</strong> Valve has said publicly, when describing its Trust and anti-cheat systems, that it combines many signals. It does not publish how reports are weighted, and it is reasonable to expect reports from throwaway accounts that never shared a match with the player to carry little weight.</li>
             <li><strong>Nobody can verify the outcome.</strong> Valve does not tell third parties whether a report was received, reviewed or acted on. Any “success rate” on a report-bot site is unverifiable by definition.</li>
-            <li><strong>Bans have their own timing.</strong> VAC bans are applied with a delay. If a cheater is banned days after a bot run, that is far more likely to be a detection than the reports.</li>
+            <li><strong>Bans have their own timing.</strong> Valve does not publish when or why a ban is applied. If a cheater is banned days after a bot run, nothing shows the reports caused it.</li>
             <li><strong>The public API cannot do it.</strong> Steam’s Web API has a cheat-reporting service, but it is restricted to the publisher of each game. A site with a normal API key has no legitimate programmatic way to report a player.</li>
           </ul>
 

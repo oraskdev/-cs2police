@@ -37,7 +37,9 @@ export function ContactForm() {
   const [done, setDone] = useState<string | null>(null);
   const [tickets, setTickets] = useState<Ticket[] | null>(null);
   const doneRef = useRef<HTMLDivElement>(null);
-  const refs = { subject: useRef<HTMLInputElement>(null), message: useRef<HTMLTextAreaElement>(null), email: useRef<HTMLInputElement>(null) };
+  const subjectRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const c = new URLSearchParams(window.location.search).get("category");
@@ -63,7 +65,7 @@ export function ContactForm() {
     else if (!em && !signedIn) errs.email = "Add an email address so we can reply, or sign in with Steam first.";
     setErrors(errs);
     const first = (["subject", "message", "email"] as const).find((k) => errs[k]);
-    if (first) { refs[first].current?.focus(); return; }
+    if (first) { (first === "subject" ? subjectRef : first === "message" ? messageRef : emailRef).current?.focus(); return; }
 
     setBusy(true);
     try {
@@ -101,18 +103,18 @@ export function ContactForm() {
             </div>
             <div>
               <label className="label" htmlFor="cf-sub">Subject</label>
-              <input ref={refs.subject} id="cf-sub" className="input" maxLength={150} value={subject} required aria-invalid={!!errors.subject} aria-describedby={errors.subject ? "cf-sub-e" : undefined} onChange={(e) => { setSubject(e.target.value); setErrors((x) => ({ ...x, subject: undefined })); }} />
+              <input ref={subjectRef} id="cf-sub" className="input" maxLength={150} value={subject} required aria-invalid={!!errors.subject} aria-describedby={errors.subject ? "cf-sub-e" : undefined} onChange={(e) => { setSubject(e.target.value); setErrors((x) => ({ ...x, subject: undefined })); }} />
               {errors.subject && <p id="cf-sub-e" role="alert" className="mt-1 text-sm text-danger">{errors.subject}</p>}
             </div>
             <div>
               <label className="label" htmlFor="cf-msg">Message</label>
-              <textarea ref={refs.message} id="cf-msg" className="textarea" rows={7} maxLength={5000} value={message} required aria-invalid={!!errors.message} aria-describedby={`cf-msg-h${errors.message ? " cf-msg-e" : ""}`} onChange={(e) => { setMessage(e.target.value); setErrors((x) => ({ ...x, message: undefined })); }} />
+              <textarea ref={messageRef} id="cf-msg" className="textarea" rows={7} maxLength={5000} value={message} required aria-invalid={!!errors.message} aria-describedby={`cf-msg-h${errors.message ? " cf-msg-e" : ""}`} onChange={(e) => { setMessage(e.target.value); setErrors((x) => ({ ...x, message: undefined })); }} />
               <p id="cf-msg-h" className="hint">{message.length}/5000. Never send your Steam password, Steam Guard codes or wallet seed phrase — we will never ask for them.</p>
               {errors.message && <p id="cf-msg-e" role="alert" className="mt-1 text-sm text-danger">{errors.message}</p>}
             </div>
             <div>
               <label className="label" htmlFor="cf-em">Email address {signedIn ? "(optional)" : "(needed for a reply)"}</label>
-              <input ref={refs.email} id="cf-em" type="email" inputMode="email" autoComplete="email" className="input sm:max-w-md" maxLength={200} value={email} aria-invalid={!!errors.email} aria-describedby={`cf-em-h${errors.email ? " cf-em-e" : ""}`} onChange={(e) => { setEmail(e.target.value); setErrors((x) => ({ ...x, email: undefined })); }} />
+              <input ref={emailRef} id="cf-em" type="email" inputMode="email" autoComplete="email" className="input sm:max-w-md" maxLength={200} value={email} aria-invalid={!!errors.email} aria-describedby={`cf-em-h${errors.email ? " cf-em-e" : ""}`} onChange={(e) => { setEmail(e.target.value); setErrors((x) => ({ ...x, email: undefined })); }} />
               <p id="cf-em-h" className="hint">Used only to reply to this request.</p>
               {errors.email && <p id="cf-em-e" role="alert" className="mt-1 text-sm text-danger">{errors.email}</p>}
             </div>

@@ -5,7 +5,7 @@ import { DocPage, docMeta } from "../privacy/doc";
 const PATH = "/security";
 export const metadata = docMeta({
   title: "Security: Report a Vulnerability to CS2Police",
-  description: "Responsible disclosure for CS2Police.com: how to report a security issue, what is in scope, what we ask of researchers and what you can expect from us in return.",
+  description: "Responsible disclosure for CS2Police.com: how to report a security issue, what is in scope, what we ask of researchers and what to expect from us.",
   path: PATH,
 });
 

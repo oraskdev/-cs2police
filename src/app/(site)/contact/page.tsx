@@ -6,7 +6,7 @@ import { ContactForm } from "./ContactForm";
 const PATH = "/contact";
 export const metadata = docMeta({
   title: "Contact CS2Police Support and Account Appeals",
-  description: "Contact CS2Police for help with your account, an account appeal, a payment or refund, a privacy request, a correction or a press enquiry. You get a reference number.",
+  description: "Contact CS2Police for account help, an account appeal, a payment or refund, a privacy request, a correction or a press enquiry. You get a reference number.",
   path: PATH,
 });
 

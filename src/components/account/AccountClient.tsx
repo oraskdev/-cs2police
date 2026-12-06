@@ -170,6 +170,8 @@ export function DeleteAccount({ phrase }: { phrase: string }) {
       <div ref={doneRef} tabIndex={-1} role="status" className="rounded-xl border border-line-2 p-4 outline-none">
         <p className="font-semibold text-silver">Your account has been deleted.</p>
         <p className="mt-1 text-sm text-mute">Your private data was removed and you have been signed out on every device.</p>
+        {/* A full page load on purpose: it clears every piece of signed-in client state. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="btn btn-ghost mt-3" href="/">Go to the homepage</a>
       </div>
     );

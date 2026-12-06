@@ -1,5 +1,6 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { track } from "./client-ui";
 import { ToolCard } from "./ToolCard";
 import type { ToolCategory } from "@/tools/types";
 
@@ -13,6 +14,13 @@ export function ToolDirectory({ tools, categories }: { tools: T[]; categories: {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return tools.filter((t) => (cat === "all" || t.category === cat) && words.every((w) => `${t.name} ${t.blurb} ${t.keywords.join(" ")}`.toLowerCase().includes(w)));
   }, [q, cat, tools]);
+  // Search analytics (query text + result count only) so no-result searches show up in the admin.
+  useEffect(() => {
+    const term = q.trim().toLowerCase().slice(0, 60);
+    if (term.length < 3) return;
+    const id = window.setTimeout(() => track("search", undefined, { q: term, results: filtered.length }), 1500);
+    return () => window.clearTimeout(id);
+  }, [q, filtered.length]);
   return (
     <div className="mt-8">
       <div className="panel flex flex-col gap-3 p-4 md:flex-row md:items-center">

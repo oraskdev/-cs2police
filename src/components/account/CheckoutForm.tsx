@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 const NAMES: Record<string, string> = {
@@ -7,6 +8,7 @@ const NAMES: Record<string, string> = {
 };
 
 export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string; priceUsd: string; currencies: { currency: string; available: boolean }[] }) {
+  const router = useRouter();
   const [currency, setCurrency] = useState<string>("");
   const [accept, setAccept] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -26,7 +28,7 @@ export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string;
       if (!r.ok || !j.invoiceUrl || !j.order) throw new Error(j.error ?? "The invoice could not be created. You have not been charged.");
       // Only ever leave for the payment provider's own hosted invoice page.
       const u = new URL(j.invoiceUrl);
-      if (u.protocol !== "https:" || !/^(sandbox\.)?nowpayments\.io$/.test(u.hostname)) { window.location.assign(`/checkout/${j.order}`); return; }
+      if (u.protocol !== "https:" || !/^(sandbox\.)?nowpayments\.io$/.test(u.hostname)) { router.push(`/checkout/${j.order}`); return; }
       window.location.assign(u.toString());
     } catch (e2) {
       setBusy(false);

@@ -6,7 +6,7 @@ import { DocPage, docMeta } from "./doc";
 const PATH = "/privacy";
 export const metadata = docMeta({
   title: "Privacy Notice: What CS2Police Collects and Why",
-  description: "Plain-English privacy notice for CS2Police: the Steam data we receive, encrypted private cases, cookieless analytics, processors, retention, export and deletion.",
+  description: "Plain-English privacy notice for CS2Police: Steam data we receive, encrypted private cases, cookieless analytics, processors, retention, export, deletion.",
   path: PATH,
 });
 export const revalidate = 3600;
