@@ -7,6 +7,10 @@
 //   2. The extension popup sends a reason for the profile already open in the tab.
 (function () {
   "use strict";
+  // The popup may inject this file into a tab that already has it; run it once per page.
+  if (window.__cs2pHelperLoaded) return;
+  window.__cs2pHelperLoaded = true;
+  var VERSION = (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest) ? chrome.runtime.getManifest().version : "dev";
 
   // Reason -> the label used in the report text, and the words used to find Steam's matching reason option.
   // "steps": phrases to look for in each step of Steam's report wizard, best match first. Steam's profile report
@@ -40,6 +44,16 @@
     return lines.join("\n");
   }
 
+  // Click a Steam element. Steam links written as href="javascript:…" are blocked when an extension clicks them,
+  // so those are pressed from inside the page by background.js (never the Submit button).
+  function press(e) {
+    var a = e.closest ? e.closest('a[href^="javascript:"]') : null;
+    if (a && typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) {
+      a.setAttribute("data-cs2p-press", "1");
+      try { chrome.runtime.sendMessage({ cs2pPress: true }); return; } catch (x) { a.removeAttribute("data-cs2p-press"); }
+    }
+    e.click();
+  }
   function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
   function txt(e) { return (e.textContent || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function visible(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
@@ -73,7 +87,7 @@
         var path = ev.composedPath();
         if (path.indexOf(host) === -1) return;
         ev.stopImmediatePropagation();
-        if (type === "click") { if (path.indexOf(copyBtn) !== -1) doCopy(); else if (path.indexOf(closeBtn) !== -1) doClose(); }
+        if (type === "click") { if (path.indexOf(copyBtn) !== -1) doCopy(); else if (path.indexOf(closeBtn) !== -1) doClose(); else if (path.indexOf(diagBtn) !== -1) doDiag(); }
       }, true);
     });
     var css = el("style");
@@ -84,9 +98,10 @@
       "ol{margin:0 0 10px;padding-left:18px;color:#A3B3CC}li.ok{color:#7ee2a8}li.miss{color:#fbbf24}" +
       "textarea{width:100%;box-sizing:border-box;height:88px;background:#142238;color:#E6EDF7;border:1px solid #33507D;border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,monospace;resize:vertical}" +
       ".row{display:flex;gap:8px;margin-top:8px}button{flex:1;min-height:36px;border:0;border-radius:8px;background:#428DFF;color:#06101F;font-weight:700;cursor:pointer}" +
-      "button.ghost{background:#142238;color:#E6EDF7;border:1px solid #33507D}small{display:block;margin-top:8px;color:#8496B3}";
+      "button.ghost{background:#142238;color:#E6EDF7;border:1px solid #33507D}small{display:block;margin-top:8px;color:#8496B3}h2 small.ver{display:inline;margin:0;font-weight:400;font-size:11px}" +
+      "button.link{flex:none;min-height:0;margin-top:8px;padding:0;background:none;border:0;color:#8496B3;font-weight:400;font-size:12px;text-decoration:underline;cursor:pointer}";
     var box = el("div", null, "box");
-    var h = el("h2"); h.appendChild(document.createTextNode("CS2")); h.appendChild(el("b", "POLICE")); h.appendChild(document.createTextNode(" report helper"));
+    var h = el("h2"); h.appendChild(document.createTextNode("CS2")); h.appendChild(el("b", "POLICE")); h.appendChild(document.createTextNode(" report helper ")); h.appendChild(el("small", "v" + VERSION, "ver"));
     var lead = el("p", "Filling in Steam's report form for suspected " + reason.report + ". Check it, then press Steam's own Submit button.");
     var cta = el("div", "", "cta");
     var steps = el("ol");
@@ -99,11 +114,29 @@
     var copyBtn = el("button", "Copy text");
     var closeBtn = el("button", "Close", "ghost");
     row.appendChild(copyBtn); row.appendChild(closeBtn);
+    var diagBtn = el("button", "Not working? Copy details for CS2Police support", "link");
     var note = el("small", "Nothing is sent by CS2Police. The report is yours and is submitted only when you press Submit in Steam.");
-    box.appendChild(h); box.appendChild(lead); box.appendChild(cta); box.appendChild(steps); box.appendChild(ta); box.appendChild(row); box.appendChild(note);
+    box.appendChild(h); box.appendChild(lead); box.appendChild(cta); box.appendChild(steps); box.appendChild(ta); box.appendChild(row); box.appendChild(note); box.appendChild(diagBtn);
     root.appendChild(css); root.appendChild(box);
     function doCopy() {
       navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy text"; }, 1800); }, function () { ta.focus(); ta.select(); });
+    }
+    // What the helper saw: its own step log and the visible report dialog's markup (scripts, styles and
+    // images removed). Copied only when the user presses the button, so they can paste it to support.
+    var log = [];
+    function note2(m) { log.push(Math.round((Date.now() - started) / 100) / 10 + "s " + m); if (log.length > 60) log.shift(); }
+    var started = Date.now();
+    function doDiag() {
+      var dlg = null, all = document.querySelectorAll(".report_profile_ctn, .newmodal");
+      for (var i = 0; i < all.length && !dlg; i++) if (visible(all[i])) dlg = all[i];
+      var html = "(no visible report dialog)";
+      if (dlg) {
+        var c = dlg.cloneNode(true);
+        [].forEach.call(c.querySelectorAll("script, style, img, svg"), function (n) { n.remove(); });
+        html = c.outerHTML.replace(/\s+/g, " ").slice(0, 20000);
+      }
+      var out = ["CS2Police helper v" + VERSION, "url: " + location.origin + location.pathname, "reason: " + reasonKey, "state: " + JSON.stringify(done), "log:", log.join("\n"), "dialog:", html].join("\n");
+      navigator.clipboard.writeText(out).then(function () { diagBtn.textContent = "Copied. Paste it to CS2Police support."; }, function () { ta.value = out; ta.focus(); ta.select(); diagBtn.textContent = "Select-all and copy the box above."; });
     }
     function doClose() { stop(); host.remove(); if (activeHost === host) activeHost = null; }
     function mark(li, ok, m) { li.className = ok ? "ok" : "miss"; li.textContent = (ok ? "✓ " : "• ") + m; }
@@ -118,14 +151,14 @@
 
     function openForm() {
       if (done.open) return;
-      var already = document.querySelector(".report_profile_ctn");
-      if (already && visible(already)) { done.open = true; mark(sOpen, true, "Steam's report form is open"); return; }
+      var already = [].slice.call(document.querySelectorAll(".report_profile_ctn")).filter(visible)[0];
+      if (already) { done.open = true; mark(sOpen, true, "Steam's report form is open"); return; }
       var items = document.querySelectorAll("a, button, [role=button], [role=menuitem], .popup_menu_item");
       for (var i = 0; i < items.length; i++) {
         var e = items[i], t = txt(e);
         if (inHelper(e) || !t || t.length > 40) continue;
         if (/^report (this )?(player|profile|user)$/.test(t) || t === "report violation") {
-          done.open = true; e.click(); mark(sOpen, true, "Opened Steam's report form"); return;
+          done.open = true; note2("clicked menu item: " + t); press(e); mark(sOpen, true, "Opened Steam's report form"); return;
         }
       }
     }
@@ -150,12 +183,12 @@
           if (txt(choices[c]).indexOf(reason.steps[w]) !== -1) {
             stepsClicked[key] = true; waitingOnUser = false; say("");
             mark(sReason, true, "Chose “" + (choices[c].textContent || "").replace(/\s+/g, " ").trim().slice(0, 70) + "”");
-            choices[c].click();
+            note2("step choice: " + txt(choices[c]).slice(0, 60)); press(choices[c]);
             return;
           }
         }
       }
-      if (!waitingOnUser) { waitingOnUser = true; mark(sReason, false, "Pick the closest choice in Steam's form; the helper carries on from there."); say("→ Choose the matching option in Steam's form."); }
+      if (!waitingOnUser) { note2("no match in step: " + key.slice(0, 200)); waitingOnUser = true; mark(sReason, false, "Pick the closest choice in Steam's form; the helper carries on from there."); say("→ Choose the matching option in Steam's form."); }
     }
 
     // Final step: the Report button reveals the text box and the game list; Steam's Submit is left to the user.
@@ -166,7 +199,7 @@
       if (!btn && !field) return false;
       done.reason = true; waitingOnUser = false;
       if (btn && box && !visible(box)) {
-        if (!reportOpened && !/btn_disabled/.test(btn.className)) { reportOpened = true; btn.click(); } // ShowReportProfile() toggles: press once only
+        if (!reportOpened && !/btn_disabled/.test(btn.className)) { reportOpened = true; note2("pressed Report button"); press(btn); } // ShowReportProfile() toggles: press once only
         return true;
       }
       if (!done.text && field && visible(field)) { setValue(field, text); done.text = true; mark(sText, true, "Filled in the report text"); }
@@ -175,7 +208,7 @@
         if (!games.length) done.game = true;
         for (var g = 0; g < games.length; g++) {
           if (String(games[g].getAttribute("data-appid")) === "730" || /counter-strike/.test(txt(games[g]))) {
-            if (!/\bselected\b/.test(games[g].className)) games[g].click();
+            if (!/\bselected\b/.test(games[g].className)) press(games[g]);
             done.game = true; break;
           }
         }
@@ -221,8 +254,9 @@
     }
 
     function fill() {
-      var ctn = document.querySelector(".report_profile_ctn");
-      if (ctn && visible(ctn)) { if (!finalStep(ctn)) walkSteps(ctn); return; }
+      var ctns = document.querySelectorAll(".report_profile_ctn"), ctn = null;
+      for (var k = ctns.length - 1; k >= 0 && !ctn; k--) if (visible(ctns[k])) ctn = ctns[k];
+      if (ctn) { if (!finalStep(ctn)) walkSteps(ctn); return; }
       var ds = dialogs();
       for (var d = 0; d < ds.length; d++) if (!inHelper(ds[d]) && visible(ds[d])) genericFill(ds[d]);
     }

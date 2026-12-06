@@ -21,7 +21,7 @@ const PAGE = `<!doctype html><html><body>
 </div></div>
 <script>
   window.__steps = [];
-  const FINAL = '<div class="action_btn_ctn" id="report_button" onclick="ShowReportProfile()">Report this player</div>' +
+  const FINAL = '<a class="action_btn_ctn" id="report_button" href="javascript:ShowReportProfile()">Report this player</a>' +
     '<div class="report_txt_ctn" style="display:none"><textarea id="report_txt_input"></textarea>' +
     '<div class="report_game_ctn"><div class="game_playtime_suggestion" data-appid="570" onclick="sel(this)">Dota 2</div>' +
     '<div class="game_playtime_suggestion" data-appid="730" onclick="sel(this)">Counter-Strike 2</div></div>' +
