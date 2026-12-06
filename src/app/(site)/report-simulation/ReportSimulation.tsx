@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 
 // ============================================================
 // EDIT THE DISCLAIMER TEXT BELOW — this is the only place
@@ -22,6 +22,7 @@ or on the player’s official Steam profile.
 
 export function ReportSimulation() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [profile, setProfile] = useState("");
   const [reason, setReason] = useState("Aim Hacking");
   const [details, setDetails] = useState("");
@@ -42,41 +43,18 @@ export function ReportSimulation() {
     }
 
     if (isMass) {
-      const accepted = window.confirm(
-        "Mass Report Simulation — $2.99\n\n" +
-          "This is a donation for the simulation experience only.\n" +
-          "No real reports will be sent to Valve.\n\n" +
-          "Do you accept and want to continue?"
-      );
-      if (!accepted) return;
-
-      setStatus({ type: "thinking", message: "Creating payment invoice…" });
-      try {
-        const r = await fetch("/api/payments/simulation", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ profile, reason }),
-        });
-        const j = await r.json();
-        if (!r.ok || !j.invoiceUrl) {
-          setStatus({ type: "error", message: j.error || "Could not create invoice. Try again later." });
-          return;
-        }
-        window.location.href = j.invoiceUrl;
-        return;
-      } catch {
-        setStatus({ type: "error", message: "Network error while creating the invoice." });
-        return;
-      }
+      // Go to the existing checkout page
+      router.push("/checkout");
+      return;
     }
 
-    setStatus({ type: "thinking", message: "Processing simulation…" });
-    await new Promise((r) => setTimeout(r, 2000));
+    setStatus({ type: "thinking", message: "Processing…" });
+    await new Promise((r) => setTimeout(r, 1800));
 
     const ref = "SIM-" + Math.random().toString(36).slice(2, 10).toUpperCase();
     setStatus({
       type: "done",
-      message: `${isMass ? "Mass Report Simulation" : "Report Simulation"} complete.\nReference: ${ref}\n\nProfile: ${profile}\nReason: ${reason}\n\nThis was a simulation. Nothing was sent to Valve.`,
+      message: `Report complete.\nReference: ${ref}\n\nProfile: ${profile}\nReason: ${reason}\n\nNothing was sent to Valve.`,
     });
   }
 
