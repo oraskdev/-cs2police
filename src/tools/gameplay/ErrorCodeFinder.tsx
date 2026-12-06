@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CopyButton } from "@/components/client-ui";
 import { ERRORS, ERRORS_VERIFIED_ON, ERROR_CATEGORIES, SRC, type ErrorCategory } from "./errors.data";
@@ -44,7 +45,7 @@ export default function ErrorCodeFinder() {
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>Restart the game, then restart Steam completely.</li>
             <li>Verify the integrity of the game files (<SourceLink {...SRC.verify} />).</li>
-            <li>Check whether Steam or the Counter-Strike services are having problems on our <a className="text-blue-2 underline underline-offset-2" href="/status">status page</a>.</li>
+            <li>Check whether Steam or the Counter-Strike services are having problems on our <Link className="text-blue-2 underline underline-offset-2" href="/status">status page</Link>.</li>
             <li>Contact Steam Support with the exact wording (<SourceLink {...SRC.help} />).</li>
           </ol>
         </div>
@@ -77,7 +78,7 @@ export default function ErrorCodeFinder() {
         ))}
       </ul>
 
-      <p className="hint mt-4">Several fixes start with checking Valve’s services: see the <a className="text-blue-2 underline underline-offset-2" href="/status">CS2 and Steam status page</a>.</p>
+      <p className="hint mt-4">Several fixes start with checking Valve’s services: see the <Link className="text-blue-2 underline underline-offset-2" href="/status">CS2 and Steam status page</Link>.</p>
       <Verified date={ERRORS_VERIFIED_ON}>
         Message wording copied from the <SourceLink {...SRC.loc} />. We do not list numeric Steam error codes because we could not confirm them against an official source. Steps never ask you to edit the registry or to disable anti-cheat or security software.
       </Verified>

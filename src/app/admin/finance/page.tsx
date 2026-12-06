@@ -26,7 +26,7 @@ export default async function FinancePage({ searchParams }: { searchParams: SP }
     safe(() => revenueReport(range)),
     safe(() => conversionFunnel(range)),
     providerStatus(),
-    safe(() => db.apiUsage.findUnique({ where: { day_provider: { day: today, provider: "nowpayments" } } })),
+    safe(async () => (await db.apiUsage.findUnique({ where: { day_provider: { day: today, provider: "nowpayments" } } })) ?? { calls: 0, errors: 0 }),
     safe(() => getSetting("flag.premium_checkout")),
     safe(() => getSetting("price.enhanced_report_cents")),
     safe(() => db.order.findMany({ where: needsReconciliationWhere(), orderBy: { updatedAt: "desc" }, take: 8 })),
@@ -117,7 +117,7 @@ export default async function FinancePage({ searchParams }: { searchParams: SP }
             <div className="flex flex-wrap justify-between gap-2"><dt className="text-dim">API calls today (UTC)</dt><dd className="mono">{usage === null ? <span className="text-mute">Unavailable</span> : usage.calls}</dd></div>
             <div className="flex flex-wrap justify-between gap-2"><dt className="text-dim">Failed calls today (UTC)</dt><dd className={`mono ${usage && usage.errors > 0 ? "text-danger" : ""}`}>{usage === null ? <span className="text-mute">Unavailable</span> : usage.errors}</dd></div>
           </dl>
-          <p className="hint">{usage === null ? "No usage counter exists for today yet (it is created by the first call), or it could not be read." : "Counters include this page’s own status check."} Secret values are never displayed; only whether they are set.</p>
+          <p className="hint">{usage === null ? "The usage counter could not be read." : "Counters include this page’s own status check, which may not be counted yet."} Secret values are never displayed; only whether they are set.</p>
         </Card>
 
         <Card title="Premium checkout" actions={can(user.role, "settings.read") ? <Link className="btn btn-ghost btn-sm" href="/admin/settings">All settings</Link> : undefined}>

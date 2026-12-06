@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   MAX_REVIEWS, REVIEWS_KEY, REVIEW_CATEGORIES, SUGGESTIONS, categoryAverages, chartPoints, emptyRatings, outcome, overall, parseReviews, record, serializeReviews,
@@ -157,7 +158,7 @@ export default function GameplayReview() {
               <p className="mt-1 text-lg font-semibold text-silver">{weakest.label} <span className="mono text-base text-mute">{weakest.average.toFixed(2)} / 5</span></p>
               {weakest.tiedWith.length > 0 && <p className="text-sm text-mute">Tied with {weakest.tiedWith.map((id) => REVIEW_CATEGORIES.find((c) => c.id === id)!.label.toLowerCase()).join(", ")}.</p>}
               <p className="mt-2 text-sm text-mute">{SUGGESTIONS[weakest.id].text}</p>
-              <p className="mt-3 flex flex-wrap gap-2">{SUGGESTIONS[weakest.id].links.map((l) => <a key={l.slug} className="btn btn-ghost btn-sm" href={`/${l.slug}`}>{l.label}</a>)}</p>
+              <p className="mt-3 flex flex-wrap gap-2">{SUGGESTIONS[weakest.id].links.map((l) => <Link key={l.slug} className="btn btn-ghost btn-sm" href={`/${l.slug}`}>{l.label}</Link>)}</p>
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_14rem] sm:items-end">

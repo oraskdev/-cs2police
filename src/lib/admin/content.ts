@@ -375,3 +375,8 @@ export async function auditContent(): Promise<SeoIssue[]> {
   for (const [, v] of dupes(items, (c) => `${c.locale}|${c.description}`)) if (v[0].description.trim()) issues.push({ severity: "error", kind: "Duplicate description", where: v.map((c) => publicPath(c)).join(", "), detail: `Same meta description on ${v.length} published items.` });
   return issues;
 }
+
+/** Builds the acting principal for library calls from an authenticated admin route. */
+export function actorOf(auth: { user: { id: string; role: string } }, log: Actor["log"]): Actor {
+  return { id: auth.user.id, role: auth.user.role, log };
+}
