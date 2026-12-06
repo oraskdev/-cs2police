@@ -3,16 +3,37 @@ import { readFileSync } from "node:fs";
 import { steamReportUrl } from "../../src/tools/steam/reportText";
 
 const SCRIPT = readFileSync("extension/steam.js", "utf8");
-// A stand-in for a signed-in Steam profile page: a "Report Player" menu item that opens a dialog with reasons,
-// a textarea and a Submit button that records whether anything pressed it.
+// A stand-in for a signed-in Steam profile, built like Steam's real report dialog (Dec 2026): "Report Player" opens
+// a wizard whose choices are div.action_btn_ctn; each loads the next step (here after a short delay, like Steam's
+// AjaxGetReportProfileStep). The final step has a Report button that reveals the text box and the game list.
+// Submit records whether anything pressed it.
 const PAGE = `<!doctype html><html><body>
 <a class="popup_menu_item" href="javascript:void(0)" onclick="document.getElementById('dlg').style.display='block'">Report Player</a>
-<div id="dlg" class="newmodal" style="display:none">
-  <label><input type="radio" name="r" value="1"> They are abusive or harassing</label>
-  <label><input type="radio" name="r" value="2"> They are cheating in a game</label>
-  <textarea id="desc"></textarea>
-  <button id="submit" onclick="window.__submitted=true">Submit Report</button>
-</div></body></html>`;
+<div id="dlg" class="newmodal" style="display:none"><div class="report_profile_ctn">
+  <div class="report_profile_current_step">
+    <div id="step_header">Please tell us why you're reporting this person</div>
+    <div id="step_content">
+      <div class="action_btn_ctn" onclick="step(15)">They have an inappropriate avatar picture</div>
+      <div class="action_btn_ctn" onclick="step(4)">They are spamming, annoying or harassing me</div>
+      <div class="action_btn_ctn" onclick="step(12)">They are cheating in a game</div>
+    </div>
+  </div>
+</div></div>
+<script>
+  window.__steps = [];
+  const FINAL = '<div class="action_btn_ctn" id="report_button" onclick="ShowReportProfile()">Report this player</div>' +
+    '<div class="report_txt_ctn" style="display:none"><textarea id="report_txt_input"></textarea>' +
+    '<div class="report_game_ctn"><div class="game_playtime_suggestion" data-appid="570" onclick="sel(this)">Dota 2</div>' +
+    '<div class="game_playtime_suggestion" data-appid="730" onclick="sel(this)">Counter-Strike 2</div></div>' +
+    '<button id="btn_submit_report" onclick="window.__submitted=true">Submit Report</button></div>';
+  const STEPS = {
+    12: ['Which game?', '<div class="action_btn_ctn" onclick="step(99)">Dota 2</div><div class="action_btn_ctn" onclick="step(13)">Counter-Strike 2</div>'],
+    13: ['Report', FINAL], 4: ['Report', FINAL]
+  };
+  function step(n) { window.__steps.push(n); setTimeout(() => { document.getElementById('step_header').textContent = STEPS[n][0]; document.getElementById('step_content').innerHTML = STEPS[n][1]; }, 150); }
+  function ShowReportProfile() { const b = document.querySelector('.report_txt_ctn'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
+  function sel(el) { document.querySelectorAll('.game_playtime_suggestion').forEach((g) => g.classList.remove('selected')); el.classList.add('selected'); }
+</script></body></html>`;
 
 test.describe("browser extension report helper", () => {
   test("opens the form, picks the reason and fills the text, but never submits", async ({ page }) => {
@@ -21,12 +42,13 @@ test.describe("browser extension report helper", () => {
     await page.goto(steamReportUrl("76561198000100001", "aim_hacking", text));
     await page.addScriptTag({ content: SCRIPT });
     await expect(page.locator("#dlg")).toBeVisible();
-    await expect(page.locator("#desc")).toHaveValue(text);
-    await expect(page.locator('input[value="2"]')).toBeChecked();
+    await expect(page.locator("#report_txt_input")).toHaveValue(text);
+    expect(await page.evaluate(() => (window as unknown as { __steps: number[] }).__steps)).toEqual([12, 13]);
+    await expect(page.locator('.game_playtime_suggestion[data-appid="730"]')).toHaveClass(/selected/);
     await expect(page.locator("#cs2police-report-helper")).toBeAttached();
     expect(page.url()).not.toContain("cs2p=");
     // Steam's own Submit button is highlighted for the user to press — but the extension never presses it.
-    await expect(page.locator("#submit")).toHaveCSS("outline-style", "solid");
+    await expect(page.locator("#btn_submit_report")).toHaveCSS("outline-style", "solid");
     await page.waitForTimeout(1200);
     expect(await page.evaluate(() => (window as unknown as { __submitted?: boolean }).__submitted)).toBeUndefined();
   });

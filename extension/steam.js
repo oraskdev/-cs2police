@@ -9,12 +9,15 @@
   "use strict";
 
   // Reason -> the label used in the report text, and the words used to find Steam's matching reason option.
+  // "steps": phrases to look for in each step of Steam's report wizard, best match first. Steam's profile report
+  // has no griefing choice, so griefing goes under harassment (in-match griefing is best reported in the game).
+  var CHEAT_STEPS = ["cheating in a game", "counter-strike 2", "counter-strike", "cs2", "cheat", "hack"];
   var REASONS = {
-    aim_hacking: { report: "aim hacking", words: ["cheat", "hack"] },
-    wall_hacking: { report: "wall hacking", words: ["cheat", "hack"] },
-    other_hacking: { report: "other cheat software", words: ["cheat", "hack"] },
-    griefing: { report: "griefing", words: ["grief", "abusive", "harass", "behav"] },
-    abusive_comms: { report: "abusive communications or profile", words: ["abusive", "harass", "inappropriate", "offensive", "behav"] }
+    aim_hacking: { report: "aim hacking", steps: CHEAT_STEPS.concat(["aim"]) },
+    wall_hacking: { report: "wall hacking", steps: CHEAT_STEPS.concat(["wall", "esp"]) },
+    other_hacking: { report: "other cheat software", steps: CHEAT_STEPS },
+    griefing: { report: "griefing", steps: ["spamming, annoying or harassing", "harass", "grief", "counter-strike 2", "counter-strike", "annoying"] },
+    abusive_comms: { report: "abusive communications or profile", steps: ["spamming, annoying or harassing", "harass", "offensive", "abusive", "counter-strike 2", "counter-strike"] }
   };
 
   function clean(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim(); }
@@ -105,13 +108,18 @@
     function doClose() { stop(); host.remove(); if (activeHost === host) activeHost = null; }
     function mark(li, ok, m) { li.className = ok ? "ok" : "miss"; li.textContent = (ok ? "✓ " : "• ") + m; }
 
-    var done = { open: false, reason: false, text: false, pointed: false };
-    var observer = null, timer = null, deadline = Date.now() + 20000, highlighted = null;
+    var done = { open: false, reason: false, text: false, game: false, pointed: false };
+    // Steam's wizard waits for the user if a step has no matching choice, so allow time for that.
+    var observer = null, timer = null, deadline = Date.now() + 180000;
+    var stepsClicked = {}, reportOpened = false, waitingOnUser = false;
     function stop() { if (observer) observer.disconnect(); if (timer) clearInterval(timer); }
     function inHelper(e) { return host.contains(e); }
+    function say(m) { cta.textContent = m; cta.style.display = m ? "block" : "none"; }
 
     function openForm() {
       if (done.open) return;
+      var already = document.querySelector(".report_profile_ctn");
+      if (already && visible(already)) { done.open = true; mark(sOpen, true, "Steam's report form is open"); return; }
       var items = document.querySelectorAll("a, button, [role=button], [role=menuitem], .popup_menu_item");
       for (var i = 0; i < items.length; i++) {
         var e = items[i], t = txt(e);
@@ -128,47 +136,95 @@
       field.dispatchEvent(new Event("input", { bubbles: true }));
       field.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    function pointAtSubmit(dlg) {
-      if (done.pointed) return;
-      var btns = dlg.querySelectorAll("button, [role=button], .btn_green_steamui, input[type=submit], a.btn_green_white_innerfade");
-      for (var i = 0; i < btns.length; i++) {
-        var b = btns[i], t = txt(b);
-        if (inHelper(b) || !visible(b)) continue;
-        if (/^submit/.test(t) || t === "submit report" || (t === "report" && dlg.querySelector("textarea"))) {
-          highlighted = b;
-          try { b.style.outline = "3px solid #428DFF"; b.style.outlineOffset = "2px"; b.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
-          cta.textContent = "→ Last step: press Steam's Submit button (outlined in blue).";
-          cta.style.display = "block";
-          done.pointed = true;
-          return;
+    function outline(b) { try { b.style.outline = "3px solid #428DFF"; b.style.outlineOffset = "2px"; b.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+
+    // One step of Steam's wizard: the choices are div.action_btn_ctn, and each one loads the next step.
+    function walkSteps(ctn) {
+      var header = ctn.querySelector("#step_header");
+      var choices = [].slice.call(ctn.querySelectorAll("#step_content .action_btn_ctn")).filter(visible);
+      if (!choices.length) return;
+      var key = (header ? txt(header) : "") + "|" + choices.map(txt).join("|");
+      if (stepsClicked[key]) return; // already answered; Steam is loading the next step
+      for (var w = 0; w < reason.steps.length; w++) {
+        for (var c = 0; c < choices.length; c++) {
+          if (txt(choices[c]).indexOf(reason.steps[w]) !== -1) {
+            stepsClicked[key] = true; waitingOnUser = false; say("");
+            mark(sReason, true, "Chose “" + (choices[c].textContent || "").replace(/\s+/g, " ").trim().slice(0, 70) + "”");
+            choices[c].click();
+            return;
+          }
         }
       }
+      if (!waitingOnUser) { waitingOnUser = true; mark(sReason, false, "Pick the closest choice in Steam's form; the helper carries on from there."); say("→ Choose the matching option in Steam's form."); }
     }
-    function fill() {
-      var ds = dialogs();
-      for (var d = 0; d < ds.length; d++) {
-        var dlg = ds[d];
-        if (inHelper(dlg) || !visible(dlg)) continue;
-        if (!done.reason) {
-          var opts = dlg.querySelectorAll("label, [role=radio], [role=option], [role=button], button, option, a");
-          for (var o = 0; o < opts.length && !done.reason; o++) {
-            var t = txt(opts[o]);
-            if (!t || t.length > 80 || /submit|cancel|close|^ok$|send/.test(t)) continue;
-            for (var w = 0; w < reason.words.length; w++) {
-              if (t.indexOf(reason.words[w]) !== -1) {
-                if (opts[o].tagName === "OPTION") { opts[o].selected = true; opts[o].parentElement.dispatchEvent(new Event("change", { bubbles: true })); }
-                else opts[o].click();
-                done.reason = true; mark(sReason, true, "Selected a matching reason — please check it"); break;
-              }
+
+    // Final step: the Report button reveals the text box and the game list; Steam's Submit is left to the user.
+    function finalStep(ctn) {
+      var btn = ctn.querySelector("#report_button");
+      var box = ctn.querySelector(".report_txt_ctn");
+      var field = ctn.querySelector("#report_txt_input");
+      if (!btn && !field) return false;
+      done.reason = true; waitingOnUser = false;
+      if (btn && box && !visible(box)) {
+        if (!reportOpened && !/btn_disabled/.test(btn.className)) { reportOpened = true; btn.click(); } // ShowReportProfile() toggles: press once only
+        return true;
+      }
+      if (!done.text && field && visible(field)) { setValue(field, text); done.text = true; mark(sText, true, "Filled in the report text"); }
+      if (!done.game) {
+        var games = ctn.querySelectorAll(".game_playtime_suggestion");
+        if (!games.length) done.game = true;
+        for (var g = 0; g < games.length; g++) {
+          if (String(games[g].getAttribute("data-appid")) === "730" || /counter-strike/.test(txt(games[g]))) {
+            if (!/\bselected\b/.test(games[g].className)) games[g].click();
+            done.game = true; break;
+          }
+        }
+      }
+      if (done.text && !done.pointed) {
+        var submit = ctn.querySelector("#btn_submit_report");
+        if (submit && visible(submit)) {
+          outline(submit); done.pointed = true;
+          var gameMissing = ctn.querySelectorAll(".game_playtime_suggestion").length && !ctn.querySelector(".game_playtime_suggestion.selected");
+          say(gameMissing ? "→ Select Counter-Strike 2 in the game list, then press Steam's Submit (outlined in blue)." : "→ Last step: press Steam's Submit button (outlined in blue).");
+        }
+      }
+      return true;
+    }
+
+    // Other report dialogs (if Steam changes its page): the old best-effort matching.
+    function genericFill(dlg) {
+      if (!done.reason) {
+        var opts = dlg.querySelectorAll("label, [role=radio], [role=option], button, option");
+        for (var o = 0; o < opts.length && !done.reason; o++) {
+          var t = txt(opts[o]);
+          if (!t || t.length > 80 || /submit|cancel|close|back|^ok$|send/.test(t)) continue;
+          for (var w = 0; w < reason.steps.length; w++) {
+            if (t.indexOf(reason.steps[w]) !== -1) {
+              if (opts[o].tagName === "OPTION") { opts[o].selected = true; opts[o].parentElement.dispatchEvent(new Event("change", { bubbles: true })); }
+              else opts[o].click();
+              done.reason = true; mark(sReason, true, "Selected a matching reason — please check it"); break;
             }
           }
         }
-        if (!done.text) {
-          var field = dlg.querySelector("textarea");
-          if (field && visible(field)) { setValue(field, text); done.text = true; mark(sText, true, "Filled in the report text"); }
-        }
-        if (done.text) pointAtSubmit(dlg);
       }
+      if (!done.text) {
+        var field = dlg.querySelector("textarea");
+        if (field && visible(field)) { setValue(field, text); done.text = true; mark(sText, true, "Filled in the report text"); }
+      }
+      if (done.text && !done.pointed) {
+        var btns = dlg.querySelectorAll("button, [role=button], .btn_green_steamui, input[type=submit]");
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i], bt = txt(b);
+          if (!inHelper(b) && visible(b) && /^submit/.test(bt)) { outline(b); done.pointed = true; say("→ Last step: press Steam's Submit button (outlined in blue)."); break; }
+        }
+      }
+    }
+
+    function fill() {
+      var ctn = document.querySelector(".report_profile_ctn");
+      if (ctn && visible(ctn)) { if (!finalStep(ctn)) walkSteps(ctn); return; }
+      var ds = dialogs();
+      for (var d = 0; d < ds.length; d++) if (!inHelper(ds[d]) && visible(ds[d])) genericFill(ds[d]);
     }
     function tick() {
       openForm();
