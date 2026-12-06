@@ -278,6 +278,8 @@ export async function assignRole(actor: Actor, id: string, role: Role, reason: s
   assertCan(actor, "roles.assign");
   const why = reasonOf(reason);
   if (!ROLES.includes(role)) throw new HttpError(400, "Unknown role.", "validation");
+  // There is exactly one way to become owner: the OWNER_STEAM_ID bootstrap at sign-in. It is never assignable.
+  if (role === "OWNER") throw new HttpError(403, "The owner role cannot be assigned. It is set only through the OWNER_STEAM_ID configuration.", "owner_not_assignable");
   const u = await load(id);
   if (u.id === actor.id) throw new HttpError(403, "You cannot change your own role.", "self");
   assertActOn(actor, u);

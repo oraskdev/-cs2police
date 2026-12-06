@@ -21,6 +21,8 @@ const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api)(\/|$)/;
 type Redirects = Record<string, { to: string | null; status: number }>;
 let cache: { at: number; map: Redirects } | null = null;
 
+const MAINTENANCE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CS2Police is briefly offline for maintenance</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B111B;color:#E6EDF7;font:16px/1.6 system-ui,sans-serif}main{max-width:32rem;padding:2rem}h1{font-size:1.6rem;margin:0 0 .5rem}p{color:#A3B3CC;margin:0}</style></head><body><main><h1>Back shortly</h1><p>CS2Police is offline for maintenance. Nothing is lost \u2014 please try again in a few minutes.</p></main></body></html>`;
+
 async function redirects(origin: string): Promise<Redirects> {
   if (cache && Date.now() - cache.at < 60_000) return cache.map;
   try {
@@ -53,6 +55,10 @@ export async function proxy(req: NextRequest) {
     if (clean.length > 1 && clean.endsWith("/")) clean = clean.replace(/\/+$/, "");
     const base = canonical || url.origin;
     const map = await redirects(`http://127.0.0.1:${process.env.PORT ?? 3000}`);
+    // Maintenance mode (owner switch): public pages answer 503 with Retry-After; sign-in and admin stay reachable.
+    if (map["/__maintenance"] && !/^\/(admin|signin)(\/|$)/.test(clean)) {
+      return new NextResponse(MAINTENANCE_HTML, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Retry-After": "600", "X-Robots-Tag": "noindex", "Cache-Control": "no-store" } });
+    }
     const hit = map[clean];
     if (hit) {
       if (hit.status === 410 || !hit.to) return new NextResponse("Gone", { status: 410, headers: { "X-Robots-Tag": "noindex" } });

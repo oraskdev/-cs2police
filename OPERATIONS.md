@@ -403,17 +403,12 @@ in each category.
 
 `INDEXNOW_KEY` enables the hourly `seo.indexnow` job, which submits the URLs of published, indexable content
 changed since the last run to `api.indexnow.org`, declaring the key location as
-`https://cs2police.com/<key>.txt`. Without the variable the job skips.
+`https://cs2police.com/indexnow-key.txt`. That route (`src/app/indexnow-key.txt/route.ts`) serves the configured
+key and returns 404 when the variable is unset. Without the variable the job skips.
 
 To rotate: generate a new random key (8–128 hexadecimal characters), update `INDEXNOW_KEY` on the web service and
-redeploy.
-
-One thing to verify before relying on it: IndexNow validates the key by fetching `/<key>.txt` from the site, and
-no route or static file serving that path was found in this repository. Check that
-`https://cs2police.com/<key>.txt` returns the key; if it does not, submissions will be rejected, which shows up as
-`provider` errors for `indexnow` and failed `seo.indexnow` jobs.
-
----
+redeploy, then confirm `https://cs2police.com/indexnow-key.txt` returns the new key. Rejected submissions show up
+as `provider` errors for `indexnow` and failed `seo.indexnow` jobs.
 
 ## Routine checks
 

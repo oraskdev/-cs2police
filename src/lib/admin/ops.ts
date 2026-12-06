@@ -57,7 +57,7 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "flag.maintenance": flagMeta("Maintenance mode", "On: the public site shows a maintenance notice. This is the emergency stop for the whole site."),
   "flag.jobs_paused": flagMeta("Pause all background jobs", "On: the worker claims no jobs and enqueues no schedules (heartbeat continues). Also available on Jobs & workers."),
   "flag.analytics": flagMeta("First-party analytics collection", "Off: page views and events are not recorded at all. No cookies are used either way.", "analytics"),
-  "price.enhanced_report_cents": intMeta("commerce", "Enhanced report price", "Charged per enhanced report. Applies to new orders only.", 50, 100_000, "US cents"),
+  "price.enhanced_report_cents": intMeta("commerce", "Enhanced report price", "Charged per enhanced report. Applies to new orders only.", 100, 5000, "US cents"),
   "payments.currencies": { group: "commerce", label: "Accepted pay currencies", help: "Lowercase provider ticker codes, one per line. At least one.", editor: "list", schema: z.array(z.string().regex(/^[a-z0-9]{2,12}$/, "codes are 2–12 lowercase letters/digits")).min(1, "at least one currency").max(40).refine((a) => new Set(a).size === a.length, "duplicate codes") },
   "premium.monitoring_days": intMeta("commerce", "Enhanced monitoring length", "Days of monitoring granted by an enhanced report.", 1, 730, "days"),
   "limit.cases_per_day": intMeta("abuse", "Cases per user per day", "Maximum prepared cases per account per day.", 1, 200),
@@ -102,6 +102,11 @@ export function maskSetting(key: string, value: unknown): unknown {
 
 export async function updateSetting(keyRaw: string, valueRaw: unknown, actor: Actor, reason?: string): Promise<{ key: SettingKey; value: unknown; changed: boolean }> {
   const { key, value } = validateSetting(keyRaw, valueRaw);
+  // Live payments can only be switched on with a stated reason and a configured payment provider, whichever screen is used.
+  if (key === "flag.premium_checkout" && value === true) {
+    if (!reason || reason.trim().length < 5) throw new HttpError(400, "A reason of at least 5 characters is required to enable live payments.", "reason_required");
+    if (!process.env.NOWPAYMENTS_API_KEY || !process.env.NOWPAYMENTS_IPN_SECRET) throw new HttpError(409, "Checkout cannot be enabled until the NOWPayments API key and IPN secret are configured.", "provider_not_configured");
+  }
   const before = (await getAllSettings())[key];
   if (JSON.stringify(before) === JSON.stringify(value)) return { key, value, changed: false };
   await db.setting.upsert({ where: { key }, create: { key, value: value as Prisma.InputJsonValue, updatedBy: actor.id }, update: { value: value as Prisma.InputJsonValue, updatedBy: actor.id } });

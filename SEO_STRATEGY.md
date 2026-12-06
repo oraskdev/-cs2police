@@ -303,12 +303,12 @@ Builders in `src/lib/seo.ts`: `BreadcrumbList`, `FAQPage`, `Organization`, `WebS
 
 ### 3.3 robots.txt — `src/app/robots.ts`
 
-- `User-agent: *` allows `/` and disallows `/admin`, `/dashboard`, `/cases`, `/checkout`, `/lookup/`, `/signin`, `/api/`, `/embed/`, `/og`.
+- `User-agent: *` allows `/` and disallows `/admin`, `/dashboard`, `/cases`, `/checkout`, `/lookup/`, `/signin`, `/api/`, `/embed/`. `/og` stays crawlable because it serves every page's social preview image.
 - A second group names AI crawlers explicitly with the same rules, so the policy is visible and easy to change. Eleven user agents are named; the list is the second rule in `src/app/robots.ts`.
 - `Sitemap:` points at `/sitemap.xml`; a `Host:` line is included.
 - Privacy does not rely on robots.txt: private routes are also noindex and require sign-in.
 
-**To check after launch:** `/og` is disallowed for all user agents, and every page's `og:image` and Twitter image point at `/og?title=…`. Social scrapers that obey robots.txt may not fetch the preview image. Test a URL in the X, Facebook and LinkedIn card debuggers; if previews are blank, allow `/og` in `robots.ts`.
+**Checked:** `/og` is crawlable; every page's `og:image` points at `/og?title=…`.
 
 ### 3.4 Sitemaps — `src/app/sitemap.xml/route.ts`, `src/app/sitemaps/[name]/route.ts`, `src/lib/sitemap.ts`
 
@@ -373,14 +373,14 @@ Last recorded run (`docs/seo-crawl-report.json`, local origin, 2026-12-06): 266 
 ### 3.11 Other mechanisms found in code
 
 - **Admin SEO screen** (`/admin/seo`): content and tool audits with thresholds from `SEO_RULES` (description 110–165 characters, thin tool copy under 250 words, thin content under 300 words, fewer than 3 inbound links), a sitemap inventory, top on-site searches, decaying pages and AI referrals. It states that Search Console and Bing performance data are unavailable because no API is connected.
-- **IndexNow**: a worker job `seo.indexnow` submits changed database content URLs when `INDEXNOW_KEY` is set. No route or static file that serves the `<key>.txt` verification file was found, so treat IndexNow as **built but not operational** until the key file is hosted.
+- **IndexNow**: a worker job `seo.indexnow` submits changed database content URLs when `INDEXNOW_KEY` is set. The key file is served at `/indexnow-key.txt` and `INDEXNOW_KEY` is set in production, so IndexNow is **operational** for published news and CMS content.
 - **404 tracking**: a not-found beacon endpoint exists (`/api/t/nf`).
 
 ### 3.12 Known gaps found while verifying
 
-1. A tool disabled through the admin `tools.overrides` setting is removed from the sitemap and renders the unavailable state, but its page metadata is still built from the static `status` field, so it stays `index, follow`. Only tools with `status: "unavailable"` in code get noindex. If a tool is disabled for long, set noindex in `generateMetadata` from the override as well.
-2. `/og` disallowed in robots.txt (3.3).
-3. IndexNow key file not served (3.11).
+1. Fixed: a tool disabled through the admin `tools.overrides` setting is now noindex as well as removed from the sitemap.
+2. Fixed: `/og` is no longer disallowed in robots.txt, so social scrapers can fetch preview images.
+3. Fixed: the IndexNow key file is served at `/indexnow-key.txt`.
 4. `/pro-settings` is linked from the footer on every page while being noindex. This is acceptable, but it spends internal links on a page that cannot rank until verified entries exist.
 
 ---
@@ -452,8 +452,8 @@ Status was checked in code. "Built but off" means the code exists and a flag or 
 | Embeddable calculators at `/embed/<slug>` | **Built** | Seven tools: eDPI, cm/360, DPI converter, sensitivity converter, frame time, float, SteamID converter. Each embed carries a visible attribution link with UTM tags; embeds are noindex and frameable. `/embed` documents the iframe snippet. | Offer to CS2 blogs, team sites, coaching sites and wikis. |
 | Media kit | **Built** | `/media-kit` with logo, wordmark and social template files under `public/brand/`. | Link it in every outreach email. |
 | Browser extension | **Built, not published** | `extension/` (Manifest V3, `activeTab` only, opens the profile check for the current Steam tab). Store listing needs the owner's developer accounts. | Submit to the Chrome Web Store and Firefox Add-ons. |
-| Discord bot | **Built but off** | Slash commands `/steamcheck`, `/report`, `/edpi`, `/tools`; replies are ephemeral. Disabled until `flag.discord` is on and the public key is set. The command-registration script named in the code comment (`scripts/register-discord.ts`) is **not in the repository**. | Create the app, register commands, set credentials, enable the flag. |
-| Telegram bot | **Built but off** | Opt-in `/start` / `/stop` subscription to update posts. Disabled until `flag.telegram` is on and a token is set. | Same as above. |
+| Discord bot | **Built, configured** | Slash commands `/steamcheck`, `/report`, `/edpi`, `/tools`; replies are ephemeral. Active when `DISCORD_PUBLIC_KEY` is set (`flag.discord` is the kill switch). Registered with `scripts/register-discord.ts`. See `BUILD_STATUS.md` for the live status. | Share the install link. |
+| Telegram bot | **Built, configured** | Opt-in `/start` / `/stop` subscription to update posts. Active when `TELEGRAM_BOT_TOKEN` is set (`flag.telegram` is the kill switch). | Share t.me/CS2PoliceBot. |
 | RSS feed | **Built** | `/news/rss.xml`. Empty until news is published. | Submit to feed directories once there are items. |
 | PWA | **Built** | Web manifest with shortcuts, service worker with offline fallback, install start URL tagged `utm_source=pwa`. | None. |
 | Share links | **Built** | Share button on tools adds `utm_source=share`. | None. |

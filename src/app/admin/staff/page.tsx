@@ -28,7 +28,7 @@ export default async function StaffPage() {
           confirm="Give an existing account a staff role. Their current sessions are ended so the new role applies at next sign-in."
           fields={[
             { name: "steamId", label: "SteamID64 (17 digits)", required: true, placeholder: "7656119…" },
-            { name: "role", label: "Staff role", type: "select", options: STAFF_ROLES, required: true },
+            { name: "role", label: "Staff role", type: "select", options: STAFF_ROLES.filter((r) => r !== "OWNER"), required: true },
           ]}
         />
       </Card>
@@ -56,7 +56,7 @@ export default async function StaffPage() {
                             <ActionButton
                               label="Change role" url={`/api/admin/staff/${s.id}/role`} reason small
                               confirm={`Current role: ${s.role}. Choose USER to remove staff access. All of this person's sessions are ended.`}
-                              fields={[{ name: "role", label: "New role", type: "select", options: ROLES.filter((r) => r !== s.role), required: true }]}
+                              fields={[{ name: "role", label: "New role", type: "select", options: ROLES.filter((r) => r !== s.role && r !== "OWNER"), required: true }]}
                               disabled={self || lastOwner} disabledReason={self ? "You cannot change your own role." : "The last OWNER cannot be demoted."}
                             />
                             <ActionButton

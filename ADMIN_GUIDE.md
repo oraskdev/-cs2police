@@ -218,8 +218,8 @@ Shows the staff list with role and second-factor state, and recent privileged ac
 | Change role / demote to user | Same rules; sessions end | `user.role_assign` |
 | Reset 2FA | Clears the second factor and ends sessions. Never on yourself | `staff.2fa_reset` |
 
-Note that the role list on this page includes `OWNER`: an owner can make another account an owner. Do this only on
-purpose.
+The `OWNER` role is not in the role list and the API refuses it: the only way to become owner is the
+`OWNER_STEAM_ID` configuration at sign-in.
 
 ### Support inbox (`/admin/support`, `/admin/support/[id]`)
 
@@ -488,7 +488,7 @@ Only the owner can change settings. Each change needs a fresh authenticator code
 | `flag.discord` | `false` | Off: the Discord interactions endpoint answers 404 even if credentials are set |
 | `flag.telegram` | `false` | Off: the Telegram webhook answers 404 even if a token is set |
 | `flag.signups` | `true` | Off: new accounts cannot be created; existing users can still sign in. The owner bootstrap is exempt |
-| `flag.maintenance` | `false` | Labelled "maintenance mode". **At the time of writing no public page reads this flag**: turning it on is shown on the admin overview but does not change the public site. Do not rely on it as an emergency stop; use the specific flags above |
+| `flag.maintenance` | `false` | Maintenance mode. When on, every public page answers HTTP 503 with a short "back shortly" page and `Retry-After`; `/admin`, `/signin` and the API stay reachable so staff can turn it off. Takes effect within about a minute (the proxy caches the switch for 60 seconds) |
 | `flag.jobs_paused` | `false` | On: the worker claims no jobs and enqueues no schedules; the heartbeat continues. Also on the Jobs page |
 | `flag.analytics` | `true` | Off: first-party page views and events are not recorded. It does not control the Google tag or Clarity, which are set by environment variables |
 
@@ -496,7 +496,7 @@ Only the owner can change settings. Each change needs a fresh authenticator code
 
 | Key | Default | Meaning |
 |---|---|---|
-| `price.enhanced_report_cents` | `299` | Price of an Enhanced Report in US cents, for new orders only. Settings accepts 50–100000; the Finance page accepts 100–5000 |
+| `price.enhanced_report_cents` | `299` | Price of an Enhanced Report in US cents, for new orders only. Both the Settings and Finance pages accept 100–5000 |
 | `payments.currencies` | `btc, eth, ltc, usdtbsc, usdcbsc, usdtmatic, trx, sol, xrp, ton, doge` | Pay currencies offered at checkout (provider ticker codes, lowercase). At least one |
 | `premium.monitoring_days` | `90` | Days of monitoring granted with an Enhanced Report or a staff grant (1–730) |
 

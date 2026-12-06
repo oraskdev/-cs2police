@@ -145,7 +145,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
             <ActionButton
               label="Assign role" url={api("role")} reason small tone="danger"
               confirm={`Current role: ${u.role}. Changing a role ends all of this account's sessions. The last OWNER can never be demoted.`}
-              fields={[{ name: "role", label: "New role", type: "select", options: ROLES.filter((r) => r !== u.role), required: true }]}
+              fields={[{ name: "role", label: "New role", type: "select", options: ROLES.filter((r) => r !== u.role && r !== "OWNER"), required: true }]}
               disabled={!P.roles || isSelf || deleted}
               disabledReason={!P.roles ? "Only an OWNER can assign roles." : isSelf ? "You cannot change your own role." : "The account is deleted."}
             />
