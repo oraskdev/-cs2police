@@ -11,19 +11,18 @@ export const steamTools: ToolMeta[] = [
   {
     slug: "report-cs2-player",
     name: "CS2 Report Assistant",
-    title: "Report a CS2 Player: Prepare a Proper Cheater Report",
-    description: "Prepare a clear, complete CS2 cheater report in a minute: verify the Steam profile, note the match details, then submit it yourself through Steam or in-game.",
+    title: "Report a CS2 Player on Steam: Free, Fast, Done Right",
+    description: "Report a CS2 cheater in under a minute. Paste the Steam profile, pick the reason, and we copy a clear report and open Steam so you only press Submit. Free.",
     h1: "Report a CS2 player the right way",
     category: "steam",
-    blurb: "Verify the profile, organise the details, then submit through Steam yourself.",
+    blurb: "Paste a profile, pick a reason, and finish the report on Steam in two clicks.",
     keywords: ["report cs2 player", "report cs2 cheater", "how to report in cs2", "cs2 report assistant", "report steam profile"],
-    summary: "Paste the player’s Steam profile link or SteamID. We confirm it is the right account using public Steam data, help you write down what happened, and give you a private case file with the exact steps to submit the report yourself in CS2 or on Steam. We never submit reports for you and we cannot promise any outcome.",
+    summary: "Paste the player’s Steam profile link or SteamID and pick what you are reporting. Sign in with Steam for free, press Report on Steam, and we copy a clear report, save a private case for you and open the player’s official Steam profile, where you press Submit. Steam only accepts reports from your own account, so we never submit for you and we cannot promise any outcome.",
     howTo: [
-      "Paste the Steam profile URL, custom URL or SteamID64 of the player and select Find player.",
-      "Check the avatar and name so you are certain it is the right account.",
-      "Choose the reason that matches CS2’s own report categories and, if you can, add the map, date and round numbers.",
-      "Select Prepare case. Signed-in users get a saved private case; without an account the case stays in your browser only.",
-      "Follow the on-screen steps to submit the report yourself in-game or from the player’s Steam profile, then mark the case as submitted for your own records.",
+      "Paste the player’s Steam profile link or SteamID64 and select Find player.",
+      "Check the avatar and name, then choose the reason.",
+      "Sign in with Steam (free) and select Report on Steam. Your report text is copied and the player’s Steam profile opens.",
+      "On Steam choose More → Report Player, paste, and press Submit.",
     ],
     sections: [
       { heading: "What this tool does — and what it does not", body: [

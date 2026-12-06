@@ -98,6 +98,18 @@ test.describe("report flow and account isolation", () => {
     await expect(page.locator("main")).not.toContainText(/is a cheater|confirmed cheater|will be banned/i);
   });
 
+  test("a Steam-style profile path opens the report flow; reporting needs a Steam sign-in", async ({ page, request }) => {
+    const r = await request.get(`/profiles/${TARGET}`, { maxRedirects: 0 });
+    expect(r.status()).toBe(302);
+    expect(r.headers()["location"]).toContain(`/report-cs2-player?id=${TARGET}`);
+    expect((await request.get("/id/some_vanity-1", { maxRedirects: 0 })).headers()["location"]).toContain("id=https%3A%2F%2Fsteamcommunity.com%2Fid%2Fsome_vanity-1");
+    expect((await request.get("/profiles/123", { maxRedirects: 0 })).status()).toBe(404);
+    await page.goto(`/profiles/${TARGET}`);
+    await page.getByText("Aim hacking").first().click({ timeout: 20_000 });
+    await expect(page.getByRole("button", { name: "Report on Steam" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Sign in with Steam to report" })).toHaveAttribute("href", new RegExp(`next=.*${TARGET}.*aim_hacking`));
+  });
+
   test("signed-in user prepares a private case; another user cannot read it (IDOR) and CSRF is blocked", async ({ browser, playwright, baseURL }) => {
     const a = await browser.newContext({ baseURL });
     await login(a.request, ALICE);
@@ -106,9 +118,15 @@ test.describe("report flow and account isolation", () => {
     await page.locator("#ra-in").fill(TARGET);
     await page.getByRole("button", { name: "Find player" }).click();
     await page.getByText("Wall hacking").first().click({ timeout: 20_000 });
+    await page.getByText("Add match details").click();
     await page.locator("#ra-ev").fill("Synthetic E2E note: round 9, tick 41200.");
-    await page.getByText(/I understand CS2Police does not submit reports/).click();
-    await page.getByRole("button", { name: /Prepare and save private case/ }).click();
+    // The Steam tab is intercepted so the test never loads steamcommunity.com.
+    await a.route(/steamcommunity\.com/, (r) => r.fulfill({ status: 200, body: "stub" }));
+    const popup = page.waitForEvent("popup");
+    await page.getByRole("button", { name: "Report on Steam" }).click();
+    expect((await popup).url()).toContain(`steamcommunity.com/profiles/${TARGET}`);
+    await expect(page.locator("#ra-text")).toHaveValue(/suspected wall hacking[\s\S]*round 9, tick 41200/);
+    await expect(page.getByText("Not submitted yet")).toBeVisible();
     await expect(page.getByText(/CSP-[A-Z0-9]{10}/).first()).toBeVisible({ timeout: 20_000 });
     const pid = /CSP-[A-Z0-9]{10}/.exec(await page.locator("main").innerText())![0];
 

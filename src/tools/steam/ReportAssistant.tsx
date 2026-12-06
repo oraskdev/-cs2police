@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { ProfileResult } from "@/lib/steam/api";
 import { track } from "@/components/client-ui";
-import { SteamSignIn, useMe } from "@/components/HeaderClient";
+import { useMe } from "@/components/HeaderClient";
+import { buildReportText, steamAppUrl, steamProfileUrl } from "./reportText";
 import { Notice } from "@/components/ui";
 import { ProfileCard } from "./ProfileCard";
 import { SubmitSteps } from "./SubmitSteps";
@@ -17,16 +18,9 @@ export const REASONS: [string, string, string][] = [
   ["abusive_comms", "Abusive communications or profile", "Abusive voice, text, name or avatar."],
 ];
 
-type Draft = { id: string; steamId: string; name: string | null; reason: string; matchContext: string; evidence: string; createdAt: string };
-
-function localId() {
-  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const b = crypto.getRandomValues(new Uint8Array(8));
-  return "LOCAL-" + Array.from(b, (x) => a[x % a.length]).join("");
-}
+type Done = { steamId: string; name: string | null; reason: string; text: string; caseId: string | null; copied: boolean; opened: boolean };
 
 export default function ReportAssistant() {
-  const router = useRouter();
   const me = useMe();
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,12 +29,12 @@ export default function ReportAssistant() {
   const [reason, setReason] = useState("");
   const [ctx, setCtx] = useState("");
   const [evidence, setEvidence] = useState("");
-  const [confirm, setConfirm] = useState(false);
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [done, setDone] = useState<Done | null>(null);
+  const [recopied, setRecopied] = useState(false);
 
   async function find(v: string) {
     if (!v.trim() || busy) return;
-    setBusy(true); setError(null); setProfile(null); setDraft(null);
+    setBusy(true); setError(null); setProfile(null); setDone(null);
     const r = await doLookup(v.trim(), true);
     setBusy(false);
     if (!r.ok) return setError(r.error);
@@ -51,58 +45,63 @@ export default function ReportAssistant() {
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const id = q.get("id") ?? q.get("q");
+    const r = q.get("reason");
+    if (r && REASONS.some((x) => x[0] === r)) setReason(r);
     if (id) { setInput(id); void find(id); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function prepare() {
-    if (!profile?.summary || !reason || !confirm || busy) return;
+  /**
+   * One press: copy the report text, open the player's official Steam profile, save the private case.
+   * The copy and the new tab happen first, inside the click itself, so browsers do not block them.
+   * Nothing is sent to Steam by us: the user presses Submit in Steam.
+   */
+  async function report() {
+    if (!profile?.summary || !reason || busy || !me?.user) return;
     setError(null);
-    if (me?.user) {
-      setBusy(true);
-      try {
-        const res = await fetch("/api/cases", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ targetSteamId: profile.steamId, reason, matchContext: ctx || undefined, evidence: evidence || undefined }) });
-        const j = await res.json();
-        setBusy(false);
-        if (!res.ok) return setError(j.error ?? "Could not prepare the case.");
-        track("case_prepared", "report-cs2-player", { saved: true });
-        router.push(`/cases/${j.case.publicId}${j.deduplicated ? "?existing=1" : ""}`);
-      } catch { setBusy(false); setError("Network error — the case was not saved. Please try again."); }
-      return;
-    }
-    const d: Draft = { id: localId(), steamId: profile.steamId, name: profile.summary.personaName, reason, matchContext: ctx, evidence, createdAt: new Date().toISOString() };
-    try { localStorage.setItem("cs2p:draft-case", JSON.stringify(d)); } catch {}
-    setDraft(d);
-    track("case_prepared", "report-cs2-player", { saved: false });
+    const steamId = profile.steamId, name = profile.summary.personaName;
+    const text = buildReportText({ steamId, name, reason, matchContext: ctx, evidence });
+    let copied = false;
+    const copy = navigator.clipboard?.writeText(text).then(() => { copied = true; }).catch(() => {});
+    const opened = !!window.open(steamProfileUrl(steamId), "_blank", "noopener");
+    setBusy(true);
+    let caseId: string | null = null;
+    try {
+      const res = await fetch("/api/cases", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ targetSteamId: steamId, reason, matchContext: ctx || undefined, evidence: evidence || undefined }) });
+      const j = await res.json();
+      if (res.ok) caseId = j.case.publicId; else setError(j.error ?? "The case could not be saved, but your report text is ready below.");
+    } catch { setError("Network error: the case was not saved, but your report text is ready below."); }
+    await copy;
+    setBusy(false);
+    setDone({ steamId, name, reason, text, caseId, copied, opened });
+    track("report_handoff", "report-cs2-player", { saved: !!caseId, copied, opened });
   }
 
-  const step = draft ? 3 : profile?.summary ? 2 : 1;
+  async function recopy() {
+    if (!done) return;
+    try { await navigator.clipboard.writeText(done.text); setRecopied(true); setTimeout(() => setRecopied(false), 2000); } catch {}
+  }
+
+  const signInHref = profile ? `/api/auth/steam/login?next=${encodeURIComponent(`/report-cs2-player?id=${profile.steamId}${reason ? `&reason=${reason}` : ""}`)}` : "/api/auth/steam/login?next=%2Freport-cs2-player";
+  const reasonLabel = (r: string) => REASONS.find((x) => x[0] === r)?.[1] ?? r;
   return (
     <div>
-      <ol className="mb-5 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wider" aria-label="Progress">
-        {["Find player", "Describe what happened", "Submit it yourself in Steam"].map((s, i) => (
-          <li key={s} aria-current={step === i + 1 ? "step" : undefined} className={`flex items-center gap-2 rounded-full border px-3 py-1.5 ${step === i + 1 ? "border-blue bg-[rgba(66,141,255,.14)] text-silver" : step > i + 1 ? "border-line-2 text-mute" : "border-line text-dim"}`}>
-            <span className="mono">{i + 1}</span>{s}
-          </li>
-        ))}
-      </ol>
-
       <form onSubmit={(e) => { e.preventDefault(); void find(input); }} noValidate>
-        <label htmlFor="ra-in" className="label">Steam profile URL, custom URL or SteamID64 of the player</label>
+        <label htmlFor="ra-in" className="label">Steam profile link or SteamID64 of the player</label>
         <div className="flex flex-col gap-2 sm:flex-row">
           <input id="ra-in" className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} aria-describedby="ra-msg" aria-invalid={!!error && !profile} />
           <button className="btn btn-primary" type="submit" disabled={busy || !input.trim()}>{busy && !profile ? "Finding…" : "Find player"}</button>
         </div>
-        <p id="ra-msg" className={`mt-2 text-sm ${error ? "text-danger" : "text-dim"}`} role={error ? "alert" : undefined}>{error ?? "Only steamcommunity.com links are accepted. We read public data; nothing is sent to Steam on your behalf."}</p>
+        <p id="ra-msg" className={`mt-2 text-sm ${error ? "text-danger" : "text-dim"}`} role={error ? "alert" : undefined}>{error ?? "Only steamcommunity.com links are accepted."}</p>
       </form>
 
-      {profile && !draft && (
+      {profile && !done && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           <ProfileCard p={profile} showActions={false} />
           {profile.summary && (
-            <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); void prepare(); }}>
+            <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); void report(); }}>
               <fieldset>
-                <legend className="label">What are you reporting? (matches CS2’s own categories)</legend>
+                <legend className="label">What are you reporting?</legend>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {REASONS.map(([v, l, d]) => (
                     <label key={v} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border p-3 ${reason === v ? "border-blue bg-[rgba(66,141,255,.1)]" : "border-line hover:border-line-2"}`}>
@@ -112,51 +111,62 @@ export default function ReportAssistant() {
                   ))}
                 </div>
               </fieldset>
-              <div>
-                <label htmlFor="ra-ctx" className="label">Match context <span className="font-normal text-dim">(optional)</span></label>
-                <input id="ra-ctx" className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} maxLength={600} placeholder="e.g. Premier, Mirage, 5 Dec 2026 ~21:30 CET, rounds 4, 9 and 13" />
-              </div>
-              <div>
-                <label htmlFor="ra-ev" className="label">Your notes / evidence references <span className="font-normal text-dim">(optional)</span></label>
-                <textarea id="ra-ev" className="textarea" rows={4} value={evidence} onChange={(e) => setEvidence(e.target.value)} maxLength={4000} placeholder="What you saw, demo round and tick numbers, clip names. Describe behaviour — avoid insults or personal details." />
-                <p className="hint">Private to you. Saved notes are encrypted and automatically removed after the retention period. File uploads are not offered.</p>
-              </div>
-              <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-[#cdd8ea]">
-                <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-0.5" />
-                <span>I understand CS2Police does not submit reports, cannot verify my report with Valve and cannot promise any outcome. I will not use this to harass anyone.</span>
-              </label>
+              <details className="rounded-xl border border-line p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-blue-2">Add match details <span className="font-normal text-dim">(optional, makes the report more useful)</span></summary>
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <label htmlFor="ra-ctx" className="label">Match</label>
+                    <input id="ra-ctx" className="input" value={ctx} onChange={(e) => setCtx(e.target.value)} maxLength={600} placeholder="e.g. Premier, Mirage, 5 Dec 2026 ~21:30 CET, rounds 4, 9 and 13" />
+                  </div>
+                  <div>
+                    <label htmlFor="ra-ev" className="label">What you saw</label>
+                    <textarea id="ra-ev" className="textarea" rows={3} value={evidence} onChange={(e) => setEvidence(e.target.value)} maxLength={4000} placeholder="Behaviour, demo round and tick numbers, clip names. No insults or personal details." />
+                    <p className="hint">Private to you, stored encrypted, removed automatically after the retention period.</p>
+                  </div>
+                </div>
+              </details>
               <div className="flex flex-wrap items-center gap-3">
-                <button type="submit" className="btn btn-primary" disabled={!reason || !confirm || busy}>{busy ? "Preparing…" : me?.user ? "Prepare and save private case" : "Prepare case"}</button>
-                {me && !me.user && <span className="text-sm text-dim">Not signed in: the case stays in this browser only.</span>}
+                {me?.user
+                  ? <button type="submit" className="btn btn-primary" disabled={!reason || busy}>{busy ? "Opening Steam…" : "Report on Steam"}</button>
+                  : <a className="btn btn-primary" href={signInHref} rel="nofollow">Sign in with Steam to report</a>}
+                <span className="text-sm text-dim">{me?.user ? "Copies your report and opens this player on Steam. You press Submit there." : "Free. We only receive your public SteamID, never your password."}</span>
               </div>
+              <p className="text-xs text-dim">Report honestly and only what you saw. CS2Police cannot submit reports for you and cannot promise any outcome; Valve decides.</p>
             </form>
           )}
         </div>
       )}
 
-      {draft && (
+      {done && (
         <div className="mt-6 space-y-5 border-t border-line pt-6" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="eyebrow">Case prepared · not saved to an account</p>
-              <p className="display mono mt-1 text-2xl font-bold">{draft.id}</p>
+              <p className="eyebrow">Ready to submit{done.caseId ? " · case saved" : ""}</p>
+              <p className="display mt-1 text-2xl font-bold">{done.name ?? "Player"} · {reasonLabel(done.reason)}</p>
+              {done.caseId && <p className="mono mt-1 text-sm text-mute">{done.caseId}</p>}
             </div>
-            <span className="badge badge-blue">Status: prepared</span>
+            <span className="badge badge-blue">Not submitted yet</span>
           </div>
-          <dl className="grid gap-3 text-sm sm:grid-cols-2">
-            <div><dt className="text-dim">Player</dt><dd className="break-words text-silver">{draft.name} · <span className="mono">{draft.steamId}</span></dd></div>
-            <div><dt className="text-dim">Prepared</dt><dd className="text-silver">{new Date(draft.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</dd></div>
-            <div><dt className="text-dim">Reason you selected</dt><dd className="text-silver">{REASONS.find((r) => r[0] === draft.reason)?.[1]}</dd></div>
-            {draft.matchContext && <div><dt className="text-dim">Match context</dt><dd className="break-words text-silver">{draft.matchContext}</dd></div>}
-            {draft.evidence && <div className="sm:col-span-2"><dt className="text-dim">Your notes</dt><dd className="whitespace-pre-wrap break-words text-silver">{draft.evidence}</dd></div>}
-          </dl>
-          <Notice title="Now submit the report yourself">Nothing has been sent to Valve. Use one of the official routes below from your own Steam account.</Notice>
-          <SubmitSteps steamId={draft.steamId} />
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-4">
-            <p className="min-w-0 flex-1 text-sm text-mute">Sign in with Steam to keep this case, track its status and optionally watch for public ban changes. We only receive your public SteamID — never your password.</p>
-            <SteamSignIn className="btn btn-primary" />
-            <button type="button" className="btn btn-ghost" onClick={() => { setDraft(null); setProfile(null); setInput(""); setReason(""); setCtx(""); setEvidence(""); setConfirm(false); try { localStorage.removeItem("cs2p:draft-case"); } catch {} }}>Start another</button>
+          <Notice title={done.opened ? "Steam opened in a new tab. Finish there:" : "Open the player on Steam and finish there:"}>
+            <ol className="mt-1 list-decimal space-y-1 pl-5 marker:text-blue-2">
+              <li>On the profile, select <strong>…</strong> (More) → <strong>Report Player</strong>.</li>
+              <li>Choose the reason, pick Counter-Strike 2 where asked, and <strong>paste</strong> {done.copied ? "(your report is already copied)" : "the text below"}.</li>
+              <li>Press <strong>Submit</strong>.</li>
+            </ol>
+          </Notice>
+          <div>
+            <label htmlFor="ra-text" className="label">Your report text</label>
+            <textarea id="ra-text" className="textarea mono text-sm" rows={Math.min(8, done.text.split("\n").length + 1)} readOnly value={done.text} onFocus={(e) => e.currentTarget.select()} />
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="btn btn-primary" onClick={() => void recopy()}>{recopied ? "Copied" : done.copied ? "Copy again" : "Copy report text"}</button>
+            <a className="btn btn-ghost" href={steamProfileUrl(done.steamId)} target="_blank" rel="noopener nofollow">Open on Steam</a>
+            <a className="btn btn-ghost" href={steamAppUrl(done.steamId)}>Open in Steam app</a>
+            {done.caseId && <Link className="btn btn-ghost" href={`/cases/${done.caseId}`}>View case</Link>}
+            <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setProfile(null); setInput(""); setReason(""); setCtx(""); setEvidence(""); setError(null); }}>Report another</button>
+          </div>
+          <p className="text-sm text-dim">Reporting a player from a match you just played? The in-game report (scoreboard → player → Report) attaches the match for Valve automatically. Use the same reason there.</p>
+          {done.caseId && <p className="text-sm text-dim">After you submit, open the case and mark it as submitted to keep your own record and turn on ban tracking for this account.</p>}
         </div>
       )}
     </div>
