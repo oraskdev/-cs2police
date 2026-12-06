@@ -136,7 +136,7 @@ export function valueItems(groups: ItemGroup[], prices: Map<string, Price>): Val
 
 // ——————————————————————————— Fetching ———————————————————————————
 
-type Source = "steam_api" | "community";
+type Source = "steam_api" | "community" | "steamwebapi";
 type Pages =
   | { kind: "items"; assets: RawAsset[]; descriptions: RawDescription[]; truncated: boolean }
   | { kind: "empty" } // the source explicitly reported zero items
@@ -207,8 +207,53 @@ export type FetchedInventory =
  * Official Steam Web API first (needs STEAM_API_KEY), the community endpoint as fallback.
  * An empty, 401 or 403 answer is "private or not returned": never an inventory worth nothing.
  */
+/** Maps steamwebapi.com inventory items (one row per asset, already described) to the shapes used by groupItems. */
+export function parseSteamWebApiItems(body: unknown): { assets: RawAsset[]; descriptions: RawDescription[] } | null {
+  if (!Array.isArray(body)) return null;
+  const assets: RawAsset[] = [];
+  const descriptions = new Map<string, RawDescription>();
+  for (const raw of body) {
+    if (!raw || typeof raw !== "object") continue;
+    const r = raw as Record<string, unknown>;
+    const classid = idLike(r.classid);
+    if (!classid) continue;
+    const instanceid = idLike(r.instanceid) ?? "0";
+    const count = typeof r.count === "number" && Number.isInteger(r.count) && r.count > 0 ? Math.min(r.count, 100_000) : 1;
+    assets.push({ classid, instanceid, amount: count });
+    const key = `${classid}_${instanceid}`;
+    if (descriptions.has(key)) continue;
+    const hash = str(r.markethashname)?.trim() || null;
+    const name = (str(r.marketname) ?? hash ?? "Unnamed item").trim().slice(0, 200);
+    const icon = (str(r.image) ?? "").match(/\/economy\/image\/([A-Za-z0-9_-]{10,400})/)?.[1] ?? null;
+    const type = (str(r.tag1) ?? "").trim().slice(0, 40) || typeOf(r);
+    descriptions.set(key, { classid, instanceid, marketHashName: hash ? hash.slice(0, 200) : null, name, type, icon, marketable: truthy(r.marketable), tradable: truthy(r.tradable) });
+  }
+  return { assets, descriptions: [...descriptions.values()] };
+}
+
+/** steamwebapi.com: one request returns the whole public inventory. 403 PRIVATE means private; 429 is their quota. */
+async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<FetchedInventory> {
+  const qs = new URLSearchParams({ key: env.steamWebApiComKey ?? "", steam_id: steamId, game: "cs2" });
+  opts.onRequest?.();
+  let res: Response;
+  try {
+    res = await providerFetch("steamwebapi", `https://www.steamwebapi.com/steam/api/inventory?${qs}`, { headers: { Accept: "application/json" } }, { timeoutMs: 30_000, retries: 0 });
+  } catch (e) {
+    console.warn(`inventory.fetch steamwebapi failed: ${String(((e as Error)?.cause as Error | undefined)?.message ?? (e as Error)?.message).replace(/key=[^&\s]+/gi, "key=[redacted]").slice(0, 160)}`);
+    return { ok: false, state: "steam_error", rateLimited: was429(e) };
+  }
+  if (res.status === 403) return { ok: false, state: "private" };
+  if (!res.ok) { console.warn(`inventory.fetch steamwebapi HTTP ${res.status}`); return { ok: false, state: "steam_error" }; }
+  let parsed: ReturnType<typeof parseSteamWebApiItems>;
+  try { parsed = parseSteamWebApiItems(await res.json()); } catch { parsed = null; }
+  if (!parsed) return { ok: false, state: "steam_error" };
+  if (parsed.assets.length === 0) return { ok: false, state: "empty" };
+  return { ok: true, source: "steamwebapi", assets: parsed.assets, descriptions: parsed.descriptions, truncated: false };
+}
+
 export async function fetchInventory(steamId: string, opts: FetchOpts = {}): Promise<FetchedInventory> {
   if (!isSteamId64(steamId)) throw new Error("invalid SteamID64");
+  if (env.steamWebApiComKey) return fetchViaSteamWebApi(steamId, opts);
   const official: Pages | null = env.steamApiKey ? await fetchPages("steam_api", steamId, opts) : null;
   if (official?.kind === "items") return { ok: true, source: "steam_api", assets: official.assets, descriptions: official.descriptions, truncated: official.truncated };
   if (official?.kind === "empty") return { ok: false, state: "empty" };
@@ -232,7 +277,7 @@ function fromSnapshot(s: InventorySnapshot, fromCache: boolean): InventoryOk {
   return {
     ok: true, steamId: s.steamId, totalUsdCents: s.totalUsdCents, itemCount: s.itemCount, pricedCount: s.pricedCount, unpricedCount: s.unpricedCount, nonMarketableCount: s.nonMarketableCount,
     topItems: s.topItems as unknown as TopItem[], byType: s.byType as unknown as TypeBreakdown[], items: s.items as unknown as InventoryItem[], truncated: s.truncated,
-    fetchedAt: s.fetchedAt.toISOString(), source: s.source === "community" ? "community" : "steam_api", priceAsOf: s.priceAsOf.toISOString(),
+    fetchedAt: s.fetchedAt.toISOString(), source: s.source === "community" || s.source === "steamwebapi" ? s.source : "steam_api", priceAsOf: s.priceAsOf.toISOString(),
     pricesStale: s.fetchedAt.getTime() - s.priceAsOf.getTime() > PRICE_STALE_MS, fromCache,
   };
 }
@@ -481,6 +526,9 @@ export async function crawlLimits() {
   const [maxDepth, perRun, delayMs, dailyCap, queueCap, minValueCents] = await Promise.all([
     getSetting("inventory.crawl_max_depth"), getSetting("inventory.crawl_per_run"), getSetting("inventory.crawl_delay_ms"), getSetting("inventory.crawl_daily_cap"), getSetting("inventory.crawl_queue_cap"), getSetting("inventory.min_value_cents"),
   ]);
+  // The inventory provider's plan allows only a few requests per minute: pace background work well below it so
+  // that visitors' own lookups still get through.
+  if (env.steamWebApiComKey) return { maxDepth, perRun: Math.min(perRun, 8), delayMs: Math.max(delayMs, 45_000), dailyCap, queueCap, minValueCents };
   return { maxDepth, perRun, delayMs, dailyCap, queueCap, minValueCents };
 }
 

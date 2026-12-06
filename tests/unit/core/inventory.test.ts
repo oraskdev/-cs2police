@@ -227,3 +227,21 @@ describe("inventory tools in the registry", () => {
     expect(iconUrl("abc")).toBe("https://community.cloudflare.steamstatic.com/economy/image/abc/96fx96f");
   });
 });
+
+import { parseSteamWebApiItems } from "@/lib/inventory";
+
+describe("steamwebapi.com inventory mapping", () => {
+  it("maps items to assets and descriptions, extracting the icon id and ignoring junk", () => {
+    const out = parseSteamWebApiItems([
+      { classid: "7993040007", instanceid: "9236810231", count: 1, markethashname: "★ Butterfly Knife | Gamma Doppler (Factory New)", marketname: "★ Butterfly Knife | Gamma Doppler (Factory New)", image: "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhW/360fx360f", marketable: true, tradable: true, tag1: "Knife", pricelatest: 1962.91 },
+      { classid: "111", count: 3, markethashname: "Sticker | Example", marketname: "Sticker | Example", marketable: false, tradable: false, tag1: "Sticker" },
+      { classid: "not-a-number" }, null, "x",
+    ])!;
+    expect(out.assets).toEqual([{ classid: "7993040007", instanceid: "9236810231", amount: 1 }, { classid: "111", instanceid: "0", amount: 3 }]);
+    expect(out.descriptions[0]).toMatchObject({ marketHashName: "★ Butterfly Knife | Gamma Doppler (Factory New)", type: "Knife", icon: "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhW", marketable: true });
+    expect(out.descriptions[1]).toMatchObject({ icon: null, marketable: false, type: "Sticker" });
+  });
+  it("returns null for a body that is not a list", () => {
+    expect(parseSteamWebApiItems({ error: "PRIVATE" })).toBeNull();
+  });
+});

@@ -35,7 +35,7 @@ export type InventoryOk = {
   /** True when Steam had more pages than we read; the total then covers only the items read. */
   truncated: boolean;
   fetchedAt: string;
-  source: "steam_api" | "community";
+  source: "steam_api" | "community" | "steamwebapi";
   priceAsOf: string;
   /** The price list was more than 6 hours old when this inventory was valued. */
   pricesStale: boolean;

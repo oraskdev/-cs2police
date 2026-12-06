@@ -48,6 +48,8 @@ export const env = {
   /** Optional dedicated-IP relay for Steam's public inventory endpoint, e.g. https://relay.example.com/inventory */
   get inventoryRelayUrl() { const v = opt("INVENTORY_RELAY_URL"); return v && /^https:\/\/[a-z0-9.-]+\/inventory$/.test(v) ? v : undefined; },
   get inventoryRelayKey() { return opt("INVENTORY_RELAY_KEY"); },
+  /** Optional paid inventory source (steamwebapi.com). When set it is used instead of Steam's rate-limited endpoints. */
+  get steamWebApiComKey() { return opt("STEAMWEBAPI_KEY"); },
   /** Public SteamID64s (comma separated) that start the leaderboard discovery crawl. */
   get inventorySeeds() { return (opt("INVENTORY_SEEDS") ?? "").split(/[\s,]+/).filter((v) => /^7656119\d{10}$/.test(v)); },
   get faceitApiKey() { return opt("FACEIT_API_KEY"); },

@@ -111,7 +111,7 @@ function Notes({ i }: { i: InventoryOk }) {
       <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory fetched</dt><dd className="text-silver">{fmtWhen(i.fetchedAt)}{i.fromCache ? " (cached)" : ""}</dd></div>
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Prices as of</dt><dd className="text-silver">{fmtWhen(i.priceAsOf)}</dd></div>
-        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory source</dt><dd className="text-silver">{i.source === "steam_api" ? "Steam Web API (IEconService)" : "Steam Community inventory"}</dd></div>
+        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory source</dt><dd className="text-silver">{i.source === "steam_api" ? "Steam Web API (IEconService)" : i.source === "steamwebapi" ? "Public Steam inventory, read through SteamWebAPI.com" : "Steam Community inventory"}</dd></div>
       </dl>
       <p className="mt-3 text-sm leading-relaxed text-mute">{ESTIMATE_LABEL}</p>
       <Attribution />
