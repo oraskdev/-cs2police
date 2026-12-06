@@ -4,6 +4,7 @@ import { pageUser } from "@/lib/guard";
 import { db } from "@/lib/db";
 import { STATUS_LABEL } from "@/lib/cases";
 import { DELETE_CONFIRM_PHRASE, listNotifications, listSavedConfigs, listSessions, pendingEmail, readPrefs } from "@/lib/account";
+import { env } from "@/lib/env";
 import { flag, getSetting } from "@/lib/settings";
 import { Notice } from "@/components/ui";
 import BanTracker from "@/tools/steam/BanTracker";
@@ -266,7 +267,7 @@ async function PrivacyTab({ role }: { role: U["role"] }) {
   return (
     <>
       <Section id="an-h" title="Analytics">
-        <p className="text-sm leading-relaxed text-[#cdd8ea]">CS2Police measures page views without cookies and without storing your IP address: each visit is counted under a hashed visitor ID that changes every day. If your browser sends <strong className="text-silver">Do Not Track</strong> or <strong className="text-silver">Global Privacy Control</strong>, page views from it are not recorded at all — there is nothing to switch off here. Details are in the <Link className="text-blue-2 underline underline-offset-2" href="/privacy">privacy notice</Link>.</p>
+        <p className="text-sm leading-relaxed text-[#cdd8ea]">CS2Police measures page views without cookies and without storing your IP address: each visit is counted under a hashed visitor ID that changes every day. If your browser sends <strong className="text-silver">Do Not Track</strong> or <strong className="text-silver">Global Privacy Control</strong>, page views from it are not recorded at all — there is nothing to switch off here.{env.gtmId ? " Public pages also load a Google tag, which is never loaded on your dashboard, cases, checkout or lookups and is skipped entirely under the same two browser signals." : ""} Details are in the <Link className="text-blue-2 underline underline-offset-2" href="/privacy">privacy notice</Link>.</p>
       </Section>
       <Section id="ex-h" title="Export your data" lead="A JSON file with everything linked to your account: profile, cases with your own notes, watchlist, orders, entitlements, notifications, support tickets, saved configs and session history. Secrets such as session tokens are never included.">
         <a className="btn btn-ghost" href="/api/account/export" download rel="nofollow">Download my data (JSON)</a>
@@ -278,15 +279,15 @@ async function PrivacyTab({ role }: { role: U["role"] }) {
           <li>• Expired or revoked sessions are purged after 30 days.</li>
         </ul>
       </Section>
-      <Section id="dl-h" title="Delete your account" lead="Deletes your cases and notes, watchlist, saved configurations, notifications and sessions, and anonymises your account record. Order records are kept without your profile details because we must keep accounting records.">
+      <Section id="dl-h" title="Delete your account" lead="Deletes your cases and notes, watchlist, saved configurations and notifications, signs you out everywhere and anonymises your account record. Order records are kept because we must keep accounting records.">
         {role === "OWNER" ? (
           <Notice tone="warn" title="The owner account cannot delete itself">The service must always have an owner, so self-deletion is switched off for this account. Transfer ownership to another staff member first; after that, this account can be deleted here.</Notice>
         ) : (
           <>
             <ul className="mb-4 grid gap-1.5 text-sm text-mute">
               <li>• If you bought an Enhanced Report, access to it ends with the account.</li>
-              <li>• If the account carries a misuse restriction, we keep its SteamID so the restriction cannot be avoided by deleting and signing up again. Otherwise the SteamID is removed too.</li>
-              <li>• Open support tickets stay with our support team but are no longer linked to you.</li>
+              <li>• Your SteamID stays on the anonymised record so the account is not silently re-created. Signing in again with this Steam account will be refused; contact support if you later want to come back.</li>
+              <li>• Your own messages in support tickets are blanked and your contact address is removed; staff replies are kept.</li>
             </ul>
             <DeleteAccount phrase={DELETE_CONFIRM_PHRASE} />
           </>

@@ -65,7 +65,7 @@ export default function Page() {
           <li>Sign-in is delegated to Steam; we never handle Steam passwords or Steam Guard codes.</li>
           <li>Session tokens are random and stored only as hashes; you can review and revoke your sessions in the dashboard.</li>
           <li>Private case notes and evidence entries are encrypted at rest with authenticated encryption.</li>
-          <li>State-changing requests are checked for same-origin, and a strict content-security policy blocks third-party scripts and framing.</li>
+          <li>State-changing requests are checked for same-origin, and a content-security policy restricts scripts to our own origin and an owner-configured tag origin, and blocks framing outside the documented embeds.</li>
           <li>Staff access is role-based, needs two-factor authentication, and administrative actions are written to an append-only audit log.</li>
           <li>Payment webhooks are signature-checked and independently confirmed with the provider before anything is delivered.</li>
           <li>Outbound requests go only to a fixed list of provider hosts; the service never fetches an address supplied by a user.</li>

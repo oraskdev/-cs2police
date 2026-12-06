@@ -42,18 +42,17 @@ export default function CrosshairDecoder() {
           {r.format === "legacy-v1" ? (
             <>
               <Note tone="warn">
-                This code stores CS:GO-era values. Size, thickness and gap used a resolution-dependent scale that CS2 replaced with pixel units in September 2026, so there is no exact conversion and no faithful preview. The values below are what the code contains.
+                This code stores CS:GO-era values. Size, thickness and gap used a resolution-dependent scale that CS2 replaced with pixel units in September 2026, so there is no exact conversion and no faithful preview. The values below are what the code contains, shown under their CS:GO variable names for reference only: most of those variables no longer exist in CS2, so they are not offered as commands to copy.
               </Note>
               <div className="table-wrap">
                 <table className="table">
                   <caption className="sr-only">Decoded CS:GO-era crosshair values</caption>
-                  <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+                  <thead><tr><th scope="col">CS:GO variable (not for CS2)</th><th scope="col">Stored value</th></tr></thead>
                   <tbody>
                     {legacyV1Commands(r.legacy).map((l) => { const [k, ...v] = l.split(" "); return <tr key={k}><td className="mono break-all">{k}</td><td className="mono">{v.join(" ")}</td></tr>; })}
                   </tbody>
                 </table>
               </div>
-              <Out slug={SLUG} label="CS:GO-era commands (several no longer exist in CS2)" value={legacyV1Commands(r.legacy).join("\n")} rows={8} />
             </>
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">

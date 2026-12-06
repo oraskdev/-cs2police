@@ -14,5 +14,5 @@ export const POST = route(async (req) => {
   if (b.confirm.trim() !== DELETE_CONFIRM_PHRASE) throw new HttpError(400, `Type ${DELETE_CONFIRM_PHRASE} exactly to confirm.`, "confirmation_mismatch");
   const r = await deleteAccount(user.id);
   (await cookies()).delete(SESSION_COOKIE);
-  return json({ ok: true, removed: r.removed, steamIdRetained: r.steamIdRetained });
+  return json({ ok: true, removed: r.removed });
 });

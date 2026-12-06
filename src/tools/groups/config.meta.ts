@@ -20,9 +20,11 @@ const CMDLINE_2024 = { label: "Valve release notes, 2 Oct 2024: development-only
 const FRAME_2024 = { label: "Valve release notes, 25 Jun 2024: Frame Pacing settings and G-Sync / V-Sync / Reflex recommendation", url: NOTE("5842939267303687589") };
 const FPSMAX_2025 = { label: "Valve release notes, 14 Aug 2025: fps_max cannot be changed while connected", url: NOTE("1808061939350653") };
 const INTERP_2024 = { label: "Valve release notes, 7 Feb 2024: cl_interp can no longer be changed directly", url: NOTE("5589599109263215672") };
-const TELEMETRY_2024 = { label: "Valve release notes, 15 Feb 2024: telemetry HUD, cq_netgraph removed", url: NOTE("8033928544494328936") };
+const TELEMETRY_2024 = { label: "Valve release notes, 15 Feb 2024: telemetry HUD, cq_netgraph removed, scancode-based key bindings", url: NOTE("8033928544494328936") };
 const RADAR_2025 = { label: "Valve release notes, 28 Jan 2025: dynamic radar zoom option", url: NOTE("1790214123031344") };
+const RADAR_2024 = { label: "Valve release notes, 13 Nov 2024: radar map blending and background opacity settings", url: NOTE("1783238125194269") };
 const BUY_2025 = { label: "Valve release notes, 2 Jul 2025: buy binds disabled during halftime freeze", url: NOTE("1803527891716520") };
+const BUY_2023 = { label: "Valve release notes, 4 Oct 2023: buy item-name command works with the loadout system", url: NOTE("5220292521178420418") };
 const SHADOWS_2024 = { label: "Valve release notes, 10 Jun 2024: separate Dynamic Shadows setting", url: NOTE("5746109972565051208") };
 const STORE = { label: "Counter-Strike 2 on Steam: system requirements (Valve)", url: "https://store.steampowered.com/app/730/CounterStrike_2/" };
 const GSYNC_FAQ = { label: "Steam Support: CS2 G-Sync, V-Sync and NVIDIA Reflex technical details", url: "https://help.steampowered.com/en/faqs/view/418E-7A04-B0DA-9032" };
@@ -229,7 +231,7 @@ export const configTools: ToolMeta[] = [
     slug: "cs2-keybind-generator",
     name: "CS2 Keybind Generator",
     title: "CS2 Keybind Generator: Visual Keyboard to Bind Commands",
-    description: "Click a key on the visual keyboard, choose a valid CS2 action and copy the bind commands. Covers grenade slots, voice and radio, and explains which binds are blocked.",
+    description: "Click a key on the visual keyboard, choose a valid CS2 action and copy the bind commands. Covers grenade slots and voice, and explains which binds are blocked.",
     h1: "CS2 keybind generator",
     category: "config",
     blurb: "Click a key, pick an action, copy valid CS2 bind commands.",
@@ -245,7 +247,7 @@ export const configTools: ToolMeta[] = [
       { heading: "How bind commands work in CS2", body: [
         "A bind has the form bind \"key\" \"command\". Commands that start with a plus sign, such as +jump or +voicerecord, are held actions: they start when the key goes down and stop when it is released. Plain commands such as drop or slot8 fire once per press.",
         "Some CS2 names differ from what you might expect. Strafing is +left and +right, and the walk modifier is +sprint. The number row maps to slot1 through slot5 for primary, pistol, knife, grenade cycle and bomb, and slot6 through slot10 select a specific grenade directly: HE, flashbang, smoke, decoy and molotov or incendiary. Binding those five to convenient keys is the most common reason to customise binds, because it removes the need to cycle through grenades.",
-        "Since February 2024 bindings are tied to the physical key position, not the letter printed on it. The key names in the output follow the US layout, and the same names apply on any keyboard language.",
+        "Valve's 15 February 2024 release notes describe key bindings as scancode-based and independent of input locales: a bind follows the physical key position, not the letter printed on it. The key names in the output follow the US layout.",
         "The starting layout on this page is read from the default bindings file that ships with CS2, so selecting CS2 defaults reproduces a fresh installation.",
       ] },
       { heading: "Binds Valve does not allow", body: [
@@ -265,7 +267,7 @@ export const configTools: ToolMeta[] = [
       { q: "How do I undo a bind?", a: "Type unbind followed by the key name in quotes, or bind the key to something else. Settings > Keyboard / Mouse also has a reset option that restores the defaults." },
       { q: "Why is toggleconsole not allowed on Mouse 1?", a: "CS2 has blocked that combination since September 2023 because it made the menus unusable. The generator skips it and tells you." },
     ],
-    sources: [DEFAULT_KEYS, INPUT_2024, SIDESTEP, COMMANDS],
+    sources: [DEFAULT_KEYS, INPUT_2024, SIDESTEP, TELEMETRY_2024, COMMANDS],
     dataDeps: [LOCAL],
     updated: U,
     related: ["cs2-buy-binds-generator", "cs2-autoexec-generator", "cs2-practice-config-generator", "cs2-config-diff", "cs2-radar-settings"],
@@ -290,7 +292,7 @@ export const configTools: ToolMeta[] = [
     ],
     sections: [
       { heading: "How buy binds work", body: [
-        "The buy command takes the internal name of an item. For weapons this is the class name from the game's item definitions without the weapon_ prefix: ak47, m4a1 for the M4A4, m4a1_silencer for the M4A1-S, galilar, sg556, hkp2000 for the P2000, usp_silencer, mp5sd and so on. Armour and equipment use short names: vest for kevlar, vesthelm for kevlar and helmet, defuser for the defuse kit and taser for the Zeus. Grenades are smokegrenade, flashbang, hegrenade, molotov, incgrenade and decoy.",
+        "The buy command takes the internal name of an item; Valve's 4 October 2023 notes confirm that buy followed by an item name works with the loadout system. For weapons this is the class name from the game's item definitions without the weapon_ prefix: ak47, m4a1 for the M4A4, m4a1_silencer for the M4A1-S, galilar, sg556, hkp2000 for the P2000, usp_silencer, mp5sd and so on. Armour and equipment use short names: vest for kevlar, vesthelm for kevlar and helmet, defuser for the defuse kit and taser for the Zeus. Grenades are smokegrenade, flashbang, hegrenade, molotov, incgrenade and decoy.",
         "Several buy commands can be chained on one key with semicolons, as in buy ak47; buy m4a1. This is not affected by the 2024 restriction on multi-input binds, because buy is not one of the movement or attack inputs that rule covers.",
         "Chaining is what makes one layout work on both sides. Terrorists cannot buy an M4 and Counter-Terrorists cannot buy an AK-47, so a key bound to both simply buys whichever applies. The example layout on this page uses that for the main rifle, the cheaper rifle, the SMG and the fire grenade.",
       ] },
@@ -312,7 +314,7 @@ export const configTools: ToolMeta[] = [
       { q: "Are buy binds allowed in matchmaking?", a: "Yes. They use the same buy command as the menu. The restriction Valve introduced in 2024 concerns binds that combine movement or attack inputs, not purchases." },
       { q: "Is there a buy name for the Zeus?", a: "Yes, buy taser." },
     ],
-    sources: [ITEMS_GAME, BUY_2025, INPUT_2024, DEFAULT_KEYS],
+    sources: [ITEMS_GAME, BUY_2023, BUY_2025, INPUT_2024, DEFAULT_KEYS],
     dataDeps: [LOCAL],
     updated: U,
     related: ["cs2-keybind-generator", "cs2-autoexec-generator", "cs2-economy-calculator", "cs2-buy-round-planner", "cs2-config-diff"],
@@ -387,11 +389,11 @@ export const configTools: ToolMeta[] = [
     sections: [
       { heading: "What launch options can and cannot do", body: [
         "A launch option is either a switch that starts with a minus sign and is read by the engine at startup, or a console command that starts with a plus sign and is executed once the engine is running. The second kind is the reliable one: +exec autoexec runs your config file and +fps_max sets the frame cap, exactly as typing them would.",
-        "The switches that clearly work are about convenience and compatibility. -console opens the developer console. -fullscreen and -sw force a display mode, which helps when a bad setting leaves the game unusable. -vulkan switches the Windows client from Direct3D 11 to the Vulkan renderer, which behaves differently from system to system and should be judged by testing. -joy re-enables controller input, which CS2 has ignored by default since 29 May 2024. -allow_third_party_software lets injecting tools work, with a warning that it can affect Trust.",
+        "The switches that clearly work are about convenience and compatibility. -console opens the developer console. -fullscreen and -sw force a display mode, which helps when a bad setting leaves the game unusable. -vulkan switches the Windows client from Direct3D 11 to the Vulkan renderer, which behaves differently from system to system and should be judged by testing. -joy re-enables controller input, which CS2 has ignored by default since 29 May 2024.",
         "None of these is a hidden performance switch. Display mode, resolution, refresh rate and the frame cap all have menu controls, and CS2 shows a recommendation popup at startup when the display is running below its maximum refresh rate. An empty launch options box is a perfectly reasonable setup.",
       ] },
       { heading: "Unconfirmed and obsolete options", body: [
-        "-novid and -high appear in almost every list. -novid skipped an intro movie in CS:GO; it never affected frame rate. -high asks Windows for high process priority; no reproducible gain has been published for CS2, and on a loaded system it can take CPU time from voice or capture software. -threads hinted at thread count in Source 1 games, whereas Source 2 sizes its thread pool itself. We list these as unconfirmed rather than obsolete because the launcher still accepts them and Valve has not said they were removed. If you use them, add one at a time and compare frame-time telemetry.",
+        "-novid and -high appear in almost every list. -novid skipped an intro movie in CS:GO; it never affected frame rate. -high asks Windows for high process priority; no reproducible gain has been published for CS2, and on a loaded system it can take CPU time from voice or capture software. -threads hinted at thread count in Source 1 games, whereas Source 2 sizes its thread pool itself. -allow_third_party_software was the CS:GO switch for starting outside Trusted Mode so that injecting tools could load; we could not confirm from Valve's CS2 notes or the game dump that CS2 still reads it, and in CS:GO Valve warned that using it could affect Trust. We list these as unconfirmed rather than obsolete because the launcher still accepts them and Valve has not said they were removed. If you use them, add one at a time and compare frame-time telemetry.",
         "Other options are simply obsolete. -tickrate cannot change anything because the server decides the tick rate and CS2 uses 64-tick servers with sub-tick input. -nojoy has nothing left to disable now that joystick input is off by default. -d3d9ex and -dxlevel target a DirectX 9 renderer that CS2 does not have. The plus commands cl_updaterate, cl_cmdrate, cl_forcepreload, mat_queue_mode and r_dynamic refer to variables that do not exist in CS2, and cl_interp can no longer be set.",
         "On 2 October 2024 Valve also removed support for command line options that were intended for development only, without listing them. That is a further reason to distrust long lists of obscure switches: some worked once and silently stopped.",
         "One newer detail affects the frame cap. Since 14 August 2025 fps_max cannot be changed while you are connected to a server, so set it in the menu, in an autoexec or with +fps_max at launch.",
@@ -454,7 +456,7 @@ export const configTools: ToolMeta[] = [
       { q: "Should the radar rotate?", a: "It is a preference. Rotation keeps forward at the top, which many players find easier in fights. A fixed radar always matches the overview map, which some find easier for calling positions." },
       { q: "What does dynamic zoom do?", a: "With cl_radar_scale_dynamic 1 the radar scales automatically to include your teammates, the bomb and detected enemies, snapping out when something new appears and shrinking back gradually." },
     ],
-    sources: [CONVARS, VIEWMODEL_2024, RADAR_2025, COMMANDS],
+    sources: [CONVARS, VIEWMODEL_2024, RADAR_2024, RADAR_2025, COMMANDS],
     dataDeps: [LOCAL],
     updated: U,
     related: ["cs2-autoexec-generator", "cs2-keybind-generator", "cs2-viewmodel-generator", "cs2-map-callouts", "cs2-audio-settings"],
@@ -465,7 +467,7 @@ export const configTools: ToolMeta[] = [
     slug: "cs2-audio-settings",
     name: "CS2 Audio Settings Builder",
     title: "CS2 Audio Settings Explained: EQ, Isolation & Commands",
-    description: "Understand CS2 audio settings and their console variables: EQ profile, L/R isolation, perspective correction, music volumes and voice. Build and copy the commands.",
+    description: "Understand CS2 audio settings and their console variables: EQ profile, L/R isolation, perspective correction, music and voice. Build and copy the commands.",
     h1: "CS2 audio settings guide and command builder",
     category: "config",
     blurb: "What each CS2 audio option does, with the matching console commands.",
@@ -513,7 +515,7 @@ export const configTools: ToolMeta[] = [
     slug: "cs2-fps-optimizer",
     name: "CS2 FPS Optimization Advisor",
     title: "CS2 FPS Optimization Advisor: A Prioritised Checklist",
-    description: "Describe your PC and get a prioritised CS2 FPS checklist. Each video setting and system step is tagged with expected impact and visual cost. Guidance, not a benchmark.",
+    description: "Describe your PC and get a prioritised CS2 FPS checklist. Each video setting and system step is tagged with impact and visual cost. Guidance, not a benchmark.",
     h1: "CS2 FPS optimization advisor",
     category: "config",
     blurb: "A prioritised, explained FPS checklist for your hardware class.",
@@ -561,7 +563,7 @@ export const configTools: ToolMeta[] = [
     slug: "cs2-hardware-settings-advisor",
     name: "CS2 Hardware Settings Advisor",
     title: "CS2 Settings for Your PC: Hardware Settings Advisor",
-    description: "Enter RAM, CPU threads, video memory and refresh rate to get a starting CS2 video preset and per-setting suggestions with reasoning. Transparent rules, no guesswork.",
+    description: "Enter RAM, CPU threads, video memory and refresh rate to get a starting CS2 video preset and per-setting suggestions with reasoning. Transparent rules.",
     h1: "CS2 hardware settings advisor",
     category: "config",
     blurb: "Starting video preset and settings for your RAM, CPU, VRAM and monitor.",
@@ -612,7 +614,7 @@ export const configTools: ToolMeta[] = [
     slug: "cs2-config-diff",
     name: "CS2 Config Diff",
     title: "CS2 Config Diff: Compare Two cfg Files Side by Side",
-    description: "Paste two CS2 config files to see which cvars and binds were added, removed or changed. Ignores comments, quotes, letter case and ordering. Runs in your browser.",
+    description: "Paste two CS2 config files to see which cvars and binds were added, removed or changed. Ignores comments, quotes, case and ordering. Runs in your browser.",
     h1: "CS2 config diff tool",
     category: "config",
     blurb: "Compare two configs: added, removed and changed cvars and binds.",

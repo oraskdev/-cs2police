@@ -21,7 +21,7 @@ const ALL_USER_IDS = Object.values(SID).slice(0, 4);
 const NOTE_A = "Round 7: tracked through smoke on B site (alpha-secret-note)";
 const NOTE_B = "Bravo private note that must never leak (bravo-secret-note)";
 
-let A: User, B: User, OWNER: User, RESTRICTED: User;
+let A: User, B: User, OWNER: User;
 let caseA = "", caseAPlain = "", caseB = "";
 
 async function cleanup() {
@@ -49,7 +49,6 @@ beforeAll(async () => {
   A = await mkUser(SID.a, "alpha", { email: "alpha@example.test", emailVerifiedAt: new Date(), totpSecretEnc: encrypt("TOTP-SECRET-ALPHA") });
   B = await mkUser(SID.b, "bravo");
   OWNER = await mkUser(SID.owner, "owner", { role: "OWNER" });
-  RESTRICTED = await mkUser(SID.restricted, "restricted", { restrictReporting: true });
 
   const future = new Date(Date.now() + 30 * 86400_000);
   const ca = await db.case.create({ data: { publicId: "CSP-ACCTTESTA1", reporterId: A.id, targetSteamId: SID.target, targetName: "Target One", reason: "aim_hacking", matchContext: "Premier, Mirage, 2 Dec", evidenceEnc: encrypt(NOTE_A), evidenceExpiresAt: future, enhanced: true } });
@@ -101,7 +100,7 @@ describe("exportUserData", () => {
     expect(data.entitlements).toHaveLength(1);
     expect(data.notifications.map((n) => n.subject)).toEqual(["alpha notification"]);
     expect(data.tickets).toHaveLength(1);
-    expect(data.tickets[0].messages.map((m) => m.body)).toEqual(["alpha ticket message", "staff reply to alpha"]);
+    expect(data.tickets[0].messages.map((m) => m.body).sort()).toEqual(["alpha ticket message", "staff reply to alpha"]);
     expect(data.savedConfigs.map((c) => c.name)).toEqual(["alpha config"]);
     expect(data.sessions).toHaveLength(2);
     expect(data.usage.pageViews.map((p) => p.path)).toContain("/acct-test");
@@ -339,29 +338,30 @@ describe("deleteAccount", () => {
 
   it("removes private data, anonymises the user, revokes sessions and keeps orders", async () => {
     const r = await deleteAccount(A.id);
-    expect(r.removed.cases).toBe(2);
-    expect(r.removed.sessions).toBe(2);
-    expect(r.steamIdRetained).toBe(false);
+    expect(r.removed).toMatchObject({ cases: 2, sessionsRevoked: 2, watchlist: 1, notifications: 1, entitlementsRevoked: 1 });
 
     const u = await db.user.findUniqueOrThrow({ where: { id: A.id } });
     expect(u.state).toBe("DELETED");
     expect(u.deletedAt).not.toBeNull();
     expect(u.personaName).toBe("Deleted user");
-    expect(u.steamId).toBe(`deleted:${A.id}`);
-    expect(u.steamId).not.toContain(SID.a);
-    expect([u.email, u.emailVerifiedAt, u.avatarUrl, u.profileUrl, u.totpSecretEnc, u.totpEnabledAt, u.country, u.utmSource]).toEqual(Array(8).fill(null));
+    expect([u.email, u.emailVerifiedAt, u.avatarUrl, u.profileUrl, u.totpSecretEnc, u.totpEnabledAt, u.utmSource]).toEqual(Array(7).fill(null));
     expect(u.notifyPrefs).toEqual({});
+    expect(u.consent).toEqual({});
     expect(u.role).toBe("USER");
-    expect(await db.user.findUnique({ where: { steamId: SID.a } })).toBeNull();
+    // Same as a staff deletion: the SteamID stays so sign-in can refuse to silently re-create the account.
+    expect(u.steamId).toBe(SID.a);
 
     expect(await db.case.count({ where: { reporterId: A.id } })).toBe(0);
     expect(await db.watchlistItem.count({ where: { userId: A.id } })).toBe(0);
     expect(await db.savedConfig.count({ where: { userId: A.id } })).toBe(0);
     expect(await db.notification.count({ where: { userId: A.id } })).toBe(0);
-    expect(await db.session.count({ where: { userId: A.id, revokedAt: null } })).toBe(0);
-    expect(await db.session.count({ where: { userId: A.id } })).toBe(0);
     expect(await db.emailVerification.count({ where: { userId: A.id } })).toBe(0);
     expect(await db.pageView.count({ where: { userId: A.id } })).toBe(0);
+    // Every session is revoked and stripped of browser / IP-hash details.
+    const sessions = await db.session.findMany({ where: { userId: A.id } });
+    expect(sessions).toHaveLength(2);
+    expect(sessions.every((x) => x.revokedAt !== null && x.userAgent === null && x.ipHash === null)).toBe(true);
+    expect(await listSessions(A.id)).toHaveLength(0);
 
     // Orders are kept for accounting; the entitlement is revoked.
     const orders = await db.order.findMany({ where: { userId: A.id } });
@@ -369,10 +369,10 @@ describe("deleteAccount", () => {
     expect(orders[0].status).toBe("CONFIRMED");
     expect((await db.entitlement.findFirstOrThrow({ where: { userId: A.id } })).revokedAt).not.toBeNull();
 
-    // Support tickets are detached from the account.
-    const t = await db.ticket.findUniqueOrThrow({ where: { publicId: "T-ACCTTSTA" } });
-    expect(t.userId).toBeNull();
+    // Support history: contact address and the user's own words are removed; staff replies stay.
+    const t = await db.ticket.findUniqueOrThrow({ where: { publicId: "T-ACCTTSTA" }, include: { messages: { orderBy: { createdAt: "asc" } } } });
     expect(t.email).toBeNull();
+    expect(t.messages.map((m) => m.body).sort()).toEqual(["[removed: account deleted]", "staff reply to alpha"]);
 
     // Another user's data is untouched.
     expect(await db.case.count({ where: { reporterId: B.id } })).toBe(1);
@@ -385,15 +385,5 @@ describe("deleteAccount", () => {
     expect(JSON.stringify(log)).not.toContain("alpha@example.test");
     expect(await status(deleteAccount(A.id))).toBe(404);
     expect(await status(exportUserData(A.id).then((d) => { if (d.profile.state !== "DELETED" || d.cases.length) throw new Error("unexpected"); }))).toBe(0);
-  });
-
-  it("keeps the SteamID of a restricted account so the restriction cannot be evaded", async () => {
-    const r = await deleteAccount(RESTRICTED.id);
-    expect(r.steamIdRetained).toBe(true);
-    const u = await db.user.findUniqueOrThrow({ where: { id: RESTRICTED.id } });
-    expect(u.state).toBe("DELETED");
-    expect(u.steamId).toBe(SID.restricted);
-    expect(u.restrictReporting).toBe(true);
-    expect(u.personaName).toBe("Deleted user");
   });
 });

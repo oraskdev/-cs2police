@@ -83,7 +83,7 @@ export default function Page() {
         </ul>
 
         <h2>Privacy and safety by design</h2>
-        <p>Every free tool works without an account. Cases are private, notes are encrypted, analytics are cookieless and honour Do Not Track and Global Privacy Control. The service has daily limits, de-duplication and campaign detection so it cannot be turned into a harassment tool. Details are in the <Link href="/privacy">privacy notice</Link> and the <Link href="/acceptable-use">acceptable use policy</Link>.</p>
+        <p>Every free tool works without an account. Cases are private, notes are encrypted, and our own analytics are cookieless and honour Do Not Track and Global Privacy Control. The service has daily limits, de-duplication and campaign detection to make it hard to misuse as a harassment tool. Details are in the <Link href="/privacy">privacy notice</Link> and the <Link href="/acceptable-use">acceptable use policy</Link>.</p>
 
         <h2>Get in touch</h2>
         <p>Questions, corrections and press enquiries: <Link href="/contact">contact us</Link>. To report misuse of the service: <Link href="/report-abuse">report abuse</Link>. Security researchers: see the <Link href="/security">security page</Link>. Brand assets are in the <Link href="/media-kit">media kit</Link>.</p>

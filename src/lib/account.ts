@@ -238,25 +238,22 @@ function decryptItems(blob: string | null, expiresAt: Date | null): unknown[] {
 export const DELETE_CONFIRM_PHRASE = "DELETE MY ACCOUNT";
 
 export type DeleteAccountOptions = {
-  /** Staff member performing the deletion; omitted for self-service deletion. */
-  actorId?: string;
-  actorRole?: string;
-  reason?: string;
-  /** Allow deleting an OWNER (admin path only, after its own last-owner checks). Self-service never sets this. */
+  /** Allow deleting an OWNER (never set by the self-service path). */
   allowOwner?: boolean;
 };
 
-export type DeleteAccountResult = { userId: string; steamIdRetained: boolean; removed: { cases: number; watchlist: number; savedConfigs: number; notifications: number; sessions: number } };
+export type DeleteAccountResult = { userId: string; removed: { sessionsRevoked: number; cases: number; watchlist: number; savedConfigs: number; notifications: number; entitlementsRevoked: number } };
 
 /**
- * Deletes an account's private data and anonymises the User row (state DELETED).
- * The same routine serves self-service deletion and staff deletion so both behave identically.
+ * Self-service account deletion. Mirrors the staff deletion in `src/lib/admin/users.ts` (deleteUser) so that
+ * a deleted account looks the same whichever way it was deleted:
  *
- * Removed: cases (with encrypted notes/evidence), watchlist, saved configs, notifications, sessions,
- * email verifications. Detached: support tickets, abuse reports and usage records lose the link to the account.
+ * Removed: cases (with encrypted notes/evidence), watchlist, saved configs, notifications, email verifications.
+ * Sessions are revoked and stripped of browser/IP-hash details. The user's own support messages are blanked and
+ * the contact address removed. Abuse reports and usage records lose the link to the account.
  * Kept: orders and payment events (accounting), with their entitlements revoked.
- * The SteamID is replaced by a placeholder, except when the account carried a misuse restriction —
- * then it is retained so the restriction cannot be evaded by deleting and signing up again.
+ * The User row is anonymised and marked DELETED. Its SteamID stays on the row because sign-in uses it to
+ * refuse silently re-creating a deleted account.
  */
 export async function deleteAccount(userId: string, opts: DeleteAccountOptions = {}): Promise<DeleteAccountResult> {
   const user = await db.user.findUnique({ where: { id: userId } });
@@ -264,38 +261,32 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
   if (user.role === "OWNER" && !opts.allowOwner) {
     throw new HttpError(403, "The owner account cannot delete itself: the service must always have an owner. Transfer ownership to another staff member first, then delete this account.", "owner_cannot_delete");
   }
-  const retainSteamId = user.restrictReporting || user.restrictCheckout || user.riskFlags.length > 0;
   const now = new Date();
 
   return db.$transaction(async (tx) => {
-    const [cases, watchlist, savedConfigs, notifications, sessions] = [
-      await tx.case.deleteMany({ where: { reporterId: userId } }),
-      await tx.watchlistItem.deleteMany({ where: { userId } }),
-      await tx.savedConfig.deleteMany({ where: { userId } }),
-      await tx.notification.deleteMany({ where: { userId } }),
-      await tx.session.deleteMany({ where: { userId } }),
-    ];
+    const sessions = await tx.session.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now, revokedReason: "account deleted" } });
+    await tx.session.updateMany({ where: { userId }, data: { userAgent: null, ipHash: null } });
+    const cases = await tx.case.deleteMany({ where: { reporterId: userId } });
+    const watchlist = await tx.watchlistItem.deleteMany({ where: { userId } });
+    const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId } });
+    const notifications = await tx.notification.deleteMany({ where: { userId } });
     await tx.emailVerification.deleteMany({ where: { userId } });
-    await tx.ticket.updateMany({ where: { userId }, data: { userId: null, email: null } });
+    // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
+    await tx.ticketMessage.updateMany({ where: { ticket: { userId }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
+    await tx.ticket.updateMany({ where: { userId }, data: { email: null } });
     await tx.abuseReport.updateMany({ where: { reporterUserId: userId }, data: { reporterUserId: null, contactEmail: null } });
     await tx.pageView.updateMany({ where: { userId }, data: { userId: null } });
     await tx.event.updateMany({ where: { userId }, data: { userId: null } });
-    await tx.entitlement.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now, revokeReason: "Account deleted" } });
+    const entitlements = await tx.entitlement.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now, revokeReason: "account deleted" } });
     await tx.user.update({
       where: { id: userId },
       data: {
-        steamId: retainSteamId ? user.steamId : `deleted:${user.id}`,
-        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailVerifiedAt: null,
-        role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
-        locale: "en", country: null, acquisitionChannel: null, utmSource: null, utmMedium: null, utmCampaign: null,
-        consent: {}, notifyPrefs: {}, totpSecretEnc: null, totpEnabledAt: null, lastLoginAt: null, lastActiveAt: null,
+        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailVerifiedAt: null, role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
+        utmSource: null, utmMedium: null, utmCampaign: null, riskFlags: [], consent: {}, notifyPrefs: {}, totpSecretEnc: null, totpEnabledAt: null,
       },
     });
-    const removed = { cases: cases.count, watchlist: watchlist.count, savedConfigs: savedConfigs.count, notifications: notifications.count, sessions: sessions.count };
-    await audit({
-      actorId: opts.actorId ?? userId, actorRole: opts.actorRole ?? user.role, action: opts.actorId && opts.actorId !== userId ? "user.delete" : "user.self_delete",
-      subjectType: "User", subjectId: userId, before: { state: user.state, role: user.role }, after: { state: "DELETED", removed, steamIdRetained: retainSteamId }, reason: opts.reason ?? "self-service account deletion",
-    }, tx);
-    return { userId, steamIdRetained: retainSteamId, removed };
+    const removed = { sessionsRevoked: sessions.count, cases: cases.count, watchlist: watchlist.count, savedConfigs: savedConfigs.count, notifications: notifications.count, entitlementsRevoked: entitlements.count };
+    await audit({ actorId: userId, actorRole: user.role, action: "user.self_delete", subjectType: "User", subjectId: userId, before: { state: user.state, role: user.role }, after: { state: "DELETED", removed, ordersKept: true }, reason: "self-service account deletion" }, tx);
+    return { userId, removed };
   });
 }

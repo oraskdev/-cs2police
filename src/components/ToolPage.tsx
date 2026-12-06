@@ -23,7 +23,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
 
       <section aria-label={`${tool.name} tool`} className="mt-8">
         {notice && <div className="mb-4"><Notice tone="warn" title="Maintenance notice">{notice}</Notice></div>}
-        {tool.heuristic && <div className="mb-4"><Notice tone="warn" title="Heuristic output">Results from this tool are estimates based on limited information. They are uncertain, can be wrong, and are never evidence that anyone cheated.</Notice></div>}
+        {tool.heuristic && <div className="mb-4"><Notice tone="warn" title="Heuristic output">Results from this tool are estimates based on limited information. They are uncertain and can be wrong. Treat them as a starting point, never as proof of anything about a player or a system.</Notice></div>}
         {live ? (
           <div className="panel relative p-4 md:p-6">{children}</div>
         ) : (

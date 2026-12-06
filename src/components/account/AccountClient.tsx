@@ -177,7 +177,7 @@ export function DeleteAccount({ phrase }: { phrase: string }) {
   if (!open) return <button type="button" className="btn btn-danger" onClick={() => setOpen(true)}>Delete my account…</button>;
   return (
     <form onSubmit={submit} noValidate className="rounded-xl border border-[#7a2d3a] p-4">
-      <p className="text-sm text-[#ffd4d4]">This permanently deletes your cases and notes, watchlist, saved configurations, notifications and sessions, and anonymises your account. It cannot be undone.</p>
+      <p className="text-sm text-[#ffd4d4]">This permanently deletes your cases and notes, watchlist, saved configurations and notifications, signs you out everywhere and anonymises your account. It cannot be undone, and you will not be able to sign in again with this Steam account without contacting support.</p>
       <label className="label mt-3" htmlFor={id}>Type <span className="mono text-silver">{phrase}</span> to confirm</label>
       <input ref={input} id={id} className="input mono sm:max-w-sm" autoComplete="off" autoCapitalize="characters" spellCheck={false} value={value} aria-invalid={!!err} aria-describedby={`${id}-e`} onChange={(e) => { setValue(e.target.value); setErr(null); }} />
       <p id={`${id}-e`} className="mt-2 min-h-5 text-sm">{err && <span role="alert" className="text-danger">{err}</span>}</p>
