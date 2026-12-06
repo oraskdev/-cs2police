@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "CS2Police Profile Check",
-  "version": "1.0.0",
-  "description": "Open the CS2Police public profile check for the Steam profile in your current tab. User-triggered only. No automated reporting.",
+  "name": "CS2Police: Report Helper & Profile Check",
+  "version": "1.1.0",
+  "description": "Fills in Steam's report form with the report you prepared on CS2Police. You press Submit yourself. Never sends reports for you.",
   "permissions": ["activeTab"],
   "action": { "default_title": "Check this Steam profile on CS2Police", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["https://steamcommunity.com/profiles/*", "https://steamcommunity.com/id/*"], "js": ["steam.js"], "run_at": "document_idle" },
+    { "matches": ["https://cs2police.com/*"], "js": ["site.js"], "run_at": "document_start" }
+  ],
   "icons": { "48": "icon-48.png", "128": "icon-128.png" }
 }

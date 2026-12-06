@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ProfileResult } from "@/lib/steam/api";
 import { track } from "@/components/client-ui";
 import { useMe } from "@/components/HeaderClient";
-import { buildReportText, steamAppUrl, steamProfileUrl, CHAT_BIND_KEYS, chatBindCommand, chatLine, chatSayCommand, type ChatBindKey } from "./reportText";
+import { buildReportText, steamAppUrl, steamProfileUrl, CHAT_BIND_KEYS, chatBindCommand, chatLine, chatSayCommand, steamReportUrl, type ChatBindKey } from "./reportText";
 import { Notice } from "@/components/ui";
 import { ProfileCard } from "./ProfileCard";
 import { SubmitSteps } from "./SubmitSteps";
@@ -63,7 +63,7 @@ export default function ReportAssistant() {
     const text = buildReportText({ steamId, name, reason, matchContext: ctx, evidence });
     let copied = false;
     const copy = navigator.clipboard?.writeText(text).then(() => { copied = true; }).catch(() => {});
-    const opened = !!window.open(steamProfileUrl(steamId), "_blank", "noopener");
+    const opened = !!window.open(steamReportUrl(steamId, reason, text), "_blank", "noopener");
     setBusy(true);
     let caseId: string | null = null;
     try {
@@ -160,11 +160,12 @@ export default function ReportAssistant() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn btn-primary" onClick={() => void recopy()}>{recopied ? "Copied" : done.copied ? "Copy again" : "Copy report text"}</button>
-            <a className="btn btn-ghost" href={steamProfileUrl(done.steamId)} target="_blank" rel="noopener nofollow">Open on Steam</a>
+            <a className="btn btn-ghost" href={steamReportUrl(done.steamId, done.reason, done.text)} target="_blank" rel="noopener nofollow">Open on Steam</a>
             <a className="btn btn-ghost" href={steamAppUrl(done.steamId)}>Open in Steam app</a>
             {done.caseId && <Link className="btn btn-ghost" href={`/cases/${done.caseId}`}>View case</Link>}
             <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setProfile(null); setInput(""); setReason(""); setCtx(""); setEvidence(""); setError(null); }}>Report another</button>
           </div>
+          <ExtensionHint />
           <ChatBrag reason={done.reason} />
           <p className="text-sm text-dim">Reporting a player from a match you just played? The in-game report (scoreboard → player → Report) attaches the match for Valve automatically. Use the same reason there.</p>
           {done.caseId && <p className="text-sm text-dim">After you submit, open the case and mark it as submitted to keep your own record and turn on ban tracking for this account.</p>}
@@ -212,4 +213,13 @@ function ChatBrag({ reason }: { reason: string }) {
       </ul>
     </section>
   );
+}
+
+
+/** Shown only when the CS2Police browser extension is installed (it marks the page): it fills Steam's form. */
+function ExtensionHint() {
+  const [version, setVersion] = useState<string | null>(null);
+  useEffect(() => { setVersion(document.documentElement.dataset.cs2pExt ?? null); }, []);
+  if (!version) return null;
+  return <p className="rounded-lg border border-line-2 bg-[#0c1524] p-3 text-sm text-mute"><span className="badge badge-ok mr-2">Extension active</span>The CS2Police extension opens Steam’s report form and fills in the reason and text for you. Check it, then press Submit in Steam.</p>;
 }

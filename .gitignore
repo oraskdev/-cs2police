@@ -12,3 +12,4 @@ coverage
 .DS_Store
 /artifacts/tmp
 test-results/
+cs2police-extension.zip

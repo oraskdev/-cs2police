@@ -39,3 +39,15 @@ describe("in-game chat line", () => {
     expect(chatBindCommand("griefing", "F9")).toBe(`bind "F9" "say ${chatLine("griefing")}"`);
   });
 });
+
+import { reportHandoffFragment, steamReportUrl } from "@/tools/steam/reportText";
+
+describe("extension hand-off link", () => {
+  it("round-trips the reason and text, including non-ASCII names, in a URL-safe fragment", () => {
+    const text = "Player: Имя ★ 阿乐 (SteamID64 76561198000100001)";
+    const frag = reportHandoffFragment("wall_hacking", text);
+    expect(frag).toMatch(/^cs2p=[A-Za-z0-9_-]+$/);
+    expect(JSON.parse(Buffer.from(frag.slice(5), "base64url").toString("utf8"))).toEqual({ r: "wall_hacking", t: text });
+    expect(steamReportUrl("76561198000100001", "wall_hacking", text)).toBe(`https://steamcommunity.com/profiles/76561198000100001#${frag}`);
+  });
+});
