@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ProfileResult } from "@/lib/steam/api";
 import { track } from "@/components/client-ui";
 import { useMe } from "@/components/HeaderClient";
-import { buildReportText, steamAppUrl, steamProfileUrl } from "./reportText";
+import { buildReportText, steamAppUrl, steamProfileUrl, CHAT_BIND_KEYS, chatBindCommand, chatLine, chatSayCommand, type ChatBindKey } from "./reportText";
 import { Notice } from "@/components/ui";
 import { ProfileCard } from "./ProfileCard";
 import { SubmitSteps } from "./SubmitSteps";
@@ -165,10 +165,51 @@ export default function ReportAssistant() {
             {done.caseId && <Link className="btn btn-ghost" href={`/cases/${done.caseId}`}>View case</Link>}
             <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setProfile(null); setInput(""); setReason(""); setCtx(""); setEvidence(""); setError(null); }}>Report another</button>
           </div>
+          <ChatBrag reason={done.reason} />
           <p className="text-sm text-dim">Reporting a player from a match you just played? The in-game report (scoreboard → player → Report) attaches the match for Valve automatically. Use the same reason there.</p>
           {done.caseId && <p className="text-sm text-dim">After you submit, open the case and mark it as submitted to keep your own record and turn on ban tracking for this account.</p>}
         </div>
       )}
     </div>
+  );
+}
+
+
+/** After a report: a ready line for the in-game chat, as plain text, as a console command, or bound to one key. */
+function ChatBrag({ reason }: { reason: string }) {
+  const [key, setKey] = useState<ChatBindKey>("F8");
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async (id: string, text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopied(id); setTimeout(() => setCopied((c) => (c === id ? null : c)), 2000); } catch {}
+  };
+  const rows: [string, string, string, string][] = [
+    ["bind", `One key: press ${key} in a match`, chatBindCommand(reason, key), "Paste once into the CS2 console. From then on, pressing the key sends the line to chat."],
+    ["say", "Console command", chatSayCommand(reason), "Paste into the CS2 console to send it once."],
+    ["line", "Chat line", chatLine(reason), "Paste straight into the chat box."],
+  ];
+  return (
+    <section className="rounded-xl border border-line-2 bg-[#0c1524] p-4" aria-labelledby="ra-chat">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="ra-chat" className="text-base font-bold">Tell the lobby you reported</h3>
+        <label className="flex items-center gap-2 text-sm text-mute">Key
+          <select className="input h-9 w-auto py-0" value={key} onChange={(e) => setKey(e.target.value as ChatBindKey)}>
+            {CHAT_BIND_KEYS.map((k) => <option key={k} value={k}>{k}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="mt-1 text-sm text-mute">Send it after you have submitted the report in Steam. The line names no player, only that you reported.</p>
+      <ul className="mt-3 grid gap-3">
+        {rows.map(([id, label, text, hint]) => (
+          <li key={id} className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-dim">{label}</p>
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
+              <code className="mono min-w-0 flex-1 break-all rounded-lg border border-line bg-ink px-3 py-2 text-sm text-silver">{text}</code>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void copy(id, text)}>{copied === id ? "Copied" : "Copy"}</button>
+            </div>
+            <p className="mt-1 text-xs text-dim">{hint}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

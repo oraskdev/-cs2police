@@ -22,3 +22,18 @@ export function buildReportText(i: { steamId: string; name?: string | null; reas
 export const steamProfileUrl = (steamId: string) => `https://steamcommunity.com/profiles/${steamId}`;
 /** Opens the same profile inside the Steam desktop app, where the user is already signed in. */
 export const steamAppUrl = (steamId: string) => `steam://openurl/${steamProfileUrl(steamId)}`;
+
+// ——— In-game chat line: tell the lobby you reported, without naming anyone ———
+// The line never contains the reported player's name or SteamID: a chat message is public to the match, and an
+// accusation there helps nobody. It is plain ASCII with no quotes or semicolons so it is safe inside a console command.
+export const CHAT_BIND_KEYS = ["F5", "F6", "F7", "F8", "F9", "F10", "F11"] as const;
+export type ChatBindKey = (typeof CHAT_BIND_KEYS)[number];
+
+export function chatLine(reason: string): string {
+  const why = REASON_LABEL[reason];
+  return `Reported a player${why ? ` for ${why}` : ""} with CS2Police.com - Play fair. Fight cheaters.`;
+}
+/** Paste into the CS2 console: sends the line to all chat once. */
+export const chatSayCommand = (reason: string) => `say "${chatLine(reason)}"`;
+/** Paste into the console (or autoexec.cfg) once: afterwards one key press sends the line. */
+export const chatBindCommand = (reason: string, key: ChatBindKey = "F8") => `bind "${key}" "say ${chatLine(reason)}"`;

@@ -19,3 +19,23 @@ describe("report text", () => {
     expect(steamAppUrl("76561197960287930")).toBe("steam://openurl/https://steamcommunity.com/profiles/76561197960287930");
   });
 });
+
+import { chatBindCommand, chatLine, chatSayCommand } from "@/tools/steam/reportText";
+
+describe("in-game chat line", () => {
+  it("names the reason and the site, never a player, and fits the chat limit", () => {
+    for (const r of ["aim_hacking", "wall_hacking", "other_hacking", "griefing", "abusive_comms", "unknown"]) {
+      const l = chatLine(r);
+      expect(l).toContain("CS2Police.com");
+      expect(l.length).toBeLessThanOrEqual(127);
+      expect(l).toMatch(/^[\x20-\x7E]+$/);
+      expect(l).not.toMatch(/["';]|7656119/);
+    }
+    expect(chatLine("aim_hacking")).toContain("for aim hacking");
+    expect(chatLine("unknown")).toBe("Reported a player with CS2Police.com - Play fair. Fight cheaters.");
+  });
+  it("builds a say command and a one-key bind", () => {
+    expect(chatSayCommand("griefing")).toBe(`say "${chatLine("griefing")}"`);
+    expect(chatBindCommand("griefing", "F9")).toBe(`bind "F9" "say ${chatLine("griefing")}"`);
+  });
+});
