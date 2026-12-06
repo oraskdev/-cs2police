@@ -20,13 +20,17 @@ function Bar({ value, max, label }: { value: number; max: number; label: string 
   );
 }
 
+/** A figure that links to its underlying records when the viewer may open them. */
+function N({ n, href, on }: { n: number; href: string; on: boolean }) {
+  return on ? <Link href={href} className="text-blue-2 underline underline-offset-2">{n.toLocaleString("en-US")}</Link> : <>{n.toLocaleString("en-US")}</>;
+}
+
 export default async function UserMetricsPage() {
   const { user } = await adminPage("users.read_aggregate");
   const [m, analyticsOn] = await Promise.all([userMetrics(8), flag("flag.analytics")]);
   const canList = can(user.role, "users.read");
   const canSpend = canList && can(user.role, "finance.read");
   const L = (href: string, on = canList) => (on ? href : "/admin/users/metrics");
-  const N = ({ n, href, on = canList }: { n: number; href: string; on?: boolean }) => (on ? <Link href={href} className="text-blue-2 underline underline-offset-2">{n.toLocaleString("en-US")}</Link> : <>{n.toLocaleString("en-US")}</>);
   const maxCohort = Math.max(0, ...m.cohorts.map((c) => c.size));
   const maxTool = Math.max(0, ...m.tools.map((t) => t.count));
 
@@ -50,8 +54,8 @@ export default async function UserMetricsPage() {
               <caption className="sr-only">Conversion of all accounts</caption>
               <thead><tr><th scope="col">Step</th><th scope="col">Users</th><th scope="col">Share of all users</th><th scope="col">Visual</th></tr></thead>
               <tbody>
-                <tr><th scope="row" className="!normal-case !tracking-normal">Signed up</th><td className="mono"><N n={m.total} href="/admin/users" /></td><td className="mono">{m.total === 0 ? "n/a" : "100.0%"}</td><td><Bar value={m.total} max={m.total} label={`${m.total} users signed up`} /></td></tr>
-                <tr><th scope="row" className="!normal-case !tracking-normal">Prepared at least one case</th><td className="mono"><N n={m.withCase} href="/admin/users?minCases=1" /></td><td className="mono">{pctText(pct(m.withCase, m.total))}</td><td><Bar value={m.withCase} max={m.total} label={`${m.withCase} of ${m.total} users prepared a case`} /></td></tr>
+                <tr><th scope="row" className="!normal-case !tracking-normal">Signed up</th><td className="mono"><N n={m.total} href="/admin/users" on={canList} /></td><td className="mono">{m.total === 0 ? "n/a" : "100.0%"}</td><td><Bar value={m.total} max={m.total} label={`${m.total} users signed up`} /></td></tr>
+                <tr><th scope="row" className="!normal-case !tracking-normal">Prepared at least one case</th><td className="mono"><N n={m.withCase} href="/admin/users?minCases=1" on={canList} /></td><td className="mono">{pctText(pct(m.withCase, m.total))}</td><td><Bar value={m.withCase} max={m.total} label={`${m.withCase} of ${m.total} users prepared a case`} /></td></tr>
                 <tr><th scope="row" className="!normal-case !tracking-normal">Has a confirmed order</th><td className="mono"><N n={m.withOrder} href="/admin/users?minSpend=0.01" on={canSpend} /></td><td className="mono">{pctText(pct(m.withOrder, m.total))}</td><td><Bar value={m.withOrder} max={m.total} label={`${m.withOrder} of ${m.total} users have a confirmed order`} /></td></tr>
               </tbody>
             </table>
@@ -60,7 +64,7 @@ export default async function UserMetricsPage() {
         </Card>
 
         <Card title="Churn proxy">
-          <p className="mono text-3xl font-bold text-silver"><N n={m.churn} href="/admin/users?inactiveDays=30" /></p>
+          <p className="mono text-3xl font-bold text-silver"><N n={m.churn} href="/admin/users?inactiveDays=30" on={canList} /></p>
           <p className="mt-1 text-sm text-mute">Active-state accounts with no recorded activity in the last 30 days (or none at all){m.total > 0 ? ` — ${pctText(pct(m.churn, m.total))} of all users` : ""}.</p>
           <p className="hint">This is a proxy, not true churn: the service has no subscription, so “churned” only means “not seen recently”. Activity time is updated at most every five minutes while a signed-in user browses.</p>
         </Card>
@@ -79,7 +83,7 @@ export default async function UserMetricsPage() {
                   {m.cohorts.map((c) => (
                     <tr key={c.week}>
                       <th scope="row" className="mono whitespace-nowrap !normal-case !tracking-normal">{c.week}</th>
-                      <td className="mono"><N n={c.size} href={`/admin/users?from=${c.week}&to=${c.weekEnd}`} /></td>
+                      <td className="mono"><N n={c.size} href={`/admin/users?from=${c.week}&to=${c.weekEnd}`} on={canList} /></td>
                       <td className="min-w-[110px]"><Bar value={c.size} max={maxCohort} label={`${c.size} sign-ups in the week of ${c.week}`} /></td>
                       {c.retained.map((r, k) => <td key={k} className="mono whitespace-nowrap">{r === null ? <span className="text-dim" title={c.size === 0 ? "Empty cohort" : "This week has not started yet"}>—</span> : `${(r * 100).toFixed(0)}%`}</td>)}
                     </tr>

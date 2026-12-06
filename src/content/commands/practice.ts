@@ -231,7 +231,7 @@ export const practiceCommands = define("practice", [
     server: true,
     summary: "mp_warmup_end ends the warmup period immediately and starts the match.",
     details: [
-      "When you start a local game it normally begins in warmup, with respawning and a countdown. This command skips the remaining time and moves straight to the first round. On a private server it is the usual way to start a scrim once all ten players have connected.",
+      "When you start a local game it normally begins in warmup, with respawning and a countdown. This command skips the remaining time and moves straight to the first round. On a private server it is the usual way to start a scrim once all ten players have connected, and on a local map it saves you from sitting through the countdown every time you load a level to practise.",
       "It is a server command, so only the host or an administrator can run it, but it does not need cheats. Its opposite is mp_warmup_start, which puts the game back into warmup. If you want the reverse of ending warmup, namely staying in it for as long as you like so you can practise with respawns, set mp_warmup_pausetimer to 1 instead; the countdown stops and warmup continues until you release it.",
     ],
     examples: [

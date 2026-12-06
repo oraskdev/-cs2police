@@ -5,12 +5,12 @@ import { db } from "@/lib/db";
 import { can } from "@/lib/rbac";
 import { inclusiveTo } from "@/lib/admin/safety";
 import { ORDER_STATUSES, dec, orderWhere, reconciliationReasons } from "@/lib/admin/finance";
+import { statusTone } from "@/components/admin/finance/status";
 import { Empty, F, FilterBar, PageHead, Pager, fmtDT, usd } from "@/components/admin/ui";
 
 export const metadata = { title: "Orders" };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
-export const statusTone = (s: OrderStatus) => (s === "CONFIRMED" ? "badge-ok" : s === "FAILED" || s === "EXPIRED" ? "badge-danger" : s === "REFUNDED" || s === "REFUND_REQUESTED" || s === "PARTIALLY_PAID" ? "badge-warn" : "badge-blue");
 const short = (v: string | null, n = 14) => (v ? (v.length > n ? `${v.slice(0, n)}…` : v) : "—");
 
 export default async function OrdersPage({ searchParams }: { searchParams: SP }) {

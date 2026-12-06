@@ -26,7 +26,7 @@ export const dataTools: ToolMeta[] = [
       { heading: "How the search works", body: [
         "The search runs entirely in your browser over a small built-in index, so results update as you type and nothing you enter is sent anywhere. Each entry in the index holds the command name, its category, whether it is a stored setting or an action, its default value where the game defines one, and a one-sentence summary.",
         "Your query is split into words, and every word has to appear in either the command name or the summary. Underscores, hyphens and plus signs are treated as spaces, which means you do not need to remember exact spelling: crosshair gap finds cl_crosshair_gap, and jump finds the +jump action as well as the server settings that govern jumping. Results are ranked so that exact and prefix matches on the name come first, then commands whose name contains your words, then commands that only mention them in the description.",
-        "Because descriptions are searched too, you can look for an outcome instead of a name. Searching for left hand returns the commands that control which hand holds your weapon, and searching for packet loss returns the telemetry and buffering settings, even though neither phrase appears in a command name.",
+        "Because descriptions are searched too, you can look for an outcome instead of a name. Searching for left hand returns the commands that control which hand holds your weapon, and searching for packet loss returns the buffering setting that smooths it over, even though neither phrase appears in a command name.",
       ] },
       { heading: "Where the data comes from", body: [
         `Every command in the index was checked against a dump of the live game, build ${VERIFIED_BUILD.patch} dated ${VERIFIED_BUILD.date}, published by the SteamDatabase GameTracking project. Default values, value ranges and the cheat flag are taken from that dump. Explanations of behaviour are our own and are cross-checked against Valve's official release notes wherever a change was announced there.`,
@@ -39,7 +39,7 @@ export const dataTools: ToolMeta[] = [
     ],
     examples: [
       { title: "Finding a command by what it does", body: "Typing radar zoom returns cl_radar_scale first, with its summary explaining that it sets how zoomed in the radar map is and that the default is 0.7. Copy it, paste it into the console and add your value, for example cl_radar_scale 0.4." },
-      { title: "Checking an old CS:GO command", body: "Typing net_graph returns the telemetry settings instead of a net_graph entry, because their summaries mention the command they replaced. That tells you the old overlay does not exist in CS2 and shows you which settings to use for frame time and ping." },
+      { title: "Checking an old CS:GO command", body: "Typing netgraph returns cl_hud_telemetry_serverrecvmargin_graph_show, whose summary states that it is the official replacement for cq_netgraph. There is no net_graph entry, because that CS:GO overlay does not exist in CS2; the telemetry settings listed under Network & performance show frame time and ping instead." },
       { title: "Filtering to practice commands", body: "Choosing the Practice & server (sv_cheats) category with an empty search box lists the practice helpers in one place, including noclip, the grenade trajectory preview settings and warmup controls, each marked if it needs sv_cheats 1." },
     ],
     faq: [

@@ -102,7 +102,7 @@ export const crosshairCommands = define("crosshair", [
     summary: "cl_crosshair_t hides the top bar of the crosshair, turning the cross into a T shape; it is off by default.",
     details: [
       "With this enabled the game simply does not draw the upper bar. The left, right and bottom bars keep the length, thickness, gap and colour you have set, so nothing else about the crosshair changes. The game's own description of the variable is exactly that: a T-style crosshair that hides the top bar.",
-      "The T shape is a preference that mostly appeals to players who control recoil by pulling down: with no bar above the centre, the area where the first bullets climb is unobstructed, and head-height targets are not hidden behind the top line. It is purely visual and has no effect on accuracy.",
+      "The T shape is a preference that mostly appeals to players who control recoil by pulling down: with no bar above the centre, the area where the first bullets climb is unobstructed, and head-height targets are not hidden behind the top line. It is purely visual and has no effect on accuracy. Try it for a few sessions before deciding, because a missing top bar changes how the crosshair frames a head-height target and can feel odd at first.",
     ],
     examples: [
       ["cl_crosshair_t 1", "Remove the top bar for a T-style crosshair."],

@@ -5,7 +5,7 @@ import { audit } from "@/lib/audit";
 import { encrypt } from "@/lib/crypto";
 import { getOwnCase } from "@/lib/cases";
 import {
-  abuseLinks, addReporterRiskFlag, caseKpis, getCaseMeta, listAbuse, listCases, moderateCase, requestPoll, resolveAbuse, revealEvidence,
+  abuseLinks, addReporterRiskFlag, caseKpis, getCaseMeta, listAbuse, listCases, moderateCase, monitoringSnapshot, requestPoll, resolveAbuse, revealEvidence,
   setReporterRestriction, SIGNAL_THRESHOLDS, type Actor,
 } from "@/lib/admin/safety";
 
@@ -195,13 +195,32 @@ describe("abuse reports", () => {
   });
 });
 
+describe("monitoring snapshot", () => {
+  it("reads every block (null would mean unavailable) and counts watch items by source", async () => {
+    const before = await monitoringSnapshot();
+    await db.watchlistItem.create({ data: { userId: reporter.id, targetSteamId: sid(90), source: "free" } });
+    await db.watchlistItem.create({ data: { userId: reporter.id, targetSteamId: sid(91), source: "enhanced", lastCheckedAt: new Date() } });
+    const obs = await db.banObservation.create({ data: { steamId: sid(90), bans: { vac: 1, game: 0, community: false, economy: "none" }, changes: { vac: { from: 0, to: 1 } } } });
+    const fail = await db.notification.create({ data: { userId: reporter.id, type: "ban_change", channel: "email", subject: "s", body: "b", status: "FAILED", error: "synthetic failure" } });
+    const s = await monitoringSnapshot();
+    await db.banObservation.delete({ where: { id: obs.id } });
+    for (const k of ["items", "overdue", "neverChecked", "jobs", "observations", "observations24h", "notifications", "notifications7d", "failed", "heartbeat", "settings"] as const) expect(s[k], k).not.toBeNull();
+    expect(s.items!.free - before.items!.free).toBeGreaterThanOrEqual(1);
+    expect(s.items!.enhanced - before.items!.enhanced).toBeGreaterThanOrEqual(1);
+    expect(s.overdue! - before.overdue!).toBeGreaterThanOrEqual(1); // the never-checked item is due
+    expect(s.observations!.some((o) => o.id === obs.id)).toBe(true);
+    expect(s.failed!.find((n) => n.id === fail.id)).toMatchObject({ error: "synthetic failure", channel: "email" });
+    expect(JSON.stringify(s.failed)).not.toContain('"body"');
+    expect(s.notifications!.find((n) => n.channel === "email" && n.status === "FAILED")!.count).toBeGreaterThanOrEqual(1);
+  });
+});
+
 describe("manual poll", () => {
   it("enqueues once per minute", async () => {
     const t = new Date(`2001-07-01T10:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}:05Z`);
     await db.job.deleteMany({ where: { idempotencyKey: { startsWith: "manual:watchlist.poll:2001-" } } });
     const a = await requestPoll(actor, t);
     expect(a.queued).toBe(true);
-    // Far in the past so a running worker would process it as a normal poll; remove it right away.
     const b = await requestPoll(actor, new Date(t.getTime() + 20_000));
     expect(b).toMatchObject({ queued: false, jobId: null, key: a.key });
     expect(await db.job.count({ where: { idempotencyKey: a.key, type: "watchlist.poll" } })).toBe(1);

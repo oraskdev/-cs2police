@@ -4,6 +4,7 @@ import "./globals.css";
 import { env } from "@/lib/env";
 import { SITE_NAME, TAGLINE } from "@/lib/seo";
 import { Beacon } from "@/components/Beacon";
+import { googleTagSnippet } from "@/lib/gtag";
 
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -25,6 +26,11 @@ export const viewport: Viewport = { themeColor: "#0B111B", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${chakra.variable} ${inter.variable} ${jb.variable}`}>
+      {env.gtmId && (
+        <head>
+          <script id="google-tag" dangerouslySetInnerHTML={{ __html: googleTagSnippet(env.gtmId) }} />
+        </head>
+      )}
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}

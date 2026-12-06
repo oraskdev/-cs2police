@@ -2,12 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const CSP = [
   "default-src 'self'",
-  // Next.js inlines small bootstrap scripts; no third-party script origins are allowed.
-  "script-src 'self' 'unsafe-inline'",
+  // Next.js inlines small bootstrap scripts. The only third-party script origin is the owner's Google tag.
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com",
+  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
