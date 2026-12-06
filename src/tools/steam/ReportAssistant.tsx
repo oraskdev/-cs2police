@@ -56,8 +56,10 @@ export default function ReportAssistant() {
    * The copy and the new tab happen first, inside the click itself, so browsers do not block them.
    * Nothing is sent to Steam by us: the user presses Submit in Steam.
    */
-  async function report() {
-    if (!profile?.summary || !reason || busy || !me?.user) return;
+  async function report(chosen: string = reason) {
+    if (!profile?.summary || !chosen || busy || !me?.user) return;
+    const reason = chosen;
+    setReason(chosen);
     setError(null);
     const steamId = profile.steamId, name = profile.summary.personaName;
     const text = buildReportText({ steamId, name, reason, matchContext: ctx, evidence });
@@ -82,14 +84,13 @@ export default function ReportAssistant() {
     try { await navigator.clipboard.writeText(done.text); setRecopied(true); setTimeout(() => setRecopied(false), 2000); } catch {}
   }
 
-  const signInHref = profile ? `/api/auth/steam/login?next=${encodeURIComponent(`/report-cs2-player?id=${profile.steamId}${reason ? `&reason=${reason}` : ""}`)}` : "/api/auth/steam/login?next=%2Freport-cs2-player";
   const reasonLabel = (r: string) => REASONS.find((x) => x[0] === r)?.[1] ?? r;
   return (
     <div>
       <form onSubmit={(e) => { e.preventDefault(); void find(input); }} noValidate>
         <label htmlFor="ra-in" className="label">Steam profile link or SteamID64 of the player</label>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input id="ra-in" className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} aria-describedby="ra-msg" aria-invalid={!!error && !profile} />
+          <input id="ra-in" className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData("text").trim(); if (/steamcommunity\.com\/|^7656119\d{10}$/.test(v)) { e.preventDefault(); setInput(v); void find(v); } }} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} aria-describedby="ra-msg" aria-invalid={!!error && !profile} />
           <button className="btn btn-primary" type="submit" disabled={busy || !input.trim()}>{busy && !profile ? "Finding…" : "Find player"}</button>
         </div>
         <p id="ra-msg" className={`mt-2 text-sm ${error ? "text-danger" : "text-dim"}`} role={error ? "alert" : undefined}>{error ?? "Only steamcommunity.com links are accepted."}</p>
@@ -99,20 +100,9 @@ export default function ReportAssistant() {
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           <ProfileCard p={profile} showActions={false} />
           {profile.summary && (
-            <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); void report(); }}>
-              <fieldset>
-                <legend className="label">What are you reporting?</legend>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {REASONS.map(([v, l, d]) => (
-                    <label key={v} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border p-3 ${reason === v ? "border-blue bg-[rgba(66,141,255,.1)]" : "border-line hover:border-line-2"}`}>
-                      <input type="radio" name="reason" value={v} checked={reason === v} onChange={() => setReason(v)} className="mt-0.5" />
-                      <span><span className="block font-semibold text-silver">{l}</span><span className="block text-sm text-mute">{d}</span></span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+            <div className="mt-6 space-y-5">
               <details className="rounded-xl border border-line p-4">
-                <summary className="cursor-pointer text-sm font-semibold text-blue-2">Add match details <span className="font-normal text-dim">(optional, makes the report more useful)</span></summary>
+                <summary className="cursor-pointer text-sm font-semibold text-blue-2">Add match details first <span className="font-normal text-dim">(optional, makes the report more useful)</span></summary>
                 <div className="mt-4 space-y-4">
                   <div>
                     <label htmlFor="ra-ctx" className="label">Match</label>
@@ -125,14 +115,22 @@ export default function ReportAssistant() {
                   </div>
                 </div>
               </details>
-              <div className="flex flex-wrap items-center gap-3">
-                {me?.user
-                  ? <button type="submit" className="btn btn-primary" disabled={!reason || busy}>{busy ? "Opening Steam…" : "Report on Steam"}</button>
-                  : <a className="btn btn-primary" href={signInHref} rel="nofollow">Sign in with Steam to report</a>}
-                <span className="text-sm text-dim">{me?.user ? "Copies your report and opens this player on Steam. You press Submit there." : "Free. We only receive your public SteamID, never your password."}</span>
+              <div>
+                <p className="label">{me?.user ? "One click: pick what you saw" : "Pick what you saw"}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {REASONS.map(([v, l, d]) => {
+                    const cls = `flex min-h-11 w-full items-start gap-3 rounded-xl border p-3 text-left ${reason === v ? "border-blue bg-[rgba(66,141,255,.1)]" : "border-line hover:border-blue"}`;
+                    const body = <span><span className="block font-semibold text-silver">{l} <span aria-hidden="true" className="text-blue-2">→</span></span><span className="block text-sm text-mute">{d}</span></span>;
+                    return me?.user
+                      ? <button key={v} type="button" className={cls} disabled={busy} onClick={() => void report(v)}>{body}</button>
+                      : <a key={v} className={cls} rel="nofollow" href={`/api/auth/steam/login?next=${encodeURIComponent(`/report-cs2-player?id=${profile.steamId}&reason=${v}`)}`}>{body}</a>;
+                  })}
+                </div>
+                <p className="mt-2 text-sm text-dim">{busy ? "Opening Steam…" : me?.user ? "Your report is copied and the player opens on Steam. You press Submit there." : "You'll sign in with Steam first (free, we only receive your public SteamID), then it's one click."}</p>
+                {me?.user && reason && !busy && <button type="button" className="btn btn-primary mt-3" onClick={() => void report()}>Report on Steam · {reasonLabel(reason)}</button>}
               </div>
               <p className="text-xs text-dim">Report honestly and only what you saw. CS2Police cannot submit reports for you and cannot promise any outcome; Valve decides.</p>
-            </form>
+            </div>
           )}
         </div>
       )}

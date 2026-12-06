@@ -105,9 +105,9 @@ test.describe("report flow and account isolation", () => {
     expect((await request.get("/id/some_vanity-1", { maxRedirects: 0 })).headers()["location"]).toContain("id=https%3A%2F%2Fsteamcommunity.com%2Fid%2Fsome_vanity-1");
     expect((await request.get("/profiles/123", { maxRedirects: 0 })).status()).toBe(404);
     await page.goto(`/profiles/${TARGET}`);
-    await page.getByText("Aim hacking").first().click({ timeout: 20_000 });
-    await expect(page.getByRole("button", { name: "Report on Steam" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Sign in with Steam to report" })).toHaveAttribute("href", new RegExp(`next=.*${TARGET}.*aim_hacking`));
+    // Signed out, each reason is a sign-in link that comes back with the reason chosen.
+    await expect(page.getByRole("link", { name: /Aim hacking/ })).toHaveAttribute("href", new RegExp(`next=.*${TARGET}.*aim_hacking`), { timeout: 20_000 });
+    await expect(page.getByRole("button", { name: /Report on Steam/ })).toHaveCount(0);
   });
 
   test("signed-in user prepares a private case; another user cannot read it (IDOR) and CSRF is blocked", async ({ browser, playwright, baseURL }) => {
@@ -117,13 +117,13 @@ test.describe("report flow and account isolation", () => {
     await page.goto(`/report-cs2-player?id=${TARGET}`);
     await page.locator("#ra-in").fill(TARGET);
     await page.getByRole("button", { name: "Find player" }).click();
-    await page.getByText("Wall hacking").first().click({ timeout: 20_000 });
-    await page.getByText("Add match details").click();
+    await page.getByText("Add match details").click({ timeout: 20_000 });
     await page.locator("#ra-ev").fill("Synthetic E2E note: round 9, tick 41200.");
     // The Steam tab is intercepted so the test never loads steamcommunity.com.
     await a.route(/steamcommunity\.com/, (r) => r.fulfill({ status: 200, body: "stub" }));
+    // One click on the reason copies the report and opens Steam.
     const popup = page.waitForEvent("popup");
-    await page.getByRole("button", { name: "Report on Steam" }).click();
+    await page.getByRole("button", { name: /Wall hacking/ }).click();
     expect((await popup).url()).toContain(`steamcommunity.com/profiles/${TARGET}`);
     await expect(page.locator("#ra-text")).toHaveValue(/suspected wall hacking[\s\S]*round 9, tick 41200/);
     await expect(page.getByText("Not submitted yet")).toBeVisible();
