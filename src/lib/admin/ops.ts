@@ -49,7 +49,14 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "flag.email_notifications": flagMeta("Email notifications", "Off: notifications are shown in the dashboard only; no email is sent."),
   "flag.news_auto_publish": flagMeta("Auto-publish validated AI news drafts", "Off (recommended): every AI draft waits in the review queue for a human. On: drafts that pass the validator publish without review."),
   "flag.ai_drafts": flagMeta("AI news drafts", "Off: news.fetch still stores official posts but no AI draft job is queued."),
-  "flag.inventory_lookup": flagMeta("Inventory lookup", "Off: inventory-based tools stay unavailable."),
+  "flag.inventory_lookup": flagMeta("Inventory tools", "Kill switch. Off: the inventory value and lookup tools return 404 from their API, the leaderboard pages return 404, and the price refresh and leaderboard jobs make no outbound requests."),
+  "flag.inventory_discovery": flagMeta("Inventory discovery crawl", "Pause switch. Off: the inventory.discover job does nothing. Lookups and the refresh of already listed accounts continue."),
+  "inventory.min_value_cents": intMeta("abuse", "Leaderboard minimum value", "Accounts below this estimated value are not listed and are dropped at the next refresh.", 0, 100_000_000, "US cents"),
+  "inventory.crawl_max_depth": intMeta("abuse", "Discovery: maximum depth", "How many friend-list hops from a seed account the discovery crawl may go. 0 values seeds only.", 0, 5, "hops"),
+  "inventory.crawl_per_run": intMeta("abuse", "Discovery: accounts per run", "Maximum accounts processed per run of inventory.discover (every 15 minutes) and per run of the leaderboard refresh (hourly).", 1, 200, "accounts"),
+  "inventory.crawl_delay_ms": intMeta("abuse", "Discovery: delay between Steam requests", "Pause after each account and between inventory pages. Kept slow on purpose.", 1000, 60_000, "ms"),
+  "inventory.crawl_daily_cap": intMeta("abuse", "Discovery: daily Steam request cap", "Inventory and friend-list requests per UTC day, shared by discovery and the leaderboard refresh. Both stop for the day when it is reached.", 0, 50_000, "requests / day"),
+  "inventory.crawl_queue_cap": intMeta("abuse", "Discovery: queue size cap", "No new accounts are queued once the discovery queue holds this many rows.", 0, 1_000_000, "rows"),
   "flag.faceit": flagMeta("FACEIT integration", "Off: FACEIT data is never requested, even if an API key is configured."),
   "flag.discord": flagMeta("Discord distribution", "Off: Discord bot features are disabled, even if credentials are configured."),
   "flag.telegram": flagMeta("Telegram distribution", "Off: Telegram bot features are disabled, even if credentials are configured."),
@@ -167,7 +174,7 @@ export const TOOL_CACHES: Record<string, { kinds: CacheKind[]; label: string }> 
   "cs2-player-count": { kinds: ["players"], label: "Latest player-count sample (history is kept)" },
 };
 /** Background job that refreshes a tool's data, where one exists. */
-export const TOOL_REFRESH_JOB: Record<string, string> = { "cs2-player-count": "metrics.players", "cs2-ban-tracker": "watchlist.poll" };
+export const TOOL_REFRESH_JOB: Record<string, string> = { "cs2-player-count": "metrics.players", "cs2-ban-tracker": "watchlist.poll", "cs2-inventory-value": "prices.refresh", "cs2-inventory-lookup": "prices.refresh" };
 
 /** Deletes cached provider data for one tool. The Steam caches are shared by the Steam tools (stated in the UI). */
 export async function clearToolCache(slug: string, actor: Actor): Promise<Record<string, number>> {

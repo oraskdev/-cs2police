@@ -34,6 +34,8 @@ export const PERMISSIONS = {
   "audit.read": ["ADMIN", "OWNER"],
   "audit.export": ["OWNER"],
   "staff.manage": ["OWNER"],
+  "giveaway.read": ["SUPPORT", "ADMIN", "OWNER"],
+  "giveaway.manage": ["ADMIN", "OWNER"], // settings, draw, disqualify, reveal contact details, export
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -43,7 +45,7 @@ export function can(role: Role | null | undefined, perm: Permission): boolean {
 }
 
 /** Actions that require a fresh second-factor check (within the reauth window). */
-export const SENSITIVE: Permission[] = ["roles.assign", "users.delete", "users.export", "users.bulk", "users.entitle", "finance.manage", "settings.write", "audit.export", "staff.manage"];
+export const SENSITIVE: Permission[] = ["roles.assign", "users.delete", "users.export", "users.bulk", "users.entitle", "finance.manage", "settings.write", "audit.export", "staff.manage", "giveaway.manage"];
 
 export const STAFF_ROLES: Role[] = ["ANALYST", "CONTENT_EDITOR", "SUPPORT", "ADMIN", "OWNER"];
 export const ROLE_RANK: Record<Role, number> = { USER: 0, ANALYST: 1, CONTENT_EDITOR: 1, SUPPORT: 2, ADMIN: 3, OWNER: 4 };

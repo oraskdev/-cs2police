@@ -8,7 +8,10 @@ import { aiAvailable, aiComplete } from "../ai";
 import { sendEmail } from "../email";
 import { providerFetch, logError } from "../usage";
 import { enqueue, type Handler } from "./queue";
+import { purgeGiveawayContactData } from "../giveaway";
 import { validateDraft, slugify } from "../news";
+import { refreshPrices } from "../prices";
+import { discoverInventories, refreshLeaderboard } from "../inventory";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -150,7 +153,9 @@ export const handlers: Record<string, Handler> = {
       db.job.deleteMany({ where: { status: "DONE", finishedAt: { lt: new Date(now.getTime() - 14 * 86400_000) } } }),
     ]);
     await db.steamProfileCache.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });
+    await db.inventorySnapshot.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });
     await db.metricSnapshot.deleteMany({ where: { key: "cs2.status", ts: { lt: new Date(now.getTime() - 2 * 86400_000) } } });
+    await purgeGiveawayContactData(now).catch(() => null); // giveaway emails and trade links, 90 days after the end
     return { evidenceCleared: ev.count, pageviews: pv.count, events: evts.count, nonces: nonce.count, rateLimits: rl.count, sessions: sess.count, archivedCases: arch.count, errors: errs.count, jobs: jobs.count };
   },
 
@@ -190,5 +195,24 @@ export const handlers: Record<string, Handler> = {
     }
     await db.setting.upsert({ where: { key: "seo.indexnow.last" }, create: { key: "seo.indexnow.last", value: { at: new Date().toISOString(), submitted: urls.length } }, update: { value: { at: new Date().toISOString(), submitted: urls.length } } });
     return { submitted: urls.length };
+  },
+
+  /** Skinport public price list → ItemPrice. At most one request per run; Skinport allows 8 per 5 minutes. */
+  "prices.refresh": async () => {
+    if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
+    return refreshPrices();
+  },
+
+  /** Re-values listed leaderboard accounts sequentially, oldest first; drops private, below-minimum and excluded ones. */
+  "inventory.leaderboard_refresh": async () => {
+    if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
+    return refreshLeaderboard();
+  },
+
+  /** Rate-limited discovery of public inventories from seed accounts and public friend lists. */
+  "inventory.discover": async () => {
+    if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
+    if (!(await flag("flag.inventory_discovery"))) return { skipped: "discovery paused" };
+    return discoverInventories();
   },
 };

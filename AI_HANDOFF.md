@@ -26,7 +26,9 @@ These are product and safety rules. Any change that violates one is wrong, whate
 - **Never automate Steam reports.** No report bots, no mass reporting, no submitting on a user's behalf.
 - **Never promise a ban** or any outcome. Never imply reports are guaranteed to work.
 - **No public accusation pages.** Lookups (`/lookup/*`) and cases (`/cases/*`) are private, `noindex`, and out of sitemaps.
-- **Never ask for a Steam password, cookies, Steam Guard codes or trade links.** Sign-in is Steam OpenID 2.0 only.
+- **Never ask for a Steam password, cookies or Steam Guard codes.** Sign-in is Steam OpenID 2.0 only. The one
+  place a trade link is requested is the giveaway entry form (owner decision), where it is needed to deliver a
+  prize; it is validated against the signed-in account, stored encrypted and never shown publicly.
 - **Never invent data.** No fake users, payments, metrics, testimonials, statistics or placeholder numbers. If
   data is unavailable, the page says "unavailable". Features without a working data source are hidden or flagged off.
 - **Ban data is always labelled** as account-wide, from the Steam Web API, with fetch time, and "not an accusation".
@@ -93,8 +95,11 @@ docs/                    Architecture diagram, screenshots, crawl reports
 - To add a tool: add a `ToolMeta` entry, add the component, write a unit test, list the test file in `tests`.
   The tool appears in the directory, sitemap and `llms.txt` automatically when `status: "live"`.
 
-Current counts: **51 live tools**, 4 declared-but-unavailable (inventory lookup, inventory value, skin price
-comparison, tournament calendar — each needs a licensed data source), 2 in the optional FACEIT module.
+Current counts: **53 live tools**, 2 declared-but-unavailable (skin price comparison, tournament calendar — each
+needs a licensed data source), 2 in the optional FACEIT module. The inventory value and inventory lookup tools use the
+Steam Web API (IEconService) and Skinport's public price list; logic in `src/lib/inventory.ts` and `src/lib/prices.ts`,
+leaderboard at `/inventory-leaderboard`, admin at `/admin/inventory`. Live Steam inventory and friend-list fetching
+has not been verified from production.
 
 ## 6. Commands
 
@@ -146,7 +151,8 @@ Environment variable names (values are never in the repo; see `.env.example`):
 | `flag.faceit` | off | Optional FACEIT module. Also needs an API key. While off, FACEIT pages and API return 404 |
 | `flag.email_notifications` | off | Outbound notification email |
 | `flag.news_auto_publish` | off | AI news drafts are published only after human approval |
-| `flag.inventory_lookup` | off | Reserved; no data source |
+| `flag.inventory_lookup` | on | Kill switch for the inventory value / lookup tools, price refresh and inventory leaderboard |
+| `flag.inventory_discovery` | on | Pause switch for the `inventory.discover` crawl (public friend lists → public inventories). Limits: `inventory.crawl_*` settings |
 | `flag.discord`, `flag.telegram` | on | Kill switches; the channels also need their credentials in the environment |
 | `flag.maintenance` | off | Public pages return 503 with Retry-After; admin stays reachable |
 

@@ -11,6 +11,7 @@ import { publishedNews } from "@/lib/content";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
+import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
 
 export const revalidate = 300;
 
@@ -67,6 +68,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Giveaway promotion: renders nothing unless a giveaway is open for entries */}
+      <GiveawayHomeSection />
 
       {/* Real numbers only */}
       <section className="border-b border-line bg-ink-2" aria-label="Live figures">

@@ -32,6 +32,8 @@ export const env = {
     return v;
   },
   get steamApiKey() { return opt("STEAM_API_KEY"); },
+  /** Optional second hostname that only redirects Steam-style profile paths into the report flow (e.g. rpsteamcommunity.com). */
+  get shortcutHost() { const v = opt("SHORTCUT_HOST")?.toLowerCase(); return v && /^[a-z0-9.-]{4,80}$/.test(v) ? v : undefined; },
   /** One-time creation of the super-administrator. Ignored once that account exists. */
   get adminBootstrapEmail() { return opt("ADMIN_BOOTSTRAP_EMAIL"); },
   get adminBootstrapPassword() { return process.env.ADMIN_BOOTSTRAP_PASSWORD || undefined; },

@@ -168,6 +168,8 @@ const num = (d: { toString(): string } | null | undefined) => (d === null || d =
 export async function exportUserData(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) throw new HttpError(404, "Account not found.", "not_found");
+  const inventoryLeaderboard = await db.inventoryLeaderboardEntry.findUnique({ where: { steamId: user.steamId } });
+  const inventoryExclusion = await db.inventoryExclusion.findUnique({ where: { steamId: user.steamId } });
   const [cases, watchlist, orders, entitlements, notifications, tickets, savedConfigs, sessions, abuseReports, pageViews, events] = await Promise.all([
     db.case.findMany({ where: { reporterId: userId }, orderBy: { createdAt: "asc" } }),
     db.watchlistItem.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
@@ -182,6 +184,10 @@ export async function exportUserData(userId: string) {
     db.event.findMany({ where: { userId }, orderBy: { ts: "desc" }, take: 5000, select: { ts: true, name: true, tool: true } }),
   ]);
   const casePublicId = new Map(cases.map((c) => [c.id, c.publicId]));
+  const [widgets, apiKeys] = await Promise.all([
+    db.widget.findMany({ where: { userId }, orderBy: { createdAt: "asc" }, include: { loads: { orderBy: { day: "asc" } } } }),
+    db.apiKey.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+  ]);
 
   return {
     export: {
@@ -220,6 +226,11 @@ export async function exportUserData(userId: string) {
     tickets: tickets.map((t) => ({ reference: t.publicId, category: t.category, subject: t.subject, status: t.status, email: t.email, createdAt: iso(t.createdAt), updatedAt: iso(t.updatedAt), messages: t.messages.map((m) => ({ fromStaff: m.fromStaff, body: m.body, createdAt: iso(m.createdAt) })) })),
     abuseReports: abuseReports.map((r) => ({ subjectType: r.subjectType, subjectRef: r.subjectRef, message: r.message, contactEmail: r.contactEmail, status: r.status, createdAt: iso(r.createdAt) })),
     savedConfigs: savedConfigs.map((c) => ({ tool: c.tool, name: c.name, data: c.data, createdAt: iso(c.createdAt) })),
+    widgets: widgets.map((w) => ({ publicId: w.publicId, tool: w.toolSlug, name: w.name, siteDomain: w.siteDomain, createdAt: iso(w.createdAt), disabledAt: iso(w.disabledAt), disabledReason: w.disabledReason, loads: w.loads.map((l) => ({ day: l.day.toISOString().slice(0, 10), referringHost: l.refHost, loads: l.loads })) })),
+    // API keys: the key itself and its hash are secrets and are never exported.
+    apiKeys: apiKeys.map((k) => ({ name: k.name, prefix: `cs2p_${k.prefix}`, createdAt: iso(k.createdAt), lastUsedAt: iso(k.lastUsedAt), revokedAt: iso(k.revokedAt), requestsTotal: k.requestsTotal })),
+    inventoryLeaderboard: inventoryLeaderboard ? { steamId: inventoryLeaderboard.steamId, personaName: inventoryLeaderboard.personaName, country: inventoryLeaderboard.country, totalUsd: (inventoryLeaderboard.totalUsdCents / 100).toFixed(2), itemCount: inventoryLeaderboard.itemCount, joinedAt: iso(inventoryLeaderboard.joinedAt), updatedAt: iso(inventoryLeaderboard.updatedAt), hiddenAt: iso(inventoryLeaderboard.hiddenAt), hiddenReason: inventoryLeaderboard.hiddenReason } : null,
+    inventoryLeaderboardExclusion: inventoryExclusion ? { reason: inventoryExclusion.reason, source: inventoryExclusion.source, createdAt: iso(inventoryExclusion.createdAt) } : null,
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -270,8 +281,17 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     const cases = await tx.case.deleteMany({ where: { reporterId: userId } });
     const watchlist = await tx.watchlistItem.deleteMany({ where: { userId } });
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId } });
+    await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
+    // A deleted account must not reappear on the public inventory leaderboard through discovery.
+    await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });
+    await tx.inventoryLeaderboardEntry.deleteMany({ where: { OR: [{ userId }, { steamId: user.steamId }] } });
+    await tx.inventorySnapshot.deleteMany({ where: { steamId: user.steamId } });
+    await tx.inventoryCrawlQueue.deleteMany({ where: { steamId: user.steamId } });
     const notifications = await tx.notification.deleteMany({ where: { userId } });
     await tx.emailVerification.deleteMany({ where: { userId } });
+    // Widgets (their load counts cascade) and developer API keys go with the account.
+    await tx.widget.deleteMany({ where: { userId } });
+    await tx.apiKey.deleteMany({ where: { userId } });
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId }, data: { email: null } });

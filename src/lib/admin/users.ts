@@ -409,6 +409,10 @@ export async function exportUserData(actor: Actor, id: string) {
     db.savedConfig.findMany({ where: { userId: id }, orderBy: { createdAt: "asc" } }),
     db.session.findMany({ where: { userId: id }, orderBy: { createdAt: "asc" } }),
   ]);
+  const [widgets, apiKeys] = await Promise.all([
+    db.widget.findMany({ where: { userId: id }, orderBy: { createdAt: "asc" } }),
+    db.apiKey.findMany({ where: { userId: id }, orderBy: { createdAt: "asc" } }),
+  ]);
   const data = {
     exportedAt: new Date().toISOString(),
     notice: "Case evidence is stored encrypted and is not included in this export. Internal staff notes and security data are not user data and are excluded.",
@@ -424,6 +428,8 @@ export async function exportUserData(actor: Actor, id: string) {
     notifications: notifications.map((n) => ({ type: n.type, channel: n.channel, subject: n.subject, body: n.body, status: n.status, createdAt: n.createdAt, readAt: n.readAt })),
     tickets: tickets.map((t) => ({ reference: t.publicId, category: t.category, subject: t.subject, status: t.status, createdAt: t.createdAt, messages: t.messages.map((m) => ({ fromStaff: m.fromStaff, body: m.body, createdAt: m.createdAt })) })),
     savedConfigs: savedConfigs.map((s) => ({ tool: s.tool, name: s.name, data: s.data, createdAt: s.createdAt })),
+    widgets: widgets.map((w) => ({ publicId: w.publicId, tool: w.toolSlug, name: w.name, siteDomain: w.siteDomain, createdAt: w.createdAt, disabledAt: w.disabledAt })),
+    apiKeys: apiKeys.map((k) => ({ name: k.name, prefix: `cs2p_${k.prefix}`, createdAt: k.createdAt, lastUsedAt: k.lastUsedAt, revokedAt: k.revokedAt })),
     sessions: sessions.map((s) => ({ createdAt: s.createdAt, lastSeenAt: s.lastSeenAt, userAgent: s.userAgent, revokedAt: s.revokedAt })),
   };
   await audit({ ...logAs(actor), action: "user.export", subjectType: "User", subjectId: id, after: { cases: cases.length, orders: orders.length, tickets: tickets.length, notifications: notifications.length } });
@@ -449,8 +455,17 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     const cases = await tx.case.deleteMany({ where: { reporterId: id } });
     const watchlist = await tx.watchlistItem.deleteMany({ where: { userId: id } });
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId: id } });
+    await tx.giveawayEntry.deleteMany({ where: { userId: id } }); // giveaway entry with its encrypted email and trade link
+    // A deleted account must not reappear on the public inventory leaderboard through discovery.
+    await tx.inventoryExclusion.upsert({ where: { steamId: u.steamId }, create: { steamId: u.steamId, reason: "CS2Police account deleted", source: "system", by: actor.id }, update: {} });
+    await tx.inventoryLeaderboardEntry.deleteMany({ where: { OR: [{ userId: id }, { steamId: u.steamId }] } });
+    await tx.inventorySnapshot.deleteMany({ where: { steamId: u.steamId } });
+    await tx.inventoryCrawlQueue.deleteMany({ where: { steamId: u.steamId } });
     const notifications = await tx.notification.deleteMany({ where: { userId: id } });
     await tx.emailVerification.deleteMany({ where: { userId: id } });
+    // Widgets (their load counts cascade) and developer API keys go with the account.
+    await tx.widget.deleteMany({ where: { userId: id } });
+    await tx.apiKey.deleteMany({ where: { userId: id } });
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId: id }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId: id }, data: { email: null } });

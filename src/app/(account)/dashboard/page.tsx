@@ -6,10 +6,13 @@ import { STATUS_LABEL } from "@/lib/cases";
 import { DELETE_CONFIRM_PHRASE, listNotifications, listSavedConfigs, listSessions, pendingEmail, readPrefs } from "@/lib/account";
 import { env } from "@/lib/env";
 import { flag, getSetting } from "@/lib/settings";
+import { leaderboardStatus } from "@/lib/inventory";
+import { fmtUsd } from "@/tools/inventory/shared";
 import { Notice } from "@/components/ui";
 import BanTracker from "@/tools/steam/BanTracker";
 import { ApiButton, DeleteAccount, EmailForm, PrefsForm, SignOutButton } from "@/components/account/AccountClient";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
+import { ApiKeysTab, WidgetsTab } from "@/components/account/DeveloperTabs";
 
 export const metadata = { title: "Your dashboard" };
 
@@ -20,6 +23,8 @@ const TABS = [
   ["notifications", "Notifications"],
   ["payments", "Payments"],
   ["saved", "Saved configs"],
+  ["widgets", "Widgets"],
+  ["api", "API keys"],
   ["settings", "Email & alerts"],
   ["privacy", "Privacy & data"],
 ] as const;
@@ -87,8 +92,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {tab === "notifications" && <NotificationsTab userId={user.id} />}
         {tab === "payments" && <PaymentsTab userId={user.id} />}
         {tab === "saved" && <SavedTab userId={user.id} />}
+        {tab === "widgets" && <WidgetsTab userId={user.id} />}
+        {tab === "api" && <ApiKeysTab userId={user.id} />}
         {tab === "settings" && <SettingsTab user={user} emailParam={sp.email} />}
-        {tab === "privacy" && <PrivacyTab role={user.role} />}
+        {tab === "privacy" && <PrivacyTab role={user.role} steamId={user.steamId} />}
       </div>
     </div>
   );
@@ -262,12 +269,25 @@ async function SettingsTab({ user, emailParam }: { user: U; emailParam?: string 
   );
 }
 
-async function PrivacyTab({ role }: { role: U["role"] }) {
+async function PrivacyTab({ role, steamId }: { role: U["role"]; steamId: string }) {
   const [evidenceDays, archDays] = await Promise.all([getSetting("retention.evidence_days"), getSetting("retention.archived_case_days")]);
+  const board = /^\d{17}$/.test(steamId) ? await leaderboardStatus(steamId) : null;
   return (
     <>
       <Section id="an-h" title="Analytics">
         <p className="text-sm leading-relaxed text-[#cdd8ea]">CS2Police measures page views without cookies and without storing your IP address: each visit is counted under a hashed visitor ID that changes every day. If your browser sends <strong className="text-silver">Do Not Track</strong> or <strong className="text-silver">Global Privacy Control</strong>, page views from it are not recorded at all — there is nothing to switch off here.{env.gtmId || env.clarityId ? " Public pages also load third-party measurement scripts (listed in the privacy notice), which are never loaded on your dashboard, cases, checkout or lookups and are skipped entirely under the same two browser signals." : ""} Details are in the <Link className="text-blue-2 underline underline-offset-2" href="/privacy">privacy notice</Link>.</p>
+      </Section>
+      <Section id="lb-h" title="Inventory leaderboard" lead="The public leaderboard lists Steam accounts whose profile and CS2 inventory are public. You can remove your account with one click; it then stays off until you re-enable it yourself."
+        action={board?.excludedBy === "self"
+          ? <ApiButton url="/api/inventory/leaderboard" method="POST" label="List my account again" />
+          : board && !board.excluded ? <ApiButton url="/api/inventory/leaderboard" method="DELETE" label="Remove my account from the leaderboard" /> : undefined}>
+        <p className="text-sm leading-relaxed text-[#cdd8ea]">
+          {!board ? "This account has no Steam ID, so it cannot be listed."
+            : board.excluded ? (board.excludedBy === "self" ? "You removed your account. It is not listed and is never added again by lookups or discovery." : "Your account is excluded from the leaderboard by the site team.")
+            : board.listed ? `Your account is listed${board.totalUsdCents !== null ? ` with an estimated value of ${fmtUsd(board.totalUsdCents)}` : ""}.`
+            : `Your account is not listed right now. Accounts appear when the Steam profile and inventory are public and the estimated value is at least ${fmtUsd(board.minUsdCents)}.`}
+          {" "}Setting your Steam inventory to private also removes it at the next refresh. <Link className="text-blue-2 underline underline-offset-2" href="/inventory-leaderboard">View the leaderboard</Link>.
+        </p>
       </Section>
       <Section id="ex-h" title="Export your data" lead="A JSON file with everything linked to your account: profile, cases with your own notes, watchlist, orders, entitlements, notifications, support tickets, saved configs and session history. Secrets such as session tokens are never included.">
         <a className="btn btn-ghost" href="/api/account/export" download rel="nofollow">Download my data (JSON)</a>

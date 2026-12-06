@@ -13,4 +13,6 @@ export const steamComponents: Record<string, ToolComponent> = {
   "patch-tracker": dynamic(() => import("../steam/PatchTracker")),
   status: dynamic(() => import("../steam/LiveStatus").then((m) => m.ServerStatus)),
   "cs2-player-count": dynamic(() => import("../steam/LiveStatus").then((m) => m.PlayerCount)),
+  "cs2-inventory-value": dynamic(() => import("../inventory/InventoryTools").then((m) => m.InventoryValue)),
+  "cs2-inventory-lookup": dynamic(() => import("../inventory/InventoryTools").then((m) => m.InventoryLookup)),
 };

@@ -53,5 +53,5 @@ export async function providerFetch(provider: string, url: string, init: Request
   breakerReport(provider, false);
   const msg = lastErr instanceof Error ? lastErr.message : String(lastErr);
   void logError("provider", `${provider}: ${msg.replace(/key=[^&\s]+/gi, "key=[redacted]")}`);
-  throw new Error(`${provider} request failed`);
+  throw new Error(`${provider} request failed`, { cause: lastErr });
 }

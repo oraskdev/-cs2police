@@ -57,7 +57,7 @@ export default function Page() {
 
         <section aria-labelledby="em-list" className="mt-10">
           <h2 id="em-list" className="text-2xl font-bold">Embeddable calculators</h2>
-          <p className="mt-2 text-[#cdd8ea]">Only these tools can be embedded. Every other page on CS2Police refuses to load inside a frame.</p>
+          <p className="mt-2 text-[#cdd8ea]">These are the most-used calculators. The full list of embeddable tools, live previews, an auto-resizing snippet and tracked widgets with load counts are on the <Link className="text-blue-2 underline underline-offset-2" href="/widgets">widgets page</Link>. Pages that are not on that list refuse to load inside a frame.</p>
           <ul className="mt-4 grid gap-3">
             {TOOLS.map((t) => (
               <li key={t.slug} className="panel min-w-0 p-4">

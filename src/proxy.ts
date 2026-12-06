@@ -5,7 +5,7 @@ const CSP = [
   // Next.js inlines small bootstrap scripts. The only third-party script origin is the owner's Google tag.
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://community.cloudflare.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
   "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com",
   "frame-src 'none'",
@@ -53,7 +53,11 @@ export async function proxy(req: NextRequest) {
   // One canonical HTTPS host: www and the platform hostname 301 to it in a single hop.
   if (canonical.startsWith("https://")) {
     const want = new URL(canonical).host;
-    if (host && host !== want && !path.startsWith("/api/health") && !path.startsWith("/api/ready")) {
+    // The shortcut hostname has no pages of its own: anything that is not a profile path explains the shortcut.
+    const sc = (process.env.SHORTCUT_HOST ?? "").toLowerCase();
+    if (sc && (host === sc || host === `www.${sc}`) && !path.startsWith("/api/health")) return NextResponse.redirect(`${canonical}/rp`, 301);
+    // /api/v1 (developer API) is exempt: a cross-origin CORS preflight must never be answered with a redirect.
+    if (host && host !== want && !path.startsWith("/api/health") && !path.startsWith("/api/ready") && !path.startsWith("/api/v1/")) {
       return NextResponse.redirect(`${canonical}${path.toLowerCase() === path ? path : path.toLowerCase()}${url.search}`, 301);
     }
   }
@@ -79,7 +83,10 @@ export async function proxy(req: NextRequest) {
 
   const res = NextResponse.next();
   const embed = path.startsWith("/embed/");
-  res.headers.set("Content-Security-Policy", embed ? CSP + "; frame-ancestors *" : CSP + "; frame-ancestors 'none'");
+  // Pages that show a live preview of an embeddable tool may frame our own /embed/* documents, nothing else.
+  const previews = /^\/(widgets|dashboard|admin\/widgets)(\/|$)/.test(path);
+  const csp = previews ? CSP.replace("frame-src 'none'", "frame-src 'self'") : CSP;
+  res.headers.set("Content-Security-Policy", embed ? csp + "; frame-ancestors *" : csp + "; frame-ancestors 'none'");
   if (!embed) res.headers.set("X-Frame-Options", "DENY");
   res.headers.set("X-Content-Type-Options", "nosniff");
   res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -94,4 +101,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|sw.js|manifest.webmanifest).*)"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|sw.js|widget.js|manifest.webmanifest).*)"] };

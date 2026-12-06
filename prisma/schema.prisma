@@ -571,3 +571,202 @@ model PasswordReset {
 
   @@index([userId])
 }
+
+enum GiveawayStatus {
+  DRAFT
+  LIVE
+  CLOSED
+  DRAWN
+}
+
+/// Prize giveaway. Settings are edited at /admin/giveaways.
+model Giveaway {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  title        String
+  prizeText    String
+  winnersCount Int
+  startsAt     DateTime
+  endsAt       DateTime
+  status       GiveawayStatus @default(DRAFT)
+  /// Text that must appear in the entrant's Steam display name (case-insensitive) for bonus tickets.
+  bonusNameTag String         @default("CS2Police.com")
+  bonusTickets Int            @default(5)
+  rulesExtra   String?
+  drawnAt      DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  entries GiveawayEntry[]
+
+  @@index([status, endsAt])
+}
+
+/// One entry per account per giveaway. Email and trade link are AES-256-GCM encrypted and never public.
+model GiveawayEntry {
+  id                 String    @id @default(cuid())
+  giveawayId         String
+  giveaway           Giveaway  @relation(fields: [giveawayId], references: [id], onDelete: Cascade)
+  /// User.id (no Prisma relation: accounts are soft-deleted; the entry is removed with the account).
+  userId             String
+  emailEnc           String
+  tradeUrlEnc        String
+  marketingOptIn     Boolean   @default(false)
+  bonusTickets       Int       @default(0)
+  bonusCheckedAt     DateTime?
+  personaAtEntry     String
+  ipHash             String?
+  createdAt          DateTime  @default(now())
+  disqualifiedAt     DateTime?
+  disqualifiedReason String?
+  wonAt              DateTime?
+  winnerRank         Int?
+  deliveredAt        DateTime?
+  deliveryNote       String?
+
+  @@unique([giveawayId, userId])
+  @@index([giveawayId, createdAt])
+  @@index([giveawayId, ipHash])
+  @@index([userId])
+}
+
+/// Skinport listing prices (USD cents) per market_hash_name. Refreshed by the prices.refresh job.
+model ItemPrice {
+  marketHashName    String   @id
+  /// Skinport suggested price. Null when Skinport has none; the minimum listing price is used instead.
+  suggestedUsdCents Int?
+  minUsdCents       Int?
+  quantity          Int      @default(0)
+  itemPage          String?
+  updatedAt         DateTime
+
+  @@index([updatedAt])
+}
+
+/// Cached valuation of one CS2 inventory (6-hour cache). Only successful valuations are stored.
+model InventorySnapshot {
+  steamId            String   @id
+  totalUsdCents      Int
+  itemCount          Int
+  pricedCount        Int
+  unpricedCount      Int
+  nonMarketableCount Int
+  /// Top 12 by value: name, icon, price cents, count.
+  topItems           Json
+  byType             Json
+  /// Grouped item list for the inventory lookup tool.
+  items              Json     @default("[]")
+  truncated          Boolean  @default(false)
+  fetchedAt          DateTime
+  /// "steam_api" | "community"
+  source             String
+  priceAsOf          DateTime
+
+  @@index([fetchedAt])
+}
+
+/// Public leaderboard row. Built from public Steam profiles with public CS2 inventories; never for an excluded SteamID.
+model InventoryLeaderboardEntry {
+  id            String    @id @default(cuid())
+  /// CS2Police account of the owner, when the owner has signed in. Null for accounts found through lookups or discovery.
+  userId        String?   @unique
+  steamId       String    @unique
+  personaName   String
+  avatarUrl     String?
+  /// ISO-3166 alpha-2 from the public Steam profile; null means "Unknown" (global board only).
+  country       String?
+  totalUsdCents Int
+  itemCount     Int
+  joinedAt      DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+  /// Last time the refresh job looked at this entry (successful or not).
+  checkedAt     DateTime?
+  hiddenAt      DateTime?
+  hiddenReason  String?
+
+  @@index([country, totalUsdCents(sort: Desc)])
+  @@index([hiddenAt, totalUsdCents(sort: Desc)])
+}
+
+/// Embeddable tool widget created by a signed-in site owner. Rendered at /embed/<toolSlug>?w=<publicId>.
+model Widget {
+  id             String    @id @default(cuid())
+  /// Public identifier used in snippets, e.g. W-7KQ2M9XW4T.
+  publicId       String    @unique
+  /// User.id (no Prisma relation: accounts are soft-deleted; widgets are removed with the account).
+  userId         String
+  toolSlug       String
+  name           String
+  /// Normalised hostname the owner says the widget runs on. Informational only.
+  siteDomain     String?
+  createdAt      DateTime  @default(now())
+  disabledAt     DateTime?
+  disabledReason String?
+
+  loads WidgetLoad[]
+
+  @@index([userId, createdAt])
+  @@index([toolSlug])
+}
+
+/// Daily widget load counts per referring host. No visitor identifiers are stored.
+model WidgetLoad {
+  widgetId String
+  widget   Widget   @relation(fields: [widgetId], references: [id], onDelete: Cascade)
+  day      DateTime @db.Date
+  /// Hostname from the Referer header, "" when unknown, "other" once the per-day host cap is reached.
+  refHost  String   @default("")
+  loads    Int      @default(0)
+
+  @@id([widgetId, day, refHost])
+  @@index([day])
+  @@index([refHost, day])
+}
+
+/// Developer API key (v1, read-only). Only the SHA-256 hash is stored; the key is shown once at creation.
+model ApiKey {
+  id            String    @id @default(cuid())
+  /// User.id (no Prisma relation; keys are removed with the account).
+  userId        String
+  name          String
+  /// First 8 characters of the random part, shown in the UI to tell keys apart.
+  prefix        String
+  keyHash       String    @unique
+  createdAt     DateTime  @default(now())
+  lastUsedAt    DateTime?
+  revokedAt     DateTime?
+  revokedReason String?
+  requestsTotal Int       @default(0)
+  /// UTC day (YYYY-MM-DD) that requestsToday refers to.
+  requestsDay   String    @default("")
+  requestsToday Int       @default(0)
+
+  @@index([userId, createdAt])
+}
+
+/// Persistent discovery queue for the inventory.discover job. Internal only: never shown publicly.
+model InventoryCrawlQueue {
+  steamId        String    @id
+  depth          Int       @default(0)
+  /// Internal bookkeeping only; cleared as soon as the row has been processed.
+  discoveredFrom String?
+  seed           Boolean   @default(false)
+  /// PENDING | DONE | PRIVATE | ERROR
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  nextAttemptAt  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now())
+
+  @@index([status, depth, createdAt])
+}
+
+/// A SteamID here is never listed, never crawled and never re-added.
+model InventoryExclusion {
+  steamId   String   @id
+  reason    String
+  /// "self" (the owner, signed in), "staff" or "system".
+  source    String   @default("staff")
+  by        String?
+  createdAt DateTime @default(now())
+}

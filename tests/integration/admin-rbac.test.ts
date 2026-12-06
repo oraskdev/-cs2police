@@ -29,6 +29,8 @@ const EXPECTED: Partial<Record<Permission, Role[]>> = {
   "audit.export": ["OWNER"],
   "cases.read": ["SUPPORT", "ADMIN", "OWNER"],
   "finance.read": ["ADMIN", "OWNER"],
+  "giveaway.read": ["SUPPORT", "ADMIN", "OWNER"],
+  "giveaway.manage": ["ADMIN", "OWNER"],
 };
 
 describe("RBAC matrix", () => {

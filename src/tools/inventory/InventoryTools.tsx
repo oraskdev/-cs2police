@@ -1,0 +1,314 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useId, useMemo, useState } from "react";
+import { track } from "@/components/client-ui";
+import { ESTIMATE_LABEL, fmtUsd, iconUrl, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
+
+type BoardStatus = { listed: boolean; hidden: boolean; excluded: boolean; excludedBy: "self" | "staff" | null; totalUsdCents: number | null; minUsdCents: number };
+type Payload = {
+  steamId: string;
+  profile: { personaName: string; avatar: string | null; profileUrl: string } | null;
+  inventory: InventoryResult;
+  viewer: { signedIn: boolean; self: boolean; leaderboard: BoardStatus | null };
+};
+
+const fmtWhen = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
+
+async function fetchInventory(input: string): Promise<{ ok: true; data: Payload } | { ok: false; error: string }> {
+  try {
+    const res = await fetch("/api/inventory", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input }) });
+    const j = await res.json().catch(() => ({}));
+    if (res.ok) return { ok: true, data: j as Payload };
+    return { ok: false, error: res.status === 404 && !j.code && j.error === "Not found" ? "The inventory tools are switched off right now. Nothing was looked up." : j.error ?? "Lookup failed." };
+  } catch {
+    return { ok: false, error: "Network error. Nothing was looked up. Check your connection and try again." };
+  }
+}
+
+function useInventory(tool: string) {
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<Payload | null>(null);
+
+  async function run(value: string) {
+    if (!value.trim() || busy) return;
+    setBusy(true); setError(null); setData(null);
+    const r = await fetchInventory(value.trim());
+    setBusy(false);
+    if (r.ok) { setData(r.data); if (r.data.inventory.ok) track("tool_complete", tool); } else setError(r.error);
+  }
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) { setInput(q); void run(q); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return { input, setInput, busy, error, data, setData, run };
+}
+
+function Form({ s, cta }: { s: ReturnType<typeof useInventory>; cta: string }) {
+  const id = useId();
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); void s.run(s.input); }} noValidate>
+      <label htmlFor={id} className="label">Steam profile URL, custom URL or SteamID64</label>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input id={id} className="input mono min-w-0 flex-1" value={s.input} onChange={(e) => s.setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!s.error} aria-describedby={`${id}-msg`} maxLength={200} />
+        <button className="btn btn-primary" type="submit" disabled={s.busy || !s.input.trim()}>{s.busy ? "Reading inventory…" : cta}</button>
+      </div>
+      <p id={`${id}-msg`} className={`mt-2 text-sm ${s.error ? "text-danger" : "text-dim"}`} role={s.error ? "alert" : undefined}>
+        {s.error ?? "Only public inventories can be read. A public inventory valued here can appear on the public leaderboard; owners can remove their account at any time. We never ask for a password, a trade link or Steam Guard codes."}
+      </p>
+    </form>
+  );
+}
+
+function Attribution() {
+  return (
+    <p className="mt-4 text-sm font-semibold text-silver">
+      Prices: <a href="https://skinport.com/" target="_blank" rel="noopener nofollow" className="text-blue-2 underline underline-offset-2">Skinport</a>
+    </p>
+  );
+}
+
+const ERROR_TITLE: Record<InventoryErr["state"], string> = {
+  private: "Inventory not available",
+  steam_error: "Steam is not responding",
+  empty: "No CS2 items",
+  no_prices: "Prices unavailable",
+};
+
+function ErrorState({ p }: { p: Payload & { inventory: InventoryErr } }) {
+  const i = p.inventory;
+  return (
+    <div role="status" className="rounded-xl border border-dashed border-line-2 p-5">
+      <p className="display text-lg font-semibold">{ERROR_TITLE[i.state]}</p>
+      <p className="mt-1 text-sm text-mute">{i.message} No value is shown{i.state === "empty" ? "" : ", because an inventory we cannot read is not the same as an inventory worth nothing"}.</p>
+      {i.state === "private" && <p className="mt-2 text-sm text-mute">If this is your account: on Steam open Edit Profile, then Privacy Settings, and set both “My profile” and “Inventory” to Public. Changes can take a few minutes to reach Steam’s API.</p>}
+      <p className="mt-2 text-xs text-dim">SteamID: <span className="mono break-all">{p.steamId}</span></p>
+    </div>
+  );
+}
+
+function Who({ p }: { p: Payload }) {
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      {p.profile?.avatar ? <img src={p.profile.avatar} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-lg border border-line-2" /> : <div className="h-12 w-12 shrink-0 rounded-lg border border-line-2 bg-ink" aria-hidden="true" />}
+      <div className="min-w-0">
+        <p className="display break-words text-xl font-bold">{p.profile?.personaName ?? "Steam account"}</p>
+        <p className="mono break-all text-xs text-mute">{p.steamId}</p>
+      </div>
+    </div>
+  );
+}
+
+function Notes({ i }: { i: InventoryOk }) {
+  return (
+    <>
+      {i.pricesStale && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">Prices are stale: the price list used here was last updated {fmtWhen(i.priceAsOf)}, more than 6 hours before this inventory was valued.</p>}
+      {i.truncated && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">This inventory is larger than we read in one lookup. The figures cover only the items Steam returned.</p>}
+      <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory fetched</dt><dd className="text-silver">{fmtWhen(i.fetchedAt)}{i.fromCache ? " (cached)" : ""}</dd></div>
+        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Prices as of</dt><dd className="text-silver">{fmtWhen(i.priceAsOf)}</dd></div>
+        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory source</dt><dd className="text-silver">{i.source === "steam_api" ? "Steam Web API (IEconService)" : "Steam Community inventory"}</dd></div>
+      </dl>
+      <p className="mt-3 text-sm leading-relaxed text-mute">{ESTIMATE_LABEL}</p>
+      <Attribution />
+    </>
+  );
+}
+
+function Icon({ icon, size = 48 }: { icon: string | null; size?: number }) {
+  return icon
+    ? <img src={iconUrl(icon)} alt="" width={size} height={size} loading="lazy" className="shrink-0 rounded-md bg-ink object-contain" style={{ width: size, height: size }} />
+    : <span aria-hidden="true" className="shrink-0 rounded-md border border-line bg-ink" style={{ width: size, height: size }} />;
+}
+
+/** Leaderboard controls. Only the signed-in owner of the account that was just valued gets buttons. */
+function BoardControls({ p, onChange }: { p: Payload; onChange: (s: BoardStatus) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const b = p.viewer.leaderboard;
+  if (!p.viewer.self || !b) {
+    return (
+      <p className="mt-5 border-t border-line pt-4 text-sm text-mute">
+        Public profiles with a public CS2 inventory above a minimum value appear on the <Link href="/inventory-leaderboard" className="text-blue-2 underline underline-offset-2">inventory leaderboard</Link>. If this is your account you can <Link href="/inventory-leaderboard#remove" className="text-blue-2 underline underline-offset-2">remove it</Link> at any time{p.viewer.signedIn ? "" : <> (<Link href="/signin?next=/inventory-leaderboard" rel="nofollow" className="text-blue-2 underline underline-offset-2">sign in with Steam</Link> for one-click removal)</>}.
+      </p>
+    );
+  }
+  async function send(method: "POST" | "DELETE") {
+    setBusy(true); setErr(null);
+    try {
+      const res = await fetch("/api/inventory/leaderboard", { method });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.status) onChange(j.status as BoardStatus); else setErr(j.error ?? "That did not work. Please try again.");
+    } catch { setErr("Network error. Nothing was changed."); }
+    setBusy(false);
+  }
+  return (
+    <div className="mt-5 rounded-xl border border-line-2 p-4">
+      <p className="display font-semibold">Public leaderboard</p>
+      {b.excluded ? (
+        <>
+          <p className="mt-1 text-sm text-mute">{b.excludedBy === "self" ? "You removed your account from the leaderboard. It is not listed and will not be added again unless you re-enable it." : "This account is excluded from the leaderboard by the site team."}</p>
+          {b.excludedBy === "self" && <div className="mt-3"><button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void send("POST")}>{busy ? "Working…" : "List my account again"}</button></div>}
+        </>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-mute">{b.listed ? "Your account is listed on the public leaderboard." : b.hidden ? "Your account is currently hidden from the leaderboard by the site team." : `Your account is not listed. Accounts appear when the profile and inventory are public and the estimated value is at least ${fmtUsd(b.minUsdCents)}.`} You can remove it for good with one click; setting your Steam inventory to private also takes it off at the next refresh.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void send("DELETE")}>{busy ? "Working…" : "Remove my account from the leaderboard"}</button>
+            <Link href="/inventory-leaderboard" className="btn btn-ghost btn-sm">View leaderboard</Link>
+          </div>
+        </>
+      )}
+      {err && <p role="alert" className="mt-2 text-sm text-danger">{err}</p>}
+    </div>
+  );
+}
+
+export function InventoryValue() {
+  const s = useInventory("cs2-inventory-value");
+  const p = s.data;
+  const i = p?.inventory;
+  const cell = "rounded-xl border border-line p-3";
+  return (
+    <div>
+      <Form s={s} cta="Check inventory value" />
+      {p && i && (
+        <div className="mt-6 border-t border-line pt-6" aria-live="polite">
+          {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
+            <div className="rise">
+              <Who p={p} />
+              <div className="mt-5 rounded-xl border border-[#2f5fae] bg-[rgba(66,141,255,.08)] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-dim">Total estimated value</p>
+                <p className="mono mt-1 break-words text-3xl font-bold text-silver sm:text-4xl">{fmtUsd(i.totalUsdCents)}</p>
+                <p className="mt-1 text-xs text-mute">USD, sum of {i.pricedCount.toLocaleString("en-US")} priced item{i.pricedCount === 1 ? "" : "s"}</p>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Items counted</p><p className="mono mt-1 text-2xl font-bold">{i.itemCount.toLocaleString("en-US")}</p></div>
+                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Priced</p><p className="mono mt-1 text-2xl font-bold">{i.pricedCount.toLocaleString("en-US")}</p></div>
+                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">No price</p><p className="mono mt-1 text-2xl font-bold">{i.unpricedCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Marketable, not listed on Skinport</p></div>
+                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Not marketable</p><p className="mono mt-1 text-2xl font-bold">{i.nonMarketableCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Medals, coins and similar: not valued</p></div>
+              </div>
+
+              <h3 className="display mt-6 text-lg font-semibold">Most valuable items</h3>
+              {i.topItems.length === 0 ? <p className="mt-2 text-sm text-mute">None of the items in this inventory has a price on Skinport.</p> : (
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {i.topItems.map((t) => (
+                    <li key={t.name} className="flex min-w-0 items-center gap-3 rounded-xl border border-line p-2.5">
+                      <Icon icon={t.icon} />
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words text-sm font-semibold text-silver">{t.name}</p>
+                        <p className="mono text-xs text-mute">{t.count > 1 ? `${t.count} × ${fmtUsd(t.priceCents)} = ` : ""}{fmtUsd(t.totalCents)}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <h3 className="display mt-6 text-lg font-semibold">Breakdown by type</h3>
+              <div className="table-wrap mt-3">
+                <table className="table">
+                  <caption className="sr-only">Item count and estimated value by item type</caption>
+                  <thead><tr><th scope="col">Type</th><th scope="col" className="text-right">Items</th><th scope="col" className="text-right">Value</th></tr></thead>
+                  <tbody>{i.byType.map((t) => <tr key={t.type}><td>{t.type}</td><td className="mono text-right">{t.count.toLocaleString("en-US")}</td><td className="mono text-right">{t.usdCents > 0 ? fmtUsd(t.usdCents) : <span className="text-dim">No priced items</span>}</td></tr>)}</tbody>
+                </table>
+              </div>
+
+              <Notes i={i} />
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href={`/cs2-inventory-lookup?q=${p.steamId}`} className="btn btn-ghost" rel="nofollow">See every item</Link>
+                {p.profile && <a href={`${p.profile.profileUrl}/inventory/#730`} target="_blank" rel="noopener nofollow" className="btn btn-ghost">Open on Steam</a>}
+              </div>
+              <BoardControls p={p} onChange={(st) => s.setData({ ...p, viewer: { ...p.viewer, leaderboard: st } })} />
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type SortKey = "name" | "type" | "count" | "price" | "total";
+const STATUS_TEXT: Record<InventoryItem["status"], string> = { priced: "", unpriced: "No price", not_marketable: "Not marketable" };
+
+export function sortItems(items: InventoryItem[], key: SortKey, dir: 1 | -1): InventoryItem[] {
+  const val = (i: InventoryItem): string | number => key === "name" ? i.name.toLowerCase() : key === "type" ? i.type.toLowerCase() : key === "count" ? i.count : key === "price" ? i.priceCents ?? -1 : i.totalCents ?? -1;
+  return [...items].sort((a, b) => { const x = val(a), y = val(b); return x === y ? a.name.localeCompare(b.name) : (x < y ? -1 : 1) * dir; });
+}
+
+export function InventoryLookup() {
+  const s = useInventory("cs2-inventory-lookup");
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "total", dir: -1 });
+  const [type, setType] = useState("");
+  const [q, setQ] = useState("");
+  const fid = useId();
+  const p = s.data;
+  const i = p?.inventory;
+  const all = i?.ok ? i.items : null;
+  const types = useMemo(() => (all ? [...new Set(all.map((x) => x.type))].sort() : []), [all]);
+  const rows = useMemo(() => {
+    if (!all) return [];
+    const needle = q.trim().toLowerCase();
+    return sortItems(all.filter((x) => (!type || x.type === type) && (!needle || x.name.toLowerCase().includes(needle))), sort.key, sort.dir);
+  }, [all, type, q, sort]);
+  const shownCount = rows.reduce((n, r) => n + r.count, 0);
+  const shownValue = rows.reduce((n, r) => n + (r.totalCents ?? 0), 0);
+  const th = (k: SortKey, label: string, right = false) => (
+    <th key={k} scope="col" className={right ? "text-right" : ""} aria-sort={sort.key === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+      <button type="button" className="inline-flex items-center gap-1 font-[inherit] uppercase tracking-[inherit] hover:text-silver" onClick={() => setSort((c) => ({ key: k, dir: c.key === k ? (c.dir === 1 ? -1 : 1) : k === "name" || k === "type" ? 1 : -1 }))}>
+        {label}<span aria-hidden="true">{sort.key === k ? (sort.dir === 1 ? "▲" : "▼") : ""}</span>
+      </button>
+    </th>
+  );
+  return (
+    <div>
+      <Form s={s} cta="Look up inventory" />
+      {p && i && (
+        <div className="mt-6 border-t border-line pt-6" aria-live="polite">
+          {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
+            <div className="rise">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Who p={p} />
+                <p className="text-sm text-mute"><span className="mono text-silver">{i.itemCount.toLocaleString("en-US")}</span> items · <span className="mono text-silver">{fmtUsd(i.totalUsdCents)}</span> estimated</p>
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+                <div><label className="label" htmlFor={`${fid}-q`}>Search items</label><input id={`${fid}-q`} type="search" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Item name" maxLength={80} /></div>
+                <div><label className="label" htmlFor={`${fid}-t`}>Type</label><select id={`${fid}-t`} className="select" value={type} onChange={(e) => setType(e.target.value)}><option value="">All types</option>{types.map((t) => <option key={t} value={t}>{t}</option>)}</select></div>
+              </div>
+              <p className="mt-3 text-sm text-mute" role="status">Showing {rows.length.toLocaleString("en-US")} of {i.items.length.toLocaleString("en-US")} distinct items ({shownCount.toLocaleString("en-US")} in total, {fmtUsd(shownValue)} priced).</p>
+              {rows.length === 0 ? <p className="mt-3 rounded-xl border border-dashed border-line-2 p-5 text-center text-sm text-mute">No items match this search.</p> : (
+                <div className="table-wrap mt-3 max-h-[70vh] overflow-y-auto">
+                  <table className="table">
+                    <caption className="sr-only">CS2 inventory items with Skinport listing prices</caption>
+                    <thead><tr>{th("name", "Item")}{th("type", "Type")}{th("count", "Count", true)}{th("price", "Price each", true)}{th("total", "Total", true)}</tr></thead>
+                    <tbody>
+                      {rows.map((r) => (
+                        <tr key={`${r.marketHashName ?? r.name}|${r.status}`}>
+                          <td className="min-w-[220px]">
+                            <span className="flex items-center gap-2.5">
+                              <Icon icon={r.icon} size={36} />
+                              {r.page ? <a href={r.page} target="_blank" rel="noopener nofollow" className="break-words text-silver underline-offset-2 hover:underline">{r.name}</a> : <span className="break-words">{r.name}</span>}
+                            </span>
+                          </td>
+                          <td className="whitespace-nowrap text-mute">{r.type}</td>
+                          <td className="mono text-right">{r.count.toLocaleString("en-US")}</td>
+                          <td className="mono whitespace-nowrap text-right">{r.priceCents !== null ? fmtUsd(r.priceCents) : <span className="text-dim">{STATUS_TEXT[r.status]}</span>}</td>
+                          <td className="mono whitespace-nowrap text-right">{r.totalCents !== null ? fmtUsd(r.totalCents) : <span className="text-dim">—</span>}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <Notes i={i} />
+              <div className="mt-4"><Link href={`/cs2-inventory-value?q=${p.steamId}`} className="btn btn-ghost" rel="nofollow">Value summary</Link></div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

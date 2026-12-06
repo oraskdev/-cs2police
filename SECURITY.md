@@ -14,7 +14,7 @@ against other users' accounts or data. We acknowledge reports within 72 hours.
 | Rule | Where |
 |---|---|
 | Reports are never submitted automatically. The product only prepares a private case and deep-links to Steam's own reporting UI. | `src/tools/steam/ReportAssistant.tsx`, `src/tools/steam/SubmitSteps.tsx` |
-| No Steam password, cookie, Guard code or trade link is ever requested. Sign-in is Steam OpenID 2.0 only. | `src/lib/steam/openid.ts` |
+| No Steam password, cookie or Guard code is ever requested. Sign-in is Steam OpenID 2.0 only. A trade link is requested only on the giveaway entry form, to deliver a prize: it must match the signed-in account, is stored encrypted, is revealed to staff only through an audited action, and is erased 90 days after the giveaway ends. | `src/lib/steam/openid.ts`, `src/lib/giveaway.ts` |
 | No public accusation pages. `/lookup/*` and `/cases/*` are `noindex`, excluded from sitemaps, and sent with `X-Robots-Tag: noindex, nofollow, noarchive`. | `src/proxy.ts`, `src/lib/seo.ts` |
 | Ban data is always labelled as account-wide, sourced from the Steam Web API, with fetch time, and "not an accusation". | `src/tools/steam/ProfileCard.tsx` |
 | No ban promises. Copy and the Discord/extension surfaces state that no outcome is guaranteed. | content + `src/lib/distribution.ts` |

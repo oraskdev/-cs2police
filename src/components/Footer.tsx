@@ -2,11 +2,11 @@ import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Report & check", links: [["/report-cs2-player", "Report a CS2 player"], ["/cs2-report-bot", "CS2 report bots explained"], ["/steam-profile-checker", "Steam profile checker"], ["/vac-ban-checker", "VAC ban checker"], ["/steamid-converter", "SteamID converter"], ["/steamid-finder", "SteamID finder"]] },
+  { title: "Report & check", links: [["/report-cs2-player", "Report a CS2 player"], ["/rp", "Report shortcut (rp)"], ["/cs2-report-bot", "CS2 report bots explained"], ["/steam-profile-checker", "Steam profile checker"], ["/vac-ban-checker", "VAC ban checker"], ["/steamid-converter", "SteamID converter"], ["/steamid-finder", "SteamID finder"], ["/cs2-inventory-value", "Inventory value"], ["/inventory-leaderboard", "Inventory leaderboard"]] },
   { title: "Tools", links: [["/tools", "All tools"], ["/cs2-crosshair-generator", "Crosshair generator"], ["/cs2-sensitivity-converter", "Sensitivity converter"], ["/commands", "Console commands"], ["/maps", "Map callouts"], ["/status", "CS2 server status"]] },
   { title: "Learn", links: [["/guides", "Guides"], ["/news", "News & patch notes"], ["/patch-tracker", "Patch tracker"], ["/pro-settings", "Pro settings"], ["/research", "Research"], ["/news/rss.xml", "RSS feed"]] },
-  { title: "Company", links: [["/about", "About & methodology"], ["/contact", "Contact & support"], ["/report-abuse", "Report abuse"], ["/media-kit", "Media kit"], ["/security", "Security"], ["/embed", "Embed our tools"]] },
-  { title: "Legal", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/acceptable-use", "Acceptable use"], ["/disclaimer", "Disclaimer"], ["/refund-policy", "Payments & refunds"]] },
+  { title: "Company", links: [["/about", "About & methodology"], ["/contact", "Contact & support"], ["/report-abuse", "Report abuse"], ["/media-kit", "Media kit"], ["/security", "Security"], ["/embed", "Embed our tools"], ["/widgets", "Widgets for your site"], ["/developers", "Developer API"], ["/giveaway", "Giveaway"]] },
+  { title: "Legal", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/acceptable-use", "Acceptable use"], ["/disclaimer", "Disclaimer"], ["/refund-policy", "Payments & refunds"], ["/giveaway/rules", "Giveaway rules"]] },
 ];
 
 export function Footer() {

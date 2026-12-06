@@ -12,7 +12,8 @@ export const SETTING_DEFAULTS = {
   "flag.email_notifications": false,
   "flag.news_auto_publish": false,
   "flag.ai_drafts": true,
-  "flag.inventory_lookup": false,
+  "flag.inventory_lookup": true, // kill switch for the inventory tools, price refresh and leaderboard
+  "flag.inventory_discovery": true, // pause switch for the inventory.discover crawl only
   "flag.faceit": false,
   "flag.discord": true, // kill switch only: the endpoint also needs DISCORD_PUBLIC_KEY, which is the real opt-in
   "flag.telegram": true, // kill switch only: the webhook also needs TELEGRAM_BOT_TOKEN
@@ -30,6 +31,13 @@ export const SETTING_DEFAULTS = {
   "limit.lookups_per_minute": 20,
   "limit.watchlist_max": 10,
   "limit.watchlist_poll_minutes": 360,
+  // Inventory leaderboard and discovery crawl (hard limits; the crawl must never hammer Steam)
+  "inventory.min_value_cents": 5000,
+  "inventory.crawl_max_depth": 3,
+  "inventory.crawl_per_run": 40,
+  "inventory.crawl_delay_ms": 3000,
+  "inventory.crawl_daily_cap": 2000,
+  "inventory.crawl_queue_cap": 200000,
   // Retention (days)
   "retention.evidence_days": 90,
   "retention.pageviews_days": 400,

@@ -6,6 +6,7 @@ import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
 import { getSetting } from "./settings";
+import { indexableBoardPaths } from "./inventory";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
@@ -16,14 +17,19 @@ export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 const STATIC_PAGES: [string, string][] = [
   ["/", LAUNCH], ["/tools", LAUNCH], ["/cs2-report-bot", LAUNCH], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
-  ["/about", LAUNCH], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH],
+  ["/about", LAUNCH], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
+  ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
 ];
 
 export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
   const o = env.origin;
   switch (name) {
     case "pages":
-      return STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d }));
+      return [
+        ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d })),
+        // Inventory leaderboards are listed only while they are indexable (enough opted-in entries, tools switched on).
+        ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
+      ];
     case "tools": {
       const overrides = await getSetting("tools.overrides");
       return [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
