@@ -1,4 +1,5 @@
 import { LIVE_TOOLS } from "@/tools/registry";
+import { enabledModuleTools } from "@/lib/faceit";
 import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
@@ -18,7 +19,7 @@ export default async function ToolsPage() {
   // Admin overrides: disabled tools are hidden, featured tools sort first within their category.
   const ov = ((await getSetting("tools.overrides").catch(() => ({}))) ?? {}) as Record<string, { disabled?: boolean; featuredOrder?: number }>;
   const cats = Object.keys(CATEGORY_LABEL) as ToolCategory[];
-  const tools = LIVE_TOOLS.filter((t) => !ov[t.slug]?.disabled).sort((a, b) => (ov[a.slug]?.featuredOrder ?? 1000) - (ov[b.slug]?.featuredOrder ?? 1000)).map((t) => ({ slug: t.slug, name: t.name, blurb: t.blurb, category: t.category, keywords: t.keywords }));
+  const tools = [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => !ov[t.slug]?.disabled).sort((a, b) => (ov[a.slug]?.featuredOrder ?? 1000) - (ov[b.slug]?.featuredOrder ?? 1000)).map((t) => ({ slug: t.slug, name: t.name, blurb: t.blurb, category: t.category, keywords: t.keywords }));
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Tools" }]} />

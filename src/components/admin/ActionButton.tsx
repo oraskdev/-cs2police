@@ -19,7 +19,7 @@ type Props = {
   /** Reason shown as tooltip + visible text when disabled. */
   disabledReason?: string;
   /** Extra free-text/select fields collected in the confirm panel. */
-  fields?: { name: string; label: string; type?: "text" | "textarea" | "select" | "number"; options?: string[]; required?: boolean; placeholder?: string }[];
+  fields?: { name: string; label: string; type?: "text" | "textarea" | "select" | "number" | "password"; options?: string[]; required?: boolean; placeholder?: string }[];
   onDoneHref?: string;
   successText?: string;
 };
@@ -67,7 +67,7 @@ export function ActionButton(p: Props) {
               ) : f.type === "textarea" ? (
                 <textarea id={`${p.url}-${f.name}`} className="textarea" rows={3} placeholder={f.placeholder} value={vals[f.name] ?? ""} onChange={(e) => setVals({ ...vals, [f.name]: e.target.value })} />
               ) : (
-                <input id={`${p.url}-${f.name}`} className="input" type={f.type === "number" ? "number" : "text"} placeholder={f.placeholder} value={vals[f.name] ?? ""} onChange={(e) => setVals({ ...vals, [f.name]: e.target.value })} />
+                <input id={`${p.url}-${f.name}`} className="input" type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"} autoComplete="off" placeholder={f.placeholder} value={vals[f.name] ?? ""} onChange={(e) => setVals({ ...vals, [f.name]: e.target.value })} />
               )}
             </div>
           ))}

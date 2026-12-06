@@ -49,6 +49,11 @@ export type ToolMeta = {
   unavailableReason?: string;
   /** Path(s) of the test file(s) covering this tool's logic. */
   tests: string[];
+  /**
+   * Optional integration module this tool belongs to. Module tools are declared `unavailable` in the static registry
+   * and only exist (page, directory, sitemap) while the module is enabled; otherwise their URL is a plain 404.
+   */
+  module?: "faceit";
   /** True for tools whose output must carry the "heuristic / uncertain" label. */
   heuristic?: boolean;
 };

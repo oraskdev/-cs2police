@@ -10,6 +10,7 @@ const origin = (process.argv[2] ?? "https://cs2police.com").replace(/\/$/, "");
 if (!token) { console.error("DISCORD_BOT_TOKEN is required"); process.exit(1); }
 const api = (path: string, init: RequestInit = {}) => fetch(`https://discord.com/api/v10${path}`, { ...init, headers: { Authorization: `Bot ${token}`, "Content-Type": "application/json" } });
 
+async function main() {
 const app = (await (await api("/applications/@me")).json()) as { id: string; name: string };
 const cmds = await api(`/applications/${app.id}/commands`, { method: "PUT", body: JSON.stringify(DISCORD_COMMANDS) });
 console.log(`commands: HTTP ${cmds.status}`, ((await cmds.json()) as { name?: string }[]).map?.((c) => c.name) ?? "");
@@ -18,3 +19,5 @@ const ep = await api("/applications/@me", { method: "PATCH", body: JSON.stringif
 const body = (await ep.json()) as { interactions_endpoint_url?: string; message?: string; errors?: unknown };
 console.log(`endpoint: HTTP ${ep.status}`, body.interactions_endpoint_url ?? body.message, body.errors ? JSON.stringify(body.errors).slice(0, 300) : "");
 console.log(`invite: https://discord.com/oauth2/authorize?client_id=${app.id}&scope=applications.commands`);
+}
+main().catch((e) => { console.error(e); process.exit(1); });

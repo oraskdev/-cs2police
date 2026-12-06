@@ -1,3 +1,4 @@
+import { enabledModuleTools } from "./faceit";
 import { env } from "./env";
 import { db } from "./db";
 import { LIVE_TOOLS } from "@/tools/registry";
@@ -25,7 +26,7 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
       return STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d }));
     case "tools": {
       const overrides = await getSetting("tools.overrides");
-      return LIVE_TOOLS.filter((t) => !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
+      return [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
     }
     case "guides":
       return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated }));

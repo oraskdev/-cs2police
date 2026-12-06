@@ -3,6 +3,7 @@ import { adminPage } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { getSetting } from "@/lib/settings";
 import { ALL_TOOLS } from "@/tools/registry";
+import { faceitStatus } from "@/lib/faceit";
 import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import { TOOL_CACHES, TOOL_REFRESH_JOB, apiUsage, redactSecrets } from "@/lib/admin/ops";
 import { Card, Empty, F, FilterBar, Kpi, PageHead, fmtDT } from "@/components/admin/ui";
@@ -21,6 +22,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
     apiUsage(14),
     db.errorLog.findMany({ where: { kind: "provider" }, orderBy: { ts: "desc" }, take: 20 }),
   ]);
+  const fc = await faceitStatus();
   const live = ALL_TOOLS.filter((t) => t.status === "live");
   const disabledN = live.filter((t) => overrides[t.slug]?.disabled).length;
   const tools = ALL_TOOLS.filter((t) => {
@@ -37,9 +39,29 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
       <PageHead title="Tool registry" lead="Every tool defined in the code registry, with operational overrides. Tool metadata itself changes through a code deployment." />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Live tools" value={live.length - disabledN} href="/admin/tools?status=live" sub="Shipped and enabled — the number we report" />
-        <Kpi label="Unavailable" value={ALL_TOOLS.length - live.length} href="/admin/tools?status=unavailable" sub="Never counted as shipped" />
+        <Kpi label="Unavailable" value={ALL_TOOLS.length - live.length} href="/admin/tools?status=unavailable" sub="Never counted as shipped (includes optional-module tools)" />
         <Kpi label="Disabled by override" value={disabledN} href="/admin/tools?status=disabled" sub="Live in code, switched off here" />
         <Kpi label="In registry" value={ALL_TOOLS.length} href="/admin/tools" sub="Live + unavailable" />
+      </div>
+
+      <div className="mb-4" id="faceit">
+        <Card title="Optional module: FACEIT">
+          <p className="text-sm text-mute">Adds two public tools (FACEIT Profile Finder, FACEIT Stats) that read FACEIT’s official Data API. While the module is off, those pages answer 404, are absent from the directory and sitemap, and no request is sent to FACEIT.</p>
+          <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+            <div><dt className="text-xs text-dim">Module</dt><dd>{fc.enabled ? <span className="badge badge-ok">On — tools are public</span> : <span className="badge">Off — tools hidden</span>}</dd></div>
+            <div><dt className="text-xs text-dim">API key</dt><dd>{fc.keySource === "environment" ? "Set in the hosting environment (FACEIT_API_KEY)" : fc.keySource === "admin" ? "Saved here (stored encrypted, never displayed)" : "Not configured"}</dd></div>
+            <div><dt className="text-xs text-dim">Switch (flag.faceit)</dt><dd>{fc.flagOn ? "On" : "Off"}</dd></div>
+          </dl>
+          <div className="mt-3 flex flex-wrap items-start gap-2">
+            <ActionButton small tone="primary" label={fc.keySource === "admin" ? "Replace API key" : "Add API key"} method="PUT" url="/api/admin/integrations/faceit" reason confirm="Paste the server-side Data API key from the FACEIT developer portal. It is tested against FACEIT first and saved only if FACEIT accepts it." fields={[{ name: "key", label: "FACEIT Data API key", type: "password", required: true }]} successText="Key accepted and saved" />
+            <ActionButton small label="Test connection" url="/api/admin/integrations/faceit" disabled={!fc.keySource} disabledReason="Add a key first" successText="FACEIT accepted the key" />
+            {fc.flagOn
+              ? <ActionButton small tone="danger" label="Switch module off" method="PATCH" url="/api/admin/integrations/faceit" payload={{ enabled: false }} reason confirm="The FACEIT tool pages will answer 404 and leave the directory and sitemap." />
+              : <ActionButton small tone="primary" label="Switch module on" method="PATCH" url="/api/admin/integrations/faceit" payload={{ enabled: true }} reason confirm="Publishes /faceit-profile-finder and /faceit-stats and adds them to the directory and sitemap." disabled={!fc.keySource} disabledReason="Needs an API key first" />}
+            <ActionButton small tone="danger" label="Remove saved key" method="DELETE" url="/api/admin/integrations/faceit" reason confirm="Deletes the key saved here and switches the module off." disabled={fc.keySource !== "admin"} disabledReason={fc.keySource === "environment" ? "Key comes from the hosting environment" : "No saved key"} />
+          </div>
+          <p className="mt-2 text-xs text-dim">Owner only, with a fresh authenticator check. Every change is written to the audit log; the key itself is never logged or shown.</p>
+        </Card>
       </div>
 
       <FilterBar action="/admin/tools">
@@ -63,7 +85,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
                   <tr key={t.slug} id={`tool-${t.slug}`}>
                     <td className="min-w-[180px]"><span className="font-semibold">{t.name}</span>{isLive && !o.disabled ? <Link className="mono block break-all text-xs text-blue-2 hover:underline" href={`/${t.slug}`}>/{t.slug}</Link> : <span className="mono block break-all text-xs text-dim">/{t.slug}</span>}</td>
                     <td className="whitespace-nowrap">{CATEGORY_LABEL[t.category]}</td>
-                    <td>{!isLive ? <><span className="badge">Unavailable</span><span className="mt-1 block max-w-[220px] text-xs text-dim">{t.unavailableReason ?? "No reason recorded"}</span></> : o.disabled ? <span className="badge badge-warn">Disabled</span> : <span className="badge badge-ok">Live</span>}</td>
+                    <td>{!isLive ? <><span className="badge">Unavailable</span><span className="mt-1 block max-w-[220px] text-xs text-dim">{t.module ? (fc.enabled ? "Optional module is on: this tool is public" : "Optional module (FACEIT) is off") : t.unavailableReason ?? "No reason recorded"}</span></> : o.disabled ? <span className="badge badge-warn">Disabled</span> : <span className="badge badge-ok">Live</span>}</td>
                     <td className="mono whitespace-nowrap">{t.updated}</td>
                     <td className="max-w-[200px]">{t.tests.length ? <ul className="mono space-y-0.5 break-all text-xs text-mute">{t.tests.map((x) => <li key={x}>{x}</li>)}</ul> : <span className="text-xs text-dim">None listed</span>}</td>
                     <td className="max-w-[240px] text-xs text-mute">{t.dataDeps.join("; ") || "—"}</td>

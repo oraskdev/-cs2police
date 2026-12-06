@@ -414,8 +414,6 @@ export const steamTools: ToolMeta[] = [
   // ——— Honest "unavailable" entries: not indexed, not in sitemaps, not counted as shipped ———
   ...(
     [
-      ["faceit-profile-finder", "FACEIT Profile Finder", "Find the FACEIT account linked to a Steam profile.", "Requires a FACEIT Data API key, which has not been supplied yet."],
-      ["faceit-stats", "FACEIT Stats", "FACEIT Elo, level and recent results for a player.", "Requires a FACEIT Data API key, which has not been supplied yet."],
       ["cs2-inventory-lookup", "CS2 Inventory Lookup", "View a public CS2 inventory.", "Steam offers no documented public inventory API for third parties; this stays off until a permitted data source is confirmed."],
       ["cs2-inventory-value", "CS2 Inventory Value Estimate", "Indicative value of a public CS2 inventory.", "Needs a licensed price feed. We do not show values without a source."],
       ["cs2-skin-price-comparison", "CS2 Skin Price Comparison", "Compare skin prices across marketplaces.", "Needs licensed marketplace price data. We do not scrape restricted services."],

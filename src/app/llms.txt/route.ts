@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
-import { LIVE_TOOLS } from "@/tools/registry";
+import { LIVE_TOOLS as BASE_TOOLS } from "@/tools/registry";
+import { enabledModuleTools } from "@/lib/faceit";
 import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import { GUIDES } from "@/content/guides";
 import { MAPS } from "@/content/maps";
@@ -8,7 +9,9 @@ import { COMMANDS } from "@/content/commands";
 export const revalidate = 3600;
 
 /** /llms.txt — an optional discovery aid for AI assistants. An experiment, not a ranking mechanism. */
-export function GET() {
+export async function GET() {
+  // Optional-module tools are listed only while their module is switched on.
+  const LIVE_TOOLS = [...BASE_TOOLS, ...(await enabledModuleTools())];
   const o = env.origin;
   const cats = Object.keys(CATEGORY_LABEL) as ToolCategory[];
   const lines = [
