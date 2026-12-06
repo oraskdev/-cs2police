@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { version as reactVersion } from "react";
 import { Prisma } from "@prisma/client";
-import pkg from "../../../../package.json";
+import pkg from "../../../../../package.json";
 import { adminPage, listParams } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { env, integrationStatus } from "@/lib/env";

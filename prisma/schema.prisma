@@ -47,6 +47,14 @@ model User {
   notifyPrefs        Json      @default("{}")
   totpSecretEnc      String?
   totpEnabledAt      DateTime?
+  /// Hashes of unused two-factor recovery codes (staff only).
+  recoveryCodeHashes String[]  @default([])
+  /// Email + password sign-in (super-administrator only). Argon2id.
+  passwordHash       String?
+  mustChangePassword Boolean   @default(false)
+  passwordChangedAt  DateTime?
+  /// The protected owner account: a database trigger refuses to delete, suspend or demote it.
+  isSuperAdmin       Boolean   @default(false)
   createdAt          DateTime  @default(now())
   lastLoginAt        DateTime?
   lastActiveAt       DateTime?
@@ -551,4 +559,15 @@ model RateLimit {
   key     String   @id
   count   Int
   resetAt DateTime
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }

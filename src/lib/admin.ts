@@ -19,8 +19,9 @@ authenticator.options = { window: 1 };
  */
 export async function adminPage(perm: Permission = "admin.access"): Promise<Auth> {
   const a = await getAuth();
-  if (!a) redirect("/signin?next=/admin");
+  if (!a) redirect("/admin/login");
   if (!can(a.user.role, "admin.access")) notFound();
+  if (a.user.mustChangePassword) redirect("/admin/password");
   if (!a.user.totpEnabledAt || !mfaFresh(a.session)) redirect("/admin/mfa");
   if (!can(a.user.role, perm)) notFound();
   return a;

@@ -6,7 +6,7 @@ export default function MfaPage() {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="text-2xl font-bold">Two-factor verification</h1>
-      <p className="mt-2 text-sm text-mute">Staff access requires a time-based one-time code from an authenticator app (independent of your Steam sign-in).</p>
+      <p className="mt-2 text-sm text-mute">Staff access requires a time-based one-time code from an authenticator app (separate from your password or Steam sign-in).</p>
       <div className="panel mt-5 p-5"><MfaForm /></div>
     </div>
   );

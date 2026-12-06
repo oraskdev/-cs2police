@@ -62,3 +62,65 @@ test.describe.serial("admin control centre", () => {
     await ctx.close();
   });
 });
+
+test.describe("super-administrator sign-in", () => {
+  // Local synthetic values only (see .env / CI). The database row is recreated for each run.
+  const EMAIL = process.env.ADMIN_BOOTSTRAP_EMAIL ?? "owner@example.test";
+  const INITIAL = process.env.ADMIN_BOOTSTRAP_PASSWORD ?? "ci-only-initial-password-1";
+
+  test("email + password, forced password change, authenticator enrolment and recovery codes", async ({ page, request, baseURL }) => {
+    const { execSync } = await import("node:child_process");
+    const { authenticator } = await import("otplib");
+    const url = process.env.DATABASE_URL ?? "postgresql://cs2:cs2@localhost:5432/cs2police";
+    execSync(`psql "${url}" -qc 'ALTER TABLE "User" DISABLE TRIGGER user_protect_super_admin; DELETE FROM "User" WHERE "isSuperAdmin"; ALTER TABLE "User" ENABLE TRIGGER user_protect_super_admin; DELETE FROM "RateLimit" WHERE key LIKE $$pw%$$'`);
+
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    expect((await request.post("/api/admin/auth/login", { data: { email: EMAIL, password: INITIAL }, headers: { Origin: "https://evil.example" } })).status()).toBe(403);
+    await page.locator("#al-email").fill(EMAIL);
+    await page.locator("#al-pw").fill("definitely-wrong-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText("Email or password is not correct.")).toBeVisible();
+    await page.locator("#al-pw").fill(INITIAL);
+    await page.getByRole("button", { name: "Sign in" }).click();
+
+    // Nothing in the admin area opens until the initial password is replaced.
+    await expect(page).toHaveURL(/\/admin\/password$/);
+    await page.goto("/admin/users");
+    await expect(page).toHaveURL(/\/admin\/password$/);
+    expect((await page.request.get("/api/admin/users/export")).status()).toBe(403);
+    await page.locator("#cp-cur").fill(INITIAL);
+    await page.locator("#np-a").fill("e2e-new-owner-passphrase");
+    await page.locator("#np-b").fill("e2e-new-owner-passphrase");
+    await page.getByRole("button", { name: "Set password and continue" }).click();
+
+    // Then the independent second factor, with recovery codes shown once.
+    await expect(page).toHaveURL(/\/admin\/mfa$/);
+    const secret = (await page.locator("span.mono.break-all").innerText()).trim();
+    await page.locator("#mfa-code").fill(authenticator.generate(secret));
+    await page.getByRole("button", { name: /Enable two-factor/ }).click();
+    await expect(page.getByText("Save your recovery codes")).toBeVisible();
+    const codes = await page.locator("ul.mono li").allInnerTexts();
+    expect(codes).toHaveLength(10);
+    await page.getByRole("link", { name: /I have saved them/ }).click();
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByText("OWNER").first()).toBeVisible();
+    await page.goto("/admin/account");
+    await expect(page.getByText("Unused codes remaining")).toContainText("10");
+
+    // A recovery code replaces the authenticator once; the initial password no longer works.
+    await page.context().clearCookies();
+    expect((await request.post("/api/admin/auth/login", { data: { email: EMAIL, password: INITIAL }, headers: { Origin: baseURL! } })).status()).toBe(401);
+    await page.goto("/admin/login");
+    await page.locator("#al-email").fill(EMAIL);
+    await page.locator("#al-pw").fill("e2e-new-owner-passphrase");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/admin\/mfa$/);
+    await page.getByRole("button", { name: /Use a recovery code/ }).click();
+    await page.locator("#mfa-code").fill(codes[0]);
+    await page.getByRole("button", { name: "Verify" }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+    await page.goto("/admin/account");
+    await expect(page.getByText("Unused codes remaining")).toContainText("9");
+  });
+});

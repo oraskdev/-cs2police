@@ -12,8 +12,9 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const a = await getAuth();
-  if (!a) redirect("/signin?next=/admin");
+  if (!a) redirect("/admin/login");
   if (!can(a.user.role, "admin.access")) notFound();
+  if (a.user.mustChangePassword) redirect("/admin/password");
   const verified = !!a.user.totpEnabledAt && !!a.session.mfaVerifiedAt;
   const nav = verified ? ADMIN_NAV.filter((n) => can(a.user.role, n.perm)).map(({ href, label, group }) => ({ href, label, group })) : [];
   return (
@@ -28,6 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-line bg-[rgba(11,17,27,.9)] px-4 py-2.5 backdrop-blur md:px-6">
           {verified && can(a.user.role, "users.read") ? <AdminSearch /> : <span className="flex-1" />}
           <span className="hidden text-sm text-mute sm:inline">{a.user.personaName} · <span className="badge">{a.user.role.replace("_", " ")}</span></span>
+          {verified && <Link href="/admin/account" className="btn btn-ghost btn-sm">Security</Link>}
           <Link href="/" className="btn btn-ghost btn-sm">View site</Link>
           <AdminSignOut />
         </header>

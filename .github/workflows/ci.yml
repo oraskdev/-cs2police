@@ -29,6 +29,8 @@ jobs:
       NOWPAYMENTS_IPN_SECRET: ci-only-ipn-secret
       OWNER_STEAM_ID: "76561197960287930"
       ALLOW_TEST_LOGIN: "1"
+      ADMIN_BOOTSTRAP_EMAIL: "owner@example.test"
+      ADMIN_BOOTSTRAP_PASSWORD: "ci-only-initial-password-1"
       WORKER_INPROCESS: "0"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:

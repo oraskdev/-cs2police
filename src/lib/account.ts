@@ -258,6 +258,7 @@ export type DeleteAccountResult = { userId: string; removed: { sessionsRevoked: 
 export async function deleteAccount(userId: string, opts: DeleteAccountOptions = {}): Promise<DeleteAccountResult> {
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user || user.state === "DELETED") throw new HttpError(404, "Account not found.", "not_found");
+  if (user.isSuperAdmin) throw new HttpError(403, "The super-administrator account cannot be deleted.", "owner_cannot_delete");
   if (user.role === "OWNER" && !opts.allowOwner) {
     throw new HttpError(403, "The owner account cannot delete itself: the service must always have an owner. Transfer ownership to another staff member first, then delete this account.", "owner_cannot_delete");
   }

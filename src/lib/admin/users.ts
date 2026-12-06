@@ -46,7 +46,7 @@ async function load(id: string): Promise<User> {
   return u;
 }
 
-type Target = Pick<User, "id" | "role" | "state">;
+type Target = Pick<User, "id" | "role" | "state"> & { isSuperAdmin?: boolean };
 
 /**
  * Object-level rule shared by every mutation and by the bulk preview.
@@ -54,6 +54,8 @@ type Target = Pick<User, "id" | "role" | "state">;
  */
 export function actBlock(actor: Actor, target: Target, opts: { allowSelf?: boolean; allowDeleted?: boolean } = {}): string | null {
   if (target.state === "DELETED" && !opts.allowDeleted) return "account is deleted";
+  // The super-administrator can only ever be changed by itself (and never suspended, demoted or deleted at all).
+  if (target.isSuperAdmin && target.id !== actor.id) return "the super-administrator account is protected";
   if (target.id === actor.id) return opts.allowSelf ? null : "this is your own account";
   if (actor.role !== "OWNER" && ROLE_RANK[target.role] >= ROLE_RANK[actor.role]) return "equal or higher role than yours";
   return null;

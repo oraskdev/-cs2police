@@ -32,6 +32,9 @@ export const env = {
     return v;
   },
   get steamApiKey() { return opt("STEAM_API_KEY"); },
+  /** One-time creation of the super-administrator. Ignored once that account exists. */
+  get adminBootstrapEmail() { return opt("ADMIN_BOOTSTRAP_EMAIL"); },
+  get adminBootstrapPassword() { return process.env.ADMIN_BOOTSTRAP_PASSWORD || undefined; },
   get ownerSteamId() { return opt("OWNER_STEAM_ID"); },
   get nowpaymentsApiKey() { return opt("NOWPAYMENTS_API_KEY"); },
   get nowpaymentsIpnSecret() { return opt("NOWPAYMENTS_IPN_SECRET"); },
@@ -64,6 +67,8 @@ export function integrationStatus() {
   return {
     STEAM_API_KEY: s(env.steamApiKey),
     OWNER_STEAM_ID: s(env.ownerSteamId),
+    ADMIN_BOOTSTRAP_EMAIL: s(env.adminBootstrapEmail),
+    ADMIN_BOOTSTRAP_PASSWORD: s(env.adminBootstrapPassword),
     NOWPAYMENTS_API_KEY: s(env.nowpaymentsApiKey),
     NOWPAYMENTS_IPN_SECRET: s(env.nowpaymentsIpnSecret),
     ANTHROPIC_API_KEY: s(env.anthropicApiKey),

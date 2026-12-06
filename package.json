@@ -21,6 +21,7 @@
     "secret-scan": "tsx scripts/secret-scan.ts"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
     "@prisma/client": "^6.19.3",
     "marked": "^16.4.2",
     "next": "^16.5.0",

@@ -96,6 +96,7 @@ export function reauthFresh(session: Session): boolean {
 export async function requirePermission(perm: Permission): Promise<Auth> {
   const a = await requireUser();
   if (!can(a.user.role, perm)) throw new HttpError(403, "You do not have permission for this action.", "forbidden");
+  if (a.user.mustChangePassword) throw new HttpError(403, "Change your initial password before using the admin area.", "password_change_required");
   if (!a.user.totpEnabledAt || !mfaFresh(a.session)) throw new HttpError(403, "Two-factor verification required.", "mfa_required");
   if (SENSITIVE.includes(perm) && !reauthFresh(a.session)) throw new HttpError(403, "Please re-enter your authenticator code to confirm this sensitive action.", "reauth_required");
   return a;
