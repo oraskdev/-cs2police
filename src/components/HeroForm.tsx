@@ -6,16 +6,82 @@ import { useState } from "react";
 export function HeroForm() {
   const router = useRouter();
   const [v, setV] = useState("");
-  const go = (path: string) => { if (v.trim()) router.push(`${path}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`); };
+  const [preview, setPreview] = useState<{ name: string; avatar: string | null; steamId: string } | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const go = (path: string) => {
+    if (!v.trim()) return;
+    router.push(`${path}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`);
+  };
+
+  async function prepareReport() {
+    if (!v.trim()) return;
+    setLoading(true);
+    setPreview(null);
+    try {
+      const r = await fetch(`/api/lookup?q=${encodeURIComponent(v.trim())}`).catch(() => null);
+      if (r && r.ok) {
+        const j = await r.json();
+        if (j.summary) {
+          setPreview({
+            name: j.summary.personaName || "Unknown",
+            avatar: j.summary.avatar || null,
+            steamId: j.steamId || v.trim(),
+          });
+        }
+      }
+    } catch {
+      // ignore
+    }
+    setLoading(false);
+    setTimeout(() => go("/report-simulation"), 600);
+  }
+
   return (
-    <form className="cut relative bg-[linear-gradient(135deg,#33507d,#24385a_40%,#428dff)] p-px" onSubmit={(e) => { e.preventDefault(); go("/report-simulation"); }}>
+    <form
+      className="cut relative bg-[linear-gradient(135deg,#33507d,#24385a_40%,#428dff)] p-px"
+      onSubmit={(e) => {
+        e.preventDefault();
+        prepareReport();
+      }}
+    >
       <div className="cut bg-ink-2 p-4 md:p-5">
         <label htmlFor="hero-in" className="eyebrow block">Steam profile URL or SteamID</label>
         <div className="mt-2 flex flex-col gap-2 md:flex-row">
-          <input id="hero-in" className="input mono !min-h-[52px] flex-1 !text-base" value={v} onChange={(e) => setV(e.target.value)} placeholder="steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} required />
-          <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base">Prepare report</button>
-          <button type="button" className="btn btn-ghost !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>Check player</button>
+          <input
+            id="hero-in"
+            className="input mono !min-h-[52px] flex-1 !text-base"
+            value={v}
+            onChange={(e) => setV(e.target.value)}
+            placeholder="steamcommunity.com/profiles/7656119…"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            maxLength={200}
+            required
+          />
+          <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base" disabled={loading}>
+            {loading ? "Looking up…" : "Prepare report"}
+          </button>
+          <button type="button" className="btn btn-ghost !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
+            Check player
+          </button>
         </div>
+
+        {preview && (
+          <div className="mt-4 flex items-center gap-3 rounded-lg border border-white/10 bg-black/20 p-3">
+            {preview.avatar ? (
+              <img src={preview.avatar} alt="" className="h-12 w-12 rounded" />
+            ) : (
+              <div className="h-12 w-12 rounded bg-white/10" />
+            )}
+            <div>
+              <p className="font-semibold">{preview.name}</p>
+              <p className="mono text-xs text-dim">{preview.steamId}</p>
+            </div>
+          </div>
+        )}
+
         <p className="mt-2.5 text-sm text-dim">Free. No account needed. You submit the report yourself in Steam — we never do it for you.</p>
       </div>
     </form>
