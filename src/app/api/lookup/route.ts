@@ -13,7 +13,7 @@ export const POST = route(async (req) => {
   const rl = await rateLimit(`lookup:${ipHash(ip)}`, perMin, 60);
   if (!rl.ok) return fail(429, "Too many lookups. Please wait a minute and try again.", "rate_limited");
   const b = await body(req, S);
-  const r = await lookup(b.input, { allowBareVanity: b.bareVanity });
+  const r = await lookup(b.input, { allowBareVanity: b.bareVanity, insights: true });
   if (!r.ok) return fail(r.status, r.error);
   return json(r);
 });

@@ -1,5 +1,6 @@
 import { parseSteamInput } from "./steam/ids";
 import { getProfile, resolveVanity, SteamUnavailable, type ProfileResult } from "./steam/api";
+import { withInsights } from "./steam/insights";
 import { env } from "./env";
 
 export type LookupOutcome =
@@ -7,7 +8,7 @@ export type LookupOutcome =
   | { ok: false; status: number; error: string };
 
 /** Shared by the web API, Discord commands and the browser extension endpoint. */
-export async function lookup(raw: string, opts: { allowBareVanity?: boolean } = {}): Promise<LookupOutcome> {
+export async function lookup(raw: string, opts: { allowBareVanity?: boolean; insights?: boolean } = {}): Promise<LookupOutcome> {
   const parsed = parseSteamInput(raw, opts);
   if (parsed.kind === "invalid") return { ok: false, status: 400, error: parsed.reason };
   let steamId: string;
@@ -25,6 +26,7 @@ export async function lookup(raw: string, opts: { allowBareVanity?: boolean } = 
   } else {
     steamId = parsed.steamId64;
   }
-  const profile = await getProfile(steamId);
+  // Extra account data + Trust Score are only fetched for the player-check surfaces that display them.
+  const profile = opts.insights ? await withInsights(await getProfile(steamId)) : await getProfile(steamId);
   return { ok: true, steamId, resolvedFrom, profile };
 }

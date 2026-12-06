@@ -56,23 +56,34 @@ export const steamTools: ToolMeta[] = [
   {
     slug: "steam-profile-checker",
     name: "Steam Profile Checker",
-    title: "Steam Profile Checker: Bans, Account Age & SteamID",
-    description: "Check any public Steam profile: display name, SteamID, account creation date, VAC and game bans, with a timestamp and clear notes on what the data means.",
+    title: "Steam Profile Checker: Bans, Hours, Level & Trust Score",
+    description: "Check a Steam profile: VAC and game bans, account age, level, CS2 hours and lifetime stats, plus our own transparent Trust Score. Not Valve’s Trust Factor.",
     h1: "Steam profile checker",
     category: "steam",
-    blurb: "Public profile, account age and ban record for any Steam account.",
-    keywords: ["steam profile checker", "steam account checker", "check steam profile", "steam player check", "cs2 player check"],
-    summary: "Enter a Steam profile link, custom URL or SteamID to see what Steam publicly reports about the account: name, avatar, SteamID64, account creation date when the profile is public, and its VAC, game, community and trade ban record. Every result shows when the data was fetched.",
+    blurb: "Bans, account age, level, CS2 hours and our Trust Score for any Steam account.",
+    keywords: ["steam profile checker", "steam account checker", "check steam profile", "steam player check", "cs2 player check", "cs2 trust score", "cs2 hours checker"],
+    summary: "Enter a Steam profile link, custom URL or SteamID to see what Steam publicly reports about the account: name, avatar, SteamID64, account creation date, Steam level, CS2 hours, games owned, friend count and CS2 lifetime stats where the owner shares them, and its VAC, game, community and trade ban record. Where the player has a public Leetify profile, match data from Leetify is shown too. On top sits the CS2Police Trust Score: our own 0–100 estimate with every factor listed. It is not Valve’s Trust Factor and it is not proof of cheating or of fair play. Every result shows when the data was fetched.",
     howTo: [
       "Paste a steamcommunity.com profile link, a custom URL name or a 17-digit SteamID64.",
       "Select Check profile.",
       "Read the ban summary and the notes beside each number — particularly the difference between VAC bans and game bans.",
+      "Open “What moved the score” to see every factor behind the CS2Police Trust Score, and “How this score is calculated” for the full formula.",
       "Use Prepare a report if you want to organise a report for this player.",
     ],
     sections: [
       { heading: "What the checker shows", body: [
         "The data comes from two official Steam Web API methods. GetPlayerSummaries returns the display name, avatar, visibility state and, for public profiles only, the account creation time. GetPlayerBans returns the number of VAC bans, the number of game bans, days since the last ban, and community and economy ban flags.",
+        "Five more official methods fill in the account overview: GetSteamLevel, GetOwnedGames (number of games and CS2 playtime), GetFriendList (we keep only the count and never show or store the list), GetBadges and GetUserStatsForGame for CS2 lifetime stats, which include CS:GO-era matches. Each of these depends on the owner’s privacy settings. Where a value is hidden you see “Private / not shared”; it is never estimated and never shown as zero.",
         "Results are cached for a short period to stay within Steam’s API limits, and the fetch time is always displayed. If Steam does not answer, you will see “unavailable” rather than an empty or clean-looking result.",
+      ] },
+      { heading: "The CS2Police Trust Score", body: [
+        "Valve’s Trust Factor is private. No website, including this one, can read it. The CS2Police Trust Score is something different: our own estimate from 0 to 100, calculated only from public account signals, with a band (Established, Typical, Mixed or limited signals, High risk signals) and a confidence level.",
+        "Every account starts at 50. Points are added for an older account, a higher Steam level, more CS2 hours, more games, some friends, a set-up public profile and no bans on record. Points are removed for VAC or game bans (more for recent ones, and a ban also limits the maximum score), a community ban, a trade restriction, or a very new and empty account. The exact numbers are listed under “How this score is calculated” on every result, and the same inputs always give the same score.",
+        "Performance never changes the score. Kills, K/D, headshot percentage, accuracy, ratings, ranks and win rate are shown as plain information, because playing well is not evidence of cheating. A private profile is not penalised either: hidden data lowers the confidence instead, and when too little is public the tool says “Not enough public data for a score” rather than showing a number.",
+        "Treat the score as a summary of account history, nothing more. It is not proof of cheating and not proof of fair play.",
+      ] },
+      { heading: "Match data from Leetify", body: [
+        "If the player has a public Leetify profile, a Match performance section shows ranks, win rate, Leetify’s aim, positioning and utility ratings, and recent matches, exactly as Leetify reports them, with a link to view the profile on Leetify. If there is no public Leetify profile, the section says so. CS2Police is not affiliated with Leetify. From Leetify, only the number of analysed matches and any platform ban it lists can affect the Trust Score.",
       ] },
       { heading: "Reading the result responsibly", body: [
         "Steam’s API reports ban counts for the whole account, not per game. A VAC ban may come from any VAC-secured game, and a game ban may come from any title on Steam. This checker therefore cannot tell you whether a ban was issued in CS2.",
@@ -81,20 +92,23 @@ export const steamTools: ToolMeta[] = [
     ],
     examples: [
       { title: "Checking a custom URL", body: "Entering steamcommunity.com/id/example asks Steam to resolve the custom name to a SteamID64 first, then loads the profile. If nobody uses that custom URL, you get a clear “not found” message." },
-      { title: "A private profile", body: "For a private profile Steam still returns the name, avatar and ban record, but not the creation date. The card says “Not shared (profile is private)” instead of guessing." },
+      { title: "A private profile", body: "For a private profile Steam still returns the name, avatar and ban record, but not the creation date, level, hours or stats. Those tiles say “Private / not shared”, and the Trust Score is replaced by “Not enough public data for a score” instead of guessing." },
     ],
     faq: [
       { q: "Is this affiliated with Valve or Steam?", a: "No. CS2Police is an independent community site that reads public data through the official Steam Web API." },
       { q: "Can I see which game someone was banned in?", a: "No. Steam’s public API does not disclose the game for VAC or game bans, so no legitimate checker can show it." },
+      { q: "Is the Trust Score the same as Valve’s Trust Factor?", a: "No. Valve’s Trust Factor is private and cannot be read by anyone outside Valve. The CS2Police Trust Score is our own estimate from public Steam data, with the full formula shown on every result." },
+      { q: "Does a low Trust Score mean the player is cheating?", a: "No. It means the public account history contains risk signals, such as a recent ban or a very new account. It is not proof of cheating, and a high score is not proof of fair play." },
+      { q: "Do good stats lower the score?", a: "No. K/D, headshot percentage, accuracy, ranks and win rate never change the score. They are shown as information only." },
       { q: "Does the player know I looked them up?", a: "No. Lookups read public data and are not visible to the profile owner." },
       { q: "Why does it say data is cached?", a: "To respect Steam’s rate limits we reuse a result for a few minutes. The exact fetch time is shown on every result." },
     ],
-    sources: [STEAM_API, VAC_DOC, GAMEBAN_DOC],
-    dataDeps: ["Steam Web API: ISteamUser/GetPlayerSummaries, GetPlayerBans, ResolveVanityURL"],
+    sources: [STEAM_API, { label: "IPlayerService — Steam Web API documentation (Valve)", url: "https://partner.steamgames.com/doc/webapi/IPlayerService" }, VAC_DOC, GAMEBAN_DOC, { label: "Leetify Public CS API documentation", url: "https://api-public-docs.cs-prod.leetify.com/" }],
+    dataDeps: ["Steam Web API: ISteamUser/GetPlayerSummaries, GetPlayerBans, ResolveVanityURL, GetFriendList (count only)", "Steam Web API: IPlayerService/GetSteamLevel, GetOwnedGames, GetBadges; ISteamUserStats/GetUserStatsForGame", "Leetify public API (optional match data, when the player has a public Leetify profile)"],
     updated: U,
     related: ["vac-ban-checker", "steam-game-ban-checker", "steamid-finder", "steamid-converter", "report-cs2-player"],
     status: "live",
-    tests: ["tests/unit/steam-ids.test.ts", "tests/integration/lookup.test.ts"],
+    tests: ["tests/unit/steam-ids.test.ts", "tests/unit/core/trust-score.test.ts", "tests/unit/core/leetify.test.ts", "tests/integration/insights.test.ts"],
   },
   {
     slug: "vac-ban-checker",
@@ -115,6 +129,7 @@ export const steamTools: ToolMeta[] = [
       { heading: "What a VAC ban is", body: [
         "VAC (Valve Anti-Cheat) is Valve’s automated system for detecting cheat software on VAC-secured servers. A VAC ban is permanent, is not negotiable through Steam Support and blocks the account from VAC-secured servers of the affected game (or group of games sharing an engine).",
         "The public API exposes a count and “days since last ban” for the account as a whole. It does not say which game triggered the ban, so a VAC ban on record is not necessarily a Counter-Strike ban.",
+        "Below the ban tiles the result also shows the account overview (age, Steam level, CS2 hours where shared) and the CS2Police Trust Score. That score is our own estimate from public Steam data with every factor listed. It is not Valve’s Trust Factor, and it is not proof of cheating or of fair play.",
       ] },
       { heading: "VAC bans versus game bans", body: [
         "A game ban is issued by a game’s developer rather than by VAC. In Counter-Strike, bans that follow Valve’s own review processes typically appear as game bans. That is why this page shows both numbers side by side and why our dedicated game-ban checker exists.",

@@ -51,6 +51,8 @@ export const env = {
   /** Public SteamID64s (comma separated) that start the leaderboard discovery crawl. */
   get inventorySeeds() { return (opt("INVENTORY_SEEDS") ?? "").split(/[\s,]+/).filter((v) => /^7656119\d{10}$/.test(v)); },
   get faceitApiKey() { return opt("FACEIT_API_KEY"); },
+  /** Optional. Leetify's public API works without a key, at lower rate limits. */
+  get leetifyApiKey() { return opt("LEETIFY_API_KEY"); },
   get discordAppId() { return opt("DISCORD_APP_ID"); },
   /** Google Tag Manager container id (public, not a secret). Empty = no Google tag is loaded. */
   get gtmId() { const v = opt("GTM_ID"); return v && /^GTM-[A-Z0-9]{4,12}$/.test(v) ? v : undefined; },
@@ -82,6 +84,7 @@ export function integrationStatus() {
     OPENAI_API_KEY: s(env.openaiApiKey),
     RESEND_API_KEY: s(env.resendApiKey),
     FACEIT_API_KEY: s(env.faceitApiKey),
+    LEETIFY_API_KEY: s(env.leetifyApiKey),
     DISCORD_BOT_TOKEN: s(env.discordBotToken),
     DISCORD_PUBLIC_KEY: s(env.discordPublicKey),
     TELEGRAM_BOT_TOKEN: s(env.telegramBotToken),

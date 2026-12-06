@@ -59,6 +59,7 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "inventory.crawl_daily_cap": intMeta("abuse", "Discovery: daily Steam request cap", "Inventory and friend-list requests per UTC day, shared by discovery and the leaderboard refresh. Both stop for the day when it is reached.", 0, 50_000, "requests / day"),
   "inventory.crawl_queue_cap": intMeta("abuse", "Discovery: queue size cap", "No new accounts are queued once the discovery queue holds this many rows.", 0, 1_000_000, "rows"),
   "flag.faceit": flagMeta("FACEIT integration", "Off: FACEIT data is never requested, even if an API key is configured."),
+  "flag.leetify": flagMeta("Leetify match data", "Off: Leetify is never contacted and player lookups show Steam data only. The Trust Score then uses Steam signals alone."),
   "flag.discord": flagMeta("Discord distribution", "Off: Discord bot features are disabled, even if credentials are configured."),
   "flag.telegram": flagMeta("Telegram distribution", "Off: Telegram bot features are disabled, even if credentials are configured."),
   "flag.signups": flagMeta("New sign-ups", "Off: new accounts cannot be created; existing users can still sign in."),

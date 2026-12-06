@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { ProfileResult } from "@/lib/steam/api";
 import { CopyButton } from "@/components/client-ui";
+import { InsightsPanels, TrustScoreBlock } from "./PlayerInsights";
 
 function fmtDate(unix: number) {
   return new Date(unix * 1000).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
@@ -78,8 +79,10 @@ export function ProfileCard({ p, focus, showActions = true }: { p: ProfileResult
           </dl>
         </div>
       </div>
+      {p.insights && <TrustScoreBlock trust={p.insights.trust} />}
       <div className="mt-5"><BanSummary p={p} focus={focus} /></div>
-      <p className="mt-4 text-xs leading-relaxed text-dim">Source: Steam Web API (GetPlayerSummaries, GetPlayerBans). A private profile, a new account or an old ban is not proof of cheating, and a clean record is not proof of fair play.</p>
+      <InsightsPanels p={p} />
+      <p className="mt-4 text-xs leading-relaxed text-dim">Source: Steam Web API (GetPlayerSummaries, GetPlayerBans), fetched {when} UTC. A private profile, a new account or an old ban is not proof of cheating, and a clean record is not proof of fair play.</p>
       {showActions && (
         <div className="mt-5 flex flex-wrap gap-2">
           <Link href={`/report-cs2-player?id=${s.steamId}`} className="btn btn-primary" rel="nofollow">Prepare a report</Link>

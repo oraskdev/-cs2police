@@ -1,7 +1,7 @@
 {
   "origin": "http://localhost:3000",
   "canonicalOrigin": "http://localhost:3000",
-  "crawledAt": "2026-12-06T14:59:49.987Z",
+  "crawledAt": "2026-12-06T16:14:54.801Z",
   "sitemapUrls": 273,
   "perSitemap": {
     "pages.xml": 24,
@@ -27,8 +27,8 @@
     "/guides/cs2-utility-basics: title 73 chars",
     "/commands/snd-mute-mvp-music-live-players: title 72 chars",
     "/commands/cl-hud-telemetry-net-misdelivery-show: title 72 chars",
-    "/commands/sv-grenade-trajectory-prac-trailtime: title 71 chars",
     "/commands/sv-grenade-trajectory-prac-pipreview: title 71 chars",
+    "/commands/sv-grenade-trajectory-prac-trailtime: title 71 chars",
     "/commands/mp-ignore-round-win-conditions: title 72 chars"
   ]
 }

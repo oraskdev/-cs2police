@@ -16,6 +16,8 @@ export type SteamSummary = {
   /** Unix seconds; only present when the profile is public */
   timeCreated: number | null;
   countryCode: string | null;
+  /** Steam "profilestate" === 1: the owner has set up a community profile. Absent on results cached before this field existed. */
+  profileConfigured?: boolean;
 };
 
 export type SteamBans = {
@@ -36,6 +38,8 @@ export type ProfileResult = {
   fromCache: boolean;
   /** Reason data could not be loaded, if any. Unavailable is never treated as "clean". */
   unavailable: null | "no_api_key" | "provider_error" | "not_found";
+  /** Extra public account data and the CS2Police Trust Score. Only attached by player lookups (see steam/insights.ts). */
+  insights?: import("./insights").PlayerInsights | null;
 };
 
 export class SteamUnavailable extends Error {}
@@ -63,7 +67,7 @@ export async function resolveVanity(vanity: string): Promise<string | null> {
   return id;
 }
 
-type RawSummary = { steamid: string; personaname: string; profileurl: string; avatarfull?: string; communityvisibilitystate: number; timecreated?: number; loccountrycode?: string };
+type RawSummary = { steamid: string; personaname: string; profileurl: string; avatarfull?: string; communityvisibilitystate: number; timecreated?: number; loccountrycode?: string; profilestate?: number };
 type RawBans = { SteamId: string; CommunityBanned: boolean; VACBanned: boolean; NumberOfVACBans: number; DaysSinceLastBan: number; NumberOfGameBans: number; EconomyBan: string };
 
 function mapSummary(p: RawSummary): SteamSummary {
@@ -74,7 +78,8 @@ function mapSummary(p: RawSummary): SteamSummary {
     avatar: p.avatarfull && /^https:\/\/avatars\.[a-z0-9.-]*steamstatic\.com\//.test(p.avatarfull) ? p.avatarfull : null,
     visibility: p.communityvisibilitystate,
     timeCreated: p.timecreated ?? null,
-    countryCode: p.loccountrycode ?? null,
+    countryCode: typeof p.loccountrycode === "string" && /^[A-Za-z]{2}$/.test(p.loccountrycode) ? p.loccountrycode.toUpperCase() : null,
+    profileConfigured: p.profilestate === 1,
   };
 }
 

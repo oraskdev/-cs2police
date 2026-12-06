@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { PRIVATE_META } from "@/lib/seo";
 import { isSteamId64, allFormats } from "@/lib/steam/ids";
 import { getProfile } from "@/lib/steam/api";
+import { withInsights } from "@/lib/steam/insights";
 import { rateLimit } from "@/lib/ratelimit";
 import { ipHash } from "@/lib/crypto";
 import { getSetting } from "@/lib/settings";
@@ -25,7 +26,7 @@ export default async function LookupPage({ params }: { params: Promise<{ steamid
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Steam profile checker", href: "/steam-profile-checker" }, { name: "Result" }]} />
       <h1 className="mt-5 text-3xl font-bold">Profile lookup result</h1>
       <div className="panel mt-6 p-4 md:p-6">
-        {rl.ok ? <ProfileCard p={await getProfile(steamid)} showActions /> : <Notice tone="warn" title="Too many lookups">Please wait a minute and reload this page.</Notice>}
+        {rl.ok ? <ProfileCard p={await withInsights(await getProfile(steamid))} showActions /> : <Notice tone="warn" title="Too many lookups">Please wait a minute and reload this page.</Notice>}
       </div>
       <div className="panel mt-6 p-4 md:p-6">
         <h2 className="text-xl font-bold">SteamID formats</h2>
