@@ -10,15 +10,24 @@ import { writeFileSync, mkdirSync } from "node:fs";
 const ORIGIN = (process.argv[2] ?? process.env.CRAWL_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
 /** The canonical origin pages declare (production host), which may differ from the origin being crawled. */
 const CANON = (process.env.CRAWL_CANONICAL ?? ORIGIN).replace(/\/$/, "");
+const CONC = Number(process.env.CRAWL_CONCURRENCY ?? 8);
 const errors: string[] = [], warnings: string[] = [];
 const err = (m: string) => { errors.push(m); };
 const warn = (m: string) => { warnings.push(m); };
 
+let transientRetries = 0;
+/** Transient upstream answers (429/502/503) are retried with backoff and counted in the report; a URL only fails if it keeps failing. */
 async function get(path: string, init: RequestInit = {}) {
   const url = path.startsWith("http") ? path : ORIGIN + path;
   for (let i = 0; ; i++) {
-    try { return await fetch(url, { redirect: "manual", headers: { "User-Agent": "cs2police-seo-crawl" }, ...init }); }
-    catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 500)); }
+    try {
+      const r = await fetch(url, { redirect: "manual", headers: { "User-Agent": "cs2police-seo-crawl" }, ...init });
+      if (![429, 502, 503].includes(r.status) || i >= 4) return r;
+      transientRetries++;
+      if (transientRetries === 1) console.log(`first transient ${r.status} on ${url}: server=${r.headers.get("server")} via=${r.headers.get("via")} rndr-id=${r.headers.get("rndr-id")} body=${(await r.text()).slice(0, 120).replace(/\s+/g, " ")}`);
+      else await r.arrayBuffer();
+    } catch (e) { if (i >= 4) throw e; }
+    await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
   }
 }
 const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
@@ -63,7 +72,7 @@ async function main() {
   const linkTargets = new Map<string, string>(); // internal path -> first page linking to it
   const inbound = new Map<string, number>();
   let jsonLdBlocks = 0;
-  await pool(urls, 8, async (u) => {
+  await pool(urls, CONC, async (u) => {
     const path = u.replace(CANON, "") || "/";
     const r = await get(toLocal(u));
     if (r.status !== 200) { err(`${path}: status ${r.status} (sitemap URLs must be 200)`); return; }
@@ -108,8 +117,8 @@ async function main() {
 
   // internal links resolve without redirect or error
   // Sign-in-gated areas legitimately redirect anonymous visitors; they are checked separately below.
-  const skip = /^\/(api\/|og|dashboard|admin|cases|checkout|signin)/;
-  await pool([...linkTargets.keys()].filter((h) => !skip.test(h)), 8, async (h) => {
+  const skip = /^\/(api\/|dashboard|admin|cases|checkout|signin)/;
+  await pool([...linkTargets.keys()].filter((h) => !skip.test(h)), CONC, async (h) => {
     const r = await get(h);
     if (r.status >= 300 && r.status < 400) err(`internal link ${h} (from ${linkTargets.get(h)}) redirects to ${r.headers.get("location")}`);
     else if (r.status !== 200) err(`broken internal link ${h} (from ${linkTargets.get(h)}): ${r.status}`);
@@ -142,7 +151,7 @@ async function main() {
     if (r.status !== 200 || !re.test(t)) err(`${p}: status ${r.status} or unexpected body`);
   }
 
-  const report = { origin: ORIGIN, canonicalOrigin: CANON, crawledAt: new Date().toISOString(), sitemapUrls: urls.length, perSitemap: perMap, internalLinkTargets: linkTargets.size, jsonLdBlocks, errors, warnings };
+  const report = { origin: ORIGIN, canonicalOrigin: CANON, crawledAt: new Date().toISOString(), sitemapUrls: urls.length, perSitemap: perMap, internalLinkTargets: linkTargets.size, jsonLdBlocks, transientRetries, errors, warnings };
   mkdirSync("docs", { recursive: true });
   writeFileSync(process.env.CRAWL_REPORT ?? "docs/seo-crawl-report.json", JSON.stringify(report, null, 2));
   console.log(`seo-crawl ${ORIGIN}: ${urls.length} sitemap URLs, ${linkTargets.size} internal link targets, ${jsonLdBlocks} JSON-LD blocks`);

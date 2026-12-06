@@ -15,7 +15,7 @@ export const SETTING_DEFAULTS = {
   "flag.inventory_lookup": false,
   "flag.faceit": false,
   "flag.discord": true, // kill switch only: the endpoint also needs DISCORD_PUBLIC_KEY, which is the real opt-in
-  "flag.telegram": false,
+  "flag.telegram": true, // kill switch only: the webhook also needs TELEGRAM_BOT_TOKEN
   "flag.signups": true,
   "flag.maintenance": false,
   "flag.jobs_paused": false,

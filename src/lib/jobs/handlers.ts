@@ -185,7 +185,7 @@ export const handlers: Record<string, Handler> = {
     const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since } }, select: { type: true, slug: true }, take: 500 });
     const urls = changed.map((c) => `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`);
     if (urls.length) {
-      const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/${key}.txt`, urlList: urls }) }, { retries: 1 });
+      const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/indexnow-key.txt`, urlList: urls }) }, { retries: 1 });
       if (res.status >= 400) { void logError("provider", `indexnow HTTP ${res.status}`); throw new Error(`IndexNow HTTP ${res.status}`); }
     }
     await db.setting.upsert({ where: { key: "seo.indexnow.last" }, create: { key: "seo.indexnow.last", value: { at: new Date().toISOString(), submitted: urls.length } }, update: { value: { at: new Date().toISOString(), submitted: urls.length } } });

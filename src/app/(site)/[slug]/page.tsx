@@ -16,7 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const tool = getTool((await params).slug);
   if (!tool) return {};
-  return pageMeta({ title: tool.title, description: tool.description, path: `/${tool.slug}`, noindex: tool.status !== "live" });
+  // Tools switched off in the admin are noindex as well as out of the sitemap.
+  const disabled = !!(await getSetting("tools.overrides").catch(() => ({} as Record<string, { disabled?: boolean }>)))[tool.slug]?.disabled;
+  return pageMeta({ title: tool.title, description: tool.description, path: `/${tool.slug}`, noindex: tool.status !== "live" || disabled });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
