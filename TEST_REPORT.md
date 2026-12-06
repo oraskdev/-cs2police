@@ -11,15 +11,15 @@ Nothing here is estimated. Where something was not tested, it is listed under "N
 | End-to-end tests | `npx playwright test` (Chromium, production build, local) | **14 passed, 0 failed** |
 | Typecheck | `npx tsc --noEmit` | 0 errors |
 | Lint | `npm run lint` | 0 errors, 5 warnings (intentional full-page navigations after sign-in/out) |
-| Secret scan | `npm run secret-scan` | 0 findings in 584 files |
+| Secret scan | `npm run secret-scan` | 0 findings in 591 files |
 | Production build | `npm run build` | succeeds, also without database access |
 | SEO crawl, local | `npx tsx scripts/seo-crawl.ts http://localhost:3000` | 266 URLs, **0 errors**, 12 warnings |
-| SEO crawl, production | `npx tsx scripts/seo-crawl.ts https://cs2police.com` | 266 URLs, **0 errors**, 12 warnings, 0 retries (`docs/reports/seo-crawl-production.json`) |
+| SEO crawl, production | `npx tsx scripts/seo-crawl.ts https://cs2police.com` | 266 URLs, **0 errors**, 11 warnings, 0 retries (`docs/reports/seo-crawl-production.json`) |
 | Mobile layout sweep | Playwright, all 266 public URLs at 360 px | no horizontal overflow, no console errors |
 | Screenshot set | `node scripts/screenshots.mjs` | 61 images in `docs/screenshots/`, no overflow at 360/390/768/1024/1440 |
 
-The 12 crawl warnings were titles of 71–74 characters (target ≤ 70). The homepage title has since been shortened;
-the other eleven are guide and console-command titles listed in `SEO_AUDIT.md`.
+The crawl warnings are titles of 71–73 characters (target ≤ 70): guide and console-command titles listed in
+`SEO_AUDIT.md`. The local run predates the homepage title fix, which removed the twelfth.
 
 ## Lighthouse (production, https://cs2police.com)
 
