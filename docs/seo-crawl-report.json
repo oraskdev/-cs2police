@@ -1,0 +1,34 @@
+{
+  "origin": "http://localhost:3000",
+  "canonicalOrigin": "http://localhost:3000",
+  "crawledAt": "2026-12-06T13:08:21.006Z",
+  "sitemapUrls": 266,
+  "perSitemap": {
+    "pages.xml": 19,
+    "tools.xml": 51,
+    "guides.xml": 36,
+    "news.xml": 0,
+    "maps.xml": 10,
+    "commands.xml": 150,
+    "lineups.xml": 0,
+    "settings.xml": 0,
+    "languages.xml": 0
+  },
+  "internalLinkTargets": 279,
+  "jsonLdBlocks": 617,
+  "errors": [],
+  "warnings": [
+    "/: title 74 chars",
+    "/guides/steam-account-security-for-cs2-players: title 73 chars",
+    "/guides/what-to-do-if-you-are-falsely-banned-or-reported: title 71 chars",
+    "/guides/fix-cs2-crashing-on-startup: title 71 chars",
+    "/guides/fix-cs2-rubberbanding-and-teleporting: title 73 chars",
+    "/guides/cs2-secure-mode-and-trusted-launch-errors: title 71 chars",
+    "/guides/cs2-utility-basics: title 73 chars",
+    "/commands/snd-mute-mvp-music-live-players: title 72 chars",
+    "/commands/cl-hud-telemetry-net-misdelivery-show: title 72 chars",
+    "/commands/sv-grenade-trajectory-prac-pipreview: title 71 chars",
+    "/commands/sv-grenade-trajectory-prac-trailtime: title 71 chars",
+    "/commands/mp-ignore-round-win-conditions: title 72 chars"
+  ]
+}

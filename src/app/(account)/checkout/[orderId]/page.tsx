@@ -36,7 +36,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
         <h1 className="mono mt-1 break-all text-3xl font-bold md:text-4xl">{o.publicId}</h1>
       </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-6">
           <section className="panel p-4 sm:p-5" aria-labelledby="st-h">
             <h2 id="st-h" className="sr-only">Status</h2>

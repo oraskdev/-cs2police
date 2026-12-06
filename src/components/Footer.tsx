@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-ink-2">
       <div className="container-x py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_3fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_3fr]">
           <div>
             <div className="flex items-center gap-2.5"><Mark size={36} /><Wordmark className="text-2xl" /></div>
             <p className="eyebrow mt-3">Play Fair. Fight Cheaters.</p>

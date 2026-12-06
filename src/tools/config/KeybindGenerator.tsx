@@ -71,7 +71,7 @@ export default function KeybindGenerator() {
         <BindEditor map={map} onChange={(next) => setWrapped({ map: next })} idPrefix="kb" />
       </Section>
       <Section title="Your bind commands" eyebrow="Step 2">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="min-w-0 space-y-3" aria-live="polite">
             <Toggle id="kb-changed" label="Only output keys that differ from CS2's defaults" checked={onlyChanged} onChange={setOnlyChanged} />
             <Out slug={SLUG} label={`Bind commands (${built.lines.length})`} value={text || "// No binds selected yet."} rows={12} filename="binds.cfg" />

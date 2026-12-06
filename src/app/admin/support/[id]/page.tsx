@@ -36,7 +36,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
     <>
       <p className="mb-3 text-sm"><Link href="/admin/support" className="text-blue-2 hover:underline">← Support inbox</Link></p>
       <PageHead title={t.subject} lead={`Ticket ${t.publicId} · ${t.category} · opened ${fmtDT(t.createdAt)}`} />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
           <Card title="Conversation" actions={<span className={`badge ${t.status === "OPEN" ? "badge-warn" : t.status === "PENDING" ? "badge-blue" : ""}`}>{t.status}</span>}>
             {t.messages.length === 0 ? <Empty>This ticket has no messages.</Empty> : (

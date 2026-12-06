@@ -49,7 +49,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
         <p className="mt-3 text-mute">For case <Link className="mono text-blue-2 underline underline-offset-2" href={`/cases/${c.publicId}`}>{c.publicId}</Link> · {c.targetName ?? "Unknown player"} · <span className="mono break-all">{c.targetSteamId}</span></p>
       </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
           <section className="panel p-4 sm:p-5" aria-labelledby="inc-h">
             <div className="flex flex-wrap items-baseline justify-between gap-3">

@@ -20,7 +20,7 @@ test.describe("public site", () => {
     await expect(page).toHaveTitle(/CS2Police/);
     await expect(page.getByText("Play Fair. Fight Cheaters.").first()).toBeVisible();
     await expect(page.locator("#hero-in")).toBeVisible();
-    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/\/$/);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/^https?:\/\/[^/]+\/?$/);
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
@@ -115,7 +115,7 @@ test.describe("report flow and account isolation", () => {
     expect((await a.request.get(`/api/cases/${pid}`)).status()).toBe(200);
     await page.goto(`/cases/${pid}`);
     await expect(page.locator("h1")).toBeVisible();
-    await page.goto("/dashboard");
+    await page.goto("/dashboard?tab=cases");
     await expect(page.locator("main")).toContainText(pid);
 
     const b = await browser.newContext({ baseURL });

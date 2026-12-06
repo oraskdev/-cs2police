@@ -22,7 +22,7 @@ export default function PracticeConfig() {
   const set = (patch: Partial<PracticeState>) => setState((p) => ({ ...p, ...patch }));
   const cfg = practiceCfg(s);
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
       <div className="min-w-0 space-y-6">
         <Note tone="warn">For private and offline practice servers only. These commands need control of the server, so they do nothing in matchmaking, Premier or on any server you do not run.</Note>
         <Section title="Round rules" aside={<button type="button" className="btn btn-ghost btn-sm" onClick={reset}>Reset</button>}>

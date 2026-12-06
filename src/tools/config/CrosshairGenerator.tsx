@@ -31,7 +31,7 @@ export default function CrosshairGenerator() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="min-w-0 space-y-5 lg:sticky lg:top-20 lg:self-start">
         <CrosshairPreview crosshair={c} />
         <div aria-live="polite" className="space-y-4">

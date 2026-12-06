@@ -73,7 +73,7 @@ export default async function EnhancedPage({ params }: { params: Promise<{ id: s
         <a href={`/api/cases/${c.publicId}/summary`} className="btn btn-primary" rel="nofollow">Download private case summary</a>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-6">
           <section className="panel p-4 sm:p-5" aria-labelledby="rp-h">
             <h2 id="rp-h" className="text-xl font-bold">Public-account report</h2>

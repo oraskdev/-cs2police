@@ -30,7 +30,7 @@ export default function Page() {
 
       <div className="mt-8 max-w-2xl"><HeroForm /></div>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
           <h2 className="!mt-0">How report bots claim to work</h2>
           <p>The pitch is simple: you paste a profile link, pay or watch adverts, and a pool of bot accounts each files a report against that player. The implied promise is that enough reports will trigger an automatic ban or push the player into review.</p>

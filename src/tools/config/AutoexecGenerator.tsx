@@ -31,7 +31,7 @@ export default function AutoexecGenerator() {
   const cfg = useMemo(() => autoexecCfg(s), [s]);
   const paste = useMemo(() => filterCrosshairPaste(s.crosshair.pasted), [s.crosshair.pasted]);
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-mute">Switch on the sections you want. Anything left off is not written, so CS2 keeps its current value.</p>

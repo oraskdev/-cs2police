@@ -29,7 +29,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Guides", href: "/guides" }, { name: GUIDE_CATEGORY_LABEL[g.category], href: `/guides#${g.category}` }, { name: g.title }]} />
-      <div className="mt-5 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-5 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="min-w-0">
           <header>
             <p className="eyebrow">{GUIDE_CATEGORY_LABEL[g.category]}</p>

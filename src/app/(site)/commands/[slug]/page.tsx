@@ -114,7 +114,7 @@ export default async function CommandPage({ params }: { params: Promise<{ slug: 
         </div>
       )}
 
-      <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="min-w-0">
           <section aria-labelledby="syntax-h">
             <h2 id="syntax-h" className="text-xl font-bold">Syntax</h2>

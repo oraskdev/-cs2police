@@ -42,7 +42,7 @@ export default function RadarSettings() {
   const activePreset = RADAR_PRESETS.find((x) => JSON.stringify(normalizeRadar(x.state)) === JSON.stringify(s))?.id ?? null;
   const label = `Radar schematic: ${p.square ? "square" : "round"} panel at HUD scale ${s.hudScale}, map zoom ${s.scale}, ${s.alwaysCentered ? "centred on the player" : "not centred on the player"}, ${s.rotate ? "map rotates with the player" : "map orientation fixed"}, minimum icon scale ${s.iconScaleMin}.`;
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="min-w-0 space-y-4">
         <Stage caption="Schematic on an invented three-lane layout. Green dots are teammates, the red diamond is an objective marker, the white arrow is you.">
           <svg role="img" aria-label={label} viewBox="0 0 240 240" className="mx-auto block aspect-square w-full max-w-sm">

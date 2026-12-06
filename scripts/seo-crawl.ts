@@ -107,7 +107,8 @@ async function main() {
   });
 
   // internal links resolve without redirect or error
-  const skip = /^\/(api\/auth|api\/|og)/;
+  // Sign-in-gated areas legitimately redirect anonymous visitors; they are checked separately below.
+  const skip = /^\/(api\/|og|dashboard|admin|cases|checkout|signin)/;
   await pool([...linkTargets.keys()].filter((h) => !skip.test(h)), 8, async (h) => {
     const r = await get(h);
     if (r.status >= 300 && r.status < 400) err(`internal link ${h} (from ${linkTargets.get(h)}) redirects to ${r.headers.get("location")}`);

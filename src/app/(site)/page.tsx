@@ -147,7 +147,7 @@ export default async function Home() {
         </section>
 
         <section className="pt-20" aria-labelledby="faq-h">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <p className="eyebrow">FAQ</p>
               <h2 id="faq-h" className="mt-2 text-2xl font-bold md:text-3xl">Straight answers</h2>

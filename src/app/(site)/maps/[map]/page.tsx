@@ -56,7 +56,7 @@ export default async function MapPage({ params }: { params: Promise<{ map: strin
         <div className="panel mt-4 p-3 md:p-6"><MapExplorer map={m} /></div>
       </section>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="min-w-0">
           <section aria-labelledby="list-h">
             <h2 id="list-h" className="text-2xl font-bold">All {m.callouts.length} {m.name} callouts by area</h2>

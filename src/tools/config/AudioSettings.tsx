@@ -17,7 +17,7 @@ export default function AudioSettings() {
   const set = (id: string, v: number | boolean) => setState((p) => ({ ...p, [id]: v }));
   const lines = audioCommands(state, onlyChanged);
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
       <div className="min-w-0 space-y-6">
         {GROUPS.map((g) => (
           <Section key={g.id} title={g.title} aside={g.id === "Mix" ? <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>Reset to defaults</button> : undefined}>

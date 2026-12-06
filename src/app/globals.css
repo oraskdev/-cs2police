@@ -141,3 +141,13 @@ details.faq .faq-a { padding: 0 0 1.1rem; color: #cdd8ea; line-height: 1.65; }
 .container-x { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 768px) { .container-x { padding-inline: 1.5rem; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Long unbroken strings (share codes, cvars, URLs) must never widen the page on phones. */
+body { overflow-wrap: break-word; }
+.prose-cs, .prose-cs code, .faq, td, th, dd { overflow-wrap: anywhere; }
+
+/* Admin: wide tables, charts and code scroll inside their own box instead of widening the page. */
+.admin-main :where(.grid, .flex) > * { min-width: 0; }
+.admin-main :where(pre, svg) { max-width: 100%; }
+.admin-main :where(pre) { overflow-x: auto; }
+.admin-main :where(table):not(.table-wrap table) { display: block; max-width: 100%; overflow-x: auto; }

@@ -32,7 +32,7 @@ export default async function CasePage({ params, searchParams }: { params: Promi
         <span className={`badge ${tone} !whitespace-normal`}>Status: {c.statusLabel}</span>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           <section className="panel p-5" aria-labelledby="det-h">
             <h2 id="det-h" className="text-xl font-bold">Case details</h2>

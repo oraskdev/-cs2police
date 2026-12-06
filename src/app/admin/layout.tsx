@@ -31,7 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/" className="btn btn-ghost btn-sm">View site</Link>
           <AdminSignOut />
         </header>
-        <main id="main" tabIndex={-1} className="p-4 outline-none md:p-6">{children}</main>
+        <main id="main" tabIndex={-1} className="admin-main min-w-0 p-4 outline-none md:p-6">{children}</main>
       </div>
     </div>
   );

@@ -28,13 +28,14 @@ export default async function Page() {
         <ul>
           <li><strong>Cookieless page statistics.</strong> For each page view we record the page path, the website that referred you (host name only), campaign tags in the link, a device class (mobile, tablet or desktop), your browser language, a two-letter country code when our hosting edge supplies one, and whether the visit looks automated.</li>
           <li><strong>A daily-rotating visitor ID.</strong> To count visitors without cookies we compute a keyed hash of your IP address, your browser’s user-agent and today’s date. The hash changes every day, cannot be linked across days and cannot be turned back into an IP address. <strong>We do not store your raw IP address</strong> in analytics.</li>
-          <li><strong>Tool usage events.</strong> When you complete an action in a tool we may record the event name and tool name (for example “tool_complete” for the eDPI calculator) with the same daily hash. We do not record what you typed into a calculator.</li>
+          <li><strong>Tool usage events.</strong> When you complete an action in a tool we may record the event name and tool name (for example “tool_complete” for the eDPI calculator) with the same daily hash. We do not record what you typed into a calculator. Searches in the tools directory are recorded as the search text and the number of results, so we can see what people could not find.</li>
           <li><strong>Opt-out signals are honoured.</strong> If your browser sends Do Not Track or Global Privacy Control, page views and tool events from it are not recorded at all.</li>
           {googleTag ? (
             <li><strong>Google tag on public pages.</strong> In addition to our own statistics, public pages load a Google tag (Google Tag Manager) configured by the site owner, which can load Google’s measurement products such as Google Analytics. It is <strong>never loaded on private areas</strong> — the dashboard, cases, checkout, profile lookups, sign-in and embedded tools — so case IDs and looked-up SteamIDs are not sent to Google, and it is <strong>not loaded at all</strong> when your browser sends Global Privacy Control or Do Not Track. When it does load, Google receives your IP address, browser details and the address of the public page, and may set its own cookies.</li>
-          ) : (
+          ) : env.clarityId ? null : (
             <li><strong>No third-party analytics.</strong> No Google Analytics or other third-party analytics or advertising script is loaded on this site at present.</li>
           )}
+          {!!env.clarityId && <li><strong>Microsoft Clarity on public pages.</strong> Public pages load Microsoft Clarity, configured by the site owner, which records how pages are used (clicks, scrolling, and replays of visits) to help improve them. Clarity masks text typed into form fields. It is <strong>never loaded on private areas</strong> — the dashboard, cases, checkout, profile lookups, sign-in and embedded tools — and it is <strong>not loaded at all</strong> when your browser sends Global Privacy Control or Do Not Track.</li>}
           <li><strong>Lookups.</strong> When you look up a Steam profile, the SteamID or profile link you enter is sent to our server and on to Steam’s official Web API. The public result is cached for about {cacheMin} minutes so repeat lookups do not hit Steam again, and cached profiles are purged within 7 days.</li>
           <li><strong>Abuse prevention.</strong> Rate limits use a keyed hash of your IP address that expires with the limit window (minutes to a day).</li>
         </ul>
@@ -79,6 +80,7 @@ export default async function Page() {
             <tr><td><code>cs2p_session</code></td><td>Strictly necessary. Keeps you signed in. HttpOnly, SameSite=Lax.</td><td>Up to 30 days (12 hours for staff)</td></tr>
             <tr><td><code>cs2p_oid</code></td><td>Strictly necessary. Protects the Steam sign-in round trip from forgery.</td><td>10 minutes</td></tr>
             <tr><td><code>cs2p_acq</code></td><td>Carries the campaign tags from the link you arrived through across the sign-in round trip. Set only when you start a sign-in and such tags exist.</td><td>10 minutes</td></tr>
+            {!!env.clarityId && <tr><td>Microsoft Clarity cookies (for example <code>_clck</code>, <code>_clsk</code>)</td><td>Set by Microsoft Clarity on public pages to group page views into a session. Not set on private areas, and not set when your browser sends Global Privacy Control or Do Not Track.</td><td>Set by Microsoft; up to 1 year</td></tr>}
             {googleTag && <tr><td>Google cookies (for example <code>_ga</code>)</td><td>Set by Google’s measurement products if the Google tag loads them on a public page. Not set on private areas, and not set when your browser sends Global Privacy Control or Do Not Track.</td><td>Set by Google; up to 2 years</td></tr>}
           </tbody>
         </table>
@@ -97,6 +99,7 @@ export default async function Page() {
             <tr><td>Valve (Steam Web API and Steam sign-in)</td><td>Sign-in and public profile lookups</td><td>The SteamIDs being looked up; your sign-in happens on Steam directly</td></tr>
             <tr><td>NOWPayments</td><td>Crypto invoices for the Enhanced Report</td><td>Our order ID, the price and the currency you chose; whatever you provide on their invoice page</td></tr>
             <tr><td>Resend</td><td>Sending email — only if email is enabled on the service</td><td>Your email address and the message being sent</td></tr>
+            {!!env.clarityId && <tr><td>Microsoft (Clarity)</td><td>Usage insight on public pages: aggregated heatmaps and session replays of how pages are used</td><td>IP address, browser details, public page addresses, clicks and scrolling. Text typed into form fields is masked by Clarity. Never loaded on private pages, cases or lookups, and skipped when your browser sends Global Privacy Control or Do Not Track</td></tr>}
             {googleTag && <tr><td>Google (Google Tag Manager and measurement products)</td><td>Audience measurement on public pages</td><td>IP address, browser details and public page addresses — never private pages, cases or lookups</td></tr>}
             <tr><td>Anthropic</td><td>AI-assisted drafting of news articles from public Valve announcements</td><td>Public source text only — no personal data, no cases, no account information</td></tr>
           </tbody>

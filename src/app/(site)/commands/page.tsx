@@ -49,7 +49,7 @@ export default function CommandsIndexPage() {
         <CommandSearchUI items={items} categories={categories} grouped />
       </section>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
           <h2 className="!mt-0">How to open the console if the key does not work</h2>
           <p>

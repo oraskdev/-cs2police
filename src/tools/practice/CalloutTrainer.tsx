@@ -125,7 +125,7 @@ export default function CalloutTrainer() {
           <span className="badge">Best {progress.bestStreak}</span>
         </p>
       </div>
-      <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <div className="min-w-0"><MapSchematic map={map} quiz={{ targetId: q.targetId, reveal: answered }} /></div>
         <div className="min-w-0">
           <h2 id="ct-q" className="display text-lg font-semibold">Which callout is the highlighted zone?</h2>

@@ -83,7 +83,7 @@ export default function BuyBinds() {
       </Section>
 
       <Section title="Your buy binds" eyebrow="Step 3">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div aria-live="polite"><Out slug={SLUG} label={`Bind commands (${lines.length})`} value={lines.join("\n") || "// No buy binds yet."} rows={12} filename="buybinds.cfg" /></div>
           <div className="space-y-3">
             <Note>A purchase only succeeds if the item is in your current loadout for the side you are on and you can afford it. That is why one key can hold both the T and CT version of a role: the game refuses the one that does not apply.</Note>

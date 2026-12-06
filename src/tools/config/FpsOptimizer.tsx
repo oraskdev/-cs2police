@@ -22,7 +22,7 @@ export default function FpsOptimizer() {
     done();
   };
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
       <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
         <Section title="Your situation" aside={<button type="button" className="btn btn-ghost btn-sm" onClick={reset}>Reset</button>}>
           <div className="grid gap-4">

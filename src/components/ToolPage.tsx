@@ -31,7 +31,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
         )}
       </section>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
           {tool.howTo.length > 0 && (
             <>

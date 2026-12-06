@@ -44,6 +44,8 @@ export const env = {
   get discordAppId() { return opt("DISCORD_APP_ID"); },
   /** Google Tag Manager container id (public, not a secret). Empty = no Google tag is loaded. */
   get gtmId() { const v = opt("GTM_ID"); return v && /^GTM-[A-Z0-9]{4,12}$/.test(v) ? v : undefined; },
+  /** Microsoft Clarity project id (public, not a secret). Empty = Clarity is not loaded. */
+  get clarityId() { const v = opt("CLARITY_ID"); return v && /^[a-z0-9]{6,16}$/.test(v) ? v : undefined; },
   get discordPublicKey() { return opt("DISCORD_PUBLIC_KEY"); },
   get discordBotToken() { return opt("DISCORD_BOT_TOKEN"); },
   get telegramBotToken() { return opt("TELEGRAM_BOT_TOKEN"); },

@@ -52,7 +52,7 @@ export default function MapsIndexPage() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{RESERVE_MAPS.map((m) => <MapCard key={m.slug} m={m} />)}</ul>
       </section>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
           <h2 className="!mt-0">How to use these map guides</h2>
           <p>A callout is a short, shared name for a position, used in voice chat so that “one Jungle, one Stairs” means the same thing to all five players. Start with the map you play most. Read the schematic from T Spawn at the bottom to CT Spawn at the top, select zones to see what each one is, then use the table underneath to check alternative names.</p>
