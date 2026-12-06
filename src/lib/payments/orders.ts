@@ -191,7 +191,11 @@ export async function revokeEntitlement(p: { entitlementId: string; revokedById:
     const e = await tx.entitlement.findUniqueOrThrow({ where: { id: p.entitlementId } });
     if (e.revokedAt) return e;
     const u = await tx.entitlement.update({ where: { id: e.id }, data: { revokedAt: new Date(), revokedById: p.revokedById, revokeReason: p.reason } });
-    if (e.caseId) await tx.case.update({ where: { id: e.caseId }, data: { enhanced: false } }).catch(() => {});
+    if (e.caseId) {
+      const c = await tx.case.update({ where: { id: e.caseId }, data: { enhanced: false } }).catch(() => null);
+      // The extended monitoring that came with the entitlement ends with it.
+      if (c) await tx.watchlistItem.updateMany({ where: { userId: e.userId, targetSteamId: c.targetSteamId, source: "enhanced" }, data: { source: "free", expiresAt: null } });
+    }
     await audit({ actorId: p.revokedById, actorRole: p.revokedByRole, action: "entitlement.revoke", subjectType: "User", subjectId: e.userId, before: { entitlementId: e.id, revokedAt: null }, after: { revokedAt: u.revokedAt }, reason: p.reason }, tx);
     return u;
   });

@@ -12,7 +12,7 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
     const res = await providerFetch("resend", "https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text: `${text}\n\n—\nCS2Police.com · You receive this because you opted in. Manage notifications: ${env.origin}/dashboard` }),
+      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text: `${text}\n\n—\nCS2Police.com · Sent to the address verified on your account. Manage notifications: ${env.origin}/dashboard` }),
     }, { retries: 1 });
     if (!res.ok) return { status: "FAILED", detail: `resend HTTP ${res.status}` };
     return { status: "SENT" };

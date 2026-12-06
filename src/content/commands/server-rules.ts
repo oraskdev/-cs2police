@@ -32,7 +32,7 @@ export const serverRulesCommands = define("server-rules", [
     details: [
       "Freeze time is the pause at the start of a round in which you can buy and talk but not move. Its purpose is to give teams time to purchase and agree a plan. Valve's competitive config sets it to 15 seconds.",
       "On a practice server it is dead time, and nearly every practice config sets it to 0 so that each round, and each restart, puts you straight into play. On a scrim or tournament server keep the competitive value, since buy routines and tactical calls are built around it.",
-      "The setting is server-side with no cheat flag. It announces its change to players and applies from the next round start.",
+      "The setting is server-side with no cheat flag. It announces its change to players and applies from the next round start, so restart the game if you want to see the new value immediately.",
     ],
     examples: [
       ["mp_freezetime 0", "No freeze time: move as soon as the round starts."],

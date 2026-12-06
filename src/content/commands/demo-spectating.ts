@@ -23,7 +23,7 @@ export const demoSpectatingCommands = define("demo-spectating", [
     summary: "demoui shows or hides the demo playback panel with its timeline, pause and speed controls.",
     details: [
       "During demo playback this command opens a small control panel. It has a timeline you can drag to jump through the match, buttons to pause and resume, and speed controls. Running the command again hides the panel.",
-      "The panel is the comfortable way to review a demo, while the console commands are the precise way. Use the timeline to find roughly the right round, then demo_gototick to land on an exact tick and demo_timescale to slow the action down. Many players bind demoui to a key so they can bring the panel up, make a change and dismiss it quickly. It has no function outside demo playback.",
+      "The panel is the comfortable way to review a demo, while the console commands are the precise way. Use the timeline to find roughly the right round, then demo_gototick to land on an exact tick and demo_timescale to slow the action down. Many players bind demoui to a key so they can bring the panel up, make a change and dismiss it quickly. The panel also shows the current tick, which is the number to write down when you want to come back to a moment later. It has no function outside demo playback.",
     ],
     examples: [
       ["demoui", "Show or hide the demo playback panel."],

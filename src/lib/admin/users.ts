@@ -447,6 +447,9 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId: id } });
     const notifications = await tx.notification.deleteMany({ where: { userId: id } });
     await tx.emailVerification.deleteMany({ where: { userId: id } });
+    // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
+    await tx.ticketMessage.updateMany({ where: { ticket: { userId: id }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
+    await tx.ticket.updateMany({ where: { userId: id }, data: { email: null } });
     const entitlements = await tx.entitlement.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: now, revokedById: actor.id, revokeReason: "account deleted" } });
     await tx.user.update({
       where: { id },
