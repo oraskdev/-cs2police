@@ -25,6 +25,8 @@ test.describe("browser extension report helper", () => {
     await expect(page.locator('input[value="2"]')).toBeChecked();
     await expect(page.locator("#cs2police-report-helper")).toBeAttached();
     expect(page.url()).not.toContain("cs2p=");
+    // Steam's own Submit button is highlighted for the user to press — but the extension never presses it.
+    await expect(page.locator("#submit")).toHaveCSS("outline-style", "solid");
     await page.waitForTimeout(1200);
     expect(await page.evaluate(() => (window as unknown as { __submitted?: boolean }).__submitted)).toBeUndefined();
   });

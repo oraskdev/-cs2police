@@ -5,20 +5,37 @@
 <title>CS2Police Report Helper</title>
 <style>
   body { margin: 0; width: 300px; padding: 14px; background: #0B111B; color: #E6EDF7; font: 14px/1.45 system-ui, sans-serif; }
-  h1 { font-size: 15px; margin: 0 0 8px; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  h1 b { color: #428DFF; }
   p { margin: 0 0 10px; color: #A3B3CC; }
-  button { width: 100%; min-height: 40px; border: 0; border-radius: 8px; background: #428DFF; color: #06101F; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .reasons { display: grid; gap: 6px; margin: 0 0 10px; }
+  button { width: 100%; min-height: 38px; border: 0; border-radius: 8px; background: #428DFF; color: #06101F; font-weight: 700; font-size: 14px; cursor: pointer; }
+  button.ghost { background: #142238; color: #E6EDF7; border: 1px solid #33507D; }
   button:disabled { opacity: .5; cursor: not-allowed; }
-  button + button { margin-top: 8px; background: #142238; color: #E6EDF7; border: 1px solid #33507D; }
-  small { display: block; margin-top: 10px; color: #8496B3; }
+  .sep { border: 0; border-top: 1px solid #1d2c44; margin: 10px 0; }
+  small { display: block; margin-top: 8px; color: #8496B3; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
-  <h1>CS2Police Report Helper</h1>
+  <h1>CS2<b>POLICE</b> report helper</h1>
   <p id="msg">Checking the current tab…</p>
-  <button id="check" disabled>Check this profile</button>
-  <button id="report" disabled>Prepare a report</button>
-  <small>Opens cs2police.com in a new tab. After you press Report on Steam there, this extension fills in Steam’s report form; you press Submit yourself. It never submits reports.</small>
+
+  <div id="pick" class="hidden">
+    <p>Pick a reason — the extension fills Steam's report form, then you press Submit.</p>
+    <div class="reasons">
+      <button data-reason="aim_hacking">Aim hacking</button>
+      <button data-reason="wall_hacking">Wall hacking</button>
+      <button data-reason="other_hacking">Other cheat software</button>
+      <button data-reason="griefing">Griefing</button>
+      <button data-reason="abusive_comms">Abusive comms or profile</button>
+    </div>
+    <hr class="sep">
+  </div>
+
+  <button id="check" class="ghost" disabled>Check this profile on CS2Police</button>
+  <button id="report" class="ghost" disabled style="margin-top:8px">Prepare a detailed report</button>
+  <small id="foot">The report is yours: it is submitted only when you press Steam's own Submit button. This extension never submits reports and never reads your Steam password or cookies.</small>
   <script src="popup.js"></script>
 </body>
 </html>
