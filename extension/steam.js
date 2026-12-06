@@ -58,7 +58,21 @@
     activeHost = host;
     host.id = "cs2police-report-helper";
     host.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483647;width:340px;max-width:calc(100vw - 32px);";
-    var root = host.attachShadow({ mode: "closed" });
+    var root = host.attachShadow({ mode: "open" });
+    // Steam closes its report box on any press outside it, and to Steam this panel is "outside". Swallow presses
+    // that start in the panel before Steam's own listeners see them (window capture runs first), so pressing
+    // Copy or selecting text here never closes Steam's form. Clicks still reach the panel's buttons, then stop at
+    // the host so Steam's click handlers never see them either.
+    // Clicks are swallowed too, so the panel's two buttons are run from here rather than from their own listeners.
+    ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "focusin", "click", "dblclick", "keydown", "keyup"].forEach(function (type) {
+      window.addEventListener(type, function (ev) {
+        if (activeHost !== host || !ev.composedPath) return;
+        var path = ev.composedPath();
+        if (path.indexOf(host) === -1) return;
+        ev.stopImmediatePropagation();
+        if (type === "click") { if (path.indexOf(copyBtn) !== -1) doCopy(); else if (path.indexOf(closeBtn) !== -1) doClose(); }
+      }, true);
+    });
     var css = el("style");
     css.textContent =
       ".box{font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;background:#0B111B;color:#E6EDF7;border:1px solid #33507D;border-radius:12px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.6)}" +
@@ -85,10 +99,10 @@
     var note = el("small", "Nothing is sent by CS2Police. The report is yours and is submitted only when you press Submit in Steam.");
     box.appendChild(h); box.appendChild(lead); box.appendChild(cta); box.appendChild(steps); box.appendChild(ta); box.appendChild(row); box.appendChild(note);
     root.appendChild(css); root.appendChild(box);
-    copyBtn.addEventListener("click", function () {
+    function doCopy() {
       navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy text"; }, 1800); }, function () { ta.focus(); ta.select(); });
-    });
-    closeBtn.addEventListener("click", function () { stop(); host.remove(); if (activeHost === host) activeHost = null; });
+    }
+    function doClose() { stop(); host.remove(); if (activeHost === host) activeHost = null; }
     function mark(li, ok, m) { li.className = ok ? "ok" : "miss"; li.textContent = (ok ? "✓ " : "• ") + m; }
 
     var done = { open: false, reason: false, text: false, pointed: false };
