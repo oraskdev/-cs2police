@@ -27,8 +27,8 @@ export const WINNER_RESPONSE_DAYS = 7;
 
 export const DEFAULT_GIVEAWAY = {
   slug: "christmas-gloves",
-  title: "Christmas Giveaway: win 1 of 10 pairs of CS2 gloves",
-  prizeText: "10 pairs of CS2 gloves, one pair per winner. The exact gloves are chosen by CS2Police and announced together with the winners.",
+  title: "Christmas Giveaway: win 5 knives + 5 pairs of gloves",
+  prizeText: "5 CS2 knives and 5 pairs of CS2 gloves: 10 prizes, one per winner. The first 5 winners drawn each receive a knife and the next 5 each receive a pair of gloves. The exact items are chosen by CS2Police and announced together with the winners.",
   winnersCount: 10,
   endsAt: "2026-12-31T23:59:00Z",
 } as const;

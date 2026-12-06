@@ -18,7 +18,7 @@ export async function GiveawayBar() {
   const key = `cs2p_gw_bar_${g.id}`;
   const starts = Date.parse(g.startsAt), ends = Date.parse(g.endsAt);
   const prePaint = `try{var n=Date.now();if(localStorage.getItem(${JSON.stringify(key)})==="1"||n>=${ends}||${starts}>n){var s=document.createElement("style");s.textContent="#gw-bar{display:none!important}";document.head.appendChild(s)}}catch(e){}`.replace(/</g, "\\u003c");
-  // "Christmas Giveaway: win 1 of 10 pairs of CS2 gloves" already names itself; other titles get a "Giveaway:" prefix.
+  // A title such as "Christmas Giveaway: win ..." already names itself; other titles get a "Giveaway:" prefix.
   const text = /giveaway/i.test(g.title) ? g.title : `Giveaway: ${g.title.charAt(0).toLowerCase()}${g.title.slice(1)}`;
   return (
     <>

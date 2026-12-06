@@ -72,6 +72,13 @@ export default async function GiveawayPage() {
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       {crumbs}
+      {isSeasonal(g.title) && (
+        <figure className="mt-5 overflow-hidden rounded-2xl border border-line-2 bg-[#0c1524]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/giveaway/christmas-hero.webp" srcSet="/giveaway/christmas-hero-754.webp 754w, /giveaway/christmas-hero.webp 1507w" sizes="(min-width: 1200px) 1150px, 100vw" width={1507} height={624} alt="CS2Police Christmas Giveaway artwork: win 5 knives and 5 pairs of gloves" className="block h-auto w-full" fetchPriority="high" />
+          <figcaption className="border-t border-line-2 px-4 py-2.5 text-sm text-mute"><strong className="text-silver">Image for illustration only.</strong> The knives and gloves pictured are examples, not the actual prizes. The exact items are chosen by CS2Police and announced with the winners.</figcaption>
+        </figure>
+      )}
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
         <div className="min-w-0 lg:col-start-1">
           <header className="relative overflow-hidden">

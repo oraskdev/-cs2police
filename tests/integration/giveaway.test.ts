@@ -142,7 +142,7 @@ describe("giveaway: default and entries", () => {
     const [a, b] = await Promise.all([ensureDefaultGiveaway(), ensureDefaultGiveaway()]);
     expect(a.id).toBe(b.id);
     expect(await db.giveaway.count()).toBe(1);
-    expect(a).toMatchObject({ slug: "christmas-gloves", title: "Christmas Giveaway: win 1 of 10 pairs of CS2 gloves", winnersCount: 10, status: "LIVE", bonusNameTag: "CS2Police.com", bonusTickets: 5 });
+    expect(a).toMatchObject({ slug: "christmas-gloves", title: "Christmas Giveaway: win 5 knives + 5 pairs of gloves", winnersCount: 10, status: "LIVE", bonusNameTag: "CS2Police.com", bonusTickets: 5 });
     expect(a.endsAt.toISOString()).toBe("2026-12-31T23:59:00.000Z");
     expect((await ensureDefaultGiveaway()).id).toBe(a.id);
     await db.giveaway.deleteMany({});
