@@ -770,3 +770,19 @@ model InventoryExclusion {
   by        String?
   createdAt DateTime @default(now())
 }
+
+
+/// Isolated synthetic reporting sandbox. Never represents an external submission.
+model ReportConsentPilot {
+  ownerId    String
+  fixture    String
+  reference  String    @unique
+  signed     Json
+  state      String    @default("ISSUED")
+  issuedAt   DateTime
+  expiresAt  DateTime
+  consumedAt DateTime?
+  revokedAt  DateTime?
+
+  @@id([ownerId, fixture])
+}
