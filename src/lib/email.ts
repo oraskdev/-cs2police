@@ -1,6 +1,7 @@
 import { env } from "./env";
 import { flag } from "./settings";
 import { providerFetch } from "./usage";
+import { renderEmailHtml } from "./email-template";
 
 export type EmailResult = { status: "SENT" | "SKIPPED" | "FAILED"; detail?: string };
 
@@ -12,7 +13,7 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
     const res = await providerFetch("resend", "https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text: `${text}\n\n—\nCS2Police.com · Sent to the address verified on your account. Manage notifications: ${env.origin}/dashboard` }),
+      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, html: renderEmailHtml({ subject, text, origin: env.origin, kind: "notification" }), text: `${text}\n\n—\nCS2Police.com · Sent to the address verified on your account. Manage notifications: ${env.origin}/dashboard` }),
     }, { retries: 1 });
     if (!res.ok) return { status: "FAILED", detail: `resend HTTP ${res.status}` };
     return { status: "SENT" };
@@ -31,7 +32,7 @@ export async function sendSecurityEmail(to: string, subject: string, text: strin
     const res = await providerFetch("resend", "https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, text: `${text}\n\n—\nCS2Police.com · Security message for the administrator account.` }),
+      body: JSON.stringify({ from: env.emailFrom, to: [to], subject, html: renderEmailHtml({ subject, text, origin: env.origin, kind: "security" }), text: `${text}\n\n—\nCS2Police.com · Security message for the administrator account.` }),
     }, { retries: 1 });
     return res.ok ? { status: "SENT" } : { status: "FAILED", detail: `resend HTTP ${res.status}` };
   } catch (e) {
