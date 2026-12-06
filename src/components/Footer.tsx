@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { Mark, Wordmark } from "./Logo";
+
+const COLS: { title: string; links: [string, string][] }[] = [
+  { title: "Report & check", links: [["/report-cs2-player", "Report a CS2 player"], ["/cs2-report-bot", "CS2 report bots explained"], ["/steam-profile-checker", "Steam profile checker"], ["/vac-ban-checker", "VAC ban checker"], ["/steamid-converter", "SteamID converter"], ["/steamid-finder", "SteamID finder"]] },
+  { title: "Tools", links: [["/tools", "All tools"], ["/cs2-crosshair-generator", "Crosshair generator"], ["/cs2-sensitivity-converter", "Sensitivity converter"], ["/commands", "Console commands"], ["/maps", "Map callouts"], ["/status", "CS2 server status"]] },
+  { title: "Learn", links: [["/guides", "Guides"], ["/news", "News & patch notes"], ["/patch-tracker", "Patch tracker"], ["/pro-settings", "Pro settings"], ["/research", "Research"], ["/news/rss.xml", "RSS feed"]] },
+  { title: "Company", links: [["/about", "About & methodology"], ["/contact", "Contact & support"], ["/report-abuse", "Report abuse"], ["/media-kit", "Media kit"], ["/security", "Security"], ["/embed", "Embed our tools"]] },
+  { title: "Legal", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/acceptable-use", "Acceptable use"], ["/disclaimer", "Disclaimer"], ["/refund-policy", "Payments & refunds"]] },
+];
+
+export function Footer() {
+  return (
+    <footer className="mt-24 border-t border-line bg-ink-2">
+      <div className="container-x py-12">
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_3fr]">
+          <div>
+            <div className="flex items-center gap-2.5"><Mark size={36} /><Wordmark className="text-2xl" /></div>
+            <p className="eyebrow mt-3">Play Fair. Fight Cheaters.</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
+              CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">We never submit reports for you, never ask for your Steam password or Steam Guard codes, and never promise a ban.</p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+            {COLS.map((c) => (
+              <div key={c.title}>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{c.title}</h2>
+                <ul className="mt-3 grid gap-0.5">
+                  {c.links.map(([href, label]) => (
+                    <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-9 items-center text-sm text-mute hover:text-blue-2">{label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-dim">
+          <p>© {new Date().getFullYear()} CS2Police.com. Public Steam data is shown as provided by the Steam Web API with a timestamp.</p>
+          <p className="flex gap-4"><Link href="/sitemap.xml" prefetch={false} className="hover:text-blue-2">Sitemap</Link><Link href="/llms.txt" prefetch={false} className="hover:text-blue-2">llms.txt</Link></p>
+        </div>
+      </div>
+    </footer>
+  );
+}

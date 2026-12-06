@@ -1,0 +1,193 @@
+import { createHash } from "node:crypto";
+import { db } from "../db";
+import { env } from "../env";
+import { flag, getSetting } from "../settings";
+import { fetchBans, fetchCs2News, fetchCs2PlayerCount } from "../steam/api";
+import { banFingerprint, diffBans } from "../watchlist";
+import { aiAvailable, aiComplete } from "../ai";
+import { sendEmail } from "../email";
+import { providerFetch, logError } from "../usage";
+import { enqueue, type Handler } from "./queue";
+import { validateDraft, slugify } from "../news";
+
+const h = (s: string) => createHash("sha256").update(s).digest("hex");
+
+export const handlers: Record<string, Handler> = {
+  "metrics.players": async () => {
+    const n = await fetchCs2PlayerCount();
+    if (n === null) throw new Error("Steam returned no player count");
+    await db.metricSnapshot.create({ data: { key: "cs2.players", value: n } });
+    return { players: n };
+  },
+
+  /** Public ban changes only; slow polling; records observations, never causes. */
+  "watchlist.poll": async () => {
+    if (!(await flag("flag.watchlist"))) return { skipped: "flag off" };
+    if (!env.steamApiKey) return { skipped: "no STEAM_API_KEY" };
+    const pollMin = await getSetting("limit.watchlist_poll_minutes");
+    const cutoff = new Date(Date.now() - pollMin * 60_000);
+    await db.watchlistItem.deleteMany({ where: { expiresAt: { lt: new Date() }, source: "enhanced" } });
+    const due = await db.watchlistItem.findMany({ where: { OR: [{ lastCheckedAt: null }, { lastCheckedAt: { lt: cutoff } }] }, orderBy: { lastCheckedAt: { sort: "asc", nulls: "first" } }, take: 300 });
+    const ids = [...new Set(due.map((d) => d.targetSteamId))];
+    let changed = 0;
+    for (let i = 0; i < ids.length; i += 100) {
+      const bans = await fetchBans(ids.slice(i, i + 100));
+      for (const b of bans) {
+        const fp = banFingerprint(b);
+        const watchers = due.filter((d) => d.targetSteamId === b.steamId);
+        const prev = watchers.find((w) => w.lastBans)?.lastBans as ReturnType<typeof banFingerprint>;
+        const changes = diffBans(prev, fp);
+        if (changes) {
+          changed++;
+          await db.banObservation.create({ data: { steamId: b.steamId, bans: fp as never, changes: changes as never } });
+          for (const w of watchers) {
+            await db.notification.create({
+              data: {
+                userId: w.userId, type: "ban_change", channel: w.notify ? "email" : "inapp", status: w.notify ? "PENDING" : "SENT", sentAt: w.notify ? null : new Date(),
+                subject: "Public ban record changed for a watched account",
+                body: `The public Steam ban record for ${w.targetName ?? b.steamId} (${b.steamId}) changed: ${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}. Steam does not disclose the game or the reason, and this does not show that any report caused it.`,
+              },
+            });
+          }
+        }
+        await db.watchlistItem.updateMany({ where: { targetSteamId: b.steamId }, data: { lastBans: fp as never, lastCheckedAt: new Date() } });
+      }
+      if (i + 100 < ids.length) await new Promise((r) => setTimeout(r, 1000));
+    }
+    return { checked: ids.length, changed };
+  },
+
+  "notifications.deliver": async () => {
+    const pending = await db.notification.findMany({ where: { status: "PENDING", channel: "email" }, take: 50, include: { user: true } });
+    let sent = 0, skipped = 0, failed = 0;
+    for (const n of pending) {
+      const prefs = (n.user.notifyPrefs ?? {}) as { email?: boolean };
+      if (!n.user.email || !n.user.emailVerifiedAt || prefs.email === false) {
+        await db.notification.update({ where: { id: n.id }, data: { status: "SENT", channel: "inapp", sentAt: new Date(), error: "No verified email / opted out: shown in dashboard only" } });
+        skipped++; continue;
+      }
+      const r = await sendEmail(n.user.email, n.subject, n.body);
+      if (r.status === "SENT") { sent++; await db.notification.update({ where: { id: n.id }, data: { status: "SENT", sentAt: new Date() } }); }
+      else if (r.status === "SKIPPED") { skipped++; await db.notification.update({ where: { id: n.id }, data: { status: "SENT", channel: "inapp", sentAt: new Date(), error: r.detail } }); }
+      else { failed++; await db.notification.update({ where: { id: n.id }, data: { status: "FAILED", error: r.detail } }); }
+    }
+    return { sent, skipped, failed };
+  },
+
+  /** Official Steam announcements for app 730. Stores source link, date, hash and provenance. */
+  "news.fetch": async () => {
+    const items = await fetchCs2News(15);
+    let fresh = 0;
+    for (const it of items) {
+      const hash = h(it.title + "\n" + it.contents);
+      const existing = await db.sourceItem.findUnique({ where: { feed_externalId: { feed: "steam_730", externalId: it.gid } } });
+      if (existing) {
+        if (existing.hash !== hash) {
+          await db.sourceItem.update({ where: { id: existing.id }, data: { hash, raw: it.contents, title: it.title, fetchedAt: new Date() } });
+          // Source changed after we drafted from it: flag derived content for re-review.
+          await db.contentItem.updateMany({ where: { sourceHash: existing.hash }, data: { outdatedFlag: "Source post was edited after this article was drafted" } });
+        }
+        continue;
+      }
+      const src = await db.sourceItem.create({ data: { feed: "steam_730", externalId: it.gid, url: it.url, title: it.title, publishedAt: new Date(it.date * 1000), hash, raw: it.contents } });
+      fresh++;
+      if ((await flag("flag.ai_drafts")) && aiAvailable()) await enqueue("news.draft", { sourceItemId: src.id }, { idempotencyKey: `draft:${src.id}`, maxAttempts: 3 });
+    }
+    return { fetched: items.length, fresh };
+  },
+
+  /** AI drafts an original summary strictly from the stored source; a validator gates publication. */
+  "news.draft": async (payload) => {
+    const src = await db.sourceItem.findUnique({ where: { id: String(payload.sourceItemId) } });
+    if (!src) return { skipped: "source missing" };
+    const text = src.raw.replace(/\[\/?[a-z0-9*=#:/ ."'-]+\]/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 12000);
+    if (text.length < 80) { await db.sourceItem.update({ where: { id: src.id }, data: { state: "IGNORED" } }); return { skipped: "source too short" }; }
+    const out = await aiComplete(
+      "You write for CS2Police.com, an independent Counter-Strike 2 community site. You are given the full text of one official Valve post. Write an ORIGINAL plain-English summary for players. Rules: use ONLY facts stated in the source; never add numbers, dates, weapon names, map names or changes that are not in the source; if the practical impact is not clear from the source, say that it is not yet clear; do not speculate; do not copy sentences verbatim; no hype. Output strict JSON with keys: title (max 70 chars, descriptive), description (120-155 chars), body (markdown, 150-400 words, with '## What changed' and '## What it means for players' sections and bullet lists).",
+      `Source title: ${src.title}\nSource URL: ${src.url}\nPublished: ${src.publishedAt?.toISOString() ?? "unknown"}\n\nSOURCE TEXT:\n${text}`,
+    );
+    let draft: { title: string; description: string; body: string };
+    try { draft = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1)); } catch { throw new Error("AI draft was not valid JSON"); }
+    const check = validateDraft(draft, text);
+    const auto = check.ok && (await flag("flag.news_auto_publish"));
+    const slug = `${slugify(draft.title)}-${(src.publishedAt ?? new Date()).toISOString().slice(0, 10)}`;
+    const body = `${draft.body.trim()}\n\n## Source\n\nThis summary is based on the official post: [${src.title}](${src.url}). Always check the original for the complete notes.`;
+    const item = await db.contentItem.upsert({
+      where: { type_slug_locale: { type: "NEWS", slug, locale: "en" } },
+      create: { type: "NEWS", slug, title: draft.title.slice(0, 110), description: draft.description.slice(0, 170), body, status: auto ? "PUBLISHED" : "REVIEW", publishedAt: auto ? new Date() : null, category: "patch-notes", sourceUrl: src.url, sourceName: "Valve (Steam announcements)", sourcePublishedAt: src.publishedAt, sourceHash: src.hash, aiGenerated: true, provenance: { model: process.env.AI_MODEL || "claude-sonnet-5-5", validator: check, sourceItemId: src.id } as never },
+      update: {},
+    });
+    await db.sourceItem.update({ where: { id: src.id }, data: { state: "DRAFTED" } });
+    if (auto) await enqueue("social.draft", { contentId: item.id }, { idempotencyKey: `social:${item.id}` });
+    return { contentId: item.id, validator: check, autoPublished: auto };
+  },
+
+  /** Creates social post drafts for the approval queue. Nothing is posted without approved credentials. */
+  "social.draft": async (payload) => {
+    const c = await db.contentItem.findUnique({ where: { id: String(payload.contentId) } });
+    if (!c || c.status !== "PUBLISHED") return { skipped: "not published" };
+    const url = `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`;
+    for (const channel of ["x", "telegram", "discord"]) {
+      await db.socialDraft.create({ data: { channel, contentId: c.id, body: `${c.title}\n\n${c.description}\n\n${url}?utm_source=${channel}&utm_medium=social&utm_campaign=news` } });
+    }
+    return { drafts: 3 };
+  },
+
+  "retention.cleanup": async () => {
+    const now = new Date();
+    const pvDays = await getSetting("retention.pageviews_days");
+    const archDays = await getSetting("retention.archived_case_days");
+    const [ev, pv, evts, nonce, rl, sess, arch, errs, jobs] = await Promise.all([
+      db.case.updateMany({ where: { evidenceExpiresAt: { lt: now }, OR: [{ evidenceEnc: { not: null } }, { evidenceItemsEnc: { not: null } }] }, data: { evidenceEnc: null, evidenceItemsEnc: null } }),
+      db.pageView.deleteMany({ where: { ts: { lt: new Date(now.getTime() - pvDays * 86400_000) } } }),
+      db.event.deleteMany({ where: { ts: { lt: new Date(now.getTime() - pvDays * 86400_000) } } }),
+      db.openIdNonce.deleteMany({ where: { createdAt: { lt: new Date(now.getTime() - 3600_000) } } }),
+      db.rateLimit.deleteMany({ where: { resetAt: { lt: now } } }),
+      db.session.deleteMany({ where: { OR: [{ expiresAt: { lt: new Date(now.getTime() - 30 * 86400_000) } }, { revokedAt: { lt: new Date(now.getTime() - 30 * 86400_000) } }] } }),
+      db.case.deleteMany({ where: { status: "ARCHIVED", archivedAt: { lt: new Date(now.getTime() - archDays * 86400_000) } } }),
+      db.errorLog.deleteMany({ where: { ts: { lt: new Date(now.getTime() - 60 * 86400_000) } } }),
+      db.job.deleteMany({ where: { status: "DONE", finishedAt: { lt: new Date(now.getTime() - 14 * 86400_000) } } }),
+    ]);
+    await db.steamProfileCache.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });
+    await db.metricSnapshot.deleteMany({ where: { key: "cs2.status", ts: { lt: new Date(now.getTime() - 2 * 86400_000) } } });
+    return { evidenceCleared: ev.count, pageviews: pv.count, events: evts.count, nonces: nonce.count, rateLimits: rl.count, sessions: sess.count, archivedCases: arch.count, errors: errs.count, jobs: jobs.count };
+  },
+
+  "content.outdated": async () => {
+    const old = new Date(Date.now() - 180 * 86400_000);
+    const r = await db.contentItem.updateMany({ where: { status: "PUBLISHED", updatedAt: { lt: old }, outdatedFlag: null }, data: { outdatedFlag: "Not reviewed for 180+ days" } });
+    return { flagged: r.count };
+  },
+
+  "alerts.check": async () => {
+    const threshold = await getSetting("alerts.error_rate_threshold");
+    const since = new Date(Date.now() - 15 * 60_000);
+    const errors = await db.errorLog.count({ where: { ts: { gte: since }, kind: { in: ["api", "provider", "payments", "job_dead"] } } });
+    if (errors < threshold) return { errors, alerted: false };
+    const hook = await getSetting("alerts.webhook_url");
+    const text = `CS2Police alert: ${errors} errors in the last 15 minutes (threshold ${threshold}). See /admin/system.`;
+    let alerted = false;
+    if (hook && /^https:\/\/(discord\.com|discordapp\.com|hooks\.slack\.com)\//.test(hook)) {
+      try { await providerFetch("alert_webhook", hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: text, text }) }, { retries: 0 }); alerted = true; } catch {}
+    }
+    const mail = await getSetting("alerts.email");
+    if (mail) { const r = await sendEmail(mail, "CS2Police alert: elevated error rate", text); alerted = alerted || r.status === "SENT"; }
+    return { errors, alerted };
+  },
+
+  /** IndexNow for supported engines only, and only for changed public URLs. */
+  "seo.indexnow": async () => {
+    const key = env.indexNowKey;
+    if (!key) return { skipped: "INDEXNOW_KEY not configured" };
+    const last = await db.setting.findUnique({ where: { key: "seo.indexnow.last" } });
+    const since = last ? new Date((last.value as { at: string }).at) : new Date(Date.now() - 86400_000);
+    const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since } }, select: { type: true, slug: true }, take: 500 });
+    const urls = changed.map((c) => `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`);
+    if (urls.length) {
+      const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/${key}.txt`, urlList: urls }) }, { retries: 1 });
+      if (res.status >= 400) { void logError("provider", `indexnow HTTP ${res.status}`); throw new Error(`IndexNow HTTP ${res.status}`); }
+    }
+    await db.setting.upsert({ where: { key: "seo.indexnow.last" }, create: { key: "seo.indexnow.last", value: { at: new Date().toISOString(), submitted: urls.length } }, update: { value: { at: new Date().toISOString(), submitted: urls.length } } });
+    return { submitted: urls.length };
+  },
+};

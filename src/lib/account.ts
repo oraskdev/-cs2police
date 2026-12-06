@@ -1,0 +1,301 @@
+import type { Prisma, User } from "@prisma/client";
+import { z } from "zod";
+import { db } from "./db";
+import { env } from "./env";
+import { audit } from "./audit";
+import { decrypt, randomToken, sha256 } from "./crypto";
+import { viewCase } from "./cases";
+import { sendEmail } from "./email";
+import { rateLimit } from "./ratelimit";
+import { HttpError } from "./session";
+
+/* ───────────────────────── Notification preferences ───────────────────────── */
+
+export type NotifyPrefs = { email: boolean; banChanges: boolean; productNotices: boolean };
+export const PREFS_SCHEMA = z.object({ email: z.boolean(), banChanges: z.boolean(), productNotices: z.boolean() }).strict();
+
+/** Everything is opt-in: a missing or malformed value always reads as "off". */
+export function readPrefs(raw: unknown): NotifyPrefs {
+  const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  return { email: o.email === true, banChanges: o.banChanges === true, productNotices: o.productNotices === true };
+}
+
+export async function setPrefs(userId: string, prefs: NotifyPrefs): Promise<NotifyPrefs> {
+  const clean = readPrefs(prefs);
+  await db.user.update({ where: { id: userId }, data: { notifyPrefs: clean } });
+  return clean;
+}
+
+/* ───────────────────────────────── Sessions ───────────────────────────────── */
+
+/** Coarse, human-readable browser + platform from a user-agent string. Display only, never used for security. */
+export function browserFromUa(ua: string | null | undefined): string {
+  if (!ua) return "Unknown browser";
+  const browser = /Edg(?:e|A|iOS)?\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /Firefox\/|FxiOS\//.test(ua) ? "Firefox" : /Chrome\/|CriOS\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  const os = /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Mac OS X|Macintosh/.test(ua) ? "macOS" : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "";
+  return os ? `${browser} on ${os}` : browser;
+}
+
+export type SessionView = { id: string; createdAt: string; lastSeenAt: string; expiresAt: string; browser: string; current: boolean };
+
+export async function listSessions(userId: string, currentSessionId?: string): Promise<SessionView[]> {
+  const rows = await db.session.findMany({ where: { userId, revokedAt: null, expiresAt: { gt: new Date() } }, orderBy: { lastSeenAt: "desc" }, take: 50 });
+  return rows.map((s) => ({ id: s.id, createdAt: s.createdAt.toISOString(), lastSeenAt: s.lastSeenAt.toISOString(), expiresAt: s.expiresAt.toISOString(), browser: browserFromUa(s.userAgent), current: s.id === currentSessionId }));
+}
+
+/** Object-level check: a session can only be revoked by the user it belongs to. */
+export async function revokeSession(userId: string, sessionId: string): Promise<void> {
+  const r = await db.session.updateMany({ where: { id: sessionId, userId, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "revoked by user" } });
+  if (r.count === 0) throw new HttpError(404, "Session not found.", "not_found");
+}
+
+/* ─────────────────────────────── Notifications ─────────────────────────────── */
+
+export async function listNotifications(userId: string, take = 50) {
+  const rows = await db.notification.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take });
+  return rows.map((n) => ({ id: n.id, type: n.type, subject: n.subject, body: n.body, read: !!n.readAt, createdAt: n.createdAt.toISOString() }));
+}
+
+export async function markNotificationsRead(userId: string, ids: string[] | "all"): Promise<number> {
+  const r = await db.notification.updateMany({ where: { userId, readAt: null, ...(ids === "all" ? {} : { id: { in: ids } }) }, data: { readAt: new Date() } });
+  return r.count;
+}
+
+/* ─────────────────────────────── Saved configs ─────────────────────────────── */
+
+export const SAVED_CONFIG_MAX = 50;
+export const SAVED_CONFIG_MAX_BYTES = 8 * 1024;
+export const SAVED_CONFIG_SCHEMA = z.object({
+  tool: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be a tool slug").max(64),
+  name: z.string().trim().min(1).max(60),
+  data: z.unknown().refine((v) => v !== undefined && v !== null, "is required"),
+}).strict();
+export type SavedConfigInput = z.infer<typeof SAVED_CONFIG_SCHEMA>;
+
+export async function listSavedConfigs(userId: string) {
+  const rows = await db.savedConfig.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: SAVED_CONFIG_MAX });
+  return rows.map((c) => ({ id: c.id, tool: c.tool, name: c.name, data: c.data, createdAt: c.createdAt.toISOString() }));
+}
+
+export async function createSavedConfig(userId: string, input: SavedConfigInput) {
+  const p = SAVED_CONFIG_SCHEMA.safeParse(input);
+  if (!p.success) throw new HttpError(400, p.error.issues.map((i) => `${i.path.join(".") || "body"}: ${i.message}`).join("; "), "validation");
+  let serialised: string;
+  try { serialised = JSON.stringify(p.data.data); } catch { throw new HttpError(400, "data: must be JSON.", "validation"); }
+  if (serialised === undefined || Buffer.byteLength(serialised, "utf8") > SAVED_CONFIG_MAX_BYTES) throw new HttpError(413, "That configuration is too large to save (8 KB maximum).", "too_large");
+  const n = await db.savedConfig.count({ where: { userId } });
+  if (n >= SAVED_CONFIG_MAX) throw new HttpError(409, `You can keep up to ${SAVED_CONFIG_MAX} saved configurations. Delete one to save another.`, "saved_config_limit");
+  const c = await db.savedConfig.create({ data: { userId, tool: p.data.tool, name: p.data.name, data: JSON.parse(serialised) as Prisma.InputJsonValue } });
+  return { id: c.id, tool: c.tool, name: c.name, data: c.data, createdAt: c.createdAt.toISOString() };
+}
+
+/** Object-level check: the row is only ever matched together with its owner id. */
+export async function deleteSavedConfig(userId: string, id: string): Promise<void> {
+  const r = await db.savedConfig.deleteMany({ where: { id, userId } });
+  if (r.count === 0) throw new HttpError(404, "Saved configuration not found.", "not_found");
+}
+
+/* ──────────────────────────── Optional verified email ──────────────────────────── */
+
+export const EMAIL_SCHEMA = z.object({ email: z.email().max(200) }).strict();
+const VERIFY_TTL_MS = 24 * 3600_000;
+
+export type EmailRequestResult = { status: "SENT" | "SKIPPED" | "FAILED"; message: string };
+
+/**
+ * Starts verification of an optional email address. The address only becomes the account's
+ * verified email after the emailed link is opened. If delivery is not enabled we say so and
+ * create no verification the user could never complete.
+ */
+export async function requestEmailVerification(user: Pick<User, "id" | "email" | "emailVerifiedAt">, rawEmail: string): Promise<EmailRequestResult> {
+  const email = rawEmail.trim().toLowerCase();
+  if (!EMAIL_SCHEMA.safeParse({ email }).success) throw new HttpError(400, "Enter a valid email address.", "validation");
+  if (user.emailVerifiedAt && user.email === email) throw new HttpError(409, "That address is already verified on your account.", "already_verified");
+  const rl = await rateLimit(`email-verify:${user.id}`, 3, 3600);
+  if (!rl.ok) throw new HttpError(429, "Too many verification requests. Try again in an hour.", "rate_limited");
+
+  const token = randomToken(32);
+  await db.emailVerification.deleteMany({ where: { userId: user.id, usedAt: null } });
+  const ev = await db.emailVerification.create({ data: { userId: user.id, email, tokenHash: sha256(token), expiresAt: new Date(Date.now() + VERIFY_TTL_MS) } });
+  const link = `${env.origin}/api/account/email/verify?token=${encodeURIComponent(token)}`;
+  const r = await sendEmail(email, "Confirm your email address for CS2Police", `Someone signed in with Steam on CS2Police asked to add this email address to their account.\n\nConfirm it by opening this link within 24 hours:\n${link}\n\nIf this was not you, ignore this message and nothing will change.`);
+
+  if (r.status === "SENT") {
+    // Keep an existing verified address in place until the new one is confirmed.
+    if (!user.emailVerifiedAt) await db.user.update({ where: { id: user.id }, data: { email, emailVerifiedAt: null } });
+    return { status: "SENT", message: `We sent a verification link to ${email}. It expires in 24 hours.` };
+  }
+  await db.emailVerification.delete({ where: { id: ev.id } }).catch(() => {});
+  if (r.status === "SKIPPED") return { status: "SKIPPED", message: "Email delivery is not enabled yet — your address was not saved as verified." };
+  return { status: "FAILED", message: "The verification email could not be sent, so your address was not saved. Please try again later." };
+}
+
+/** Consumes a verification token exactly once. Returns the user id on success, null otherwise. */
+export async function verifyEmailToken(token: string): Promise<string | null> {
+  if (!token || token.length < 20 || token.length > 200) return null;
+  const ev = await db.emailVerification.findUnique({ where: { tokenHash: sha256(token) } });
+  if (!ev || ev.usedAt || ev.expiresAt < new Date()) return null;
+  const user = await db.user.findUnique({ where: { id: ev.userId } });
+  if (!user || user.state !== "ACTIVE") return null;
+  const claimed = await db.emailVerification.updateMany({ where: { id: ev.id, usedAt: null }, data: { usedAt: new Date() } });
+  if (claimed.count !== 1) return null;
+  await db.user.update({ where: { id: user.id }, data: { email: ev.email, emailVerifiedAt: new Date() } });
+  return user.id;
+}
+
+export async function removeEmail(userId: string): Promise<void> {
+  await db.$transaction([
+    db.emailVerification.deleteMany({ where: { userId } }),
+    db.user.update({ where: { id: userId }, data: { email: null, emailVerifiedAt: null } }),
+  ]);
+}
+
+export async function pendingEmail(userId: string): Promise<string | null> {
+  const ev = await db.emailVerification.findFirst({ where: { userId, usedAt: null, expiresAt: { gt: new Date() } }, orderBy: { expiresAt: "desc" } });
+  return ev?.email ?? null;
+}
+
+/* ───────────────────────────────── Data export ───────────────────────────────── */
+
+const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
+const num = (d: { toString(): string } | null | undefined) => (d === null || d === undefined ? null : d.toString());
+
+/**
+ * Everything we hold that is linked to one account, as plain JSON.
+ * Never includes secrets: no session tokens or their hashes, no TOTP material, no IP hashes,
+ * no verification tokens and no internal staff notes.
+ */
+export async function exportUserData(userId: string) {
+  const user = await db.user.findUnique({ where: { id: userId } });
+  if (!user) throw new HttpError(404, "Account not found.", "not_found");
+  const [cases, watchlist, orders, entitlements, notifications, tickets, savedConfigs, sessions, abuseReports, pageViews, events] = await Promise.all([
+    db.case.findMany({ where: { reporterId: userId }, orderBy: { createdAt: "asc" } }),
+    db.watchlistItem.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.order.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.entitlement.findMany({ where: { userId }, orderBy: { startsAt: "asc" } }),
+    db.notification.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.ticket.findMany({ where: { userId }, orderBy: { createdAt: "asc" }, include: { messages: { orderBy: { createdAt: "asc" } } } }),
+    db.savedConfig.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.session.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.abuseReport.findMany({ where: { reporterUserId: userId }, orderBy: { createdAt: "asc" } }),
+    db.pageView.findMany({ where: { userId }, orderBy: { ts: "desc" }, take: 5000, select: { ts: true, path: true, device: true, locale: true, country: true } }),
+    db.event.findMany({ where: { userId }, orderBy: { ts: "desc" }, take: 5000, select: { ts: true, name: true, tool: true } }),
+  ]);
+  const casePublicId = new Map(cases.map((c) => [c.id, c.publicId]));
+
+  return {
+    export: {
+      generatedAt: new Date().toISOString(),
+      service: "CS2Police.com",
+      format: 1,
+      notes: [
+        "This file contains the data linked to your CS2Police account.",
+        "Case notes and evidence entries are stored encrypted and are decrypted here for you only.",
+        "Secrets are never exported: session tokens, two-factor material, verification tokens and IP hashes are excluded.",
+        "Usage records are limited to the most recent 5,000 page views and 5,000 tool events recorded while you were signed in.",
+      ],
+    },
+    profile: {
+      id: user.id, steamId: user.steamId, personaName: user.personaName, avatarUrl: user.avatarUrl, profileUrl: user.profileUrl,
+      email: user.email, emailVerifiedAt: iso(user.emailVerifiedAt), role: user.role, state: user.state,
+      restrictReporting: user.restrictReporting, restrictCheckout: user.restrictCheckout, accountFlags: user.riskFlags,
+      locale: user.locale, country: user.country,
+      acquisition: { channel: user.acquisitionChannel, utmSource: user.utmSource, utmMedium: user.utmMedium, utmCampaign: user.utmCampaign },
+      consent: user.consent, notificationPreferences: readPrefs(user.notifyPrefs), twoFactorEnabled: !!user.totpEnabledAt,
+      createdAt: iso(user.createdAt), lastLoginAt: iso(user.lastLoginAt), lastActiveAt: iso(user.lastActiveAt),
+    },
+    cases: cases.map((c) => {
+      const v = viewCase(c);
+      return {
+        publicId: v.publicId, targetSteamId: v.targetSteamId, targetName: v.targetName, reason: v.reason, reasonLabel: v.reasonLabel,
+        matchContext: v.matchContext, notes: v.evidence, evidenceItems: decryptItems(c.evidenceItemsEnc, c.evidenceExpiresAt), evidenceExpiresAt: v.evidenceExpiresAt,
+        status: v.status, statusLabel: v.statusLabel, enhanced: v.enhanced, createdAt: v.createdAt, updatedAt: iso(c.updatedAt),
+        submittedMarkedAt: v.submittedMarkedAt, archivedAt: v.archivedAt, removedAt: iso(c.removedAt), removedReason: c.removedReason,
+      };
+    }),
+    watchlist: watchlist.map((w) => ({ targetSteamId: w.targetSteamId, targetName: w.targetName, source: w.source, notify: w.notify, lastBans: w.lastBans, lastCheckedAt: iso(w.lastCheckedAt), expiresAt: iso(w.expiresAt), createdAt: iso(w.createdAt) })),
+    orders: orders.map((o) => ({ publicId: o.publicId, product: o.product, case: o.caseId ? casePublicId.get(o.caseId) ?? null : null, priceUsd: (o.priceUsdCents / 100).toFixed(2), status: o.status, payCurrency: o.payCurrency, payAmount: num(o.payAmount), actuallyPaid: num(o.actuallyPaid), transactionId: o.txId, createdAt: iso(o.createdAt), confirmedAt: iso(o.confirmedAt) })),
+    entitlements: entitlements.map((e) => ({ product: e.product, source: e.source, case: e.caseId ? casePublicId.get(e.caseId) ?? null : null, reason: e.reason, startsAt: iso(e.startsAt), expiresAt: iso(e.expiresAt), revokedAt: iso(e.revokedAt), revokeReason: e.revokeReason })),
+    notifications: notifications.map((n) => ({ type: n.type, channel: n.channel, subject: n.subject, body: n.body, status: n.status, createdAt: iso(n.createdAt), sentAt: iso(n.sentAt), readAt: iso(n.readAt) })),
+    tickets: tickets.map((t) => ({ reference: t.publicId, category: t.category, subject: t.subject, status: t.status, email: t.email, createdAt: iso(t.createdAt), updatedAt: iso(t.updatedAt), messages: t.messages.map((m) => ({ fromStaff: m.fromStaff, body: m.body, createdAt: iso(m.createdAt) })) })),
+    abuseReports: abuseReports.map((r) => ({ subjectType: r.subjectType, subjectRef: r.subjectRef, message: r.message, contactEmail: r.contactEmail, status: r.status, createdAt: iso(r.createdAt) })),
+    savedConfigs: savedConfigs.map((c) => ({ tool: c.tool, name: c.name, data: c.data, createdAt: iso(c.createdAt) })),
+    sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
+    usage: {
+      pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
+      toolEvents: events.map((e) => ({ at: iso(e.ts), name: e.name, tool: e.tool })),
+    },
+  };
+}
+
+function decryptItems(blob: string | null, expiresAt: Date | null): unknown[] {
+  if (!blob || (expiresAt && expiresAt <= new Date())) return [];
+  try { const v = JSON.parse(decrypt(blob)) as unknown; return Array.isArray(v) ? v : []; } catch { return []; }
+}
+
+/* ─────────────────────────────── Account deletion ─────────────────────────────── */
+
+export const DELETE_CONFIRM_PHRASE = "DELETE MY ACCOUNT";
+
+export type DeleteAccountOptions = {
+  /** Staff member performing the deletion; omitted for self-service deletion. */
+  actorId?: string;
+  actorRole?: string;
+  reason?: string;
+  /** Allow deleting an OWNER (admin path only, after its own last-owner checks). Self-service never sets this. */
+  allowOwner?: boolean;
+};
+
+export type DeleteAccountResult = { userId: string; steamIdRetained: boolean; removed: { cases: number; watchlist: number; savedConfigs: number; notifications: number; sessions: number } };
+
+/**
+ * Deletes an account's private data and anonymises the User row (state DELETED).
+ * The same routine serves self-service deletion and staff deletion so both behave identically.
+ *
+ * Removed: cases (with encrypted notes/evidence), watchlist, saved configs, notifications, sessions,
+ * email verifications. Detached: support tickets, abuse reports and usage records lose the link to the account.
+ * Kept: orders and payment events (accounting), with their entitlements revoked.
+ * The SteamID is replaced by a placeholder, except when the account carried a misuse restriction —
+ * then it is retained so the restriction cannot be evaded by deleting and signing up again.
+ */
+export async function deleteAccount(userId: string, opts: DeleteAccountOptions = {}): Promise<DeleteAccountResult> {
+  const user = await db.user.findUnique({ where: { id: userId } });
+  if (!user || user.state === "DELETED") throw new HttpError(404, "Account not found.", "not_found");
+  if (user.role === "OWNER" && !opts.allowOwner) {
+    throw new HttpError(403, "The owner account cannot delete itself: the service must always have an owner. Transfer ownership to another staff member first, then delete this account.", "owner_cannot_delete");
+  }
+  const retainSteamId = user.restrictReporting || user.restrictCheckout || user.riskFlags.length > 0;
+  const now = new Date();
+
+  return db.$transaction(async (tx) => {
+    const [cases, watchlist, savedConfigs, notifications, sessions] = [
+      await tx.case.deleteMany({ where: { reporterId: userId } }),
+      await tx.watchlistItem.deleteMany({ where: { userId } }),
+      await tx.savedConfig.deleteMany({ where: { userId } }),
+      await tx.notification.deleteMany({ where: { userId } }),
+      await tx.session.deleteMany({ where: { userId } }),
+    ];
+    await tx.emailVerification.deleteMany({ where: { userId } });
+    await tx.ticket.updateMany({ where: { userId }, data: { userId: null, email: null } });
+    await tx.abuseReport.updateMany({ where: { reporterUserId: userId }, data: { reporterUserId: null, contactEmail: null } });
+    await tx.pageView.updateMany({ where: { userId }, data: { userId: null } });
+    await tx.event.updateMany({ where: { userId }, data: { userId: null } });
+    await tx.entitlement.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now, revokeReason: "Account deleted" } });
+    await tx.user.update({
+      where: { id: userId },
+      data: {
+        steamId: retainSteamId ? user.steamId : `deleted:${user.id}`,
+        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailVerifiedAt: null,
+        role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
+        locale: "en", country: null, acquisitionChannel: null, utmSource: null, utmMedium: null, utmCampaign: null,
+        consent: {}, notifyPrefs: {}, totpSecretEnc: null, totpEnabledAt: null, lastLoginAt: null, lastActiveAt: null,
+      },
+    });
+    const removed = { cases: cases.count, watchlist: watchlist.count, savedConfigs: savedConfigs.count, notifications: notifications.count, sessions: sessions.count };
+    await audit({
+      actorId: opts.actorId ?? userId, actorRole: opts.actorRole ?? user.role, action: opts.actorId && opts.actorId !== userId ? "user.delete" : "user.self_delete",
+      subjectType: "User", subjectId: userId, before: { state: user.state, role: user.role }, after: { state: "DELETED", removed, steamIdRetained: retainSteamId }, reason: opts.reason ?? "self-service account deletion",
+    }, tx);
+    return { userId, steamIdRetained: retainSteamId, removed };
+  });
+}

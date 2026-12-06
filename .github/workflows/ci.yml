@@ -1,0 +1,65 @@
+name: CI
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: cs2, POSTGRES_PASSWORD: cs2, POSTGRES_DB: cs2police_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cs2" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Synthetic CI-only values. No production credentials are ever used in CI.
+      DATABASE_URL: postgresql://cs2:cs2@localhost:5432/cs2police_test
+      TEST_DATABASE_URL: postgresql://cs2:cs2@localhost:5432/cs2police_test
+      PUBLIC_ORIGIN: http://localhost:3000
+      SESSION_SECRET: ci-only-session-secret-0123456789abcdef
+      ENCRYPTION_KEY: ci-only-encryption-key-0123456789abcdef
+      NOWPAYMENTS_IPN_SECRET: ci-only-ipn-secret
+      OWNER_STEAM_ID: "76561197960287930"
+      ALLOW_TEST_LOGIN: "1"
+      WORKER_INPROCESS: "0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run secret-scan
+      - run: npx prisma migrate deploy
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Start app
+        run: |
+          npm run start > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/api/health >/dev/null && break; sleep 1; done
+      - name: SEO crawl (release-blocking)
+        run: npm run seo:crawl
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: npm run test:e2e -- --trace off
+      - name: App log
+        if: failure()
+        run: tail -n 200 app.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            docs/seo-crawl-report.json
+            test-results/
+          if-no-files-found: ignore

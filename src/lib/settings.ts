@@ -1,0 +1,101 @@
+import { db } from "./db";
+
+/**
+ * Owner-configurable settings and feature flags, stored in the Setting table.
+ * Defaults live here; anything not overridden in the database uses the default.
+ */
+export const SETTING_DEFAULTS = {
+  // Kill switches / feature flags
+  "flag.reporting": true,
+  "flag.premium_checkout": false, // stays off until owner approves live payments + legal review
+  "flag.watchlist": true,
+  "flag.email_notifications": false,
+  "flag.news_auto_publish": false,
+  "flag.ai_drafts": true,
+  "flag.inventory_lookup": false,
+  "flag.faceit": false,
+  "flag.discord": false,
+  "flag.telegram": false,
+  "flag.signups": true,
+  "flag.maintenance": false,
+  "flag.jobs_paused": false,
+  "flag.analytics": true,
+  // Commerce
+  "price.enhanced_report_cents": 299,
+  "payments.currencies": ["btc", "eth", "ltc", "usdtbsc", "usdcbsc", "usdtmatic", "trx", "sol", "xrp", "ton", "doge"],
+  "premium.monitoring_days": 90,
+  // Anti-abuse
+  "limit.cases_per_day": 10,
+  "limit.cases_per_target_days": 7,
+  "limit.lookups_per_minute": 20,
+  "limit.watchlist_max": 10,
+  "limit.watchlist_poll_minutes": 360,
+  // Retention (days)
+  "retention.evidence_days": 90,
+  "retention.pageviews_days": 400,
+  "retention.cache_minutes": 15,
+  "retention.archived_case_days": 365,
+  // Locales enabled for indexing (English first; others only once validated)
+  "locales.enabled": ["en"],
+  // Brand / navigation
+  "brand.tagline": "Play Fair. Fight Cheaters.",
+  "brand.contact_email": "support@cs2police.com",
+  "nav.announcement": "",
+  // Tool registry overrides: { [slug]: { disabled?: boolean, notice?: string, featuredOrder?: number } }
+  "tools.overrides": {},
+  // Alerts
+  "alerts.webhook_url": "",
+  "alerts.email": "",
+  "alerts.error_rate_threshold": 25,
+  "alerts.monthly_spend_usd": 80,
+  // Legal doc versions
+  "legal.updated": "2026-12-06",
+} as const;
+
+export type SettingKey = keyof typeof SETTING_DEFAULTS;
+type Widen<T> = T extends boolean ? boolean : T extends number ? number : T extends string ? string : T extends readonly string[] ? string[] : Record<string, { disabled?: boolean; notice?: string; featuredOrder?: number }>;
+export type SettingValue<K extends SettingKey> = Widen<(typeof SETTING_DEFAULTS)[K]>;
+
+let cache: { at: number; map: Map<string, unknown> } | null = null;
+const TTL = 15_000;
+
+async function load(): Promise<Map<string, unknown>> {
+  if (cache && Date.now() - cache.at < TTL) return cache.map;
+  try {
+    const rows = await db.setting.findMany();
+    cache = { at: Date.now(), map: new Map(rows.map((r) => [r.key, r.value as unknown])) };
+  } catch {
+    // Database unavailable (e.g. during static build): fall back to defaults.
+    cache = { at: Date.now(), map: new Map() };
+  }
+  return cache.map;
+}
+
+export async function getSetting<K extends SettingKey>(key: K): Promise<SettingValue<K>> {
+  const m = await load();
+  return (m.has(key) ? m.get(key) : SETTING_DEFAULTS[key]) as SettingValue<K>;
+}
+
+export async function getAllSettings(): Promise<Record<string, unknown>> {
+  const m = await load();
+  const out: Record<string, unknown> = { ...SETTING_DEFAULTS };
+  for (const [k, v] of m) if (k in SETTING_DEFAULTS) out[k] = v;
+  return out;
+}
+
+export async function setSetting<K extends SettingKey>(key: K, value: SettingValue<K>, updatedBy?: string) {
+  await db.setting.upsert({
+    where: { key },
+    create: { key, value: value as never, updatedBy },
+    update: { value: value as never, updatedBy },
+  });
+  cache = null;
+}
+
+export function invalidateSettings() {
+  cache = null;
+}
+
+export async function flag(name: Extract<SettingKey, `flag.${string}`>): Promise<boolean> {
+  return (await getSetting(name)) as boolean;
+}

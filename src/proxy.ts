@@ -1,0 +1,81 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+const CSP = [
+  "default-src 'self'",
+  // Next.js inlines small bootstrap scripts; no third-party script origins are allowed.
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://steamcommunity.com",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+].join("; ");
+
+const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api)(\/|$)/;
+
+type Redirects = Record<string, { to: string | null; status: number }>;
+let cache: { at: number; map: Redirects } | null = null;
+
+async function redirects(origin: string): Promise<Redirects> {
+  if (cache && Date.now() - cache.at < 60_000) return cache.map;
+  try {
+    const r = await fetch(`${origin}/api/internal/redirects`, { signal: AbortSignal.timeout(1500) });
+    cache = { at: Date.now(), map: r.ok ? ((await r.json()) as Redirects) : cache?.map ?? {} };
+  } catch {
+    cache = { at: Date.now(), map: cache?.map ?? {} };
+  }
+  return cache.map;
+}
+
+export async function proxy(req: NextRequest) {
+  const url = req.nextUrl;
+  const path = url.pathname;
+  const canonical = (process.env.PUBLIC_ORIGIN ?? "").replace(/\/+$/, "");
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
+
+  // One canonical HTTPS host: www and the platform hostname 301 to it in a single hop.
+  if (canonical.startsWith("https://")) {
+    const want = new URL(canonical).host;
+    if (host && host !== want && !path.startsWith("/api/health") && !path.startsWith("/api/ready")) {
+      return NextResponse.redirect(`${canonical}${path.toLowerCase() === path ? path : path.toLowerCase()}${url.search}`, 301);
+    }
+  }
+
+  if (!path.startsWith("/api/") && !path.startsWith("/_next/")) {
+    // Consistent lowercase URLs and no trailing slash, resolved in one redirect.
+    let clean = path;
+    if (/[A-Z]/.test(clean) && !PRIVATE.test(clean)) clean = clean.toLowerCase();
+    if (clean.length > 1 && clean.endsWith("/")) clean = clean.replace(/\/+$/, "");
+    const base = canonical || url.origin;
+    const map = await redirects(`http://127.0.0.1:${process.env.PORT ?? 3000}`);
+    const hit = map[clean];
+    if (hit) {
+      if (hit.status === 410 || !hit.to) return new NextResponse("Gone", { status: 410, headers: { "X-Robots-Tag": "noindex" } });
+      return NextResponse.redirect(`${base}${hit.to}`, 301);
+    }
+    if (clean !== path) return NextResponse.redirect(`${base}${clean}${url.search}`, 301);
+  }
+
+  const res = NextResponse.next();
+  const embed = path.startsWith("/embed/");
+  res.headers.set("Content-Security-Policy", embed ? CSP + "; frame-ancestors *" : CSP + "; frame-ancestors 'none'");
+  if (!embed) res.headers.set("X-Frame-Options", "DENY");
+  res.headers.set("X-Content-Type-Options", "nosniff");
+  res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
+  res.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  if (url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https") res.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  // Private areas: belt-and-braces noindex header in addition to meta robots; never cached by shared caches.
+  if (PRIVATE.test(path)) {
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    if (!path.startsWith("/api/steam/")) res.headers.set("Cache-Control", "private, no-store");
+  }
+  return res;
+}
+
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|sw.js|manifest.webmanifest).*)"] };

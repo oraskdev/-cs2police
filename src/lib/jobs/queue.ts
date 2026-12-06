@@ -1,0 +1,108 @@
+import { randomUUID } from "node:crypto";
+import type { Job, Prisma } from "@prisma/client";
+import { db } from "../db";
+import { flag } from "../settings";
+import { logError } from "../usage";
+
+export type Handler = (payload: Record<string, unknown>, job: Job) => Promise<Record<string, unknown> | void>;
+
+const WORKER_ID = `w-${randomUUID().slice(0, 8)}`;
+
+/** Enqueue with an optional idempotency key: the same key is never queued twice. */
+export async function enqueue(type: string, payload: Record<string, unknown> = {}, opts: { runAt?: Date; idempotencyKey?: string; maxAttempts?: number } = {}): Promise<Job | null> {
+  try {
+    return await db.job.create({ data: { type, payload: payload as Prisma.InputJsonValue, runAt: opts.runAt ?? new Date(), idempotencyKey: opts.idempotencyKey, maxAttempts: opts.maxAttempts ?? 5 } });
+  } catch (e) {
+    if (opts.idempotencyKey && String(e).includes("Unique")) return null;
+    throw e;
+  }
+}
+
+/** Atomically claims one due job (FOR UPDATE SKIP LOCKED) so multiple workers never double-run it. */
+async function claim(): Promise<Job | null> {
+  const rows = await db.$queryRaw<Job[]>`
+    UPDATE "Job" SET "status" = 'RUNNING', "lockedAt" = now(), "lockedBy" = ${WORKER_ID}, "attempts" = "attempts" + 1
+    WHERE "id" = (
+      SELECT "id" FROM "Job"
+      WHERE ("status" = 'QUEUED' AND "runAt" <= now())
+         OR ("status" = 'RUNNING' AND "lockedAt" < now() - interval '15 minutes')
+      ORDER BY "runAt" ASC LIMIT 1 FOR UPDATE SKIP LOCKED
+    )
+    RETURNING *`;
+  return rows[0] ?? null;
+}
+
+export async function runOne(handlers: Record<string, Handler>): Promise<boolean> {
+  const job = await claim();
+  if (!job) return false;
+  const h = handlers[job.type];
+  try {
+    if (!h) throw new Error(`no handler for job type ${job.type}`);
+    const result = await h((job.payload ?? {}) as Record<string, unknown>, job);
+    await db.job.update({ where: { id: job.id }, data: { status: "DONE", finishedAt: new Date(), lastError: null, result: (result ?? {}) as Prisma.InputJsonValue } });
+  } catch (e) {
+    const msg = (e instanceof Error ? e.message : String(e)).slice(0, 500);
+    const dead = job.attempts >= job.maxAttempts;
+    // Exponential backoff; after maxAttempts the job moves to the dead-letter state for manual retry.
+    await db.job.update({ where: { id: job.id }, data: { status: dead ? "DEAD" : "QUEUED", lastError: msg, runAt: new Date(Date.now() + Math.min(3600, 30 * 2 ** job.attempts) * 1000), finishedAt: dead ? new Date() : null } });
+    if (dead) void logError("job_dead", `${job.type}: ${msg}`);
+  }
+  return true;
+}
+
+/** Enqueues one job per due schedule; the per-slot idempotency key prevents duplicates across instances. */
+export async function tickSchedules(): Promise<number> {
+  const due = await db.jobSchedule.findMany({ where: { enabled: true, nextRunAt: { lte: new Date() } } });
+  let n = 0;
+  for (const s of due) {
+    const slot = Math.floor(Date.now() / (s.intervalSec * 1000));
+    const j = await enqueue(s.type, {}, { idempotencyKey: `sched:${s.type}:${slot}` });
+    await db.jobSchedule.update({ where: { type: s.type }, data: { lastRunAt: new Date(), nextRunAt: new Date(Date.now() + s.intervalSec * 1000) } });
+    if (j) n++;
+  }
+  return n;
+}
+
+export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description: string }[] = [
+  { type: "metrics.players", intervalSec: 600, description: "Sample the CS2 concurrent player count from Steam" },
+  { type: "watchlist.poll", intervalSec: 1800, description: "Re-read public ban records for watched accounts that are due" },
+  { type: "news.fetch", intervalSec: 3600, description: "Fetch official CS2 announcements / patch notes from Steam" },
+  { type: "notifications.deliver", intervalSec: 300, description: "Deliver pending opt-in notifications" },
+  { type: "retention.cleanup", intervalSec: 86400, description: "Apply data-retention rules (evidence, analytics, caches)" },
+  { type: "content.outdated", intervalSec: 86400, description: "Flag content and tool data that needs re-review" },
+  { type: "alerts.check", intervalSec: 900, description: "Check error-rate thresholds and route alerts" },
+  { type: "seo.indexnow", intervalSec: 3600, description: "Submit changed public URLs to IndexNow (if configured)" },
+];
+
+export async function ensureSchedules() {
+  for (const s of DEFAULT_SCHEDULES) {
+    await db.jobSchedule.upsert({ where: { type: s.type }, create: s, update: { description: s.description } });
+  }
+}
+
+let started = false;
+/** Polling loop. Honors the global pause switch; safe to run in several processes at once. */
+export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: number } = {}) {
+  if (started) return;
+  started = true;
+  const pollMs = opts.pollMs ?? 5000;
+  let stopping = false;
+  const loop = async () => {
+    try { await ensureSchedules(); } catch {}
+    while (!stopping) {
+      try {
+        if (!(await flag("flag.jobs_paused"))) {
+          await tickSchedules();
+          let ran = 0;
+          while (ran < 20 && (await runOne(handlers))) ran++;
+        }
+        await db.setting.upsert({ where: { key: "worker.heartbeat" }, create: { key: "worker.heartbeat", value: { at: new Date().toISOString(), id: WORKER_ID } }, update: { value: { at: new Date().toISOString(), id: WORKER_ID } } });
+      } catch (e) {
+        console.error(JSON.stringify({ level: "error", at: "worker", msg: e instanceof Error ? e.message : String(e) }));
+      }
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+  };
+  void loop();
+  process.once("SIGTERM", () => { stopping = true; });
+}

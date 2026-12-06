@@ -1,0 +1,554 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ANALYST
+  CONTENT_EDITOR
+  SUPPORT
+  ADMIN
+  OWNER
+}
+
+enum UserState {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  steamId            String    @unique
+  personaName        String
+  avatarUrl          String?
+  profileUrl         String?
+  email              String?
+  emailVerifiedAt    DateTime?
+  role               Role      @default(USER)
+  state              UserState @default(ACTIVE)
+  suspendedReason    String?
+  restrictReporting  Boolean   @default(false)
+  restrictCheckout   Boolean   @default(false)
+  locale             String    @default("en")
+  country            String?
+  acquisitionChannel String?
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  riskFlags          String[]  @default([])
+  consent            Json      @default("{}")
+  notifyPrefs        Json      @default("{}")
+  totpSecretEnc      String?
+  totpEnabledAt      DateTime?
+  createdAt          DateTime  @default(now())
+  lastLoginAt        DateTime?
+  lastActiveAt       DateTime?
+  deletedAt          DateTime?
+
+  sessions      Session[]
+  cases         Case[]
+  watchlist     WatchlistItem[]
+  orders        Order[]
+  entitlements  Entitlement[]
+  notifications Notification[]
+  savedConfigs  SavedConfig[]
+  tickets       Ticket[]
+  notes         UserNote[]      @relation("noteSubject")
+
+  @@index([createdAt])
+  @@index([lastActiveAt])
+  @@index([role])
+  @@index([state])
+}
+
+model Session {
+  id            String    @id @default(cuid())
+  tokenHash     String    @unique
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime  @default(now())
+  lastSeenAt    DateTime  @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  revokedReason String?
+  userAgent     String?
+  ipHash        String?
+  mfaVerifiedAt DateTime?
+  reauthAt      DateTime?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model OpenIdNonce {
+  nonce     String   @id
+  createdAt DateTime @default(now())
+}
+
+model SteamProfileCache {
+  steamId   String   @id
+  summary   Json?
+  bans      Json?
+  fetchedAt DateTime @default(now())
+}
+
+model VanityCache {
+  vanity    String   @id
+  steamId   String?
+  fetchedAt DateTime @default(now())
+}
+
+enum CaseStatus {
+  PREPARED
+  USER_MARKED_SUBMITTED
+  ARCHIVED
+}
+
+model Case {
+  id                String     @id @default(cuid())
+  publicId          String     @unique
+  reporterId        String
+  reporter          User       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  targetSteamId     String
+  targetName        String?
+  reason            String
+  matchContext      String?
+  evidenceEnc       String?
+  evidenceExpiresAt DateTime?
+  evidenceItemsEnc  String?
+  status            CaseStatus @default(PREPARED)
+  removedAt         DateTime?
+  removedReason     String?
+  enhanced          Boolean    @default(false)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  submittedMarkedAt DateTime?
+  archivedAt        DateTime?
+
+  @@index([reporterId, createdAt])
+  @@index([targetSteamId, createdAt])
+  @@index([status])
+}
+
+model AbuseReport {
+  id             String    @id @default(cuid())
+  reporterUserId String?
+  contactEmail   String?
+  subjectType    String
+  subjectRef     String?
+  message        String
+  status         String    @default("OPEN")
+  resolution     String?
+  resolvedById   String?
+  createdAt      DateTime  @default(now())
+  resolvedAt     DateTime?
+
+  @@index([status, createdAt])
+}
+
+model WatchlistItem {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetSteamId String
+  targetName    String?
+  source        String    @default("free")
+  notify        Boolean   @default(false)
+  lastBans      Json?
+  lastCheckedAt DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@unique([userId, targetSteamId])
+  @@index([lastCheckedAt])
+}
+
+model BanObservation {
+  id         String   @id @default(cuid())
+  steamId    String
+  observedAt DateTime @default(now())
+  bans       Json
+  changes    Json?
+
+  @@index([steamId, observedAt])
+  @@index([observedAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  channel   String    @default("inapp")
+  subject   String
+  body      String
+  status    String    @default("PENDING")
+  error     String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  sentAt    DateTime?
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+enum OrderStatus {
+  CREATED
+  INVOICED
+  WAITING
+  CONFIRMING
+  PARTIALLY_PAID
+  CONFIRMED
+  EXPIRED
+  FAILED
+  REFUND_REQUESTED
+  REFUNDED
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  publicId          String      @unique
+  userId            String
+  user              User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product           String
+  caseId            String?
+  priceUsdCents     Int
+  status            OrderStatus @default(CREATED)
+  payCurrency       String?
+  payAmount         Decimal?    @db.Decimal(36, 18)
+  actuallyPaid      Decimal?    @db.Decimal(36, 18)
+  outcomeAmount     Decimal?    @db.Decimal(36, 18)
+  outcomeCurrency   String?
+  feeAmount         Decimal?    @db.Decimal(36, 18)
+  feeCurrency       String?
+  providerInvoiceId String?     @unique
+  providerPaymentId String?
+  txId              String?
+  invoiceUrl        String?
+  channel           String?
+  country           String?
+  reconcileNote     String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  confirmedAt       DateTime?
+
+  events       PaymentEvent[]
+  entitlements Entitlement[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model PaymentEvent {
+  id              String    @id @default(cuid())
+  orderId         String?
+  order           Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  provider        String    @default("nowpayments")
+  eventKey        String    @unique
+  signatureValid  Boolean
+  payloadRedacted Json
+  result          String
+  receivedAt      DateTime  @default(now())
+  processedAt     DateTime?
+
+  @@index([receivedAt])
+}
+
+model Entitlement {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product      String
+  source       String
+  orderId      String?
+  order        Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  caseId       String?
+  grantedById  String?
+  reason       String?
+  startsAt     DateTime  @default(now())
+  expiresAt    DateTime?
+  revokedAt    DateTime?
+  revokedById  String?
+  revokeReason String?
+
+  @@unique([orderId, product])
+  @@index([userId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorId     String?
+  actorRole   String?
+  action      String
+  subjectType String?
+  subjectId   String?
+  before      Json?
+  after       Json?
+  reason      String?
+  ipHash      String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@index([subjectType, subjectId])
+  @@index([action])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}
+
+model Job {
+  id             String    @id @default(cuid())
+  type           String
+  payload        Json      @default("{}")
+  status         String    @default("QUEUED")
+  runAt          DateTime  @default(now())
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(5)
+  lastError      String?
+  lockedAt       DateTime?
+  lockedBy       String?
+  idempotencyKey String?   @unique
+  result         Json?
+  createdAt      DateTime  @default(now())
+  finishedAt     DateTime?
+
+  @@index([status, runAt])
+  @@index([type, createdAt])
+}
+
+model JobSchedule {
+  type        String    @id
+  intervalSec Int
+  enabled     Boolean   @default(true)
+  lastRunAt   DateTime?
+  nextRunAt   DateTime  @default(now())
+  description String?
+}
+
+model ContentItem {
+  id                String    @id @default(cuid())
+  type              String
+  slug              String
+  locale            String    @default("en")
+  title             String
+  description       String    @default("")
+  body              String    @default("")
+  status            String    @default("DRAFT")
+  category          String?
+  sourceUrl         String?
+  sourceName        String?
+  sourcePublishedAt DateTime?
+  sourceHash        String?
+  provenance        Json?
+  aiGenerated       Boolean   @default(false)
+  noindex           Boolean   @default(false)
+  canonicalOverride String?
+  outdatedFlag      String?
+  scheduledFor      DateTime?
+  version           Int       @default(1)
+  authorId          String?
+  reviewerId        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  publishedAt       DateTime?
+
+  versions ContentVersion[]
+
+  @@unique([type, slug, locale])
+  @@index([type, status, publishedAt])
+}
+
+model ContentVersion {
+  id          String      @id @default(cuid())
+  contentId   String
+  content     ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  version     Int
+  title       String
+  description String      @default("")
+  body        String
+  note        String?
+  editedById  String?
+  createdAt   DateTime    @default(now())
+
+  @@index([contentId, version])
+}
+
+model Redirect {
+  id        String   @id @default(cuid())
+  fromPath  String   @unique
+  toPath    String?
+  status    Int      @default(301)
+  createdBy String?
+  createdAt DateTime @default(now())
+}
+
+model SourceItem {
+  id          String    @id @default(cuid())
+  feed        String
+  externalId  String
+  url         String
+  title       String
+  publishedAt DateTime?
+  hash        String
+  raw         String
+  state       String    @default("NEW")
+  fetchedAt   DateTime  @default(now())
+
+  @@unique([feed, externalId])
+  @@index([state])
+}
+
+model PageView {
+  id           BigInt   @id @default(autoincrement())
+  ts           DateTime @default(now())
+  path         String
+  referrerHost String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  device       String?
+  locale       String?
+  country      String?
+  visitorHash  String
+  isBot        Boolean  @default(false)
+  isStaff      Boolean  @default(false)
+  aiReferrer   String?
+  userId       String?
+
+  @@index([ts])
+  @@index([path, ts])
+  @@index([visitorHash, ts])
+}
+
+model Event {
+  id          BigInt   @id @default(autoincrement())
+  ts          DateTime @default(now())
+  name        String
+  tool        String?
+  props       Json?
+  visitorHash String?
+  userId      String?
+
+  @@index([name, ts])
+  @@index([tool, ts])
+}
+
+model ErrorLog {
+  id      BigInt   @id @default(autoincrement())
+  ts      DateTime @default(now())
+  kind    String
+  path    String?
+  message String
+  meta    Json?
+
+  @@index([kind, ts])
+}
+
+model Ticket {
+  id         String   @id @default(cuid())
+  publicId   String   @unique
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email      String?
+  category   String   @default("general")
+  subject    String
+  status     String   @default("OPEN")
+  assigneeId String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  messages TicketMessage[]
+
+  @@index([status, updatedAt])
+}
+
+model TicketMessage {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId    String?
+  fromStaff   Boolean  @default(false)
+  body        String
+  emailStatus String?
+  createdAt   DateTime @default(now())
+}
+
+model UserNote {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation("noteSubject", fields: [userId], references: [id], onDelete: Cascade)
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model SocialDraft {
+  id         String    @id @default(cuid())
+  channel    String
+  body       String
+  status     String    @default("DRAFT")
+  contentId  String?
+  reviewedBy String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  postedAt   DateTime?
+}
+
+model ApiUsage {
+  day      String
+  provider String
+  calls    Int    @default(0)
+  errors   Int    @default(0)
+
+  @@id([day, provider])
+}
+
+model SavedConfig {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tool      String
+  name      String
+  data      Json
+  createdAt DateTime @default(now())
+
+  @@index([userId, tool])
+}
+
+model MetricSnapshot {
+  id    BigInt   @id @default(autoincrement())
+  key   String
+  ts    DateTime @default(now())
+  value Json
+
+  @@index([key, ts])
+}
+
+model EmailVerification {
+  id        String    @id @default(cuid())
+  userId    String
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}

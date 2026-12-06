@@ -1,0 +1,56 @@
+import type { ComponentType } from "react";
+
+export type ToolCategory = "steam" | "config" | "gameplay" | "economy";
+
+export const CATEGORY_LABEL: Record<ToolCategory, string> = {
+  steam: "Steam & reporting",
+  config: "Settings & config",
+  gameplay: "Gameplay & practice",
+  economy: "Skins & economy",
+};
+
+export type ToolMeta = {
+  /** Canonical path is /{slug}. Lowercase, hyphenated, unique. */
+  slug: string;
+  /** Short name for cards and navigation, e.g. "eDPI Calculator". */
+  name: string;
+  /** <title>, unique, ideally 45–60 chars, without the brand suffix. */
+  title: string;
+  /** Meta description, unique, 120–160 chars. */
+  description: string;
+  /** Page H1, unique. */
+  h1: string;
+  category: ToolCategory;
+  /** One-line card blurb (≤ 90 chars). */
+  blurb: string;
+  /** Target keyword cluster (documentation + keyword map; not rendered as tags). */
+  keywords: string[];
+  /** Answer-first summary paragraph shown directly under the H1. */
+  summary: string;
+  /** Numbered steps. */
+  howTo: string[];
+  /** Original explanation sections (methodology, formulas, caveats). */
+  sections: { heading: string; body: string[] }[];
+  examples?: { title: string; body: string }[];
+  faq: { q: string; a: string }[];
+  /** Primary sources / provenance for formulas and data. */
+  sources: { label: string; url: string }[];
+  /** e.g. "None — runs entirely in your browser", "Steam Web API (ISteamUser)". */
+  dataDeps: string[];
+  /** ISO date the tool or its data was last reviewed. */
+  updated: string;
+  /** Slugs of related tools. */
+  related: string[];
+  /**
+   * live: fully working. unavailable: depends on data/credentials we do not have;
+   * the page renders an honest unavailable state, is noindexed, excluded from sitemaps and not counted.
+   */
+  status: "live" | "unavailable";
+  unavailableReason?: string;
+  /** Path(s) of the test file(s) covering this tool's logic. */
+  tests: string[];
+  /** True for tools whose output must carry the "heuristic / uncertain" label. */
+  heuristic?: boolean;
+};
+
+export type ToolComponent = ComponentType<Record<string, never>>;

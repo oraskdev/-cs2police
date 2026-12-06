@@ -1,0 +1,261 @@
+import { define, NOTES } from "./types";
+
+const X = [NOTES.crosshair2026a, NOTES.crosshair2026b];
+
+export const crosshairCommands = define("crosshair", [
+  {
+    name: "cl_crosshairstyle",
+    type: "cvar",
+    def: "7",
+    values: "0 to 9: 0 Dynamic Cross, 1 Dynamic Circle, 2 Dynamic Cross (Legacy), 3 Static Circle, 4 Static Cross, 5 Static Cross (Shot Feedback), 6 Dot Only, 7 Dynamic Quad, 8 Static Square, 9 Static Quad",
+    summary: "cl_crosshairstyle picks which of CS2's ten crosshair shapes you use; the default is 7 (Dynamic Quad) and 4 is the classic static cross.",
+    details: [
+      "Valve rebuilt the crosshair system in the 22 September 2026 update, and this variable is where the change is most visible. The list of styles grew to ten, the numbering no longer matches old CS:GO guides, and the default moved to Dynamic Quad, a static cross with an extra moving element that shows how accurate your weapon currently is. If you copied a style number from an older config, check it against the list above before assuming it still means the same thing.",
+      "Players who want a crosshair that never moves normally choose 4 (Static Cross). Style 5 keeps the cross static but reacts when you fire, which some players like as a spray rhythm cue. According to Valve's notes the new dynamic styles show real weapon spread and inaccuracy, which is useful while learning counter-strafing because the crosshair tells you when you are accurate again. Style 2 is the legacy dynamic cross and is the only style that uses the split-distance settings.",
+      "The style interacts with almost every other crosshair variable: length, thickness and gap describe the bars, the dot and T-shape toggles change which parts are drawn, and cl_crosshair_dynamic_spread_limit caps how far the dynamic styles can open. The same options are in Settings under the Crosshair/Scopes tab.",
+    ],
+    examples: [
+      ["cl_crosshairstyle 4", "Classic static cross that never reacts to movement or firing."],
+      ["cl_crosshairstyle 7", "Back to the default Dynamic Quad."],
+      ["cl_crosshairstyle 6", "Dot only; the bars are not drawn at all."],
+    ],
+    related: ["cl_crosshair_length", "cl_crosshair_thickness", "cl_crosshair_gap", "cl_crosshair_dynamic_spread_limit", "cl_crosshairdot"],
+    src: [...X, NOTES.crosshair2026c],
+  },
+  {
+    name: "cl_crosshair_length",
+    type: "cvar",
+    def: "8",
+    values: "0 to 255 (pixels at the resolution you set it on)",
+    summary: "cl_crosshair_length sets how long each crosshair bar is, in pixels; the default is 8.",
+    details: [
+      "This is the length control of the crosshair system introduced in September 2026. Valve's follow-up notes are explicit that the new length and thickness units are real pixels, not the arbitrary scale the old size setting used. A length of 8 means each bar is 8 pixels long on the display resolution you were using when you set it.",
+      "The game also rescales for you. If you configure a crosshair at 1280x720 and later switch to 2560x1440, the pixel counts are doubled automatically so the crosshair covers the same proportion of the screen. That is why two players can report different on-screen pixel sizes for the same value, and why stretched-resolution players should set the crosshair after changing resolution, not before.",
+      "Shorter bars (3 to 5) are popular for precise rifle taps; longer bars are easier to see in busy scenes. A length of 0 hides the bars, which combined with cl_crosshairdot gives a dot crosshair without changing style.",
+    ],
+    examples: [
+      ["cl_crosshair_length 4", "Short 4-pixel bars for a compact static crosshair."],
+      ["cl_crosshair_length 8; cl_crosshair_thickness 1; cl_crosshair_gap 4", "The exact example from Valve's notes: 1 pixel wide, 8 long, 4 pixel gap."],
+    ],
+    related: ["cl_crosshair_thickness", "cl_crosshair_gap", "cl_crosshairstyle", "cl_crosshairdot"],
+    src: X,
+  },
+  {
+    name: "cl_crosshair_thickness",
+    type: "cvar",
+    def: "2",
+    values: "0 to 32 (pixels, never drawn thinner than 1 pixel)",
+    summary: "cl_crosshair_thickness sets the width of the crosshair bars and circle in pixels; the default is 2.",
+    details: [
+      "Thickness is measured in pixels in the current crosshair system. Valve's example for a one-pixel-wide crosshair is simply thickness 1, and the game guarantees that at least one pixel is always drawn. The value also applies to the circle in the circle styles, so it is the single control for how heavy the whole crosshair looks.",
+      "As with length, the value is tied to the resolution it was authored at and rescales when the display resolution changes: 2 pixels at 720p becomes 4 pixels at 1440p. If your crosshair suddenly looks thicker after a resolution change, that is the automatic rescale doing its job, not a reset.",
+      "Thin crosshairs (1) cover less of the target at range but can disappear against bright surfaces; pair them with an outline. Thick crosshairs (3 or more) are easier to track during sprays and on small or low-resolution displays.",
+    ],
+    examples: [
+      ["cl_crosshair_thickness 1", "Thinnest possible bars, one pixel wide."],
+      ["cl_crosshair_thickness 3", "Heavier bars that stay visible on bright maps."],
+    ],
+    related: ["cl_crosshair_length", "cl_crosshair_gap", "cl_crosshair_drawoutline", "cl_crosshairstyle"],
+    src: X,
+  },
+  {
+    name: "cl_crosshair_gap",
+    type: "cvar",
+    def: "4",
+    values: "-3840 to 3840",
+    summary: "cl_crosshair_gap sets the empty space between the crosshair centre and the start of each bar; the default is 4.",
+    details: [
+      "The gap is the offset added between the middle of the screen and the inner end of each bar. In Valve's worked example a gap of 4 with thickness 1 and length 8 gives a clean pixel-exact crosshair. A gap of 0 is respected (an early bug that ignored it was fixed the day after the new system shipped), which closes the bars into a plus sign.",
+      "Negative values pull the bars past the centre so they overlap. The 30 September 2026 update specifically allowed negative gaps for the classic dynamic style as well, so overlapping dynamic crosshairs work again. The range is far wider than anyone needs in play; values beyond a few dozen simply push the bars off towards the edge of the screen.",
+      "Choose the gap together with the dot: a small gap with no dot leaves the exact centre visible for headshot placement, while a wider gap with a dot frames the target. Because values are in pixels, re-check the gap after copying a crosshair from someone who plays on a different resolution.",
+    ],
+    examples: [
+      ["cl_crosshair_gap 0", "Bars meet in the middle, forming a solid plus."],
+      ["cl_crosshair_gap -2", "Bars overlap slightly for a very tight crosshair."],
+      ["cl_crosshair_gap 6", "Wider opening that pairs well with a centre dot."],
+    ],
+    related: ["cl_crosshair_length", "cl_crosshair_thickness", "cl_crosshairdot", "cl_crosshairstyle"],
+    src: [...X, NOTES.crosshair2026c],
+  },
+  {
+    name: "cl_crosshairdot",
+    type: "cvar",
+    def: "false",
+    values: "0 or 1 (false / true)",
+    summary: "cl_crosshairdot draws a dot in the exact centre of your crosshair when set to 1; it is off by default.",
+    details: [
+      "The dot is an extra element drawn at the centre of the screen on top of the bars of your chosen style, in the same colour as the rest of the crosshair. It is a simple on or off switch with no size setting of its own in the console.",
+      "A centre dot helps with weapons where the first bullet matters most, and it gives your eye a fixed reference when the surrounding bars are far apart. The trade-off is that the dot covers the precise point you are aiming at, which some players find distracting at long range. If you want only a dot, either set the bar length to 0 or use style 6, which the current style list names Dot Only.",
+    ],
+    examples: [
+      ["cl_crosshairdot 1", "Add a centre dot to the current crosshair."],
+      ["cl_crosshairdot 1; cl_crosshair_length 0", "Dot-only look while keeping your current style number."],
+    ],
+    related: ["cl_crosshairstyle", "cl_crosshair_thickness", "cl_crosshair_gap", "cl_crosshair_t"],
+    src: [NOTES.crosshair2026a],
+  },
+  {
+    name: "cl_crosshair_t",
+    type: "cvar",
+    def: "false",
+    values: "0 or 1 (false / true)",
+    summary: "cl_crosshair_t hides the top bar of the crosshair, turning the cross into a T shape; it is off by default.",
+    details: [
+      "With this enabled the game simply does not draw the upper bar. The left, right and bottom bars keep the length, thickness, gap and colour you have set, so nothing else about the crosshair changes. The game's own description of the variable is exactly that: a T-style crosshair that hides the top bar.",
+      "The T shape is a preference that mostly appeals to players who control recoil by pulling down: with no bar above the centre, the area where the first bullets climb is unobstructed, and head-height targets are not hidden behind the top line. It is purely visual and has no effect on accuracy.",
+    ],
+    examples: [
+      ["cl_crosshair_t 1", "Remove the top bar for a T-style crosshair."],
+      ["cl_crosshair_t 0", "Restore the full four-bar cross."],
+    ],
+    related: ["cl_crosshairstyle", "cl_crosshairdot", "cl_crosshair_length", "cl_crosshair_gap"],
+  },
+  {
+    name: "cl_crosshair_drawoutline",
+    type: "cvar",
+    def: "1",
+    values: "0 to 2: 0 no outline, 1 full outline, 2 half outline",
+    summary: "cl_crosshair_drawoutline controls the outline around your crosshair: 0 is none, 1 is a full outline and 2 is a half outline.",
+    details: [
+      "An outline makes a crosshair readable against any background, which matters most for thin or bright crosshairs on maps with pale walls and skyboxes. In the current build this is a three-way setting rather than the simple on or off it used to be. The half-outline mode was added on 23 September 2026 and only draws the top-left portions of the outline, giving contrast with less visual weight.",
+      "The separate outline thickness variable from earlier versions is not present in the current build's variable list, so do not expect old configs that set it to do anything. The outline colour and opacity have their own red, green, blue and alpha variables (cl_crosshairoutline_r, _g, _b and _a), an option Valve added on 30 September 2026; they default to opaque black.",
+    ],
+    examples: [
+      ["cl_crosshair_drawoutline 0", "No outline, for the cleanest possible crosshair."],
+      ["cl_crosshair_drawoutline 2", "Half outline: only the top-left edges are drawn."],
+    ],
+    related: ["cl_crosshair_thickness", "cl_crosshaircolor_a", "cl_crosshaircolor_r", "cl_crosshairstyle"],
+    src: [NOTES.crosshair2026b, NOTES.crosshair2026c],
+  },
+  {
+    name: "cl_crosshaircolor_r",
+    type: "cvar",
+    def: "0",
+    values: "0 to 255",
+    summary: "cl_crosshaircolor_r sets the red component of your crosshair colour from 0 to 255; the default is 0.",
+    details: [
+      "Crosshair colour in the current build is defined directly by three components: red, green and blue. The default combination is 0, 255, 0, which is pure green. Raising the red value on its own shifts that green towards yellow; setting red to 255 and green to 0 gives pure red.",
+      "The numbered colour-preset variable that old CS:GO configs used is not in the current build's variable list, so the three component variables are the reliable way to set a colour from the console or an autoexec. Pick a colour that does not appear on the maps you play: saturated cyan, magenta and bright green stay visible against most CS2 environments, whereas white and yellow tend to vanish against bright walls and sky.",
+    ],
+    examples: [
+      ["cl_crosshaircolor_r 255; cl_crosshaircolor_g 0; cl_crosshaircolor_b 255", "Magenta crosshair."],
+      ["cl_crosshaircolor_r 0; cl_crosshaircolor_g 255; cl_crosshaircolor_b 255", "Cyan crosshair."],
+    ],
+    related: ["cl_crosshaircolor_g", "cl_crosshaircolor_b", "cl_crosshaircolor_a", "cl_crosshair_drawoutline"],
+  },
+  {
+    name: "cl_crosshaircolor_g",
+    type: "cvar",
+    def: "255",
+    values: "0 to 255",
+    summary: "cl_crosshaircolor_g sets the green component of your crosshair colour from 0 to 255; the default is 255.",
+    details: [
+      "Green is the component that makes the default crosshair green: out of the box the game uses red 0, green 255, blue 0. Lowering this value darkens a green crosshair, and setting it to 0 removes green entirely so the colour is decided by red and blue alone.",
+      "The three components mix additively, the same way colours mix on a monitor. Green plus red gives yellow, green plus blue gives cyan, and all three at 255 give white. When copying a colour from an image editor or a colour picker, use the RGB values as they are; no conversion is needed. Opacity is handled separately by the alpha variable, so a colour can be bright and still partly see-through.",
+    ],
+    examples: [
+      ["cl_crosshaircolor_g 255", "Full green, as in the default crosshair."],
+      ["cl_crosshaircolor_r 255; cl_crosshaircolor_g 255; cl_crosshaircolor_b 0", "Yellow crosshair made from red and green."],
+    ],
+    related: ["cl_crosshaircolor_r", "cl_crosshaircolor_b", "cl_crosshaircolor_a", "cl_crosshairstyle"],
+  },
+  {
+    name: "cl_crosshaircolor_b",
+    type: "cvar",
+    def: "0",
+    values: "0 to 255",
+    summary: "cl_crosshaircolor_b sets the blue component of your crosshair colour from 0 to 255; the default is 0.",
+    details: [
+      "Blue is off in the default green crosshair. Adding it to green produces cyan, one of the most popular competitive colours because very little in CS2's maps is that shade. Adding it to red produces magenta or pink, the other common high-contrast choice.",
+      "Pure blue (red 0, green 0, blue 255) is rarely a good pick: it is dark on most displays and blends into Counter-Terrorist models and shaded areas. If you want a blue-leaning crosshair, keep some green in the mix. As with the other colour components, the change is instant, is saved with your settings, and is purely cosmetic: it does not alter how the crosshair behaves.",
+    ],
+    examples: [
+      ["cl_crosshaircolor_b 255", "Add full blue to the current colour."],
+      ["cl_crosshaircolor_r 255; cl_crosshaircolor_g 105; cl_crosshaircolor_b 180", "A pink crosshair from standard RGB values."],
+    ],
+    related: ["cl_crosshaircolor_r", "cl_crosshaircolor_g", "cl_crosshaircolor_a", "cl_crosshair_drawoutline"],
+  },
+  {
+    name: "cl_crosshaircolor_a",
+    type: "cvar",
+    def: "255",
+    values: "0 to 255 (0 fully transparent, 255 fully opaque)",
+    summary: "cl_crosshaircolor_a sets crosshair opacity from 0 (invisible) to 255 (solid); the default is 255.",
+    details: [
+      "Alpha is the fourth colour channel and controls how see-through the crosshair is. At 255 the crosshair is solid; at around 150 to 200 you can still see a target's head through the bars; at 0 the crosshair is not visible at all. If your crosshair has disappeared after pasting a config, this is the first value to check.",
+      "A slightly transparent crosshair is a common choice with thicker bars, because it keeps the crosshair easy to find without hiding what is behind it. Very low alpha values make the crosshair hard to see during flashes and against bright textures, so test on more than one map. The outline has its own opacity variable, so you can keep a solid black outline around a translucent colour or the reverse.",
+    ],
+    examples: [
+      ["cl_crosshaircolor_a 255", "Fully opaque crosshair."],
+      ["cl_crosshaircolor_a 180", "Slightly see-through, so targets stay visible behind thick bars."],
+    ],
+    related: ["cl_crosshaircolor_r", "cl_crosshaircolor_g", "cl_crosshaircolor_b", "cl_crosshair_drawoutline"],
+  },
+  {
+    name: "cl_crosshair_recoil",
+    type: "cvar",
+    def: "true",
+    values: "0 or 1 (false / true)",
+    summary: "cl_crosshair_recoil makes the crosshair follow your weapon's recoil while spraying; in the current build it is on by default.",
+    details: [
+      "When enabled, the crosshair moves with the weapon's predicted aim punch, so during a spray it drifts to roughly where the next bullets are heading instead of staying fixed in the middle of the screen.",
+      "It is a learning aid with a cost. Seeing the pattern drawn out helps new players understand how far and in which direction a rifle climbs. Experienced players usually switch it off, because recoil control in Counter-Strike is about moving your aim against a fixed screen centre, and a wandering crosshair makes flicks to a second target harder to judge. Note that it is enabled by default in the current build, so if your crosshair appears to float during sprays, set it to 0. It does not change the recoil itself in any way.",
+    ],
+    examples: [
+      ["cl_crosshair_recoil 0", "Keep the crosshair fixed at screen centre while spraying."],
+      ["cl_crosshair_recoil 1", "Let the crosshair follow recoil (the default)."],
+    ],
+    related: ["cl_crosshairstyle", "cl_crosshair_dynamic_spread_limit", "sv_showimpacts", "cl_crosshair_gap"],
+  },
+  {
+    name: "cl_crosshair_dynamic_spread_limit",
+    type: "cvar",
+    def: "255",
+    values: "0 to 255 (pixels beyond the baseline spread distance)",
+    summary: "cl_crosshair_dynamic_spread_limit caps how far the dynamic crosshair styles are allowed to open at maximum inaccuracy; the default is 255.",
+    details: [
+      "The dynamic styles introduced in September 2026 show your weapon's real spread and inaccuracy, so with an inaccurate weapon while running and jumping they can open very wide. This variable is the Dynamic Spread Limit setting: the extra distance, on top of a baseline, that the moving elements may travel.",
+      "Valve's notes from 23 September 2026 state that the baseline was reduced to 64 pixels, chosen to cover the weapons with the largest spread, and that the limit only restricts the maximum. The in-game help text for the variable still mentions a 128 pixel baseline, so treat the release note as the newer statement. Lowering the limit keeps the crosshair compact, at the price of no longer showing the true worst-case spread. It has no effect on the static styles.",
+    ],
+    examples: [
+      ["cl_crosshair_dynamic_spread_limit 0", "Dynamic elements never open beyond the baseline distance."],
+      ["cl_crosshair_dynamic_spread_limit 255", "Default: allow the full range so real spread is shown."],
+    ],
+    related: ["cl_crosshairstyle", "cl_crosshair_recoil", "cl_crosshair_gap", "cl_crosshair_length"],
+    src: [NOTES.crosshair2026b],
+  },
+  {
+    name: "cl_grenadecrosshair_smoke",
+    type: "cvar",
+    def: "true",
+    values: "0 or 1 (false / true)",
+    summary: "cl_grenadecrosshair_smoke turns the line-up reticle for smoke grenades on or off; it is on by default.",
+    details: [
+      "Since April 2024 CS2 can show a dedicated line-up reticle shortly after you pull the pin on a grenade, to help with memorised throws. Each grenade type has its own switch: this one covers smokes, and matching variables exist for flashbangs (cl_grenadecrosshair_flash), HE grenades (_explosive), molotovs and incendiaries (_fire) and decoys (_decoy).",
+      "How long you must hold the pin before the reticle appears is set per grenade by the delay variables. A further setting, cl_grenadecrosshair_keepusercrosshair, decides whether your normal crosshair stays visible underneath the reticle. Since 30 September 2026 the grenade reticle also works during freeze time when you hold a grenade attack button, which helps with instant smokes at round start. Turn the reticle off if you line up with your normal crosshair and find the extra markings distracting.",
+    ],
+    examples: [
+      ["cl_grenadecrosshair_smoke 0", "No line-up reticle when holding a smoke."],
+      ["cl_grenadecrosshair_smoke 1; cl_grenadecrosshairdelay_smoke 0", "Show the smoke reticle immediately on pulling the pin."],
+    ],
+    related: ["cl_grenadecrosshairdelay_smoke", "sv_grenade_trajectory_prac_pipreview", "cl_crosshairstyle", "sv_rethrow_last_grenade"],
+    src: [NOTES.grenadeReticle, NOTES.crosshair2026c],
+  },
+  {
+    name: "cl_grenadecrosshairdelay_smoke",
+    type: "cvar",
+    def: "2",
+    values: "0 to 5 (seconds)",
+    summary: "cl_grenadecrosshairdelay_smoke sets how many seconds you must hold a smoke's pin before the line-up reticle appears; the default is 2.",
+    details: [
+      "The grenade line-up reticle does not appear the instant you start a throw. By default you have to keep the pin pulled for two seconds, which keeps the reticle out of the way during quick reactive throws and shows it only when you are standing still to line something up.",
+      "Set the delay to 0 if you rely on the reticle for every smoke and want it immediately; raise it towards the maximum of 5 if you mostly throw from memory and only want help on slow, deliberate line-ups. Every grenade type has an equivalent variable ending in _flash, _explosive, _fire or _decoy, each with the same 0 to 5 range and the same default, so you can for example have instant reticles for smokes and none of the clutter on flashbangs. The delay only matters when the matching cl_grenadecrosshair_ switch is enabled.",
+    ],
+    examples: [
+      ["cl_grenadecrosshairdelay_smoke 0", "Reticle appears as soon as the pin is pulled."],
+      ["cl_grenadecrosshairdelay_smoke 1.5", "Slightly shorter wait than the default."],
+    ],
+    related: ["cl_grenadecrosshair_smoke", "sv_grenade_trajectory_prac_trailtime", "sv_grenade_trajectory_prac_pipreview", "cl_crosshairstyle"],
+    src: [NOTES.grenadeReticle],
+  },
+]);

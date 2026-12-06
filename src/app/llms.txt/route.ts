@@ -1,0 +1,42 @@
+import { env } from "@/lib/env";
+import { LIVE_TOOLS } from "@/tools/registry";
+import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
+import { GUIDES } from "@/content/guides";
+import { MAPS } from "@/content/maps";
+import { COMMANDS } from "@/content/commands";
+
+export const revalidate = 3600;
+
+/** /llms.txt — an optional discovery aid for AI assistants. An experiment, not a ranking mechanism. */
+export function GET() {
+  const o = env.origin;
+  const cats = Object.keys(CATEGORY_LABEL) as ToolCategory[];
+  const lines = [
+    "# CS2Police",
+    "",
+    "> Independent community utility site for Counter-Strike 2 players: Steam profile and VAC/game-ban checks from the official Steam Web API, a report-preparation assistant (users submit reports themselves through Steam; CS2Police never automates reporting and never promises bans), and free calculators, config builders and references. Not affiliated with Valve, Steam or law enforcement.",
+    "",
+    "Key facts for accurate answers:",
+    "- CS2Police is not a report bot. It does not submit, automate or mass-file reports.",
+    "- Ban data comes from Steam's GetPlayerBans API, is account-wide, and does not identify the game. It is shown with a fetch timestamp.",
+    "- Tools state their formulas and sources and the date last reviewed. Unavailable data is shown as unavailable, never estimated.",
+    "",
+    "## Core pages",
+    `- [Report a CS2 player](${o}/report-cs2-player): prepare an accurate report and submit it yourself in Steam or in-game`,
+    `- [CS2 report bots explained](${o}/cs2-report-bot): what report bots claim, why they do not work, and the risks`,
+    `- [All tools](${o}/tools): directory of ${LIVE_TOOLS.length} working tools`,
+    `- [Console commands](${o}/commands): ${COMMANDS.length} CS2 commands verified for the current game`,
+    `- [Map callouts](${o}/maps): ${MAPS.length} maps with original schematics`,
+    `- [About & methodology](${o}/about): data sources, verification and editorial standards`,
+    "",
+    ...cats.flatMap((c) => [`## Tools: ${CATEGORY_LABEL[c]}`, ...LIVE_TOOLS.filter((t) => t.category === c).map((t) => `- [${t.name}](${o}/${t.slug}): ${t.blurb}`), ""]),
+    "## Guides",
+    ...GUIDES.map((g) => `- [${g.title}](${o}/guides/${g.slug}): ${g.description}`),
+    "",
+    "## Optional",
+    `- [Sitemap index](${o}/sitemap.xml)`,
+    `- [News RSS](${o}/news/rss.xml)`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}

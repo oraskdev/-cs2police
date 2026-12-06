@@ -1,0 +1,90 @@
+import Link from "next/link";
+import { pageMeta, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
+import { Crumbs, Notice } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { HeroForm } from "@/components/HeroForm";
+
+const PATH = "/cs2-report-bot";
+const TITLE = "CS2 Report Bot: What They Are and Why They Don’t Work";
+const DESC = "CS2 and Steam report bots explained honestly: how they claim to work, why mass reports don’t ban anyone, the risks to your account, and what actually helps.";
+export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-06" });
+
+const FAQ = [
+  { q: "Is CS2Police a report bot?", a: "No. CS2Police does not submit reports and has no accounts that report players. It helps you prepare one accurate report that you submit yourself through Steam or in-game." },
+  { q: "Do CS2 report bots actually get people banned?", a: "There is no public evidence that report volume alone bans anyone, and Valve has never said it does. Bans come from VAC detections and Valve’s own review systems. A site that guarantees a ban, or quotes a success percentage, is selling something it cannot verify." },
+  { q: "Is using a Steam report bot against the rules?", a: "Yes. Operating networks of accounts to file automated or coordinated reports violates the Steam Subscriber Agreement and Steam’s online conduct rules, and the accounts involved can be restricted." },
+  { q: "Can a website report a player through the Steam API?", a: "No. The reporting interface in Steam’s Web API is restricted to a game’s own publisher. A normal Steam Web API key and “Sign in through Steam” do not grant it." },
+  { q: "What is the most effective thing I can do about a cheater?", a: "Report once, in-game, with the correct category while the match is fresh, so the report is tied to the match. Then move on. If you have a demo, note the rounds in case you want to add detail from the Steam profile." },
+];
+
+export default function Page() {
+  return (
+    <div className="container-x pb-8 pt-6 md:pt-10">
+      <Crumbs items={[{ name: "Home", href: "/" }, { name: "CS2 report bots explained" }]} />
+      <header className="mt-5 max-w-3xl">
+        <p className="eyebrow">Reporting, honestly</p>
+        <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">CS2 report bots: what they are and why they don’t work</h1>
+        <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">A “CS2 report bot” is a service that uses many Steam accounts to file automated reports against one player. They break Steam’s rules, there is no evidence that report volume produces bans, and nobody outside Valve can verify a result. One accurate report that you submit yourself is the legitimate route — and it is free.</p>
+        <p className="mt-2 text-sm text-dim">Last updated <time dateTime="2026-12-06">6 December 2026</time></p>
+      </header>
+
+      <div className="mt-8 max-w-2xl"><HeroForm /></div>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <article className="prose-cs min-w-0">
+          <h2 className="!mt-0">How report bots claim to work</h2>
+          <p>The pitch is simple: you paste a profile link, pay or watch adverts, and a pool of bot accounts each files a report against that player. The implied promise is that enough reports will trigger an automatic ban or push the player into review.</p>
+          <p>The idea dates from the CS:GO era, when community “Overwatch” reviewers judged reported players. Report-bot sellers argued that more reports meant a case was more likely to reach reviewers. Whatever was true then, Valve has not described any system in Counter-Strike 2 where the number of reports by itself issues a ban.</p>
+
+          <h2>Why they don’t deliver what they promise</h2>
+          <ul>
+            <li><strong>Reports are signals, not verdicts.</strong> Valve has said publicly, when describing its Trust and anti-cheat systems, that it combines many signals. It does not publish how reports are weighted, and it is reasonable to expect reports from throwaway accounts that never shared a match with the player to carry little weight.</li>
+            <li><strong>Nobody can verify the outcome.</strong> Valve does not tell third parties whether a report was received, reviewed or acted on. Any “success rate” on a report-bot site is unverifiable by definition.</li>
+            <li><strong>Bans have their own timing.</strong> VAC bans are applied with a delay. If a cheater is banned days after a bot run, that is far more likely to be a detection than the reports.</li>
+            <li><strong>The public API cannot do it.</strong> Steam’s Web API has a cheat-reporting service, but it is restricted to the publisher of each game. A site with a normal API key has no legitimate programmatic way to report a player.</li>
+          </ul>
+
+          <h2>The risks of using one</h2>
+          <ul>
+            <li><strong>It is against Steam’s rules.</strong> Coordinated or automated reporting is abuse of the reporting system. Steam can restrict the accounts involved.</li>
+            <li><strong>It enables harassment.</strong> The same tool that targets a suspected cheater can be pointed at a streamer, a rival or an ex-teammate. That is why CS2Police has no bulk actions, no public suspect lists and strict limits.</li>
+            <li><strong>Phishing.</strong> Sites that ask you to “sign in” on a look-alike Steam page, or to hand over an API key, trade link or Steam Guard code, are after your account and inventory. The real Steam sign-in happens only on steamcommunity.com and never asks a third-party site for your password.</li>
+          </ul>
+
+          <h2>What actually helps</h2>
+          <ol>
+            <li><strong>Report in-game, once, with the right category.</strong> Open the scoreboard, select the player and choose Report. The report is attached to the match.</li>
+            <li><strong>Be specific if you add detail.</strong> From the player’s Steam profile you can add a written description. Mention the map, date and the rounds worth reviewing.</li>
+            <li><strong>Keep your own notes.</strong> Our <Link href="/report-cs2-player">report assistant</Link> verifies the profile and stores a private case with the details, and the <Link href="/cs2-demo-bookmarks">demo bookmark tool</Link> keeps round and tick references together.</li>
+            <li><strong>Let it go.</strong> You will not be told the result. If you want to know whether the public ban record changes, the <Link href="/cs2-ban-tracker">ban change tracker</Link> can watch privately — remembering that a later ban does not prove your report caused it.</li>
+          </ol>
+
+          <h2>What CS2Police does instead</h2>
+          <p>We built the tool we wished existed when searching for “CS2 report bot”: something that makes one honest report easier, tells you the truth about its limits, and gives you useful information on the way — a <Link href="/steam-profile-checker">profile checker</Link>, a <Link href="/vac-ban-checker">VAC ban checker</Link> and a <Link href="/steamid-finder">SteamID finder</Link> — without pretending to have powers no third party has.</p>
+
+          <h2>Frequently asked questions</h2>
+          <div className="not-prose">{FAQ.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><div className="faq-a">{f.a}</div></details>)}</div>
+
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://partner.steamgames.com/doc/webapi/ICheatReportingService" rel="noopener nofollow" target="_blank">ICheatReportingService — Steamworks documentation (publisher-only API)</a></li>
+            <li><a href="https://help.steampowered.com/en/faqs/view/571A-97DA-70E9-FF74" rel="noopener nofollow" target="_blank">Valve Anti-Cheat (VAC) System — Steam Support</a></li>
+            <li><a href="https://store.steampowered.com/subscriber_agreement/" rel="noopener nofollow" target="_blank">Steam Subscriber Agreement</a> and <a href="https://store.steampowered.com/online_conduct/" rel="noopener nofollow" target="_blank">Steam Online Conduct</a></li>
+          </ul>
+        </article>
+        <aside className="space-y-4">
+          <Notice title="Our position">No automated reporting. No report-account networks. No ban guarantees. No public accusations.</Notice>
+          <div className="panel p-5">
+            <h2 className="display text-base font-semibold">Related</h2>
+            <ul className="mt-2 space-y-1 text-sm">
+              {[["/report-cs2-player", "Report a CS2 player"], ["/vac-ban-checker", "VAC ban checker"], ["/steam-profile-checker", "Steam profile checker"], ["/cs2-ban-tracker", "Ban change tracker"], ["/guides", "All guides"]].map(([h, l]) => <li key={h}><Link className="inline-flex min-h-9 items-center text-blue-2 hover:underline" href={h}>{l}</Link></li>)}
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "CS2 report bots explained", path: PATH }])} />
+      <JsonLd data={articleLd({ title: TITLE, description: DESC, path: PATH, published: "2026-12-06", modified: "2026-12-06" })} />
+      <JsonLd data={faqLd(FAQ)} />
+    </div>
+  );
+}

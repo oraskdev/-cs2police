@@ -1,0 +1,79 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+type Me = { user: null | { name: string; avatar: string | null; staff: boolean } };
+
+export function useMe(): Me | null {
+  const [me, setMe] = useState<Me | null>(null);
+  useEffect(() => {
+    let on = true;
+    fetch("/api/me", { credentials: "same-origin" }).then((r) => r.json()).then((j) => on && setMe(j)).catch(() => on && setMe({ user: null }));
+    return () => { on = false; };
+  }, []);
+  return me;
+}
+
+export function SteamSignIn({ className = "btn btn-ghost btn-sm", label = "Sign in with Steam" }: { className?: string; label?: string }) {
+  const path = usePathname();
+  return (
+    <a className={className} href={`/api/auth/steam/login?next=${encodeURIComponent(path || "/")}`} rel="nofollow">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".25" /><circle cx="15.500" cy="9" r="3" /><circle cx="8.500" cy="15" r="2.200" /><path d="m10.300 14 3.200-3.400 1.400 1.300-3.300 3.500z" /></svg>
+      {label}
+    </a>
+  );
+}
+
+/** Auth state is fetched client-side so public pages stay statically cacheable. */
+export function HeaderAuth() {
+  const me = useMe();
+  if (!me) return <span className="hidden h-9 w-[168px] sm:block" aria-hidden="true" />;
+  if (!me.user) return <span className="hidden sm:block"><SteamSignIn /></span>;
+  return (
+    <Link href="/dashboard" className="btn btn-ghost btn-sm hidden sm:inline-flex" rel="nofollow">
+      {me.user.avatar ? <img src={me.user.avatar} alt="" width={22} height={22} className="rounded" /> : null}
+      <span className="max-w-[120px] truncate">{me.user.name}</span>
+    </Link>
+  );
+}
+
+export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const me = useMe();
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  return (
+    <div className="lg:hidden">
+      <button ref={btn} type="button" className="btn btn-ghost btn-sm !min-h-11 !px-3" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
+        <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+      </button>
+      {open && (
+        <div id="mobile-nav" className="absolute inset-x-0 top-16 border-b border-line bg-ink-2 shadow-2xl">
+          <nav aria-label="Mobile" className="container-x py-3">
+            <ul className="grid gap-1">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-silver hover:bg-[rgba(66,141,255,.1)]">{n.label}</Link>
+                </li>
+              ))}
+              <li className="mt-2 border-t border-line pt-3">
+                {me?.user ? <Link href="/dashboard" rel="nofollow" className="btn btn-ghost w-full">Dashboard — {me.user.name}</Link> : <SteamSignIn className="btn btn-primary w-full" />}
+              </li>
+            </ul>
+          </nav>
+        </div>
+      )}
+    </div>
+  );
+}

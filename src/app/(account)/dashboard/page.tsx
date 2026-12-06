@@ -1,0 +1,297 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { pageUser } from "@/lib/guard";
+import { db } from "@/lib/db";
+import { STATUS_LABEL } from "@/lib/cases";
+import { DELETE_CONFIRM_PHRASE, listNotifications, listSavedConfigs, listSessions, pendingEmail, readPrefs } from "@/lib/account";
+import { flag, getSetting } from "@/lib/settings";
+import { Notice } from "@/components/ui";
+import BanTracker from "@/tools/steam/BanTracker";
+import { ApiButton, DeleteAccount, EmailForm, PrefsForm, SignOutButton } from "@/components/account/AccountClient";
+import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
+
+export const metadata = { title: "Your dashboard" };
+
+const TABS = [
+  ["profile", "Profile"],
+  ["cases", "Cases"],
+  ["watchlist", "Watchlist"],
+  ["notifications", "Notifications"],
+  ["payments", "Payments"],
+  ["saved", "Saved configs"],
+  ["settings", "Email & alerts"],
+  ["privacy", "Privacy & data"],
+] as const;
+type Tab = (typeof TABS)[number][0];
+
+const fmtD = (d: Date | string) => new Date(d).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+const fmtDT = (d: Date | string) => new Date(d).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
+
+function Section({ id, title, lead, action, children }: { id: string; title: string; lead?: ReactNode; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="panel min-w-0 p-4 sm:p-5" aria-labelledby={id}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0"><h2 id={id} className="text-xl font-bold">{title}</h2>{lead && <p className="mt-1 text-sm text-mute">{lead}</p>}</div>
+        {action}
+      </div>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function Empty({ children }: { children: ReactNode }) {
+  return <div className="rounded-xl border border-dashed border-line-2 p-5 text-center text-sm text-mute">{children}</div>;
+}
+
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ tab?: string; email?: string }> }) {
+  const sp = await searchParams;
+  const tab: Tab = TABS.some(([k]) => k === sp.tab) ? (sp.tab as Tab) : "profile";
+  const { user, session } = await pageUser(tab === "profile" ? "/dashboard" : `/dashboard?tab=${tab}`);
+  const unread = await db.notification.count({ where: { userId: user.id, readAt: null } });
+
+  return (
+    <div className="container-x pb-8 pt-6 md:pt-10">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          {user.avatarUrl ? <img src={user.avatarUrl} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl border border-line-2" /> : <span aria-hidden="true" className="display flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-line-2 bg-panel text-xl font-bold text-blue-2">{user.personaName.slice(0, 1).toUpperCase()}</span>}
+          <div className="min-w-0">
+            <p className="eyebrow">Your account</p>
+            <h1 className="truncate text-2xl font-bold md:text-3xl">{user.personaName}</h1>
+          </div>
+        </div>
+        <Link href="/report-cs2-player" className="btn btn-primary">Prepare a report</Link>
+      </header>
+
+      <nav aria-label="Dashboard sections" className="-mx-4 mt-6 overflow-x-auto px-4 md:mx-0 md:px-0">
+        <ul className="flex w-max gap-1.5 border-b border-line pb-px">
+          {TABS.map(([k, label]) => (
+            <li key={k}>
+              <Link href={k === "profile" ? "/dashboard" : `/dashboard?tab=${k}`} aria-current={tab === k ? "page" : undefined} className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-t-lg border-b-2 px-3 text-sm font-semibold ${tab === k ? "border-blue bg-[rgba(66,141,255,.1)] text-silver" : "border-transparent text-mute hover:text-silver"}`}>
+                {label}
+                {k === "notifications" && unread > 0 && <span className="badge badge-blue !px-1.5 !py-0">{unread}<span className="sr-only"> unread</span></span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mt-6 grid min-w-0 gap-6">
+        {tab === "profile" && <ProfileTab user={user} sessionId={session.id} />}
+        {tab === "cases" && <CasesTab userId={user.id} />}
+        {tab === "watchlist" && (
+          <Section id="wl-h" title="Watchlist" lead="Private monitoring of public Steam ban records. A change never shows which game it applies to, why it happened, or that a report caused it.">
+            <BanTracker />
+          </Section>
+        )}
+        {tab === "notifications" && <NotificationsTab userId={user.id} />}
+        {tab === "payments" && <PaymentsTab userId={user.id} />}
+        {tab === "saved" && <SavedTab userId={user.id} />}
+        {tab === "settings" && <SettingsTab user={user} emailParam={sp.email} />}
+        {tab === "privacy" && <PrivacyTab role={user.role} />}
+      </div>
+    </div>
+  );
+}
+
+type U = Awaited<ReturnType<typeof pageUser>>["user"];
+
+async function ProfileTab({ user, sessionId }: { user: U; sessionId: string }) {
+  const sessions = await listSessions(user.id, sessionId);
+  const others = sessions.filter((s) => !s.current).length;
+  return (
+    <>
+      <Section id="pf-h" title="Profile" lead="These are the public Steam details we received when you signed in. To change your name or avatar, change them on Steam and sign in again.">
+        <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0"><dt className="text-dim">Steam name</dt><dd className="break-words text-silver">{user.personaName}</dd></div>
+          <div className="min-w-0"><dt className="text-dim">SteamID64</dt><dd className="mono break-all text-silver">{user.steamId}</dd></div>
+          <div className="min-w-0"><dt className="text-dim">Member since</dt><dd className="text-silver">{fmtD(user.createdAt)}</dd></div>
+          <div className="min-w-0"><dt className="text-dim">Steam profile</dt><dd><a className="text-blue-2 underline underline-offset-2" href={`https://steamcommunity.com/profiles/${user.steamId}`} target="_blank" rel="noopener nofollow">Open on steamcommunity.com</a></dd></div>
+        </dl>
+        {(user.restrictReporting || user.restrictCheckout) && <div className="mt-4"><Notice tone="warn" title="Restrictions on this account">{[user.restrictReporting && "Report preparation is restricted.", user.restrictCheckout && "Checkout is restricted."].filter(Boolean).join(" ")} You can appeal through the <Link className="underline" href="/contact">contact form</Link> (category “Account appeal”).</Notice></div>}
+        <div className="mt-5 flex flex-wrap gap-2">
+          <SignOutButton />
+          {user.role !== "USER" && <Link href="/admin" className="btn btn-ghost" rel="nofollow">Admin control center</Link>}
+        </div>
+      </Section>
+
+      <Section id="ss-h" title="Signed-in sessions" lead="Every browser currently signed in to your account. We keep a shortened browser description and timestamps — never your IP address in readable form."
+        action={others > 0 ? <ApiButton url="/api/account/sessions" method="DELETE" label="Sign out everywhere else" confirm={`Sign out of ${others} other ${others === 1 ? "session" : "sessions"}? This browser stays signed in.`} confirmLabel="Sign out the others" /> : undefined}>
+        <ul className="grid gap-2">
+          {sessions.map((s) => (
+            <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3">
+              <div className="min-w-0 text-sm">
+                <p className="font-semibold text-silver">{s.browser}{s.current && <span className="badge badge-ok ml-2">This browser</span>}</p>
+                <p className="text-mute">Signed in {fmtDT(s.createdAt)} · last active {fmtDT(s.lastSeenAt)}</p>
+              </div>
+              {s.current
+                ? <span className="text-xs text-dim">Use “Sign out” above</span>
+                : <ApiButton url={`/api/account/sessions/${s.id}`} method="DELETE" label="Revoke" busyLabel="Revoking…" fail="Could not revoke that session." />}
+            </li>
+          ))}
+        </ul>
+        {others === 0 && <p className="hint">No other sessions are active.</p>}
+      </Section>
+    </>
+  );
+}
+
+async function CasesTab({ userId }: { userId: string }) {
+  const cases = await db.case.findMany({ where: { reporterId: userId, removedAt: null }, orderBy: { createdAt: "desc" }, take: 200 });
+  return (
+    <Section id="cs-h" title="Your cases" lead="Private to you. Nothing here has been sent to Valve — only you can submit a report, from your own Steam account." action={<Link href="/report-cs2-player" className="btn btn-ghost btn-sm">New case</Link>}>
+      {cases.length === 0 ? (
+        <Empty><p>You have not prepared any cases yet.</p><Link href="/report-cs2-player" className="btn btn-primary mt-3">Prepare your first report</Link></Empty>
+      ) : (
+        <ul className="grid gap-2">
+          {cases.map((c) => (
+            <li key={c.id}>
+              <Link href={`/cases/${c.publicId}`} className="panel-hover flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-line p-3">
+                <span className="min-w-0">
+                  <span className="mono block font-semibold text-silver">{c.publicId}{c.enhanced && <span className="badge badge-blue ml-2">Enhanced</span>}</span>
+                  <span className="block break-words text-sm text-mute">{c.targetName ?? "Unknown player"} · <span className="mono">{c.targetSteamId}</span></span>
+                </span>
+                <span className="min-w-0 text-sm sm:text-right">
+                  <span className={`badge !whitespace-normal ${c.status === "PREPARED" ? "badge-blue" : c.status === "USER_MARKED_SUBMITTED" ? "badge-ok" : ""}`}>{STATUS_LABEL[c.status]}</span>
+                  <span className="mt-1 block text-dim">Prepared {fmtD(c.createdAt)}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+async function NotificationsTab({ userId }: { userId: string }) {
+  const items = await listNotifications(userId, 100);
+  const unread = items.filter((n) => !n.read).length;
+  return (
+    <Section id="nt-h" title="Notifications" lead="Messages from CS2Police about your account, orders and watched accounts." action={unread > 0 ? <ApiButton url="/api/account/notifications" payload={{ all: true }} label="Mark all as read" /> : undefined}>
+      {items.length === 0 ? <Empty>No notifications yet.</Empty> : (
+        <ul className="grid gap-2">
+          {items.map((n) => (
+            <li key={n.id} className={`rounded-xl border p-3 ${n.read ? "border-line" : "border-line-2 bg-[rgba(66,141,255,.07)]"}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="min-w-0 break-words font-semibold text-silver">{!n.read && <span className="badge badge-blue mr-2">New</span>}{n.subject}</p>
+                {!n.read && <ApiButton url="/api/account/notifications" payload={{ ids: [n.id] }} label="Mark as read" />}
+              </div>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[#cdd8ea]">{n.body}</p>
+              <p className="mt-1 text-xs text-dim">{fmtDT(n.createdAt)}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+async function PaymentsTab({ userId }: { userId: string }) {
+  const orders = await db.order.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 100 });
+  return (
+    <Section id="py-h" title="Payment receipts and transaction history" lead="Every order on your account. A pending order is not a paid order: only “Paid” means the payment was confirmed on-chain and delivered.">
+      {orders.length === 0 ? <Empty>You have no orders. CS2Police’s tools are free; the only paid item is the optional one-time Enhanced Report for a case.</Empty> : (
+        <>
+          <div className="table-wrap">
+            <table className="table">
+              <caption className="sr-only">Your orders</caption>
+              <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Currency</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                {orders.map((o) => {
+                  const st = ORDER_STATUS[o.status];
+                  return (
+                    <tr key={o.id}>
+                      <td><Link className="mono whitespace-nowrap text-blue-2 underline underline-offset-2" href={`/checkout/${o.publicId}`}>{o.publicId}</Link></td>
+                      <td className="whitespace-nowrap">{fmtD(o.createdAt)}</td>
+                      <td className="min-w-[10rem]">{PRODUCT_LABEL[o.product] ?? o.product}</td>
+                      <td className="mono whitespace-nowrap">${(o.priceUsdCents / 100).toFixed(2)} USD</td>
+                      <td className="mono uppercase">{o.payCurrency ?? "—"}</td>
+                      <td className="min-w-[13rem]"><span className={`badge !whitespace-normal ${st.tone}`}>{st.label}</span></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="hint">Open an order for its full status and receipt details. Questions about a payment? <Link className="underline" href="/contact">Contact support</Link> with the order ID. See also <Link className="underline" href="/refund-policy">Payments &amp; refunds</Link>.</p>
+        </>
+      )}
+    </Section>
+  );
+}
+
+async function SavedTab({ userId }: { userId: string }) {
+  const configs = await listSavedConfigs(userId);
+  return (
+    <Section id="sv-h" title="Saved tools and configs" lead="Configurations you saved from a tool while signed in. Up to 50; delete any you no longer need.">
+      {configs.length === 0 ? <Empty><p>Nothing saved yet. Tools that support saving show a “Save to account” option when you are signed in.</p><Link href="/tools" className="btn btn-ghost mt-3">Browse tools</Link></Empty> : (
+        <ul className="grid gap-2">
+          {configs.map((c) => (
+            <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3">
+              <div className="min-w-0 text-sm">
+                <p className="break-words font-semibold text-silver">{c.name}</p>
+                <p className="text-mute"><span className="mono break-all">{c.tool}</span> · saved {fmtD(c.createdAt)}</p>
+              </div>
+              <div className="flex flex-wrap items-start gap-2">
+                <Link href={`/${c.tool}`} className="btn btn-ghost btn-sm">Open tool</Link>
+                <ApiButton url={`/api/saved-configs/${c.id}`} method="DELETE" label="Delete" confirm={`Delete “${c.name}”?`} confirmLabel="Delete" fail="Could not delete that configuration." />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+async function SettingsTab({ user, emailParam }: { user: U; emailParam?: string }) {
+  const [pending, emailOn] = await Promise.all([pendingEmail(user.id), flag("flag.email_notifications")]);
+  return (
+    <>
+      {emailParam === "verified" && <Notice tone="ok" title="Email address verified">Your email address is now verified on your account.</Notice>}
+      {emailParam === "invalid" && <Notice tone="danger" title="That verification link did not work">The link is invalid, already used or older than 24 hours. Request a new one below.</Notice>}
+      <Section id="np-h" title="Notification preferences" lead="Everything is off until you switch it on. We do not send marketing email.">
+        <PrefsForm initial={readPrefs(user.notifyPrefs)} emailVerified={!!user.emailVerifiedAt} />
+      </Section>
+      <Section id="em-h" title="Email address (optional)" lead="You never need an email address to use CS2Police. Add one only if you want notifications by email or replies to support requests.">
+        {!emailOn && <div className="mb-4"><Notice tone="warn">Email delivery is not enabled on the service yet, so verification links cannot be sent right now. You can try, and we will tell you plainly if nothing was sent.</Notice></div>}
+        <EmailForm email={user.email} verified={!!user.emailVerifiedAt} pending={pending} />
+      </Section>
+    </>
+  );
+}
+
+async function PrivacyTab({ role }: { role: U["role"] }) {
+  const [evidenceDays, archDays] = await Promise.all([getSetting("retention.evidence_days"), getSetting("retention.archived_case_days")]);
+  return (
+    <>
+      <Section id="an-h" title="Analytics">
+        <p className="text-sm leading-relaxed text-[#cdd8ea]">CS2Police measures page views without cookies and without storing your IP address: each visit is counted under a hashed visitor ID that changes every day. If your browser sends <strong className="text-silver">Do Not Track</strong> or <strong className="text-silver">Global Privacy Control</strong>, page views from it are not recorded at all — there is nothing to switch off here. Details are in the <Link className="text-blue-2 underline underline-offset-2" href="/privacy">privacy notice</Link>.</p>
+      </Section>
+      <Section id="ex-h" title="Export your data" lead="A JSON file with everything linked to your account: profile, cases with your own notes, watchlist, orders, entitlements, notifications, support tickets, saved configs and session history. Secrets such as session tokens are never included.">
+        <a className="btn btn-ghost" href="/api/account/export" download rel="nofollow">Download my data (JSON)</a>
+      </Section>
+      <Section id="rt-h" title="Retention">
+        <ul className="grid gap-1.5 text-sm text-[#cdd8ea]">
+          <li>• Case notes and organised evidence are stored encrypted and removed automatically {evidenceDays} days after they are added.</li>
+          <li>• Archived cases are deleted {archDays} days after archiving. You can delete any case yourself at any time from its page.</li>
+          <li>• Expired or revoked sessions are purged after 30 days.</li>
+        </ul>
+      </Section>
+      <Section id="dl-h" title="Delete your account" lead="Deletes your cases and notes, watchlist, saved configurations, notifications and sessions, and anonymises your account record. Order records are kept without your profile details because we must keep accounting records.">
+        {role === "OWNER" ? (
+          <Notice tone="warn" title="The owner account cannot delete itself">The service must always have an owner, so self-deletion is switched off for this account. Transfer ownership to another staff member first; after that, this account can be deleted here.</Notice>
+        ) : (
+          <>
+            <ul className="mb-4 grid gap-1.5 text-sm text-mute">
+              <li>• If you bought an Enhanced Report, access to it ends with the account.</li>
+              <li>• If the account carries a misuse restriction, we keep its SteamID so the restriction cannot be avoided by deleting and signing up again. Otherwise the SteamID is removed too.</li>
+              <li>• Open support tickets stay with our support team but are no longer linked to you.</li>
+            </ul>
+            <DeleteAccount phrase={DELETE_CONFIRM_PHRASE} />
+          </>
+        )}
+      </Section>
+    </>
+  );
+}

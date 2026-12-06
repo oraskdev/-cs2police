@@ -1,0 +1,43 @@
+"use client";
+import { useMemo, useState } from "react";
+import { ToolCard } from "./ToolCard";
+import type { ToolCategory } from "@/tools/types";
+
+type T = { slug: string; name: string; blurb: string; category: ToolCategory; keywords: string[] };
+
+/** Client-side search over the full, server-rendered list (all links exist in the HTML for crawlers). */
+export function ToolDirectory({ tools, categories }: { tools: T[]; categories: { id: ToolCategory; label: string }[] }) {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<ToolCategory | "all">("all");
+  const filtered = useMemo(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return tools.filter((t) => (cat === "all" || t.category === cat) && words.every((w) => `${t.name} ${t.blurb} ${t.keywords.join(" ")}`.toLowerCase().includes(w)));
+  }, [q, cat, tools]);
+  return (
+    <div className="mt-8">
+      <div className="panel flex flex-col gap-3 p-4 md:flex-row md:items-center">
+        <div className="flex-1">
+          <label htmlFor="tool-search" className="sr-only">Search tools</label>
+          <input id="tool-search" type="search" className="input" placeholder="Search tools — e.g. sensitivity, crosshair, VAC…" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+        </div>
+        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+          {[{ id: "all" as const, label: "All" }, ...categories].map((c) => (
+            <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(c.id)} className={`btn btn-sm ${cat === c.id ? "btn-primary" : "btn-ghost"}`}>{c.label}</button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-4 text-sm text-dim" aria-live="polite">{filtered.length} of {tools.length} tools</p>
+      {categories.filter((c) => cat === "all" || cat === c.id).map((c) => {
+        const list = filtered.filter((t) => t.category === c.id);
+        if (!list.length) return null;
+        return (
+          <section key={c.id} className="mt-8" aria-labelledby={`cat-${c.id}`}>
+            <h2 id={`cat-${c.id}`} className="text-xl font-bold">{c.label}</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((t) => <ToolCard key={t.slug} t={t} compact />)}</div>
+          </section>
+        );
+      })}
+      {filtered.length === 0 && <p className="mt-8 text-mute">No tools match that search. Try a broader term such as “sensitivity” or “steam”.</p>}
+    </div>
+  );
+}

@@ -1,0 +1,26 @@
+import type { Permission } from "@/lib/rbac";
+
+export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: string }[] = [
+  { href: "/admin", label: "Overview", perm: "admin.access", group: "Home" },
+  { href: "/admin/users", label: "Users", perm: "users.read", group: "People" },
+  { href: "/admin/users/metrics", label: "User metrics", perm: "users.read_aggregate", group: "People" },
+  { href: "/admin/staff", label: "Staff & roles", perm: "staff.manage", group: "People" },
+  { href: "/admin/support", label: "Support inbox", perm: "support.read", group: "People" },
+  { href: "/admin/cases", label: "Private cases", perm: "cases.read", group: "Safety" },
+  { href: "/admin/abuse", label: "Abuse reports", perm: "cases.read", group: "Safety" },
+  { href: "/admin/monitoring", label: "Ban monitoring", perm: "monitoring.read", group: "Safety" },
+  { href: "/admin/finance", label: "Finance", perm: "finance.read", group: "Commerce" },
+  { href: "/admin/finance/orders", label: "Orders", perm: "finance.read", group: "Commerce" },
+  { href: "/admin/finance/webhooks", label: "Webhooks", perm: "finance.read", group: "Commerce" },
+  { href: "/admin/analytics", label: "Analytics", perm: "analytics.read", group: "Growth" },
+  { href: "/admin/seo", label: "SEO & search", perm: "analytics.read", group: "Growth" },
+  { href: "/admin/growth", label: "Growth & channels", perm: "analytics.read", group: "Growth" },
+  { href: "/admin/content", label: "Content (CMS)", perm: "content.read", group: "Content" },
+  { href: "/admin/content/redirects", label: "Redirects", perm: "content.read", group: "Content" },
+  { href: "/admin/social", label: "Social queue", perm: "content.read", group: "Content" },
+  { href: "/admin/tools", label: "Tool registry", perm: "tools.manage", group: "Operations" },
+  { href: "/admin/jobs", label: "Jobs & workers", perm: "jobs.read", group: "Operations" },
+  { href: "/admin/system", label: "System health", perm: "system.read", group: "Operations" },
+  { href: "/admin/settings", label: "Settings & flags", perm: "settings.read", group: "Operations" },
+  { href: "/admin/audit", label: "Audit log", perm: "audit.read", group: "Operations" },
+];

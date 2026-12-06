@@ -1,0 +1,76 @@
+/** Central, typed access to environment configuration. Secrets never leave the server. */
+function opt(name: string): string | undefined {
+  const v = process.env[name];
+  return v && v.trim() !== "" ? v.trim() : undefined;
+}
+
+export const env = {
+  get origin(): string {
+    return (opt("PUBLIC_ORIGIN") ?? "http://localhost:3000").replace(/\/+$/, "");
+  },
+  get isProd(): boolean {
+    return process.env.NODE_ENV === "production";
+  },
+  get sessionSecret(): string {
+    const v = opt("SESSION_SECRET");
+    if (!v || v.length < 32) {
+      if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+        throw new Error("SESSION_SECRET must be set (32+ chars)");
+      }
+      return "dev-only-session-secret-not-for-production-use";
+    }
+    return v;
+  },
+  get encryptionKey(): string {
+    const v = opt("ENCRYPTION_KEY");
+    if (!v || v.length < 32) {
+      if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+        throw new Error("ENCRYPTION_KEY must be set (32+ chars)");
+      }
+      return "dev-only-encryption-key-not-for-production-use!";
+    }
+    return v;
+  },
+  get steamApiKey() { return opt("STEAM_API_KEY"); },
+  get ownerSteamId() { return opt("OWNER_STEAM_ID"); },
+  get nowpaymentsApiKey() { return opt("NOWPAYMENTS_API_KEY"); },
+  get nowpaymentsIpnSecret() { return opt("NOWPAYMENTS_IPN_SECRET"); },
+  get nowpaymentsSandbox() { return opt("NOWPAYMENTS_SANDBOX") === "1"; },
+  get anthropicApiKey() { return opt("ANTHROPIC_API_KEY"); },
+  get openaiApiKey() { return opt("OPENAI_API_KEY"); },
+  get resendApiKey() { return opt("RESEND_API_KEY"); },
+  get emailFrom() { return opt("EMAIL_FROM") ?? "CS2Police <notices@cs2police.com>"; },
+  get faceitApiKey() { return opt("FACEIT_API_KEY"); },
+  get discordAppId() { return opt("DISCORD_APP_ID"); },
+  get discordPublicKey() { return opt("DISCORD_PUBLIC_KEY"); },
+  get discordBotToken() { return opt("DISCORD_BOT_TOKEN"); },
+  get telegramBotToken() { return opt("TELEGRAM_BOT_TOKEN"); },
+  get googleVerification() { return opt("GOOGLE_SITE_VERIFICATION"); },
+  get bingVerification() { return opt("BING_SITE_VERIFICATION"); },
+  get indexNowKey() { return opt("INDEXNOW_KEY"); },
+  get workerInProcess() { return opt("WORKER_INPROCESS") === "1"; },
+  /** Synthetic login for automated tests. Hard-disabled in production. */
+  get allowTestLogin() { return opt("ALLOW_TEST_LOGIN") === "1" && opt("PUBLIC_ORIGIN")?.startsWith("http://localhost") === true; },
+  get commit() { return opt("RENDER_GIT_COMMIT") ?? opt("GIT_COMMIT") ?? "dev"; },
+};
+
+/** Masked integration status for admin screens: never returns secret values. */
+export function integrationStatus() {
+  const s = (v: string | undefined) => (v ? "configured" : "missing");
+  return {
+    STEAM_API_KEY: s(env.steamApiKey),
+    OWNER_STEAM_ID: s(env.ownerSteamId),
+    NOWPAYMENTS_API_KEY: s(env.nowpaymentsApiKey),
+    NOWPAYMENTS_IPN_SECRET: s(env.nowpaymentsIpnSecret),
+    ANTHROPIC_API_KEY: s(env.anthropicApiKey),
+    OPENAI_API_KEY: s(env.openaiApiKey),
+    RESEND_API_KEY: s(env.resendApiKey),
+    FACEIT_API_KEY: s(env.faceitApiKey),
+    DISCORD_BOT_TOKEN: s(env.discordBotToken),
+    DISCORD_PUBLIC_KEY: s(env.discordPublicKey),
+    TELEGRAM_BOT_TOKEN: s(env.telegramBotToken),
+    GOOGLE_SITE_VERIFICATION: s(env.googleVerification),
+    BING_SITE_VERIFICATION: s(env.bingVerification),
+    INDEXNOW_KEY: s(env.indexNowKey),
+  } as const;
+}

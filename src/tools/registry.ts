@@ -1,0 +1,35 @@
+import type { ToolMeta, ToolCategory } from "./types";
+import { steamTools } from "./groups/steam.meta";
+import { sensTools } from "./groups/sens.meta";
+import { configTools } from "./groups/config.meta";
+import { gameplayTools } from "./groups/gameplay.meta";
+import { practiceTools } from "./groups/practice.meta";
+import { dataTools } from "./groups/data.meta";
+
+/** Single source of truth for every tool page. Group files own their own metadata. */
+export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools];
+
+const bySlug = new Map(ALL_TOOLS.map((t) => [t.slug, t]));
+if (bySlug.size !== ALL_TOOLS.length) {
+  const seen = new Set<string>();
+  for (const t of ALL_TOOLS) { if (seen.has(t.slug)) throw new Error(`Duplicate tool slug: ${t.slug}`); seen.add(t.slug); }
+}
+
+export function getTool(slug: string): ToolMeta | undefined {
+  return bySlug.get(slug);
+}
+
+/** Live tools only: this is the number we report. Unavailable tools are never counted. */
+export const LIVE_TOOLS = ALL_TOOLS.filter((t) => t.status === "live");
+export const UNAVAILABLE_TOOLS = ALL_TOOLS.filter((t) => t.status !== "live");
+
+export function toolsByCategory(cat: ToolCategory): ToolMeta[] {
+  return LIVE_TOOLS.filter((t) => t.category === cat);
+}
+
+export function relatedTools(t: ToolMeta, n = 6): ToolMeta[] {
+  const out: ToolMeta[] = [];
+  for (const s of t.related) { const r = bySlug.get(s); if (r && r.status === "live" && r.slug !== t.slug) out.push(r); }
+  for (const r of LIVE_TOOLS) { if (out.length >= n) break; if (r.category === t.category && r.slug !== t.slug && !out.includes(r)) out.push(r); }
+  return out.slice(0, n);
+}
