@@ -192,11 +192,17 @@ const linkCls = "font-bold underline underline-offset-2 text-silver hover:text-b
 
 function LeetifyAttribution({ profileUrl }: { profileUrl?: string }) {
   return (
-    <p className="mt-3 text-xs leading-relaxed text-dim">
-      <a href="https://leetify.com/" target="_blank" rel="noopener nofollow" className={linkCls}>Data Provided by Leetify</a>
-      {profileUrl && <> · <a href={profileUrl} target="_blank" rel="noopener nofollow" className={linkCls}>View on Leetify</a></>}
-      . CS2Police is not affiliated with or endorsed by Leetify. Metrics are shown as Leetify reports them and never affect the Trust Score.
-    </p>
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* Official, unmodified "Data provided by Leetify" badge, as Leetify's API guidelines require. */}
+      <a href="https://leetify.com/" target="_blank" rel="noopener nofollow" className="shrink-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/leetify-badge-white.png" width={141} height={60} alt="Data provided by Leetify" loading="lazy" className="block h-[60px] w-[141px]" />
+      </a>
+      <p className="min-w-0 flex-1 text-xs leading-relaxed text-dim">
+        {profileUrl && <><a href={profileUrl} target="_blank" rel="noopener nofollow" className={linkCls}>View on Leetify</a>. </>}
+        CS2Police is not affiliated with or endorsed by Leetify. Metrics are shown as Leetify reports them and never affect the Trust Score.
+      </p>
+    </div>
   );
 }
 

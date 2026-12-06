@@ -15,7 +15,7 @@ export const SETTING_DEFAULTS = {
   "flag.inventory_lookup": true, // kill switch for the inventory tools, price refresh and leaderboard
   "flag.inventory_discovery": true, // pause switch for the inventory.discover crawl only
   "flag.faceit": false,
-  "flag.leetify": false, // kill switch for the optional Leetify match data on player lookups (public API, key optional)
+  "flag.leetify": true, // kill switch for the optional Leetify match data on player lookups (public API, key optional)
   "flag.discord": true, // kill switch only: the endpoint also needs DISCORD_PUBLIC_KEY, which is the real opt-in
   "flag.telegram": true, // kill switch only: the webhook also needs TELEGRAM_BOT_TOKEN
   "flag.signups": true,
