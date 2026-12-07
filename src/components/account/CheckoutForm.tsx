@@ -9,21 +9,18 @@ const NAMES: Record<string, string> = {
 
 export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string; priceUsd: string; currencies: { currency: string; available: boolean }[] }) {
   const router = useRouter();
-  const [currency, setCurrency] = useState<string>("");
   const [accept, setAccept] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<{ field: "currency" | "terms" | "form"; text: string } | null>(null);
-  const firstRadio = useRef<HTMLInputElement>(null);
+  const [err, setErr] = useState<{ field: "terms" | "form"; text: string } | null>(null);
   const terms = useRef<HTMLInputElement>(null);
   const alertRef = useRef<HTMLParagraphElement>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!currency) { setErr({ field: "currency", text: "Choose the currency you want to pay with." }); firstRadio.current?.focus(); return; }
     if (!accept) { setErr({ field: "terms", text: "Please confirm that you have read and accept the terms to continue." }); terms.current?.focus(); return; }
     setBusy(true); setErr(null);
     try {
-      const r = await fetch("/api/checkout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case: caseId, currency, acceptTerms: true }) });
+      const r = await fetch("/api/checkout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case: caseId, acceptTerms: true }) });
       const j = (await r.json().catch(() => ({}))) as { error?: string; invoiceUrl?: string; order?: string };
       if (!r.ok || !j.invoiceUrl || !j.order) throw new Error(j.error ?? "The invoice could not be created. You have not been charged.");
       // Only ever leave for the payment provider's own hosted invoice page.
@@ -37,23 +34,18 @@ export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string;
     }
   }
 
-  const firstOk = currencies.findIndex((c) => c.available);
+  const available = currencies.filter((c) => c.available);
   return (
     <form onSubmit={submit} noValidate>
-      <fieldset aria-describedby={err?.field === "currency" ? "co-err" : undefined}>
-        <legend className="label">Pay with</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {currencies.map((c, i) => (
-            <label key={c.currency} htmlFor={`cur-${c.currency}`} className={`flex min-h-11 items-start gap-3 rounded-xl border p-3 ${!c.available ? "cursor-not-allowed border-line opacity-60" : currency === c.currency ? "cursor-pointer border-blue bg-[rgba(66,141,255,.1)]" : "cursor-pointer border-line hover:border-line-2"}`}>
-              <input ref={i === firstOk ? firstRadio : undefined} id={`cur-${c.currency}`} type="radio" name="currency" className="mt-0.5 shrink-0" value={c.currency} disabled={!c.available || busy} checked={currency === c.currency} onChange={() => { setCurrency(c.currency); setErr(null); }} aria-describedby={!c.available ? `cur-${c.currency}-n` : undefined} />
-              <span className="min-w-0">
-                <span className="block break-words text-sm font-semibold text-silver">{NAMES[c.currency] ?? c.currency.toUpperCase()}</span>
-                {!c.available && <span id={`cur-${c.currency}-n`} className="block text-xs text-mute">Unavailable — below this currency’s network minimum right now</span>}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="rounded-xl border border-line p-4">
+        <p className="label">Pay with</p>
+        <p className="mt-1 text-sm text-[#cdd8ea]">On the next page, choose the coin you want. Checkout is not locked to Bitcoin.</p>
+        {available.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {available.map((c) => <li key={c.currency} className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-silver">{NAMES[c.currency] ?? c.currency.toUpperCase()}</li>)}
+          </ul>
+        )}
+      </div>
 
       <label htmlFor="co-terms" className="mt-5 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
         <input ref={terms} id="co-terms" type="checkbox" className="mt-0.5 shrink-0" checked={accept} disabled={busy} required aria-required="true" aria-invalid={err?.field === "terms"} aria-describedby={err?.field === "terms" ? "co-err" : undefined} onChange={(e) => { setAccept(e.target.checked); setErr(null); }} />
@@ -63,7 +55,7 @@ export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string;
       <p id="co-err" ref={alertRef} tabIndex={-1} className="mt-3 min-h-5 text-sm outline-none">{err && <span role="alert" className="text-danger">{err.text}</span>}</p>
 
       <button type="submit" className="btn btn-primary mt-1 w-full sm:w-auto" disabled={busy}>{busy ? "Creating your invoice…" : `Continue to payment — $${priceUsd} USD`}</button>
-      <p className="hint">You will be taken to a hosted invoice page at NOWPayments to complete the payment. Nothing is charged on this page.</p>
+      <p className="hint">You will choose the coin on the NOWPayments page. Nothing is charged on this page.</p>
     </form>
   );
 }
