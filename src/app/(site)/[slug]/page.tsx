@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (tool.module === "faceit" && !(await faceitEnabled())) return { title: "Page not found", robots: { index: false, follow: false } };
   // Tools switched off in the admin are noindex as well as out of the sitemap.
   const disabled = !!(await getSetting("tools.overrides").catch(() => ({} as Record<string, { disabled?: boolean }>)))[tool.slug]?.disabled;
+  // The live report page is /report-now. Keep this tool working, but don't let it compete in search.
+  if (tool.slug === "report-cs2-player") return pageMeta({ title: "Report a CS2 player", description: tool.description, path: "/report-now", noindex: true });
   return pageMeta({ title: tool.title, description: tool.description, path: `/${tool.slug}`, noindex: (tool.status !== "live" && !tool.module) || disabled });
 }
 

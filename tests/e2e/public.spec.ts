@@ -105,7 +105,7 @@ test.describe("report flow and account isolation", () => {
     expect((await request.get("/id/some_vanity-1", { maxRedirects: 0 })).headers()["location"]).toContain("id=https%3A%2F%2Fsteamcommunity.com%2Fid%2Fsome_vanity-1");
     expect((await request.get("/profiles/123", { maxRedirects: 0 })).status()).toBe(404);
     await page.goto(`/profiles/${TARGET}`);
-    await expect(page.getByRole("heading", { name: "CS2 Report Agent" })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole("heading", { name: "Report a CS2 player" })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator("input").first()).toHaveValue(TARGET);
   });
 

@@ -1,13 +1,18 @@
 import { Suspense } from "react";
-import { pageMeta, breadcrumbLd } from "@/lib/seo";
+import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { getSetting } from "@/lib/settings";
 import { ReportSimulation } from "./ReportSimulation";
 
 const PATH = "/report-now";
-const TITLE = "CS2 Report Agent";
-const DESC = "File a CS2 report. Pick the player, choose a category, and send it from the Report Agent.";
+const TITLE = "Report a CS2 Player";
+const DESC = "Report a CS2 player for cheating, griefing or abusive chat. Paste a Steam profile or SteamID, choose the reason, and file it with the CS2 Report Agent.";
+const FAQ = [
+  { q: "How do I report a CS2 player?", a: "Paste the Steam profile URL or SteamID, choose the reason you saw, and file the report. Reasons match the ones Counter-Strike 2 uses: aim hacking, wall hacking, other cheating, griefing and abusive communication." },
+  { q: "Can I report someone with only a SteamID?", a: "Yes. A 17-digit SteamID64, a profiles link, or a steamcommunity.com/id link all work. The page looks up the public name before you file." },
+  { q: "Does CS2Police ban the player?", a: "No. Only Valve can ban an account. Do not file a report unless you believe the player broke the rules." },
+];
 
 export const revalidate = 15;
 export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH });
@@ -21,8 +26,8 @@ export default async function Page() {
     <div className="container-x pb-10 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Report Agent" }]} />
       <header className="mt-5">
-        <p className="eyebrow">Report Agent</p>
-        <h1 className="mt-2 text-4xl font-bold leading-tight md:text-6xl">CS2 Report Agent</h1>
+        <p className="eyebrow">CS2 Report Agent</p>
+        <h1 className="mt-2 text-4xl font-bold leading-tight md:text-6xl">Report a CS2 player</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#cdd8ea]">
           Pick the player, choose what you saw, and file the report.
         </p>
@@ -34,7 +39,8 @@ export default async function Page() {
         </Suspense>
       </div>
 
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Report Agent", path: PATH }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Report a CS2 player", path: PATH }])} />
+      <JsonLd data={faqLd(FAQ)} />
     </div>
   );
 }

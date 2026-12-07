@@ -19,7 +19,7 @@ export const metadata = pageMeta({
   title: `${SITE_NAME}: Report CS2 Cheaters the Right Way, Free Tools`,
   absoluteTitle: true,
   ogTitle: "Report CS2 cheaters the right way",
-  description: "Check a Steam profile, see VAC and game bans, and prepare a clear CS2 cheater report you submit yourself. Plus 50+ free CS2 tools. Independent, no fake promises.",
+  description: "Report a CS2 cheater, check a Steam profile for VAC and game bans, and use free CS2 tools. Paste a SteamID and file the report on CS2Police.",
   path: "/",
 });
 
@@ -48,14 +48,20 @@ export default async function Home() {
         <div className="scanline" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.25fr_.75fr]">
           <div>
-            <p className="eyebrow rise">Independent CS2 community toolkit</p>
+            <p className="eyebrow rise">Play fair. Fight cheaters.</p>
             <h1 className="rise rise-2 mt-3 text-[2.5rem] font-bold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
-              Play fair.<br /><span className="text-blue">Fight cheaters.</span>
+              Report a<br /><span className="text-blue">CS2 cheater.</span>
             </h1>
             <p className="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-[#cdd8ea]">
-              Paste a Steam profile. We verify the account with public Steam data, help you build a clear report, and show you exactly where to submit it yourself.
+              Paste a Steam profile or SteamID. Check VAC and game bans, then file the report.
             </p>
             <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
+            <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Popular searches">
+              <Link className="text-blue-2 underline underline-offset-4" href="/report-now">Report a CS2 player</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/vac-ban-checker">CS2 VAC ban checker</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/steam-profile-checker">Steam profile checker</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/guides/how-to-report-a-cheater-in-cs2">How to report a cheater in CS2</Link>
+            </nav>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute">
               {["No automated reporting", "No ban promises", "No Steam password — ever", "Private case files"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-blue" />{t}</li>

@@ -16,7 +16,7 @@ export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "comma
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 const STATIC_PAGES: [string, string][] = [
-  ["/", LAUNCH], ["/tools", LAUNCH], ["/cs2-report-bot", LAUNCH], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
+  ["/", LAUNCH], ["/report-now", "2026-12-07"], ["/tools", LAUNCH], ["/cs2-report-bot", LAUNCH], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
   ["/about", LAUNCH], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
   ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
 ];
@@ -32,7 +32,7 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
       ];
     case "tools": {
       const overrides = await getSetting("tools.overrides");
-      return [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
+      return [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => t.slug !== "report-cs2-player" && !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
     }
     case "guides":
       return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated }));
