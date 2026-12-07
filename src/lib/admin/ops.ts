@@ -25,7 +25,7 @@ export const SETTING_GROUPS = [
 ] as const;
 export type SettingGroupId = (typeof SETTING_GROUPS)[number]["id"];
 
-type Editor = "boolean" | "int" | "text" | "list" | "json";
+type Editor = "boolean" | "int" | "text" | "textarea" | "list" | "json";
 type Meta = { group: SettingGroupId; label: string; help: string; editor: Editor; schema: z.ZodType; unit?: string; min?: number; max?: number; managedAt?: string; secretish?: boolean };
 
 const int = (min: number, max: number) => z.number({ error: "must be a number" }).int("must be a whole number").min(min, `must be at least ${min}`).max(max, `must be at most ${max}`);
@@ -82,6 +82,8 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "brand.tagline": { group: "brand", label: "Tagline", help: "Short brand line (max 80 characters).", editor: "text", schema: z.string().trim().min(1, "cannot be empty").max(80) },
   "brand.contact_email": { group: "brand", label: "Public contact email", help: "Shown on contact and legal pages.", editor: "text", schema: email },
   "nav.announcement": { group: "brand", label: "Announcement bar text", help: "Plain text, max 200 characters. Empty hides the bar.", editor: "text", schema: z.string().trim().max(200).refine((v) => !/[<>]/.test(v), "plain text only") },
+  "copy.report_disclaimer_title": { group: "brand", label: "Report disclaimer title", help: "Heading of the red box under the CS2 Report Agent. Shows on the report page within about 15 seconds.", editor: "text", schema: z.string().trim().min(3, "too short").max(120) },
+  "copy.report_disclaimer_body": { group: "brand", label: "Report disclaimer text", help: "The wording of the red disclaimer under the CS2 Report Agent. Line breaks are kept.", editor: "textarea", schema: z.string().trim().min(10, "too short").max(4000) },
   "tools.overrides": { group: "managed", label: "Tool overrides", help: "Per-tool disable switch, maintenance notice and featured order.", editor: "json", managedAt: "/admin/tools", schema: z.record(z.string().regex(/^[a-z0-9-]{2,80}$/), z.object({ disabled: z.boolean().optional(), notice: z.string().max(300).optional(), featuredOrder: z.number().int().min(1).max(999).optional() }).strict()) },
   "alerts.webhook_url": { group: "alerts", label: "Alert webhook URL", help: `https only, on ${ALERT_WEBHOOK_HOSTS.join(" or ")}. Empty disables webhook alerts. The stored URL is shown masked.`, editor: "text", schema: webhook, secretish: true },
   "alerts.email": { group: "alerts", label: "Alert email", help: "Empty disables email alerts. Requires a configured email provider.", editor: "text", schema: z.union([z.literal(""), email]) },
