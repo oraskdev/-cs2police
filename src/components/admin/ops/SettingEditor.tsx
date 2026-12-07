@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAdminApi } from "../adminFetch";
 
 export type SettingRow = {
-  key: string; label: string; help: string; editor: "boolean" | "int" | "text" | "list" | "json";
+  key: string; label: string; help: string; editor: "boolean" | "int" | "text" | "textarea" | "list" | "json";
   unit?: string; min?: number; max?: number; secretish: boolean; isSet?: boolean;
   value: unknown; default: unknown; overridden: boolean; updatedAt: string | null;
 };
@@ -41,7 +41,7 @@ export function SettingEditor({ s, canWrite }: { s: SettingRow; canWrite: boolea
   }
 
   return (
-    <div className="grid gap-3 border-b border-line py-4 last:border-b-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+    <div className={`grid gap-3 border-b border-line py-4 last:border-b-0 ${s.editor === "textarea" ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]"}`}>
       {dialog}
       <div className="min-w-0">
         <label htmlFor={id} className="font-semibold">{s.label}</label>
@@ -56,6 +56,8 @@ export function SettingEditor({ s, canWrite }: { s: SettingRow; canWrite: boolea
           <div className="flex items-center gap-2"><input id={id} className="input mono" type="number" inputMode="numeric" step={1} min={s.min} max={s.max} value={val} readOnly={ro} disabled={busy} aria-describedby={`${id}-h`} onChange={(e) => { setVal(e.target.value); setMsg(null); }} />{s.unit && <span className="shrink-0 text-xs text-dim">{s.unit}</span>}</div>
         ) : s.editor === "list" ? (
           <textarea id={id} className="textarea mono text-sm" rows={Math.min(8, Math.max(3, val.split("\n").length))} value={val} readOnly={ro} disabled={busy} spellCheck={false} onChange={(e) => { setVal(e.target.value); setMsg(null); }} />
+        ) : s.editor === "textarea" ? (
+          <textarea id={id} className="textarea min-h-48 w-full text-sm" rows={10} value={val} readOnly={ro} disabled={busy} onChange={(e) => { setVal(e.target.value); setMsg(null); }} />
         ) : (
           <input id={id} className="input" type="text" value={val} readOnly={ro} disabled={busy} autoComplete="off" spellCheck={false} placeholder={s.secretish ? (s.isSet ? `Set (${String(s.value)}) — enter a new URL to replace` : "Not set") : undefined} onChange={(e) => { setVal(e.target.value); setMsg(null); }} />
         )}
