@@ -18,10 +18,8 @@ export async function POST(req: Request) {
   const description = `CS2Police Report Simulation Donation ($2.99) — ${reason}${profile ? ` · ${profile}` : ""}`.slice(0, 200);
 
   try {
-    // Use a widely supported stablecoin; the hosted invoice still lets the user switch.
     const inv = await createInvoice({
       priceUsd: 2.99,
-      payCurrency: "usdtbsc",
       orderId,
       description,
     });
