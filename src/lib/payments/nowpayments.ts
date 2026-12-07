@@ -35,14 +35,16 @@ export async function minAmount(currency: string): Promise<MinAmount | null> {
 
 export type Invoice = { id: string; invoiceUrl: string };
 
-export async function createInvoice(p: { priceUsd: number; payCurrency: string; orderId: string; description: string }): Promise<Invoice> {
+export async function createInvoice(p: { priceUsd: number; orderId: string; description: string }): Promise<Invoice> {
   const r = await providerFetch("nowpayments", `${base()}/invoice`, {
     method: "POST",
     headers: headers(),
     body: JSON.stringify({
       price_amount: p.priceUsd,
       price_currency: "usd",
-      pay_currency: p.payCurrency,
+      // Omitted on purpose. Sending pay_currency opens the invoice already locked
+      // to that coin (Bitcoin, when it is first in the list). Leaving it out shows
+      // the coins enabled on the NOWPayments account so the customer can choose.
       order_id: p.orderId,
       order_description: p.description,
       ipn_callback_url: `${env.origin}/api/payments/nowpayments/ipn`,
