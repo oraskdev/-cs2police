@@ -8,7 +8,7 @@ export const revalidate = 300;
 export const metadata = pageMeta({ title: "CS2 News & Patch Notes Explained in Plain English", description: "Counter-Strike 2 updates summarised from Valve’s official posts: what changed and what it means for players, always linked to the original source.", path: "/news" });
 
 export default async function NewsIndex() {
-  const items = await publishedNews(60);
+  const items = await publishedNews(200);
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "News" }]} />
