@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { Crumbs, Notice } from "@/components/ui";
 import { OrderRefresh } from "@/components/account/OrderRefresh";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
+import { MassReportRun } from "@/components/MassReportRun";
 
 export const metadata = { title: "Order status" };
 
@@ -35,6 +36,12 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
         <p className="eyebrow">Order</p>
         <h1 className="mono mt-1 break-all text-3xl font-bold md:text-4xl">{o.publicId}</h1>
       </header>
+
+      {paid && c && (
+        <div className="mt-6">
+          <MassReportRun steamId={c.targetSteamId} reason={c.reason} />
+        </div>
+      )}
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-6">
@@ -89,7 +96,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
             <h2 className="display text-base font-semibold">Need help with this order?</h2>
             <p className="mt-2 text-sm leading-relaxed text-mute">Contact support and quote <span className="mono text-silver">{o.publicId}</span>. For a refund request choose the category “Refund”.</p>
             <Link href={supportHref} className="btn btn-ghost mt-3 w-full">Contact support</Link>
-            <p className="mt-3 text-sm"><Link className="text-blue-2 underline underline-offset-2" href="/refund-policy">Payments &amp; refunds policy</Link></p>
+            <p className="mt-3 text-sm"><Link className="text-blue-2 underline underline-offset-2" href="/refund-policy">Payments & refunds policy</Link></p>
           </div>
           <Notice>Confirmation times depend on the network. If a payment you sent is not shown here after a few hours, contact support with the order ID and the transaction ID from your wallet.</Notice>
           <Notice tone="warn">An Enhanced Report does not increase the chance of a ban. Valve alone decides the outcome of any report.</Notice>
