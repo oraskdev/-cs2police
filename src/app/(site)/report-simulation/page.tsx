@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,7 +23,9 @@ export default function Page() {
       </header>
 
       <div className="mt-8 max-w-2xl">
-        <ReportSimulation />
+        <Suspense fallback={<p className="text-mute">Loading report…</p>}>
+          <ReportSimulation />
+        </Suspense>
       </div>
 
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Report Agent", path: PATH }])} />
