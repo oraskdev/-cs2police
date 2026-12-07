@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getSetting } from "@/lib/settings";
 import { ReportSimulation } from "./ReportSimulation";
 
-const PATH = "/report-simulation";
+const PATH = "/report-now";
 const TITLE = "CS2 Report Agent";
 const DESC = "File a CS2 report. Pick the player, choose a category, and send it from the Report Agent.";
 

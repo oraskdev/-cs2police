@@ -65,7 +65,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <h1 className="truncate text-2xl font-bold md:text-3xl">{user.personaName}</h1>
           </div>
         </div>
-        <Link href="/report-simulation" className="btn btn-primary">Prepare a report</Link>
+        <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
       </header>
 
       <nav aria-label="Dashboard sections" className="-mx-4 mt-6 overflow-x-auto px-4 md:mx-0 md:px-0">
@@ -146,9 +146,9 @@ async function ProfileTab({ user, sessionId }: { user: U; sessionId: string }) {
 async function CasesTab({ userId }: { userId: string }) {
   const cases = await db.case.findMany({ where: { reporterId: userId, removedAt: null }, orderBy: { createdAt: "desc" }, take: 200 });
   return (
-    <Section id="cs-h" title="Your cases" lead="Private to you. Nothing here has been sent to Valve — only you can submit a report, from your own Steam account." action={<Link href="/report-simulation" className="btn btn-ghost btn-sm">New case</Link>}>
+    <Section id="cs-h" title="Your cases" lead="Private to you. Nothing here has been sent to Valve — only you can submit a report, from your own Steam account." action={<Link href="/report-now" className="btn btn-ghost btn-sm">New case</Link>}>
       {cases.length === 0 ? (
-        <Empty><p>You have not prepared any cases yet.</p><Link href="/report-simulation" className="btn btn-primary mt-3">Prepare your first report</Link></Empty>
+        <Empty><p>You have not prepared any cases yet.</p><Link href="/report-now" className="btn btn-primary mt-3">Prepare your first report</Link></Empty>
       ) : (
         <ul className="grid gap-2">
           {cases.map((c) => (

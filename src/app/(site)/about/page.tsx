@@ -18,7 +18,7 @@ export default function Page() {
       aside={<Notice title="Our position" tone="info">No automated reporting. No report-account networks. No ban guarantees. No public accusations.</Notice>}>
       <article className="prose-cs">
         <h2 className="!mt-0">Who we are</h2>
-        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started from a simple frustration: searching for a way to report a cheater mostly turns up “report bot” services that break Steam’s rules and promise results nobody can verify. We wanted the opposite — a place that helps you file <Link href="/report-simulation">one accurate report yourself</Link>, tells you the truth about its limits, and gives you useful tools on the way.</p>
+        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started from a simple frustration: searching for a way to report a cheater mostly turns up “report bot” services that break Steam’s rules and promise results nobody can verify. We wanted the opposite — a place that helps you file <Link href="/report-now">one accurate report yourself</Link>, tells you the truth about its limits, and gives you useful tools on the way.</p>
         <p><strong>We are not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency.</strong> The name is a figure of speech about fair play. We hold no official status, we cannot ban anyone, and we do not know what Valve does with a report. Counter-Strike and Steam are trademarks of Valve Corporation.</p>
 
         <h2>What we will not do</h2>

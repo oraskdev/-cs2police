@@ -25,7 +25,7 @@ export async function GET() {
     "- Tools state their formulas and sources and the date last reviewed. Unavailable data is shown as unavailable, never estimated.",
     "",
     "## Core pages",
-    `- [Report a CS2 player](${o}/report-simulation): prepare an accurate report and submit it yourself in Steam or in-game`,
+    `- [Report a CS2 player](${o}/report-now): prepare an accurate report and submit it yourself in Steam or in-game`,
     `- [Report shortcut](${o}/rp): open the report flow for any Steam profile straight from its URL`,
     `- [Inventory leaderboard](${o}/inventory-leaderboard): most valuable public CS2 inventories by country and region, valued from public market prices; owners can remove themselves`,
     `- [Widgets](${o}/widgets): free embeddable versions of the tools for other websites`,

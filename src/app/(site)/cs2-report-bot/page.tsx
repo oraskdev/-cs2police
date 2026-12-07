@@ -55,7 +55,7 @@ export default function Page() {
           <ol>
             <li><strong>Report in-game, once, with the right category.</strong> Open the scoreboard, select the player and choose Report. The report is attached to the match.</li>
             <li><strong>Be specific if you add detail.</strong> From the player’s Steam profile you can add a written description. Mention the map, date and the rounds worth reviewing.</li>
-            <li><strong>Keep your own notes.</strong> Our <Link href="/report-simulation">report assistant</Link> verifies the profile and stores a private case with the details, and the <Link href="/cs2-demo-bookmarks">demo bookmark tool</Link> keeps round and tick references together.</li>
+            <li><strong>Keep your own notes.</strong> Our <Link href="/report-now">report assistant</Link> verifies the profile and stores a private case with the details, and the <Link href="/cs2-demo-bookmarks">demo bookmark tool</Link> keeps round and tick references together.</li>
             <li><strong>Let it go.</strong> You will not be told the result. If you want to know whether the public ban record changes, the <Link href="/cs2-ban-tracker">ban change tracker</Link> can watch privately — remembering that a later ban does not prove your report caused it.</li>
           </ol>
 
@@ -77,7 +77,7 @@ export default function Page() {
           <div className="panel p-5">
             <h2 className="display text-base font-semibold">Related</h2>
             <ul className="mt-2 space-y-1 text-sm">
-              {[["/report-simulation", "Report a CS2 player"], ["/vac-ban-checker", "VAC ban checker"], ["/steam-profile-checker", "Steam profile checker"], ["/cs2-ban-tracker", "Ban change tracker"], ["/guides", "All guides"]].map(([h, l]) => <li key={h}><Link className="inline-flex min-h-9 items-center text-blue-2 hover:underline" href={h}>{l}</Link></li>)}
+              {[["/report-now", "Report a CS2 player"], ["/vac-ban-checker", "VAC ban checker"], ["/steam-profile-checker", "Steam profile checker"], ["/cs2-ban-tracker", "Ban change tracker"], ["/guides", "All guides"]].map(([h, l]) => <li key={h}><Link className="inline-flex min-h-9 items-center text-blue-2 hover:underline" href={h}>{l}</Link></li>)}
             </ul>
           </div>
         </aside>

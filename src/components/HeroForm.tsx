@@ -34,7 +34,7 @@ export function HeroForm() {
       // ignore
     }
     setLoading(false);
-    setTimeout(() => go("/report-simulation"), 600);
+    setTimeout(() => go("/report-now"), 600);
   }
 
   return (

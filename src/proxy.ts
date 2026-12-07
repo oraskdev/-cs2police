@@ -45,7 +45,7 @@ export async function proxy(req: NextRequest) {
   const steamPath = /^\/(?:profiles\/(\d{17})|id\/([A-Za-z0-9_-]{2,64}))\/?$/.exec(path);
   if (steamPath) {
     const target = steamPath[1] ?? `https://steamcommunity.com/id/${steamPath[2]}`;
-    const res = NextResponse.redirect(`${canonical || url.origin}/report-simulation?id=${encodeURIComponent(target)}`, 302);
+    const res = NextResponse.redirect(`${canonical || url.origin}/report-now?id=${encodeURIComponent(target)}`, 302);
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
     return res;
   }
@@ -68,6 +68,7 @@ export async function proxy(req: NextRequest) {
     if (/[A-Z]/.test(clean) && !PRIVATE.test(clean)) clean = clean.toLowerCase();
     if (clean.length > 1 && clean.endsWith("/")) clean = clean.replace(/\/+$/, "");
     const base = canonical || url.origin;
+    if (clean === "/report-simulation") return NextResponse.redirect(`${base}/report-now${url.search}`, 301);
     const map = await redirects(`http://127.0.0.1:${process.env.PORT ?? 3000}`);
     // Maintenance mode (owner switch): public pages answer 503 with Retry-After; sign-in and admin stay reachable.
     if (map["/__maintenance"] && !/^\/(admin|signin)(\/|$)/.test(clean)) {

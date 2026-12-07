@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="mt-6 flex flex-wrap gap-2">
           <Link href="/" className="btn btn-primary">Home</Link>
           <Link href="/tools" className="btn btn-ghost">All tools</Link>
-          <Link href="/report-simulation" className="btn btn-ghost">Report a player</Link>
+          <Link href="/report-now" className="btn btn-ghost">Report a player</Link>
           <Link href="/guides" className="btn btn-ghost">Guides</Link>
         </div>
         <NotFoundBeacon />

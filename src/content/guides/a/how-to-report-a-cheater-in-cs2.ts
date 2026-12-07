@@ -48,7 +48,7 @@ export const guide: Guide = {
     "4. Select **They are cheating in a game**, then **Submit this account for review**.",
     "5. Name the game, describe what happened, and submit.",
     "",
-    "Keep the description short and factual: map, date and approximate time, your match outcome, and the rounds worth reviewing. \"Round 7, 11 and 14, tracks through smoke on B\" is useful. \"Obvious cheater, ban him\" is not. The [report assistant](/report-simulation) helps you check that you have the right profile and keeps a private note of those details, and the [demo bookmark tool](/cs2-demo-bookmarks) keeps round and tick references together. Neither submits anything for you. You send the report yourself.",
+    "Keep the description short and factual: map, date and approximate time, your match outcome, and the rounds worth reviewing. \"Round 7, 11 and 14, tracks through smoke on B\" is useful. \"Obvious cheater, ban him\" is not. The [report assistant](/report-now) helps you check that you have the right profile and keeps a private note of those details, and the [demo bookmark tool](/cs2-demo-bookmarks) keeps round and tick references together. Neither submits anything for you. You send the report yourself.",
     "",
     "## What happens after you report",
     "",

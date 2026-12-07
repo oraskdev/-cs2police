@@ -4,7 +4,7 @@ import { isFestive } from "@/lib/season";
 import { HeaderAuth, MobileMenu } from "./HeaderClient";
 
 export const NAV = [
-  { href: "/report-simulation", label: "Report" },
+  { href: "/report-now", label: "Report" },
   { href: "/steam-profile-checker", label: "Player Check" },
   { href: "/vac-ban-checker", label: "VAC Checker" },
   { href: "/tools", label: "Tools" },

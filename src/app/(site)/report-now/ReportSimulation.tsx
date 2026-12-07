@@ -106,7 +106,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
       body: JSON.stringify({ targetSteamId: idn.steamId, reason: api }),
     });
     if (created.status === 401) {
-      const next = `/report-simulation?id=${encodeURIComponent(idn.steamId)}&mass=1&reason=${encodeURIComponent(reason)}`;
+      const next = `/report-now?id=${encodeURIComponent(idn.steamId)}&mass=1&reason=${encodeURIComponent(reason)}`;
       window.location.href = `/api/auth/steam/login?next=${encodeURIComponent(next)}`;
       return;
     }

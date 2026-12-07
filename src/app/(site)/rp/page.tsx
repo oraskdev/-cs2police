@@ -64,14 +64,14 @@ export default function ShortcutPage() {
       </div>
 
       <div className="mt-6 max-w-3xl">
-        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-simulation">report page</Link>. We copy a clear report and open the player’s official Steam profile; you submit it there from your own account. We never submit reports for you and cannot promise any outcome.</Notice>
+        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>. We copy a clear report and open the player’s official Steam profile; you submit it there from your own account. We never submit reports for you and cannot promise any outcome.</Notice>
       </div>
 
       <section className="mt-10 max-w-3xl" aria-labelledby="sc-also">
         <h2 id="sc-also" className="text-2xl font-bold">Also works</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-[#cdd8ea] marker:text-blue-2">
           {s.prefix && <li>Replace <span className="mono">steamcommunity.com</span> with <span className="mono">{s.main}</span> in the link: same result.</li>}
-          <li>Paste the link into the box on the <Link className="text-blue-2 underline underline-offset-2" href="/">homepage</Link> or the <Link className="text-blue-2 underline underline-offset-2" href="/report-simulation">report page</Link>.</li>
+          <li>Paste the link into the box on the <Link className="text-blue-2 underline underline-offset-2" href="/">homepage</Link> or the <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>.</li>
           <li>Only want the facts first? Use the <Link className="text-blue-2 underline underline-offset-2" href="/steam-profile-checker">Steam profile checker</Link> or the <Link className="text-blue-2 underline underline-offset-2" href="/vac-ban-checker">VAC ban checker</Link>.</li>
         </ul>
       </section>

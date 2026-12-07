@@ -18,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/brand/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Report a player", url: "/report-simulation" },
+      { name: "Report a player", url: "/report-now" },
       { name: "VAC ban checker", url: "/vac-ban-checker" },
       { name: "All tools", url: "/tools" },
     ],
