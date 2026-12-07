@@ -7,7 +7,7 @@ import { db } from "./db";
 export const SETTING_DEFAULTS = {
   // Kill switches / feature flags
   "flag.reporting": true,
-  "flag.premium_checkout": false, // stays off until owner approves live payments + legal review
+  "flag.premium_checkout": true,
   "flag.watchlist": true,
   "flag.email_notifications": false,
   "flag.news_auto_publish": false,
