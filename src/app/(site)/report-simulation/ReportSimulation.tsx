@@ -86,7 +86,7 @@ export function ReportSimulation() {
     const profileLine = idn.steamId ? `${idn.name} ${idn.steamId}` : idn.name;
     setStatus({
       type: "done",
-      message: `report successful!\nReference: ${ref}\nProfile: ${profileLine}\nReason: ${reason.toUpperCase()}`,
+      message: `Report Successful!\nReference: ${ref}\nProfile: ${profileLine}\nReason: ${reason.toUpperCase()}`,
     });
   }
 
@@ -198,7 +198,7 @@ export function ReportSimulation() {
                 <ol className="mt-4 grid gap-1.5 text-sm">
                   {STEPS.map((step, i) => (
                     <li key={step} className={i < phase ? "text-emerald-300" : i === phase ? "text-blue-100" : "text-white/35"}>
-                      {i < phase ? "✓" : i === phase ? "▸" : "·"} {step}
+                      {i < phase ? "\u2713" : i === phase ? "\u25b8" : "\u00b7"} {step}
                     </li>
                   ))}
                 </ol>
