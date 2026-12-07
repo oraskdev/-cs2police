@@ -34,12 +34,10 @@ export async function checkoutOptions(): Promise<{ enabled: boolean; reason?: st
 
 export function resetCheckoutCache() { minCache = null; }
 
-export async function createOrder(user: User, casePublicId: string, payCurrency: string): Promise<Order> {
+export async function createOrder(user: User, casePublicId: string): Promise<Order> {
   if (user.restrictCheckout) throw new HttpError(403, "Checkout is restricted on your account. Contact support to appeal.", "restricted");
   const opts = await checkoutOptions();
   if (!opts.enabled) throw new HttpError(503, opts.reason ?? "Checkout is unavailable.", "checkout_disabled");
-  const cur = opts.currencies.find((c) => c.currency === payCurrency && c.ok);
-  if (!cur) throw new HttpError(400, "That currency cannot process this amount right now. Choose another.", "currency_unavailable");
   const c = await db.case.findFirst({ where: { publicId: casePublicId, reporterId: user.id, removedAt: null } });
   if (!c) throw new HttpError(404, "Case not found.", "not_found");
   if (c.enhanced) throw new HttpError(409, "This case already has an Enhanced Report.", "already_enhanced");
@@ -47,9 +45,9 @@ export async function createOrder(user: User, casePublicId: string, payCurrency:
   if (!rl.ok) throw new HttpError(429, "Too many checkout attempts. Try again later.", "rate_limited");
 
   // Price is decided here, on the server, from settings — never from the client.
-  const order = await db.order.create({ data: { publicId: publicId("ORD"), userId: user.id, product: PRODUCT, caseId: c.id, priceUsdCents: opts.priceCents, payCurrency, channel: user.acquisitionChannel, country: user.country } });
+  const order = await db.order.create({ data: { publicId: publicId("ORD"), userId: user.id, product: PRODUCT, caseId: c.id, priceUsdCents: opts.priceCents, payCurrency: null, channel: user.acquisitionChannel, country: user.country } });
   try {
-    const inv = await createInvoice({ priceUsd: opts.priceCents / 100, payCurrency, orderId: order.publicId, description: "CS2Police Enhanced Report (one-time)" });
+    const inv = await createInvoice({ priceUsd: opts.priceCents / 100, orderId: order.publicId, description: "CS2Police Enhanced Report (one-time)" });
     return await db.order.update({ where: { id: order.id }, data: { status: "INVOICED", providerInvoiceId: inv.id, invoiceUrl: inv.invoiceUrl } });
   } catch (e) {
     await db.order.update({ where: { id: order.id }, data: { status: "FAILED", reconcileNote: "Invoice creation failed at provider" } });
@@ -108,8 +106,11 @@ export async function handleIpn(raw: unknown, signature: string | null, confirm:
   if (order.providerPaymentId && order.providerPaymentId !== String(p.payment_id) && RANK[order.status] >= RANK.CONFIRMED) return done("ignored_other_payment_after_confirmation");
   if (RANK[next] < RANK[order.status] || (order.status === "CONFIRMED" && next !== "REFUNDED")) return done("ignored_stale_transition");
 
+  const paidCurrency = String(p.pay_currency ?? "").toLowerCase();
   const base = {
     providerPaymentId: String(p.payment_id),
+    // The coin is chosen on the hosted invoice, so record whatever they actually paid.
+    ...(order.payCurrency || !paidCurrency ? {} : { payCurrency: paidCurrency }),
     payAmount: p.pay_amount ?? undefined,
     actuallyPaid: p.actually_paid ?? undefined,
     outcomeAmount: p.outcome_amount ?? undefined,
