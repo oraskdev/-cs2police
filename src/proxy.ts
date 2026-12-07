@@ -45,7 +45,7 @@ export async function proxy(req: NextRequest) {
   const steamPath = /^\/(?:profiles\/(\d{17})|id\/([A-Za-z0-9_-]{2,64}))\/?$/.exec(path);
   if (steamPath) {
     const target = steamPath[1] ?? `https://steamcommunity.com/id/${steamPath[2]}`;
-    const res = NextResponse.redirect(`${canonical || url.origin}/report-cs2-player?id=${encodeURIComponent(target)}`, 302);
+    const res = NextResponse.redirect(`${canonical || url.origin}/report-simulation?id=${encodeURIComponent(target)}`, 302);
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
     return res;
   }

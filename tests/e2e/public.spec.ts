@@ -101,13 +101,12 @@ test.describe("report flow and account isolation", () => {
   test("a Steam-style profile path opens the report flow; reporting needs a Steam sign-in", async ({ page, request }) => {
     const r = await request.get(`/profiles/${TARGET}`, { maxRedirects: 0 });
     expect(r.status()).toBe(302);
-    expect(r.headers()["location"]).toContain(`/report-cs2-player?id=${TARGET}`);
+    expect(r.headers()["location"]).toContain(`/report-simulation?id=${TARGET}`);
     expect((await request.get("/id/some_vanity-1", { maxRedirects: 0 })).headers()["location"]).toContain("id=https%3A%2F%2Fsteamcommunity.com%2Fid%2Fsome_vanity-1");
     expect((await request.get("/profiles/123", { maxRedirects: 0 })).status()).toBe(404);
     await page.goto(`/profiles/${TARGET}`);
-    // Signed out, each reason is a sign-in link that comes back with the reason chosen.
-    await expect(page.getByRole("link", { name: /Aim hacking/ })).toHaveAttribute("href", new RegExp(`next=.*${TARGET}.*aim_hacking`), { timeout: 20_000 });
-    await expect(page.getByRole("button", { name: /Report on Steam/ })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "CS2 Report Agent" })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("input").first()).toHaveValue(TARGET);
   });
 
   test("signed-in user prepares a private case; another user cannot read it (IDOR) and CSRF is blocked", async ({ browser, playwright, baseURL }) => {

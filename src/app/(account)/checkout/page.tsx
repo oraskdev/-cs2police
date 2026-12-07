@@ -20,7 +20,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
         <Crumbs items={[{ name: "Home", href: "/" }, { name: "Dashboard", href: "/dashboard" }, { name: "Checkout" }]} />
         <h1 className="mt-5 text-3xl font-bold md:text-4xl">Enhanced Report checkout</h1>
         <div className="mt-6 max-w-2xl"><Notice title="Choose a case first">An Enhanced Report is bought for one of your private cases. Open a case and use “Get Enhanced Report” there.</Notice></div>
-        <div className="mt-5 flex flex-wrap gap-2"><Link href="/dashboard?tab=cases" className="btn btn-primary">Your cases</Link><Link href="/report-cs2-player" className="btn btn-ghost">Prepare a report</Link></div>
+        <div className="mt-5 flex flex-wrap gap-2"><Link href="/dashboard?tab=cases" className="btn btn-primary">Your cases</Link><Link href="/report-simulation" className="btn btn-ghost">Prepare a report</Link></div>
       </div>
     );
   }

@@ -85,7 +85,7 @@ export function ProfileCard({ p, focus, showActions = true }: { p: ProfileResult
       <p className="mt-4 text-xs leading-relaxed text-dim">Source: Steam Web API (GetPlayerSummaries, GetPlayerBans), fetched {when} UTC. A private profile, a new account or an old ban is not proof of cheating, and a clean record is not proof of fair play.</p>
       {showActions && (
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href={`/report-cs2-player?id=${s.steamId}`} className="btn btn-primary" rel="nofollow">Prepare a report</Link>
+          <Link href={`/report-simulation?id=${s.steamId}`} className="btn btn-primary" rel="nofollow">Prepare a report</Link>
           <a href={s.profileUrl} target="_blank" rel="noopener nofollow" className="btn btn-ghost">Open Steam profile</a>
           <Link href={`/lookup/${s.steamId}`} className="btn btn-ghost" rel="nofollow">Full result page</Link>
         </div>

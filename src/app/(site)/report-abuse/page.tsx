@@ -16,7 +16,7 @@ export default function Page() {
       lead={<p>If someone is using CS2Police to harass, target or falsely report a person — including you — tell us here. You do not need an account. We remove abusive content and restrict or suspend users who misuse the service.</p>}
       aside={
         <>
-          <Notice tone="warn" title="This form is not for reporting cheaters">To report a player for cheating, use the in-game report or the Steam profile. Our <Link className="underline" href="/report-cs2-player">report assistant</Link> helps you prepare it. Reports sent here about cheating are not forwarded to Valve.</Notice>
+          <Notice tone="warn" title="This form is not for reporting cheaters">To report a player for cheating, use the in-game report or the Steam profile. Our <Link className="underline" href="/report-simulation">report assistant</Link> helps you prepare it. Reports sent here about cheating are not forwarded to Valve.</Notice>
           <Notice tone="danger" title="In danger?">If you are being threatened or are at risk of harm, contact your local emergency services or police first. We are a website, not an authority.</Notice>
         </>
       }>
