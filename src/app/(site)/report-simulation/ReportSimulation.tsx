@@ -118,13 +118,12 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
     }
     const opt = await fetch("/api/checkout", { credentials: "same-origin" });
     const o = await opt.json().catch(() => null);
-    const currency = o?.currencies?.find((c: { available?: boolean }) => c.available)?.currency as string | undefined;
-    if (opt.ok && o?.enabled && currency) {
+    if (opt.ok && o?.enabled) {
       const pay = await fetch("/api/checkout", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ case: cj.case.publicId, currency, acceptTerms: true }),
+        body: JSON.stringify({ case: cj.case.publicId, acceptTerms: true }),
       });
       const p = await pay.json().catch(() => null);
       if (pay.ok && typeof p?.invoiceUrl === "string") {
