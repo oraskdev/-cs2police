@@ -3,19 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-const DISCLAIMER_TITLE = "Important — Simulation Only";
-const DISCLAIMER_BODY = `
-This tool does **not** submit any report to Valve or Steam.
-No report is filed on your behalf.
-
-The “Mass Report” button is a paid simulation / donation for the show.
-Paying does **not** send extra reports to Steam and does **not** increase the chance of a ban.
-After payment, twenty generated reports play five at a time.
-
-To file a real report you must do it yourself inside CS2 (TAB → right-click player → Report)
-or on the player’s official Steam profile.
-`.trim();
-
 const CONSENT_COOKIE = "cs2p_report_consent";
 
 const REASONS = [
@@ -62,7 +49,7 @@ async function resolveIdentity(input: string): Promise<{ name: string; steamId: 
   }
 }
 
-export function ReportSimulation() {
+export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaimerTitle: string; disclaimerBody: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [profile, setProfile] = useState("");
@@ -316,8 +303,8 @@ export function ReportSimulation() {
       )}
 
       <div className="rounded-lg border border-red-500/30 bg-red-950/40 p-5 text-sm text-red-100">
-        <strong className="text-red-200">{DISCLAIMER_TITLE}</strong>
-        <div className="mt-2 whitespace-pre-line leading-relaxed">{DISCLAIMER_BODY}</div>
+        <strong className="text-red-200">{disclaimerTitle}</strong>
+        <div className="mt-2 whitespace-pre-line leading-relaxed">{disclaimerBody}</div>
       </div>
     </div>
   );
