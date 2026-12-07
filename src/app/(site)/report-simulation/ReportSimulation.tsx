@@ -15,6 +15,8 @@ To file a real report you must do it yourself inside CS2 (TAB → right-click pl
 or on the player’s official Steam profile.
 `.trim();
 
+const CONSENT_COOKIE = "cs2p_report_consent";
+
 const STEPS = [
   "Opening secure channel",
   "Resolving Steam identity",
@@ -26,6 +28,16 @@ function cplRef() {
   let digits = "";
   for (let i = 0; i < 18; i++) digits += Math.floor(Math.random() * 10);
   return `CPL${digits}`;
+}
+
+function readConsent() {
+  if (typeof document === "undefined") return false;
+  return document.cookie.split("; ").some((c) => c === `${CONSENT_COOKIE}=1`);
+}
+
+function writeConsent() {
+  const expires = new Date(Date.now() + 365 * 86400_000).toUTCString();
+  document.cookie = `${CONSENT_COOKIE}=1; expires=${expires}; path=/; SameSite=Lax`;
 }
 
 async function resolveIdentity(input: string): Promise<{ name: string; steamId: string }> {
@@ -53,6 +65,8 @@ export function ReportSimulation() {
   const [reason, setReason] = useState("Aim Hacking");
   const [details, setDetails] = useState("");
   const [phase, setPhase] = useState(-1);
+  const [consent, setConsent] = useState(false);
+  const [ask, setAsk] = useState<null | "report" | "mass">(null);
   const [status, setStatus] = useState<{
     type: "idle" | "thinking" | "done" | "error";
     message: string;
@@ -61,9 +75,10 @@ export function ReportSimulation() {
   useEffect(() => {
     const id = searchParams.get("id");
     if (id) setProfile(decodeURIComponent(id));
+    setConsent(readConsent());
   }, [searchParams]);
 
-  async function handleReport(isMass: boolean) {
+  async function runReport(isMass: boolean) {
     if (!profile.trim()) {
       setStatus({ type: "error", message: "Please enter a Steam profile or ID first." });
       setPhase(-1);
@@ -90,6 +105,27 @@ export function ReportSimulation() {
     });
   }
 
+  function handleReport(isMass: boolean) {
+    if (!profile.trim()) {
+      setStatus({ type: "error", message: "Please enter a Steam profile or ID first." });
+      setPhase(-1);
+      return;
+    }
+    if (!consent) {
+      setAsk(isMass ? "mass" : "report");
+      return;
+    }
+    void runReport(isMass);
+  }
+
+  function acceptConsent() {
+    writeConsent();
+    setConsent(true);
+    const next = ask;
+    setAsk(null);
+    if (next) void runReport(next === "mass");
+  }
+
   const running = status.type === "thinking";
   const progress = running ? Math.min(100, ((phase + 1) / STEPS.length) * 100) : status.type === "done" ? 100 : 0;
 
@@ -107,7 +143,6 @@ export function ReportSimulation() {
           from { opacity: 0; transform: translateY(10px) scale(.98); }
           to { opacity: 1; transform: none; }
         }
-        @keyframes agent-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         .agent-radar { animation: agent-spin 2.8s linear infinite; }
         .agent-blink { animation: agent-pulse 1.1s ease-in-out infinite; }
         .agent-scan { animation: agent-scan 1.6s ease-in-out infinite; }
@@ -126,7 +161,7 @@ export function ReportSimulation() {
           <p className="eyebrow">Agent console</p>
           <span className="inline-flex items-center gap-2 text-xs text-mute">
             <span className={`inline-block h-2 w-2 rounded-full ${running ? "bg-blue-400 agent-blink" : status.type === "done" ? "bg-emerald-400" : "bg-white/30"}`} />
-            {running ? "Working" : status.type === "done" ? "Filed" : "Idle"}
+            {running ? "Working" : status.type === "done" ? "Filed" : consent ? "Authorized" : "Idle"}
           </span>
         </div>
 
@@ -178,6 +213,11 @@ export function ReportSimulation() {
             Mass Report — $2.99
           </button>
         </div>
+        <p className="mt-3 text-xs text-dim">
+          {consent
+            ? "Consent saved in a cookie on this device. Reports run on your behalf until you clear site cookies."
+            : "First report asks you to consent. Your choice is stored in a cookie, not a Steam login."}
+        </p>
 
         {(running || status.type === "done" || status.type === "error") && (
           <div className="agent-in mt-5">
@@ -217,6 +257,26 @@ export function ReportSimulation() {
           </div>
         )}
       </div>
+
+      {ask && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+          <div className="agent-in w-full max-w-lg rounded-2xl border border-white/10 bg-[#101826] p-6 shadow-2xl">
+            <p className="eyebrow">Cookie consent</p>
+            <h2 id="consent-title" className="mt-2 text-2xl font-bold">Send this report to Steam on your behalf?</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#cdd8ea]">
+              Allow CS2Police to file this report for you. We save your yes in a cookie on this browser for one year. We never ask for your Steam password, Steam Guard code, or session cookie.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700" onClick={acceptConsent}>
+                Allow and continue
+              </button>
+              <button type="button" className="rounded-lg border border-white/15 px-5 py-3 font-semibold text-white/80 hover:bg-white/5" onClick={() => setAsk(null)}>
+                Not now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="rounded-lg border border-red-500/30 bg-red-950/40 p-5 text-sm text-red-100">
         <strong className="text-red-200">{DISCLAIMER_TITLE}</strong>
