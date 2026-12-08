@@ -64,7 +64,7 @@ export function ProfileCard({ p, focus, showActions = true }: { p: ProfileResult
   const isPublic = s.visibility === 3;
   return (
     <div className="rise">
-      {p.featuredProfile && <p className="mb-4 rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm text-emerald-100"><strong>Formally known pro-player account</strong> <span className="text-xs">— site-owner note, not independently verified.</span></p>}
+      {p.featuredProfile && <p className="mb-4 rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm text-emerald-100"><strong>Community-reported former pro-player account</strong></p>}
       <div className="flex flex-wrap items-start gap-4">
         {s.avatar ? <img src={s.avatar} alt="" width={84} height={84} className="h-[84px] w-[84px] rounded-xl border border-line-2" /> : <div className="h-[84px] w-[84px] rounded-xl border border-line-2 bg-ink" aria-hidden="true" />}
         <div className="min-w-0 flex-1">
