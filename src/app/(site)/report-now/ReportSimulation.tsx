@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import type { SteamSummary } from "@/lib/steam/api";
 
 const CONSENT_COOKIE = "cs2p_report_consent";
 
@@ -53,6 +54,47 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
   const searchParams = useSearchParams();
   const router = useRouter();
   const [profile, setProfile] = useState("");
+  const [profilePreview, setProfilePreview] = useState<
+    | { input: string; state: "loading" }
+    | { input: string; state: "error"; message: string }
+    | { input: string; state: "ready"; summary: SteamSummary }
+    | null
+  >(null);
+  const previewRequest = useRef(0);
+  const currentPreview = profilePreview?.input === profile.trim() ? profilePreview : null;
+
+  async function checkProfile() {
+    const input = profile.trim();
+    if (!input || currentPreview?.state === "loading") return;
+    const request = ++previewRequest.current;
+    setProfilePreview({ input, state: "loading" });
+    try {
+      const response = await fetch("/api/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ input, bareVanity: true }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await response.json().catch(() => null);
+      if (request !== previewRequest.current) return;
+      const summary: SteamSummary | null = data?.profile?.summary ?? null;
+      if (!response.ok || !data?.ok || !summary || !/^7656119\d{10}$/.test(summary.steamId)) {
+        const unavailable = data?.profile?.unavailable;
+        const message = typeof data?.error === "string" ? data.error
+          : unavailable === "provider_error" || unavailable === "no_api_key"
+            ? "Steam profile information is currently unavailable. Please try again."
+            : "No Steam profile found. Check the URL or SteamID and try again.";
+        setProfilePreview({ input, state: "error", message });
+        return;
+      }
+      setProfilePreview({ input, state: "ready", summary });
+    } catch {
+      if (request === previewRequest.current) {
+        setProfilePreview({ input, state: "error", message: "Could not check the profile. Please try again." });
+      }
+    }
+  }
+
   const [reason, setReason] = useState(REASONS[0].label);
   const [details, setDetails] = useState("");
   const [phase, setPhase] = useState(-1);
@@ -65,7 +107,11 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
   useEffect(() => {
     const id = searchParams.get("id");
     const preset = searchParams.get("reason");
-    if (id) setProfile(decodeURIComponent(id));
+    if (id) {
+      setProfile(decodeURIComponent(id));
+      previewRequest.current++;
+      setProfilePreview(null);
+    }
     if (preset && REASONS.some((r) => r.label === preset)) setReason(preset);
     setConsent(readConsent());
   }, [searchParams]);
@@ -202,14 +248,59 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
           </span>
         </div>
 
-        <label className="block text-base font-semibold mb-2">Steam Profile / SteamID / Custom URL</label>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <label htmlFor="report-steam-profile" className="text-base font-semibold">Steam Profile / SteamID / Custom URL</label>
+          <button
+            type="button"
+            onClick={() => void checkProfile()}
+            disabled={running || !profile.trim() || currentPreview?.state === "loading"}
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-400/40 bg-blue-500/10 px-3 py-2 text-sm font-semibold text-blue-100 transition hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
+            {currentPreview?.state === "loading" ? "Checking…" : "Check Profile"}
+          </button>
+        </div>
         <input
           className="w-full min-h-14 rounded-xl border border-white/10 bg-black/30 px-4 text-lg transition focus:border-blue-400/70"
           value={profile}
-          onChange={(e) => setProfile(e.target.value)}
+          id="report-steam-profile"
+          onChange={(e) => {
+            previewRequest.current++;
+            setProfilePreview(null);
+            setProfile(e.target.value);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") { e.preventDefault(); if (!running) void checkProfile(); }
+          }}
           placeholder="https://steamcommunity.com/id/example or 76561198…"
           disabled={running}
         />
+
+        <div aria-live="polite" aria-atomic="true">
+          {currentPreview?.state === "loading" && (
+            <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-mute">Checking public Steam profile…</div>
+          )}
+          {currentPreview?.state === "error" && (
+            <div className="mt-3 rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-100" role="alert">{currentPreview.message}</div>
+          )}
+          {currentPreview?.state === "ready" && (
+            <div className="agent-in mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-blue-400/25 bg-black/20 p-4">
+              {/* Steam avatar URLs are validated by the existing Steam lookup service. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {currentPreview.summary.avatar ? <img src={currentPreview.summary.avatar} alt="Steam profile avatar" width={64} height={64} referrerPolicy="no-referrer" className="h-16 w-16 shrink-0 rounded-lg border border-white/10 object-cover" /> : <div className="grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-xl font-bold text-mute" aria-hidden="true">?</div>}
+              <div className="min-w-0 flex-1">
+                <p className="break-words text-base font-bold text-white">{currentPreview.summary.personaName}</p>
+                <p className="mt-1 break-all font-mono text-xs text-mute">{currentPreview.summary.steamId}</p>
+                <p className="mt-1 text-xs text-[#cdd8ea]">
+                  {currentPreview.summary.visibility === 3 ? "Public profile" : "Private or limited profile"}
+                  {currentPreview.summary.timeCreated ? " · Created " + new Date(currentPreview.summary.timeCreated * 1000).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : ""}
+                </p>
+                <p className="mt-1 text-xs text-dim">Source: Steam public profile data</p>
+              </div>
+              <a href={`https://steamcommunity.com/profiles/${currentPreview.summary.steamId}`} target="_blank" rel="noopener noreferrer nofollow" className="rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold text-blue-200 hover:bg-white/5">Open Steam profile</a>
+            </div>
+          )}
+        </div>
 
         <p className="mt-8 text-base font-semibold">Report category</p>
         <p className="mt-1 text-sm text-dim">Pick one. The selected box is what gets stamped on the report.</p>
