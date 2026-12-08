@@ -21,7 +21,7 @@ export default async function Page() {
         <ul>
           <li><strong>One Enhanced Report for one case</strong>, priced at {price} USD. It is a one-time payment — no subscription, no renewal, no stored payment method.</li>
           <li>It includes a deeper public-account report, an optional evidence organiser, a downloadable private case summary and {days} days of private monitoring of the account’s public ban record with opt-in notifications.</li>
-          <li><strong>It does not increase the chance of a ban</strong>, does not add report volume and is not sent to Valve. Valve alone decides what happens to any report.</li>
+          <li><strong>A paid mass report saves the case and watches the public ban record for 90 days.</strong> We notify you if a ban appears. Only Valve issues the ban.</li>
           <li>Every other tool on CS2Police is free.</li>
         </ul>
 

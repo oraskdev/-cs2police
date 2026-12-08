@@ -64,7 +64,7 @@ export default function ShortcutPage() {
       </div>
 
       <div className="mt-6 max-w-3xl">
-        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>. We copy a clear report and open the player’s official Steam profile; you submit it there from your own account. We never submit reports for you and cannot promise any outcome.</Notice>
+        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>. Report Now files one report. Mass Report saves the case and watches the public ban record for 90 days, then notifies you if a ban appears.</Notice>
       </div>
 
       <section className="mt-10 max-w-3xl" aria-labelledby="sc-also">

@@ -163,11 +163,11 @@ export async function fulfil(orderId: string, extra: Prisma.OrderUpdateInput = {
       const c = await tx.case.update({ where: { id: order.caseId }, data: { enhanced: true } });
       await tx.watchlistItem.upsert({
         where: { userId_targetSteamId: { userId: order.userId, targetSteamId: c.targetSteamId } },
-        create: { userId: order.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt, notify: false },
-        update: { source: "enhanced", expiresAt },
+        create: { userId: order.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt, notify: true },
+        update: { source: "enhanced", expiresAt, notify: true },
       });
     }
-    await tx.notification.create({ data: { userId: order.userId, type: "order_confirmed", subject: "Your Enhanced Report is ready", body: `Payment for order ${order.publicId} was confirmed. Your Enhanced Report and ${days}-day private monitoring are now active.`, status: "SENT", sentAt: new Date() } });
+    await tx.notification.create({ data: { userId: order.userId, type: "order_confirmed", subject: "Mass report saved — 90-day ban follow-up is on", body: `Payment for order ${order.publicId} was confirmed. The case is saved. We will check this player's public Steam ban record for ${days} days and notify you if a ban appears.`, status: "SENT", sentAt: new Date() } });
     await audit({ action: "order.fulfilled", subjectType: "Order", subjectId: orderId, after: { product: PRODUCT, caseId: order.caseId }, reason: "payment confirmed" }, tx);
   });
 }
@@ -180,7 +180,7 @@ export async function grantEntitlement(p: { userId: string; caseId?: string | nu
     const e = await tx.entitlement.create({ data: { userId: p.userId, product: PRODUCT, source: "ADMIN_GRANT", caseId: p.caseId ?? null, grantedById: p.grantedById, reason: p.reason, expiresAt } });
     if (p.caseId) {
       const c = await tx.case.update({ where: { id: p.caseId }, data: { enhanced: true } });
-      await tx.watchlistItem.upsert({ where: { userId_targetSteamId: { userId: p.userId, targetSteamId: c.targetSteamId } }, create: { userId: p.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt }, update: { source: "enhanced", expiresAt } });
+      await tx.watchlistItem.upsert({ where: { userId_targetSteamId: { userId: p.userId, targetSteamId: c.targetSteamId } }, create: { userId: p.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt, notify: true }, update: { source: "enhanced", expiresAt, notify: true } });
     }
     await audit({ actorId: p.grantedById, actorRole: p.grantedByRole, action: "entitlement.grant", subjectType: "User", subjectId: p.userId, after: { entitlementId: e.id, caseId: p.caseId ?? null, expiresAt }, reason: p.reason }, tx);
     return e;

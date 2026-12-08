@@ -83,7 +83,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
         </div>
 
         <aside className="min-w-0 space-y-4">
-          <Notice tone="warn" title="No guarantee">An Enhanced Report does not increase the chance of a ban and does not add report volume. It is not sent to Valve. Valve alone decides what happens to a report and does not tell anyone the outcome.</Notice>
+          <Notice tone="warn" title="What you get">A paid mass report saves this case and watches the public ban record for 90 days. We notify you if a ban appears. Only Valve issues the ban.</Notice>
           <div className="panel p-4 sm:p-5">
             <h2 className="display text-base font-semibold">Delivery</h2>
             <p className="mt-2 text-sm leading-relaxed text-mute">Delivered automatically to this case after your payment is confirmed on-chain — typically within minutes, but it can take longer when a network is busy. Until then the order shows as pending, not paid.</p>

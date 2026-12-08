@@ -43,7 +43,7 @@ export const guide: Guide = {
     "",
     "### Fake report bots and \"ban checkers\"",
     "",
-    "Sites that promise to mass report a cheater, remove a ban, or show a hidden Trust Factor ask you to sign in or paste something first. Mass reporting does not work, as we explain on the [report bot page](/cs2-report-bot); the sign-in is the real purpose. No legitimate tool needs your password, Steam Guard code, API key or trade link to look up public data. Our own [profile checker](/steam-profile-checker) and [SteamID finder](/steamid-finder) need only a profile link.",
+    "Sites that promise to remove a ban, or that ask you to sign in on a page that is not steamcommunity.com, are after your account. No legitimate tool needs your password, Steam Guard code, API key or trade link to look up public data. A mass report on CS2Police only needs the other player's profile link, saves that case, and watches the public ban record for 90 days. Our [profile checker](/steam-profile-checker) and [SteamID finder](/steamid-finder) need only a profile link.",
     "",
     "### \"I accidentally reported you\"",
     "",

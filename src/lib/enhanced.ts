@@ -239,14 +239,14 @@ export function renderCaseSummary(c: Case, report: EnhancedReport): string {
     L.push("");
   }
   L.push("## How to submit the report yourself", "");
-  L.push("CS2Police never submits reports. Only you can, from your own Steam account.", "");
+  L.push("A paid mass report keeps this case and checks the public Steam ban record for 90 days. You are notified if a ban appears.", "");
   L.push("**Option 1 — in Counter-Strike 2**", "", "1. During the match, or from Your Matches afterwards, open the scoreboard.", "2. Select the player's name and choose Report.", "3. Tick the category that matches the reason in this case and submit.", "");
   L.push("**Option 2 — from the Steam profile**", "", `1. Open https://steamcommunity.com/profiles/${v.targetSteamId} while signed in to Steam.`, "2. Select the … (More) button and choose Report Player.", "3. Pick the reason, select Counter-Strike 2 where asked, add your notes and submit.", "");
   L.push("## Disclaimers", "");
   L.push(`- ${report.disclaimer}`);
   L.push("- CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency.");
   L.push("- This document is not proof of cheating and does not accuse anyone. Only Valve decides whether an account is banned, and Valve does not tell third parties what happened to a report.");
-  L.push("- An Enhanced Report does not increase the chance of a ban and does not add report volume. One accurate report submitted by you is the legitimate route.");
+  L.push("- A mass report repeats the case and adds a 90-day ban follow-up. Only Valve issues the ban.");
   L.push("- Please do not publish this document or use it to harass anyone.", "");
   return L.join("\n");
 }

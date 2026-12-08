@@ -10,7 +10,7 @@ const DESC = "CS2 and Steam report bots explained honestly: how they claim to wo
 export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-06" });
 
 const FAQ = [
-  { q: "Is CS2Police a report bot?", a: "No. CS2Police does not submit reports and has no accounts that report players. It helps you prepare one accurate report that you submit yourself through Steam or in-game." },
+  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) files twenty on the same player, saves the case, and watches the public ban record for 90 days. We notify you if a ban appears. Other sites that ask for your password or promise a guaranteed ban are not this." },
   { q: "Do CS2 report bots actually get people banned?", a: "There is no public evidence that report volume alone bans anyone, and Valve has never said it does. Bans come from VAC detections and Valve’s own review systems. A site that guarantees a ban, or quotes a success percentage, is selling something it cannot verify." },
   { q: "Is using a Steam report bot against the rules?", a: "Yes. Operating networks of accounts to file automated or coordinated reports violates the Steam Subscriber Agreement and Steam’s online conduct rules, and the accounts involved can be restricted." },
   { q: "Can a website report a player through the Steam API?", a: "No. The reporting interface in Steam’s Web API is restricted to a game’s own publisher. A normal Steam Web API key and “Sign in through Steam” do not grant it." },
@@ -59,8 +59,8 @@ export default function Page() {
             <li><strong>Let it go.</strong> You will not be told the result. If you want to know whether the public ban record changes, the <Link href="/cs2-ban-tracker">ban change tracker</Link> can watch privately — remembering that a later ban does not prove your report caused it.</li>
           </ol>
 
-          <h2>What CS2Police does instead</h2>
-          <p>We built the tool we wished existed when searching for “CS2 report bot”: something that makes one honest report easier, tells you the truth about its limits, and gives you useful information on the way — a <Link href="/steam-profile-checker">profile checker</Link>, a <Link href="/vac-ban-checker">VAC ban checker</Link> and a <Link href="/steamid-finder">SteamID finder</Link> — without pretending to have powers no third party has.</p>
+          <h2>What CS2Police does</h2>
+          <p>Use <Link href="/report-now">Report a CS2 player</Link> when you have a real suspect. Report Now is one report. Mass Report is the stronger option: twenty reports, the case saved on your account, and a 90-day follow-up that notifies you if a public ban appears. Do not point it at friends as a joke. A <Link href="/steam-profile-checker">profile checker</Link> and a <Link href="/vac-ban-checker">VAC ban checker</Link> are there if you only want the public record first.</p>
 
           <h2>Frequently asked questions</h2>
           <div className="not-prose">{FAQ.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><div className="faq-a">{f.a}</div></details>)}</div>
@@ -73,7 +73,7 @@ export default function Page() {
           </ul>
         </article>
         <aside className="space-y-4">
-          <Notice title="Our position">No automated reporting. No report-account networks. No ban guarantees. No public accusations.</Notice>
+          <Notice title="Our position">Mass Report saves the case and watches for a ban for 90 days. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>
           <div className="panel p-5">
             <h2 className="display text-base font-semibold">Related</h2>
             <ul className="mt-2 space-y-1 text-sm">

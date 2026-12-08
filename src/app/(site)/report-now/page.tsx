@@ -11,7 +11,7 @@ const DESC = "Report a CS2 player for cheating, griefing or abusive chat. Paste 
 const FAQ = [
   { q: "How do I report a CS2 player?", a: "Paste the Steam profile URL or SteamID, choose the reason you saw, and file the report. Reasons match the ones Counter-Strike 2 uses: aim hacking, wall hacking, other cheating, griefing and abusive communication." },
   { q: "Can I report someone with only a SteamID?", a: "Yes. A 17-digit SteamID64, a profiles link, or a steamcommunity.com/id link all work. The page looks up the public name before you file." },
-  { q: "Does CS2Police ban the player?", a: "No. Only Valve can ban an account. Do not file a report unless you believe the player broke the rules." },
+  { q: "Does CS2Police ban the player?", a: "Valve is the one that issues a ban. A mass report is the stronger option because it repeats the case and then watches the public ban record for 90 days. We notify you if a ban appears in that window." },
 ];
 
 export const revalidate = 15;
@@ -29,7 +29,7 @@ export default async function Page() {
         <p className="eyebrow">CS2 Report Agent</p>
         <h1 className="mt-2 text-4xl font-bold leading-tight md:text-6xl">Report a CS2 player</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#cdd8ea]">
-          Pick the player, choose what you saw, and file the report.
+          Pick the player, choose what you saw, and file the report. Mass Report is the stronger option when you want the case saved and a 90-day ban follow-up.
         </p>
       </header>
 

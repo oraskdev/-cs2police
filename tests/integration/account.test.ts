@@ -258,7 +258,7 @@ describe("enhanced report and case summary", () => {
     expect(markdown).toContain("## Disclaimers");
     expect(markdown).toMatch(/None of it indicates cheating/);
     expect(markdown).toMatch(/not affiliated with, endorsed by or connected to Valve/);
-    expect(markdown).toMatch(/does not increase the chance of a ban/);
+    expect(markdown).toMatch(/90-day ban follow-up/);
     expect(markdown).toContain("vac 0 → 1");
     for (const leak of [NOTE_B, "bravo-secret-note", caseB, SID.b, B.id, SID.a, "alpha@example.test"]) expect(markdown).not.toContain(leak);
   });

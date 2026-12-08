@@ -146,7 +146,7 @@ async function ProfileTab({ user, sessionId }: { user: U; sessionId: string }) {
 async function CasesTab({ userId }: { userId: string }) {
   const cases = await db.case.findMany({ where: { reporterId: userId, removedAt: null }, orderBy: { createdAt: "desc" }, take: 200 });
   return (
-    <Section id="cs-h" title="Your cases" lead="Private to you. Nothing here has been sent to Valve — only you can submit a report, from your own Steam account." action={<Link href="/report-now" className="btn btn-ghost btn-sm">New case</Link>}>
+    <Section id="cs-h" title="Your cases" lead="Saved when you mass report. A paid case is watched for 90 days and you are notified if a public ban appears." action={<Link href="/report-now" className="btn btn-ghost btn-sm">New case</Link>}>
       {cases.length === 0 ? (
         <Empty><p>You have not prepared any cases yet.</p><Link href="/report-now" className="btn btn-primary mt-3">Prepare your first report</Link></Empty>
       ) : (

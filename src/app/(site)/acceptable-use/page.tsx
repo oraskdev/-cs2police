@@ -26,11 +26,11 @@ export default async function Page() {
           <li>Do not publish case files, summaries or lookup results to accuse a named player. Nothing on CS2Police is proof of cheating.</li>
           <li>Do not put private information about another person — real name, address, social accounts, photos — in a case.</li>
         </ul>
-        <h3>No mass or coordinated reporting</h3>
+        <h3>Mass reports</h3>
         <ul>
-          <li>Do not organise, encourage or take part in campaigns where many people report the same account.</li>
-          <li>Do not use several accounts to prepare cases against one player, or to get around per-account limits.</li>
-          <li>Do not ask us to report for you. We have no reporting accounts and never submit reports.</li>
+          <li>Mass Report on this site is the paid option for one player: it saves that case and watches the public ban record for 90 days.</li>
+          <li>Do not use it on friends, as a joke, or against someone you do not believe broke the rules.</li>
+          <li>Do not use several accounts to get around limits, and never send anyone your Steam password.</li>
         </ul>
         <h3>No false reports</h3>
         <ul>

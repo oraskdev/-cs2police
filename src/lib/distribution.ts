@@ -37,7 +37,7 @@ export async function discordCommand(name: string, options: Opt[]): Promise<{ co
   if (name === "steamcheck" || name === "report") {
     const r = await lookup(String(get("profile") ?? ""));
     if (!r.ok) return eph(r.error);
-    if (name === "report") return eph(`Prepare your private case here (only you see it): ${o}/report-now?id=${r.steamId}&utm_source=discord&utm_medium=bot\nCategories: ${Object.values(REPORT_REASONS).join(", ")}.\nCS2Police never submits reports — you submit it yourself in Steam or in-game, and no outcome is promised.`);
+    if (name === "report") return eph(`Report this player here: ${o}/report-now?id=${r.steamId}&utm_source=discord&utm_medium=bot\nCategories: ${Object.values(REPORT_REASONS).join(", ")}.\nReport Now files one report. Mass Report ($2.99) saves the case and notifies you if a public ban appears within 90 days.`);
     const p = r.profile;
     if (!p.summary || !p.bans) return eph(`Steam data is unavailable for ${r.steamId} right now. Nothing is shown rather than guessing.`);
     return eph(`**${p.summary.personaName}** (${r.steamId})\nVAC bans on record: ${p.bans.numberOfVacBans} · Game bans on record: ${p.bans.numberOfGameBans} · Community ban: ${p.bans.communityBanned ? "yes" : "no"}\nFetched ${p.fetchedAt.slice(0, 16).replace("T", " ")} UTC from the Steam Web API. Bans are account-wide and Steam does not disclose the game. This is not an accusation.\n${o}/lookup/${r.steamId}`);

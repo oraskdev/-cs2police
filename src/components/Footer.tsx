@@ -20,7 +20,7 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
               CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">We never submit reports for you, never ask for your Steam password or Steam Guard codes, and never promise a ban.</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">Report a player once, or use Mass Report when one report is not enough. A paid mass report saves the case and notifies you if a ban appears within 90 days. We never ask for your Steam password.</p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLS.map((c) => (

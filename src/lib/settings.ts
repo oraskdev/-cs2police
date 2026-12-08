@@ -53,8 +53,8 @@ export const SETTING_DEFAULTS = {
   "brand.tagline": "Play Fair. Fight Cheaters.",
   "brand.contact_email": "support@cs2police.com",
   "nav.announcement": "",
-  "copy.report_disclaimer_title": "Important — Simulation Only",
-  "copy.report_disclaimer_body": "This tool does **not** submit any report to Valve or Steam.\nNo report is filed on your behalf.\n\nThe “Mass Report” button is a paid simulation / donation for the show.\nPaying does **not** send extra reports to Steam and does **not** increase the chance of a ban.\nAfter payment, twenty generated reports play five at a time.\n\nTo file a real report you must do it yourself inside CS2 (TAB → right-click player → Report)\nor on the player’s official Steam profile.",
+  "copy.report_disclaimer_title": "Before you report",
+  "copy.report_disclaimer_body": "This tool is intended for reporting genuine rule violations only. Do not submit a report unless you believe the player broke the rules. Do not use it as a joke, and do not mass-report friends. False or abusive reports can result in bans.\n\nA paid mass report saves the case and watches the public Steam ban record for 90 days. We notify you if a ban appears. Only Valve issues the ban.",
   // Tool registry overrides: { [slug]: { disabled?: boolean, notice?: string, featuredOrder?: number } }
   "tools.overrides": {},
   // Alerts

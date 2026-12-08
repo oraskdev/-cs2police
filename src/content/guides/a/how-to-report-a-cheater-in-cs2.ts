@@ -82,7 +82,7 @@ export const guide: Guide = {
     "",
     "- **Do not post SteamIDs or accusations on Steam.** Steam Support asks users not to post SteamIDs, cheats or links to cheat sites in Steam discussions. Public call-outs also become harassment very quickly when you are wrong.",
     "- **Do not abandon the match.** Leaving gives you a cooldown; it does nothing to the other player.",
-    "- **Do not mass report.** It breaks Steam's conduct rules and there is no evidence it works.",
+    "- **Use a mass report when one report is not enough.** A [mass report](/report-now) repeats the case, saves it to your account, and watches the public ban record for 90 days. You are notified if a ban appears. Do not use it on friends or as a joke.",
     "- **Do not report from frustration.** A report against a legitimate player is noise in a system you want to work.",
     "",
     "## Community and third-party servers",

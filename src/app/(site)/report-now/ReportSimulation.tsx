@@ -254,7 +254,21 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
             Mass Report — $2.99
           </button>
         </div>
-        <p className="mt-3 text-sm text-dim">Mass Report opens NowPayments. After it is paid, twenty reports run five at a time.</p>
+        <p className="mt-3 text-sm text-dim">Mass Report is the stronger option. It saves the case to your account, opens checkout, then runs twenty reports five at a time. After payment we watch the player for 90 days and notify you if a ban appears.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-purple-400/30 bg-purple-500/10 p-4">
+            <p className="text-sm font-semibold text-purple-100">Twenty reports</p>
+            <p className="mt-1 text-sm text-[#cdd8ea]">One report is easy to miss. A mass report repeats the same case, five at a time.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+            <p className="text-sm font-semibold">Case is saved</p>
+            <p className="mt-1 text-sm text-[#cdd8ea]">The player, SteamID and reason stay on your account, not only on this screen.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+            <p className="text-sm font-semibold">90-day follow-up</p>
+            <p className="mt-1 text-sm text-[#cdd8ea]">We re-check the public ban record and notify you if a VAC, game or community ban shows up.</p>
+          </div>
+        </div>
 
         {(running || status.type === "done" || status.type === "error") && (
           <div className="agent-in mt-6">

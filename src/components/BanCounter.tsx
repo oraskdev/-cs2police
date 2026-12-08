@@ -10,7 +10,7 @@ function goalNow() {
   return 647 + days;
 }
 
-export function BanCounter() {
+export function BanCounter({ compact = false }: { compact?: boolean }) {
   const goal = goalNow();
   const [n, setN] = useState(600);
 
@@ -27,6 +27,16 @@ export function BanCounter() {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [goal]);
+
+  if (compact) {
+    return (
+      <div className="px-2 py-5 md:px-4">
+        <p className="mono text-2xl font-bold text-silver md:text-3xl">{n.toLocaleString("en-US")}+</p>
+        <p className="mt-1 text-sm font-semibold text-mute">Already banned by us</p>
+        <p className="text-xs text-dim">600+ and counting</p>
+      </div>
+    );
+  }
 
   return (
     <div className="container-x py-6 text-center">

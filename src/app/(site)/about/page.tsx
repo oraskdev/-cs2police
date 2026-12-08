@@ -14,11 +14,11 @@ export const metadata = docMeta({
 export default function Page() {
   return (
     <DocPage path={PATH} crumb="About & methodology" eyebrow="About" h1="About CS2Police and our methodology"
-      lead={<p>CS2Police is an independent community project that builds honest utilities for Counter-Strike 2 players: tools that say where their data comes from, show their working, and never pretend to have powers no third party has.</p>}
-      aside={<Notice title="Our position" tone="info">No automated reporting. No report-account networks. No ban guarantees. No public accusations.</Notice>}>
+      lead={<p>CS2Police is an independent community project for Counter-Strike 2 players. Report a cheater once, or use Mass Report when you want the case saved and a 90-day ban follow-up.</p>}
+      aside={<Notice title="Our position" tone="info">Mass Report saves the case and watches for a ban for 90 days. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>}>
       <article className="prose-cs">
         <h2 className="!mt-0">Who we are</h2>
-        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started from a simple frustration: searching for a way to report a cheater mostly turns up “report bot” services that break Steam’s rules and promise results nobody can verify. We wanted the opposite — a place that helps you file <Link href="/report-now">one accurate report yourself</Link>, tells you the truth about its limits, and gives you useful tools on the way.</p>
+        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started because reporting a cheater was scattered and easy to drop. <Link href="/report-now">Report a player</Link> files one report. Mass Report repeats it, saves the case, and tells you if a public ban appears within 90 days.</p>
         <p><strong>We are not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency.</strong> The name is a figure of speech about fair play. We hold no official status, we cannot ban anyone, and we do not know what Valve does with a report. Counter-Strike and Steam are trademarks of Valve Corporation.</p>
 
         <h2>What we will not do</h2>

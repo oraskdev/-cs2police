@@ -48,7 +48,7 @@ export default function Page() {
         <ul>
           <li>The Enhanced Report is a one-time purchase for a single case. There is no subscription and nothing renews.</li>
           <li>It contains a deeper summary of public Steam account data, an evidence organiser, a downloadable private case summary and a period of private monitoring of the account’s public ban record.</li>
-          <li>It is a convenience for organising your own report. <strong>It does not increase the chance of a ban, does not add report volume and is not sent to Valve.</strong></li>
+          <li>A paid mass report saves the case and watches the public ban record for 90 days. <strong>Only Valve issues a ban.</strong> Do not use it unless you believe the player broke the rules, and do not mass-report friends as a joke.</li>
           <li>The price is shown in US dollars at checkout and is set on our servers. Payment is made in cryptocurrency through a hosted invoice at NOWPayments. Delivery is automatic once the payment is confirmed on-chain.</li>
           <li>Payment handling, underpayments, overpayments and refunds are covered by the <Link href="/refund-policy">Payments &amp; refunds policy</Link>, which forms part of these terms.</li>
           <li>Paid features may be switched off at any time; while checkout is off, no order can be created and nothing can be charged.</li>

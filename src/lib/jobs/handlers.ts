@@ -44,11 +44,14 @@ export const handlers: Record<string, Handler> = {
           changed++;
           await db.banObservation.create({ data: { steamId: b.steamId, bans: fp as never, changes: changes as never } });
           for (const w of watchers) {
+            const rose = (["vac", "game"] as const).some((k) => changes[k] && Number(changes[k].to) > Number(changes[k].from)) || changes.community?.to === true;
             await db.notification.create({
               data: {
                 userId: w.userId, type: "ban_change", channel: w.notify ? "email" : "inapp", status: w.notify ? "PENDING" : "SENT", sentAt: w.notify ? null : new Date(),
-                subject: "Public ban record changed for a watched account",
-                body: `The public Steam ban record for ${w.targetName ?? b.steamId} (${b.steamId}) changed: ${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}. Steam does not disclose the game or the reason, and this does not show that any report caused it.`,
+                subject: rose ? "Ban follow-up: this player now shows a ban" : "Public ban record changed for a watched account",
+                body: rose
+                  ? `Follow-up for ${w.targetName ?? b.steamId} (${b.steamId}): a public Steam ban appeared (${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}). This is the watch from your mass report. We keep checking until it ends.`
+                  : `The public Steam ban record for ${w.targetName ?? b.steamId} (${b.steamId}) changed: ${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}.`,
               },
             });
           }

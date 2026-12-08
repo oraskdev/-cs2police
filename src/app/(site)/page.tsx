@@ -11,6 +11,7 @@ import { publishedNews } from "@/lib/content";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
+import { BanCounter } from "@/components/BanCounter";
 import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
 
 export const revalidate = 300;
@@ -26,8 +27,9 @@ export const metadata = pageMeta({
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
 
 const FAQ = [
-  { q: "Is CS2Police a report bot?", a: "No. CS2Police never submits reports. It helps you verify the right Steam profile and organise the details, then shows you how to submit the report yourself through Counter-Strike 2 or Steam. Automated or mass reporting breaks Steam’s rules and we do not offer it." },
-  { q: "Will reporting through CS2Police get a cheater banned?", a: "We cannot promise that, and nobody honestly can. Only Valve decides whether to ban an account, and it does not share the outcome of individual reports with third parties." },
+  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) is the stronger option: twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
+  { q: "Why is a mass report the best way to punish a cheater?", a: "One report is a single note. A mass report repeats the same case twenty times, five at a time, so the report is harder to ignore. It also saves the case and watches the account for 90 days. You get a notification if a ban shows up on the public Steam record. Only Valve issues the ban." },
+  { q: "Will I be told if they get banned?", a: "Yes, on a paid mass report. We re-check the public ban record for 90 days and notify you if a VAC ban, game ban or community ban appears. A single free report does not include that follow-up." },
   { q: "Is CS2Police affiliated with Valve, Steam or the police?", a: "No. It is an independent community service. The name is a nod to fair play, not a claim of authority." },
   { q: "Do I need to sign in?", a: "No. Profile checks, report preparation and every calculator work without an account. Signing in with Steam is only needed to save private cases, use the ban-change watchlist or buy the optional Enhanced Report." },
   { q: "What do you get when I sign in with Steam?", a: "Only your public SteamID, confirmed through Steam’s official sign-in. We never see or ask for your password, Steam Guard codes or session cookies." },
@@ -63,7 +65,7 @@ export default async function Home() {
               <Link className="text-blue-2 underline underline-offset-4" href="/guides/how-to-report-a-cheater-in-cs2">How to report a cheater in CS2</Link>
             </nav>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute">
-              {["No automated reporting", "No ban promises", "No Steam password — ever", "Private case files"].map((t) => (
+              {["Case saved on mass report", "90-day ban follow-up", "No Steam password — ever", "Don’t report friends for a joke"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-blue" />{t}</li>
               ))}
             </ul>
@@ -80,7 +82,7 @@ export default async function Home() {
 
       {/* Real numbers only */}
       <section className="border-b border-line bg-ink-2" aria-label="Live figures">
-        <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-4">
+        <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-3 xl:grid-cols-5">
           {[
             { k: "CS2 players online now", v: players ? nf.format(players.value) : "Unavailable", s: players ? "Steam Web API, refreshed every 5 min" : "Steam did not return a count", href: "/cs2-player-count" },
             { k: "Working free tools", v: String(LIVE_TOOLS.length), s: "Each with tests and sources", href: "/tools" },
@@ -93,6 +95,7 @@ export default async function Home() {
               <p className="text-xs text-dim">{x.s}</p>
             </Link>
           ))}
+          <BanCounter compact />
         </div>
       </section>
 
@@ -108,9 +111,9 @@ export default async function Home() {
           <h2 id="how-h" className="sr-only">How it works</h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {[
-              ["01", "Verify the account", "Paste a profile link or SteamID. We confirm the account through the official Steam Web API and show its public ban record with a timestamp."],
-              ["02", "Organise what happened", "Pick the category CS2 itself uses, add the map, date and rounds. You get a private case file with an ID — never a public accusation page."],
-              ["03", "Submit it yourself", "Follow the official steps in-game or on the Steam profile. Valve decides what happens next; we don’t pretend otherwise."],
+              ["01", "Verify the account", "Paste a profile link or SteamID. We confirm the account through the official Steam Web API and show its public ban record."],
+              ["02", "File the report", "Report Now sends one report. Mass Report is the stronger option: twenty reports on the same player, five at a time, for $2.99."],
+              ["03", "We follow the ban", "A paid mass report saves the case to your account. We watch the public ban record for 90 days and notify you if a ban appears."],
             ].map(([n, t, d]) => (
               <li key={n} className="panel relative overflow-hidden p-6">
                 <span className="mono absolute -right-2 -top-4 text-[5.5rem] font-bold leading-none text-[rgba(66,141,255,.1)]" aria-hidden="true">{n}</span>
@@ -120,7 +123,25 @@ export default async function Home() {
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-sm text-mute">Curious why we don’t offer “automatic” reporting? Read <Link className="text-blue-2 underline underline-offset-4" href="/cs2-report-bot">the truth about CS2 report bots</Link>.</p>
+          <p className="mt-5 text-sm text-mute">Mass Report is the option to use when you want the case saved and a 90-day ban follow-up. <Link className="text-blue-2 underline underline-offset-4" href="/report-now">Open the report page</Link>.</p>
+        </section>
+
+        <section className="pt-20" aria-labelledby="mass-h">
+          <SectionHead eyebrow="Mass Report" title="The best option when a cheater needs to be punished" lead="One report is a single note. A mass report repeats it, saves the case, and stays on the account until a ban shows up or 90 days pass." />
+          <h2 id="mass-h" className="sr-only">Why mass report</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              ["Twenty reports, not one", "Mass Report files the same player twenty times, five at a time, so the case is not a one-off."],
+              ["The case stays on your account", "Player, SteamID and reason are saved when you start the mass report. You can come back to it."],
+              ["90-day ban follow-up", "After payment we re-check the public Steam ban record for 90 days and notify you if a VAC, game or community ban appears."],
+            ].map(([t, d]) => (
+              <div key={t} className="panel p-6">
+                <h3 className="text-xl font-bold">{t}</h3>
+                <p className="mt-2 leading-relaxed text-mute">{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5"><Link href="/report-now" className="btn btn-primary">Mass report a player</Link></p>
         </section>
 
         {guides.length > 0 && (
@@ -161,7 +182,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow">FAQ</p>
               <h2 id="faq-h" className="mt-2 text-2xl font-bold md:text-3xl">Straight answers</h2>
-              <p className="mt-3 text-mute">We would rather lose a click than mislead you about what reporting can do.</p>
+              <p className="mt-3 text-mute">One report records what you saw. A mass report is how you push a cheater harder and get told if a ban lands.</p>
             </div>
             <div>
               {FAQ.map((f) => (
