@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { SteamSummary } from "@/lib/steam/api";
+import { CopyButton } from "@/components/client-ui";
 
 const CONSENT_COOKIE = "cs2p_report_consent";
 
@@ -383,7 +384,19 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
               <div className="rounded-xl border border-purple-500/40 bg-purple-500/10 p-5 text-lg font-semibold text-purple-100">Opening NowPayments checkout…</div>
             )}
             {status.type === "done" && (
-              <div className="rounded-xl border border-green-500/40 bg-green-500/10 p-5 text-base whitespace-pre-line text-emerald-50">{status.message}</div>
+              <div className="rounded-xl border border-green-500/40 bg-green-500/10 p-5 text-base text-emerald-50">
+                <div className="whitespace-pre-line">{status.message}</div>
+                <div className="mt-4 border-t border-green-400/20 pt-4">
+                  <p className="mb-2 text-sm font-semibold">Share in-game chat</p>
+                  <CopyButton
+                    key={status.message}
+                    value={`CS2Police report prepared | Reference: ${status.message.match(/^Reference: (CPL\d+)$/m)?.[1] ?? "Unavailable"} | Steam submission not verified.`}
+                    label="Copy"
+                    className="!border-green-400/40 !text-emerald-100 hover:!bg-green-400/10"
+                  />
+                  <p className="mt-2 text-xs text-emerald-100/70">Copies the reference for sharing, not a Steam submission receipt.</p>
+                </div>
+              </div>
             )}
             {status.type === "error" && (
               <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-5 text-base text-red-100">{status.message}</div>
