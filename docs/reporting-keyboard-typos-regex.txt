@@ -1,0 +1,35 @@
+# cs2 report tool -> /report-now
+(?i)^(?:ds2 report tool|fs2 report tool|xs2 report tool|vs2 report tool|s2 report tool|ccs2 report tool|sc2 report tool|cw2 report tool|ce2 report tool|ca2 report tool|cd2 report tool|cz2 report tool|cx2 report tool|c2 report tool|css2 report tool|c2s report tool|cs1 report tool|cs3 report tool|csq report tool|csw report tool|cs report tool|cs22 report tool|cs2 4eport tool|cs2 5eport tool)$
+
+# cs mass report -> /cs2-report-bot
+(?i)^(?:ds mass report|fs mass report|xs mass report|vs mass report|s mass report|ccs mass report|sc mass report|cw mass report|ce mass report|ca mass report|cd mass report|cz mass report|cx mass report|c mass report|css mass report|cs jass report|cs kass report|cs nass report|cs ass report|cs mmass report|cs amss report|cs mqss report|cs mwss report|cs msss report)$
+
+# cs reporting -> /report-now
+(?i)^(?:ds reporting|fs reporting|xs reporting|vs reporting|s reporting|ccs reporting|sc reporting|cw reporting|ce reporting|ca reporting|cd reporting|cz reporting|cx reporting|c reporting|css reporting|cs 4eporting|cs 5eporting|cs eeporting|cs teporting|cs deporting|cs feporting|cs eporting|cs rreporting|cs erporting)$
+
+# cs2 reporting -> /report-now
+(?i)^(?:ds2 reporting|fs2 reporting|xs2 reporting|vs2 reporting|s2 reporting|ccs2 reporting|sc2 reporting|cw2 reporting|ce2 reporting|ca2 reporting|cd2 reporting|cz2 reporting|cx2 reporting|c2 reporting|css2 reporting|c2s reporting|cs1 reporting|cs3 reporting|csq reporting|csw reporting|cs22 reporting|cs2 4eporting|cs2 5eporting|cs2 eeporting)$
+
+# cs2 cheater reporting -> /report-now
+(?i)^(?:ds2 cheater reporting|fs2 cheater reporting|xs2 cheater reporting|vs2 cheater reporting|s2 cheater reporting|ccs2 cheater reporting|sc2 cheater reporting|cw2 cheater reporting|ce2 cheater reporting|ca2 cheater reporting|cd2 cheater reporting|cz2 cheater reporting|cx2 cheater reporting|c2 cheater reporting|css2 cheater reporting|c2s cheater reporting|cs1 cheater reporting|cs3 cheater reporting|csq cheater reporting|csw cheater reporting|cs cheater reporting|cs22 cheater reporting|cs2 dheater reporting|cs2 fheater reporting|cs2 chater reporting)$
+
+# cs2 cheater report bot -> /cs2-report-bot
+(?i)^(?:ds2 cheater report bot|fs2 cheater report bot|xs2 cheater report bot|vs2 cheater report bot|s2 cheater report bot|ccs2 cheater report bot|sc2 cheater report bot|cw2 cheater report bot|ce2 cheater report bot|ca2 cheater report bot|cd2 cheater report bot|cz2 cheater report bot|cx2 cheater report bot|c2 cheater report bot|css2 cheater report bot|c2s cheater report bot|cs1 cheater report bot|cs3 cheater report bot|csq cheater report bot|csw cheater report bot|cs cheater report bot|cs22 cheater report bot|cs2 dheater report bot|cs2 fheater report bot)$
+
+# reportbot cs -> /cs2-report-bot
+(?i)^(?:4eportbot cs|5eportbot cs|eeportbot cs|teportbot cs|deportbot cs|feportbot cs|eportbot cs|rreportbot cs|erportbot cs|r3portbot cs|r4portbot cs|rwportbot cs|rrportbot cs|rsportbot cs|rdportbot cs|rportbot cs|reeportbot cs|rpeortbot cs|re0ortbot cs|reoortbot cs|relortbot cs|reortbot cs|repportbot cs|reoprtbot cs)$
+
+# cs2 reportbot -> /cs2-report-bot
+(?i)^(?:ds2 reportbot|fs2 reportbot|xs2 reportbot|vs2 reportbot|s2 reportbot|ccs2 reportbot|sc2 reportbot|cw2 reportbot|ce2 reportbot|ca2 reportbot|cd2 reportbot|cz2 reportbot|cx2 reportbot|c2 reportbot|css2 reportbot|c2s reportbot|cs1 reportbot|cs3 reportbot|csq reportbot|csw reportbot|cs reportbot|cs22 reportbot|cs2 4eportbot|cs2 5eportbot)$
+
+# report cs2 cheater -> /report-now
+(?i)^(?:4eport cs2 cheater|5eport cs2 cheater|eeport cs2 cheater|teport cs2 cheater|deport cs2 cheater|feport cs2 cheater|eport cs2 cheater|rreport cs2 cheater|erport cs2 cheater|r3port cs2 cheater|r4port cs2 cheater|rwport cs2 cheater|rrport cs2 cheater|rsport cs2 cheater|rdport cs2 cheater|rport cs2 cheater|reeport cs2 cheater|rpeort cs2 cheater|re0ort cs2 cheater|reoort cs2 cheater|relort cs2 cheater|reort cs2 cheater|repport cs2 cheater|reoprt cs2 cheater)$
+
+# steam report bot -> /cs2-report-bot
+(?i)^(?:wteam report bot|eteam report bot|ateam report bot|dteam report bot|zteam report bot|xteam report bot|team report bot|ssteam report bot|tseam report bot|s5eam report bot|s6eam report bot|sream report bot|syeam report bot|sfeam report bot|sgeam report bot|seam report bot|stteam report bot|setam report bot|st3am report bot|st4am report bot|stwam report bot|stram report bot|stsam report bot|stdam report bot)$
+
+# counter strike 2 report tool -> /report-now
+(?i)^(?:dounter strike 2 report tool|founter strike 2 report tool|xounter strike 2 report tool|vounter strike 2 report tool|ounter strike 2 report tool|ccounter strike 2 report tool|ocunter strike 2 report tool|c0unter strike 2 report tool|c9unter strike 2 report tool|ciunter strike 2 report tool|cpunter strike 2 report tool|ckunter strike 2 report tool|clunter strike 2 report tool|cunter strike 2 report tool|coounter strike 2 report tool|cuonter strike 2 report tool|co7nter strike 2 report tool|co8nter strike 2 report tool|coynter strike 2 report tool|cointer strike 2 report tool|cohnter strike 2 report tool|cojnter strike 2 report tool|conter strike 2 report tool|couunter strike 2 report tool)$
+
+# how to report a cheater in cs2 -> /guides/how-to-report-a-cheater-in-cs2
+(?i)^(?:yow to report a cheater in cs2|uow to report a cheater in cs2|gow to report a cheater in cs2|jow to report a cheater in cs2|bow to report a cheater in cs2|now to report a cheater in cs2|ow to report a cheater in cs2|hhow to report a cheater in cs2|ohw to report a cheater in cs2|h0w to report a cheater in cs2|h9w to report a cheater in cs2|hiw to report a cheater in cs2|hpw to report a cheater in cs2|hkw to report a cheater in cs2|hlw to report a cheater in cs2|hw to report a cheater in cs2|hoow to report a cheater in cs2|hwo to report a cheater in cs2|ho2 to report a cheater in cs2|ho3 to report a cheater in cs2|hoq to report a cheater in cs2|hoe to report a cheater in cs2|hoa to report a cheater in cs2|hos to report a cheater in cs2)$

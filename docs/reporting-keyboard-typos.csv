@@ -1,0 +1,290 @@
+query,canonical_phrase,canonical_path,keyboard_error
+ds2 report tool,cs2 report tool,/report-now,adjacent_key
+fs2 report tool,cs2 report tool,/report-now,adjacent_key
+xs2 report tool,cs2 report tool,/report-now,adjacent_key
+vs2 report tool,cs2 report tool,/report-now,adjacent_key
+s2 report tool,cs2 report tool,/report-now,missed_key
+ccs2 report tool,cs2 report tool,/report-now,double_key
+sc2 report tool,cs2 report tool,/report-now,transposed_keys
+cw2 report tool,cs2 report tool,/report-now,adjacent_key
+ce2 report tool,cs2 report tool,/report-now,adjacent_key
+ca2 report tool,cs2 report tool,/report-now,adjacent_key
+cd2 report tool,cs2 report tool,/report-now,adjacent_key
+cz2 report tool,cs2 report tool,/report-now,adjacent_key
+cx2 report tool,cs2 report tool,/report-now,adjacent_key
+c2 report tool,cs2 report tool,/report-now,missed_key
+css2 report tool,cs2 report tool,/report-now,double_key
+c2s report tool,cs2 report tool,/report-now,transposed_keys
+cs1 report tool,cs2 report tool,/report-now,adjacent_key
+cs3 report tool,cs2 report tool,/report-now,adjacent_key
+csq report tool,cs2 report tool,/report-now,adjacent_key
+csw report tool,cs2 report tool,/report-now,adjacent_key
+cs report tool,cs2 report tool,/report-now,missed_key
+cs22 report tool,cs2 report tool,/report-now,double_key
+cs2 4eport tool,cs2 report tool,/report-now,adjacent_key
+cs2 5eport tool,cs2 report tool,/report-now,adjacent_key
+ds mass report,cs mass report,/cs2-report-bot,adjacent_key
+fs mass report,cs mass report,/cs2-report-bot,adjacent_key
+xs mass report,cs mass report,/cs2-report-bot,adjacent_key
+vs mass report,cs mass report,/cs2-report-bot,adjacent_key
+s mass report,cs mass report,/cs2-report-bot,missed_key
+ccs mass report,cs mass report,/cs2-report-bot,double_key
+sc mass report,cs mass report,/cs2-report-bot,transposed_keys
+cw mass report,cs mass report,/cs2-report-bot,adjacent_key
+ce mass report,cs mass report,/cs2-report-bot,adjacent_key
+ca mass report,cs mass report,/cs2-report-bot,adjacent_key
+cd mass report,cs mass report,/cs2-report-bot,adjacent_key
+cz mass report,cs mass report,/cs2-report-bot,adjacent_key
+cx mass report,cs mass report,/cs2-report-bot,adjacent_key
+c mass report,cs mass report,/cs2-report-bot,missed_key
+css mass report,cs mass report,/cs2-report-bot,double_key
+cs jass report,cs mass report,/cs2-report-bot,adjacent_key
+cs kass report,cs mass report,/cs2-report-bot,adjacent_key
+cs nass report,cs mass report,/cs2-report-bot,adjacent_key
+cs ass report,cs mass report,/cs2-report-bot,missed_key
+cs mmass report,cs mass report,/cs2-report-bot,double_key
+cs amss report,cs mass report,/cs2-report-bot,transposed_keys
+cs mqss report,cs mass report,/cs2-report-bot,adjacent_key
+cs mwss report,cs mass report,/cs2-report-bot,adjacent_key
+cs msss report,cs mass report,/cs2-report-bot,adjacent_key
+ds reporting,cs reporting,/report-now,adjacent_key
+fs reporting,cs reporting,/report-now,adjacent_key
+xs reporting,cs reporting,/report-now,adjacent_key
+vs reporting,cs reporting,/report-now,adjacent_key
+s reporting,cs reporting,/report-now,missed_key
+ccs reporting,cs reporting,/report-now,double_key
+sc reporting,cs reporting,/report-now,transposed_keys
+cw reporting,cs reporting,/report-now,adjacent_key
+ce reporting,cs reporting,/report-now,adjacent_key
+ca reporting,cs reporting,/report-now,adjacent_key
+cd reporting,cs reporting,/report-now,adjacent_key
+cz reporting,cs reporting,/report-now,adjacent_key
+cx reporting,cs reporting,/report-now,adjacent_key
+c reporting,cs reporting,/report-now,missed_key
+css reporting,cs reporting,/report-now,double_key
+cs 4eporting,cs reporting,/report-now,adjacent_key
+cs 5eporting,cs reporting,/report-now,adjacent_key
+cs eeporting,cs reporting,/report-now,adjacent_key
+cs teporting,cs reporting,/report-now,adjacent_key
+cs deporting,cs reporting,/report-now,adjacent_key
+cs feporting,cs reporting,/report-now,adjacent_key
+cs eporting,cs reporting,/report-now,missed_key
+cs rreporting,cs reporting,/report-now,double_key
+cs erporting,cs reporting,/report-now,transposed_keys
+ds2 reporting,cs2 reporting,/report-now,adjacent_key
+fs2 reporting,cs2 reporting,/report-now,adjacent_key
+xs2 reporting,cs2 reporting,/report-now,adjacent_key
+vs2 reporting,cs2 reporting,/report-now,adjacent_key
+s2 reporting,cs2 reporting,/report-now,missed_key
+ccs2 reporting,cs2 reporting,/report-now,double_key
+sc2 reporting,cs2 reporting,/report-now,transposed_keys
+cw2 reporting,cs2 reporting,/report-now,adjacent_key
+ce2 reporting,cs2 reporting,/report-now,adjacent_key
+ca2 reporting,cs2 reporting,/report-now,adjacent_key
+cd2 reporting,cs2 reporting,/report-now,adjacent_key
+cz2 reporting,cs2 reporting,/report-now,adjacent_key
+cx2 reporting,cs2 reporting,/report-now,adjacent_key
+c2 reporting,cs2 reporting,/report-now,missed_key
+css2 reporting,cs2 reporting,/report-now,double_key
+c2s reporting,cs2 reporting,/report-now,transposed_keys
+cs1 reporting,cs2 reporting,/report-now,adjacent_key
+cs3 reporting,cs2 reporting,/report-now,adjacent_key
+csq reporting,cs2 reporting,/report-now,adjacent_key
+csw reporting,cs2 reporting,/report-now,adjacent_key
+cs22 reporting,cs2 reporting,/report-now,double_key
+cs2 4eporting,cs2 reporting,/report-now,adjacent_key
+cs2 5eporting,cs2 reporting,/report-now,adjacent_key
+cs2 eeporting,cs2 reporting,/report-now,adjacent_key
+ds2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+fs2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+xs2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+vs2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+s2 cheater reporting,cs2 cheater reporting,/report-now,missed_key
+ccs2 cheater reporting,cs2 cheater reporting,/report-now,double_key
+sc2 cheater reporting,cs2 cheater reporting,/report-now,transposed_keys
+cw2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+ce2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+ca2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cd2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cz2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cx2 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+c2 cheater reporting,cs2 cheater reporting,/report-now,missed_key
+css2 cheater reporting,cs2 cheater reporting,/report-now,double_key
+c2s cheater reporting,cs2 cheater reporting,/report-now,transposed_keys
+cs1 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cs3 cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+csq cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+csw cheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cs cheater reporting,cs2 cheater reporting,/report-now,missed_key
+cs22 cheater reporting,cs2 cheater reporting,/report-now,double_key
+cs2 dheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+cs2 fheater reporting,cs2 cheater reporting,/report-now,adjacent_key
+ds2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+fs2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+xs2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+vs2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+s2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,missed_key
+ccs2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,double_key
+sc2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,transposed_keys
+cw2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+ce2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+ca2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cd2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cz2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cx2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+c2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,missed_key
+css2 cheater report bot,cs2 cheater report bot,/cs2-report-bot,double_key
+c2s cheater report bot,cs2 cheater report bot,/cs2-report-bot,transposed_keys
+cs1 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cs3 cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+csq cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+csw cheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cs cheater report bot,cs2 cheater report bot,/cs2-report-bot,missed_key
+cs22 cheater report bot,cs2 cheater report bot,/cs2-report-bot,double_key
+cs2 dheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+cs2 fheater report bot,cs2 cheater report bot,/cs2-report-bot,adjacent_key
+4eportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+5eportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+eeportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+teportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+deportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+feportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+eportbot cs,reportbot cs,/cs2-report-bot,missed_key
+rreportbot cs,reportbot cs,/cs2-report-bot,double_key
+erportbot cs,reportbot cs,/cs2-report-bot,transposed_keys
+r3portbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+r4portbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+rwportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+rrportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+rsportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+rdportbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+rportbot cs,reportbot cs,/cs2-report-bot,missed_key
+reeportbot cs,reportbot cs,/cs2-report-bot,double_key
+rpeortbot cs,reportbot cs,/cs2-report-bot,transposed_keys
+re0ortbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+reoortbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+relortbot cs,reportbot cs,/cs2-report-bot,adjacent_key
+reortbot cs,reportbot cs,/cs2-report-bot,missed_key
+repportbot cs,reportbot cs,/cs2-report-bot,double_key
+reoprtbot cs,reportbot cs,/cs2-report-bot,transposed_keys
+ds2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+fs2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+xs2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+vs2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+s2 reportbot,cs2 reportbot,/cs2-report-bot,missed_key
+ccs2 reportbot,cs2 reportbot,/cs2-report-bot,double_key
+sc2 reportbot,cs2 reportbot,/cs2-report-bot,transposed_keys
+cw2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+ce2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+ca2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cd2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cz2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cx2 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+c2 reportbot,cs2 reportbot,/cs2-report-bot,missed_key
+css2 reportbot,cs2 reportbot,/cs2-report-bot,double_key
+c2s reportbot,cs2 reportbot,/cs2-report-bot,transposed_keys
+cs1 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cs3 reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+csq reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+csw reportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cs reportbot,cs2 reportbot,/cs2-report-bot,missed_key
+cs22 reportbot,cs2 reportbot,/cs2-report-bot,double_key
+cs2 4eportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+cs2 5eportbot,cs2 reportbot,/cs2-report-bot,adjacent_key
+4eport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+5eport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+eeport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+teport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+deport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+feport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+eport cs2 cheater,report cs2 cheater,/report-now,missed_key
+rreport cs2 cheater,report cs2 cheater,/report-now,double_key
+erport cs2 cheater,report cs2 cheater,/report-now,transposed_keys
+r3port cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+r4port cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+rwport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+rrport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+rsport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+rdport cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+rport cs2 cheater,report cs2 cheater,/report-now,missed_key
+reeport cs2 cheater,report cs2 cheater,/report-now,double_key
+rpeort cs2 cheater,report cs2 cheater,/report-now,transposed_keys
+re0ort cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+reoort cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+relort cs2 cheater,report cs2 cheater,/report-now,adjacent_key
+reort cs2 cheater,report cs2 cheater,/report-now,missed_key
+repport cs2 cheater,report cs2 cheater,/report-now,double_key
+reoprt cs2 cheater,report cs2 cheater,/report-now,transposed_keys
+wteam report bot,steam report bot,/cs2-report-bot,adjacent_key
+eteam report bot,steam report bot,/cs2-report-bot,adjacent_key
+ateam report bot,steam report bot,/cs2-report-bot,adjacent_key
+dteam report bot,steam report bot,/cs2-report-bot,adjacent_key
+zteam report bot,steam report bot,/cs2-report-bot,adjacent_key
+xteam report bot,steam report bot,/cs2-report-bot,adjacent_key
+team report bot,steam report bot,/cs2-report-bot,missed_key
+ssteam report bot,steam report bot,/cs2-report-bot,double_key
+tseam report bot,steam report bot,/cs2-report-bot,transposed_keys
+s5eam report bot,steam report bot,/cs2-report-bot,adjacent_key
+s6eam report bot,steam report bot,/cs2-report-bot,adjacent_key
+sream report bot,steam report bot,/cs2-report-bot,adjacent_key
+syeam report bot,steam report bot,/cs2-report-bot,adjacent_key
+sfeam report bot,steam report bot,/cs2-report-bot,adjacent_key
+sgeam report bot,steam report bot,/cs2-report-bot,adjacent_key
+seam report bot,steam report bot,/cs2-report-bot,missed_key
+stteam report bot,steam report bot,/cs2-report-bot,double_key
+setam report bot,steam report bot,/cs2-report-bot,transposed_keys
+st3am report bot,steam report bot,/cs2-report-bot,adjacent_key
+st4am report bot,steam report bot,/cs2-report-bot,adjacent_key
+stwam report bot,steam report bot,/cs2-report-bot,adjacent_key
+stram report bot,steam report bot,/cs2-report-bot,adjacent_key
+stsam report bot,steam report bot,/cs2-report-bot,adjacent_key
+stdam report bot,steam report bot,/cs2-report-bot,adjacent_key
+dounter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+founter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+xounter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+vounter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+ounter strike 2 report tool,counter strike 2 report tool,/report-now,missed_key
+ccounter strike 2 report tool,counter strike 2 report tool,/report-now,double_key
+ocunter strike 2 report tool,counter strike 2 report tool,/report-now,transposed_keys
+c0unter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+c9unter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+ciunter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+cpunter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+ckunter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+clunter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+cunter strike 2 report tool,counter strike 2 report tool,/report-now,missed_key
+coounter strike 2 report tool,counter strike 2 report tool,/report-now,double_key
+cuonter strike 2 report tool,counter strike 2 report tool,/report-now,transposed_keys
+co7nter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+co8nter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+coynter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+cointer strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+cohnter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+cojnter strike 2 report tool,counter strike 2 report tool,/report-now,adjacent_key
+conter strike 2 report tool,counter strike 2 report tool,/report-now,missed_key
+couunter strike 2 report tool,counter strike 2 report tool,/report-now,double_key
+yow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+uow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+gow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+jow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+bow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+now to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+ow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,missed_key
+hhow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,double_key
+ohw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,transposed_keys
+h0w to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+h9w to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hiw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hpw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hkw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hlw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hw to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,missed_key
+hoow to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,double_key
+hwo to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,transposed_keys
+ho2 to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+ho3 to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hoq to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hoe to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hoa to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+hos to report a cheater in cs2,how to report a cheater in cs2,/guides/how-to-report-a-cheater-in-cs2,adjacent_key
+cs2 chater reporting,cs2 cheater reporting,/report-now,missed_key

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { adminPage } from "@/lib/admin";
+import { db } from "@/lib/db";
+import { SIMULATION_CLICK_EVENT, TRACKED_LOOKUP_EVENT } from "@/lib/steam/tracked-profile";
 import {
   REALTIME_WINDOW_MIN, SESSION_GAP_MIN, breakdown, checkoutFunnel, dailySeries, errorsByKind, fmtDelta, fmtPct, localDate, parseRange, pctChange, rangeQuery,
   realtimeVisitors, registrationsSeries, reportFunnel, summary, toolUsage, topSearches, type Dimension, type Table,
@@ -20,7 +22,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const prevFrom = localDate(r.prev.start, r.tz);
   const top = (dim: Dimension) => breakdown(dim, r.cur, r, 1, 8);
 
-  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, report, checkout, searches, errKinds, notFound] = await Promise.all([
+  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, report, checkout, searches, errKinds, notFound, reportClicks, featuredLookups] = await Promise.all([
     realtimeVisitors(r, now).catch(() => null),
     summary(r.cur, r),
     r.compare ? summary(r.prev, r) : null,
@@ -35,6 +37,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     topSearches(r.cur, r),
     errorsByKind(r.cur),
     breakdown("404s", r.cur, r, 1, 8),
+    db.event.count({ where: { name: SIMULATION_CLICK_EVENT, ts: { gte: r.cur.start, lt: r.cur.end } } }).catch(() => null),
+    db.event.count({ where: { name: TRACKED_LOOKUP_EVENT, ts: { gte: r.cur.start, lt: r.cur.end } } }).catch(() => null),
   ]);
 
   const delta = (c: number, p: number | undefined) => (r.compare && p !== undefined ? fmtDelta(pctChange(c, p)) : undefined);
@@ -71,6 +75,16 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         Sessions are an approximation: a visitor’s page views separated by more than {SESSION_GAP_MIN} minutes start a new session.
         Events have no bot/staff flag: bots are dropped at ingestion and staff are excluded by matching the visitor hash against staff page views.
       </Note>
+
+      <section id="reporting-activity" className="mt-5 scroll-mt-6">
+        <Card title="Reporting activity">
+          <dl className="grid gap-3 sm:grid-cols-2">
+            <div><dt className="text-sm text-mute">Report simulation clicks</dt><dd className="mono mt-1 text-2xl font-bold">{reportClicks === null ? "Unavailable" : reportClicks.toLocaleString("en-US")}</dd></div>
+            <div><dt className="text-sm text-mute">ChutmarikaIL lookups</dt><dd className="mono mt-1 text-2xl font-bold">{featuredLookups === null ? "Unavailable" : featuredLookups.toLocaleString("en-US")}</dd></div>
+          </dl>
+          <Note>Selected date range. Counts measured clicks and successful explicit website lookup requests, not unique people or Steam submissions. Privacy opt-outs and bots are excluded at ingestion; staff may be included in these two raw aggregate counters. No searcher identities are stored for the featured profile metric.</Note>
+        </Card>
+      </section>
 
       <div className="mt-5 grid gap-4 xl:grid-cols-2">
         <Card title="Page views per day"><LineChart title="Page views per day" labels={labels} current={series.map((s) => s.pageviews)} previous={prevSeries?.map((s) => s.pageviews)} prevLabels={prevLabels} /></Card>

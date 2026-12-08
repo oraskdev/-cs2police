@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { SteamSummary } from "@/lib/steam/api";
-import { CopyButton } from "@/components/client-ui";
+import { CopyButton, track } from "@/components/client-ui";
 
 const CONSENT_COOKIE = "cs2p_report_consent";
 
@@ -38,7 +38,7 @@ async function resolveIdentity(input: string): Promise<{ name: string; steamId: 
     const r = await fetch("/api/lookup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ input, bareVanity: true }),
+      body: JSON.stringify({ input, bareVanity: true, purpose: "report_resolution" }),
     });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j?.ok) throw new Error("lookup");
@@ -58,7 +58,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
   const [profilePreview, setProfilePreview] = useState<
     | { input: string; state: "loading" }
     | { input: string; state: "error"; message: string }
-    | { input: string; state: "ready"; summary: SteamSummary }
+    | { input: string; state: "ready"; summary: SteamSummary; featuredProfile: boolean }
     | null
   >(null);
   const previewRequest = useRef(0);
@@ -88,7 +88,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
         setProfilePreview({ input, state: "error", message });
         return;
       }
-      setProfilePreview({ input, state: "ready", summary });
+      setProfilePreview({ input, state: "ready", summary, featuredProfile: data.profile.featuredProfile === true });
     } catch {
       if (request === previewRequest.current) {
         setProfilePreview({ input, state: "error", message: "Could not check the profile. Please try again." });
@@ -284,6 +284,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
           {currentPreview?.state === "error" && (
             <div className="mt-3 rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-100" role="alert">{currentPreview.message}</div>
           )}
+          {currentPreview?.state === "ready" && currentPreview.featuredProfile && <p className="mt-3 rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm text-emerald-100"><strong>Formally known pro-player account</strong> <span className="text-xs">— site-owner note, not independently verified.</span></p>}
           {currentPreview?.state === "ready" && (
             <div className="agent-in mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-blue-400/25 bg-black/20 p-4">
               {/* Steam avatar URLs are validated by the existing Steam lookup service. */}
@@ -339,7 +340,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
         />
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <button type="button" onClick={() => handleReport(false)} className="min-h-16 rounded-xl bg-blue-600 px-6 text-lg font-semibold text-white hover:bg-blue-700 disabled:opacity-50" disabled={running}>
+          <button type="button" onClick={() => { track("report_simulation_click", "report-now"); handleReport(false); }} className="min-h-16 rounded-xl bg-blue-600 px-6 text-lg font-semibold text-white hover:bg-blue-700 disabled:opacity-50" disabled={running}>
             Report Now
           </button>
           <button type="button" onClick={() => handleReport(true)} className="min-h-16 rounded-xl bg-purple-600 px-6 text-lg font-semibold text-white hover:bg-purple-700 disabled:opacity-50" disabled={running}>

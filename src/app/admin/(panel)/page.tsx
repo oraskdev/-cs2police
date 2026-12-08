@@ -2,6 +2,7 @@ import Link from "next/link";
 import { adminPage } from "@/lib/admin";
 import { can, type Permission } from "@/lib/rbac";
 import { db } from "@/lib/db";
+import { SIMULATION_CLICK_EVENT, TRACKED_LOOKUP_EVENT } from "@/lib/steam/tracked-profile";
 import { env } from "@/lib/env";
 import { getAllSettings } from "@/lib/settings";
 import { REALTIME_WINDOW_MIN, realtimeVisitors } from "@/lib/admin/analytics";
@@ -25,7 +26,7 @@ export default async function AdminOverview() {
   const skip = Promise.resolve(null);
   const usersAgg = has("users.read_aggregate") || has("users.read");
 
-  const [usersTotal, usersNew, liveSessions, suspended, openTickets, casesToday, revenue, pendingOrders, rt, review, dead, errors, heartbeat, settings] = await Promise.all([
+  const [usersTotal, usersNew, liveSessions, suspended, openTickets, casesToday, revenue, pendingOrders, rt, review, dead, errors, heartbeat, settings, simulationTotal, simulationToday, trackedTotal, trackedToday] = await Promise.all([
     usersAgg ? safe(db.user.count({ where: { state: { not: "DELETED" } } })) : skip,
     usersAgg ? safe(db.user.count({ where: { createdAt: { gte: d7 } } })) : skip,
     usersAgg ? safe(db.session.count({ where: { revokedAt: null, expiresAt: { gt: now }, lastSeenAt: { gte: new Date(now.getTime() - LIVE_SESSION_MIN * 60_000) } } })) : skip,
@@ -40,6 +41,10 @@ export default async function AdminOverview() {
     has("system.read") ? safe(db.errorLog.count({ where: { ts: { gte: d1 } } })) : skip,
     safe(workerHeartbeat(now.getTime())),
     has("settings.read") ? safe(getAllSettings()) : skip,
+    has("analytics.read") ? safe(db.event.count({ where: { name: SIMULATION_CLICK_EVENT } })) : skip,
+    has("analytics.read") ? safe(db.event.count({ where: { name: SIMULATION_CLICK_EVENT, ts: { gte: new Date(`${today}T00:00:00Z`) } } })) : skip,
+    has("analytics.read") ? safe(db.event.count({ where: { name: TRACKED_LOOKUP_EVENT } })) : skip,
+    has("analytics.read") ? safe(db.event.count({ where: { name: TRACKED_LOOKUP_EVENT, ts: { gte: new Date(`${today}T00:00:00Z`) } } })) : skip,
   ]);
   const usersHref = (q: string) => (has("users.read") ? `/admin/users?${q}` : "/admin/users/metrics");
   const flagsOff = settings ? Object.keys(settings).filter((k) => k.startsWith("flag.") && settings[k] === false && k !== "flag.maintenance" && k !== "flag.jobs_paused") : [];
@@ -67,6 +72,8 @@ export default async function AdminOverview() {
           {has("cases.read") && <Kpi label="Cases prepared today" value={casesToday} href={`/admin/cases?from=${today}`} sub="Since 00:00 UTC" />}
           {has("finance.read") && <Kpi label="Confirmed revenue (30 days)" value={revenue ? usd(revenue._sum.priceUsdCents ?? 0) : null} href="/admin/finance/orders?status=CONFIRMED" sub={revenue ? `${revenue._count._all} confirmed order${revenue._count._all === 1 ? "" : "s"} · list price in USD` : undefined} />}
           {has("finance.read") && <Kpi label="Pending orders" value={pendingOrders} href="/admin/finance/orders?status=PENDING" sub="Created, invoiced or awaiting confirmation" />}
+          {has("analytics.read") && <Kpi label="Report simulation clicks" value={simulationTotal} href="/admin/analytics#reporting-activity" sub={`${simulationToday ?? "Unavailable"} today (UTC) · retained events, not Steam reports`} />}
+          {has("analytics.read") && <Kpi label="ChutmarikaIL lookups" value={trackedTotal} href="/admin/analytics#reporting-activity" sub={`${trackedToday ?? "Unavailable"} today (UTC) · successful lookup requests, not unique people`} />}
           {has("analytics.read") && <Kpi label="Real-time visitors" value={rt} href="/admin/analytics?range=today" sub={`Active window: ${REALTIME_WINDOW_MIN} min · bots and staff excluded`} />}
           {has("content.read") && <Kpi label="Content awaiting review" value={review} href="/admin/content?status=REVIEW" />}
           {has("jobs.read") && <Kpi label="Dead-letter jobs" value={dead} href="/admin/jobs?status=DEAD" />}

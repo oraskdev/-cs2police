@@ -11,3 +11,6 @@ Editorial search targets, not measured search volumes. Use natural English and a
 | /vac-ban-checker and /steam-profile-checker | CS2 VAC ban checker; CS2 player check; Steam account checker; public Steam ban history |
 
 Monitor impressions and clicks by query and canonical URL in Search Console and Bing. Report-bot and mass-report searches lead to the educational explainer rather than promises of automated submission or punishment. Existing report processing and payment behavior are outside this SEO change.
+
+## Keyboard-error query coverage
+Added 289 unique English QWERTY typo variants in [reporting-keyboard-typos.csv](reporting-keyboard-typos.csv), with normalized query and existing canonical destination. [Regex groups](reporting-keyboard-typos-regex.txt) can be pasted individually into Search Console Performance > Query > Custom (regex). These are editorial candidates, not verified searches or volumes. Do not publish typo lists, hidden keywords or duplicate doorway pages; search engines can match corrected spelling to relevant canonical content. No Search Console connection or ranking improvement is implied.
