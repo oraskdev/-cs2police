@@ -2,12 +2,12 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "how-to-report-a-cheater-in-cs2",
-  title: "How to Report a Cheater in CS2: In-Game and Steam Steps",
-  description: "Report a suspected CS2 cheater the right way: the in-game scoreboard report, the Steam profile report, what happens afterwards and what nobody can know.",
+  title: "How to Report a Cheater in CS2: Steam & In-Game Reporting",
+  description: "CS2 cheater reporting guide: report aim hacking, wall hacking and griefing through the official in-game scoreboard or Steam profile, and understand what happens next.",
   category: "reporting",
   summary: "The most useful report is the one you file in-game from the scoreboard while the match is still running, because it is tied to that match. You can add a written report from the player's Steam profile afterwards. Valve does not tell you the outcome, and Steam Support states that nobody is VAC banned on reports alone.",
   body: [
-    "## The short version",
+    "## CS2 reporting: the short version",
     "",
     "1. Report **in-game, once**, from the scoreboard, with the category that matches what you saw.",
     "2. If you have useful detail (map, date, rounds), add a **written report from the player's Steam profile**.",
@@ -82,7 +82,7 @@ export const guide: Guide = {
     "",
     "- **Do not post SteamIDs or accusations on Steam.** Steam Support asks users not to post SteamIDs, cheats or links to cheat sites in Steam discussions. Public call-outs also become harassment very quickly when you are wrong.",
     "- **Do not abandon the match.** Leaving gives you a cooldown; it does nothing to the other player.",
-    "- **Use a mass report when one report is not enough.** A [mass report](/report-now) repeats the case, saves it to your account, and watches the public ban record for 90 days. You are notified if a ban appears. Do not use it on friends or as a joke.",
+    "- **Do not coordinate or repeat reports to pressure a ban.** See [CS2 report bots and mass reporting explained](/cs2-report-bot) for why report volume is not proof of cheating or a guaranteed ban.",
     "- **Do not report from frustration.** A report against a legitimate player is noise in a system you want to work.",
     "",
     "## Community and third-party servers",
@@ -106,5 +106,5 @@ export const guide: Guide = {
   relatedTools: ["report-cs2-player", "steam-profile-checker", "vac-ban-checker", "cs2-demo-bookmarks"],
   relatedGuides: ["vac-ban-vs-game-ban", "how-to-watch-and-download-cs2-demos", "cs2-trust-factor-explained"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-09",
 };

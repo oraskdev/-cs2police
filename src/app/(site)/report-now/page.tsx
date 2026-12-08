@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,12 +7,15 @@ import { getSetting } from "@/lib/settings";
 import { ReportSimulation } from "./ReportSimulation";
 
 const PATH = "/report-now";
-const TITLE = "Report a CS2 Player";
-const DESC = "Report a CS2 player for cheating, griefing or abusive chat. Paste a Steam profile or SteamID, choose the reason, and file it with the CS2 Report Agent.";
+const TITLE = "CS2 Report Tool — Report a Counter-Strike 2 Player";
+const DESC = "CS2 cheater reporting tool: check a Steam profile or SteamID, choose a report category, and learn how to report suspected cheating, griefing or abusive chat.";
 const FAQ = [
-  { q: "How do I report a CS2 player?", a: "Paste the Steam profile URL or SteamID, choose the reason you saw, and file the report. Reasons match the ones Counter-Strike 2 uses: aim hacking, wall hacking, other cheating, griefing and abusive communication." },
-  { q: "Can I report someone with only a SteamID?", a: "Yes. A 17-digit SteamID64, a profiles link, or a steamcommunity.com/id link all work. The page looks up the public name before you file." },
-  { q: "Does CS2Police ban the player?", a: "Valve is the one that issues a ban. A mass report is the stronger option because it repeats the case and then watches the public ban record for 90 days. We notify you if a ban appears in that window." },
+  { q: "How do I report a CS2 player?", a: "Use the CS2 report tool to check the Steam profile and choose the category that matches what you personally observed. Submit an accurate report from the in-game scoreboard or the official Steam profile." },
+  { q: "Can I report someone with only a SteamID?", a: "The profile checker accepts a SteamID64, a steamcommunity.com/profiles link or a custom Steam profile URL. Check the returned public profile to make sure you have the right account." },
+  { q: "Can a CS2 reporting website guarantee a ban?", a: "No. Only Valve or the relevant game or server operator can issue a ban. A reference shown on a third-party site is not proof that Steam received or reviewed a report." },
+  { q: "Which CS2 cheater reporting category should I use?", a: "Choose the category that best describes what you saw: aim hacking, wall hacking, other cheating, griefing or abusive communication. Do not report players solely because of account age, profile privacy or past bans." },
+  { q: "What is the difference between a CS2 report tool and a report bot?", a: "A report preparation tool helps you identify the correct public profile and organize a factual report. Automated report bots send repeated or coordinated reports. Report volume is not proof of cheating or a guaranteed route to a ban." },
+
 ];
 
 export const revalidate = 15;
@@ -38,6 +42,12 @@ export default async function Page() {
           <ReportSimulation disclaimerTitle={disclaimerTitle} disclaimerBody={disclaimerBody} />
         </Suspense>
       </div>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="reporting-faq">
+        <h2 id="reporting-faq" className="text-2xl font-bold">CS2 reporting: frequently asked questions</h2>
+        <p className="mt-3 text-sm leading-relaxed text-mute">For Counter-Strike 2 and former CS:GO players, accurate reporting starts with the right Steam account and a factual description of what happened. Follow the <Link href="/guides/how-to-report-a-cheater-in-cs2" className="text-blue-2 underline">CS2 cheater reporting guide</Link> for official submission steps, or read <Link href="/cs2-report-bot" className="text-blue-2 underline">how CS2 report bots and mass reports differ</Link>.</p>
+        <div className="mt-5">{FAQ.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><div className="faq-a">{f.a}</div></details>)}</div>
+      </section>
 
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Report a CS2 player", path: PATH }])} />
       <JsonLd data={faqLd(FAQ)} />

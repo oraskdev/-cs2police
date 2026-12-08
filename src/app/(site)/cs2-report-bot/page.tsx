@@ -5,12 +5,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { HeroForm } from "@/components/HeroForm";
 
 const PATH = "/cs2-report-bot";
-const TITLE = "CS2 Report Bot: What They Are and Why They Don’t Work";
-const DESC = "CS2 and Steam report bots explained honestly: how they claim to work, why mass reports don’t ban anyone, the risks to your account, and what actually helps.";
-export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-06" });
+const TITLE = "CS2 Report Bot & Mass Reporting: Do They Work?";
+const DESC = "What is a CS2 reportbot? Learn about CS mass reporting, Steam report bots, risks of automated reports, and legitimate CS2 cheater reporting methods.";
+export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-09" });
 
 const FAQ = [
-  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) files twenty on the same player, saves the case, and watches the public ban record for 90 days. We notify you if a ban appears. Other sites that ask for your password or promise a guaranteed ban are not this." },
+  { q: "What is a CS2 cheater report bot or CS reportbot?", a: "These are common names for automated reporting services. A locally generated report reference is not a verified Steam receipt. Use the official in-game or Steam reporting interface for a genuine report." },
+  { q: "Does CS mass reporting or a CS2 reportbot guarantee a ban?", a: "No. There is no public evidence that report volume alone guarantees a ban. Repeated or coordinated reports can be abusive; report only what you personally observed." },
   { q: "Do CS2 report bots actually get people banned?", a: "There is no public evidence that report volume alone bans anyone, and Valve has never said it does. Bans come from VAC detections and Valve’s own review systems. A site that guarantees a ban, or quotes a success percentage, is selling something it cannot verify." },
   { q: "Is using a Steam report bot against the rules?", a: "Yes. Operating networks of accounts to file automated or coordinated reports violates the Steam Subscriber Agreement and Steam’s online conduct rules, and the accounts involved can be restricted." },
   { q: "Can a website report a player through the Steam API?", a: "No. The reporting interface in Steam’s Web API is restricted to a game’s own publisher. A normal Steam Web API key and “Sign in through Steam” do not grant it." },
@@ -25,14 +26,16 @@ export default function Page() {
         <p className="eyebrow">Reporting, honestly</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">CS2 report bots: what they are and why they don’t work</h1>
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">A “CS2 report bot” is a service that uses many Steam accounts to file automated reports against one player. They break Steam’s rules, there is no evidence that report volume produces bans, and nobody outside Valve can verify a result. One accurate report that you submit yourself is the legitimate route — and it is free.</p>
-        <p className="mt-2 text-sm text-dim">Last updated <time dateTime="2026-12-06">6 December 2026</time></p>
+        <p className="mt-2 text-sm text-dim">Last updated <time dateTime="2026-12-09">9 December 2026</time></p>
       </header>
 
       <div className="mt-8 max-w-2xl"><HeroForm /></div>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
-          <h2 className="!mt-0">How report bots claim to work</h2>
+          <h2 className="!mt-0">CS2 reportbot, CS:GO report bot and CS mass reporting explained</h2>
+          <p>Searches for a CS report bot, CS2 cheater report bot or Steam mass reporting tool usually refer to automated reporting. The important distinction is between preparing a factual report and generating repeated reports against an account. A public profile lookup or a local reference does not establish that a report was sent to Steam.</p>
+          <h2>How report bots claim to work</h2>
           <p>The pitch is simple: you paste a profile link, pay or watch adverts, and a pool of bot accounts each files a report against that player. The implied promise is that enough reports will trigger an automatic ban or push the player into review.</p>
           <p>The idea dates from the CS:GO era, when community “Overwatch” reviewers judged reported players. Report-bot sellers argued that more reports meant a case was more likely to reach reviewers. Whatever was true then, Valve has not described any system in Counter-Strike 2 where the number of reports by itself issues a ban.</p>
 
@@ -60,7 +63,7 @@ export default function Page() {
           </ol>
 
           <h2>What CS2Police does</h2>
-          <p>Use <Link href="/report-now">Report a CS2 player</Link> when you have a real suspect. Report Now is one report. Mass Report is the stronger option: twenty reports, the case saved on your account, and a 90-day follow-up that notifies you if a public ban appears. Do not point it at friends as a joke. A <Link href="/steam-profile-checker">profile checker</Link> and a <Link href="/vac-ban-checker">VAC ban checker</Link> are there if you only want the public record first.</p>
+          <p>The <Link href="/report-now">CS2 report tool</Link> helps identify a public Steam account and choose a reason for a report. A <Link href="/steam-profile-checker">profile checker</Link> and a <Link href="/vac-ban-checker">VAC ban checker</Link> show public account information. For official submission steps, see the <Link href="/guides/how-to-report-a-cheater-in-cs2">CS2 reporting guide</Link>. Neither a local reference nor a later ban proves that Steam received a report.</p>
 
           <h2>Frequently asked questions</h2>
           <div className="not-prose">{FAQ.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><div className="faq-a">{f.a}</div></details>)}</div>
@@ -83,7 +86,7 @@ export default function Page() {
         </aside>
       </div>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "CS2 report bots explained", path: PATH }])} />
-      <JsonLd data={articleLd({ title: TITLE, description: DESC, path: PATH, published: "2026-12-06", modified: "2026-12-06" })} />
+      <JsonLd data={articleLd({ title: TITLE, description: DESC, path: PATH, published: "2026-12-06", modified: "2026-12-09" })} />
       <JsonLd data={faqLd(FAQ)} />
     </div>
   );

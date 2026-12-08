@@ -17,10 +17,10 @@ import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
 export const revalidate = 300;
 
 export const metadata = pageMeta({
-  title: `${SITE_NAME}: Report CS2 Cheaters the Right Way, Free Tools`,
+  title: `${SITE_NAME} — CS2 Report Tool & Steam Profile Checker`,
   absoluteTitle: true,
   ogTitle: "Report CS2 cheaters the right way",
-  description: "Report a CS2 cheater, check a Steam profile for VAC and game bans, and use free CS2 tools. Paste a SteamID and file the report on CS2Police.",
+  description: "CS2 reporting tools for Counter-Strike 2: check Steam profiles and VAC bans, prepare a cheater report, and learn how to submit it through Steam or in-game.",
   path: "/",
 });
 
@@ -59,7 +59,8 @@ export default async function Home() {
             </p>
             <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
             <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Popular searches">
-              <Link className="text-blue-2 underline underline-offset-4" href="/report-now">Report a CS2 player</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/report-now">CS2 report tool</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/cs2-report-bot">CS2 report bots explained</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/vac-ban-checker">CS2 VAC ban checker</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/steam-profile-checker">Steam profile checker</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/guides/how-to-report-a-cheater-in-cs2">How to report a cheater in CS2</Link>
