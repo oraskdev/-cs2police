@@ -18,6 +18,7 @@ export const SETTING_DEFAULTS = {
   "flag.leetify": true, // kill switch for the optional Leetify match data on player lookups (public API, key optional)
   "flag.discord": true, // kill switch only: the endpoint also needs DISCORD_PUBLIC_KEY, which is the real opt-in
   "flag.telegram": true, // kill switch only: the webhook also needs TELEGRAM_BOT_TOKEN
+  "flag.gsc": true, // kill switch only: the read-only Search Console API also needs a service account
   "flag.signups": true,
   "flag.maintenance": false,
   "flag.jobs_paused": false,

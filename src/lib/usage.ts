@@ -32,17 +32,54 @@ export function breakerReport(name: string, ok: boolean) {
   breakers.set(name, b);
 }
 
+/** Strips credentials from provider error text and URLs: key/token query params, bot tokens in paths, auth headers. */
+export function redactProviderText(text: string): string {
+  return text
+    .replace(/\b((?:api[_-]?)?key|token|access_token|secret|assertion|sig(?:nature)?)=[^&\s"']+/gi, "$1=[redacted]")
+    .replace(/\/bot[0-9]+:[A-Za-z0-9_-]+/g, "/bot[redacted]")
+    .replace(/\b(Bearer|Bot|Basic)\s+[A-Za-z0-9._~+/=:-]{8,}/g, "$1 [redacted]");
+}
+
+const lastOkWrite = new Map<string, number>();
+/**
+ * Records the last observed outcome per provider for the integrations panel. Successes are written at most every
+ * 30 s per provider and process (a failure resets that); failures are always written. Never stores URLs or secrets.
+ */
+export async function recordProviderOutcome(provider: string, ok: boolean, status: number | null, error?: string) {
+  try {
+    const now = new Date();
+    if (ok) {
+      if (Date.now() - (lastOkWrite.get(provider) ?? 0) < 30_000) return;
+      lastOkWrite.set(provider, Date.now());
+      await db.providerStatus.upsert({ where: { provider }, create: { provider, lastSuccessAt: now, lastStatus: status }, update: { lastSuccessAt: now, lastStatus: status } });
+    } else {
+      lastOkWrite.delete(provider);
+      const lastError = error ? redactProviderText(error).slice(0, 300) : null;
+      await db.providerStatus.upsert({ where: { provider }, create: { provider, lastFailureAt: now, lastStatus: status, lastError }, update: { lastFailureAt: now, lastStatus: status, lastError } });
+    }
+  } catch {}
+}
+
+/** 2xx/3xx and 404 (a valid "not found" answer) count as a successful exchange; other 4xx usually mean a key problem. */
+export function isProviderSuccess(status: number): boolean {
+  return (status >= 200 && status < 400) || status === 404;
+}
+
 /** fetch with timeout + bounded retries with exponential backoff, for fixed provider hosts only. */
 export async function providerFetch(provider: string, url: string, init: RequestInit = {}, opts: { timeoutMs?: number; retries?: number } = {}): Promise<Response> {
   if (breakerOpen(provider)) throw new Error(`${provider} temporarily unavailable (circuit open)`);
   const retries = opts.retries ?? 2;
   let lastErr: unknown;
+  let lastStatus: number | null = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, { ...init, signal: AbortSignal.timeout(opts.timeoutMs ?? 8000), cache: "no-store" });
+      lastStatus = res.status;
       if (res.status >= 500 || res.status === 429) throw new Error(`${provider} HTTP ${res.status}`);
       void countApi(provider, false);
       breakerReport(provider, true);
+      const ok = isProviderSuccess(res.status);
+      void recordProviderOutcome(provider, ok, res.status, ok ? undefined : `HTTP ${res.status}`);
       return res;
     } catch (e) {
       lastErr = e;
@@ -51,7 +88,8 @@ export async function providerFetch(provider: string, url: string, init: Request
     }
   }
   breakerReport(provider, false);
-  const msg = lastErr instanceof Error ? lastErr.message : String(lastErr);
-  void logError("provider", `${provider}: ${msg.replace(/key=[^&\s]+/gi, "key=[redacted]")}`);
+  const msg = redactProviderText(lastErr instanceof Error ? lastErr.message : String(lastErr));
+  void recordProviderOutcome(provider, false, lastStatus, msg);
+  void logError("provider", `${provider}: ${msg}`);
   throw new Error(`${provider} request failed`, { cause: lastErr });
 }

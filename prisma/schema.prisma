@@ -525,6 +525,25 @@ model ApiUsage {
   @@id([day, provider])
 }
 
+/// Last observed outcome per outbound provider (written by providerFetch). Never stores secrets or URLs.
+model ProviderStatus {
+  provider      String    @id
+  lastSuccessAt DateTime?
+  lastFailureAt DateTime?
+  lastStatus    Int?
+  lastError     String?
+  updatedAt     DateTime  @updatedAt
+}
+
+/// Google Search Console API responses, cached to stay well inside the API quota.
+model GscCache {
+  key       String   @id
+  data      Json
+  fetchedAt DateTime @default(now())
+
+  @@index([fetchedAt])
+}
+
 model SavedConfig {
   id        String   @id @default(cuid())
   userId    String

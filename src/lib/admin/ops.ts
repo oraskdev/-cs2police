@@ -70,6 +70,7 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "flag.leetify": flagMeta("Leetify match data", "Off: Leetify is never contacted and player lookups show Steam data only. The Trust Score then uses Steam signals alone."),
   "flag.discord": flagMeta("Discord distribution", "Off: Discord bot features are disabled, even if credentials are configured."),
   "flag.telegram": flagMeta("Telegram distribution", "Off: Telegram bot features are disabled, even if credentials are configured."),
+  "flag.gsc": flagMeta("Google Search Console API", "Off: the admin SEO page never calls the Search Console API (cached results are not shown either), even if a service account is configured."),
   "flag.signups": flagMeta("New sign-ups", "Off: new accounts cannot be created; existing users can still sign in."),
   "flag.maintenance": flagMeta("Maintenance mode", "On: the public site shows a maintenance notice. This is the emergency stop for the whole site."),
   "flag.jobs_paused": flagMeta("Pause all background jobs", "On: the worker claims no jobs and enqueues no schedules (heartbeat continues). Also available on Jobs & workers."),
@@ -402,6 +403,15 @@ export const SECRET_ROTATION: Record<string, string> = {
   GOOGLE_SITE_VERIFICATION: "Not a secret. Search Console → Settings → Ownership verification → HTML tag value.",
   BING_SITE_VERIFICATION: "Not a secret. Bing Webmaster Tools → Settings → Verify ownership → meta tag value.",
   INDEXNOW_KEY: "Generate a new random key (8–128 hex characters), update the env var and redeploy so /<key>.txt serves it.",
+  STEAMWEBAPI_KEY: "steamwebapi.com dashboard → API key → regenerate → update the env var → redeploy.",
+  PANDASCORE_API_TOKEN: "PandaScore dashboard → API access → regenerate the token → update the env var → redeploy.",
+  GSC_SERVICE_ACCOUNT_JSON: "Google Cloud console → IAM → Service accounts → Keys → add a new JSON key, delete the old one → update the env var (raw JSON or base64) or the secret file → redeploy. The account needs read access on the Search Console property.",
+  GSC_SITE_URL: "Not a secret. The URL-prefix property exactly as registered in Search Console, e.g. https://cs2police.com/.",
+  GSC_PROPERTY: "Not a secret. Optional explicit property id (e.g. sc-domain:cs2police.com); overrides GSC_SITE_URL for API calls.",
+  DISCORD_APP_ID: "Not a secret. Discord Developer Portal → application → General Information → Application ID.",
+  CLARITY_ID: "Not a secret. Microsoft Clarity → project → Settings → Overview → Project ID.",
+  GTM_ID: "Not a secret. Google Tag Manager → container id (GTM-XXXX).",
+  DATABASE_URL: "Hosting provider → database → rotate credentials → update DATABASE_URL on the web service and the worker → redeploy both.",
 };
 
 export const RESTORE_RUNBOOK = `Backups — managed by the hosting provider
