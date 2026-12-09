@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState, type DragEvent } from "react";
 import { ResultRow } from "@/components/client-ui";
 import { DEMO_SLICE_BYTES, HEADER_FIELDS, formatBytes, parseDemoStart, tickLabel, type DemoStart } from "./demo.logic";
@@ -110,6 +111,7 @@ export default function DemoMetadataParser() {
               </table>
             </div>
             <p className="hint">Only the header is decoded. Rounds, players, scores and events are not parsed, and nothing here says anything about how anyone played.</p>
+            <p className="hint">Want rounds, kills, damage, trades and KAST from one of your own demos? Signed-in players can upload it to the private <Link href="/match-review/demos" className="text-blue-2 underline">Demo analysis</Link> (the file is processed on our server and deleted straight after).</p>
           </>
         )}
       </div>

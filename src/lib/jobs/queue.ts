@@ -81,6 +81,7 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "seo.inspect", intervalSec: 7200, description: "SEO autopilot: Google URL Inspection for up to 30 sitemap URLs (key pages daily, then never-checked, not-indexed, stale)" },
   { type: "seo.audit", intervalSec: 43200, description: "SEO autopilot: live audit of every sitemap URL (status, noindex, canonical, title, description, H1)" },
   { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
+  { type: "demo.cleanup", intervalSec: 3600, description: "Demo analysis: fail uploads stuck for over an hour and delete orphaned temporary demo files" },
   { type: "inventory.discover", intervalSec: 900, description: "Discover public CS2 inventories from seed accounts and public friend lists (rate-limited, capped per day)" },
 ];
 

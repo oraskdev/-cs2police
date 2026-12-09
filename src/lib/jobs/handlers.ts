@@ -15,6 +15,7 @@ import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
+import { cleanupDemos, processDemo } from "../demo/service";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -233,6 +234,10 @@ export const handlers: Record<string, Handler> = {
   "esports.teams": async () => syncTeams(),
 
   /** Rate-limited discovery of public inventories from seed accounts and public friend lists. */
+  /** Parse one uploaded demo in an isolated child process (time and memory limited); see src/lib/demo/service.ts. */
+  "demo.parse": async (payload) => (typeof payload?.id === "string" ? processDemo(payload.id) : { skipped: "no id" }),
+  "demo.cleanup": async () => cleanupDemos(),
+
   "inventory.discover": async () => {
     if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
     if (!(await flag("flag.inventory_discovery"))) return { skipped: "discovery paused" };

@@ -4,9 +4,19 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { MAPS, MAP_LABEL, MISTAKES, MODES, type Aggregate, type Insight, type MatchStats } from "@/lib/match-review";
 
-type Row = { id: string; playedAt: string; map: string; mode: string; roundsWon: number; roundsLost: number; kills: number; deaths: number; assists: number; damage: number | null; kastRounds: number | null; headshots: number | null; mistakes: string[]; notes: string | null; stats: MatchStats };
+type Row = { id: string; playedAt: string; map: string; mode: string; source?: string; roundsWon: number; roundsLost: number; kills: number; deaths: number; assists: number; damage: number | null; kastRounds: number | null; headshots: number | null; mistakes: string[]; notes: string | null; stats: MatchStats };
 type Data = { matches: Row[]; total: Aggregate; byMap: { map: string; stats: Aggregate }[]; insights: Insight[] };
-type Coach = { status: { available: boolean; reason?: string; usedToday: number; limitToday: number }; history: { id: string; question: string; answer: string; createdAt: string; cached: boolean }[] };
+type Coach = { status: { available: boolean; reason?: string; usedToday: number; limitToday: number }; history: { id: string; question: string; answer: string; createdAt: string; cached: boolean }[]; data?: { matches: number; demos: number; training: number } };
+type Kind = "question" | "weekly_review" | "training_plan" | "performance_review" | "map_plan";
+
+/** History label for the fixed request kinds (free questions are shown as typed). */
+function askedLabel(q: string): string {
+  if (q === "weekly_review") return "Weekly progress review";
+  if (q === "training_plan") return "Personal 7-day practice routine";
+  if (q === "performance_review") return "Performance review";
+  if (q.startsWith("map_plan:")) return `Map plan: ${mapName(q.slice(9))}`;
+  return q;
+}
 
 const mapName = (m: string) => MAP_LABEL[m as keyof typeof MAP_LABEL] ?? m;
 const fmt = (v: number | null | undefined, suffix = "") => (v == null ? "—" : `${v}${suffix}`);
@@ -35,6 +45,7 @@ export function MatchReview() {
   const [q, setQ] = useState("");
   const [asking, setAsking] = useState(false);
   const [coachErr, setCoachErr] = useState<string | null>(null);
+  const [planMap, setPlanMap] = useState<string>("mirage");
 
   const load = useCallback(async () => {
     try {
@@ -65,9 +76,9 @@ export function MatchReview() {
     if (!confirm("Delete ALL your recorded matches? This cannot be undone.")) return;
     try { await api("/api/me/matches", { method: "DELETE" }); await load(); } catch (e) { setErr((e as Error).message); }
   }
-  async function ask(kind: "question" | "weekly_review" | "training_plan") {
+  async function ask(kind: Kind) {
     setCoachErr(null); setAsking(true);
-    try { await api("/api/coach", { method: "POST", body: JSON.stringify({ kind, question: kind === "question" ? q : "" }) }); if (kind === "question") setQ(""); await load(); }
+    try { await api("/api/coach", { method: "POST", body: JSON.stringify({ kind, question: kind === "question" ? q : "", ...(kind === "map_plan" ? { map: planMap } : {}) }) }); if (kind === "question") setQ(""); await load(); }
     catch (e) { setCoachErr((e as Error).message); } finally { setAsking(false); }
   }
   async function clearCoach() {
@@ -109,6 +120,14 @@ export function MatchReview() {
             )}
           </>
         )}
+      </section>
+
+      <section aria-labelledby="mr-demos" className="panel flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="mr-demos" className="text-lg font-bold">Demo analysis</h2>
+          <p className="mt-1 text-sm text-mute">Upload your own CS2 demo for a round timeline, kills, damage, utility, opening duels and trades, then add your line here with one click.</p>
+        </div>
+        <Link href="/match-review/demos" className="btn btn-primary shrink-0">Analyse a demo</Link>
       </section>
 
       {data && data.insights.length > 0 && (
@@ -163,15 +182,36 @@ export function MatchReview() {
           <h2 id="mr-coach" className="text-lg font-bold">AI Coach</h2>
           {coach && <span className="badge">{coach.status.usedToday}/{coach.status.limitToday} today</span>}
         </div>
-        <p className="hint">The coach sees only totals from your recorded matches (counts, K/D, ADR, KAST, win rates by map, your issue tags) and your question. It never receives your Steam ID, name, email, dates or notes, and it has not watched your games. Answers are AI-generated advice, can be wrong, and are stored here until you delete them.</p>
+        {coach?.data && (
+          <p className="mt-2 text-sm text-mute">
+            Based on: <strong className="text-silver">{coach.data.matches}</strong> recorded matches, <strong className="text-silver">{coach.data.demos}</strong> analysed demos, <strong className="text-silver">{coach.data.training}</strong> training results (90 days), and your Leetify profile if it is public.
+            {coach.data.demos === 0 && " Without demos the coach only has your typed match numbers, and it says so."}
+          </p>
+        )}
+        <details className="mt-2 text-sm text-mute">
+          <summary className="cursor-pointer font-semibold text-silver">What the coach receives (privacy)</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>Only totals and averages: match counts, K/D, ADR, KAST and win rates (overall, by map, trends), your issue tags, your own stats from analysed demos (duels, trades, utility), training personal bests and streaks, and, when your Leetify profile is public, Leetify&apos;s aggregate ratings.</li>
+            <li>Never: your Steam ID, account or in-game name, other players&apos; names, email, dates, file names or your notes. Requests go to Anthropic (or OpenAI as a fallback).</li>
+            <li>It has not watched your games. Demo figures come from the demo file, not video. Answers are AI-generated advice and can be wrong.</li>
+            <li>Questions and answers are stored in your account until you delete them (button below), and are part of your data export.</li>
+            <li>Leetify figures: Data Provided by Leetify.</li>
+          </ul>
+        </details>
         {coach && !coach.status.available && <p className="mt-3 rounded-lg border border-line p-3 text-sm text-mute">{coach.status.reason}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("weekly_review")}>Review my progress</button>
-          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("training_plan")}>Build a 7-day practice plan</button>
+          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("performance_review")}>Performance review</button>
+          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("weekly_review")}>Weekly progress review</button>
+          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("training_plan")}>Personal 7-day practice routine</button>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label htmlFor="mr-planmap" className="sr-only">Map for a map plan</label>
+          <select id="mr-planmap" className="select w-auto" value={planMap} onChange={(e) => setPlanMap(e.target.value)}>{MAPS.filter((m) => m !== "other").map((m) => <option key={m} value={m}>{mapName(m)}</option>)}</select>
+          <button type="button" className="btn btn-ghost btn-sm" disabled={asking || !coach?.status.available} onClick={() => void ask("map_plan")}>Map improvement plan</button>
         </div>
         <form className="mt-3 flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); void ask("question"); }}>
           <label htmlFor="mr-q" className="sr-only">Ask the coach</label>
-          <input id="mr-q" className="input flex-1" value={q} maxLength={800} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Why do I lose so many rounds on Nuke?" />
+          <input id="mr-q" className="input flex-1" value={q} maxLength={800} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Why do I lose so many rounds on Nuke? Or: how do I fix stutter?" />
           <button className="btn btn-primary" type="submit" disabled={asking || q.trim().length < 5 || !coach?.status.available}>{asking ? "Thinking…" : "Ask"}</button>
         </form>
         {coachErr && <p role="alert" className="mt-2 text-sm text-danger">{coachErr}</p>}
@@ -181,7 +221,7 @@ export function MatchReview() {
               {coach.history.map((h) => (
                 <li key={h.id} className="rounded-xl border border-line p-4">
                   <p className="text-xs text-dim">{new Date(h.createdAt).toLocaleString()} {h.cached && "· from cache"}</p>
-                  <p className="mt-1 font-semibold text-silver">{h.question === "weekly_review" ? "Progress review" : h.question === "training_plan" ? "7-day practice plan" : h.question}</p>
+                  <p className="mt-1 font-semibold text-silver">{askedLabel(h.question)}</p>
                   <div className="mt-2"><AnswerText text={h.answer} /></div>
                 </li>
               ))}
@@ -201,7 +241,7 @@ export function MatchReview() {
                 {data.matches.map((m) => (
                   <tr key={m.id} className="border-t border-line">
                     <td className="py-2">{m.playedAt.slice(0, 10)}</td>
-                    <td>{mapName(m.map)}</td>
+                    <td>{mapName(m.map)}{m.source === "demo" && <span className="badge ml-2" title="Imported from your demo analysis">demo</span>}</td>
                     <td><span className={m.stats.result === "win" ? "text-[#bbf7d0]" : m.stats.result === "loss" ? "text-[#ffd4d4]" : ""}>{m.roundsWon}:{m.roundsLost}</span></td>
                     <td>{m.kills}-{m.deaths}-{m.assists}</td>
                     <td>{m.stats.kd ?? (m.deaths === 0 ? "no deaths" : "—")}</td>

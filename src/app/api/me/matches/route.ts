@@ -11,7 +11,7 @@ export const GET = route(async () => {
   const { user } = await requireUser();
   const rows = await db.matchRecord.findMany({ where: { userId: user.id }, orderBy: { playedAt: "desc" }, take: MAX_MATCHES });
   return json({
-    matches: rows.map((m) => ({ id: m.id, playedAt: m.playedAt.toISOString(), map: m.map, mode: m.mode, roundsWon: m.roundsWon, roundsLost: m.roundsLost, kills: m.kills, deaths: m.deaths, assists: m.assists, damage: m.damage, kastRounds: m.kastRounds, headshots: m.headshots, mistakes: m.mistakes, notes: m.notes, stats: matchStats(m) })),
+    matches: rows.map((m) => ({ id: m.id, playedAt: m.playedAt.toISOString(), map: m.map, mode: m.mode, source: m.source, roundsWon: m.roundsWon, roundsLost: m.roundsLost, kills: m.kills, deaths: m.deaths, assists: m.assists, damage: m.damage, kastRounds: m.kastRounds, headshots: m.headshots, mistakes: m.mistakes, notes: m.notes, stats: matchStats(m) })),
     total: aggregate(rows), byMap: byMap(rows), insights: insights(rows),
   });
 });

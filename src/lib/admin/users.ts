@@ -461,6 +461,7 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     await tx.userFavorite.deleteMany({ where: { userId: id } });
     await tx.dashboardLayout.deleteMany({ where: { userId: id } });
     await tx.coachMessage.deleteMany({ where: { userId: id } });
+    await tx.demoAnalysis.deleteMany({ where: { userId: id } }); // temp files of queued demos are removed by demo.cleanup
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
     await eraseFeedback(tx, id);
     await tx.giveawayEntry.deleteMany({ where: { userId: id } }); // giveaway entry with its encrypted email and trade link

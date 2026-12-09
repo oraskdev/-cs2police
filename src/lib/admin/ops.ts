@@ -22,6 +22,7 @@ export const SETTING_GROUPS = [
   { id: "alerts", title: "Alerts routing", lead: "Where the alerts.check job sends notifications." },
   { id: "legal", title: "Legal documents", lead: "Date shown as “last updated” on the legal pages." },
   { id: "ai", title: "AI coach spending", lead: "Hard limits checked before every AI request. Costs are estimates from token counts and the published list prices in src/lib/coach.ts." },
+  { id: "demo", title: "Demo analysis limits", lead: "Server-side CS2 demo parsing. Each parse runs in its own process with these hard limits; the uploaded file is deleted straight after." },
   { id: "managed", title: "Managed elsewhere", lead: "Stored as settings but edited from their own module." },
 ] as const;
 export type SettingGroupId = (typeof SETTING_GROUPS)[number]["id"];
@@ -51,6 +52,11 @@ export const SETTING_META: Record<SettingKey, Meta> = {
   "coach.model_simple": { group: "ai", label: "Model for short questions", help: "Anthropic model id used for short questions (economical).", editor: "text", schema: z.string().trim().min(3).max(80) },
   "coach.model_complex": { group: "ai", label: "Model for full reviews", help: "Anthropic model id used for weekly reviews and longer questions.", editor: "text", schema: z.string().trim().min(3).max(80) },
   "coach.model_fallback": { group: "ai", label: "Fallback model (OpenAI)", help: "OpenAI model id used only if the Anthropic request fails.", editor: "text", schema: z.string().trim().min(3).max(80) },
+  "flag.demo_analysis": flagMeta("Demo analysis uploads", "Off: no new demo uploads are accepted and queued demos are not parsed (they fail with a notice). Existing analyses stay readable and deletable."),
+  "demo.max_upload_mb": intMeta("demo", "Demo upload size limit", "Largest demo file accepted, compressed or not. Uploads stream to the server's temp disk and are deleted right after parsing.", 1, 2000, "MB"),
+  "demo.daily_cap": intMeta("demo", "Demo uploads per user per day", "Rolling 24 hours, counted per account.", 0, 100, "uploads"),
+  "demo.parse_timeout_sec": intMeta("demo", "Demo parse time limit", "The parser process is killed after this long and the analysis fails with a notice.", 10, 900, "seconds"),
+  "demo.max_memory_mb": intMeta("demo", "Demo parser memory limit", "Heap (anonymous) memory of the parser process. It is killed above this. The demo file itself is memory-mapped and not counted.", 128, 8000, "MB"),
   "flag.reporting": flagMeta("Report assistant", "Off: the report assistant stops preparing or saving cases; existing cases stay readable."),
   "flag.premium_checkout": flagMeta("Premium checkout (live payments)", "Off: no new orders or invoices can be created. Keep off until live payments and the legal review are approved."),
   "flag.watchlist": flagMeta("Watchlist & ban monitoring", "Off: the watchlist.poll job skips its run and no ban-change notifications are created."),

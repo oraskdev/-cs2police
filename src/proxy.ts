@@ -103,4 +103,6 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|sw.js|widget.js|manifest.webmanifest).*)"] };
+// The demo upload is excluded: with a proxy in front, Next.js buffers the whole request body in memory and cuts it at
+// proxyClientMaxBodySize (10 MB). The route sets its own no-store / noindex headers and checks the Origin itself.
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|sw.js|widget.js|manifest.webmanifest|api/me/demos/upload).*)"] };
