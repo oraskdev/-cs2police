@@ -6,8 +6,9 @@ import { gameplayComponents } from "./groups/gameplay.components";
 import { practiceComponents } from "./groups/practice.components";
 import { dataComponents } from "./groups/data.components";
 import { faceitComponents } from "./groups/faceit.components";
+import { researchComponents } from "./groups/research.components";
 
 /** slug → lazily loaded interactive component (each tool ships as its own chunk). */
 export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
-  ...steamComponents, ...sensComponents, ...configComponents, ...gameplayComponents, ...practiceComponents, ...dataComponents, ...faceitComponents,
+  ...steamComponents, ...sensComponents, ...configComponents, ...gameplayComponents, ...practiceComponents, ...dataComponents, ...faceitComponents, ...researchComponents,
 };

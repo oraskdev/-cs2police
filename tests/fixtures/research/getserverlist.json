@@ -1,0 +1,14 @@
+{
+ "_note": "Synthetic fixture in the documented shape of IGameServersService/GetServerList. Addresses are from documentation ranges (RFC 5737); names are invented.",
+ "response": {
+  "servers": [
+   { "addr": "192.0.2.10:27015", "gameport": 27015, "steamid": "90000000000000001", "name": "Test Retakes #1 | 128 tick", "appid": 730, "gamedir": "csgo", "version": "1.42.0.1", "product": "cs2", "region": 3, "players": 9, "max_players": 10, "bots": 0, "map": "de_mirage", "secure": true, "dedicated": true, "os": "l", "gametype": "retakes,128tick" },
+   { "addr": "192.0.2.11:27016", "gameport": 27020, "steamid": "90000000000000002", "name": "Surf Beginner", "appid": 730, "gamedir": "csgo", "version": "1.42.0.1", "product": "cs2", "region": 255, "players": 3, "max_players": 32, "bots": 2, "map": "surf_utopia", "secure": false, "dedicated": true, "os": "w", "gametype": "surf" },
+   { "addr": "198.51.100.7:27015", "gameport": 27015, "steamid": "90000000000000003", "name": "Deathmatch Mirage", "appid": 730, "gamedir": "csgo", "version": "1.42.0.1", "product": "cs2", "region": 0, "players": 20, "max_players": 20, "bots": 0, "map": "de_mirage", "secure": true, "dedicated": true, "os": "l", "gametype": "dm" },
+   { "addr": "not-an-ip:27015", "gameport": 27015, "name": "Broken address", "appid": 730, "players": 1, "max_players": 10, "map": "de_dust2" },
+   { "addr": "203.0.113.5:27015", "gameport": 0, "name": "Port from addr", "appid": 730, "players": 0, "max_players": 12, "map": "de_inferno", "region": 3, "secure": true },
+   { "addr": "203.0.113.9:27015", "gameport": 27015, "name": "Other game", "appid": 440, "players": 5, "max_players": 24, "map": "ctf_2fort" },
+   { "addr": "203.0.113.20:70000", "name": "Bad port", "appid": 730, "players": 0, "max_players": 10, "map": "de_nuke" }
+  ]
+ }
+}
