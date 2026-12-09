@@ -35,6 +35,7 @@ export default async function Briefing() {
         <p className="eyebrow">{today} · UTC</p>
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">Daily CS2 Briefing</h1>
         <p className="mt-4 text-lg text-[#cdd8ea]">The short version of today in Counter-Strike 2. Official updates link to Valve&apos;s own posts; match data comes from PandaScore. Choose the subjects you want below; your choice is kept in this browser.</p>
+        <p className="mt-3 text-sm"><Link className="text-blue-2 underline" href="/dashboard?tab=notifications">Get it by email or as a browser notification</Link> <span className="text-mute">· optional, once a day at your chosen hour, skipped on days with nothing new</span></p>
       </header>
       <BriefingSubjects />
       <div className="mt-6 grid gap-4 md:grid-cols-2">

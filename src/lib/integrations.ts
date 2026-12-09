@@ -176,6 +176,20 @@ export const INTEGRATIONS: IntegrationDef[] = [
     })) : Promise.resolve(missingKey("RESEND_API_KEY"))),
   },
   {
+    id: "webpush",
+    name: "Web Push (VAPID)",
+    purpose: "Optional browser push notifications (briefing, training and match reminders, alerts). Hidden from users until all three values are set.",
+    vars: [
+      { name: "VAPID_PUBLIC_KEY", required: true, secret: false, state: () => formatted("VAPID_PUBLIC_KEY", env.vapidPublicKey) },
+      { name: "VAPID_PRIVATE_KEY", required: true, secret: true, state: () => formatted("VAPID_PRIVATE_KEY", env.vapidPrivateKey) },
+      { name: "VAPID_SUBJECT", required: true, secret: false, state: () => formatted("VAPID_SUBJECT", env.vapidSubject), note: "mailto: address or https URL the push services can contact." },
+    ],
+    providers: ["webpush"],
+    rateLimit: "Set by each browser's push service; expired subscriptions (404/410) are removed automatically.",
+    freshness: "Not applicable.",
+    testNote: "Not offered: a push can only be sent to a real subscribed device. Use \"Send a test\" in Dashboard → Notifications.",
+  },
+  {
     id: "discord",
     name: "Discord bot",
     purpose: "Slash-command interactions and distribution.",

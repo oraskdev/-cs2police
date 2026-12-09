@@ -82,6 +82,10 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "seo.audit", intervalSec: 43200, description: "SEO autopilot: live audit of every sitemap URL (status, noindex, canonical, title, description, H1)" },
   { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
   { type: "inventory.discover", intervalSec: 900, description: "Discover public CS2 inventories from seed accounts and public friend lists (rate-limited, capped per day)" },
+  { type: "notify.briefing", intervalSec: 900, description: "Send the opt-in daily briefing (email / push / in-app) once per user per local day at their chosen hour; skipped when nothing is new" },
+  { type: "notify.training_reminders", intervalSec: 900, description: "Send opt-in training reminders at each user's local time, only if they have not trained today; at most once a day" },
+  { type: "notify.match_reminders", intervalSec: 300, description: "Remind users before matches of teams they follow (stored PandaScore data only), once per match" },
+  { type: "notify.prune", intervalSec: 86400, description: "Delete notification idempotency records older than 30 days" },
 ];
 
 export async function ensureSchedules() {

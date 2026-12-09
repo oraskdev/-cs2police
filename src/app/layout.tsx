@@ -4,6 +4,7 @@ import "./globals.css";
 import { env } from "@/lib/env";
 import { SITE_NAME, TAGLINE } from "@/lib/seo";
 import { Beacon } from "@/components/Beacon";
+import { ServiceWorker } from "@/components/pwa/ServiceWorker";
 import { claritySnippet, googleTagSnippet } from "@/lib/gtag";
 
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
         <Beacon />
+        <ServiceWorker />
       </body>
     </html>
   );

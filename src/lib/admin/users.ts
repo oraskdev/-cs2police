@@ -474,6 +474,12 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     // Widgets (their load counts cascade) and developer API keys go with the account.
     await tx.widget.deleteMany({ where: { userId: id } });
     await tx.apiKey.deleteMany({ where: { userId: id } });
+    // Notification settings, push subscriptions, the send ledger and esports follows.
+    await tx.notificationSetting.deleteMany({ where: { userId: id } });
+    await tx.notificationTopicPref.deleteMany({ where: { userId: id } });
+    await tx.pushSubscription.deleteMany({ where: { userId: id } });
+    await tx.notificationDispatch.deleteMany({ where: { userId: id } });
+    await tx.esportsFollow.deleteMany({ where: { userId: id } });
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId: id }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId: id }, data: { email: null } });

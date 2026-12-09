@@ -71,14 +71,17 @@ function body(text: string, subject: string): string {
   return html.join("\n");
 }
 
-export function renderEmailHtml(opts: { subject: string; text: string; origin: string; kind: EmailKind }): string {
+export function renderEmailHtml(opts: { subject: string; text: string; origin: string; kind: EmailKind; unsubscribe?: { url: string; label: string; preferencesUrl: string } }): string {
   const { subject, text, origin, kind } = opts;
   const o = origin.replace(/\/$/, "");
   const preheader = text.replace(/\s+/g, " ").trim().slice(0, 110);
   const eyebrow = kind === "security" ? "Security notice" : "CS2Police update";
+  const unsub = opts.unsubscribe;
   const footer = kind === "security"
     ? "Security message for the administrator account. If you did not ask for it, you can ignore it; nothing changes until the link is used."
-    : `Sent to the address verified on your account. <a href="${o}/dashboard" style="color:${DIM};text-decoration:underline;">Manage notifications</a>`;
+    : unsub
+      ? `Sent to the address verified on your account. <a href="${esc(unsub.url)}" style="color:${DIM};text-decoration:underline;">Unsubscribe from ${esc(unsub.label)}</a> &middot; <a href="${esc(unsub.preferencesUrl)}" style="color:${DIM};text-decoration:underline;">Notification settings</a>`
+      : `Sent to the address verified on your account. <a href="${o}/dashboard" style="color:${DIM};text-decoration:underline;">Manage notifications</a>`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>${esc(subject)}</title></head>
 <body style="margin:0;padding:0;background:${NAVY};-webkit-text-size-adjust:100%;">
