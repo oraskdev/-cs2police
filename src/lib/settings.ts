@@ -56,6 +56,9 @@ export const SETTING_DEFAULTS = {
   "retention.pageviews_days": 400,
   "retention.cache_minutes": 15,
   "retention.archived_case_days": 365,
+  // SEO autopilot: automatic title/description changes (off until the owner turns it on) and their weekly cap
+  "seo.auto_apply": false,
+  "seo.auto_apply_per_week": 3,
   // Locales enabled for indexing (English first; others only once validated)
   "locales.enabled": ["en"],
   // Brand / navigation

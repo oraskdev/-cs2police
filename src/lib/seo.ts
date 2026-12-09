@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { env } from "./env";
+import seoOverrides from "@/generated/seo-overrides.json";
+
+/** Reviewed title/description changes from /admin/seo/changes, exported at build time (scripts/seo-overrides-export.ts). */
+const OVERRIDES = seoOverrides as Record<string, { title: string; description: string } | undefined>;
 
 export const SITE_NAME = "CS2Police";
 export const TAGLINE = "Play Fair. Fight Cheaters.";
@@ -12,7 +16,9 @@ export function abs(path: string): string {
 type PageSeo = { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article"; publishedTime?: string; modifiedTime?: string; ogTitle?: string; absoluteTitle?: boolean };
 
 /** Uniform metadata: self-referencing canonical, OG/Twitter cards with a unique generated preview image. */
-export function pageMeta(p: PageSeo): Metadata {
+export function pageMeta(input: PageSeo): Metadata {
+  const o = input.noindex ? undefined : OVERRIDES[input.path];
+  const p: PageSeo = o ? { ...input, title: o.title, description: o.description, absoluteTitle: true } : input;
   const url = abs(p.path);
   const og = `${ORIGIN}/og?title=${encodeURIComponent(p.ogTitle ?? p.title)}`;
   return {

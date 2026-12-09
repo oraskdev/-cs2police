@@ -72,6 +72,7 @@ export default async function IntegrationsPage() {
                 <div className="min-w-0 flex-1">
                   {i.test.available ? <IntegrationTest id={i.id} name={i.name} /> : <button type="button" className="btn btn-ghost btn-sm" disabled aria-disabled="true" aria-describedby={`t-${i.id}`}>Test connection</button>}
                   <p id={`t-${i.id}`} className="mt-1 text-xs text-dim">{i.test.note}</p>
+                  {i.action && <a href={i.action.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm mt-2">{i.action.label} ↗</a>}
                 </div>
                 {i.flag && (
                   <div className="min-w-0">

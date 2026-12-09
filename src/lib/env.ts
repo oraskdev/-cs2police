@@ -69,6 +69,8 @@ export const env = {
   get googleVerification() { return opt("GOOGLE_SITE_VERIFICATION"); },
   get bingVerification() { return opt("BING_SITE_VERIFICATION"); },
   get indexNowKey() { return opt("INDEXNOW_KEY"); },
+  /** Optional Render deploy hook URL (secret): lets the admin publish approved SEO changes without waiting for the next code deploy. */
+  get renderDeployHookUrl() { const v = opt("RENDER_DEPLOY_HOOK_URL"); return v && /^https:\/\/api\.render\.com\/deploy\//.test(v) ? v : undefined; },
   /** PandaScore esports data API token (Bearer). */
   get pandascoreApiToken() { return opt("PANDASCORE_API_TOKEN"); },
   /** Google service-account key for the read-only Search Console API: raw JSON or base64 of it. */
@@ -105,6 +107,7 @@ export function integrationStatus() {
     GOOGLE_SITE_VERIFICATION: s(env.googleVerification),
     BING_SITE_VERIFICATION: s(env.bingVerification),
     INDEXNOW_KEY: s(env.indexNowKey),
+    RENDER_DEPLOY_HOOK_URL: s(env.renderDeployHookUrl),
     STEAMWEBAPI_KEY: s(env.steamWebApiComKey),
     PANDASCORE_API_TOKEN: s(env.pandascoreApiToken),
     GSC_SERVICE_ACCOUNT_JSON: s(env.gscServiceAccountJson),

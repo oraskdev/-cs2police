@@ -17,6 +17,8 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/seo", label: "SEO & search", perm: "analytics.read", group: "Growth" },
   { href: "/admin/seo/search-console", label: "Search Console", perm: "analytics.read", group: "Growth" },
   { href: "/admin/seo/autopilot", label: "SEO autopilot", perm: "analytics.read", group: "Growth" },
+  { href: "/admin/seo/changes", label: "SEO changes", perm: "analytics.read", group: "Growth" },
+  { href: "/admin/seo/growth", label: "Growth intelligence", perm: "analytics.read", group: "Growth" },
   { href: "/admin/growth", label: "Growth & channels", perm: "analytics.read", group: "Growth" },
   { href: "/admin/giveaways", label: "Giveaways", perm: "giveaway.read", group: "Growth" },
   { href: "/admin/content", label: "Content (CMS)", perm: "content.read", group: "Content" },

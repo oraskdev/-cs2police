@@ -53,7 +53,11 @@ export default function ReportAssistant() {
     const r = q.get("reason");
     if (r && REASONS.some((x) => x[0] === r)) setReason(r);
     // Text typed before the page finished loading its script wins over the URL (the DOM already holds it).
-    const typed = inputRef.current?.value.trim() ?? "";
+    // Never rewrite the field while the person is in it: setting the value moves the caret and their typing
+    // would be appended to the prefilled ID. They will press Find player themselves.
+    const el = inputRef.current;
+    const typed = el?.value.trim() ?? "";
+    if (el && document.activeElement === el) { if (typed) setInput(el.value); return; }
     const start = typed || id;
     if (start) { setInput(start); void find(start); }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -9,7 +9,7 @@ const row = (p: Partial<SeoUrlStatus> & { path: string }): SeoUrlStatus => ({
   url: `${O}${p.path}`, inSitemap: true, important: false, verdict: null, coverageState: null, indexingState: null, robotsTxtState: null, pageFetchState: null,
   googleCanonical: null, userCanonical: null, lastCrawlAt: null, inspectedAt: null, inspectError: null, httpStatus: 200, title: `A perfectly normal page title for ${p.path}`,
   description: `A description for ${p.path} that is long enough to pass the length checks without trouble, about one hundred and twenty chars.`, h1Count: 1, noindex: false,
-  canonical: `${O}${p.path}`, auditedAt: new Date(NOW), indexNowAt: null, createdAt: new Date(NOW), updatedAt: new Date(NOW), ...p,
+  canonical: `${O}${p.path}`, auditedAt: new Date(NOW), indexNowAt: null, links: [], createdAt: new Date(NOW), updatedAt: new Date(NOW), ...p,
 });
 
 describe("pickForInspection", () => {
@@ -31,10 +31,10 @@ describe("pickForInspection", () => {
 describe("auditHtml", () => {
   it("reads title, description, canonical, robots and H1 count", () => {
     const a = auditHtml(`<html><head><title>Report &amp; check</title><meta name="description" content="Hello &quot;world&quot;"/><meta name="robots" content="noindex, follow"/><link rel="canonical" href="https://cs2police.com/x"/></head><body><h1 class="a">One</h1><h1>Two</h1></body></html>`);
-    expect(a).toEqual({ title: "Report & check", description: 'Hello "world"', noindex: true, canonical: "https://cs2police.com/x", h1Count: 2 });
+    expect(a).toEqual({ title: "Report & check", description: 'Hello "world"', noindex: true, canonical: "https://cs2police.com/x", h1Count: 2, links: [] });
   });
   it("handles a page with nothing", () => {
-    expect(auditHtml("<html></html>")).toEqual({ title: null, description: null, noindex: false, canonical: null, h1Count: 0 });
+    expect(auditHtml("<html></html>")).toEqual({ title: null, description: null, noindex: false, canonical: null, h1Count: 0, links: [] });
   });
 });
 

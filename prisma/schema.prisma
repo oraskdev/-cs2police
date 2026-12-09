@@ -1116,6 +1116,8 @@ model SeoUrlStatus {
   canonical       String?
   auditedAt       DateTime?
   indexNowAt      DateTime?
+  /// Internal links found inside <main> at the last audit (navigation and footer excluded), for link-gap analysis.
+  links           String[]  @default([])
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -1140,4 +1142,34 @@ model SeoAction {
   resolvedAt DateTime?
 
   @@index([status, severity])
+}
+
+/// A reviewed title/description change for one page, with its history. Applied overrides are exported into the
+/// build (scripts/seo-overrides-export.ts) and go live on the next deploy; the autopilot confirms them on the live
+/// page, measures the result after 28 days and rolls back changes that clearly hurt click-through.
+model SeoOverride {
+  id              String    @id @default(cuid())
+  path            String
+  title           String
+  description     String
+  prevTitle       String?
+  prevDescription String?
+  /// PROPOSED | APPLIED (waiting for deploy) | LIVE | ROLLED_BACK | REJECTED
+  status          String    @default("PROPOSED")
+  /// ai | manual | auto
+  source          String
+  actionId        String?
+  baseline        Json?
+  evaluation      Json?
+  reason          String?
+  createdBy       String?
+  appliedAt       DateTime?
+  liveAt          DateTime?
+  evaluateAfter   DateTime?
+  rolledBackAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([path, status])
+  @@index([status])
 }

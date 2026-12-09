@@ -34,6 +34,8 @@ export type IntegrationDef = {
   /** One bounded, read-only request. Absent when no safe test exists (the reason is in testNote). */
   test?: () => Promise<TestResult>;
   testNote: string;
+  /** Optional owner action link (e.g. a bot invite), computed from non-secret configuration. */
+  action?: () => { label: string; href: string } | null;
 };
 
 const has = (v: string | undefined): VarState => (v ? "configured" : "missing");
@@ -188,8 +190,24 @@ export const INTEGRATIONS: IntegrationDef[] = [
     flag: { key: "flag.discord", note: "Off: bot features are disabled." },
     rateLimit: "50 requests per second globally per bot, plus per-route buckets.",
     freshness: "Not applicable.",
-    testNote: "GET /users/@me with the bot token.",
-    test: () => (env.discordBotToken ? timed(() => httpCheck("discord", "https://discord.com/api/v10/users/@me", { headers: { Authorization: `Bot ${env.discordBotToken ?? ""}` } }, "Bot token accepted.")) : Promise.resolve(missingKey("DISCORD_BOT_TOKEN"))),
+    testNote: "GET /users/@me/guilds with the bot token: proves the token and reports how many servers the bot is in.",
+    test: () =>
+      env.discordBotToken
+        ? timed(() =>
+            httpCheck("discord", "https://discord.com/api/v10/users/@me/guilds?limit=200", { headers: { Authorization: `Bot ${env.discordBotToken ?? ""}` } }, "Bot token accepted.", async (status, res) => {
+              if (status !== 200) return null;
+              const list = (await res.json().catch(() => null)) as unknown;
+              const n = Array.isArray(list) ? list.length : 0;
+              return n > 0
+                ? { ok: true, detail: `Bot token accepted; the bot is in ${n} server${n === 1 ? "" : "s"}.` }
+                : { ok: false, detail: "Bot token accepted, but the bot is not in any server yet. Use the invite link to add it." };
+            }),
+          )
+        : Promise.resolve(missingKey("DISCORD_BOT_TOKEN")),
+    action: () =>
+      env.discordAppId && /^\d{15,22}$/.test(env.discordAppId)
+        ? { label: "Invite the bot to a server", href: `https://discord.com/oauth2/authorize?client_id=${env.discordAppId}&scope=bot%20applications.commands&permissions=2048` }
+        : null,
   },
   {
     id: "telegram",
@@ -316,6 +334,7 @@ export async function integrationsSummary() {
       rateLimit: def.rateLimit,
       freshness: def.id === "gsc" && gscLatest ? `${def.freshness} Newest cached response: ${gscLatest.fetchedAt.toISOString().slice(0, 16).replace("T", " ")} UTC.` : def.freshness,
       test: { available: !!def.test, note: def.testNote },
+      action: def.action?.() ?? null,
     };
   });
 }

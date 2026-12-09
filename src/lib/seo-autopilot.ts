@@ -11,6 +11,7 @@
  * Nothing here can make Google index a page; it finds what blocks indexing and ranking and keeps the signals clean.
  */
 import { db } from "./db";
+import { getSetting } from "./settings";
 import { env } from "./env";
 import { providerFetch } from "./usage";
 import { aiAvailable, aiComplete } from "./ai";
@@ -108,12 +109,28 @@ export async function runInspection(opts: { limit?: number; delayMs?: number } =
 
 // ——————————————————————————— Live audit ———————————————————————————
 
-export type PageAudit = { title: string | null; description: string | null; h1Count: number; noindex: boolean; canonical: string | null };
+export type PageAudit = { title: string | null; description: string | null; h1Count: number; noindex: boolean; canonical: string | null; links: string[] };
 
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}\\s*=\\s*"([^"]*)"`, "i"))?.[1] ?? tag.match(new RegExp(`${name}\\s*=\\s*'([^']*)'`, "i"))?.[1] ?? null;
 
 /** Pure: reads the SEO-relevant parts of an HTML document. */
+/** Pure: internal paths linked from the page's <main> element (navigation and footer excluded), deduplicated. */
+export function mainLinks(html: string, origin = env.origin): string[] {
+  const start = html.search(/<main[\s>]/i);
+  if (start < 0) return [];
+  const end = html.indexOf("</main>", start);
+  const body = html.slice(start, end < 0 ? undefined : end);
+  const out = new Set<string>();
+  for (const m of body.matchAll(/<a\b[^>]*\bhref="([^"#?]*)[^"]*"/gi)) {
+    let h = m[1];
+    if (h.startsWith(origin)) h = h.slice(origin.length) || "/";
+    if (!h.startsWith("/") || h.startsWith("//") || h.startsWith("/api/") || h.startsWith("/_next/")) continue;
+    out.add(h.length > 1 ? h.replace(/\/$/, "") : h);
+  }
+  return [...out].slice(0, 300);
+}
+
 export function auditHtml(html: string): PageAudit {
   const head = html.slice(0, 200_000);
   const title = head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
@@ -125,7 +142,7 @@ export function auditHtml(html: string): PageAudit {
   }
   for (const tag of head.match(/<link\b[^>]*>/gi) ?? []) if ((attr(tag, "rel") ?? "").toLowerCase() === "canonical") canonical = attr(tag, "href");
   const h1Count = (html.match(/<h1[\s>]/gi) ?? []).length;
-  return { title: title ? decode(title) : null, description: description ? decode(description) : null, h1Count, noindex, canonical };
+  return { title: title ? decode(title) : null, description: description ? decode(description) : null, h1Count, noindex, canonical, links: mainLinks(html) };
 }
 
 export async function runAudit(opts: { limit?: number; concurrency?: number; maxAgeMs?: number } = {}): Promise<Record<string, unknown>> {
@@ -144,7 +161,7 @@ export async function runAudit(opts: { limit?: number; concurrency?: number; max
         status = res.status;
         if (res.ok) a = auditHtml(await res.text());
       } catch { out.failed++; }
-      await db.seoUrlStatus.update({ where: { url: row.url }, data: { httpStatus: status || null, title: a?.title?.slice(0, 300) ?? null, description: a?.description?.slice(0, 500) ?? null, h1Count: a?.h1Count ?? null, noindex: a?.noindex ?? null, canonical: a?.canonical?.slice(0, 500) ?? null, auditedAt: new Date() } });
+      await db.seoUrlStatus.update({ where: { url: row.url }, data: { httpStatus: status || null, title: a?.title?.slice(0, 300) ?? null, description: a?.description?.slice(0, 500) ?? null, h1Count: a?.h1Count ?? null, noindex: a?.noindex ?? null, canonical: a?.canonical?.slice(0, 500) ?? null, ...(a ? { links: a.links } : {}), auditedAt: new Date() } });
       out.audited++;
     }
   };
@@ -336,6 +353,14 @@ export async function runAutopilot(opts: { maxProposals?: number } = {}): Promis
     } catch (e) { automatic.push(`IndexNow failed: ${e instanceof Error ? e.message : "error"}`); }
   }
   if (sitemapResubmitted) await db.seoAction.upsert({ where: { key: `auto-sitemap:${now.toISOString().slice(0, 10)}` }, create: { key: `auto-sitemap:${now.toISOString().slice(0, 10)}`, kind: "auto_sitemap", severity: "low", path: "/sitemap.xml", title: "Sitemaps resubmitted to Google", detail: automatic.find((x) => x.startsWith("Resubmitted")) ?? "", status: "AUTO_DONE", auto: true, resolvedAt: now }, update: { resolvedAt: now } });
+
+  // Reviewed title changes: confirm on the live page, evaluate after 28 days, roll back clear regressions,
+  // and (only if the owner turned it on) apply vetted suggestions automatically.
+  try {
+    const { reconcileOverrides } = await import("./seo-overrides");
+    const [autoApply, perWeek] = await Promise.all([getSetting("seo.auto_apply"), getSetting("seo.auto_apply_per_week")]);
+    automatic.push(...(await reconcileOverrides({ autoApply: autoApply && gsc === "ok", perWeek, pages: gsc === "ok" ? pages : [] })));
+  } catch (e) { automatic.push(`Title-change review failed: ${e instanceof Error ? e.message.slice(0, 160) : "error"}`); }
 
   const run: AutopilotRun = {
     at: now.toISOString(), urls: rows.filter((r) => r.inSitemap).length, actionsOpen: await db.seoAction.count({ where: { status: "OPEN" } }),

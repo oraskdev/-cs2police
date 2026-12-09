@@ -23,6 +23,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
   const { user } = await adminPage("analytics.read");
   const sp = await searchParams;
   const manage = can(user.role, "jobs.manage");
+  const edit = can(user.role, "content.publish");
   const o = await autopilotOverview();
   const status = sp.status ?? "OPEN";
   const human = o.actions.filter((a) => !a.auto);
@@ -43,7 +44,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
     <>
       <PageHead
         title="SEO autopilot"
-        lead="Watches how Google sees every sitemap URL (URL Inspection API), audits each live page, reads Search Console performance and turns it into a prioritised to-do list. Safe fixes run on their own: IndexNow pings for pages Google has not indexed yet and sitemap resubmission when Google has not read it recently. Titles and content are never rewritten automatically; AI suggestions are shown for you to apply."
+        lead="Watches how Google sees every sitemap URL (URL Inspection API), audits each live page, reads Search Console performance and turns it into a prioritised to-do list. Safe fixes run on their own: IndexNow pings for pages Google has not indexed yet and sitemap resubmission when Google has not read it recently. Title and description changes go through the quality gate and are tracked with rollback on the SEO changes page; they are only applied automatically if you turn that on in settings."
         actions={<ResultAction label="Run now" url="/api/admin/seo/autopilot" payload={{ op: "run" }} tone="primary" disabled={!manage} disabledReason={manage ? undefined : "Needs the jobs.manage permission."} />}
       />
 
@@ -90,6 +91,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
                             <p className="text-xs font-semibold uppercase tracking-wider text-dim">AI suggestion (review before using)</p>
                             <p className="mt-1 text-silver">{sug.title}</p>
                             <p className="mt-1 text-mute">{sug.description}</p>
+                            {edit && a.status === "OPEN" && <div className="mt-2"><ResultAction small tone="primary" label="Check and apply" url="/api/admin/seo/changes" payload={{ op: "propose", path: a.path, title: sug.title, description: sug.description, actionId: a.id, apply: true }} confirm="Run the quality gate and apply this title and description? It goes live with the next deploy, is measured for 28 days and can be rolled back on the SEO changes page." /></div>}
                           </div>
                         )}
                         <p className="mt-1 text-xs text-dim">First seen {fmtDT(a.createdAt)} · updated {fmtDT(a.updatedAt)}{a.resolvedAt ? ` · closed ${fmtDT(a.resolvedAt)}` : ""}</p>

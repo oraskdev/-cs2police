@@ -234,3 +234,9 @@ export async function searchRows(c: GscClient, dimensions: string[], days = 28, 
 export async function sitemapStatus(c: GscClient): Promise<SitemapInfo[]> {
   try { return await listSitemaps(c.sa, c.siteUrl); } catch (e) { throw new Error(message(e)); }
 }
+
+/** Search Analytics rows for an explicit date range (inclusive, YYYY-MM-DD). */
+export async function searchRange(c: GscClient, dimensions: string[], start: string, end: string, rowLimit = 5000): Promise<GscRow[]> {
+  try { return await query(c.sa, c.siteUrl, { start, end }, dimensions, rowLimit); }
+  catch (e) { throw new Error(message(e)); }
+}
