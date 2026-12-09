@@ -1091,3 +1091,53 @@ model DashboardLayout {
   faceitElo     Int?
   updatedAt     DateTime @updatedAt
 }
+
+/// SEO autopilot: one row per public URL. Google's index state (URL Inspection API) and our own live audit.
+model SeoUrlStatus {
+  url             String    @id
+  path            String
+  inSitemap       Boolean   @default(true)
+  important       Boolean   @default(false)
+  verdict         String?
+  coverageState   String?
+  indexingState   String?
+  robotsTxtState  String?
+  pageFetchState  String?
+  googleCanonical String?
+  userCanonical   String?
+  lastCrawlAt     DateTime?
+  inspectedAt     DateTime?
+  inspectError    String?
+  httpStatus      Int?
+  title           String?
+  description     String?
+  h1Count         Int?
+  noindex         Boolean?
+  canonical       String?
+  auditedAt       DateTime?
+  indexNowAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([inspectedAt])
+  @@index([verdict])
+}
+
+/// SEO autopilot: a deduplicated to-do or a record of an automatic fix. `key` = kind + path (+ query).
+model SeoAction {
+  id         String    @id @default(cuid())
+  key        String    @unique
+  kind       String
+  severity   String
+  path       String
+  title      String
+  detail     String
+  data       Json?
+  status     String    @default("OPEN")
+  auto       Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  resolvedAt DateTime?
+
+  @@index([status, severity])
+}

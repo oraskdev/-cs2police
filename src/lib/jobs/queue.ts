@@ -78,6 +78,9 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "esports.matches", intervalSec: 1800, description: "Refresh live, upcoming and recent pro CS2 matches from PandaScore (cached for the /esports pages)" },
   { type: "esports.tournaments", intervalSec: 21600, description: "Refresh running, upcoming and recent pro CS2 tournaments from PandaScore" },
   { type: "esports.teams", intervalSec: 21600, description: "Refresh team details and rosters from PandaScore for teams in stored matches" },
+  { type: "seo.inspect", intervalSec: 7200, description: "SEO autopilot: Google URL Inspection for up to 30 sitemap URLs (key pages daily, then never-checked, not-indexed, stale)" },
+  { type: "seo.audit", intervalSec: 43200, description: "SEO autopilot: live audit of every sitemap URL (status, noindex, canonical, title, description, H1)" },
+  { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
   { type: "inventory.discover", intervalSec: 900, description: "Discover public CS2 inventories from seed accounts and public friend lists (rate-limited, capped per day)" },
 ];
 

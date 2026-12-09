@@ -14,6 +14,7 @@ import { refreshPrices } from "../prices";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
+import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -209,6 +210,10 @@ export const handlers: Record<string, Handler> = {
     if (r.failed.length && !r.submitted.length) throw new Error(r.failed[0].error);
     return { submitted: r.submitted.length, failed: r.failed.length };
   },
+
+  "seo.inspect": async (payload) => runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
+  "seo.audit": async () => runAudit(),
+  "seo.autopilot": async () => runAutopilot() as unknown as Record<string, unknown>,
 
   /** Skinport public price list → ItemPrice. At most one request per run; Skinport allows 8 per 5 minutes. */
   "prices.refresh": async () => {

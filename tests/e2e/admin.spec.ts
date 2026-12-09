@@ -30,7 +30,7 @@ test.describe.serial("admin control centre", () => {
 
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(`${page.url()} ${e.message}`));
-    for (const p of ["/admin", "/admin/users", "/admin/users/metrics", "/admin/staff", "/admin/support", "/admin/cases", "/admin/abuse", "/admin/monitoring", "/admin/finance", "/admin/finance/orders", "/admin/finance/webhooks", "/admin/analytics", "/admin/analytics/pages", "/admin/seo", "/admin/seo/search-console", "/admin/growth", "/admin/content", "/admin/content/new", "/admin/content/redirects", "/admin/content/feed", "/admin/social", "/admin/tools", "/admin/jobs", "/admin/freshness", "/admin/integrations", "/admin/feedback", "/admin/system", "/admin/settings", "/admin/audit", "/admin/search?q=7656"]) {
+    for (const p of ["/admin", "/admin/users", "/admin/users/metrics", "/admin/staff", "/admin/support", "/admin/cases", "/admin/abuse", "/admin/monitoring", "/admin/finance", "/admin/finance/orders", "/admin/finance/webhooks", "/admin/analytics", "/admin/analytics/pages", "/admin/seo", "/admin/seo/search-console", "/admin/seo/autopilot", "/admin/growth", "/admin/content", "/admin/content/new", "/admin/content/redirects", "/admin/content/feed", "/admin/social", "/admin/tools", "/admin/jobs", "/admin/freshness", "/admin/integrations", "/admin/feedback", "/admin/system", "/admin/settings", "/admin/audit", "/admin/search?q=7656"]) {
       const r = await page.goto(p);
       expect(r!.status(), p).toBe(200);
       await expect(page.locator("h1").first(), p).toBeVisible();

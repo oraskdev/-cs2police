@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ProfileResult } from "@/lib/steam/api";
 import { track } from "@/components/client-ui";
@@ -32,10 +32,15 @@ export default function ReportAssistant() {
   const [done, setDone] = useState<Done | null>(null);
   const [recopied, setRecopied] = useState(false);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Only the newest lookup may update the screen: a slow earlier answer must never overwrite a newer search.
+  const seq = useRef(0);
   async function find(v: string) {
-    if (!v.trim() || busy) return;
+    if (!v.trim()) return;
+    const mine = ++seq.current;
     setBusy(true); setError(null); setProfile(null); setDone(null);
     const r = await doLookup(v.trim(), true);
+    if (mine !== seq.current) return;
     setBusy(false);
     if (!r.ok) return setError(r.error);
     setProfile(r.data.profile);
@@ -47,7 +52,10 @@ export default function ReportAssistant() {
     const id = q.get("id") ?? q.get("q");
     const r = q.get("reason");
     if (r && REASONS.some((x) => x[0] === r)) setReason(r);
-    if (id) { setInput(id); void find(id); }
+    // Text typed before the page finished loading its script wins over the URL (the DOM already holds it).
+    const typed = inputRef.current?.value.trim() ?? "";
+    const start = typed || id;
+    if (start) { setInput(start); void find(start); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -87,11 +95,11 @@ export default function ReportAssistant() {
   const reasonLabel = (r: string) => REASONS.find((x) => x[0] === r)?.[1] ?? r;
   return (
     <div>
-      <form onSubmit={(e) => { e.preventDefault(); void find(input); }} noValidate>
+      <form action="/report-cs2-player" method="get" onSubmit={(e) => { e.preventDefault(); void find(input); }} noValidate>
         <label htmlFor="ra-in" className="label">Steam profile link or SteamID64 of the player</label>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input id="ra-in" className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData("text").trim(); if (/steamcommunity\.com\/|^7656119\d{10}$/.test(v)) { e.preventDefault(); setInput(v); void find(v); } }} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} aria-describedby="ra-msg" aria-invalid={!!error && !profile} />
-          <button className="btn btn-primary" type="submit" disabled={busy || !input.trim()}>{busy && !profile ? "Finding…" : "Find player"}</button>
+          <input ref={inputRef} id="ra-in" name="id" className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData("text").trim(); if (/steamcommunity\.com\/|^7656119\d{10}$/.test(v)) { e.preventDefault(); setInput(v); void find(v); } }} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={200} aria-describedby="ra-msg" aria-invalid={!!error && !profile} />
+          <button className="btn btn-primary" type="submit" disabled={busy && !profile}>{busy && !profile ? "Finding…" : "Find player"}</button>
         </div>
         <p id="ra-msg" className={`mt-2 text-sm ${error ? "text-danger" : "text-dim"}`} role={error ? "alert" : undefined}>{error ?? "Only steamcommunity.com links are accepted."}</p>
       </form>

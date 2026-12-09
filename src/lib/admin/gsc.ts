@@ -186,3 +186,51 @@ export async function lastSubmit(): Promise<SubmitRecord | null> {
     return v && typeof v.at === "string" ? v : null;
   } catch { return null; }
 }
+
+// ——— Used by the SEO autopilot (src/lib/seo-autopilot.ts) ———
+
+export type GscClient = { sa: ServiceAccount; siteUrl: string };
+
+/** The configured Search Console client, or null when no service account is available. */
+export async function gscClient(): Promise<GscClient | null> {
+  const sa = await loadServiceAccount().catch(() => null);
+  return sa ? { sa, siteUrl: gscSiteUrl() } : null;
+}
+
+export type Inspection = {
+  verdict: string | null; coverageState: string | null; indexingState: string | null; robotsTxtState: string | null; pageFetchState: string | null;
+  googleCanonical: string | null; userCanonical: string | null; lastCrawlTime: string | null;
+};
+
+const s = (v: unknown) => (typeof v === "string" && v ? v.slice(0, 300) : null);
+
+/** Pure: maps a URL Inspection API answer to the fields we store. */
+export function parseInspection(body: unknown): Inspection | null {
+  const r = (body as { inspectionResult?: { indexStatusResult?: Record<string, unknown> } } | null)?.inspectionResult?.indexStatusResult;
+  if (!r || typeof r !== "object") return null;
+  return {
+    verdict: s(r.verdict), coverageState: s(r.coverageState), indexingState: s(r.indexingState), robotsTxtState: s(r.robotsTxtState), pageFetchState: s(r.pageFetchState),
+    googleCanonical: s(r.googleCanonical), userCanonical: s(r.userCanonical), lastCrawlTime: s(r.lastCrawlTime),
+  };
+}
+
+/** URL Inspection API (Google quota: 2,000 per day and 600 per minute per property). Throws a readable error. */
+export async function inspectUrl(c: GscClient, url: string): Promise<Inspection | null> {
+  try {
+    const r = await call<unknown>(c.sa, "POST", "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", { inspectionUrl: url, siteUrl: c.siteUrl, languageCode: "en-US" });
+    return parseInspection(r);
+  } catch (e) { throw new Error(message(e)); }
+}
+
+/** Search Analytics rows for the given dimensions over the last `days` days up to yesterday (preliminary data included). */
+export async function searchRows(c: GscClient, dimensions: string[], days = 28, rowLimit = 5000): Promise<GscRow[]> {
+  const end = new Date(Date.now() - 86_400_000);
+  const start = new Date(end.getTime() - (days - 1) * 86_400_000);
+  try { return await query(c.sa, c.siteUrl, { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) }, dimensions, rowLimit); }
+  catch (e) { throw new Error(message(e)); }
+}
+
+/** Sitemaps as Search Console reports them. */
+export async function sitemapStatus(c: GscClient): Promise<SitemapInfo[]> {
+  try { return await listSitemaps(c.sa, c.siteUrl); } catch (e) { throw new Error(message(e)); }
+}
