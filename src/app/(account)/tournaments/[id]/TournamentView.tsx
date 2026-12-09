@@ -71,7 +71,7 @@ export function TournamentView({ id, initial, invite, signedIn, myTeams }: { id:
   const visibleMatch = (m: Match) => m.state !== "dead" && !(m.bracket === "GF" && m.round === 2 && m.state === "pending" && t.status === "COMPLETED");
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <h1 className="mt-1 break-words text-2xl font-bold md:text-3xl">{t.name}</h1>
