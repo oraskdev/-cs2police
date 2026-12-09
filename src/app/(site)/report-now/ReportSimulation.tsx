@@ -51,6 +51,16 @@ async function resolveIdentity(input: string): Promise<{ name: string; steamId: 
   }
 }
 
+/** In-game chat line: the reference plus the reported player's name and SteamID (taken from the result text). */
+function shareLine(message: string): string {
+  const ref = message.match(/^Reference: (CPL\d+)$/m)?.[1] ?? "Unavailable";
+  const prof = message.match(/^Profile: (.*)$/m)?.[1]?.trim() ?? "";
+  const id = prof.match(/(7656119\d{10})$/)?.[1] ?? "";
+  const name = (id ? prof.slice(0, -id.length) : prof).trim();
+  const player = [name && `Player: ${name}`, id && `SteamID: ${id}`].filter(Boolean).join(" | ");
+  return `CS2Police report prepared | Reference: ${ref}${player ? ` | ${player}` : ""}`;
+}
+
 export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaimerTitle: string; disclaimerBody: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -391,7 +401,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
                   <p className="mb-2 text-sm font-semibold">Share in-game chat</p>
                   <CopyButton
                     key={status.message}
-                    value={`CS2Police report prepared | Reference: ${status.message.match(/^Reference: (CPL\d+)$/m)?.[1] ?? "Unavailable"} | Steam submission not verified.`}
+                    value={shareLine(status.message)}
                     label="Copy"
                     className="!border-green-400/40 !text-emerald-100 hover:!bg-green-400/10"
                   />
