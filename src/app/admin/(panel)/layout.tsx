@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <AdminNav nav={nav} />
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-line bg-[rgba(11,17,27,.9)] px-4 py-2.5 backdrop-blur md:px-6">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-line bg-ink px-4 py-2.5 md:px-6">
           {verified && can(a.user.role, "users.read") ? <AdminSearch /> : <span className="flex-1" />}
           <span className="hidden text-sm text-mute sm:inline">{a.user.personaName} · <span className="badge">{a.user.role.replace("_", " ")}</span></span>
           {verified && <Link href="/admin/account" className="btn btn-ghost btn-sm">Security</Link>}

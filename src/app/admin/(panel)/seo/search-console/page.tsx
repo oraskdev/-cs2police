@@ -76,7 +76,7 @@ export default async function SearchConsolePage() {
     <>
       <PageHead
         title="Search Console"
-        lead="Google Search performance for the last 28 days (data lags about three days), turned into prioritized, data-driven SEO actions. Our sitemaps are resubmitted to Google automatically once a day."
+        lead="Google Search performance for the 28 days up to yesterday (the last two or three days are preliminary and can still change), turned into prioritized, data-driven SEO actions. Our sitemaps are resubmitted to Google automatically once a day."
         actions={<ResultAction label="Resubmit sitemaps" url="/api/admin/seo/gsc-sitemaps" confirm="Submit our sitemap index (and any of our sitemaps already registered) to Google Search Console now?" small disabled={!!blocked} disabledReason={blocked} />}
       />
 

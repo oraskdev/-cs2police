@@ -77,9 +77,12 @@ export function googleErrorMessage(status: number, body: string): string {
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
 
-/** Data lags 2–3 days: end = today−3; current = 28 days ending there; previous = the 28 days before. */
+/**
+ * End = yesterday, queried with dataState "all": the last 2–3 days are preliminary and may still change, but a new site
+ * would otherwise show no data at all. Current = 28 days ending there; previous = the 28 days before.
+ */
 export function gscWindows(now: Date) {
-  const end = addDays(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())), -3);
+  const end = addDays(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())), -1);
   return {
     cur: { start: day(addDays(end, -27)), end: day(end) },
     prev: { start: day(addDays(end, -55)), end: day(addDays(end, -28)) },

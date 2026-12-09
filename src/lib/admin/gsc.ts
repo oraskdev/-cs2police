@@ -70,7 +70,7 @@ const site = (s: string) => `${API}/sites/${encodeURIComponent(s)}`;
 const message = (e: unknown) => (e instanceof GscError || e instanceof GscConfigError ? e.message : e instanceof Error && e.name === "TimeoutError" ? "Google did not answer within 15 seconds." : "Unable to reach Google Search Console.");
 
 async function query(sa: ServiceAccount, siteUrl: string, w: { start: string; end: string }, dimensions: string[], rowLimit: number): Promise<GscRow[]> {
-  const r = await call<{ rows?: GscRow[] }>(sa, "POST", `${site(siteUrl)}/searchAnalytics/query`, { startDate: w.start, endDate: w.end, dimensions, rowLimit, type: "web" });
+  const r = await call<{ rows?: GscRow[] }>(sa, "POST", `${site(siteUrl)}/searchAnalytics/query`, { startDate: w.start, endDate: w.end, dimensions, rowLimit, type: "web", dataState: "all" });
   return (r?.rows ?? []).filter((x) => [x.clicks, x.impressions, x.ctr, x.position].every(Number.isFinite));
 }
 

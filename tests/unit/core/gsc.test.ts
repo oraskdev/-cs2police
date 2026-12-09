@@ -71,8 +71,9 @@ describe("googleErrorMessage", () => {
 });
 
 describe("gscWindows", () => {
-  it("ends three days ago and uses two adjacent 28-day windows", () => {
-    expect(gscWindows(new Date("2026-12-09T15:00:00Z"))).toEqual({ cur: { start: "2026-11-09", end: "2026-12-06" }, prev: { start: "2026-10-12", end: "2026-11-08" } });
+  // Changed on purpose: the window now ends yesterday (preliminary data included) so a new site is not shown as "No data".
+  it("ends yesterday and uses two adjacent 28-day windows", () => {
+    expect(gscWindows(new Date("2026-12-09T15:00:00Z"))).toEqual({ cur: { start: "2026-11-11", end: "2026-12-08" }, prev: { start: "2026-10-14", end: "2026-11-10" } });
   });
 });
 

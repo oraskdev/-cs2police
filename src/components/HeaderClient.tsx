@@ -27,10 +27,10 @@ export function SteamSignIn({ className = "btn btn-ghost btn-sm", label = "Sign 
 /** Auth state is fetched client-side so public pages stay statically cacheable. */
 export function HeaderAuth() {
   const me = useMe();
-  if (!me) return <span className="hidden h-9 w-[168px] sm:block" aria-hidden="true" />;
-  if (!me.user) return <span className="hidden sm:block"><SteamSignIn /></span>;
+  if (!me) return <span className="hidden h-9 w-[168px] lg:block" aria-hidden="true" />;
+  if (!me.user) return <span className="hidden lg:block"><SteamSignIn /></span>;
   return (
-    <Link href="/dashboard" className="btn btn-ghost btn-sm hidden sm:inline-flex" rel="nofollow">
+    <Link href="/dashboard" className="btn btn-ghost btn-sm hidden lg:inline-flex" rel="nofollow">
       {me.user.avatar ? <img src={me.user.avatar} alt="" width={22} height={22} className="rounded" /> : null}
       <span className="max-w-[120px] truncate">{me.user.name}</span>
     </Link>

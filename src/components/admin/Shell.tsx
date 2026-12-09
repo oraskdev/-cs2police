@@ -33,7 +33,7 @@ export function AdminSearch() {
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
-    <form className="min-w-0 flex-1" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/admin/search?q=${encodeURIComponent(q.trim())}`); }}>
+    <form className="min-w-0 basis-full sm:basis-auto sm:flex-1" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/admin/search?q=${encodeURIComponent(q.trim())}`); }}>
       <label htmlFor="admin-q" className="sr-only">Search users, cases and orders</label>
       <input id="admin-q" type="search" className="input !min-h-10 max-w-md" placeholder="Search SteamID, name, case or order ID…" value={q} onChange={(e) => setQ(e.target.value)} />
     </form>

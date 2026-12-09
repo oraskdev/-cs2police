@@ -147,7 +147,6 @@ body { isolation: isolate; }
 .snow-c { background-image: radial-gradient(1px 1px at 60px 200px, rgba(255,255,255,.45) 50%, transparent 51%), radial-gradient(1px 1px at 270px 40px, rgba(255,255,255,.4) 50%, transparent 51%), radial-gradient(1px 1px at 370px 260px, rgba(255,255,255,.4) 50%, transparent 51%), radial-gradient(1px 1px at 140px 380px, rgba(255,255,255,.35) 50%, transparent 51%); background-size: 400px 400px; animation: snowfall 34s linear infinite; }
 @keyframes snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(24px, 400px, 0); } }
 .festive-header { box-shadow: inset 0 -1px 0 rgba(255,255,255,.18); }
-.festive-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; pointer-events: none; background: radial-gradient(7px 6px at 7px 0, rgba(255,255,255,.9) 98%, transparent) repeat-x; background-size: 22px 6px; opacity: .55; }
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }

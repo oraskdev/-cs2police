@@ -244,6 +244,7 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
   }
   if (res.status === 403) return { ok: false, state: "private" };
   // 402 = the plan's daily quota is used up; treat it like a 429 so background jobs back off.
+  if (res.status === 402 || res.status === 429) pauseSteamWebApi(res.status);
   if (!res.ok) { console.warn(`inventory.fetch steamwebapi HTTP ${res.status}`); return { ok: false, state: "steam_error", rateLimited: res.status === 402 || res.status === 429 }; }
   let parsed: ReturnType<typeof parseSteamWebApiItems>;
   try { parsed = parseSteamWebApiItems(await res.json()); } catch { parsed = null; }
@@ -252,9 +253,20 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
   return { ok: true, source: "steamwebapi", assets: parsed.assets, descriptions: parsed.descriptions, truncated: false };
 }
 
+/**
+ * When steamwebapi.com says the quota is used up (402) or throttles us (429), stop calling it for a while instead of
+ * spending a failed request on every lookup. 402 (plan limit reached) waits a day, so an exhausted plan costs at most one check per day; 429 waits ten minutes.
+ */
+let steamWebApiPausedUntil = 0;
+export function steamWebApiPaused(now = Date.now()): boolean { return now < steamWebApiPausedUntil; }
+export function pauseSteamWebApi(status: number, now = Date.now()): void {
+  steamWebApiPausedUntil = status === 402 ? now + 24 * 3600_000 : now + 10 * 60_000;
+}
+
 export async function fetchInventory(steamId: string, opts: FetchOpts = {}): Promise<FetchedInventory> {
   if (!isSteamId64(steamId)) throw new Error("invalid SteamID64");
-  if (env.steamWebApiComKey) {
+  // The paid steamwebapi.com quota is kept for visitors' own lookups: background jobs (officialOnly) never spend it.
+  if (env.steamWebApiComKey && !opts.officialOnly && !steamWebApiPaused()) {
     const viaKey = await fetchViaSteamWebApi(steamId, opts);
     // Quota used up or provider down: fall back to Steam directly rather than failing the lookup.
     if (viaKey.ok || viaKey.state !== "steam_error") return viaKey;

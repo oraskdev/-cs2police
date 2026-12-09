@@ -17,9 +17,9 @@ export const NAV = [
 export function Header() {
   const festive = isFestive();
   return (
-    <header className={`sticky top-0 z-40 border-b border-line bg-[rgba(11,17,27,.86)] backdrop-blur-md${festive ? " festive-header" : ""}`}>
+    <header className={`sticky top-0 z-40 border-b border-line bg-ink${festive ? " festive-header" : ""}`}>
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="CS2Police home">
+        <Link href="/" className="flex min-h-11 min-w-0 shrink items-center gap-2.5" aria-label="CS2Police home">
           <Mark size={34} hat={festive} />
           <Wordmark className="text-xl" />
         </Link>
@@ -32,7 +32,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <SiteSearch />
           <HeaderAuth />
           <MobileMenu nav={NAV} />

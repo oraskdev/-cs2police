@@ -94,6 +94,10 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
   started = true;
   const pollMs = opts.pollMs ?? 5000;
   let stopping = false;
+  const beat = () => db.setting.upsert({ where: { key: "worker.heartbeat" }, create: { key: "worker.heartbeat", value: { at: new Date().toISOString(), id: WORKER_ID } }, update: { value: { at: new Date().toISOString(), id: WORKER_ID } } });
+  // A long job (an inventory crawl pauses between accounts) must not make a live worker look dead: beat on a timer too.
+  const timer = setInterval(() => { void beat().catch(() => {}); }, 20_000);
+  timer.unref?.();
   const loop = async () => {
     try { await ensureSchedules(); } catch {}
     while (!stopping) {
@@ -103,7 +107,7 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
           let ran = 0;
           while (ran < 20 && (await runOne(handlers))) ran++;
         }
-        await db.setting.upsert({ where: { key: "worker.heartbeat" }, create: { key: "worker.heartbeat", value: { at: new Date().toISOString(), id: WORKER_ID } }, update: { value: { at: new Date().toISOString(), id: WORKER_ID } } });
+        await beat();
       } catch (e) {
         console.error(JSON.stringify({ level: "error", at: "worker", msg: e instanceof Error ? e.message : String(e) }));
       }
@@ -111,5 +115,5 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
     }
   };
   void loop();
-  process.once("SIGTERM", () => { stopping = true; });
+  process.once("SIGTERM", () => { stopping = true; clearInterval(timer); });
 }
