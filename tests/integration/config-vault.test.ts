@@ -114,6 +114,20 @@ describe("config vault", () => {
   });
 });
 
+describe("tool presets", () => {
+  it("updates preset data as a new version but refuses text on presets and data on text configs", async () => {
+    auth.user = { id: A.id };
+    const { createSavedConfig } = await import("@/lib/account");
+    const p = await createSavedConfig(A.id, { tool: "match-prep", name: "Match prep routine", data: { map: "nuke" } });
+    const r = await idRoute.PATCH(req(`/api/saved-configs/${p.id}`, "PATCH", { data: { map: "mirage" } }), ctx({ id: p.id }));
+    expect(r.status).toBe(200);
+    expect((await r.json()).config.version).toBe(2);
+    expect((await idRoute.PATCH(req(`/api/saved-configs/${p.id}`, "PATCH", { text: "x 1" }), ctx({ id: p.id }))).status).toBe(409);
+    const c = await create("a 1");
+    expect((await idRoute.PATCH(req(`/api/saved-configs/${c.id}`, "PATCH", { data: { a: 1 } }), ctx({ id: c.id }))).status).toBe(409);
+  });
+});
+
 describe("compatibility review", () => {
   it("flags cheat-protected, server-side and unknown commands without executing anything", () => {
     const r = compatibility('sv_cheats 1\nsensitivity 2\nalias "x" "noclip"\nx\nthis_is_not_a_command 5\nbind mouse1 +attack // fire\n');

@@ -23,7 +23,9 @@ export const IMPORT_SCHEMA = z.object({
 export const UPDATE_SCHEMA = z.object({
   name: z.string().trim().min(1).max(60).optional(),
   text: CFG_TEXT.optional(),
-}).strict().refine((v) => v.name !== undefined || v.text !== undefined, "nothing to change");
+  /** Replacement data for tool presets (not text configs), e.g. a saved match-prep routine. */
+  data: z.record(z.string(), z.unknown()).optional(),
+}).strict().refine((v) => v.name !== undefined || v.text !== undefined || v.data !== undefined, "nothing to change").refine((v) => !(v.text !== undefined && v.data !== undefined), "send text or data, not both");
 
 type Row = { id: string; userId: string; tool: string; name: string; data: Prisma.JsonValue; version: number; shareId: string | null; sharedAt: Date | null; createdAt: Date; updatedAt: Date };
 
@@ -83,7 +85,9 @@ export async function updateConfig(userId: string, id: string, input: unknown) {
   if (!p.success) invalid(p.error.issues);
   const c = await owned(userId, id);
   if (p.data.text !== undefined && !isTextConfig(c.data)) throw new HttpError(409, "This preset was saved by a tool. Open the tool to change it, or duplicate it into the vault as text.", "not_text");
-  const data = p.data.text !== undefined ? { text: p.data.text.replace(/\r\n/g, "\n") } : c.data;
+  if (p.data.data !== undefined && isTextConfig(c.data)) throw new HttpError(409, "Text configs are changed with text.", "is_text");
+  if (p.data.data !== undefined && size(p.data.data) > SAVED_CONFIG_MAX_BYTES) throw new HttpError(413, "That configuration is too large to save (8 KB maximum).", "too_large");
+  const data = p.data.text !== undefined ? { text: p.data.text.replace(/\r\n/g, "\n") } : p.data.data !== undefined ? (p.data.data as Prisma.JsonValue) : c.data;
   const name = p.data.name ?? c.name;
   if (name === c.name && JSON.stringify(data) === JSON.stringify(c.data)) return getConfig(userId, id);
   return db.$transaction(async (tx) => {

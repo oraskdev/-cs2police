@@ -23,6 +23,7 @@ const STATIC_PAGES: [string, string][] = [
   ["/about", LAUNCH], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
   ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
   ["/training", "2026-12-09"],
+  ["/match-prep", "2026-12-09"],
 ];
 
 export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
