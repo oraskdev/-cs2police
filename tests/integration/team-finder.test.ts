@@ -21,6 +21,7 @@ import * as respondRoute from "@/app/api/team-finder/contact/[id]/route";
 import * as blockRoute from "@/app/api/team-finder/block/route";
 import * as reportRoute from "@/app/api/community/report/route";
 import { CONTACT_LIMITS } from "@/lib/community/finder";
+import { communitySubject, setCommunityHidden } from "@/lib/community/moderation";
 import { stripLinks } from "@/lib/community/text";
 import { deleteAccount, exportUserData } from "@/lib/account";
 
@@ -249,6 +250,29 @@ describe("blocks and reports", () => {
     expect(row.message).toContain("Reported contact request message");
     as(U(4));
     expect((await reportRoute.POST(req("/x", "POST", { kind: "listing", id: await listingOf(U(5)), reason: "harassment" }), ctx({}))).status).toBe(201);
+  });
+});
+
+describe("staff moderation", () => {
+  it("hiding a reported listing removes it from search; the owner sees why; restoring brings it back", async () => {
+    const l = await listingOf(U(5));
+    const rep = await db.abuseReport.findFirstOrThrow({ where: { subjectRef: `listing:${l}` } });
+    const subject = await communitySubject(rep.subjectRef);
+    expect(subject).toMatchObject({ kind: "listing", exists: true, hidden: false, user: { personaName: "Finder 5" } });
+    await setCommunityHidden("listing", l, true, "Advertising boosting services");
+    as(U(6));
+    const ids = async () => (await (await finderRoute.GET(req("/api/team-finder", "GET"), ctx({}))).json()).listings.map((x: { id: string }) => x.id);
+    expect(await ids()).not.toContain(l);
+    expect((await send(U(6), U(5))).status).toBe(404);
+    as(U(5));
+    const mine = (await (await meRoute.GET(req("/x", "GET"), ctx({}))).json()).listing;
+    expect(mine).toMatchObject({ hiddenByAdmin: true, hiddenReason: "Advertising boosting services" });
+    // Editing the listing does not lift a moderation hide.
+    await put(U(5), LISTING());
+    as(U(6));
+    expect(await ids()).not.toContain(l);
+    await setCommunityHidden("listing", l, false, "Appeal accepted");
+    expect(await ids()).toContain(l);
   });
 });
 
