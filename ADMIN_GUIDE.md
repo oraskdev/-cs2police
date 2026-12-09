@@ -340,6 +340,28 @@ on-page audit of tools and content, tools excluded from indexing, tools with too
 referrals, and pages losing views. No actions. See [section 5](#5-what-is-deliberately-disabled) for the panels
 that stay empty.
 
+### Search Console (`/admin/seo/search-console`)
+
+Permission: `analytics.read` to view; `jobs.manage` to resubmit sitemaps. Google Search performance for the last
+28 days (ending three days ago, because Google's data lags) against the previous 28 days: clicks, impressions, CTR
+and average position with deltas, a daily trend, top queries and pages, and **Opportunities** — deterministic,
+data-driven actions sorted by estimated extra clicks: striking-distance queries (position 4–20), low CTR for the
+position, decaying pages (clicks down 30% or more) and cannibalization (several of our pages on one query).
+Thresholds scale with site size. Results are cached for one hour. Also lists the sitemaps registered in Search
+Console with their submit/download times, errors and warnings.
+
+Configuration: `GSC_SERVICE_ACCOUNT_JSON` (service-account key, raw or base64; falls back to the secret file used by
+the panel on `/admin/seo`) and optionally `GSC_SITE_URL` (default `PUBLIC_ORIGIN` + `/`). The service-account email
+must be a user of the property; sitemap submission needs Full permission. Without a key the page shows "Not
+configured".
+
+| Action | Permission | Effect | Audit action |
+|---|---|---|---|
+| Resubmit sitemaps | `jobs.manage` | Submits `/sitemap.xml` and any of our sitemaps already registered in Search Console | `gsc.sitemaps_submit` |
+
+Automatic: the `seo.gsc_sitemaps` job (daily, on the existing worker) resubmits the sitemaps at most once every 23
+hours and is skipped while Search Console is not configured.
+
 ### Growth & channels (`/admin/growth`)
 
 Permission: `analytics.read`. UTM campaigns to sign-ups to confirmed orders, visitors and sign-ups by channel, a
