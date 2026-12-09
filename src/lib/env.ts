@@ -66,6 +66,15 @@ export const env = {
   get googleVerification() { return opt("GOOGLE_SITE_VERIFICATION"); },
   get bingVerification() { return opt("BING_SITE_VERIFICATION"); },
   get indexNowKey() { return opt("INDEXNOW_KEY"); },
+  /** PandaScore esports data API token (Bearer). */
+  get pandascoreApiToken() { return opt("PANDASCORE_API_TOKEN"); },
+  /** Google service-account key for the read-only Search Console API: raw JSON or base64 of it. */
+  get gscServiceAccountJson() { return opt("GSC_SERVICE_ACCOUNT_JSON"); },
+  /** Site URL as registered in Search Console, e.g. https://cs2police.com/ (URL-prefix property). */
+  get gscSiteUrl() { const v = opt("GSC_SITE_URL"); return v && /^https?:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(v) ? (v.endsWith("/") ? v : `${v}/`) : undefined; },
+  /** Optional explicit Search Console property id, e.g. sc-domain:cs2police.com. Overrides GSC_SITE_URL for API calls. */
+  get gscProperty() { const v = opt("GSC_PROPERTY"); return v && /^(sc-domain:[a-z0-9.-]+|https?:\/\/[a-z0-9.-]+(:\d+)?\/)$/i.test(v) ? v : undefined; },
+  get databaseConfigured() { return !!opt("DATABASE_URL"); },
   get workerInProcess() { return opt("WORKER_INPROCESS") === "1"; },
   /** Synthetic login for automated tests. Hard-disabled in production. */
   get allowTestLogin() { return opt("ALLOW_TEST_LOGIN") === "1" && opt("PUBLIC_ORIGIN")?.startsWith("http://localhost") === true; },
@@ -93,5 +102,14 @@ export function integrationStatus() {
     GOOGLE_SITE_VERIFICATION: s(env.googleVerification),
     BING_SITE_VERIFICATION: s(env.bingVerification),
     INDEXNOW_KEY: s(env.indexNowKey),
+    STEAMWEBAPI_KEY: s(env.steamWebApiComKey),
+    PANDASCORE_API_TOKEN: s(env.pandascoreApiToken),
+    GSC_SERVICE_ACCOUNT_JSON: s(env.gscServiceAccountJson),
+    GSC_SITE_URL: s(env.gscSiteUrl),
+    GSC_PROPERTY: s(env.gscProperty),
+    DISCORD_APP_ID: s(env.discordAppId),
+    CLARITY_ID: s(env.clarityId),
+    GTM_ID: s(env.gtmId),
+    DATABASE_URL: env.databaseConfigured ? "configured" : "missing",
   } as const;
 }
