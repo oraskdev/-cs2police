@@ -33,9 +33,9 @@ type Content = Omit<Department, "slug" | "name" | "color" | "icon">;
 
 const CONTENT: Record<DepartmentSlug, Content> = {
   "player-steam": {
-    tagline: "Check Steam profiles, ban records and SteamIDs, then prepare an accurate report.",
+    tagline: "Check Steam profiles, bans and SteamIDs, keep your account safe and prepare an accurate report.",
     title: "CS2 Player & Steam Tools: Profiles, Bans, SteamIDs",
-    description: "Free CS2 player and Steam tools: check a public Steam profile, look up VAC and game bans, convert or find a SteamID, resolve custom URLs and prepare a report.",
+    description: "Free CS2 player and Steam tools: check profiles and VAC or game bans, convert SteamIDs, check suspicious links, secure your account and prepare a report.",
     h1: "Player & Steam tools for CS2",
     intro: "Everything you need to identify a Counter-Strike 2 account and read its public record. Paste a profile link, custom URL or any SteamID format, and these tools confirm the account through the official Steam Web API, show its public ban history and help you file an accurate report if you need to.",
     sections: [
@@ -47,7 +47,10 @@ const CONTENT: Record<DepartmentSlug, Content> = {
         "Steam publishes a small set of ban facts for every account: the number of VAC bans, the number of game bans, how many days have passed since the most recent one, and whether the account has a community or trade ban. A VAC ban comes from Valve Anti-Cheat; a game ban is issued by the developer of a specific game. Neither record tells you which game the ban was for, and an old ban on a different title says nothing certain about how someone plays CS2 today. The VAC ban checker and game ban checker present those fields exactly as Steam returns them, and the public ban change tracker lets you watch for changes over time.",
       ] },
       { heading: "Reporting responsibly", body: [
-        "If you saw cheating or griefing yourself, report it through the in-game scoreboard or the player's Steam profile, choosing the category that matches what you observed. The report assistant walks through that process and helps you collect round numbers and timestamps. Account age, a private profile or a past ban on another game are not evidence on their own, and reporting someone for those reasons alone is not what the report system is for.",
+        "If you saw cheating or griefing yourself, report it through the in-game scoreboard or the player's Steam profile, choosing the category that matches what you observed. The report assistant walks through that process, and the evidence organizer turns your own notes on map, rounds and observations into a private, factual text file. Account age, a private profile or a past ban on another game are not evidence on their own, and reporting someone for those reasons alone is not what the report system is for. If you received a competitive cooldown yourself, the cooldown calculator works out when it ends from the duration the game shows you.",
+      ] },
+      { heading: "Protecting your own account", body: [
+        "Most stolen Steam accounts are lost to fake sign-in pages and lookalike links rather than anything technical. The scam link checker inspects a URL for lookalike Steam domains, embedded credentials and other warning signs without opening it, although no check can prove a site is safe. The profile link validator confirms a Steam profile URL or SteamID and shows its canonical form, and the security checklist walks through the protections worth turning on, such as Steam Guard, without ever asking for your login details. Smaller utilities cover account age, the XP needed between Steam levels, a local preview of profile text and colours, and a browser for CS2 community servers from Steam's own server list.",
       ] },
     ],
     faq: [
@@ -66,24 +69,24 @@ const CONTENT: Record<DepartmentSlug, Content> = {
   },
 
   "aim-academy": {
-    tagline: "Measure reaction time and train target acquisition with browser drills built for CS2 players.",
-    title: "CS2 Aim Academy: Reaction Time Test & Aim Trainer",
-    description: "Free CS2 aim tools: a browser reaction time test and an aim trainer with timed target drills, plus practical advice on warming up and improving aim.",
+    tagline: "Reaction, aim, recoil, spray and counter-strafe drills in the browser, plus a daily practice plan.",
+    title: "CS2 Aim Academy: Aim, Recoil & Reaction Trainers",
+    description: "Free CS2 aim tools: reaction time test, aim trainer, recoil, spray pattern and counter-strafe drills, and a practice routine generator for warm-ups.",
     h1: "Aim Academy: free CS2 aim and reaction tools",
     intro: "Aim Academy collects the tools that measure and train the mechanical side of Counter-Strike 2: how fast you react, and how quickly and cleanly you put the crosshair on a target. They run in your browser with no download, so they work as a warm-up before a match or as a quick check on how you are feeling on a given day.",
     sections: [
       { heading: "What a browser aim tool can and cannot tell you", body: [
         "The reaction time test measures the delay between a colour change on screen and your click. That number includes more than your reflexes: your monitor's refresh rate and response time, your mouse's polling, the browser's frame timing and your operating system all add a little. That is why the most useful comparison is against your own earlier results on the same setup, not against scores from other sites or other people's equipment.",
-        "The aim trainer works the same way. It is a clean environment for practising fast, accurate clicks on targets, but it does not reproduce CS2's movement inaccuracy, recoil or the way enemies peek. Treat it as a warm-up and a way to practise mouse control, and do the game-specific work inside CS2 itself.",
+        "The aim trainer works the same way. It is a clean environment for practising fast, accurate clicks on targets, but it does not reproduce CS2's movement inaccuracy or the way enemies peek. The recoil control and spray pattern trainers add the pull-down motion of a spray, scored per bullet, and the counter-strafe trainer drills the A and D rhythm of stopping before you shoot. Their patterns and timings are training aids rather than copies of the game's exact recoil, and none of them sends input to CS2, so treat them as warm-ups and do the final, game-specific work inside CS2 itself.",
       ] },
       { heading: "Turning drills into better aim in matches", body: [
-        "Most aim problems in Counter-Strike are not about raw flick speed. Crosshair placement, keeping the crosshair at head height where an enemy is likely to appear, means less distance to cover when they do. Counter-strafing, stopping your movement before you shoot, matters because CS2 rifles and pistols are far less accurate while moving. Short bursts at range and controlled sprays up close round out the basics. A good routine pairs a few minutes of browser drills with practice-mode work on those habits.",
+        "Most aim problems in Counter-Strike are not about raw flick speed. Crosshair placement, keeping the crosshair at head height where an enemy is likely to appear, means less distance to cover when they do. Counter-strafing, stopping your movement before you shoot, matters because CS2 rifles and pistols are far less accurate while moving. Short bursts at range and controlled sprays up close round out the basics. A good routine pairs a few minutes of browser drills with practice-mode work on those habits, and the practice routine generator builds a structured session from the time you have and the area you want to focus on.",
         "Consistency of setup is the other half. If you change sensitivity often, muscle memory never settles. Pick a sensitivity with the converter or eDPI calculator in Config Studio, keep it for weeks rather than days, and follow your aim trainer results in the accuracy tracker in Performance Lab so you can see whether a change actually helped.",
       ] },
     ],
     faq: [
       { q: "What is a good reaction time for CS2?", a: "There is no single correct figure, because browser tests include your monitor, mouse and system latency as well as your own reaction. Track your average over several attempts on the same setup and watch for changes, rather than comparing with numbers measured on other equipment." },
-      { q: "Does an aim trainer actually help in CS2?", a: "It can help mouse control and target acquisition, especially as a warm-up. It does not teach crosshair placement, counter-strafing or recoil control, which have to be practised in the game." },
+      { q: "Does an aim trainer actually help in CS2?", a: "It can help mouse control and target acquisition, especially as a warm-up. The recoil, spray and counter-strafe trainers practise the motions involved, but crosshair placement and the game's exact recoil still have to be practised in CS2 itself." },
       { q: "Should I use my CS2 sensitivity in the aim trainer?", a: "Yes, if possible. Matching the distance your mouse travels for the same turn keeps the practice relevant. Use the sensitivity converter or cm/360 calculator to work out the equivalent." },
       { q: "How long should a warm-up be?", a: "Long enough to feel settled, not so long you are tired before the match. Many players use ten to twenty minutes split between a browser drill and a few minutes in practice mode or deathmatch." },
     ],
@@ -92,13 +95,14 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       { href: "/guides/how-to-choose-your-cs2-sensitivity", label: "Choosing your sensitivity", note: "eDPI, cm/360 and zoom sensitivity explained." },
       { href: "/tools/config-studio", label: "Config Studio", note: "Sensitivity, crosshair and keybind tools." },
       { href: "/tools/performance-lab", label: "Performance Lab", note: "Track accuracy and review your own demos." },
+      { href: "/training", label: "Training Academy", note: "Daily aim and utility challenges with streaks." },
     ],
   },
 
   "skin-intelligence": {
-    tagline: "Value a public inventory, look up items and work out float values and wear tiers.",
-    title: "CS2 Skin Tools: Inventory Value, Lookup & Float Calculator",
-    description: "Free CS2 skin tools: estimate a public inventory's value, look up items in any public inventory and calculate float values and wear conditions, with sources.",
+    tagline: "Inventory value, float and wear, trade-ups, market fees, stickers and Doppler phases.",
+    title: "CS2 Skin Tools: Inventory Value, Float, Trade-Ups & Fees",
+    description: "Free CS2 skin tools: value a public inventory, calculate float and wear, trade-up costs and Steam Market fees, and search stickers and Doppler phases.",
     h1: "Skin Intelligence: CS2 inventory and skin tools",
     intro: "Skin Intelligence covers the cosmetic economy of Counter-Strike 2: what is in a public inventory, roughly what it is worth on the open market, and how an item's float value maps to its wear condition. Prices come from a named marketplace source with the time they were fetched, and nothing is invented when data is missing.",
     sections: [
@@ -108,7 +112,10 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       ] },
       { heading: "Float value and wear, in plain terms", body: [
         "Every skin has a float value between 0 and 1 that decides its wear condition. Factory New covers 0.00 to 0.07, Minimal Wear 0.07 to 0.15, Field-Tested 0.15 to 0.38, Well-Worn 0.38 to 0.45 and Battle-Scarred 0.45 to 1.00. Many skins can only drop within a narrower range, which is why some finishes never exist in every condition. The float calculator shows where a value falls and how a skin's own range affects the result.",
-        "Two items with the same wear name can look different, and two items with different names can look almost identical near a boundary. When the exact appearance matters, check the item's inspect view rather than relying on the label alone.",
+        "Two items with the same wear name can look different, and two items with different names can look almost identical near a boundary. When the exact appearance matters, check the item's inspect view rather than relying on the label alone. The wear eligibility checker shows which exteriors a skin can exist in from its float range, the Doppler phase checker turns a paint index into its phase, and the sticker catalog searches every sticker in the game's item schema by player, team, event or finish.",
+      ] },
+      { heading: "Buying, selling and trade-ups with your own numbers", body: [
+        "Several tools work only from figures you enter, so they never pretend to know a market they cannot see. The Steam Market fee calculator splits a price into what the seller receives and the fees on top, the trade-up calculator works out the cost of the inputs and the sale price you would need to break even (it does not predict the outcome or the odds), and the price comparison sets your own marketplace quotes side by side with their fees. The portfolio profit calculator, personal price history and loadout budget builder keep track of what you paid, what you observed and what you plan to spend.",
       ] },
       { heading: "Staying safe with skins", body: [
         "Most skin losses come from scams rather than bad prices: fake trade or gambling sites that copy Steam's sign-in page, people asking for your Steam Web API key, and impersonators of friends or support staff. Trade only through Steam's own trade offers, check every item in an offer before you confirm, and never share login codes. The Steam account security guide covers the common tricks in detail.",
@@ -118,7 +125,7 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       { q: "Are the inventory values what I would get if I sold?", a: "No. They are current listing prices on one marketplace, before fees, and they change throughout the day. Treat them as an estimate of market interest, not a guaranteed sale price." },
       { q: "Why is my inventory not showing up?", a: "Steam only returns inventories that are set to public. Check your Steam privacy settings, and allow a little time after changing them because results are cached briefly." },
       { q: "What float is Factory New?", a: "Factory New covers float values from 0.00 up to 0.07. Minimal Wear runs from 0.07 to 0.15, Field-Tested from 0.15 to 0.38, Well-Worn from 0.38 to 0.45 and Battle-Scarred from 0.45 to 1.00." },
-      { q: "Why is skin price comparison unavailable?", a: "Comparing prices across many marketplaces needs licensed price data. We do not scrape services that do not allow it, so that tool stays switched off until a proper source is connected." },
+      { q: "Does the price comparison scrape other marketplaces?", a: "No. You enter the offers you have seen yourself and it compares them including fees, with an optional cached Skinport reference price. We do not scrape services that do not allow it." },
     ],
     links: [
       { href: "/guides/steam-account-security-for-cs2-players", label: "Steam account security", note: "Scams, API key theft and how to protect your items." },
@@ -129,11 +136,11 @@ const CONTENT: Record<DepartmentSlug, Content> = {
   },
 
   "performance-lab": {
-    tagline: "Review demos, track accuracy and plan the economy so every match teaches you something.",
-    title: "CS2 Performance Lab: Demo Review, Economy & Accuracy",
-    description: "Free CS2 improvement tools: read demo headers, bookmark key rounds, keep a review journal, track aim accuracy and plan buys with economy and round timer tools.",
+    tagline: "Match stats and ratings, demo review, weapon data and economy planning for steady improvement.",
+    title: "CS2 Performance Lab: Stats, Ratings, Demos & Economy",
+    description: "Free CS2 improvement tools: K/D, ADR, KAST and rating calculators, demo review, weapon damage and penetration data, and economy and round timer tools.",
     h1: "Performance Lab: tools to review and improve your CS2 play",
-    intro: "Performance Lab is for the work that happens around matches: reviewing what went wrong, keeping notes that turn into habits, and making better decisions about money and time inside a round. None of these tools play the game for you; they make it faster to find the moments worth studying and easier to remember what you learned.",
+    intro: "Performance Lab is for the work that happens around matches: reviewing what went wrong, measuring your own stats and ratings, keeping notes that turn into habits, and making better decisions about money, weapons and time inside a round. None of these tools play the game for you; they make it faster to find the moments worth studying and easier to remember what you learned.",
     sections: [
       { heading: "A review loop that fits into twenty minutes", body: [
         "Watching a full demo back at normal speed takes as long as the match and rarely leaves you with anything specific. A tighter loop works better: open the demo header reader to confirm the map, server and game build, jump to the rounds you lost or felt unsure about, and use demo bookmarks to note the tick or round where each mistake happened; each bookmark gives you a demo_gototick command to jump straight back. Rate yourself and write one or two lessons per match in the gameplay review journal, and look back over the journal every week to see which mistakes keep repeating.",
@@ -141,12 +148,16 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       ] },
       { heading: "Money and time are part of performance", body: [
         "Many rounds are decided before anyone fires a shot. The economy calculator works out what your team can afford next round given wins, losses and the loss bonus, and the buy round planner lets you build each player's loadout from the current price list and see what everyone would have next round if this one is lost, so a full buy, force or save is decided with real numbers. The round timers show the fixed clocks that shape late-round decisions: the bomb detonates 40 seconds after it is planted, and a defuse takes 10 seconds, or 5 with a defuse kit, so you can tell at a glance whether a retake or a defuse attempt is still possible.",
-        "The CS2 economy guide explains the rules behind those numbers, and the demo guide shows how to watch and download your own matches in the first place.",
+        "The CS2 economy guide explains the rules behind those numbers, and the demo guide shows how to watch and download your own matches in the first place. For weapon choices, the weapon comparison sets two buy-menu items side by side, the damage calculator works out hits needed from a damage value you observed, and the wall penetration reference lists each gun's penetration power, armour penetration and range falloff from the game's own weapon data.",
+      ] },
+      { heading: "Numbers that describe your own play", body: [
+        "The stat calculators turn totals you already have into the figures players compare: K/D, ADR, KAST, headshot percentage and win rate, plus a private match log that adds them up over time. The Premier rating and FACEIT Elo calculators project a rating from the gains and losses you enter, and the rank comparison puts two values side by side without inventing a conversion between them. The HLTV rating estimator calculates the published Rating 1.0 formula and a 2.0-style approximation; both are unofficial, because HLTV's current rating is proprietary. Treat any single match as noise and look at trends over many.",
       ] },
     ],
     faq: [
       { q: "Do I need to upload my demo anywhere?", a: "No. The demo header reader reads the file locally in your browser and never uploads it, and bookmarks and journal entries are stored only in your browser. You can export bookmarks as JSON or plain text if you want a copy." },
       { q: "How many demos should I review each week?", a: "Quality beats quantity. Reviewing one or two matches properly, with notes you act on, tends to help more than skimming many." },
+      { q: "Is the HLTV rating estimator the real HLTV rating?", a: "No. It uses the Rating 1.0 formula HLTV published and a community approximation of 2.0. HLTV's current rating is proprietary, so treat the result as an estimate for comparing your own matches." },
       { q: "Is the economy calculator exact?", a: "It follows CS2's standard competitive economy rules. Custom servers and community modes can change those values, and the calculator cannot know what your teammates will actually spend." },
       { q: "How long is the bomb timer in CS2?", a: "In standard competitive play the bomb detonates 40 seconds after it is planted. A defuse takes 10 seconds without a kit and 5 seconds with one." },
     ],
@@ -192,9 +203,9 @@ const CONTENT: Record<DepartmentSlug, Content> = {
   },
 
   "map-academy": {
-    tagline: "Learn callouts, quiz yourself on every map and set up a practice server for lineups.",
-    title: "CS2 Map Academy: Callouts, Callout Trainer & Practice",
-    description: "Free CS2 map tools: search callouts across every map, quiz yourself with the interactive callout trainer and generate a practice config for learning lineups.",
+    tagline: "Learn callouts, find and drill real smoke and flash lineups, and set up a practice server.",
+    title: "CS2 Map Academy: Callouts, Lineups & Practice Tools",
+    description: "Free CS2 map tools: search callouts, quiz yourself on every map, find and learn smoke, flash, molotov and HE lineups and generate a practice config.",
     h1: "Map Academy: CS2 callouts and map practice tools",
     intro: "Map Academy helps you learn Counter-Strike 2 maps the way teams talk about them. Look up any callout you hear, drill the names until they are automatic, and build a practice config for working on smokes, flashes and molotovs in an empty server. Each tool links back to our map guides, which have an original labelled schematic for every map.",
     sections: [
@@ -204,6 +215,7 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       ] },
       { heading: "Utility practice without the busywork", body: [
         "Learning a smoke or flash lineup means throwing it again and again from the same spot. The practice config generator writes a practice.cfg with the commands that make that quick: long rounds with no freeze time, maximum money, buy anywhere, infinite ammo, grenade trajectory preview, bullet impacts and bot control. These are server-side practice settings that only work on a private or offline server you control. Load it, practise, and the utility basics guide explains what each type of grenade is for and when to use it.",
+        "To decide what to practise, the grenade lineup finder filters smoke, flashbang, molotov and HE lineups by map, type and jump throw, and shows where to stand, where to aim and where each one lands. The smoke and flashbang lineup trainers let you study those lineups one by one and then quiz yourself. The lineups come from an openly licensed community project and were recorded in the game by its contributors.",
       ] },
     ],
     faq: [
@@ -221,9 +233,9 @@ const CONTENT: Record<DepartmentSlug, Content> = {
   },
 
   "hardware-lab": {
-    tagline: "FPS, frame time, resolution, audio and hardware advice, plus fixes for common CS2 errors.",
-    title: "CS2 Hardware Lab: FPS, Resolution, Audio & Error Fixes",
-    description: "Free CS2 hardware tools: FPS optimisation advice, frame time and resolution calculators, mouse DPI conversion, audio settings and an error finder with fixes.",
+    tagline: "FPS, frame time, resolution, input and display tests, network checks and fixes for CS2 errors.",
+    title: "CS2 Hardware Lab: FPS, Input Tests, Network & Fixes",
+    description: "Free CS2 hardware tools: FPS and frame time calculators, mouse, keyboard and refresh rate tests, network checks, audio settings and an error finder.",
     h1: "Hardware Lab: CS2 performance and hardware tools",
     intro: "Hardware Lab covers the link between your PC and the game: how many frames you get and how evenly they arrive, which resolution and aspect ratio you play on, what your mouse and headphones are doing, and what to try when CS2 throws an error. The tools explain each setting's real trade-off instead of promising a magic boost.",
     sections: [
@@ -235,6 +247,9 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       ] },
       { heading: "Sound and errors", body: [
         "Good audio is information: footsteps, reloads and utility all tell you where enemies are. The audio settings builder explains CS2's audio options and generates the matching commands. When something breaks, the error finder matches the message you see, such as session verification or server connection problems, to an ordered list of safe fixes, starting with the least disruptive. Most issues are solved long before a reinstall is needed.",
+      ] },
+      { heading: "Input, display and connection checks", body: [
+        "A set of browser tests checks the hardware around the game: the refresh rate your browser actually animates at, the rate your mouse delivers movement events, clicks per second, and which keyboard keys arrive and how quickly. They measure what the browser sees, which is close to but not the same as what CS2 sees. The latency and connection reliability tests measure requests to this website rather than to a Valve server, so they are best for spotting an unstable connection, and the network troubleshooting wizard walks through the checks in order. For frame rate, the FPS cap calculator relates a cap to your refresh rate, and the CPU vs GPU frame-time estimator and FPS scenario calculator work from numbers you measured yourself.",
       ] },
     ],
     faq: [
@@ -253,9 +268,9 @@ const CONTENT: Record<DepartmentSlug, Content> = {
   },
 
   "pro-zone": {
-    tagline: "Patch notes, server status and player counts: keep up with the state of competitive CS2.",
-    title: "CS2 Pro Zone: Patch Tracker, Server Status & Player Count",
-    description: "Free CS2 tools for following the game: a patch tracker for game updates, live server status, the current player count, plus pro settings and news.",
+    tagline: "Patch notes, server status, player counts and the pro tournament calendar for CS2.",
+    title: "CS2 Pro Zone: Patches, Servers, Players & Tournaments",
+    description: "Free CS2 tools for following the game: a patch tracker, live server status, the current player count, a pro tournament calendar, plus pro settings.",
     h1: "Pro Zone: follow the state of competitive CS2",
     intro: "Pro Zone gathers the tools for keeping up with Counter-Strike 2 as a competitive game: what changed in the latest update, whether Valve's servers are healthy right now, and how many people are playing. Every figure comes from an official or named source with the time it was fetched, and anything we cannot source properly is clearly marked as unavailable.",
     sections: [
@@ -266,16 +281,17 @@ const CONTENT: Record<DepartmentSlug, Content> = {
         "When matchmaking will not connect or games feel unplayable, the first question is whether the problem is on your side. The server status page shows what Valve's game coordinator reports for matchmaking, Steam logon, community and inventory services and the load on each datacenter, and the player count shows how many people are in the game right now, read from the Steam Web API. If both look normal, the network troubleshooting guides are the next stop.",
       ] },
       { heading: "Pro settings and tournaments, done honestly", body: [
-        "Professional players' settings are popular reference points, but published lists are often out of date or copied from each other. Our pro settings library only lists settings we can verify against a primary source, with the date checked, and it is being built up carefully. The tournament calendar is not available yet because it needs a licensed esports schedule feed; we will not fill it with scraped or guessed dates in the meantime.",
+        "Professional players' settings are popular reference points, but published lists are often out of date or copied from each other. Our pro settings library only lists settings we can verify against a primary source, with the date checked, and it is being built up carefully. The tournament calendar lists professional CS2 events that are running, coming up in the next six months or finished recently, with dates in your own time zone. Its data comes from a licensed esports data provider and is refreshed by background jobs; fields the provider does not supply are left out rather than guessed.",
       ] },
     ],
     faq: [
       { q: "Where does the player count come from?", a: "From the Steam Web API's current player figure for CS2, refreshed regularly and shown with the time it was fetched. If Steam does not return a number, we show it as unavailable." },
       { q: "How quickly does the patch tracker update?", a: "It checks Valve's official news feed for CS2 every hour, so a new post normally appears within the hour after Valve publishes it." },
-      { q: "Why is the tournament calendar unavailable?", a: "It needs a licensed schedule feed for professional events. Until one is connected, we prefer to show nothing rather than incomplete or scraped data." },
+      { q: "Where does the tournament calendar get its data?", a: "From a licensed esports data provider, stored by background jobs that refresh matches every 30 minutes and tournaments every few hours. Times are shown in your own time zone." },
       { q: "Should I copy a professional player's settings?", a: "They can be a reasonable starting point, especially for crosshair and viewmodel, but sensitivity and video settings depend on your own hardware and comfort. Use Config Studio to adapt them." },
     ],
     links: [
+      { href: "/esports", label: "CS2 esports", note: "Live, upcoming and recent professional matches." },
       { href: "/pro-settings", label: "Pro settings", note: "Professional settings verified against primary sources." },
       { href: "/news", label: "CS2 news and patch notes", note: "Coverage of updates and changes." },
       { href: "/guides/cs2-premier-mode-and-cs-rating-explained", label: "Premier and CS Rating explained", note: "How the competitive ladder works." },

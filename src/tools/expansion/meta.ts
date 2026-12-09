@@ -4,11 +4,15 @@ const baseRelated={steam:["steam-profile-checker","steamid-finder","report-cs2-p
 const DEPT: Record<string, DepartmentSlug> = {
   "cs2-hardware-fps-estimator": "hardware-lab", "cs2-bottleneck-calculator": "hardware-lab", "cs2-refresh-rate-test": "hardware-lab", "mouse-polling-rate-test": "hardware-lab",
   "mouse-click-speed-test": "hardware-lab", "gaming-keyboard-response-test": "hardware-lab",
-  "cs2-ping-test": "performance-lab", "cs2-packet-loss-test": "performance-lab", "cs2-fps-cap-calculator": "performance-lab", "cs2-network-troubleshooting": "performance-lab",
+  "cs2-ping-test": "hardware-lab", "cs2-packet-loss-test": "hardware-lab", "cs2-fps-cap-calculator": "hardware-lab", "cs2-network-troubleshooting": "hardware-lab",
   "cs2-weapon-damage-calculator": "performance-lab", "cs2-weapon-comparison": "performance-lab", "cs2-cooldown-calculator": "player-steam",
-  "cs2-grenade-lineup-finder": "map-academy", "cs2-smoke-lineup-trainer": "map-academy", "cs2-flashbang-lineup-trainer": "map-academy", "cs2-wallbang-reference": "map-academy",
+  "cs2-grenade-lineup-finder": "map-academy", "cs2-smoke-lineup-trainer": "map-academy", "cs2-flashbang-lineup-trainer": "map-academy",
   "cs2-spray-pattern-trainer": "aim-academy", "cs2-recoil-control-trainer": "aim-academy", "cs2-counter-strafe-trainer": "aim-academy", "cs2-practice-routine-generator": "aim-academy",
-  "cs2-demo-timeline-viewer": "pro-zone", "cs2-hltv-rating-estimator": "pro-zone", "cs2-community-server-browser": "player-steam",
+  "cs2-demo-timeline-viewer": "performance-lab", "cs2-community-server-browser": "player-steam",
+  // Personal match statistics and rating calculators: measuring your own performance.
+  "cs2-premier-rating-calculator": "performance-lab", "faceit-elo-calculator": "performance-lab", "cs2-rank-comparison": "performance-lab",
+  "cs2-kd-calculator": "performance-lab", "cs2-adr-calculator": "performance-lab", "cs2-kast-calculator": "performance-lab",
+  "cs2-headshot-percentage-calculator": "performance-lab", "cs2-win-rate-calculator": "performance-lab", "cs2-match-statistics-dashboard": "performance-lab",
 };
 const CAT_DEPT: Record<string, DepartmentSlug> = { steam: "player-steam", economy: "skin-intelligence", config: "performance-lab", gameplay: "player-steam" };
 export const expansionTools:ToolMeta[]=EXPANSION.map(s=>{

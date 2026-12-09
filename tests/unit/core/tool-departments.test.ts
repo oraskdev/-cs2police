@@ -94,7 +94,7 @@ describe("tool departments", () => {
     const { GUIDES } = await import("@/content/guides");
     const guideSlugs = new Set(GUIDES.map((g) => g.slug));
     const toolSlugs = new Set(LIVE_TOOLS.map((t) => t.slug));
-    const pages = new Set(["/maps", "/commands", "/guides", "/news", "/pro-settings", "/report-now", "/tools"]);
+    const pages = new Set(["/maps", "/commands", "/guides", "/news", "/pro-settings", "/report-now", "/tools", "/esports", "/training"]);
     for (const d of DEPARTMENTS) for (const l of d.links) {
       if (l.href.startsWith("/guides/")) expect(guideSlugs.has(l.href.slice(8)), l.href).toBe(true);
       else if (l.href.startsWith("/tools/")) expect(getDepartment(l.href.slice(7)), l.href).toBeDefined();

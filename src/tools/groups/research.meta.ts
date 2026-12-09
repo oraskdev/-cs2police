@@ -119,7 +119,7 @@ export const researchTools: ToolMeta[] = [
   },
   {
     slug: "hltv-rating-estimator",
-    department: "pro-zone",
+    department: "performance-lab",
     name: "HLTV Rating Estimator",
     title: "HLTV Rating Calculator: Estimate Rating 1.0 and 2.0",
     description: "Unofficial HLTV rating calculator: get Rating 1.0 from the published formula and a cited 2.0-style estimate from kills, deaths, ADR and KAST.",
@@ -225,7 +225,7 @@ export const researchTools: ToolMeta[] = [
   },
   {
     slug: "cs2-wall-penetration-reference",
-    department: "map-academy",
+    department: "performance-lab",
     name: "CS2 Wall Penetration Reference",
     title: "CS2 Wall Penetration Chart: Every Gun's Pen Values",
     description: "Compare penetration power, armour penetration, base damage and range falloff for every CS2 gun, read straight from the game's own weapons.vdata file.",
