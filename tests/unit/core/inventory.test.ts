@@ -174,7 +174,7 @@ describe("country and region mapping", () => {
 });
 
 describe("inventory tools in the registry", () => {
-  it("are live with complete content, and the other two stubs stay unavailable", () => {
+  it("are live with complete content, and unavailable tools remain excluded", () => {
     for (const slug of ["cs2-inventory-value", "cs2-inventory-lookup"]) {
       const t = getTool(slug)!;
       expect(t.status).toBe("live");
@@ -193,7 +193,11 @@ describe("inventory tools in the registry", () => {
       for (const r of t.related) expect(getTool(r)?.status, r).toBe("live");
       expect(JSON.stringify(t)).toContain("Not Steam Market prices, not an offer to buy");
     }
-    expect(UNAVAILABLE_TOOLS.map((t) => t.slug).sort()).toEqual(["cs2-skin-price-comparison", "cs2-tournament-calendar"]);
+    expect(getTool("cs2-skin-price-comparison")?.status).toBe("live");
+    expect(TOOL_COMPONENTS["cs2-skin-price-comparison"]).toBeTruthy();
+    expect(getTool("cs2-tournament-calendar")?.status).toBe("unavailable");
+    expect(UNAVAILABLE_TOOLS).toContain(getTool("cs2-tournament-calendar"));
+    for (const t of UNAVAILABLE_TOOLS) expect(LIVE_TOOLS).not.toContain(t);
   });
 
   it("ship switched on with a kill switch, registered schedules and handlers", () => {
