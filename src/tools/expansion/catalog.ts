@@ -45,7 +45,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "Current rating + wins × gain − losses × loss. This is a scenario, not Valve's prediction."
+    "formula": "Current rating + wins \u00d7 gain \u2212 losses \u00d7 loss. This is a scenario, not Valve's prediction."
   },
   {
     "slug": "faceit-elo-calculator",
@@ -160,15 +160,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "K/D = kills ÷ deaths. With zero deaths the finite ratio is undefined."
-  },
-  {
-    "slug": "cs2-hltv-rating-estimator",
-    "name": "CS2 HLTV Rating Estimator",
-    "cat": "gameplay",
-    "summary": "Estimate an explicitly versioned HLTV-style performance rating.",
-    "mode": "pending",
-    "reason": "A reproducible, sourced rating formula and the required round-level input fields must be confirmed. No invented current HLTV rating."
+    "formula": "K/D = kills \u00f7 deaths. With zero deaths the finite ratio is undefined."
   },
   {
     "slug": "cs2-adr-calculator",
@@ -192,7 +184,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "ADR = damage ÷ rounds played."
+    "formula": "ADR = damage \u00f7 rounds played."
   },
   {
     "slug": "cs2-kast-calculator",
@@ -216,7 +208,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "KAST = qualifying rounds ÷ all rounds × 100. Count each qualifying round only once."
+    "formula": "KAST = qualifying rounds \u00f7 all rounds \u00d7 100. Count each qualifying round only once."
   },
   {
     "slug": "cs2-headshot-percentage-calculator",
@@ -240,7 +232,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "Headshot percentage = headshot kills ÷ total kills × 100."
+    "formula": "Headshot percentage = headshot kills \u00f7 total kills \u00d7 100."
   },
   {
     "slug": "cs2-win-rate-calculator",
@@ -271,7 +263,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "Win rate = wins ÷ all matches, including draws."
+    "formula": "Win rate = wins \u00f7 all matches, including draws."
   },
   {
     "slug": "cs2-match-statistics-dashboard",
@@ -330,7 +322,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 0.1
       }
     ],
-    "formula": "Cost = quantity × average cost + other costs. Break-even gross = cost / (1 − fee rate). No purchase or profit recommendation."
+    "formula": "Cost = quantity \u00d7 average cost + other costs. Break-even gross = cost / (1 \u2212 fee rate). No purchase or profit recommendation."
   },
   {
     "slug": "steam-market-fee-calculator",
@@ -396,30 +388,6 @@ export const EXPANSION: ExpansionSpec[] = [
     ]
   },
   {
-    "slug": "cs2-case-hardened-pattern-database",
-    "name": "CS2 Case Hardened Pattern Database",
-    "cat": "economy",
-    "summary": "Search verified pattern classifications for specific weapon finishes.",
-    "mode": "pending",
-    "reason": "Licensed or independently collected pattern-index classifications and images are not available."
-  },
-  {
-    "slug": "cs2-doppler-phase-checker",
-    "name": "CS2 Doppler Phase Visual Checker",
-    "cat": "economy",
-    "summary": "Identify Doppler phases using verified paint-kit references.",
-    "mode": "pending",
-    "reason": "Requires an authoritative paint-kit and phase mapping plus permitted reference images."
-  },
-  {
-    "slug": "cs2-sticker-catalog",
-    "name": "CS2 Sticker Catalog",
-    "cat": "economy",
-    "summary": "Search stickers, collections and item images.",
-    "mode": "pending",
-    "reason": "A complete, licensed and maintained sticker catalog has not been integrated."
-  },
-  {
     "slug": "cs2-skin-portfolio-profit-calculator",
     "name": "CS2 Skin Portfolio Profit Calculator",
     "cat": "economy",
@@ -455,7 +423,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 0.01
       }
     ],
-    "formula": "Net = sale × (1 − fee%) − costs. ROI = profit ÷ total cost."
+    "formula": "Net = sale \u00d7 (1 \u2212 fee%) \u2212 costs. ROI = profit \u00f7 total cost."
   },
   {
     "slug": "cs2-skin-price-history",
@@ -473,7 +441,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "summary": "Build a custom cosmetic shopping list with your own quoted prices and see whether it fits your budget.",
     "mode": "records",
     "recordType": "budget",
-    "formula": "Sum of entered item prices; remaining budget = budget − sum."
+    "formula": "Sum of entered item prices; remaining budget = budget \u2212 sum."
   },
   {
     "slug": "cs2-hardware-fps-estimator",
@@ -497,7 +465,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 0.1
       }
     ],
-    "formula": "Projected FPS = baseline × (1 + change/100). Frame time = 1000 ÷ FPS. Hardware alone cannot establish real performance.",
+    "formula": "Projected FPS = baseline \u00d7 (1 + change/100). Frame time = 1000 \u00f7 FPS. Hardware alone cannot establish real performance.",
     "heuristic": true
   },
   {
@@ -522,7 +490,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 0.01
       }
     ],
-    "formula": "Under a simplified overlapping pipeline, slower stage ≈ max(CPU,GPU). This is not a universal hardware compatibility score.",
+    "formula": "Under a simplified overlapping pipeline, slower stage \u2248 max(CPU,GPU). This is not a universal hardware compatibility score.",
     "heuristic": true
   },
   {
@@ -690,14 +658,6 @@ export const EXPANSION: ExpansionSpec[] = [
     "formula": "Hits needed = ceil(health / effective damage). Enter damage after armor, range and other modifiers."
   },
   {
-    "slug": "cs2-wallbang-reference",
-    "name": "CS2 Wall Penetration Reference",
-    "cat": "gameplay",
-    "summary": "Compare verified in-game penetration examples by map and material.",
-    "mode": "pending",
-    "reason": "Current map/material data and tested damage examples are required; no fabricated penetration values."
-  },
-  {
     "slug": "cs2-weapon-comparison",
     "name": "CS2 Weapon Comparison",
     "cat": "gameplay",
@@ -775,7 +735,7 @@ export const EXPANSION: ExpansionSpec[] = [
         "step": 1
       }
     ],
-    "formula": "Each level costs 100 × (floor(current level / 10) + 1) XP. Uses whole levels, not partially earned XP."
+    "formula": "Each level costs 100 \u00d7 (floor(current level / 10) + 1) XP. Uses whole levels, not partially earned XP."
   },
   {
     "slug": "steam-profile-preview",
@@ -834,13 +794,5 @@ export const EXPANSION: ExpansionSpec[] = [
     "mode": "date",
     "dateType": "cooldown",
     "formula": "End time = entered start + entered duration."
-  },
-  {
-    "slug": "cs2-community-server-browser",
-    "name": "CS2 Community Server Browser",
-    "cat": "steam",
-    "summary": "Discover current community servers using a reliable server-list data source.",
-    "mode": "pending",
-    "reason": "Requires a verified live server directory or authorized Steam server-list integration."
   }
 ];

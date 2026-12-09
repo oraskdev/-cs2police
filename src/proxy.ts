@@ -5,7 +5,7 @@ const CSP = [
   // Next.js inlines small bootstrap scripts. The only third-party script origin is the owner's Google tag.
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://community.cloudflare.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://community.cloudflare.steamstatic.com https://community.akamai.steamstatic.com https://cdn.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
   "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com",
   "frame-src 'none'",
@@ -97,7 +97,8 @@ export async function proxy(req: NextRequest) {
   // Private areas: belt-and-braces noindex header in addition to meta robots; never cached by shared caches.
   if (PRIVATE.test(path)) {
     res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
-    if (!path.startsWith("/api/steam/")) res.headers.set("Cache-Control", "private, no-store");
+    // Public, deploy-versioned datasets keep their own cache headers too.
+    if (!path.startsWith("/api/steam/") && path !== "/api/research/stickers") res.headers.set("Cache-Control", "private, no-store");
   }
   return res;
 }

@@ -1,0 +1,185 @@
+[
+ {
+  "id": "sticker-1",
+  "name": "Sticker | Shooter",
+  "description": "<span style='color:#ffd700;'>This item commemorates the The 2013 DreamHack SteelSeries CS:GO Championship.</span><br/><br/> This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.",
+  "def_index": "1",
+  "rarity": {
+   "id": "rarity_default",
+   "name": "Default",
+   "color": "#ded6cc"
+  },
+  "crates": [],
+  "collections": [],
+  "type": "Event",
+  "market_hash_name": null,
+  "effect": "Other",
+  "tournament": {
+   "id": 1,
+   "name": "2013 DreamHack Winter"
+  },
+  "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/dreamhack/dh_gologo1.9cb84d29f38fe347f001e7057a188696bda6f67b.png",
+  "original": {
+   "name": "dh_gologo1",
+   "image_inventory": "econ/stickers/dreamhack/dh_gologo1"
+  }
+ },
+ {
+  "id": "sticker-2",
+  "name": "Sticker | Shooter (Foil)",
+  "description": "<span style='color:#ffd700;'>This item commemorates the The 2013 DreamHack SteelSeries CS:GO Championship.</span><br/><br/> This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.",
+  "def_index": "2",
+  "rarity": {
+   "id": "rarity_default",
+   "name": "Default",
+   "color": "#ded6cc"
+  },
+  "crates": [],
+  "collections": [],
+  "type": "Event",
+  "market_hash_name": null,
+  "effect": "Foil",
+  "tournament": {
+   "id": 1,
+   "name": "2013 DreamHack Winter"
+  },
+  "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/dreamhack/dh_gologo1_holo.b36272bc491f7df2964deede00ec90cb95c4de6a.png",
+  "original": {
+   "name": "dh_gologo1_holo",
+   "image_inventory": "econ/stickers/dreamhack/dh_gologo1_holo"
+  }
+ },
+ {
+  "id": "sticker-382",
+  "name": "Sticker | pronax (Gold) | Cologne 2015",
+  "description": "<span style='color:#ffd700;'>This item commemorates the 2015 ESL One Cologne CS:GO Championship.</span><br/><br/> This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.<br><br>This gold sticker was autographed by professional player Markus Wallsten playing for Fnatic at ESL One Cologne 2015.\\n\\n50% of the proceeds from the sale of this sticker support the included players and organizations.",
+  "def_index": "382",
+  "rarity": {
+   "id": "rarity_legendary",
+   "name": "Exotic",
+   "color": "#d32ce6"
+  },
+  "crates": [],
+  "collections": [],
+  "type": "Autograph",
+  "market_hash_name": null,
+  "effect": "Gold",
+  "tournament": {
+   "id": 7,
+   "name": "2015 ESL One Cologne"
+  },
+  "team": {
+   "id": 6,
+   "tag": "Fntc",
+   "geo": "SE",
+   "name": "Fnatic"
+  },
+  "player": {
+   "id": 9419182,
+   "name": "pronax",
+   "code": "pronax",
+   "dob": "1991-06-24",
+   "geo": "SE"
+  },
+  "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2015/sig_pronax_gold.ed6ef2628f70f7072800edb1526de9bdb72f7bb7.png",
+  "original": {
+   "name": "eslcologne2015_signature_pronax_gold",
+   "image_inventory": "econ/stickers/cologne2015/sig_pronax_gold"
+  }
+ },
+ {
+  "id": "sticker-48",
+  "name": "Sticker | 3DMAX | Katowice 2014",
+  "description": "<span style='color:#ffd700;'>This item commemorates the The 2014 EMS One Katowice CS:GO Championship.</span><br/><br/> This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.",
+  "def_index": "48",
+  "rarity": {
+   "id": "rarity_rare",
+   "name": "High Grade",
+   "color": "#4b69ff"
+  },
+  "crates": [
+   {
+    "id": "crate-4014",
+    "name": "EMS Katowice 2014 Challengers",
+    "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bjn_lDkShjjoYbh_ilk5PO6OvQ8dM_DXynCkLkv6LJrSSrilkRw4GzSw9-qIHmSPFNxWJR2TeIMt0HsltXgYrzq-UWA3Meo50Y4"
+   }
+  ],
+  "collections": [],
+  "type": "Team",
+  "market_hash_name": "Sticker | 3DMAX | Katowice 2014",
+  "effect": "Other",
+  "tournament": {
+   "id": 3,
+   "name": "2014 EMS One Katowice"
+  },
+  "team": {
+   "id": 28,
+   "tag": "3DM",
+   "geo": "FI",
+   "name": "3DMAX"
+  },
+  "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVKimpvh5WxZuab6MfY1cPPKXj7JmegmtLZtGXyyxhlz6mrUztv7cSifPwUpXpR4W6dU5eKAn36h",
+  "original": {
+   "name": "kat2014_3dmax",
+   "image_inventory": "econ/stickers/emskatowice2014/3dmax"
+  }
+ },
+ {
+  "id": "sticker-1696",
+  "name": "Sticker | Cache (Gold)",
+  "description": "This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.",
+  "def_index": "1696",
+  "rarity": {
+   "id": "rarity_legendary",
+   "name": "Exotic",
+   "color": "#d32ce6"
+  },
+  "crates": [],
+  "collections": [],
+  "type": "Other",
+  "market_hash_name": null,
+  "effect": "Gold",
+  "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/stickers/tournament_assets/de_cache_gold_png.png",
+  "original": {
+   "name": "de_cache_gold",
+   "image_inventory": "econ/stickers/tournament_assets/de_cache_gold"
+  }
+ },
+ {
+  "id": "sticker-49",
+  "name": "Sticker | 3DMAX (Holo) | Katowice 2014",
+  "description": "<span style='color:#ffd700;'>This item commemorates the The 2014 EMS One Katowice CS:GO Championship.</span><br/><br/> This sticker can be applied to any weapon you own and can be scraped to look more worn. You can scrape the same sticker multiple times, making it a bit more worn each time, until it is removed from the weapon.",
+  "def_index": "49",
+  "rarity": {
+   "id": "rarity_mythical",
+   "name": "Remarkable",
+   "color": "#8847ff"
+  },
+  "crates": [
+   {
+    "id": "crate-4014",
+    "name": "EMS Katowice 2014 Challengers",
+    "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bjn_lDkShjjoYbh_ilk5PO6OvQ8dM_DXynCkLkv6LJrSSrilkRw4GzSw9-qIHmSPFNxWJR2TeIMt0HsltXgYrzq-UWA3Meo50Y4"
+   }
+  ],
+  "collections": [],
+  "type": "Team",
+  "market_hash_name": "Sticker | 3DMAX (Holo) | Katowice 2014",
+  "effect": "Holo",
+  "tournament": {
+   "id": 3,
+   "name": "2014 EMS One Katowice"
+  },
+  "team": {
+   "id": 28,
+   "tag": "3DM",
+   "geo": "FI",
+   "name": "3DMAX"
+  },
+  "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVKimpvh5R1T4P6hJvxvI6HKD2KWletzs7drHyrqwEx-sjmAmdz4cy_CZlcpDMchELQOt0Om0oqw6utmJzg",
+  "original": {
+   "name": "kat2014_3dmax_holo",
+   "image_inventory": "econ/stickers/emskatowice2014/3dmax_holo"
+  }
+ }
+]
