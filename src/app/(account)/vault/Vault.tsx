@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { PublishPanel } from "./PublishPanel";
 
 type ListItem = { id: string; tool: string; name: string; version: number; shared: boolean; updatedAt: string };
 type Full = { id: string; tool: string; name: string; version: number; text: string; textual: boolean; shared: boolean; shareId: string | null; updatedAt: string; versions: { version: number; name: string; createdAt: string }[] };
@@ -140,6 +141,8 @@ export function Vault() {
               </div>
               {shareUrl && <p className="text-sm text-mute">Public read-only link (not indexed by search engines): <a className="mono break-all text-blue-2 underline" href={shareUrl}>{shareUrl}</a></p>}
             </div>
+
+            {sel.textual && <PublishPanel key={sel.id} configId={sel.id} name={sel.name} text={sel.text} />}
 
             {compat && (
               <div className="card p-4">

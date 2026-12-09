@@ -78,6 +78,10 @@ model User {
   toolRatings      ToolRating[]
   surveys          SurveyResponse[]
   dashboardLayouts DashboardLayout[]
+  libraryConfigs   LibraryConfig[]
+  libraryRatings   LibraryRating[]
+  libraryFavorites LibraryFavorite[]
+  shareCards       ShareCard[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -1140,4 +1144,122 @@ model SeoAction {
   resolvedAt DateTime?
 
   @@index([status, severity])
+}
+
+// ——— Community config library + shareable cards ———
+
+/// A config a user chose to publish from their vault to the public library. Holds a snapshot of the text taken at
+/// publish time, so unpublishing (or a later vault edit) never changes the vault copy. Public only while "approved".
+model LibraryConfig {
+  id               String            @id @default(cuid())
+  slug             String            @unique
+  userId           String
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Vault entry it was published from. Not a foreign key: deleting the vault entry keeps the published snapshot.
+  sourceConfigId   String?
+  /// crosshair | viewmodel | autoexec | binds | buybinds | launch | radar | audio | sensitivity
+  type             String
+  title            String
+  description      String            @default("")
+  text             String
+  /// sha256 of the normalised text (exact duplicates).
+  textHash         String
+  /// sha256 of the sorted, normalised set of commands (near duplicates: same commands, other order/comments).
+  commandSetHash   String
+  /// Hide the creator's Steam persona name publicly.
+  anonymous        Boolean           @default(false)
+  hasCrosshair     Boolean           @default(false)
+  /// pending | approved | rejected | unpublished | removed
+  status           String            @default("pending")
+  /// Automatic validation findings at publish time: [{ code, severity, message }].
+  findings         Json              @default("[]")
+  moderationReason String?
+  moderatedById    String?
+  moderatedAt      DateTime?
+  approvedAt       DateTime?
+  /// Denormalised counts, recomputed from LibraryRating / LibraryFavorite rows on every change.
+  ratingCount      Int               @default(0)
+  ratingSum        Int               @default(0)
+  favoriteCount    Int               @default(0)
+  /// Real copy/download counts (one per visitor per config per day).
+  copyCount        Int               @default(0)
+  downloadCount    Int               @default(0)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  ratings          LibraryRating[]
+  favorites        LibraryFavorite[]
+  reports          LibraryReport[]
+
+  @@index([status, type])
+  @@index([textHash])
+  @@index([commandSetHash])
+  @@index([userId])
+}
+
+/// One 1–5 rating per user per library config; changeable.
+model LibraryRating {
+  id        String        @id @default(cuid())
+  configId  String
+  config    LibraryConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stars     Int
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@unique([configId, userId])
+  @@index([userId])
+}
+
+model LibraryFavorite {
+  id        String        @id @default(cuid())
+  configId  String
+  config    LibraryConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@unique([configId, userId])
+  @@index([userId])
+}
+
+/// A user's abuse report about a published library config. Reviewed on /admin/configs.
+model LibraryReport {
+  id           String        @id @default(cuid())
+  configId     String
+  config       LibraryConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  /// Null once the reporting account is deleted.
+  userId       String?
+  /// cheat | malicious | stolen | spam | offensive | other
+  reason       String
+  message      String        @default("")
+  /// open | resolved | dismissed
+  status       String        @default("open")
+  resolution   String?
+  resolvedById String?
+  resolvedAt   DateTime?
+  createdAt    DateTime      @default(now())
+
+  @@index([status, createdAt])
+  @@index([configId])
+  @@index([userId])
+}
+
+/// An owner-created share link for a visual card of their own data. `data` is a snapshot of exactly what the card shows
+/// (no SteamID unless the owner opted in, never other players). Revoking makes the link and image 404 immediately.
+model ShareCard {
+  id        String    @id @default(cuid())
+  /// Unguessable lowercase token used in /share/{token}.
+  token     String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// training_record | training_progress | achievement | match | inventory | crosshair | config
+  kind      String
+  ref       String?
+  title     String
+  data      Json
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([userId, createdAt])
 }

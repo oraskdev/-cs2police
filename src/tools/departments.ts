@@ -195,6 +195,7 @@ const CONTENT: Record<DepartmentSlug, Content> = {
     ],
     links: [
       { href: "/commands", label: "CS2 console commands", note: "Every verified command with defaults and examples." },
+      { href: "/configs", label: "Community config library", note: "Reviewed configs shared by players, with previews." },
       { href: "/guides/how-to-create-a-cs2-autoexec", label: "How to create an autoexec", note: "Location, setup and what to put in it." },
       { href: "/guides/cs2-crosshair-settings-guide", label: "Crosshair settings guide", note: "Styles, commands and share codes explained." },
       { href: "/guides/how-to-choose-your-cs2-sensitivity", label: "Choosing your sensitivity", note: "eDPI, cm/360 and zoom sensitivity." },

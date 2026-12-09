@@ -10,13 +10,14 @@ import { getSetting } from "./settings";
 import { indexableBoardPaths } from "./inventory";
 import { indexableEsportsPaths } from "./esports/data";
 import { lastRoadmapUpdate } from "./feedback";
+import { LIBRARY_INDEX_MIN, indexableConfigs } from "./config-library/server";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
 const DEPARTMENTS_UPDATED = "2026-12-09";
 
 /** Child sitemaps. Only canonical, indexable, 200-status URLs are ever listed. */
-export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports"] as const;
+export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports", "configs"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 const STATIC_PAGES: [string, string][] = [
@@ -57,6 +58,15 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
     // Esports hub and detail pages with enough cached PandaScore data; thin pages are noindex and left out.
     case "esports":
       return (await indexableEsportsPaths().catch(() => [])).map((p) => ({ loc: `${o}${p.path}`, lastmod: p.lastmod }));
+    // Community config library: approved configs with a useful description or a drawable crosshair. The /configs index
+    // itself is listed only once it has enough of them (below that it is noindex).
+    case "configs": {
+      const rows = await indexableConfigs().catch(() => []);
+      return [
+        ...(rows.length >= LIBRARY_INDEX_MIN ? [{ loc: `${o}/configs`, lastmod: rows.map((r) => r.lastmod).sort().at(-1) }] : []),
+        ...rows.map((r) => ({ loc: `${o}/configs/${r.slug}`, lastmod: r.lastmod })),
+      ];
+    }
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
     case "lineups":
     case "settings":
