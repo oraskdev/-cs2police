@@ -6,7 +6,7 @@ import { ipHash } from "@/lib/crypto";
 import { flag, getSetting } from "@/lib/settings";
 import { lookup } from "@/lib/lookup";
 import { getAuth } from "@/lib/session";
-import { leaderboardStatus, recordLookup, valueInventory } from "@/lib/inventory";
+import { leaderboardStatus, recordLookup, valueHistory, valueInventory } from "@/lib/inventory";
 
 const S = z.object({ input: z.string().min(1).max(200) });
 
@@ -32,5 +32,7 @@ export const POST = route(async (req) => {
     profile: s ? { personaName: s.personaName, avatar: s.avatar, profileUrl: s.profileUrl } : null,
     inventory,
     viewer: { signedIn: !!auth, self, leaderboard: self ? await leaderboardStatus(r.steamId) : null },
+    // Value history: automatic valuations are public data; the owner's own imports are shown only to the owner.
+    history: inventory.ok ? await valueHistory(r.steamId, { includeImports: self }) : [],
   });
 });

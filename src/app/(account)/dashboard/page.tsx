@@ -80,6 +80,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <div className="flex flex-wrap gap-2">
           <Link href="/match-review" className="btn btn-ghost">Match review &amp; AI coach</Link>
           <Link href="/vault" className="btn btn-ghost">Config vault</Link>
+          <Link href="/skins/portfolio" className="btn btn-ghost">My skins</Link>
           <Link href="/match-prep" className="btn btn-ghost">Before match</Link>
           <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
         </div>

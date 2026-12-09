@@ -3,6 +3,9 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { track } from "@/components/client-ui";
 import { ESTIMATE_LABEL, fmtUsd, iconUrl, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
+import { ValueChart } from "@/components/skins/ValueChart";
+
+type HistoryPoint = { at: string; totalUsdCents: number; itemCount: number; pricedCount: number; source: string };
 
 type BoardStatus = { listed: boolean; hidden: boolean; excluded: boolean; excludedBy: "self" | "staff" | null; totalUsdCents: number | null; minUsdCents: number };
 type Payload = {
@@ -10,6 +13,7 @@ type Payload = {
   profile: { personaName: string; avatar: string | null; profileUrl: string } | null;
   inventory: InventoryResult;
   viewer: { signedIn: boolean; self: boolean; leaderboard: BoardStatus | null };
+  history?: HistoryPoint[];
 };
 
 const fmtWhen = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
@@ -111,7 +115,7 @@ function Notes({ i }: { i: InventoryOk }) {
       <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory fetched</dt><dd className="text-silver">{fmtWhen(i.fetchedAt)}{i.fromCache ? " (cached)" : ""}</dd></div>
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Prices as of</dt><dd className="text-silver">{fmtWhen(i.priceAsOf)}</dd></div>
-        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory source</dt><dd className="text-silver">{i.source === "steam_api" ? "Steam Web API (IEconService)" : i.source === "steamwebapi" ? "Public Steam inventory, read through SteamWebAPI.com" : "Steam Community inventory"}</dd></div>
+        <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory source</dt><dd className="text-silver">{i.source === "import" ? "Imported by you (JSON you copied from your public Steam inventory page; not fetched or verified by us)" : i.source === "steam_api" ? "Steam Web API (IEconService)" : i.source === "steamwebapi" ? "Public Steam inventory, read through SteamWebAPI.com" : "Steam Community inventory"}</dd></div>
       </dl>
       <p className="mt-3 text-sm leading-relaxed text-mute">{ESTIMATE_LABEL}</p>
       <Attribution />
@@ -168,11 +172,82 @@ function BoardControls({ p, onChange }: { p: Payload; onChange: (s: BoardStatus)
   );
 }
 
+
+/** Value history of this account: automatic valuations (and, for the signed-in owner, their own imports). */
+function History({ points, imported }: { points: HistoryPoint[]; imported: boolean }) {
+  const hid = useId();
+  return (
+    <section className="mt-6" aria-labelledby={hid}>
+      <h3 id={hid} className="display text-lg font-semibold">Value history</h3>
+      {points.length ? (
+        <div className="mt-3 rounded-xl border border-line p-3">
+          <ValueChart label="Estimated inventory value (USD)" points={points.map((h) => ({ t: h.at, v: h.totalUsdCents, note: h.source === "import" ? "imported by you" : undefined }))} />
+          <p className="mt-2 text-xs text-mute">Each point is one valuation with the prices of that moment, so changes mix price moves and items bought or sold. Estimates, not offers.</p>
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-mute">{imported ? "Sign in with Steam to keep a private history of your imports." : "No earlier valuations recorded for this account yet. History starts with this valuation."}</p>
+      )}
+    </section>
+  );
+}
+
+function ValueSummary({ p, i }: { p: Payload; i: InventoryOk }) {
+  const cell = "rounded-xl border border-line p-3";
+  return (
+    <>
+      {i.source === "import" ? <p className="badge">Imported by you</p> : <Who p={p} />}
+      <div className="mt-5 rounded-xl border border-[#2f5fae] bg-[rgba(66,141,255,.08)] p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-dim">Total estimated value</p>
+        <p className="mono mt-1 break-words text-3xl font-bold text-silver sm:text-4xl">{fmtUsd(i.totalUsdCents)}</p>
+        <p className="mt-1 text-xs text-mute">USD, sum of {i.pricedCount.toLocaleString("en-US")} priced item{i.pricedCount === 1 ? "" : "s"}</p>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Items counted</p><p className="mono mt-1 text-2xl font-bold">{i.itemCount.toLocaleString("en-US")}</p></div>
+        <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Priced</p><p className="mono mt-1 text-2xl font-bold">{i.pricedCount.toLocaleString("en-US")}</p></div>
+        <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">No price</p><p className="mono mt-1 text-2xl font-bold">{i.unpricedCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Marketable, not listed on Skinport</p></div>
+        <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Not marketable</p><p className="mono mt-1 text-2xl font-bold">{i.nonMarketableCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Medals, coins and similar: not valued</p></div>
+      </div>
+
+      <h3 className="display mt-6 text-lg font-semibold">Most valuable items</h3>
+      {i.topItems.length === 0 ? <p className="mt-2 text-sm text-mute">None of the items in this inventory has a price on Skinport.</p> : (
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {i.topItems.map((t) => (
+            <li key={t.name} className="flex min-w-0 items-center gap-3 rounded-xl border border-line p-2.5">
+              <Icon icon={t.icon} />
+              <div className="min-w-0 flex-1">
+                <p className="break-words text-sm font-semibold text-silver">{t.name}</p>
+                <p className="mono text-xs text-mute">{t.count > 1 ? `${t.count} × ${fmtUsd(t.priceCents)} = ` : ""}{fmtUsd(t.totalCents)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="display mt-6 text-lg font-semibold">Breakdown by type</h3>
+      <div className="table-wrap mt-3">
+        <table className="table">
+          <caption className="sr-only">Item count and estimated value by item type</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col" className="text-right">Items</th><th scope="col" className="text-right">Value</th></tr></thead>
+          <tbody>{i.byType.map((t) => <tr key={t.type}><td>{t.type}</td><td className="mono text-right">{t.count.toLocaleString("en-US")}</td><td className="mono text-right">{t.usdCents > 0 ? fmtUsd(t.usdCents) : <span className="text-dim">No priced items</span>}</td></tr>)}</tbody>
+        </table>
+      </div>
+
+      <Notes i={i} />
+      <History points={p.history ?? []} imported={i.source === "import"} />
+      {i.source !== "import" && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={`/cs2-inventory-lookup?q=${p.steamId}`} className="btn btn-ghost" rel="nofollow">See every item</Link>
+          {p.profile && <a href={`${p.profile.profileUrl}/inventory/#730`} target="_blank" rel="noopener nofollow" className="btn btn-ghost">Open on Steam</a>}
+        </div>
+      )}
+    </>
+  );
+}
+
 export function InventoryValue() {
   const s = useInventory("cs2-inventory-value");
   const p = s.data;
   const i = p?.inventory;
-  const cell = "rounded-xl border border-line p-3";
   return (
     <div>
       <Form s={s} cta="Check inventory value" />
@@ -180,54 +255,79 @@ export function InventoryValue() {
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
             <div className="rise">
-              <Who p={p} />
-              <div className="mt-5 rounded-xl border border-[#2f5fae] bg-[rgba(66,141,255,.08)] p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-dim">Total estimated value</p>
-                <p className="mono mt-1 break-words text-3xl font-bold text-silver sm:text-4xl">{fmtUsd(i.totalUsdCents)}</p>
-                <p className="mt-1 text-xs text-mute">USD, sum of {i.pricedCount.toLocaleString("en-US")} priced item{i.pricedCount === 1 ? "" : "s"}</p>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Items counted</p><p className="mono mt-1 text-2xl font-bold">{i.itemCount.toLocaleString("en-US")}</p></div>
-                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Priced</p><p className="mono mt-1 text-2xl font-bold">{i.pricedCount.toLocaleString("en-US")}</p></div>
-                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">No price</p><p className="mono mt-1 text-2xl font-bold">{i.unpricedCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Marketable, not listed on Skinport</p></div>
-                <div className={cell}><p className="text-xs font-semibold uppercase tracking-wider text-dim">Not marketable</p><p className="mono mt-1 text-2xl font-bold">{i.nonMarketableCount.toLocaleString("en-US")}</p><p className="text-xs text-mute">Medals, coins and similar: not valued</p></div>
-              </div>
-
-              <h3 className="display mt-6 text-lg font-semibold">Most valuable items</h3>
-              {i.topItems.length === 0 ? <p className="mt-2 text-sm text-mute">None of the items in this inventory has a price on Skinport.</p> : (
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {i.topItems.map((t) => (
-                    <li key={t.name} className="flex min-w-0 items-center gap-3 rounded-xl border border-line p-2.5">
-                      <Icon icon={t.icon} />
-                      <div className="min-w-0 flex-1">
-                        <p className="break-words text-sm font-semibold text-silver">{t.name}</p>
-                        <p className="mono text-xs text-mute">{t.count > 1 ? `${t.count} × ${fmtUsd(t.priceCents)} = ` : ""}{fmtUsd(t.totalCents)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <h3 className="display mt-6 text-lg font-semibold">Breakdown by type</h3>
-              <div className="table-wrap mt-3">
-                <table className="table">
-                  <caption className="sr-only">Item count and estimated value by item type</caption>
-                  <thead><tr><th scope="col">Type</th><th scope="col" className="text-right">Items</th><th scope="col" className="text-right">Value</th></tr></thead>
-                  <tbody>{i.byType.map((t) => <tr key={t.type}><td>{t.type}</td><td className="mono text-right">{t.count.toLocaleString("en-US")}</td><td className="mono text-right">{t.usdCents > 0 ? fmtUsd(t.usdCents) : <span className="text-dim">No priced items</span>}</td></tr>)}</tbody>
-                </table>
-              </div>
-
-              <Notes i={i} />
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Link href={`/cs2-inventory-lookup?q=${p.steamId}`} className="btn btn-ghost" rel="nofollow">See every item</Link>
-                {p.profile && <a href={`${p.profile.profileUrl}/inventory/#730`} target="_blank" rel="noopener nofollow" className="btn btn-ghost">Open on Steam</a>}
-              </div>
+              <ValueSummary p={p} i={i} />
               <BoardControls p={p} onChange={(st) => s.setData({ ...p, viewer: { ...p.viewer, leaderboard: st } })} />
             </div>
           )}
         </div>
       )}
+      <ImportPanel defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
     </div>
+  );
+}
+
+type ImportPayload = { inventory: InventoryOk; saved: boolean; reason: string | null; history: HistoryPoint[]; viewer: { signedIn: boolean; steamId: string | null } };
+
+/**
+ * Manual import: the visitor opens their own public inventory JSON on steamcommunity.com in their own browser and
+ * pastes it (or uploads the saved file). Nothing is fetched from Steam by us.
+ */
+export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string | null; open: boolean }) {
+  const id = useId();
+  const [sid, setSid] = useState(defaultSteamId ?? "");
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [res, setRes] = useState<ImportPayload | null>(null);
+  useEffect(() => { if (defaultSteamId) setSid(defaultSteamId); }, [defaultSteamId]);
+  const valid = /^7656119\d{10}$/.test(sid.trim());
+  const url = valid ? `https://steamcommunity.com/inventory/${sid.trim()}/730/2?l=english&count=2000` : null;
+  async function submit(raw: string) {
+    if (!raw.trim() || busy) return;
+    setBusy(true); setError(null); setRes(null);
+    try {
+      const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: raw });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { setRes(j as ImportPayload); track("tool_complete", "cs2-inventory-import"); } else setError(j.error ?? "Import failed.");
+    } catch { setError("Network error. Nothing was imported."); }
+    setBusy(false);
+  }
+  async function onFile(f: File | undefined) {
+    if (!f) return;
+    if (f.size > 12 * 1024 * 1024) { setError("That file is too large (limit 12 MB)."); return; }
+    const t = await f.text();
+    setText(t.length > 200_000 ? "" : t);
+    await submit(t);
+  }
+  const p: Payload | null = res ? { steamId: res.inventory.steamId, profile: null, inventory: res.inventory, viewer: { signedIn: res.viewer.signedIn, self: false, leaderboard: null }, history: res.history } : null;
+  return (
+    <details className="mt-6 rounded-xl border border-line-2 p-4" open={open || undefined}>
+      <summary className="display cursor-pointer font-semibold">Steam not answering? Import your inventory yourself</summary>
+      <div className="mt-3 grid gap-3 text-sm text-mute">
+        <p>Steam limits how often our server may read inventories. You can read your own public inventory in your own browser instead and paste it here. We value it with the same cached prices; no password, cookie or login is involved, and we make no request to Steam.</p>
+        <ol className="grid list-decimal gap-1 pl-5">
+          <li><label htmlFor={`${id}-sid`}>Your SteamID64:</label> <input id={`${id}-sid`} className="input mono mt-1 w-full max-w-xs" value={sid} onChange={(e) => setSid(e.target.value)} placeholder="7656119…" inputMode="numeric" maxLength={17} autoComplete="off" /></li>
+          <li>Open {url ? <a href={url} target="_blank" rel="noopener nofollow" className="break-all text-blue-2 underline underline-offset-2">{url}</a> : <span className="mono break-all">https://steamcommunity.com/inventory/&lt;steamid64&gt;/730/2?l=english&amp;count=2000</span>} (your inventory must be public). If the page says <span className="mono">null</span> or shows an error, Steam is limiting your browser too: wait a minute and reload.</li>
+          <li>Copy the whole page (in Firefox use “Raw Data”), or save it as a .json file, then paste or upload it below.</li>
+        </ol>
+        <form onSubmit={(e) => { e.preventDefault(); void submit(text); }}>
+          <label htmlFor={`${id}-json`} className="label">Inventory JSON</label>
+          <textarea id={`${id}-json`} className="input mono h-28 w-full text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder='{"assets":[…],"descriptions":[…],"total_inventory_count":…}' spellCheck={false} />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>{busy ? "Valuing…" : "Value pasted JSON"}</button>
+            <label className="btn btn-ghost cursor-pointer">Upload .json<input type="file" accept="application/json,.json,.txt" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} /></label>
+          </div>
+        </form>
+        <p className="text-xs text-dim">Signed in with Steam: the valuation is saved to your private value history (only you see imported points). Not signed in: a one-off valuation, nothing is stored. Imported values never appear on the public leaderboard, because we cannot verify a pasted file. Limit 12 MB.</p>
+        {error && <p role="alert" className="text-danger">{error}</p>}
+      </div>
+      {p && res && (
+        <div className="mt-5 border-t border-line pt-5" aria-live="polite">
+          <p role="status" className={`mb-3 rounded-lg border p-3 text-sm ${res.saved ? "border-line-2 text-silver" : "border-[#7a5b10] bg-[rgba(251,191,36,.07)] text-[#fde68a]"}`}>{res.saved ? "Saved to your private value history (labelled “imported by you”)." : res.reason}</p>
+          <ValueSummary p={p} i={res.inventory} />
+        </div>
+      )}
+    </details>
   );
 }
 

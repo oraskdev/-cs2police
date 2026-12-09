@@ -134,7 +134,8 @@ describe("Skinport price list parser", () => {
   it("keeps valid rows, converts to cents and only accepts skinport.com item pages", () => {
     const rows = parseSkinportItems(SKINPORT_ITEMS);
     expect(rows).toHaveLength(5);
-    expect(rows[0]).toEqual({ marketHashName: "AK-47 | Redline (Field-Tested)", suggestedUsdCents: 1234, minUsdCents: 1190, quantity: 420, itemPage: "https://skinport.com/item/ak-47-redline-field-tested" });
+    // Spec change (Skin Intelligence, daily price history): the parser now also keeps Skinport's median sale price.
+    expect(rows[0]).toEqual({ marketHashName: "AK-47 | Redline (Field-Tested)", suggestedUsdCents: 1234, minUsdCents: 1190, quantity: 420, itemPage: "https://skinport.com/item/ak-47-redline-field-tested", medianUsdCents: 1350 });
     expect(rows[2]).toMatchObject({ suggestedUsdCents: null, minUsdCents: 4510 });
     expect(rows[3]).toMatchObject({ suggestedUsdCents: null, minUsdCents: null, itemPage: null, quantity: 0 });
   });

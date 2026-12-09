@@ -37,6 +37,52 @@ Doppler cross-checks (no hand-written mapping):
    `data/doppler-phases.json` (MIT, commit `3f0c7c85ffbaa2a240b2a0392fd9419c4f9d079e`), stored as
    `tests/fixtures/research/doppler-phases.kizilovv.json`. All 24 indexes agree.
 
+### ByMykel/CSGO-API — Skin & sticker reference pages (`/skins`, `/stickers`)
+
+Same repository, licence and commit (`2e0a0ccb7f92aeb227d618b6648e983b6defc4cd`, fetched 2026-12-09) as above.
+
+| | |
+|---|---|
+| Files | `public/api/en/skins.json` (all 1,974 weapon, knife and glove finishes; Doppler phases merged into one entry each) and the sticker file above |
+| Vendored as | `src/tools/research/data/skins.json.gz` (trimmed, gzip, ~180 KB), built and validated by `scripts/refresh-ByMykel.ts` (`buildSkinDataset` / `validateSkinDataset` in `src/tools/research/bymykel.ts`) |
+| Imported into | Table `SkinCatalogItem` by the `catalog.import` job (daily, and once after each deploy). The dataset version (`BYMYKEL` counts + commit) is stored in Setting `catalog.version`; an import that would shrink the table below 90% is refused |
+| Fields kept | name, weapon, finish, category, rarity (name + colour), float range, StatTrak™/Souvenir availability, wears, collections, cases, Doppler phases, paint index, def index, Steam CDN image. Stickers: type, tournament, effect, capsule |
+
+Vanilla knives have no paint index (`paint_index: null`), so that field is nullable. Prices on these pages are never from
+ByMykel: they are the cached Skinport list (see "Skin prices" below), labelled with their time.
+
+Indexing rules (`src/lib/skins/catalog.ts`): a page exists when the item has an image or a price. A skin is indexable when it has
+an image and either a current price or a collection/case plus a float range; a sticker is indexable only with an image and a
+price. Every other page is served with `noindex` and is left out of the sitemaps (`skins-N.xml`, `stickers-N.xml`, 5,000 URLs each).
+
+## Skin prices, history and inventory valuation
+
+- **Skinport public price list** (`/v1/items`, no key, cached, refreshed by the `prices.refresh` job). Stored per item in `ItemPrice`
+  (lowest listing, suggested price, median, quantity). Labels: "lowest listing" is what sellers ask; "suggested" is Skinport's
+  estimate. Neither is an offer.
+- **Daily snapshots** (`PriceSnapshot`, one row per item per UTC day, `prices.snapshot` job after each successful refresh).
+  Only rows refreshed by the latest successful refresh that carry a price are copied, so a failed or empty response never
+  overwrites or adds data. `ON CONFLICT DO NOTHING` makes the job idempotent; rows older than 400 days are pruned.
+- **Inventory value history** (`InventoryValuePoint`): every valuation appends one point. Charts appear only once there are at least
+  7 days of points (`MIN_CHART_DAYS`); before that an honest empty state is shown.
+
+### Inventory sources researched (2026-12-09)
+
+No free, authorised API returns an arbitrary user's CS2 inventory:
+
+- `steamcommunity.com/inventory/<steamid>/730/2`: public, no key, but heavily rate-limited (HTTP 429 after a handful of requests per
+  IP) and works only for public inventories. Used as the automatic path, with the existing cache plus an in-flight de-duplication map
+  and a short negative cache (2 min after a Steam error, 10 min for private/empty) so repeated clicks never multiply requests.
+- `IEconService` / `IEconItems_730`: needs a publisher key or the owner's OAuth; not available for third-party CS2 inventories.
+- Third-party resellers (steamwebapi.com, SteamApis and similar): paid, or a free tier of about 10 requests per month. Not used; no
+  new paid service was added.
+
+**Manual import** (`POST /api/inventory/import`, panel on `/cs2-inventory-value`): the user pastes or uploads the JSON their own
+browser receives from the community endpoint (max 12 MB, max 5 pages). It is valued with cached prices only and labelled
+"imported by you". When signed in, one private history point (source `import`) is saved for the owner; anonymous users get a one-off
+valuation. Because a pasted file cannot be verified, imports are never written to `InventorySnapshot`, the public cache or the
+leaderboard, and a file that names a different SteamID is refused.
+
 ### SteamDatabase/GameTracking-CS2 — CS2 Wall Penetration Reference
 
 | | |

@@ -6,7 +6,7 @@ import { env } from "@/lib/env";
  * and require authentication. Search and AI discovery crawlers are welcome on public content.
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/admin", "/dashboard", "/cases", "/checkout", "/lookup/", "/signin", "/api/", "/embed/", "/match-review", "/vault"]; // /og stays crawlable: it serves every page's social preview image
+  const disallow = ["/admin", "/dashboard", "/cases", "/checkout", "/lookup/", "/signin", "/api/", "/embed/", "/match-review", "/vault", "/skins/portfolio"]; // /og stays crawlable: it serves every page's social preview image
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },

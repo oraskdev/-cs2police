@@ -198,6 +198,12 @@ export async function exportUserData(userId: string) {
     db.trainingProfile.findUnique({ where: { userId } }),
   ]);
   const feedback = await exportFeedback(userId);
+  const [skinLists, portfolio, priceAlerts, valueHistory] = await Promise.all([
+    db.skinListItem.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.portfolioHolding.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.priceAlert.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.inventoryValuePoint.findMany({ where: { steamId: user.steamId }, orderBy: { at: "asc" } }),
+  ]);
 
   return {
     export: {
@@ -251,6 +257,12 @@ export async function exportUserData(userId: string) {
       weeklyGoal: trainingProfile?.weeklyGoal ?? null,
     },
     feedback,
+    skinIntelligence: {
+      lists: skinLists.map((l) => ({ list: l.kind === "wish" ? "wishlist" : "watchlist", marketHashName: l.marketHashName, targetUsd: l.targetUsdCents === null ? null : (l.targetUsdCents / 100).toFixed(2), note: l.note, createdAt: iso(l.createdAt) })),
+      portfolio: portfolio.map((h) => ({ marketHashName: h.marketHashName, quantity: h.quantity, unitCostUsd: (h.unitCostUsdCents / 100).toFixed(2), acquiredAt: iso(h.acquiredAt), soldAt: iso(h.soldAt), saleUnitUsd: h.saleUnitUsdCents === null ? null : (h.saleUnitUsdCents / 100).toFixed(2), saleFeesUsd: h.saleFeesUsdCents === null ? null : (h.saleFeesUsdCents / 100).toFixed(2), note: h.note, createdAt: iso(h.createdAt) })),
+      priceAlerts: priceAlerts.map((a) => ({ kind: a.kind, marketHashName: a.marketHashName, thresholdUsd: a.thresholdUsdCents === null ? null : (a.thresholdUsdCents / 100).toFixed(2), pct: a.pct, window: a.window, direction: a.direction, email: a.email, active: a.active, lastFiredAt: iso(a.lastFiredAt), createdAt: iso(a.createdAt) })),
+      inventoryValueHistory: valueHistory.map((v) => ({ at: iso(v.at), totalUsd: (v.totalUsdCents / 100).toFixed(2), itemCount: v.itemCount, pricedCount: v.pricedCount, source: v.source, pricesAsOf: iso(v.priceAsOf) })),
+    },
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -313,6 +325,11 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.inventoryLeaderboardEntry.deleteMany({ where: { OR: [{ userId }, { steamId: user.steamId }] } });
     await tx.inventorySnapshot.deleteMany({ where: { steamId: user.steamId } });
     await tx.inventoryCrawlQueue.deleteMany({ where: { steamId: user.steamId } });
+    // Skin Intelligence: value history (by SteamID), watchlist/wishlist, portfolio and price alerts.
+    await tx.inventoryValuePoint.deleteMany({ where: { steamId: user.steamId } });
+    await tx.priceAlert.deleteMany({ where: { userId } });
+    await tx.skinListItem.deleteMany({ where: { userId } });
+    await tx.portfolioHolding.deleteMany({ where: { userId } });
     const notifications = await tx.notification.deleteMany({ where: { userId } });
     await tx.emailVerification.deleteMany({ where: { userId } });
     // Widgets (their load counts cascade) and developer API keys go with the account.

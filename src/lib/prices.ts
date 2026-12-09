@@ -8,7 +8,7 @@ const FRESHNESS_KEY = "prices.skinport.last";
 export const PRICE_STALE_MS = 6 * 3600_000;
 const MAX_CENTS = 2_000_000_000;
 
-export type PriceRow = { marketHashName: string; suggestedUsdCents: number | null; minUsdCents: number | null; quantity: number; itemPage: string | null };
+export type PriceRow = { marketHashName: string; suggestedUsdCents: number | null; minUsdCents: number | null; quantity: number; itemPage: string | null; medianUsdCents?: number | null };
 
 /** Decimal USD → integer cents. Anything that is not a finite, positive number is "no price". */
 export function toCents(v: unknown): number | null {
@@ -28,6 +28,8 @@ export function parseSkinportItems(body: unknown): PriceRow[] {
     const page = typeof r.item_page === "string" && r.item_page.startsWith("https://skinport.com/") && r.item_page.length <= 400 ? r.item_page : null;
     const q = typeof r.quantity === "number" && Number.isFinite(r.quantity) && r.quantity > 0 ? Math.min(Math.floor(r.quantity), 2_000_000_000) : 0;
     out.set(name, { marketHashName: name, suggestedUsdCents: toCents(r.suggested_price), minUsdCents: toCents(r.min_price), quantity: q, itemPage: page });
+    const median = toCents(r.median_price);
+    if (median !== null) out.get(name)!.medianUsdCents = median;
   }
   return [...out.values()];
 }
@@ -36,13 +38,13 @@ export function parseSkinportItems(body: unknown): PriceRow[] {
 export async function upsertPrices(rows: PriceRow[], now = new Date()): Promise<number> {
   let n = 0;
   for (let i = 0; i < rows.length; i += 1000) {
-    const values = rows.slice(i, i + 1000).map((p) => Prisma.sql`(${p.marketHashName}, ${p.suggestedUsdCents}::int, ${p.minUsdCents}::int, ${p.quantity}::int, ${p.itemPage}, ${now})`);
+    const values = rows.slice(i, i + 1000).map((p) => Prisma.sql`(${p.marketHashName}, ${p.suggestedUsdCents}::int, ${p.minUsdCents}::int, ${p.quantity}::int, ${p.itemPage}, ${p.medianUsdCents ?? null}::int, ${now})`);
     n += await db.$executeRaw`
-      INSERT INTO "ItemPrice" ("marketHashName", "suggestedUsdCents", "minUsdCents", "quantity", "itemPage", "updatedAt")
+      INSERT INTO "ItemPrice" ("marketHashName", "suggestedUsdCents", "minUsdCents", "quantity", "itemPage", "medianUsdCents", "updatedAt")
       VALUES ${Prisma.join(values)}
       ON CONFLICT ("marketHashName") DO UPDATE SET
         "suggestedUsdCents" = EXCLUDED."suggestedUsdCents", "minUsdCents" = EXCLUDED."minUsdCents",
-        "quantity" = EXCLUDED."quantity", "itemPage" = EXCLUDED."itemPage", "updatedAt" = EXCLUDED."updatedAt"`;
+        "quantity" = EXCLUDED."quantity", "itemPage" = EXCLUDED."itemPage", "medianUsdCents" = EXCLUDED."medianUsdCents", "updatedAt" = EXCLUDED."updatedAt"`;
   }
   return n;
 }

@@ -10,6 +10,7 @@ import { getSetting } from "./settings";
 import { indexableBoardPaths } from "./inventory";
 import { indexableEsportsPaths } from "./esports/data";
 import { lastRoadmapUpdate } from "./feedback";
+import { indexableCatalog } from "./skins/catalog";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
@@ -19,6 +20,21 @@ const DEPARTMENTS_UPDATED = "2026-12-09";
 export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
+/** Skin and sticker reference pages are listed in numbered chunks (skins-1, skins-2 … stickers-1 …). */
+export const CATALOG_CHUNK = 5000;
+const CHUNK_RE = /^(skins|stickers)-([1-9]\d{0,3})$/;
+
+/** Every child sitemap that currently exists: the fixed sections plus one per catalogue chunk with at least one URL. */
+export async function sitemapChildren(): Promise<string[]> {
+  const cat = await indexableCatalog().catch(() => ({ skin: [], sticker: [] }));
+  const chunks = (prefix: string, n: number) => Array.from({ length: Math.ceil(n / CATALOG_CHUNK) }, (_, i) => `${prefix}-${i + 1}`);
+  return [...SITEMAP_NAMES, ...chunks("skins", cat.skin.length), ...chunks("stickers", cat.sticker.length)];
+}
+
+export function isSitemapName(name: string): boolean {
+  return (SITEMAP_NAMES as readonly string[]).includes(name) || CHUNK_RE.test(name);
+}
+
 const STATIC_PAGES: [string, string][] = [
   ["/", "2026-12-09"], ["/report-now", "2026-12-09"], ["/tools", "2026-12-09"], ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
   ["/about", LAUNCH], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
@@ -27,8 +43,15 @@ const STATIC_PAGES: [string, string][] = [
   ["/match-prep", "2026-12-09"],
 ];
 
-export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
+export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUrl[]> {
   const o = env.origin;
+  const chunk = CHUNK_RE.exec(name);
+  if (chunk) {
+    const kind = chunk[1] === "skins" ? "skin" : "sticker";
+    const n = Number(chunk[2]);
+    const all = (await indexableCatalog().catch(() => ({ skin: [], sticker: [] })))[kind];
+    return all.slice((n - 1) * CATALOG_CHUNK, n * CATALOG_CHUNK).map((x) => ({ loc: `${o}/${chunk[1]}/${x.slug}`, lastmod: x.lastmod }));
+  }
   switch (name) {
     case "pages":
       return [
@@ -39,6 +62,8 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
         ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
         // The public roadmap is listed only once it has at least one approved item (an empty roadmap is noindex).
         ...(await lastRoadmapUpdate().then((d) => (d ? [{ loc: `${o}/roadmap`, lastmod: d.toISOString().slice(0, 10) }] : [])).catch(() => [])),
+        // Skin and sticker hubs, once the catalogue has indexable reference pages.
+        ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins` }] : []), ...(c.sticker.length ? [{ loc: `${o}/stickers` }] : [])]).catch(() => [])),
       ];
     case "tools": {
       const overrides = await getSetting("tools.overrides");
@@ -61,6 +86,8 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
     case "lineups":
     case "settings":
     case "languages":
+      return [];
+    default:
       return [];
   }
 }

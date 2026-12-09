@@ -81,6 +81,9 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "seo.inspect", intervalSec: 7200, description: "SEO autopilot: Google URL Inspection for up to 30 sitemap URLs (key pages daily, then never-checked, not-indexed, stale)" },
   { type: "seo.audit", intervalSec: 43200, description: "SEO autopilot: live audit of every sitemap URL (status, noindex, canonical, title, description, H1)" },
   { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
+  { type: "prices.snapshot", intervalSec: 3600, description: "Record today's price snapshot from the cached Skinport prices (once per UTC day; later runs are no-ops). Also queued after each refresh" },
+  { type: "prices.alerts", intervalSec: 3600, description: "Evaluate users' price alerts against cached prices (also queued after each refresh; never calls a provider)" },
+  { type: "catalog.import", intervalSec: 86400, description: "Import the vendored ByMykel skin and sticker catalogue into the database when its version changed" },
   { type: "inventory.discover", intervalSec: 900, description: "Discover public CS2 inventories from seed accounts and public friend lists (rate-limited, capped per day)" },
 ];
 

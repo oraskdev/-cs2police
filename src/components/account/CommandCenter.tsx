@@ -12,6 +12,9 @@ import { KIND_LABEL, KIND_UNIT } from "@/lib/training/kinds";
 import { listFavorites, favoritesCatalog } from "@/lib/favorites";
 import { toViews } from "@/lib/esports/data";
 import { fmtUsd } from "@/tools/inventory/shared";
+import { valueHistory } from "@/lib/inventory";
+import { portfolioView } from "@/lib/skins/portfolio";
+import { ValueChart } from "@/components/skins/ValueChart";
 import { LayoutEditor } from "./LayoutEditor";
 import { RecentToolsWidget } from "./RecentToolsWidget";
 
@@ -72,9 +75,45 @@ async function Widget({ id, user, layout }: { id: WidgetId; user: U; layout: Lay
     case "ratings":
       return <Card id={id}><p>Premier: <strong className="text-silver">{layout.premierRating ?? "—"}</strong> · FACEIT Elo: <strong className="text-silver">{layout.faceitElo ?? "—"}</strong></p><p className="mt-2 text-mute">Valve publishes no Premier rating API, and FACEIT data needs your authorisation, so these are numbers you typed in under “Customise”. They are never shown to anyone else.</p></Card>;
     case "inventory": {
-      const snap = await db.inventorySnapshot.findUnique({ where: { steamId: user.steamId } });
-      if (!snap) return <Card id={id}><Muted>No inventory estimate yet. <A href={`/cs2-inventory-value?q=${user.steamId}`}>Estimate it now</A> (your inventory must be public).</Muted></Card>;
-      return <Card id={id}><p className="display text-2xl font-bold text-silver">{fmtUsd(snap.totalUsdCents)}</p><p className="text-mute">{snap.pricedCount} of {snap.itemCount} items priced · prices as of {fmtD(snap.priceAsOf)}</p><p className="mt-2 text-mute">Estimate from reference prices, not an offer. Value history is not recorded yet.</p><p className="mt-1"><A href={`/cs2-inventory-value?q=${user.steamId}`}>Refresh estimate</A></p></Card>;
+      const [snap, hist] = await Promise.all([db.inventorySnapshot.findUnique({ where: { steamId: user.steamId } }), valueHistory(user.steamId, { includeImports: true, days: 365 })]);
+      const last = hist[hist.length - 1];
+      if (!snap && !last) return <Card id={id}><Muted>No inventory estimate yet. <A href={`/cs2-inventory-value?q=${user.steamId}`}>Estimate it now</A> (your inventory must be public), or import it yourself on that page if Steam is not answering.</Muted></Card>;
+      const useSnap = snap && (!last || snap.fetchedAt.getTime() >= Date.parse(last.at) - 60_000);
+      return (
+        <Card id={id}>
+          <p className="display text-2xl font-bold text-silver">{fmtUsd(useSnap ? snap!.totalUsdCents : last!.totalUsdCents)}</p>
+          <p className="text-mute">{useSnap ? `${snap!.pricedCount} of ${snap!.itemCount} items priced · prices as of ${fmtD(snap!.priceAsOf)}` : `${last!.pricedCount} of ${last!.itemCount} items priced · ${last!.source === "import" ? "imported by you" : "valued"} ${fmtD(last!.at)}`}</p>
+          {hist.length >= 2
+            ? <div className="mt-3"><ValueChart compact height={90} label="Your estimated inventory value (USD)" points={hist.map((h) => ({ t: h.at, v: h.totalUsdCents, note: h.source === "import" ? "imported by you" : undefined }))} /></div>
+            : <p className="mt-2 text-mute">Value history: {hist.length === 1 ? "one valuation recorded so far; the chart appears after the next one." : "nothing recorded yet. Every new valuation adds a point."}</p>}
+          <p className="mt-2 text-mute">Estimates from reference prices, not offers.</p>
+          <p className="mt-1"><A href={`/cs2-inventory-value?q=${user.steamId}`}>Refresh estimate</A></p>
+        </Card>
+      );
+    }
+    case "wishlist": {
+      const v = await portfolioView(user.id);
+      const wish = v.lists.filter((l) => l.kind === "wish").slice(0, 6);
+      const fired = v.alerts.filter((a) => a.active && !a.armed).length;
+      if (!wish.length && !v.holdings.length) return <Card id={id}><Muted>Nothing on your wishlist yet. Add skins, target prices and alerts in <A href="/skins/portfolio">My skins</A>.</Muted></Card>;
+      return (
+        <Card id={id}>
+          {wish.length ? (
+            <ul className="grid gap-1.5">
+              {wish.map((w) => (
+                <li key={w.id} className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="min-w-0 break-words text-silver">{w.marketHashName}</span>
+                  <span className="mono text-xs">{w.priceCents !== null ? fmtUsd(w.priceCents) : <span className="text-mute">no price</span>}{w.targetUsdCents !== null && <span className={w.reached ? " text-[#86efac]" : " text-mute"}> / target {fmtUsd(w.targetUsdCents)}{w.reached ? " ✓" : ""}</span>}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <Muted>Wishlist empty.</Muted>}
+          {v.holdings.length > 0 && <p className="mt-2 text-mute">Portfolio: {v.summary.openCount} open, unrealized {fmtUsd(v.summary.unrealizedCents)}{v.summary.unpricedOpen ? ` (${v.summary.unpricedOpen} without a price)` : ""}.</p>}
+          {fired > 0 && <p className="mt-1 text-mute">{fired} alert{fired === 1 ? "" : "s"} triggered.</p>}
+          <p className="mt-2 text-xs text-mute">Skinport reference prices (estimates), not offers.</p>
+          <p className="mt-1"><A href="/skins/portfolio">Open My skins</A></p>
+        </Card>
+      );
     }
     case "configs": {
       const c = (await listSavedConfigs(user.id)).slice(0, 5);

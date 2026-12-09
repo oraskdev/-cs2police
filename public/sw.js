@@ -3,7 +3,7 @@
    that the server marks as shared-cacheable (tools, commands, maps, guides) are kept for offline reading, at most 40. */
 const CACHE = "cs2p-static-v2";
 const PAGES = "cs2p-pages-v1";
-const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|favorites|search)(\/|$)/;
+const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|favorites|search|skins\/portfolio)(\/|$)/;
 const OFFLINE_OK = /^\/[a-z0-9-]*(\/[a-z0-9-]+)?$/;
 const MAX_PAGES = 40;
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/offline.html", "/brand/mark.svg"])).then(() => self.skipWaiting())); });
