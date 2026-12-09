@@ -12,6 +12,7 @@ import { purgeGiveawayContactData } from "../giveaway";
 import { validateDraft, slugify } from "../news";
 import { refreshPrices } from "../prices";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
+import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -211,6 +212,11 @@ export const handlers: Record<string, Handler> = {
     if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
     return refreshLeaderboard();
   },
+
+  /** PandaScore → cached esports tables. Never deletes or blanks stored rows; status in Setting esports.status.*. */
+  "esports.matches": async () => syncMatches(),
+  "esports.tournaments": async () => syncTournaments(),
+  "esports.teams": async () => syncTeams(),
 
   /** Rate-limited discovery of public inventories from seed accounts and public friend lists. */
   "inventory.discover": async () => {

@@ -881,3 +881,86 @@ model CoachCache {
   model     String
   createdAt DateTime @default(now())
 }
+
+/// Professional CS2 tournament cached from PandaScore (id = PandaScore tournament id). Written only by the
+/// esports.tournaments job; public pages read from here and never call the provider while rendering.
+model EsportsTournament {
+  id         Int       @id
+  slug       String    @unique
+  name       String
+  leagueName String?
+  leagueSlug String?
+  serieName  String?
+  /// PandaScore tier letter: s, a, b, c, d or unranked. Null when not provided.
+  tier       String?
+  /// Free text as provided by PandaScore (e.g. "1,000,000 United States Dollar"). Null when not provided.
+  prizepool  String?
+  region     String?
+  country    String?
+  /// "online", "offline" or "online/offline" when provided.
+  eventType  String?
+  beginAt    DateTime?
+  endAt      DateTime?
+  winnerId   Int?
+  /// [{ id, name, acronym, slug, imageUrl }]
+  teams      Json      @default("[]")
+  modifiedAt DateTime?
+  fetchedAt  DateTime
+  updatedAt  DateTime  @updatedAt
+
+  @@index([beginAt])
+  @@index([endAt])
+}
+
+/// Professional CS2 match cached from PandaScore (id = PandaScore match id). Written only by the esports.matches job.
+model EsportsMatch {
+  id             Int       @id
+  slug           String?
+  name           String
+  /// not_started | running | finished | canceled | postponed
+  status         String
+  scheduledAt    DateTime?
+  beginAt        DateTime?
+  endAt          DateTime?
+  numberOfGames  Int?
+  matchType      String?
+  tournamentId   Int?
+  tournamentSlug String?
+  tournamentName String?
+  leagueName     String?
+  serieName      String?
+  tier           String?
+  /// [{ id, name, acronym, slug, imageUrl }] in PandaScore order.
+  opponents      Json      @default("[]")
+  /// [{ teamId, score }]
+  results        Json      @default("[]")
+  winnerId       Int?
+  forfeit        Boolean   @default(false)
+  draw           Boolean   @default(false)
+  /// Official broadcasts only: [{ url, language, main }]
+  streams        Json      @default("[]")
+  /// Team ids for fast "matches of team X" queries.
+  teamIds        Int[]     @default([])
+  modifiedAt     DateTime?
+  fetchedAt      DateTime
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, scheduledAt])
+  @@index([scheduledAt])
+  @@index([tournamentId])
+}
+
+/// Professional CS2 team cached from PandaScore (id = PandaScore team id). Written only by the esports.teams job.
+model EsportsTeam {
+  id         Int       @id
+  slug       String    @unique
+  name       String
+  acronym    String?
+  location   String?
+  imageUrl   String?
+  /// [{ id, name, firstName, lastName, nationality, role }] as provided; empty when the provider gave no roster.
+  players    Json      @default("[]")
+  modifiedAt DateTime?
+  fetchedAt  DateTime
+  updatedAt  DateTime  @updatedAt
+}

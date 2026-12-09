@@ -7,12 +7,13 @@ import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
 import { getSetting } from "./settings";
 import { indexableBoardPaths } from "./inventory";
+import { indexableEsportsPaths } from "./esports/data";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
 
 /** Child sitemaps. Only canonical, indexable, 200-status URLs are ever listed. */
-export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages"] as const;
+export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 const STATIC_PAGES: [string, string][] = [
@@ -44,6 +45,9 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
       return MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}`, lastmod: m.updated }));
     case "commands":
       return COMMANDS.map((c) => ({ loc: `${o}/commands/${c.slug}`, lastmod: c.updated }));
+    // Esports hub and detail pages with enough cached PandaScore data; thin pages are noindex and left out.
+    case "esports":
+      return (await indexableEsportsPaths().catch(() => [])).map((p) => ({ loc: `${o}${p.path}`, lastmod: p.lastmod }));
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
     case "lineups":
     case "settings":
