@@ -1,7 +1,7 @@
 import { env } from "@/lib/env";
 import { LIVE_TOOLS as BASE_TOOLS } from "@/tools/registry";
 import { enabledModuleTools } from "@/lib/faceit";
-import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
+import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { MAPS } from "@/content/maps";
 import { COMMANDS } from "@/content/commands";
@@ -13,7 +13,6 @@ export async function GET() {
   // Optional-module tools are listed only while their module is switched on.
   const LIVE_TOOLS = [...BASE_TOOLS, ...(await enabledModuleTools())];
   const o = env.origin;
-  const cats = Object.keys(CATEGORY_LABEL) as ToolCategory[];
   const lines = [
     "# CS2Police",
     "",
@@ -36,7 +35,7 @@ export async function GET() {
     `- [Map callouts](${o}/maps): ${MAPS.length} maps with original schematics`,
     `- [About & methodology](${o}/about): data sources, verification and editorial standards`,
     "",
-    ...cats.flatMap((c) => [`## Tools: ${CATEGORY_LABEL[c]}`, ...LIVE_TOOLS.filter((t) => t.category === c).map((t) => `- [${t.name}](${o}/${t.slug}): ${t.blurb}`), ""]),
+    ...DEPARTMENTS.flatMap((d) => [`## Tools: ${d.name}`, `${d.tagline} Overview: ${o}${departmentPath(d.slug)}`, ...LIVE_TOOLS.filter((t) => t.department === d.slug).map((t) => `- [${t.name}](${o}/${t.slug}): ${t.blurb}`), ""]),
     "## Guides",
     ...GUIDES.map((g) => `- [${g.title}](${o}/guides/${g.slug}): ${g.description}`),
     "",
