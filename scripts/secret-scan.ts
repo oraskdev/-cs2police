@@ -22,7 +22,7 @@ let bad = 0;
 for (const f of files) {
   if (/(^|\/)\.env(\.(?!example$)[^/]*)?$/.test(f)) { console.error(`FAIL ${f}: environment file must not be committed`); bad++; continue; }
   if (SKIP.test(f)) continue;
-  try { if (statSync(f).size > 2_000_000) continue; } catch { continue; }
+  try { const st = statSync(f); if (st.isDirectory() || st.size > 2_000_000) continue; } catch { continue; }
   const text = readFileSync(f, "utf8");
   text.split("\n").forEach((line, i) => {
     for (const [name, re] of RULES) if (re.test(line)) { console.error(`FAIL ${f}:${i + 1}: ${name}`); bad++; }
