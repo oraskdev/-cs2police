@@ -525,11 +525,53 @@ export const steamTools: ToolMeta[] = [
     status: "live",
     tests: ["tests/unit/core/inventory.test.ts", "tests/integration/inventory.test.ts"],
   },
+  {
+    slug: "cs2-tournament-calendar",
+    name: "CS2 Tournament Calendar",
+    title: "CS2 Tournament Calendar: Upcoming Pro Events",
+    description: "Calendar of professional CS2 tournaments: running now, starting soon and recently finished, with dates in your time zone, tier and prize pool when known.",
+    h1: "CS2 tournament calendar",
+    category: "gameplay",
+    blurb: "Running, upcoming and recent professional CS2 tournaments in one list.",
+    keywords: ["cs2 tournament calendar", "cs2 tournaments", "upcoming cs2 tournaments", "cs2 esports calendar", "counter-strike 2 tournament schedule", "cs2 events 2026"],
+    summary: "This calendar lists professional Counter-Strike 2 tournaments that are running now, starting in the next six months or finished in the last 60 days. Each entry shows the dates in your own time zone and, when the data provider supplies them, the tier, format, region, prize pool and number of teams. Select a tournament for its teams, match schedule and results.",
+    howTo: [
+      "Open the calendar: running tournaments are listed first, then upcoming ones by start date, then recently finished ones.",
+      "Pick a tier to narrow the list to the level of competition you follow.",
+      "Select a tournament to see its teams, upcoming matches and results.",
+      "Use the match schedule link for every professional match that is live, upcoming or recently finished.",
+    ],
+    sections: [
+      { heading: "Where the data comes from", body: [
+        "Tournaments, matches, teams and rosters come from PandaScore, a licensed esports data provider. A background job stores a copy in our database: tournaments and teams every six hours, matches every 30 minutes. This page and the full calendar read only that stored copy, so loading the page never sends a request to the provider.",
+        "A refresh that fails, is refused or comes back empty never removes or blanks anything that is already stored. When the provider has not published something, such as a prize pool or a tier, it is simply not shown; we do not estimate it.",
+        "Until the first successful refresh has run, the calendar says so instead of showing placeholder events.",
+      ] },
+      { heading: "What the fields mean", body: [
+        "Tier is the provider’s own grading of the competition, from S (the biggest international events) through A, B, C and D. Unranked means the provider has not graded it. Tiers are a rough guide to the level of the field, not an official ranking by Valve or by the organiser.",
+        "Prize pool is shown exactly as the provider publishes it, including the currency. Format says whether the event is played online, on LAN or both. Dates are the organiser’s schedule converted to your own time zone; the original UTC time appears when you hover a date.",
+      ] },
+      { heading: "Limits", body: [
+        "The calendar covers schedules and results. It does not show live round-by-round statistics, odds or player statistics. Schedules change often, especially for qualifiers, so check the organiser’s official channels before planning around a start time. Broadcast links appear on match lists only when the provider marks a stream as official.",
+      ] },
+    ],
+    faq: [
+      { q: "How often is the calendar updated?", a: "Tournaments and teams are refreshed every six hours and matches every 30 minutes. The time of the last successful refresh is shown under the list." },
+      { q: "Why is a tournament missing?", a: "The calendar lists what the data provider covers for Counter-Strike 2. Small online cups and qualifiers may not be covered, and newly announced events can take a few hours to appear." },
+      { q: "Why is there no prize pool for some events?", a: "The provider has not published one. We never estimate or copy prize pools from other sources." },
+      { q: "Are the times in my time zone?", a: "Yes. Dates are converted in your browser. If your browser does not run scripts, the times are shown in UTC." },
+    ],
+    sources: [{ label: "PandaScore", url: "https://pandascore.co/" }, { label: "PandaScore API documentation", url: "https://developers.pandascore.co/docs/introduction" }],
+    dataDeps: ["PandaScore REST API (/csgo/tournaments, /csgo/matches, /csgo/teams, Counter-Strike 2 only), stored in our database by background jobs: matches every 30 minutes, tournaments and teams every 6 hours", "Pages and this tool read only the stored copy; no provider call while a page renders"],
+    updated: "2026-12-09",
+    related: ["cs2-player-count", "status", "patch-tracker"],
+    status: "live",
+    tests: ["tests/unit/core/esports.test.ts", "tests/integration/esports.test.ts"],
+  },
   // ——— Honest "unavailable" entries: not indexed, not in sitemaps, not counted as shipped ———
   ...(
     [
       ["cs2-skin-price-comparison", "CS2 Skin Price Comparison", "Compare skin prices across marketplaces.", "Needs licensed marketplace price data. We do not scrape restricted services."],
-      ["cs2-tournament-calendar", "CS2 Tournament Calendar", "Upcoming professional CS2 events.", "Needs a licensed esports schedule feed. None is connected yet."],
     ] as const
   ).map(([slug, name, blurb, reason]): ToolMeta => ({
     slug, name, title: `${name} (not yet available)`, description: `${blurb} This tool is not available yet: ${reason}`, h1: name, category: slug.includes("faceit") || slug.includes("tournament") ? "gameplay" : "economy",

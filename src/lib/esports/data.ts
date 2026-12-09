@@ -1,0 +1,166 @@
+import type { EsportsMatch, EsportsTeam, EsportsTournament } from "@prisma/client";
+import { db } from "../db";
+import { readStatus } from "./sync";
+
+/** Read-only access for public pages. Never calls PandaScore; everything comes from the cached rows. */
+
+export type TeamRef = { id: number; name: string; acronym: string | null; slug: string | null; imageUrl: string | null };
+export type Player = { id: number; name: string; firstName: string | null; lastName: string | null; nationality: string | null; role: string | null };
+export type Stream = { url: string; language: string | null; main: boolean };
+
+/** Serializable match for client components. Dates are ISO strings. */
+export type MatchView = {
+  id: number;
+  name: string;
+  status: string;
+  at: string | null;
+  endAt: string | null;
+  bestOf: number | null;
+  tournament: { id: number | null; name: string | null; slug: string | null; leagueName: string | null; serieName: string | null; tier: string | null };
+  opponents: (TeamRef & { score: number | null; winner: boolean; href: string | null })[];
+  streams: Stream[];
+  forfeit: boolean;
+  draw: boolean;
+};
+
+const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+export const TIER_LABEL: Record<string, string> = { s: "S-tier", a: "A-tier", b: "B-tier", c: "C-tier", d: "D-tier", unranked: "Unranked" };
+export const PANDASCORE_CREDIT = { label: "PandaScore", url: "https://pandascore.co/" } as const;
+
+export function toView(m: EsportsMatch, teamSlugs: Map<number, string> = new Map(), tournamentSlugs: Map<number, string> = new Map()): MatchView {
+  const results = arr<{ teamId: number; score: number }>(m.results);
+  return {
+    id: m.id,
+    name: m.name,
+    status: m.status,
+    at: (m.beginAt && m.status !== "not_started" ? m.beginAt : m.scheduledAt)?.toISOString() ?? null,
+    endAt: m.endAt?.toISOString() ?? null,
+    bestOf: m.matchType === "best_of" ? m.numberOfGames : null,
+    tournament: { id: m.tournamentId, name: m.tournamentName, slug: m.tournamentId ? tournamentSlugs.get(m.tournamentId) ?? null : null, leagueName: m.leagueName, serieName: m.serieName, tier: m.tier },
+    opponents: arr<TeamRef>(m.opponents).map((o) => {
+      const slug = teamSlugs.get(o.id) ?? null;
+      return { ...o, score: results.find((r) => r.teamId === o.id)?.score ?? null, winner: m.winnerId === o.id, href: slug ? `/esports/teams/${slug}` : null };
+    }),
+    streams: m.status === "finished" || m.status === "canceled" ? [] : arr<Stream>(m.streams),
+    forfeit: m.forfeit,
+    draw: m.draw,
+  };
+}
+
+/** Resolves stored team/tournament slugs so match rows link only to pages that exist. */
+export async function toViews(rows: EsportsMatch[]): Promise<MatchView[]> {
+  const teamIds = [...new Set(rows.flatMap((r) => r.teamIds))];
+  const tIds = [...new Set(rows.map((r) => r.tournamentId).filter((v): v is number => v !== null))];
+  const [teams, tours] = await Promise.all([
+    teamIds.length ? db.esportsTeam.findMany({ where: { id: { in: teamIds } }, select: { id: true, slug: true } }) : [],
+    tIds.length ? db.esportsTournament.findMany({ where: { id: { in: tIds } }, select: { id: true, slug: true } }) : [],
+  ]);
+  const ts = new Map(teams.map((t) => [t.id, t.slug]));
+  const tt = new Map(tours.map((t) => [t.id, t.slug]));
+  return rows.map((r) => toView(r, ts, tt));
+}
+
+// ——— Indexability: only detail pages with enough real data are indexed and listed in the sitemap. ———
+
+export const MIN_TOURNAMENT_MATCHES = 2;
+export const MIN_TOURNAMENT_TEAMS = 2;
+export const MIN_TEAM_MATCHES = 1;
+
+export function tournamentIndexable(t: { teams: unknown }, matchCount: number): boolean {
+  return matchCount >= MIN_TOURNAMENT_MATCHES || arr(t.teams).length >= MIN_TOURNAMENT_TEAMS;
+}
+export function teamIndexable(matchCount: number): boolean {
+  return matchCount >= MIN_TEAM_MATCHES;
+}
+
+// ——— Queries ———
+
+/** Matches marked running more than 12 hours ago are treated as stale, not live. */
+const LIVE_WINDOW_MS = 12 * 3600_000;
+/** Matches still `not_started` six hours after their slot are not shown as upcoming (the provider will correct them). */
+const UPCOMING_GRACE_MS = 6 * 3600_000;
+
+export async function hubData(now = new Date()) {
+  const [live, upcoming, recent, status, counts] = await Promise.all([
+    db.esportsMatch.findMany({ where: { status: "running", OR: [{ beginAt: { gte: new Date(now.getTime() - LIVE_WINDOW_MS) } }, { beginAt: null, scheduledAt: { gte: new Date(now.getTime() - LIVE_WINDOW_MS) } }] }, orderBy: { scheduledAt: "asc" }, take: 30 }),
+    db.esportsMatch.findMany({ where: { status: { in: ["not_started", "postponed"] }, scheduledAt: { gte: new Date(now.getTime() - UPCOMING_GRACE_MS), lte: new Date(now.getTime() + 21 * 86400_000) } }, orderBy: { scheduledAt: "asc" }, take: 200 }),
+    db.esportsMatch.findMany({ where: { status: { in: ["finished", "canceled"] }, scheduledAt: { gte: new Date(now.getTime() - 7 * 86400_000) } }, orderBy: { scheduledAt: "desc" }, take: 100 }),
+    readStatus("matches"),
+    db.esportsMatch.count(),
+  ]);
+  const [l, u, r] = await Promise.all([toViews(live), toViews(upcoming), toViews(recent)]);
+  return { live: l, upcoming: u, recent: r, status, hasAnyData: counts > 0 };
+}
+
+export type TournamentCard = { id: number; slug: string; name: string; leagueName: string | null; serieName: string | null; tier: string | null; prizepool: string | null; beginAt: string | null; endAt: string | null; region: string | null; eventType: string | null; teamCount: number };
+
+const card = (t: EsportsTournament): TournamentCard => ({ id: t.id, slug: t.slug, name: t.name, leagueName: t.leagueName, serieName: t.serieName, tier: t.tier, prizepool: t.prizepool, beginAt: t.beginAt?.toISOString() ?? null, endAt: t.endAt?.toISOString() ?? null, region: t.region, eventType: t.eventType, teamCount: arr(t.teams).length });
+
+/** Running, upcoming (next 180 days) and finished in the last 60 days. */
+export async function calendarData(now = new Date()) {
+  const rows = await db.esportsTournament.findMany({
+    where: { OR: [{ endAt: { gte: new Date(now.getTime() - 60 * 86400_000) } }, { endAt: null, beginAt: { gte: new Date(now.getTime() - 60 * 86400_000) } }], beginAt: { lte: new Date(now.getTime() + 180 * 86400_000) } },
+    orderBy: [{ beginAt: "asc" }, { id: "asc" }],
+    take: 400,
+  });
+  const t = now.getTime();
+  const running: TournamentCard[] = [], upcoming: TournamentCard[] = [], finished: TournamentCard[] = [];
+  for (const r of rows) {
+    const b = r.beginAt?.getTime(), e = r.endAt?.getTime();
+    if (e !== undefined && e < t) finished.push(card(r));
+    else if (b !== undefined && b <= t) running.push(card(r));
+    else upcoming.push(card(r));
+  }
+  finished.reverse();
+  return { running, upcoming, finished, status: await readStatus("tournaments"), hasAnyData: rows.length > 0 || (await db.esportsTournament.count()) > 0 };
+}
+
+export async function tournamentDetail(slug: string) {
+  if (!/^[a-z0-9][a-z0-9_-]{0,199}$/.test(slug)) return null;
+  const t = await db.esportsTournament.findUnique({ where: { slug } });
+  if (!t) return null;
+  const rows = await db.esportsMatch.findMany({ where: { tournamentId: t.id }, orderBy: { scheduledAt: "asc" }, take: 300 });
+  const matches = await toViews(rows);
+  const teamRefs = arr<TeamRef>(t.teams);
+  const stored = teamRefs.length ? await db.esportsTeam.findMany({ where: { id: { in: teamRefs.map((x) => x.id) } }, select: { id: true, slug: true } }) : [];
+  const teams = teamRefs.map((x) => ({ ...x, href: stored.find((s) => s.id === x.id) ? `/esports/teams/${stored.find((s) => s.id === x.id)!.slug}` : null }));
+  const winner = t.winnerId ? teams.find((x) => x.id === t.winnerId) ?? null : null;
+  return { t, matches, teams, winner, indexable: tournamentIndexable(t, rows.length) };
+}
+
+export async function teamDetail(slug: string, now = new Date()) {
+  if (!/^[a-z0-9][a-z0-9_-]{0,199}$/.test(slug)) return null;
+  const team = await db.esportsTeam.findUnique({ where: { slug } });
+  if (!team) return null;
+  const [upcomingRows, recentRows, total] = await Promise.all([
+    db.esportsMatch.findMany({ where: { teamIds: { has: team.id }, status: { in: ["not_started", "running", "postponed"] }, scheduledAt: { gte: new Date(now.getTime() - LIVE_WINDOW_MS) } }, orderBy: { scheduledAt: "asc" }, take: 20 }),
+    db.esportsMatch.findMany({ where: { teamIds: { has: team.id }, status: { in: ["finished", "canceled"] } }, orderBy: { scheduledAt: "desc" }, take: 20 }),
+    db.esportsMatch.count({ where: { teamIds: { has: team.id } } }),
+  ]);
+  const [upcoming, recent] = await Promise.all([toViews(upcomingRows), toViews(recentRows)]);
+  return { team, players: arr<Player>(team.players), upcoming, recent, indexable: teamIndexable(total) };
+}
+
+/** Indexable detail paths only (for the esports sitemap). */
+export async function indexableEsportsPaths(): Promise<{ path: string; lastmod: string }[]> {
+  const [tours, counts, teams, teamMatchCounts] = await Promise.all([
+    db.esportsTournament.findMany({ select: { id: true, slug: true, teams: true, updatedAt: true }, take: 20000 }),
+    db.esportsMatch.groupBy({ by: ["tournamentId"], _count: { _all: true }, where: { tournamentId: { not: null } } }),
+    db.esportsTeam.findMany({ select: { id: true, slug: true, updatedAt: true }, take: 20000 }),
+    db.$queryRaw<{ id: number; n: bigint }[]>`SELECT unnest("teamIds") AS id, count(*) AS n FROM "EsportsMatch" GROUP BY 1`,
+  ]);
+  const byTour = new Map(counts.map((c) => [c.tournamentId, c._count._all]));
+  const byTeam = new Map(teamMatchCounts.map((r) => [Number(r.id), Number(r.n)]));
+  const day = (d: Date) => d.toISOString().slice(0, 10);
+  const out: { path: string; lastmod: string }[] = [];
+  if (tours.length || teams.length) {
+    const latest = [...tours, ...teams].reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), new Date(0));
+    out.push({ path: "/esports", lastmod: day(latest) }, { path: "/esports/tournaments", lastmod: day(latest) });
+  }
+  for (const t of tours) if (tournamentIndexable(t, byTour.get(t.id) ?? 0)) out.push({ path: `/esports/tournaments/${t.slug}`, lastmod: day(t.updatedAt) });
+  for (const t of teams) if (teamIndexable(byTeam.get(t.id) ?? 0)) out.push({ path: `/esports/teams/${t.slug}`, lastmod: day(t.updatedAt) });
+  return out;
+}
+
+export type { EsportsMatch, EsportsTeam, EsportsTournament };

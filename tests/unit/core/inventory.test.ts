@@ -193,7 +193,8 @@ describe("inventory tools in the registry", () => {
       for (const r of t.related) expect(getTool(r)?.status, r).toBe("live");
       expect(JSON.stringify(t)).toContain("Not Steam Market prices, not an offer to buy");
     }
-    expect(UNAVAILABLE_TOOLS.map((t) => t.slug).sort()).toEqual(["cs2-skin-price-comparison", "cs2-tournament-calendar"]);
+    // cs2-tournament-calendar went live with the PandaScore-backed esports pages (tests/unit/core/esports.test.ts).
+    expect(UNAVAILABLE_TOOLS.map((t) => t.slug).sort()).toEqual(["cs2-skin-price-comparison"]);
   });
 
   it("ship switched on with a kill switch, registered schedules and handlers", () => {

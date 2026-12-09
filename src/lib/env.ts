@@ -53,6 +53,8 @@ export const env = {
   /** Public SteamID64s (comma separated) that start the leaderboard discovery crawl. */
   get inventorySeeds() { return (opt("INVENTORY_SEEDS") ?? "").split(/[\s,]+/).filter((v) => /^7656119\d{10}$/.test(v)); },
   get faceitApiKey() { return opt("FACEIT_API_KEY"); },
+  /** PandaScore REST token for the professional esports schedule (worker only; pages read the cached rows). */
+  get pandascoreToken() { return opt("PANDASCORE_API_TOKEN"); },
   /** Optional. Leetify's public API works without a key, at lower rate limits. */
   get leetifyApiKey() { return opt("LEETIFY_API_KEY"); },
   get discordAppId() { return opt("DISCORD_APP_ID"); },
