@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
+import { ToolIcon, hasToolIcon } from "./ToolIcon";
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Report & check", links: [["/report-now", "Report a CS2 player"], ["/rp", "Report shortcut (rp)"], ["/cs2-report-bot", "CS2 report bots explained"], ["/steam-profile-checker", "Steam profile checker"], ["/vac-ban-checker", "VAC ban checker"], ["/steamid-converter", "SteamID converter"], ["/steamid-finder", "SteamID finder"], ["/cs2-inventory-value", "Inventory value"], ["/inventory-leaderboard", "Inventory leaderboard"]] },
@@ -28,7 +29,7 @@ export function Footer() {
                 <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{c.title}</h2>
                 <ul className="mt-3 grid gap-0.5">
                   {c.links.map(([href, label]) => (
-                    <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-9 items-center text-sm text-mute hover:text-blue-2">{label}</Link></li>
+                    <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-9 items-center gap-2 text-sm text-mute hover:text-blue-2">{hasToolIcon(href.slice(1)) && <ToolIcon slug={href.slice(1)} small />}{label}</Link></li>
                   ))}
                 </ul>
               </div>

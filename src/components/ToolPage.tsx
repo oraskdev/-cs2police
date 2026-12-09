@@ -8,6 +8,7 @@ import { breadcrumbLd, faqLd, softwareLd } from "@/lib/seo";
 import { Crumbs, Notice, Unavailable } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { ToolCard } from "./ToolCard";
+import { ToolIcon } from "./ToolIcon";
 import { Share } from "./Share";
 
 /** Shared shell for every tool landing page: answer-first summary, working UI, method, examples, FAQ, sources. */
@@ -19,7 +20,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Tools", href: "/tools" }, { name: tool.name }]} />
       <header className="mt-5 max-w-3xl">
         <p className="eyebrow">{CATEGORY_LABEL[tool.category]}{live ? " · Free online tool" : ""}</p>
-        <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">{tool.h1}</h1>
+        <h1 className="mt-2 flex items-center gap-3 text-3xl font-bold leading-tight md:text-[2.6rem]"><ToolIcon slug={tool.slug} category={tool.category} /><span>{tool.h1}</span></h1>
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{tool.summary}</p>
       </header>
 
