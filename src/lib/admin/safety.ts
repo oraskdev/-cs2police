@@ -249,7 +249,7 @@ export function actorOf(ctx: { auth: { user: { id: string; role: Role } }; log: 
 
 // ——— Abuse reports (complaints from the public form) ———
 export const ABUSE_STATUSES = ["OPEN", "RESOLVED", "DISMISSED"] as const;
-export const ABUSE_TYPES = ["case_misuse", "harassment", "content", "impersonation", "other"] as const;
+export const ABUSE_TYPES = ["case_misuse", "harassment", "content", "impersonation", "other", "team_finder", "team", "tournament"] as const;
 export type AbuseStatus = (typeof ABUSE_STATUSES)[number];
 
 export async function listAbuse(f: { status?: string; type?: string; from?: Date; to?: Date }, page: { skip: number; take: number }) {

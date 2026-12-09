@@ -9,6 +9,7 @@ import { sendEmail } from "./email";
 import { rateLimit } from "./ratelimit";
 import { HttpError } from "./session";
 import { eraseFeedback, exportFeedback } from "./feedback";
+import { eraseCommunity, exportCommunity } from "./community/moderation";
 
 /* ───────────────────────── Notification preferences ───────────────────────── */
 
@@ -198,6 +199,7 @@ export async function exportUserData(userId: string) {
     db.trainingProfile.findUnique({ where: { userId } }),
   ]);
   const feedback = await exportFeedback(userId);
+  const community = await exportCommunity(userId);
 
   return {
     export: {
@@ -251,6 +253,8 @@ export async function exportUserData(userId: string) {
       weeklyGoal: trainingProfile?.weeklyGoal ?? null,
     },
     feedback,
+    // Team Finder listing, contact requests, blocks, teams and tournaments.
+    community,
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -307,6 +311,8 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.dashboardLayout.deleteMany({ where: { userId } });
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
     await eraseFeedback(tx, userId);
+    // Team Finder listing, contact requests, blocks, team memberships and unfinished tournaments they organized.
+    await eraseCommunity(tx, userId);
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });
