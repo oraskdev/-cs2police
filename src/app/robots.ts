@@ -6,7 +6,9 @@ import { env } from "@/lib/env";
  * and require authentication. Search and AI discovery crawlers are welcome on public content.
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/admin", "/dashboard", "/cases", "/checkout", "/lookup/", "/signin", "/api/", "/embed/", "/match-review", "/vault"]; // /og stays crawlable: it serves every page's social preview image
+  const disallow = ["/admin", "/dashboard", "/cases", "/checkout", "/lookup/", "/signin", "/api/", "/embed/", "/match-review", "/vault"]; // /og stays crawlable: it serves every page's social preview image.
+  // /share/{token} (owner-created card links) and /c/{shareId} also stay crawlable so link previews can fetch their
+  // OG image; they are noindex (meta + X-Robots-Tag from src/proxy.ts), unguessable and revocable, and in no sitemap.
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },

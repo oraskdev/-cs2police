@@ -9,6 +9,7 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/cases", label: "Private cases", perm: "cases.read", group: "Safety" },
   { href: "/admin/abuse", label: "Abuse reports", perm: "cases.read", group: "Safety" },
   { href: "/admin/feedback", label: "Community feedback", perm: "feedback.read", group: "Safety" },
+  { href: "/admin/configs", label: "Config library", perm: "feedback.read", group: "Safety" },
   { href: "/admin/monitoring", label: "Ban monitoring", perm: "monitoring.read", group: "Safety" },
   { href: "/admin/finance", label: "Finance", perm: "finance.read", group: "Commerce" },
   { href: "/admin/finance/orders", label: "Orders", perm: "finance.read", group: "Commerce" },

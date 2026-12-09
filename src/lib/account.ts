@@ -9,6 +9,8 @@ import { sendEmail } from "./email";
 import { rateLimit } from "./ratelimit";
 import { HttpError } from "./session";
 import { eraseFeedback, exportFeedback } from "./feedback";
+import { eraseLibrary, exportLibrary } from "./config-library/server";
+import { eraseShares, exportShares } from "./cards/server";
 
 /* ───────────────────────── Notification preferences ───────────────────────── */
 
@@ -198,6 +200,7 @@ export async function exportUserData(userId: string) {
     db.trainingProfile.findUnique({ where: { userId } }),
   ]);
   const feedback = await exportFeedback(userId);
+  const [configLibrary, shareCards] = await Promise.all([exportLibrary(userId), exportShares(userId)]);
 
   return {
     export: {
@@ -251,6 +254,9 @@ export async function exportUserData(userId: string) {
       weeklyGoal: trainingProfile?.weeklyGoal ?? null,
     },
     feedback,
+    configLibrary,
+    // Share links are listed without their tokens (a token is a bearer link).
+    shareCards,
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -307,6 +313,9 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.dashboardLayout.deleteMany({ where: { userId } });
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
     await eraseFeedback(tx, userId);
+    // Published library configs (with their ratings/favourites/reports), the user's own ratings and favourites, and share links.
+    await eraseLibrary(tx, userId);
+    await eraseShares(tx, userId);
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });
