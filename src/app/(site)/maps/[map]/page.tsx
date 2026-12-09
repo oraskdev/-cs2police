@@ -9,6 +9,8 @@ import { ToolCard } from "@/components/ToolCard";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { getTool } from "@/tools/registry";
 import { MapExplorer } from "@/tools/practice/MapSchematic";
+import { GRENADE_LABEL, GRENADE_TYPES } from "@/content/lineups";
+import { lineupPath, lineupSeo, pageLineupsFor } from "@/content/lineups/pages";
 
 export const dynamicParams = false;
 
@@ -38,6 +40,7 @@ export default async function MapPage({ params }: { params: Promise<{ map: strin
     ...m.faq,
   ];
   const others = MAPS.filter((x) => x.slug !== m.slug);
+  const lineups = pageLineupsFor(m.slug);
   const related = RELATED.map((s) => getTool(s)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live").slice(0, 6);
 
   return (
@@ -95,6 +98,19 @@ export default async function MapPage({ params }: { params: Promise<{ map: strin
               <h2>Practise {m.name} callouts</h2>
               <p>Reading a list only goes so far. The <Link href="/cs2-callout-trainer">CS2 Interactive Map Callout Trainer</Link> highlights one zone of this schematic at a time and asks you to name it from four options; choose {m.name} in the map menu. To look up a call you heard mid-match, use the <Link href="/cs2-map-callouts">callouts finder</Link>, which searches every map at once.</p>
               <p>The schematic shows how positions connect, not real distances or sightlines. Once you know the names, walk the routes in a private match so that each name is attached to the real place.</p>
+              <p>For a full session, the <Link href={`/maps/${m.slug}/training`}>{m.name} training page</Link> combines a locked {m.name} callout quiz{lineups.length ? ", a smoke lineup quiz" : ""} and a timed warm-up routine.</p>
+            </section>
+            <section>
+              <h2>{m.name} grenade lineups</h2>
+              {lineups.length ? (
+                <>
+                  <p>{lineups.length} {m.name} lineups with written instructions, from the open CS2-annotations dataset: {GRENADE_TYPES.map((t) => [t, lineups.filter((l) => l.type === t).length] as const).filter(([, n]) => n).map(([t, n]) => `${n} ${GRENADE_LABEL[t].toLowerCase()}`).join(", ")}. A few to start with:</p>
+                  <ul>
+                    {lineups.filter((l) => l.type === "smoke").concat(lineups.filter((l) => l.type !== "smoke")).slice(0, 6).map((l) => <li key={l.id}><Link href={lineupPath(l)}>{lineupSeo(l).h1}</Link> ({GRENADE_LABEL[l.type].toLowerCase()})</li>)}
+                  </ul>
+                  <p><Link href={`/lineups/${m.slug}`}>All {m.name} lineups</Link></p>
+                </>
+              ) : <p>The open lineup dataset we use has no {m.name} lineups yet, so none are listed here.</p>}
             </section>
             <section>
               <h2>Frequently asked questions</h2>
