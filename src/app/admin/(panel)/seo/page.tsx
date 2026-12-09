@@ -7,6 +7,8 @@ import { SEO_RULES, auditContent, auditTools, type SeoIssue } from "@/lib/admin/
 import { Card, Empty, Kpi, PageHead, fmtDT } from "@/components/admin/ui";
 import { RangeBar } from "@/components/admin/analytics/RangeBar";
 import { BarTable, Note } from "@/components/admin/analytics/charts";
+import { GscPanel } from "@/components/admin/analytics/GscPanel";
+import { parseGscDays, type GscDays } from "@/lib/gsc";
 
 export const metadata = { title: "SEO & search" };
 
@@ -34,8 +36,8 @@ async function Sitemaps() {
     <>
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">URLs in our sitemaps (counted now)</p><p className="mono text-xl font-bold">{inv.totalUrls === null ? <span className="text-base text-mute">Unavailable</span> : inv.totalUrls.toLocaleString("en-US")}</p></div>
-        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Submitted to search engines</p><p className="text-sm font-semibold text-mute">Unavailable until Search Console API is authorized</p></div>
-        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Indexed</p><p className="text-sm font-semibold text-mute">Unavailable until Search Console API is authorized</p></div>
+        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Submitted to search engines</p><p className="text-sm font-semibold text-mute">Unavailable — the sitemaps report is not queried</p></div>
+        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Indexed</p><p className="text-sm font-semibold text-mute">Unavailable — not exposed by the Search Analytics API</p></div>
       </div>
       <div className="table-wrap mt-3">
         <table className="table">
@@ -72,7 +74,15 @@ function IssueTable({ issues }: { issues: SeoIssue[] }) {
 
 export default async function SeoPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await adminPage("analytics.read");
-  const r = parseRange(await searchParams);
+  const sp = await searchParams;
+  const r = parseRange(sp);
+  const gscDays = parseGscDays(sp.gsc);
+  const gscHref = (d: GscDays) => {
+    const u = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && k !== "gsc") u.set(k, v);
+    u.set("gsc", String(d));
+    return `/admin/seo?${u}#gsc`;
+  };
   const q = rangeQuery(r);
   const integ = integrationStatus();
   const toolAudit = auditTools();
@@ -82,7 +92,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
   const aiViews = ai.reduce((a, x) => a + x.views, 0);
   return (
     <>
-      <PageHead title="SEO & search" lead="What we can verify ourselves: our sitemaps, a local on-page audit, identifiable AI referrals and content opportunities. Search-engine numbers appear only once an API is authorized — nothing here is estimated or invented." />
+      <PageHead title="SEO & search" lead="What we can verify ourselves: our sitemaps, a local on-page audit, identifiable AI referrals and content opportunities. Search-engine numbers come only from the read-only Search Console API when it is configured — nothing here is estimated or invented." />
       <RangeBar r={r} action="/admin/seo" />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -92,8 +102,12 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
         <Kpi label="Tools excluded from index" value={toolAudit.excluded.length} href="#excluded" sub="Status: unavailable" />
       </div>
 
+      <div id="gsc" className="mt-4 scroll-mt-20">
+        <Suspense fallback={<Card title="Google Search Console"><p className="text-sm text-mute" role="status">Loading Search Console data…</p></Card>}><GscPanel days={gscDays} hrefFor={gscHref} /></Suspense>
+        <p className="mt-1 text-xs text-dim">Site ownership token (GOOGLE_SITE_VERIFICATION): {integ.GOOGLE_SITE_VERIFICATION}. The token only verifies ownership; the data above comes from the separate read-only API.</p>
+      </div>
+
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <ConsolePanel name="Google Search Console" token={integ.GOOGLE_SITE_VERIFICATION === "configured"} env="GOOGLE_SITE_VERIFICATION" />
         <ConsolePanel name="Bing Webmaster Tools" token={integ.BING_SITE_VERIFICATION === "configured"} env="BING_SITE_VERIFICATION" />
       </div>
 
