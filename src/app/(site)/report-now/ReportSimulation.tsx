@@ -395,7 +395,6 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
                     label="Copy"
                     className="!border-green-400/40 !text-emerald-100 hover:!bg-green-400/10"
                   />
-                  <p className="mt-2 text-xs text-emerald-100/70">Copies the reference for sharing, not a Steam submission receipt.</p>
                 </div>
               </div>
             )}

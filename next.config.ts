@@ -9,6 +9,10 @@ const config: NextConfig = {
   // CSS is inlined into each HTML document so session-replay tools (Microsoft Clarity) record the styles with the page.
   // Linked, content-hashed stylesheets disappear on every deploy, which made older recordings replay as plain text.
   experimental: { inlineCss: true },
+  // Version skew protection: a tab opened before a deploy still asks for the old build's scripts and styles, which no
+  // longer exist afterwards, and the page then renders unstyled. With a deployment id Next.js notices the new version on
+  // the next navigation and does a full page load instead. Render sets RENDER_GIT_COMMIT at build time.
+  ...(process.env.RENDER_GIT_COMMIT ? { deploymentId: process.env.RENDER_GIT_COMMIT.slice(0, 12) } : {}),
   async headers() {
     return [
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
