@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
 import { isFestive } from "@/lib/season";
 import { HeaderAuth, MobileMenu } from "./HeaderClient";
+import { SiteSearch } from "./search/SiteSearch";
 
 export const NAV = [
   { href: "/report-now", label: "Report" },
@@ -31,6 +32,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <SiteSearch />
           <HeaderAuth />
           <MobileMenu nav={NAV} />
         </div>

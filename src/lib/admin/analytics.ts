@@ -339,12 +339,16 @@ export async function errorsByKind(w: Win): Promise<{ kind: string; n: number }[
   return db.$queryRaw<{ kind: string; n: number }[]>`SELECT "kind", count(*)::int AS n FROM "ErrorLog" WHERE ${inWin(w)} GROUP BY 1 ORDER BY 2 DESC, 1`;
 }
 
-/** Internal site searches (Event `search`, props.q / props.results). Empty until the site emits that event. */
+/**
+ * Internal site searches: Event `site_search` (universal search: props.q, props.results, props.noResults) and the
+ * older tools-directory filter Event `search` (props.q, props.results). Queries are stored lowercase, ≤ 60 chars.
+ */
 export async function topSearches(w: Win, o: Opts, onlyNoResults = false, limit = 15): Promise<{ q: string; n: number; noResults: number }[]> {
+  const none = Prisma.sql`("props"->>'results' = '0' OR "props"->>'noResults' = 'true')`;
   return db.$queryRaw<{ q: string; n: number; noResults: number }[]>`
-    SELECT lower("props"->>'q') AS q, count(*)::int AS n, (count(*) FILTER (WHERE "props"->>'results' = '0'))::int AS "noResults"
-    FROM "Event" WHERE "name" = 'search' AND "props"->>'q' IS NOT NULL AND ${evWhere(w, o)}
-    GROUP BY 1 ${onlyNoResults ? Prisma.sql`HAVING count(*) FILTER (WHERE "props"->>'results' = '0') > 0` : Prisma.empty} ORDER BY ${onlyNoResults ? Prisma.raw("3") : Prisma.raw("2")} DESC, 1 LIMIT ${limit}`;
+    SELECT lower("props"->>'q') AS q, count(*)::int AS n, (count(*) FILTER (WHERE ${none}))::int AS "noResults"
+    FROM "Event" WHERE "name" IN ('search', 'site_search') AND "props"->>'q' IS NOT NULL AND ${evWhere(w, o)}
+    GROUP BY 1 ${onlyNoResults ? Prisma.sql`HAVING count(*) FILTER (WHERE ${none}) > 0` : Prisma.empty} ORDER BY ${onlyNoResults ? Prisma.raw("3") : Prisma.raw("2")} DESC, 1 LIMIT ${limit}`;
 }
 
 // ——— SEO helpers ———
