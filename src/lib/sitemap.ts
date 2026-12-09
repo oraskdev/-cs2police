@@ -2,6 +2,7 @@ import { enabledModuleTools } from "./faceit";
 import { env } from "./env";
 import { db } from "./db";
 import { LIVE_TOOLS } from "@/tools/registry";
+import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
@@ -11,6 +12,7 @@ import { indexableEsportsPaths } from "./esports/data";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
+const DEPARTMENTS_UPDATED = "2026-12-09";
 
 /** Child sitemaps. Only canonical, indexable, 200-status URLs are ever listed. */
 export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports"] as const;
@@ -28,6 +30,8 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
     case "pages":
       return [
         ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d })),
+        // Tool department landing pages (/tools/{department}).
+        ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: DEPARTMENTS_UPDATED })),
         // Inventory leaderboards are listed only while they are indexable (enough opted-in entries, tools switched on).
         ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
       ];

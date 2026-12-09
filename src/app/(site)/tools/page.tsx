@@ -1,11 +1,11 @@
-import { LIVE_TOOLS } from "@/tools/registry";
-import { enabledModuleTools } from "@/lib/faceit";
-import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
+import Link from "next/link";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolDirectory } from "@/components/ToolDirectory";
-import { getSetting } from "@/lib/settings";
+import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
+import { DEPARTMENTS, departmentPath, toolsInDepartment } from "@/tools/departments";
+import { visibleTools } from "./visible";
 
 export const revalidate = 300;
 
@@ -16,19 +16,41 @@ export const metadata = pageMeta({
 });
 
 export default async function ToolsPage() {
-  // Admin overrides: disabled tools are hidden, featured tools sort first within their category.
-  const ov = ((await getSetting("tools.overrides").catch(() => ({}))) ?? {}) as Record<string, { disabled?: boolean; featuredOrder?: number }>;
-  const cats = Object.keys(CATEGORY_LABEL) as ToolCategory[];
-  const tools = [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => !ov[t.slug]?.disabled).sort((a, b) => (ov[a.slug]?.featuredOrder ?? 1000) - (ov[b.slug]?.featuredOrder ?? 1000)).map((t) => ({ slug: t.slug, name: t.name, blurb: t.blurb, category: t.category, keywords: t.keywords }));
+  const all = await visibleTools();
+  const tools = all.map((t) => ({ slug: t.slug, name: t.name, blurb: t.blurb, department: t.department, keywords: t.keywords }));
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Tools" }]} />
       <header className="mt-5 max-w-3xl">
         <p className="eyebrow">Tool directory</p>
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">Free CS2 tools</h1>
-        <p className="mt-4 text-lg text-[#cdd8ea]">{tools.length} working tools for Counter-Strike 2 players. No account needed, no ads pretending to be buttons. Every tool lists its formula or data source and the date it was last reviewed.</p>
+        <p className="mt-4 text-lg text-[#cdd8ea]">{tools.length} working tools for Counter-Strike 2 players, organised into eight departments. No account needed, no ads pretending to be buttons. Every tool lists its formula or data source and the date it was last reviewed.</p>
       </header>
-      <ToolDirectory tools={tools} categories={cats.map((c) => ({ id: c, label: CATEGORY_LABEL[c] }))} />
+
+      <section className="mt-8" aria-labelledby="depts-h">
+        <h2 id="depts-h" className="sr-only">Tool departments</h2>
+        <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          {DEPARTMENTS.map((d) => {
+            const n = toolsInDepartment(all, d.slug).length;
+            return (
+              <li key={d.slug}>
+                <Link href={departmentPath(d.slug)} prefetch={false} className="panel panel-hover group flex h-full min-w-0 flex-col gap-3 p-3 sm:p-4" style={deptStyle(d.slug)} data-dept-card={d.slug}>
+                  <span className="flex flex-col gap-2 xs:flex-row xs:items-center xs:gap-3">
+                    <IconTile department={d.slug} />
+                    <span className="min-w-0">
+                      <span className="display block font-semibold leading-tight text-silver group-hover:text-blue-2">{d.name}</span>
+                      <span className="mono dept-label block text-xs">{n} {n === 1 ? "tool" : "tools"}</span>
+                    </span>
+                  </span>
+                  <span className="hidden text-sm leading-snug text-mute sm:block">{d.tagline}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <ToolDirectory tools={tools} departments={DEPARTMENTS.map((d) => ({ id: d.slug, label: d.name, tagline: d.tagline }))} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }])} />
     </div>
   );

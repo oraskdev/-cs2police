@@ -9,6 +9,36 @@ export const CATEGORY_LABEL: Record<ToolCategory, string> = {
   economy: "Skins & economy",
 };
 
+/**
+ * Departments group tools by what a player is trying to improve. Every tool belongs to exactly one.
+ * Long-form landing content lives in ./departments.ts; this file only holds the lightweight, client-safe bits.
+ */
+export const DEPARTMENT_SLUGS = ["player-steam", "aim-academy", "skin-intelligence", "performance-lab", "config-studio", "map-academy", "hardware-lab", "pro-zone"] as const;
+export type DepartmentSlug = (typeof DEPARTMENT_SLUGS)[number];
+
+export const DEPARTMENT_LABEL: Record<DepartmentSlug, string> = {
+  "player-steam": "Player & Steam Tools",
+  "aim-academy": "Aim Academy",
+  "skin-intelligence": "Skin Intelligence",
+  "performance-lab": "Performance Lab",
+  "config-studio": "Config Studio",
+  "map-academy": "Map Academy",
+  "hardware-lab": "Hardware Lab",
+  "pro-zone": "Pro Zone",
+};
+
+/** Accent colour per department. All pass 4.5:1 against the navy page and panel backgrounds. */
+export const DEPARTMENT_COLOR: Record<DepartmentSlug, string> = {
+  "player-steam": "#6ba6ff",
+  "aim-academy": "#ff8a8a",
+  "skin-intelligence": "#f5c451",
+  "performance-lab": "#4ade80",
+  "config-studio": "#b794ff",
+  "map-academy": "#2dd4bf",
+  "hardware-lab": "#ffa45c",
+  "pro-zone": "#dce6f5",
+};
+
 export type ToolMeta = {
   /** Canonical path is /{slug}. Lowercase, hyphenated, unique. */
   slug: string;
@@ -21,6 +51,8 @@ export type ToolMeta = {
   /** Page H1, unique. */
   h1: string;
   category: ToolCategory;
+  /** Department (directory section + landing page at /tools/{department}). */
+  department: DepartmentSlug;
   /** One-line card blurb (≤ 90 chars). */
   blurb: string;
   /** Target keyword cluster (documentation + keyword map; not rendered as tags). */

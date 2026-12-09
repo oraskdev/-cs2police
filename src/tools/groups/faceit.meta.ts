@@ -12,6 +12,7 @@ const SOURCES = [
 const UPDATED = "2026-12-06";
 const shared = {
   category: "steam" as const,
+  department: "player-steam" as const,
   status: "unavailable" as const,
   module: "faceit" as const,
   unavailableReason: "The optional FACEIT module is switched off.",

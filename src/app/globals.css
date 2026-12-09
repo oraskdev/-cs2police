@@ -158,6 +158,16 @@ details.faq .faq-a { padding: 0 0 1.1rem; color: #cdd8ea; line-height: 1.65; }
 body { overflow-wrap: break-word; }
 .prose-cs, .prose-cs code, .faq, td, th, dd { overflow-wrap: anywhere; }
 
+/* Department-coloured icon tiles. --dept is set inline per tool/department (see components/icons/ToolIcon.tsx). */
+.icon-tile { --dept: var(--color-blue-2); display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; color: var(--dept); border-radius: 10px; border: 1px solid color-mix(in srgb, var(--dept) 38%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--dept) 20%, transparent), color-mix(in srgb, var(--dept) 6%, transparent)); }
+.icon-tile > svg { width: 58%; height: 58%; }
+.icon-tile-sm { width: 34px; height: 34px; border-radius: 8px; }
+.icon-tile-md { width: 42px; height: 42px; }
+.icon-tile-lg { width: 48px; height: 48px; border-radius: 12px; }
+@media (min-width: 768px) { .icon-tile-lg { width: 60px; height: 60px; border-radius: 14px; } }
+.panel-hover:hover .icon-tile { border-color: color-mix(in srgb, var(--dept) 70%, transparent); }
+.dept-label { color: var(--dept, var(--color-blue-2)); }
+
 /* Admin: wide tables, charts and code scroll inside their own box instead of widening the page. */
 .admin-main :where(.grid, .flex) > * { min-width: 0; }
 .admin-main :where(pre, svg) { max-width: 100%; }

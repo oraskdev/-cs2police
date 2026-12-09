@@ -12,6 +12,7 @@ export const dataTools: ToolMeta[] = [
     description: `Find a CS2 command in seconds. Search ${N} verified console commands by name or by what they do, see the default value and copy the command with one click.`,
     h1: "Find a CS2 console command",
     category: "config",
+    department: "config-studio",
     blurb: "Search verified CS2 commands by name or purpose and copy them.",
     keywords: ["cs2 command search", "find cs2 command", "cs2 command finder", "cs2 cvar search", "cs2 console command lookup"],
     summary: `Type part of a command name, or simply what you want to change, and the search returns matching CS2 console commands with a one-line explanation, the default value and a copy button. The index covers ${N} commands and settings checked against the live game build, so results are never leftover CS:GO commands that no longer work.`,
