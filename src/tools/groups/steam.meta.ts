@@ -528,7 +528,6 @@ export const steamTools: ToolMeta[] = [
   // ——— Honest "unavailable" entries: not indexed, not in sitemaps, not counted as shipped ———
   ...(
     [
-      ["cs2-skin-price-comparison", "CS2 Skin Price Comparison", "Compare skin prices across marketplaces.", "Needs licensed marketplace price data. We do not scrape restricted services."],
       ["cs2-tournament-calendar", "CS2 Tournament Calendar", "Upcoming professional CS2 events.", "Needs a licensed esports schedule feed. None is connected yet."],
     ] as const
   ).map(([slug, name, blurb, reason]): ToolMeta => ({

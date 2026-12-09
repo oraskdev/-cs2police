@@ -3,7 +3,7 @@ import type { Guide } from "../types";
 export const guide: Guide = {
   slug: "how-to-report-a-cheater-in-cs2",
   title: "How to Report a Cheater in CS2: Steam & In-Game Reporting",
-  description: "CS2 cheater reporting guide: report aim hacking, wall hacking and griefing through the official in-game scoreboard or Steam profile, and understand what happens next.",
+  description: "CS2 cheater reporting guide: report aim hacking, wall hacking and griefing via the official in-game scoreboard or Steam profile. Learn what happens next.",
   category: "reporting",
   summary: "The most useful report is the one you file in-game from the scoreboard while the match is still running, because it is tied to that match. You can add a written report from the player's Steam profile afterwards. Valve does not tell you the outcome, and Steam Support states that nobody is VAC banned on reports alone.",
   body: [

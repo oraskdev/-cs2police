@@ -21,7 +21,7 @@ class SearchConsoleError extends Error {}
 function b64(v: unknown): string { return Buffer.from(JSON.stringify(v)).toString("base64url"); }
 async function credentials(): Promise<Credentials> {
   let raw: string;
-  try { raw = await readFile(SECRET_PATH, "utf8"); } catch { throw new SearchConsoleError("Search Console secret file is missing. Add google-search-console.json to Render Secret Files."); }
+  try { raw = await readFile(/* turbopackIgnore: true */ SECRET_PATH, "utf8"); } catch { throw new SearchConsoleError("Search Console secret file is missing. Add google-search-console.json to Render Secret Files."); }
   let c: Partial<Credentials>;
   try { c = JSON.parse(raw); } catch { throw new SearchConsoleError("Search Console secret file is not valid JSON."); }
   if (!c || c.type !== "service_account" || typeof c.client_email !== "string" || !c.client_email.endsWith(".iam.gserviceaccount.com") || typeof c.private_key !== "string" || !c.private_key.includes("PRIVATE KEY")) throw new SearchConsoleError("Search Console secret file must contain Google service-account credentials.");
