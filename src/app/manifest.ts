@@ -21,6 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: "Report a player", url: "/report-now" },
       { name: "VAC ban checker", url: "/vac-ban-checker" },
       { name: "All tools", url: "/tools" },
+      { name: "Config vault", url: "/vault" },
+      { name: "Match review", url: "/match-review" },
     ],
   };
 }
