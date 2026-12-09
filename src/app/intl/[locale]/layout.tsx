@@ -12,7 +12,8 @@ import { messagesFor } from "@/i18n/messages";
  * and redirects anyone who requests /intl/… directly. <html lang/dir> is set by the root layout from the URL.
  */
 export const revalidate = 300;
-export const dynamicParams = false;
+// Unknown locales 404 in the layout below; each page 404s untranslated paths.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return PREFIXED_LOCALES.map((locale) => ({ locale }));

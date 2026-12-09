@@ -17,12 +17,16 @@ import { LOCALIZED_GUIDES, localizedPath } from "@/i18n/pages";
 import { pageLocale, requirePage } from "@/i18n/route";
 import { inLanguage, localizedMeta } from "@/lib/i18n-seo";
 
-export const dynamicParams = false;
+// Rendered on demand (and cached): Next.js does not prerender these two-level params reliably. requirePage() 404s any
+// page that is not translated, so nothing beyond the translated set is reachable.
+export const dynamicParams = true;
 export const revalidate = 300;
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  const locale = PREFIXED_LOCALES.find((l) => l === params.locale);
-  return locale ? LOCALIZED_GUIDES.filter((slug) => hasPage(locale, `/guides/${slug}`)).map((slug) => ({ slug })) : [];
+// Bottom-up as well as per-locale: two levels below [locale], Next.js may call this without the parent's params.
+export function generateStaticParams({ params }: { params?: { locale?: string } }) {
+  const forLocale = (locale: (typeof PREFIXED_LOCALES)[number]) => LOCALIZED_GUIDES.filter((slug) => hasPage(locale, `/guides/${slug}`)).map((slug) => ({ locale, slug }));
+  const one = PREFIXED_LOCALES.find((l) => l === params?.locale);
+  return one ? forLocale(one).map(({ slug }) => ({ slug })) : PREFIXED_LOCALES.flatMap(forLocale);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
