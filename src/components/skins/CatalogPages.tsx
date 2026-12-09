@@ -168,7 +168,7 @@ export async function Detail({ d }: { d: DetailData }) {
             <p className="mb-2 text-sm text-mute">{d.chart.name}: one point per day (Skinport suggested price, or the lowest listing when there is none).</p>
             <ValueChart label={`${d.chart.name} daily price (USD)`} points={d.chart.points.map((p) => ({ t: p.day, v: p.cents }))} />
           </div>
-        ) : <p className="mt-2 text-mute">We record one price per day. A chart appears here once at least {MIN_CHART_DAYS} days have been recorded for this item.</p>}
+        ) : <p className="mt-2 text-mute">We record one price per day for items above a minimum price and for any item someone follows (add it to your wishlist to start its history). A chart appears here once at least {MIN_CHART_DAYS} days have been recorded.</p>}
       </section>
 
       <section className="mt-8 flex flex-wrap gap-2">

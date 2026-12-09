@@ -20,7 +20,7 @@ import type { User } from "@prisma/client";
 import { db } from "@/lib/db";
 import { breakerReport } from "@/lib/usage";
 import { refreshPrices } from "@/lib/prices";
-import { snapshotPrices, priceHistory, pricesOnDay, utcDay, addDays, SNAPSHOT_RETENTION_DAYS } from "@/lib/skins/history";
+import { snapshotPrices, priceHistory, pricesOnDay, utcDay, addDays, archivedHistory, unpackArchive, SNAPSHOT_RETENTION_DAYS, DAILY_WINDOW_DAYS } from "@/lib/skins/history";
 import { evaluateAlerts, unsubscribeToken, MAX_FIRES_PER_USER_RUN } from "@/lib/skins/alerts";
 import { ALERTS_MAX, addAlert, addHolding, addListItem, portfolioView } from "@/lib/skins/portfolio";
 import { importCatalog, indexableCatalog, resetCatalogCache } from "@/lib/skins/catalog";
@@ -64,6 +64,7 @@ async function cleanup() {
   await db.inventoryLeaderboardEntry.deleteMany({ where: { steamId: { startsWith: PREFIX } } });
   await db.inventoryCrawlQueue.deleteMany({ where: { steamId: { startsWith: PREFIX } } });
   await db.priceSnapshot.deleteMany({ where: { marketHashName: { in: [...PRICE_NAMES, "Synthetic Old Item"] } } });
+  await db.priceDayArchive.deleteMany({});
   await db.itemPrice.deleteMany({ where: { marketHashName: { in: PRICE_NAMES } } });
   await db.setting.deleteMany({ where: { key: { in: ["prices.skinport.last", "prices.snapshot.last", "catalog.version"] } } });
   await db.skinCatalogItem.deleteMany({ where: { datasetVersion: "test-catalog" } });
@@ -96,8 +97,20 @@ describe("daily price snapshots", () => {
     const r1 = await snapshotPrices();
     expect(r1).toMatchObject({ day: today });
     const rows = await db.priceSnapshot.findMany({ where: { marketHashName: { in: PRICE_NAMES } } });
-    // 4 of the 5 fixture rows have a price; the unlisted one is never recorded.
-    expect(rows.map((r) => r.marketHashName).sort()).toEqual(["2025 Service Medal", "AK-47 | Redline (Field-Tested)", "AWP | Asiimov (Battle-Scarred)", "Kilowatt Case"]);
+    // Per-item rows: priced items worth at least $5 (default). The $0.57 case is followed by nobody yet, so it is only
+    // in the archive; the unlisted (unpriced) item is recorded nowhere.
+    expect(rows.map((r) => r.marketHashName).sort()).toEqual(["2025 Service Medal", "AK-47 | Redline (Field-Tested)", "AWP | Asiimov (Battle-Scarred)"]);
+    const archive = await db.priceDayArchive.findUniqueOrThrow({ where: { day_source: { day: new Date(`${today}T00:00:00Z`), source: "skinport" } } });
+    const packed = unpackArchive(archive.data).filter((r) => PRICE_NAMES.includes(r[0]));
+    expect(packed.map((r) => r[0]).sort()).toEqual(["2025 Service Medal", "AK-47 | Redline (Field-Tested)", "AWP | Asiimov (Battle-Scarred)", "Kilowatt Case"]);
+    expect(packed.find((r) => r[0] === CASE)).toEqual([CASE, 52, 57, 58, 9000]);
+    expect((await archivedHistory(CASE, 5)).map((p) => p.row[2])).toEqual([57]);
+    // Once a user follows the cheap case it gets per-item rows too.
+    const follow = await db.skinListItem.create({ data: { userId: A.id, kind: "wish", marketHashName: CASE } });
+    await db.priceSnapshot.deleteMany({ where: { marketHashName: { in: PRICE_NAMES } } });
+    await snapshotPrices();
+    expect(await db.priceSnapshot.count({ where: { marketHashName: CASE } })).toBe(1);
+    await db.skinListItem.delete({ where: { id: follow.id } });
     const ak = rows.find((r) => r.marketHashName === AK)!;
     expect(ak).toMatchObject({ suggestedUsdCents: 1234, minUsdCents: 1190, medianUsdCents: 1350, quantity: 420, currency: "USD", source: "skinport" });
     // Second run the same day: nothing new, nothing overwritten.
@@ -129,6 +142,13 @@ describe("daily price snapshots", () => {
       { marketHashName: AK, day: new Date(`${addDays(today, -8)}T00:00:00Z`), suggestedUsdCents: null, minUsdCents: 800 },
       { marketHashName: "Synthetic Old Item", day: new Date(`${addDays(today, -SNAPSHOT_RETENTION_DAYS - 1)}T00:00:00Z`), suggestedUsdCents: 1 },
     ] });
+    // Past the daily window only Mondays are kept: find one Monday and the Tuesday after it.
+    let mon = addDays(today, -DAILY_WINDOW_DAYS - 10);
+    while (new Date(`${mon}T00:00:00Z`).getUTCDay() !== 1) mon = addDays(mon, -1);
+    await db.priceSnapshot.createMany({ data: [
+      { marketHashName: "Synthetic Old Item", day: new Date(`${mon}T00:00:00Z`), suggestedUsdCents: 2 },
+      { marketHashName: "Synthetic Old Item", day: new Date(`${addDays(mon, 1)}T00:00:00Z`), suggestedUsdCents: 3 },
+    ] });
     const h = await priceHistory(AK);
     expect(h.map((p) => p.cents)).toEqual([800, 1000, 1234]);
     expect((await pricesOnDay([AK], addDays(today, -1))).get(AK)).toBe(1000);
@@ -136,7 +156,8 @@ describe("daily price snapshots", () => {
     expect((await pricesOnDay([AK], addDays(today, -7))).get(AK)).toBe(800);
     expect((await pricesOnDay([AK], addDays(today, -30))).get(AK)).toBeUndefined();
     await snapshotPrices();
-    expect(await db.priceSnapshot.count({ where: { marketHashName: "Synthetic Old Item" } })).toBe(0);
+    const left = await db.priceSnapshot.findMany({ where: { marketHashName: "Synthetic Old Item" } });
+    expect(left.map((r) => r.suggestedUsdCents)).toEqual([2]);
   });
 });
 

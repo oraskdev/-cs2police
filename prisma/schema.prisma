@@ -1437,7 +1437,7 @@ model DemoAnalysis {
 // ——— Skin Intelligence: price history, value history, catalog, watchlists, portfolio, alerts ———
 
 /// One compact price point per item per UTC day (Skinport, USD cents). Written once a day from the cached ItemPrice
-/// rows; the first successful write of a day wins (idempotent). Kept ~400 days.
+/// rows for tracked items only (see src/lib/skins/history.ts); daily for 90 days, then weekly up to ~400 days.
 model PriceSnapshot {
   marketHashName    String
   day               DateTime @db.Date
@@ -1451,6 +1451,19 @@ model PriceSnapshot {
 
   @@id([marketHashName, day, source])
   @@index([day])
+}
+
+/// The whole day's price list for every priced item, gzipped JSON ([name, min, suggested, median, quantity] rows).
+/// Keeps complete history cheaply (a few hundred KB a day) while per-item PriceSnapshot rows are limited to
+/// tracked items and thinned to weekly after the daily window.
+model PriceDayArchive {
+  day       DateTime @db.Date
+  source    String   @default("skinport")
+  itemCount Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@id([day, source])
 }
 
 /// Dated history of successful inventory valuations (automatic lookups and owner imports). Kept ~400 days.

@@ -49,6 +49,7 @@ export const SETTING_DEFAULTS = {
   "limit.watchlist_poll_minutes": 360,
   // Inventory leaderboard and discovery crawl (hard limits; the crawl must never hammer Steam)
   "inventory.min_value_cents": 5000,
+  "prices.history_min_cents": 500,
   "inventory.crawl_max_depth": 3,
   "inventory.crawl_per_run": 40,
   "inventory.crawl_delay_ms": 3000,
