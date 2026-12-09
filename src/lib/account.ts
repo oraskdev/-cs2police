@@ -194,6 +194,7 @@ export async function exportUserData(userId: string) {
     db.coachMessage.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
     db.userFavorite.findMany({ where: { userId }, orderBy: [{ kind: "asc" }, { position: "asc" }] }),
   ]);
+  const demoAnalyses = await db.demoAnalysis.findMany({ where: { userId }, orderBy: { createdAt: "asc" } });
   const [trainingResults, achievements, trainingProfile] = await Promise.all([
     db.trainingResult.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
     db.achievement.findMany({ where: { userId }, orderBy: { unlockedAt: "asc" } }),
@@ -254,6 +255,8 @@ export async function exportUserData(userId: string) {
     inventoryLeaderboardExclusion: inventoryExclusion ? { reason: inventoryExclusion.reason, source: inventoryExclusion.source, createdAt: iso(inventoryExclusion.createdAt) } : null,
     matchReviews: matches.map((m) => ({ playedAt: iso(m.playedAt), map: m.map, mode: m.mode, result: m.result, roundsWon: m.roundsWon, roundsLost: m.roundsLost, kills: m.kills, deaths: m.deaths, assists: m.assists, damage: m.damage, kastRounds: m.kastRounds, headshots: m.headshots, mistakes: m.mistakes, notes: m.notes, source: m.source, createdAt: iso(m.createdAt) })),
     coachHistory: coach.map((c) => ({ question: c.question, answer: c.answer, createdAt: iso(c.createdAt) })),
+    // Derived statistics only: the demo files themselves are never stored.
+    demoAnalyses: demoAnalyses.map((d) => ({ fileName: d.fileName, sizeBytes: d.sizeBytes, status: d.status, error: d.error, map: d.map, rounds: d.rounds, scoreOwn: d.scoreOwn, scoreOpp: d.scoreOpp, ownFound: d.ownFound, result: d.result, createdAt: iso(d.createdAt), finishedAt: iso(d.finishedAt) })),
     training: {
       results: trainingResults.map((r) => ({ kind: r.kind, score: r.score, durationMs: r.durationMs, detail: r.detail, createdAt: iso(r.createdAt), hiddenFromLeaderboardAt: iso(r.hiddenAt) })),
       achievements: achievements.map((a) => ({ key: a.key, unlockedAt: iso(a.unlockedAt) })),
@@ -324,6 +327,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId } });
     await tx.matchRecord.deleteMany({ where: { userId } });
     await tx.coachMessage.deleteMany({ where: { userId } });
+    await tx.demoAnalysis.deleteMany({ where: { userId } }); // temp files of queued demos are removed by demo.cleanup
     await tx.userFavorite.deleteMany({ where: { userId } });
     await tx.dashboardLayout.deleteMany({ where: { userId } });
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.

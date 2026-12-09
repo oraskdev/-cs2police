@@ -78,6 +78,7 @@ model User {
   toolRatings            ToolRating[]
   surveys                SurveyResponse[]
   dashboardLayouts       DashboardLayout[]
+  demoAnalyses           DemoAnalysis[]
   notificationSetting    NotificationSetting?
   notificationTopics     NotificationTopicPref[]
   pushSubscriptions      PushSubscription[]
@@ -1387,4 +1388,43 @@ model EsportsFollow {
 
   @@unique([userId, kind, refId])
   @@index([kind, refId])
+}
+
+// ——— Demo analysis (server-side CS2 demo parser) ———
+
+/// A user's own uploaded CS2 demo and the statistics derived from it. The demo file lives only in the server's temp
+/// directory until it has been parsed and is deleted straight after; only derived results are stored. Private.
+model DemoAnalysis {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// queued | parsing | done | failed
+  status         String    @default("queued")
+  progress       Int       @default(0)
+  /// Readable failure reason shown to the user.
+  error          String?
+  fileName       String
+  sizeBytes      Int
+  /// none | gzip | bzip2
+  compression    String    @default("none")
+  /// Temp file on the server while queued or parsing; null once it has been deleted.
+  tmpPath        String?
+  /// File date reported by the user's browser (not from the demo, which has no date).
+  fileModifiedAt DateTime?
+  map            String?
+  rounds         Int?
+  scoreOwn       Int?
+  scoreOpp       Int?
+  ownFound       Boolean   @default(false)
+  /// Derived results (src/lib/demo/analyze.ts DemoResult). Never the raw demo.
+  result         Json?
+  parseMs        Int?
+  /// After Match Review record created from this analysis, if any.
+  matchRecordId  String?
+  createdAt      DateTime  @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
 }

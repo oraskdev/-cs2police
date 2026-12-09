@@ -31,6 +31,12 @@ export const SETTING_DEFAULTS = {
   "coach.model_simple": "claude-haiku-5-5",
   "coach.model_complex": "claude-sonnet-5-5",
   "coach.model_fallback": "gpt-4o-mini",
+  // Demo analysis (server-side CS2 demo parser). Uploads are the user's own demos; only derived stats are stored.
+  "flag.demo_analysis": true,
+  "demo.max_upload_mb": 300,
+  "demo.daily_cap": 5,
+  "demo.parse_timeout_sec": 120,
+  "demo.max_memory_mb": 600,
   // Commerce
   "price.enhanced_report_cents": 299,
   "payments.currencies": ["btc", "eth", "ltc", "usdtbsc", "usdcbsc", "usdtmatic", "trx", "sol", "xrp", "ton", "doge"],

@@ -22,6 +22,7 @@
     "extension:zip": "cd extension && zip -q -r ../cs2police-extension.zip . -x \"*.md\""
   },
   "dependencies": {
+    "@laihoe/demoparser2": "0.42.3",
     "@node-rs/argon2": "^2.2.2",
     "@prisma/client": "^6.19.3",
     "marked": "^16.4.2",

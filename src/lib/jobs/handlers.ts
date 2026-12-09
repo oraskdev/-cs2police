@@ -16,6 +16,7 @@ import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
+import { cleanupDemos, processDemo } from "../demo/service";
 import { runBriefingJob, runMatchReminderJob, runTrainingReminderJob } from "../notify/jobs";
 import { pruneDispatches } from "../notify/dispatch";
 
@@ -235,6 +236,10 @@ export const handlers: Record<string, Handler> = {
   "esports.matches": async () => syncMatches(),
   "esports.tournaments": async () => syncTournaments(),
   "esports.teams": async () => syncTeams(),
+
+  /** Parse one uploaded demo in an isolated child process (time and memory limited); see src/lib/demo/service.ts. */
+  "demo.parse": async (payload) => (typeof payload?.id === "string" ? processDemo(payload.id) : { skipped: "no id" }),
+  "demo.cleanup": async () => cleanupDemos(),
 
   /** Rate-limited discovery of public inventories from seed accounts and public friend lists. */
   "inventory.discover": async () => {
