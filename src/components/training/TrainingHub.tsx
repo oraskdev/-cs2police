@@ -113,7 +113,7 @@ export default function TrainingHub() {
         </div>
         {error && <p className="mt-2 text-sm text-danger" role="alert">{error}</p>}
         <p className="mt-1 text-sm text-mute">
-          {signed ? "Signed in: results are saved to your account after a plausibility check, and also kept in this browser." : <>Not signed in: results stay in this browser only. <Link href="/signin?next=/training" className="text-blue-2 underline underline-offset-2">Sign in with Steam</Link> to keep them across devices and unlock account achievements.</>}
+          {signed ? <>Signed in: results are saved to your account after a plausibility check, and also kept in this browser. <Link href="/dashboard?tab=notifications" className="text-blue-2 underline underline-offset-2">Daily training reminder</Link> (optional).</> : <>Not signed in: results stay in this browser only. <Link href="/signin?next=/training" className="text-blue-2 underline underline-offset-2">Sign in with Steam</Link> to keep them across devices and unlock account achievements.</>}
         </p>
         <div className="mt-4">
           <TrainingOverview records={data.records} today={today} weeklyGoal={data.profile.weeklyGoal} achievements={data.achievements} scope={signed ? "account" : "browser"} />

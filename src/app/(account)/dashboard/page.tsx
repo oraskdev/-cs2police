@@ -22,6 +22,10 @@ import { favoritesCatalog } from "@/lib/favorites";
 import { TrainingOverview } from "@/components/training/TrainingOverview";
 import { getSummary } from "@/lib/training/server";
 import { utcDay } from "@/lib/training/stats";
+import { readNotificationPrefs } from "@/lib/notify/prefs";
+import { listFollows } from "@/lib/esports/follows";
+import { NotificationPrefs } from "@/components/notify/NotificationPrefs";
+import { FollowButton } from "@/components/esports/FollowButton";
 
 export const metadata = { title: "Your dashboard" };
 
@@ -197,9 +201,21 @@ async function CasesTab({ userId }: { userId: string }) {
 }
 
 async function NotificationsTab({ userId }: { userId: string }) {
-  const items = await listNotifications(userId, 100);
+  const [items, prefs, follows] = await Promise.all([listNotifications(userId, 100), readNotificationPrefs(userId), listFollows(userId)]);
   const unread = items.filter((n) => !n.read).length;
   return (
+    <>
+    <Section id="ns-h" title="Notification settings" lead="Choose what we tell you about and where: in-app, email or browser push. Everything is off until you switch it on.">
+      <NotificationPrefs initial={prefs} />
+    </Section>
+    <Section id="fl-h" title="Teams and tournaments you follow" lead="Used for match reminders, the “My teams” filter on the esports schedule and your daily briefing.">
+      {follows.teams.length + follows.tournaments.length === 0 ? <Empty>You do not follow any team or tournament yet. Use the star on the <Link className="text-blue-2 underline" href="/esports">esports pages</Link>.</Empty> : (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {follows.teams.map((t) => <li key={`t${t.id}`} className="flex items-center justify-between gap-2 rounded-xl border border-line p-3"><Link className="min-w-0 truncate text-silver underline-offset-4 hover:underline" href={`/esports/teams/${t.slug}`}>{t.name}</Link><FollowButton kind="team" id={t.id} name={t.name} initial compact /></li>)}
+          {follows.tournaments.map((t) => <li key={`r${t.id}`} className="flex items-center justify-between gap-2 rounded-xl border border-line p-3"><Link className="min-w-0 truncate text-silver underline-offset-4 hover:underline" href={`/esports/tournaments/${t.slug}`}>{t.leagueName ? `${t.leagueName} · ` : ""}{t.name}</Link><FollowButton kind="tournament" id={t.id} name={t.name} initial compact /></li>)}
+        </ul>
+      )}
+    </Section>
     <Section id="nt-h" title="Notifications" lead="Messages from CS2Police about your account, orders and watched accounts." action={unread > 0 ? <ApiButton url="/api/account/notifications" payload={{ all: true }} label="Mark all as read" /> : undefined}>
       {items.length === 0 ? <Empty>No notifications yet.</Empty> : (
         <ul className="grid gap-2">
@@ -216,6 +232,7 @@ async function NotificationsTab({ userId }: { userId: string }) {
         </ul>
       )}
     </Section>
+    </>
   );
 }
 
@@ -297,7 +314,7 @@ async function SettingsTab({ user, emailParam }: { user: U; emailParam?: string 
     <>
       {emailParam === "verified" && <Notice tone="ok" title="Email address verified">Your email address is now verified on your account.</Notice>}
       {emailParam === "invalid" && <Notice tone="danger" title="That verification link did not work">The link is invalid, already used or older than 24 hours. Request a new one below.</Notice>}
-      <Section id="np-h" title="Notification preferences" lead="Everything is off until you switch it on. We do not send marketing email.">
+      <Section id="np-h" title="Notification preferences" lead={<>Everything is off until you switch it on. We do not send marketing email. Daily briefing, training and match reminders and browser push are set in <Link className="text-blue-2 underline" href="/dashboard?tab=notifications">Notifications</Link>.</>}>
         <PrefsForm initial={readPrefs(user.notifyPrefs)} emailVerified={!!user.emailVerifiedAt} />
       </Section>
       <Section id="em-h" title="Email address (optional)" lead="You never need an email address to use CS2Police. Add one only if you want notifications by email or replies to support requests.">

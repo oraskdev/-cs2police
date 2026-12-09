@@ -46,6 +46,10 @@ export const env = {
   get pandaScoreToken() { return opt("PANDASCORE_API_TOKEN"); },
   get resendApiKey() { return opt("RESEND_API_KEY"); },
   get emailFrom() { return opt("EMAIL_FROM") ?? "CS2Police <notices@cs2police.com>"; },
+  /** Web Push (VAPID). The public key is not secret (browsers need it); the private key is. All three must be set. */
+  get vapidPublicKey() { const v = opt("VAPID_PUBLIC_KEY"); return v && /^[A-Za-z0-9_-]{80,100}$/.test(v) ? v : undefined; },
+  get vapidPrivateKey() { const v = opt("VAPID_PRIVATE_KEY"); return v && /^[A-Za-z0-9_-]{40,50}$/.test(v) ? v : undefined; },
+  get vapidSubject() { const v = opt("VAPID_SUBJECT"); return v && /^(mailto:\S+@\S+|https:\/\/\S+)$/.test(v) ? v : undefined; },
   /** Optional dedicated-IP relay for Steam's public inventory endpoint, e.g. https://relay.example.com/inventory */
   get inventoryRelayUrl() { const v = opt("INVENTORY_RELAY_URL"); return v && /^https:\/\/[a-z0-9.-]+\/inventory$/.test(v) ? v : undefined; },
   get inventoryRelayKey() { return opt("INVENTORY_RELAY_KEY"); },
@@ -99,6 +103,9 @@ export function integrationStatus() {
     ANTHROPIC_API_KEY: s(env.anthropicApiKey),
     OPENAI_API_KEY: s(env.openaiApiKey),
     RESEND_API_KEY: s(env.resendApiKey),
+    VAPID_PUBLIC_KEY: s(env.vapidPublicKey),
+    VAPID_PRIVATE_KEY: s(env.vapidPrivateKey),
+    VAPID_SUBJECT: s(env.vapidSubject),
     FACEIT_API_KEY: s(env.faceitApiKey),
     LEETIFY_API_KEY: s(env.leetifyApiKey),
     DISCORD_BOT_TOKEN: s(env.discordBotToken),

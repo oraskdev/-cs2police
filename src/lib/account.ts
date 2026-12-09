@@ -201,6 +201,13 @@ export async function exportUserData(userId: string) {
   ]);
   const feedback = await exportFeedback(userId);
   const [configLibrary, shareCards] = await Promise.all([exportLibrary(userId), exportShares(userId)]);
+  const [notifySetting, notifyTopics, pushSubs, dispatches, follows] = await Promise.all([
+    db.notificationSetting.findUnique({ where: { userId } }),
+    db.notificationTopicPref.findMany({ where: { userId }, orderBy: { topic: "asc" } }),
+    db.pushSubscription.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.notificationDispatch.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.esportsFollow.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+  ]);
 
   return {
     export: {
@@ -257,6 +264,14 @@ export async function exportUserData(userId: string) {
     configLibrary,
     // Share links are listed without their tokens (a token is a bearer link).
     shareCards,
+    notificationSettings: {
+      settings: notifySetting ? { timezone: notifySetting.timezone, inApp: notifySetting.inAppEnabled, email: notifySetting.emailEnabled, push: notifySetting.pushEnabled, briefingHour: notifySetting.briefingHour, briefingSubjects: notifySetting.briefingSubjects, trainingTime: notifySetting.trainingTime, matchLeadMinutes: notifySetting.matchLeadMinutes, updatedAt: iso(notifySetting.updatedAt) } : null,
+      topics: notifyTopics.map((t) => ({ topic: t.topic, inApp: t.inApp, email: t.email, push: t.push, updatedAt: iso(t.updatedAt) })),
+      // The push endpoint and its encryption keys address your device; they are not exported.
+      pushDevices: pushSubs.map((p) => ({ browser: browserFromUa(p.userAgent), createdAt: iso(p.createdAt), lastSuccessAt: iso(p.lastSuccessAt) })),
+      scheduledSends: dispatches.map((d) => ({ topic: d.topic, key: d.key.replace(`:${userId}`, ""), status: d.status, createdAt: iso(d.createdAt) })),
+    },
+    esportsFollows: follows.map((f) => ({ kind: f.kind, pandascoreId: f.refId, createdAt: iso(f.createdAt) })),
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -331,6 +346,12 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.trainingResult.deleteMany({ where: { userId } });
     await tx.achievement.deleteMany({ where: { userId } });
     await tx.trainingProfile.deleteMany({ where: { userId } });
+    // Notification settings, push subscriptions, the send ledger and esports follows go with the account.
+    await tx.notificationSetting.deleteMany({ where: { userId } });
+    await tx.notificationTopicPref.deleteMany({ where: { userId } });
+    await tx.pushSubscription.deleteMany({ where: { userId } });
+    await tx.notificationDispatch.deleteMany({ where: { userId } });
+    await tx.esportsFollow.deleteMany({ where: { userId } });
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId }, data: { email: null } });

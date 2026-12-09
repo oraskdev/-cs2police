@@ -5,7 +5,8 @@ import { flag, getSetting } from "../settings";
 import { fetchBans, fetchCs2News, fetchCs2PlayerCount } from "../steam/api";
 import { banFingerprint, diffBans } from "../watchlist";
 import { aiAvailable, aiComplete } from "../ai";
-import { sendEmail } from "../email";
+import { sendEmail, sendNotificationEmail } from "../email";
+import { PREFERENCES_PATH, oneClickUrl, scopeLabel, unsubscribeUrl } from "../notify/unsubscribe";
 import { providerFetch, logError } from "../usage";
 import { enqueue, type Handler } from "./queue";
 import { purgeGiveawayContactData } from "../giveaway";
@@ -15,6 +16,8 @@ import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
+import { runBriefingJob, runMatchReminderJob, runTrainingReminderJob } from "../notify/jobs";
+import { pruneDispatches } from "../notify/dispatch";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -75,7 +78,8 @@ export const handlers: Record<string, Handler> = {
         await db.notification.update({ where: { id: n.id }, data: { status: "SENT", channel: "inapp", sentAt: new Date(), error: "No verified email / opted out: shown in dashboard only" } });
         skipped++; continue;
       }
-      const r = await sendEmail(n.user.email, n.subject, n.body);
+      // Every notification email carries a one-click unsubscribe (here: all email) and a preferences link.
+      const r = await sendNotificationEmail(n.user.email, n.subject, n.body, { unsubscribeUrl: unsubscribeUrl(n.userId, "email"), oneClickUrl: oneClickUrl(n.userId, "email"), preferencesUrl: `${env.origin}${PREFERENCES_PATH}`, label: scopeLabel("email") });
       if (r.status === "SENT") { sent++; await db.notification.update({ where: { id: n.id }, data: { status: "SENT", sentAt: new Date() } }); }
       else if (r.status === "SKIPPED") { skipped++; await db.notification.update({ where: { id: n.id }, data: { status: "SENT", channel: "inapp", sentAt: new Date(), error: r.detail } }); }
       else { failed++; await db.notification.update({ where: { id: n.id }, data: { status: "FAILED", error: r.detail } }); }
@@ -238,4 +242,10 @@ export const handlers: Record<string, Handler> = {
     if (!(await flag("flag.inventory_discovery"))) return { skipped: "discovery paused" };
     return discoverInventories();
   },
+
+  // ——— Notifications & retention ———
+  "notify.briefing": async () => runBriefingJob(),
+  "notify.training_reminders": async () => runTrainingReminderJob(),
+  "notify.match_reminders": async () => runMatchReminderJob(),
+  "notify.prune": async () => ({ removed: await pruneDispatches(30) }),
 };

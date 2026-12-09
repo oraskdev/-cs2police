@@ -2,12 +2,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Cookieless, privacy-respecting pageview beacon + service-worker registration (PWA install). */
+/** Cookieless, privacy-respecting pageview beacon. (Service-worker registration lives in components/pwa/ServiceWorker.) */
 export function Beacon() {
   const path = usePathname();
-  useEffect(() => {
-    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
-  }, []);
   useEffect(() => {
     if (!path || navigator.webdriver || path.startsWith("/embed/")) return;
     const q = new URLSearchParams(location.search);

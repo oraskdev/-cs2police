@@ -31,7 +31,7 @@ export default async function EsportsHub() {
         <p className="eyebrow">Professional CS2</p>
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">CS2 esports schedule and results</h1>
         <p className="mt-4 text-lg text-[#cdd8ea]">Professional Counter-Strike 2 matches in one place: live now, the next three weeks and the last seven days of results. Times are shown in your own time zone. Official broadcast links appear only where the data provider marks a stream as official.</p>
-        <p className="mt-3 flex flex-wrap gap-3 text-sm"><Link href="/esports/tournaments" className="text-blue-2 underline underline-offset-4">Tournament calendar</Link></p>
+        <p className="mt-3 flex flex-wrap gap-3 text-sm"><Link href="/esports/tournaments" className="text-blue-2 underline underline-offset-4">Tournament calendar</Link><Link href="/dashboard?tab=notifications" className="text-blue-2 underline underline-offset-4">Match reminders for teams you follow</Link></p>
       </header>
 
       {!d || !d.hasAnyData ? (
@@ -40,15 +40,15 @@ export default async function EsportsHub() {
         <>
           <section className="mt-8" aria-labelledby="live-h">
             <h2 id="live-h" className="text-2xl font-bold">Live now</h2>
-            <div className="panel mt-3 px-4 py-1"><MatchList matches={d.live} empty="No professional match is marked live right now." /></div>
+            <div className="panel mt-3 px-4 py-1"><MatchList matches={d.live} myTeams empty="No professional match is marked live right now." /></div>
           </section>
           <section className="mt-8" aria-labelledby="up-h">
             <h2 id="up-h" className="text-2xl font-bold">Upcoming matches</h2>
-            <div className="panel mt-3 px-4 py-3"><MatchList matches={d.upcoming} filters empty="No upcoming matches are scheduled in the next three weeks yet." /></div>
+            <div className="panel mt-3 px-4 py-3"><MatchList matches={d.upcoming} filters myTeams empty="No upcoming matches are scheduled in the next three weeks yet." /></div>
           </section>
           <section className="mt-8" aria-labelledby="res-h">
             <h2 id="res-h" className="text-2xl font-bold">Recent results</h2>
-            <div className="panel mt-3 px-4 py-3"><MatchList matches={d.recent} filters empty="No results from the last seven days are stored yet." /></div>
+            <div className="panel mt-3 px-4 py-3"><MatchList matches={d.recent} filters myTeams empty="No results from the last seven days are stored yet." /></div>
           </section>
         </>
       )}

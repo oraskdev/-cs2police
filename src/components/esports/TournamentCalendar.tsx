@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import type { TournamentCard } from "@/lib/esports/data";
 import { tournamentTitle } from "@/lib/esports/format";
 import { LocalTime } from "./LocalTime";
+import { FollowButton } from "./FollowButton";
 
 const TIER_LABEL: Record<string, string> = { s: "S-tier", a: "A-tier", b: "B-tier", c: "C-tier", d: "D-tier", unranked: "Unranked" };
 const EVENT_TYPE: Record<string, string> = { online: "Online", offline: "LAN", "online/offline": "Online and LAN" };
@@ -14,7 +15,10 @@ function Card({ t }: { t: TournamentCard }) {
   const title = tournamentTitle(t);
   return (
     <li className="border-b border-line py-3 last:border-0" data-tournament-id={t.id}>
-      <Link href={`/esports/tournaments/${t.slug}`} prefetch={false} className="font-semibold text-silver underline-offset-4 hover:text-blue-2 hover:underline">{title || t.name}</Link>
+      <div className="flex items-start justify-between gap-3">
+        <Link href={`/esports/tournaments/${t.slug}`} prefetch={false} className="min-w-0 font-semibold text-silver underline-offset-4 hover:text-blue-2 hover:underline">{title || t.name}</Link>
+        <FollowButton kind="tournament" id={t.id} name={title || t.name} compact />
+      </div>
       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
         <span><LocalTime iso={t.beginAt} mode="date" />{t.endAt && <> – <LocalTime iso={t.endAt} mode="date" /></>}</span>
         {t.tier && <span className="badge">{TIER_LABEL[t.tier] ?? t.tier}</span>}

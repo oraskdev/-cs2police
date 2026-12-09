@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FollowButton } from "@/components/esports/FollowButton";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { cache } from "react";
@@ -48,9 +49,12 @@ export default async function TournamentPage({ params }: { params: Promise<{ slu
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Esports", href: "/esports" }, { name: "Tournaments", href: "/esports/tournaments" }, { name: t.name }]} />
-      <header className="mt-5 max-w-3xl">
-        <p className="eyebrow">CS2 tournament</p>
-        <h1 className="mt-2 text-3xl font-bold md:text-[2.4rem]">{title}</h1>
+      <header className="mt-5 flex max-w-3xl flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="eyebrow">CS2 tournament</p>
+          <h1 className="mt-2 text-3xl font-bold md:text-[2.4rem]">{title}</h1>
+        </div>
+        <FollowButton kind="tournament" id={t.id} name={t.name} />
       </header>
       <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map(([k, v]) => (

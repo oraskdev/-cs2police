@@ -60,28 +60,33 @@ model User {
   lastActiveAt       DateTime?
   deletedAt          DateTime?
 
-  sessions         Session[]
-  cases            Case[]
-  watchlist        WatchlistItem[]
-  orders           Order[]
-  entitlements     Entitlement[]
-  notifications    Notification[]
-  savedConfigs     SavedConfig[]
-  favorites        UserFavorite[]
-  tickets          Ticket[]
-  notes            UserNote[]        @relation("noteSubject")
-  trainingResults  TrainingResult[]
-  achievements     Achievement[]
-  trainingProfile  TrainingProfile?
-  feedbackItems    FeedbackItem[]
-  feedbackVotes    FeedbackVote[]
-  toolRatings      ToolRating[]
-  surveys          SurveyResponse[]
-  dashboardLayouts DashboardLayout[]
-  libraryConfigs   LibraryConfig[]
-  libraryRatings   LibraryRating[]
-  libraryFavorites LibraryFavorite[]
-  shareCards       ShareCard[]
+  sessions               Session[]
+  cases                  Case[]
+  watchlist              WatchlistItem[]
+  orders                 Order[]
+  entitlements           Entitlement[]
+  notifications          Notification[]
+  savedConfigs           SavedConfig[]
+  favorites              UserFavorite[]
+  tickets                Ticket[]
+  notes                  UserNote[]              @relation("noteSubject")
+  trainingResults        TrainingResult[]
+  achievements           Achievement[]
+  trainingProfile        TrainingProfile?
+  feedbackItems          FeedbackItem[]
+  feedbackVotes          FeedbackVote[]
+  toolRatings            ToolRating[]
+  surveys                SurveyResponse[]
+  dashboardLayouts       DashboardLayout[]
+  notificationSetting    NotificationSetting?
+  notificationTopics     NotificationTopicPref[]
+  pushSubscriptions      PushSubscription[]
+  notificationDispatches NotificationDispatch[]
+  esportsFollows         EsportsFollow[]
+  libraryConfigs         LibraryConfig[]
+  libraryRatings         LibraryRating[]
+  libraryFavorites       LibraryFavorite[]
+  shareCards             ShareCard[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -1294,4 +1299,92 @@ model SeoOverride {
 
   @@index([path, status])
   @@index([status])
+}
+
+// ——— Notifications & retention (briefing email, training reminders, match reminders, Web Push) ———
+
+/// Per-user notification settings. No row = defaults (everything off except in-app price alerts).
+model NotificationSetting {
+  userId           String   @id
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// IANA time zone used for the briefing hour, training reminder time and local-day idempotency.
+  timezone         String   @default("UTC")
+  /// Master switches per channel. A topic is delivered on a channel only when both the master and the topic toggle are on.
+  inAppEnabled     Boolean  @default(true)
+  emailEnabled     Boolean  @default(false)
+  pushEnabled      Boolean  @default(false)
+  /// Local hour (0-23) at which the daily briefing is sent.
+  briefingHour     Int      @default(8)
+  /// Briefing subjects the user wants (updates, fixtures, results, training, tools, favorites).
+  briefingSubjects String[] @default(["updates", "fixtures", "results", "training", "tools", "favorites"])
+  /// Local time "HH:MM" for the training reminder.
+  trainingTime     String   @default("18:00")
+  /// Minutes before a favorite team's match that the reminder is sent (5-180).
+  matchLeadMinutes Int      @default(30)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+/// One row per (user, topic): which channels that topic is delivered on.
+model NotificationTopicPref {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// daily_briefing | training_reminder | match_reminder | price_alert | team_event | tournament_event
+  topic     String
+  inApp     Boolean  @default(false)
+  email     Boolean  @default(false)
+  push      Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, topic])
+  @@index([topic])
+}
+
+/// A browser Web Push subscription (endpoint + keys). Removed when the push service answers 404/410.
+model PushSubscription {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint      String    @unique
+  p256dh        String
+  auth          String
+  userAgent     String?
+  failures      Int       @default(0)
+  lastSuccessAt DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// Idempotency ledger for scheduled notifications: one row per key (e.g. briefing:<user>:<local day>,
+/// training:<user>:<local day>, match:<user>:<match id>). Claimed before sending so a job never sends twice.
+model NotificationDispatch {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     String
+  /// PENDING (claimed) | SENT | SKIPPED | FAILED
+  status    String   @default("PENDING")
+  attempts  Int      @default(1)
+  detail    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, topic])
+  @@index([createdAt])
+}
+
+/// Favorite (followed) professional teams and tournaments. refId = PandaScore id of EsportsTeam / EsportsTournament.
+model EsportsFollow {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// team | tournament
+  kind      String
+  refId     Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kind, refId])
+  @@index([kind, refId])
 }

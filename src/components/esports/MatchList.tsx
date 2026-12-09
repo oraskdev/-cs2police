@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import type { MatchView } from "@/lib/esports/data";
 import { LocalTime, useMounted } from "./LocalTime";
+import { useFollows } from "./FollowButton";
 
 const TIER_LABEL: Record<string, string> = { s: "S-tier", a: "A-tier", b: "B-tier", c: "C-tier", d: "D-tier", unranked: "Unranked" };
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -60,20 +61,31 @@ function MatchRow({ m, showTournament }: { m: MatchView; showTournament: boolean
 }
 
 /** Match list with optional date (viewer's timezone) and tier filters. Filtering happens in the browser only. */
-export function MatchList({ matches, filters = false, showTournament = true, empty }: { matches: MatchView[]; filters?: boolean; showTournament?: boolean; empty: string }) {
+export function MatchList({ matches, filters = false, showTournament = true, empty, myTeams = false }: { matches: MatchView[]; filters?: boolean; showTournament?: boolean; empty: string; myTeams?: boolean }) {
   const mounted = useMounted();
   const id = useId();
   const [day, setDay] = useState("");
   const [tier, setTier] = useState("");
+  const [mine, setMine] = useState(false);
+  const follows = useFollows(myTeams);
+  const followed = follows.team;
+  const canFilterMine = myTeams && follows.signedIn && followed.size > 0;
+  const isMine = (m: MatchView) => m.opponents.some((o) => followed.has(o.id)) || (m.tournament.id !== null && follows.tournament.has(m.tournament.id));
   const days = [...new Set(matches.filter((m) => m.at).map((m) => dayKey(m.at!, mounted)))];
   const tiers = [...new Set(matches.map((m) => m.tournament.tier).filter((t): t is string => !!t))].sort();
-  const shown = matches.filter((m) => (!day || (m.at && dayKey(m.at, mounted) === day)) && (!tier || m.tournament.tier === tier));
+  const shown = matches.filter((m) => (!day || (m.at && dayKey(m.at, mounted) === day)) && (!tier || m.tournament.tier === tier) && (!mine || !canFilterMine || isMine(m)));
   if (matches.length === 0) return <p role="status" className="rounded-lg border border-dashed border-line-2 p-4 text-mute">{empty}</p>;
   return (
     <div>
-      {filters && (days.length > 1 || tiers.length > 1) && (
+      {((filters && (days.length > 1 || tiers.length > 1)) || canFilterMine) && (
         <div className="mb-2 flex flex-wrap items-end gap-3">
-          {days.length > 1 && (
+          {canFilterMine && (
+            <label className="flex min-h-9 items-center gap-2 text-sm text-mute">
+              <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} data-testid="my-teams-filter" />
+              My teams and tournaments
+            </label>
+          )}
+          {filters && days.length > 1 && (
             <label className="text-sm text-mute" htmlFor={`${id}-day`}>
               <span className="block">Date ({mounted ? "your time zone" : "UTC"})</span>
               <select id={`${id}-day`} className="input h-9 w-auto py-0" value={day} onChange={(e) => setDay(e.target.value)}>
@@ -82,7 +94,7 @@ export function MatchList({ matches, filters = false, showTournament = true, emp
               </select>
             </label>
           )}
-          {tiers.length > 1 && (
+          {filters && tiers.length > 1 && (
             <label className="text-sm text-mute" htmlFor={`${id}-tier`}>
               <span className="block">Tier</span>
               <select id={`${id}-tier`} className="input h-9 w-auto py-0" value={tier} onChange={(e) => setTier(e.target.value)}>

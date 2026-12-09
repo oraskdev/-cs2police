@@ -9,6 +9,7 @@ import { EsportsCredit } from "@/components/esports/Credit";
 import { teamDetail } from "@/lib/esports/data";
 import { matchLd } from "@/lib/esports/ld";
 import { readStatus } from "@/lib/esports/sync";
+import { FollowButton } from "@/components/esports/FollowButton";
 
 export const revalidate = 300;
 
@@ -36,12 +37,13 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Esports", href: "/esports" }, { name: team.name }]} />
-      <header className="mt-5 max-w-3xl">
-        <div>
+      <header className="mt-5 flex max-w-3xl flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
           <p className="eyebrow">CS2 team</p>
           <h1 className="mt-2 text-3xl font-bold md:text-[2.4rem]">{team.name}{team.acronym && team.acronym !== team.name ? <span className="ml-2 text-xl text-dim">({team.acronym})</span> : null}</h1>
           {team.location && <p className="mt-1 text-sm text-mute">Location: {team.location}</p>}
         </div>
+        <FollowButton kind="team" id={team.id} name={team.name} />
       </header>
       {!d.indexable && <div className="mt-6"><Notice title="Limited data so far">No matches are stored for this team yet. This page fills in automatically when fixtures are published.</Notice></div>}
 
