@@ -70,6 +70,10 @@ model User {
   favorites     UserFavorite[]
   tickets       Ticket[]
   notes         UserNote[]      @relation("noteSubject")
+  feedbackItems FeedbackItem[]
+  feedbackVotes FeedbackVote[]
+  toolRatings   ToolRating[]
+  surveys       SurveyResponse[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -963,4 +967,71 @@ model EsportsTeam {
   modifiedAt DateTime?
   fetchedAt  DateTime
   updatedAt  DateTime  @updatedAt
+}
+
+/// A feature suggestion from a signed-in user. Never public until a moderator approves it.
+/// Bug reports and general feedback use the support ticket system (Ticket) instead.
+model FeedbackItem {
+  id            String         @id @default(cuid())
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  title         String
+  body          String
+  /// pending | approved | planned | in_progress | shipped | declined | spam
+  status        String         @default("pending")
+  /// Optional tool the suggestion is about (registry slug).
+  toolSlug      String?
+  /// Denormalised count of FeedbackVote rows, recomputed from the table on every vote change.
+  voteCount     Int            @default(0)
+  moderatedById String?
+  moderatedAt   DateTime?
+  /// Internal note for staff. Never shown publicly.
+  staffNote     String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  votes         FeedbackVote[]
+
+  @@index([status, voteCount])
+  @@index([userId])
+}
+
+model FeedbackVote {
+  id        String       @id @default(cuid())
+  itemId    String
+  item      FeedbackItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@unique([itemId, userId])
+  @@index([userId])
+}
+
+/// One 1–5 star rating per user per tool; changeable.
+model ToolRating {
+  id        String   @id @default(cuid())
+  toolSlug  String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stars     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([toolSlug, userId])
+  @@index([toolSlug])
+  @@index([userId])
+}
+
+/// Optional "how useful was this?" answer (1–5). Only shown to staff as aggregates.
+model SurveyResponse {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  /// Where the prompt was answered, e.g. "feedback" or "roadmap".
+  context   String
+  score     Int
+  createdAt DateTime @default(now())
+
+  @@index([context, createdAt])
+  @@index([userId])
 }

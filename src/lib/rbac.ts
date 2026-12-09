@@ -36,6 +36,8 @@ export const PERMISSIONS = {
   "staff.manage": ["OWNER"],
   "giveaway.read": ["SUPPORT", "ADMIN", "OWNER"],
   "giveaway.manage": ["ADMIN", "OWNER"], // settings, draw, disqualify, reveal contact details, export
+  "feedback.read": ["SUPPORT", "CONTENT_EDITOR", "ADMIN", "OWNER"],
+  "feedback.moderate": ["SUPPORT", "CONTENT_EDITOR", "ADMIN", "OWNER"], // approve/decline suggestions, roadmap status, remove abusive ratings
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;

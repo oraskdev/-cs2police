@@ -8,6 +8,7 @@ import { viewCase } from "./cases";
 import { sendEmail } from "./email";
 import { rateLimit } from "./ratelimit";
 import { HttpError } from "./session";
+import { eraseFeedback, exportFeedback } from "./feedback";
 
 /* ───────────────────────── Notification preferences ───────────────────────── */
 
@@ -191,6 +192,7 @@ export async function exportUserData(userId: string) {
     db.coachMessage.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
     db.userFavorite.findMany({ where: { userId }, orderBy: [{ kind: "asc" }, { position: "asc" }] }),
   ]);
+  const feedback = await exportFeedback(userId);
 
   return {
     export: {
@@ -237,6 +239,7 @@ export async function exportUserData(userId: string) {
     inventoryLeaderboardExclusion: inventoryExclusion ? { reason: inventoryExclusion.reason, source: inventoryExclusion.source, createdAt: iso(inventoryExclusion.createdAt) } : null,
     matchReviews: matches.map((m) => ({ playedAt: iso(m.playedAt), map: m.map, mode: m.mode, result: m.result, roundsWon: m.roundsWon, roundsLost: m.roundsLost, kills: m.kills, deaths: m.deaths, assists: m.assists, damage: m.damage, kastRounds: m.kastRounds, headshots: m.headshots, mistakes: m.mistakes, notes: m.notes, source: m.source, createdAt: iso(m.createdAt) })),
     coachHistory: coach.map((c) => ({ question: c.question, answer: c.answer, createdAt: iso(c.createdAt) })),
+    feedback,
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -290,6 +293,8 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.matchRecord.deleteMany({ where: { userId } });
     await tx.coachMessage.deleteMany({ where: { userId } });
     await tx.userFavorite.deleteMany({ where: { userId } });
+    // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
+    await eraseFeedback(tx, userId);
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });

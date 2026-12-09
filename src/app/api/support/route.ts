@@ -6,7 +6,7 @@ import { rateLimit } from "@/lib/ratelimit";
 import { ipHash, publicId } from "@/lib/crypto";
 
 const S = z.object({
-  category: z.enum(["general", "account", "appeal", "payment", "refund", "privacy", "security", "press"]),
+  category: z.enum(["general", "account", "appeal", "payment", "refund", "privacy", "security", "press", "bug", "feedback"]),
   subject: z.string().min(4).max(150),
   message: z.string().min(20).max(5000),
   email: z.email().max(200).optional().or(z.literal("")),

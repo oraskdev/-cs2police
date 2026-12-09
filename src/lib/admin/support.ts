@@ -8,7 +8,7 @@ import type { Actor } from "./users";
 
 export const TICKET_STATUSES = ["OPEN", "PENDING", "CLOSED"] as const;
 export type TicketStatus = (typeof TICKET_STATUSES)[number];
-export const TICKET_CATEGORIES = ["general", "account", "appeal", "payment", "refund", "privacy", "security", "press"] as const;
+export const TICKET_CATEGORIES = ["general", "account", "appeal", "payment", "refund", "privacy", "security", "press", "bug", "feedback"] as const;
 
 /** Fixed reply templates. They only pre-fill the reply box; staff always review and edit before sending. */
 export const REPLY_TEMPLATES: { key: string; label: string; body: string }[] = [

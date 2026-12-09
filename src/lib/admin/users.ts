@@ -7,6 +7,7 @@ import { ipHash } from "../crypto";
 import { sendEmail } from "../email";
 import { grantEntitlement, revokeEntitlement } from "../payments/orders";
 import { csvResponse, json } from "../http";
+import { eraseFeedback, exportFeedback } from "../feedback";
 
 /**
  * Business rules for the admin Users / Staff modules.
@@ -431,6 +432,7 @@ export async function exportUserData(actor: Actor, id: string) {
     widgets: widgets.map((w) => ({ publicId: w.publicId, tool: w.toolSlug, name: w.name, siteDomain: w.siteDomain, createdAt: w.createdAt, disabledAt: w.disabledAt })),
     apiKeys: apiKeys.map((k) => ({ name: k.name, prefix: `cs2p_${k.prefix}`, createdAt: k.createdAt, lastUsedAt: k.lastUsedAt, revokedAt: k.revokedAt })),
     sessions: sessions.map((s) => ({ createdAt: s.createdAt, lastSeenAt: s.lastSeenAt, userAgent: s.userAgent, revokedAt: s.revokedAt })),
+    feedback: await exportFeedback(id),
   };
   await audit({ ...logAs(actor), action: "user.export", subjectType: "User", subjectId: id, after: { cases: cases.length, orders: orders.length, tickets: tickets.length, notifications: notifications.length } });
   return data;
@@ -457,6 +459,8 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId: id } });
     await tx.matchRecord.deleteMany({ where: { userId: id } });
     await tx.coachMessage.deleteMany({ where: { userId: id } });
+    // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
+    await eraseFeedback(tx, id);
     await tx.giveawayEntry.deleteMany({ where: { userId: id } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: u.steamId }, create: { steamId: u.steamId, reason: "CS2Police account deleted", source: "system", by: actor.id }, update: {} });
