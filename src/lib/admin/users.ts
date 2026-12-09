@@ -458,6 +458,8 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     const watchlist = await tx.watchlistItem.deleteMany({ where: { userId: id } });
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId: id } });
     await tx.matchRecord.deleteMany({ where: { userId: id } });
+    await tx.userFavorite.deleteMany({ where: { userId: id } });
+    await tx.dashboardLayout.deleteMany({ where: { userId: id } });
     await tx.coachMessage.deleteMany({ where: { userId: id } });
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
     await eraseFeedback(tx, id);

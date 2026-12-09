@@ -304,6 +304,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.matchRecord.deleteMany({ where: { userId } });
     await tx.coachMessage.deleteMany({ where: { userId } });
     await tx.userFavorite.deleteMany({ where: { userId } });
+    await tx.dashboardLayout.deleteMany({ where: { userId } });
     // Votes and ratings go; unreviewed suggestions go; public roadmap items stay without any link to the account.
     await eraseFeedback(tx, userId);
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link

@@ -60,23 +60,24 @@ model User {
   lastActiveAt       DateTime?
   deletedAt          DateTime?
 
-  sessions        Session[]
-  cases           Case[]
-  watchlist       WatchlistItem[]
-  orders          Order[]
-  entitlements    Entitlement[]
-  notifications   Notification[]
-  savedConfigs    SavedConfig[]
-  favorites       UserFavorite[]
-  tickets         Ticket[]
-  notes           UserNote[]       @relation("noteSubject")
-  trainingResults TrainingResult[]
-  achievements    Achievement[]
-  trainingProfile TrainingProfile?
-  feedbackItems   FeedbackItem[]
-  feedbackVotes   FeedbackVote[]
-  toolRatings     ToolRating[]
-  surveys         SurveyResponse[]
+  sessions         Session[]
+  cases            Case[]
+  watchlist        WatchlistItem[]
+  orders           Order[]
+  entitlements     Entitlement[]
+  notifications    Notification[]
+  savedConfigs     SavedConfig[]
+  favorites        UserFavorite[]
+  tickets          Ticket[]
+  notes            UserNote[]        @relation("noteSubject")
+  trainingResults  TrainingResult[]
+  achievements     Achievement[]
+  trainingProfile  TrainingProfile?
+  feedbackItems    FeedbackItem[]
+  feedbackVotes    FeedbackVote[]
+  toolRatings      ToolRating[]
+  surveys          SurveyResponse[]
+  dashboardLayouts DashboardLayout[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -1076,4 +1077,17 @@ model SurveyResponse {
 
   @@index([context, createdAt])
   @@index([userId])
+}
+
+/// Command Center layout: widget order, hidden widgets, chosen quick-launch shortcuts and optional
+/// self-entered ratings (labelled "entered by you"; never shown to anyone else).
+model DashboardLayout {
+  userId        String   @id
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order         String[] @default([])
+  hidden        String[] @default([])
+  shortcuts     String[] @default([])
+  premierRating Int?
+  faceitElo     Int?
+  updatedAt     DateTime @updatedAt
 }
