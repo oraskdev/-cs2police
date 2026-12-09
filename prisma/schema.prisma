@@ -1173,3 +1173,31 @@ model SeoOverride {
   @@index([path, status])
   @@index([status])
 }
+
+/// Index coverage autopilot: one row per UTC day with the coverage of every sitemap URL as Google's URL Inspection
+/// API last reported it. Public URLs and counts only.
+model SeoCoverageSnapshot {
+  /// YYYY-MM-DD (UTC)
+  day        String   @id
+  total      Int
+  inspected  Int
+  indexed    Int
+  /// { "<coverageState>": count }, "Not inspected yet" for URLs never inspected
+  counts     Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+/// Index coverage autopilot: what the coverage job did (runs, quota stops, IndexNow batches, sitemap resubmissions,
+/// detected problems). Append-only in practice; no personal data.
+model SeoCoverageLog {
+  id     String   @id @default(cuid())
+  at     DateTime @default(now())
+  /// run | quota_stop | error | indexnow | sitemap | problems | manual
+  kind   String
+  ok     Boolean  @default(true)
+  count  Int      @default(0)
+  detail String
+
+  @@index([at])
+}

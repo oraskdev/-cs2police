@@ -105,6 +105,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
       <div id="gsc" className="mt-4 scroll-mt-20">
         <p className="mb-2 text-sm"><a className="text-blue-2 underline" href="/admin/seo/search-console">Open the full Search Console report and sitemap resubmission</a></p>
         <p className="mb-2 text-sm"><Link className="text-blue-2 underline" href="/admin/seo/autopilot">Open the SEO autopilot: Google index coverage, live page audit and the prioritised action list</Link></p>
+        <p className="mb-2 text-sm"><Link className="text-blue-2 underline" href="/admin/seo/coverage">Open index coverage: what Google has indexed, daily trend, problem URLs and automatic IndexNow follow-ups</Link></p>
         <p className="mb-2 text-sm"><Link className="text-blue-2 underline" href="/admin/seo/changes">SEO changes: title and description history, measurement and rollback</Link> · <Link className="text-blue-2 underline" href="/admin/seo/growth">Growth intelligence: emerging queries, positions 11–30, declining pages, internal searches</Link></p>
         <Suspense fallback={<Card title="Google Search Console"><p className="text-sm text-mute" role="status">Loading Search Console data…</p></Card>}><GscPanel days={gscDays} hrefFor={gscHref} /></Suspense>
         <p className="mt-1 text-xs text-dim">Site ownership token (GOOGLE_SITE_VERIFICATION): {integ.GOOGLE_SITE_VERIFICATION}. The token only verifies ownership; the data above comes from the separate read-only API.</p>

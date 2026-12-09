@@ -54,7 +54,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
         <Stat label="Open actions" value={String(s.open)} sub={`${s.high} high priority`} tone={s.high ? "danger" : undefined} />
         <Stat label="Last run" value={o.last ? fmtDT(o.last.at) : "Never"} sub={o.last ? (o.last.gsc === "ok" ? `${o.last.opened} opened · ${o.last.resolved} resolved · ${o.last.indexNow} IndexNow` : o.last.gsc === "error" ? `Search Console error: ${o.last.gscError ?? ""}` : "Search Console not configured") : "Runs every 6 hours"} />
       </div>
-      <p className="mt-2 text-xs text-dim">“Indexed” comes from Google&apos;s URL Inspection API for each URL. It is not the sitemap “indexed” count, which Google no longer fills in reliably. Inspection runs every 2 hours, 30 URLs at a time, inside Google&apos;s daily quota.</p>
+      <p className="mt-2 text-xs text-dim">“Indexed” comes from Google&apos;s URL Inspection API for each URL. It is not the sitemap “indexed” count, which Google no longer fills in reliably. Inspection runs every 2 hours within a daily cap of 300 URLs; see <Link href="/admin/seo/coverage" className="text-blue-2 underline underline-offset-2">Index coverage</Link> for the trend and the quota.</p>
 
       {o.last?.automatic?.length ? (
         <Card title="What the last run did automatically">

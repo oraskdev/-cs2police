@@ -11,6 +11,10 @@ export const env = {
   get isProd(): boolean {
     return process.env.NODE_ENV === "production";
   },
+  /** True only on the Render deployment (Render sets RENDER=true and RENDER_GIT_COMMIT). Gates outbound pings such as IndexNow. */
+  get onRender(): boolean {
+    return process.env.RENDER === "true" || !!opt("RENDER_GIT_COMMIT");
+  },
   get sessionSecret(): string {
     const v = opt("SESSION_SECRET");
     if (!v || v.length < 32) {

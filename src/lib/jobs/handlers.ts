@@ -14,7 +14,8 @@ import { refreshPrices } from "../prices";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
-import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
+import { runAudit, runAutopilot } from "../seo-autopilot";
+import { runCoverage } from "../seo-coverage";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -191,6 +192,7 @@ export const handlers: Record<string, Handler> = {
   "seo.indexnow": async () => {
     const key = env.indexNowKey;
     if (!key) return { skipped: "INDEXNOW_KEY not configured" };
+    if (!env.onRender) return { skipped: "not production (IndexNow only runs on Render)" };
     const last = await db.setting.findUnique({ where: { key: "seo.indexnow.last" } });
     const since = last ? new Date((last.value as { at: string }).at) : new Date(Date.now() - 86400_000);
     const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since } }, select: { type: true, slug: true }, take: 500 });
@@ -211,7 +213,8 @@ export const handlers: Record<string, Handler> = {
     return { submitted: r.submitted.length, failed: r.failed.length };
   },
 
-  "seo.inspect": async (payload) => runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
+  /** Index coverage autopilot: URL Inspection under a daily cap, snapshot, IndexNow and sitemap follow-ups. */
+  "seo.inspect": async (payload) => runCoverage({ trigger: payload?.trigger === "manual" ? "manual" : "schedule", perRunMax: typeof payload?.limit === "number" ? payload.limit : undefined }) as unknown as Record<string, unknown>,
   "seo.audit": async () => runAudit(),
   "seo.autopilot": async () => runAutopilot() as unknown as Record<string, unknown>,
 

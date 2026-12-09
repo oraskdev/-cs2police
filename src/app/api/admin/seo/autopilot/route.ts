@@ -21,7 +21,7 @@ export const POST = adminRoute("jobs.manage", async (ctx) => {
       await enqueue("seo.autopilot", {}, { idempotencyKey: `seo.autopilot:manual:${minute}`, runAt: new Date(t + 2000), maxAttempts: 1 }),
     ];
     await ctx.log({ action: "seo.autopilot_run", subjectType: "Job", subjectId: "seo.autopilot", reason: "manual run from SEO autopilot page" });
-    return json({ ok: true, message: jobs.some(Boolean) ? "Queued: Google inspection (60 URLs), live audit, then the action list. It takes a few minutes; refresh this page afterwards." : "A run was already queued this minute." });
+    return json({ ok: true, message: jobs.some(Boolean) ? "Queued: Google inspection (up to 60 URLs within today's quota), live audit, then the action list. It takes a few minutes; refresh this page afterwards." : "A run was already queued this minute." });
   }
   const a = await db.seoAction.findUnique({ where: { id: b.id } });
   if (!a || a.auto) return json({ ok: false, error: "Action not found." }, 404);

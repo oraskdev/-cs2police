@@ -13,10 +13,11 @@
 import { db } from "./db";
 import { getSetting } from "./settings";
 import { env } from "./env";
-import { providerFetch } from "./usage";
 import { aiAvailable, aiComplete } from "./ai";
 import { SITEMAP_NAMES, sitemapUrls } from "./sitemap";
-import { gscClient, inspectUrl, searchRows, sitemapStatus, submitSitemaps, type GscClient } from "./admin/gsc";
+import { readLiveSitemap } from "./seo-sitemap-live";
+import { resubmitNotIndexed } from "./seo-indexnow";
+import { gscClient, searchRows, sitemapStatus, submitSitemaps, type GscClient } from "./admin/gsc";
 import { expectedCtr, type GscRow } from "./admin/gsc-core";
 import type { Prisma, SeoUrlStatus } from "@prisma/client";
 
@@ -33,10 +34,23 @@ const LAST_RUN_KEY = "seo.autopilot.last";
 
 const pathOf = (url: string) => { try { return new URL(url).pathname || "/"; } catch { return url; } };
 
-/** Syncs SeoUrlStatus with every URL our sitemaps list. URLs that left the sitemaps are kept but marked. */
-export async function syncUrls(): Promise<{ total: number; added: number; removed: number }> {
+/**
+ * The URLs our sitemaps list. Reads the live /sitemap.xml (following the index) so the list is exactly what crawlers
+ * see; falls back to generating the same sitemaps in-process when the live one cannot be read (local runs, tests).
+ */
+export async function sitemapUrlList(): Promise<{ urls: Set<string>; source: "live" | "generated" }> {
+  try {
+    const live = await readLiveSitemap(env.origin);
+    if (live.length) return { urls: new Set(live), source: "live" };
+  } catch { /* fall back below */ }
   const urls = new Set<string>();
   for (const name of SITEMAP_NAMES) for (const u of await sitemapUrls(name).catch(() => [])) urls.add(u.loc);
+  return { urls, source: "generated" };
+}
+
+/** Syncs SeoUrlStatus with every URL our sitemaps list. URLs that left the sitemaps are kept but marked. */
+export async function syncUrls(): Promise<{ total: number; added: number; removed: number; source: "live" | "generated" }> {
+  const { urls, source } = await sitemapUrlList();
   const existing = await db.seoUrlStatus.findMany({ select: { url: true, inSitemap: true } });
   const known = new Set(existing.map((e) => e.url));
   const important = new Set(IMPORTANT_PATHS.map((p) => `${env.origin}${p === "/" ? "/" : p}`));
@@ -47,65 +61,10 @@ export async function syncUrls(): Promise<{ total: number; added: number; remove
   const back = existing.filter((e) => !e.inSitemap && urls.has(e.url)).map((e) => e.url);
   if (back.length) await db.seoUrlStatus.updateMany({ where: { url: { in: back } }, data: { inSitemap: true } });
   await db.seoUrlStatus.updateMany({ where: { url: { in: [...important] } }, data: { important: true } });
-  return { total: urls.size, added: fresh.length, removed: gone.length };
+  return { total: urls.size, added: fresh.length, removed: gone.length, source };
 }
 
-// ——————————————————————————— Inspection ———————————————————————————
-
-type Pickable = Pick<SeoUrlStatus, "url" | "important" | "verdict" | "inspectedAt" | "inSitemap">;
-
-/**
- * Pure: which URLs to inspect next. Order: important pages not checked today, never-inspected URLs, not-indexed URLs
- * older than 2 days, indexed URLs older than 14 days. Oldest first inside each tier.
- */
-export function pickForInspection(rows: Pickable[], now: number, n: number): string[] {
-  const age = (r: Pickable) => (r.inspectedAt ? now - r.inspectedAt.getTime() : Infinity);
-  const tier = (r: Pickable): number | null => {
-    if (!r.inSitemap) return null;
-    if (r.important && age(r) > DAY - 3600_000) return 0;
-    if (!r.inspectedAt) return 1;
-    if (r.verdict !== "PASS" && age(r) > 2 * DAY) return 2;
-    if (age(r) > 14 * DAY) return 3;
-    return null;
-  };
-  return rows
-    .map((r) => ({ r, t: tier(r) }))
-    .filter((x): x is { r: Pickable; t: number } => x.t !== null)
-    .sort((a, b) => a.t - b.t || age(b.r) - age(a.r) || a.r.url.localeCompare(b.r.url))
-    .slice(0, n)
-    .map((x) => x.r.url);
-}
-
-export async function runInspection(opts: { limit?: number; delayMs?: number } = {}): Promise<Record<string, unknown>> {
-  const c = await gscClient();
-  if (!c) return { skipped: "Search Console is not configured" };
-  await syncUrls();
-  const rows = await db.seoUrlStatus.findMany({ select: { url: true, important: true, verdict: true, inspectedAt: true, inSitemap: true } });
-  const pick = pickForInspection(rows, Date.now(), opts.limit ?? 30);
-  const out = { inspected: 0, indexed: 0, notIndexed: 0, errors: 0, stopped: "" };
-  for (const url of pick) {
-    try {
-      const r = await inspectUrl(c, url);
-      out.inspected++;
-      if (r?.verdict === "PASS") out.indexed++; else out.notIndexed++;
-      await db.seoUrlStatus.update({
-        where: { url },
-        data: {
-          verdict: r?.verdict ?? null, coverageState: r?.coverageState ?? null, indexingState: r?.indexingState ?? null, robotsTxtState: r?.robotsTxtState ?? null,
-          pageFetchState: r?.pageFetchState ?? null, googleCanonical: r?.googleCanonical ?? null, userCanonical: r?.userCanonical ?? null,
-          lastCrawlAt: r?.lastCrawlTime ? new Date(r.lastCrawlTime) : null, inspectedAt: new Date(), inspectError: null,
-        },
-      });
-    } catch (e) {
-      out.errors++;
-      const msg = e instanceof Error ? e.message : "failed";
-      await db.seoUrlStatus.update({ where: { url }, data: { inspectError: msg.slice(0, 300), inspectedAt: new Date() } });
-      if (/quota|rate|429|permission|403/i.test(msg)) { out.stopped = msg.slice(0, 200); break; }
-    }
-    if (opts.delayMs !== 0) await new Promise((r) => setTimeout(r, opts.delayMs ?? 400));
-  }
-  return out;
-}
+// Google URL Inspection lives in ./seo-coverage.ts (index coverage autopilot: daily cap, priorities, snapshots).
 
 // ——————————————————————————— Live audit ———————————————————————————
 
@@ -275,14 +234,6 @@ async function propose(a: DesiredAction): Promise<{ title: string; description: 
 
 // ——————————————————————————— The run ———————————————————————————
 
-async function indexNow(urls: string[]): Promise<number> {
-  const key = env.indexNowKey;
-  if (!key || !urls.length) return 0;
-  const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/indexnow-key.txt`, urlList: urls }) }, { retries: 1 });
-  if (res.status >= 400) throw new Error(`IndexNow HTTP ${res.status}`);
-  return urls.length;
-}
-
 export type AutopilotRun = {
   at: string; urls: number; actionsOpen: number; opened: number; resolved: number; proposals: number; indexNow: number; sitemapResubmitted: boolean;
   gsc: "ok" | "not_configured" | "error"; gscError?: string; automatic: string[];
@@ -339,19 +290,16 @@ export async function runAutopilot(opts: { maxProposals?: number } = {}): Promis
   const want = new Set(desired.map((d) => d.key));
   for (const a of existing) if (a.status === "OPEN" && !want.has(a.key)) { await db.seoAction.update({ where: { id: a.id }, data: { status: "RESOLVED", resolvedAt: now } }); resolved++; }
 
-  // Automatic, low-risk: IndexNow for sitemap pages Google has not indexed, at most once a week per URL.
+  // Automatic, low-risk: IndexNow for sitemap pages Google has not indexed, at most once a week per URL, production only.
   let pinged = 0;
-  const notIndexed = rows.filter((r) => r.inSitemap && r.verdict && r.verdict !== "PASS" && !r.noindex && (r.httpStatus === null || r.httpStatus === 200) && (!r.indexNowAt || now.getTime() - r.indexNowAt.getTime() > 7 * DAY)).slice(0, 200);
-  if (notIndexed.length) {
-    try {
-      pinged = await indexNow(notIndexed.map((r) => r.url));
-      if (pinged) {
-        await db.seoUrlStatus.updateMany({ where: { url: { in: notIndexed.map((r) => r.url) } }, data: { indexNowAt: now } });
-        automatic.push(`Sent ${pinged} not-yet-indexed URL(s) to IndexNow (Bing, Yandex and partners)`);
-        await db.seoAction.upsert({ where: { key: `auto-indexnow:${now.toISOString().slice(0, 10)}` }, create: { key: `auto-indexnow:${now.toISOString().slice(0, 10)}`, kind: "auto_indexnow", severity: "low", path: "/", title: `IndexNow: submitted ${pinged} URL(s)`, detail: notIndexed.slice(0, 20).map((r) => r.path).join(", ") + (notIndexed.length > 20 ? " …" : ""), status: "AUTO_DONE", auto: true, resolvedAt: now }, update: { title: `IndexNow: submitted ${pinged} URL(s)`, resolvedAt: now } });
-      }
-    } catch (e) { automatic.push(`IndexNow failed: ${e instanceof Error ? e.message : "error"}`); }
+  const ix = await resubmitNotIndexed({ now, source: "SEO autopilot" }).catch((e: unknown) => ({ skipped: undefined, submitted: 0, batches: 0, urls: [] as string[], error: e instanceof Error ? e.message : "error" }));
+  if (ix.submitted) {
+    pinged = ix.submitted;
+    automatic.push(`Sent ${pinged} not-yet-indexed URL(s) to IndexNow (Bing, Yandex and partners)`);
+    const paths = ix.urls.map(pathOf);
+    await db.seoAction.upsert({ where: { key: `auto-indexnow:${now.toISOString().slice(0, 10)}` }, create: { key: `auto-indexnow:${now.toISOString().slice(0, 10)}`, kind: "auto_indexnow", severity: "low", path: "/", title: `IndexNow: submitted ${pinged} URL(s)`, detail: paths.slice(0, 20).join(", ") + (paths.length > 20 ? " …" : ""), status: "AUTO_DONE", auto: true, resolvedAt: now }, update: { title: `IndexNow: submitted ${pinged} URL(s)`, resolvedAt: now } });
   }
+  if (ix.error) automatic.push(`IndexNow failed: ${ix.error}`);
   if (sitemapResubmitted) await db.seoAction.upsert({ where: { key: `auto-sitemap:${now.toISOString().slice(0, 10)}` }, create: { key: `auto-sitemap:${now.toISOString().slice(0, 10)}`, kind: "auto_sitemap", severity: "low", path: "/sitemap.xml", title: "Sitemaps resubmitted to Google", detail: automatic.find((x) => x.startsWith("Resubmitted")) ?? "", status: "AUTO_DONE", auto: true, resolvedAt: now }, update: { resolvedAt: now } });
 
   // Reviewed title changes: confirm on the live page, evaluate after 28 days, roll back clear regressions,

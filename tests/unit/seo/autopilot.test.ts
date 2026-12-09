@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SeoUrlStatus } from "@prisma/client";
-import { auditHtml, buildActions, pickForInspection, vetProposal } from "@/lib/seo-autopilot";
+import { auditHtml, buildActions, vetProposal } from "@/lib/seo-autopilot";
 import { parseInspection } from "@/lib/admin/gsc";
 
 const O = "https://cs2police.com";
@@ -10,22 +10,6 @@ const row = (p: Partial<SeoUrlStatus> & { path: string }): SeoUrlStatus => ({
   googleCanonical: null, userCanonical: null, lastCrawlAt: null, inspectedAt: null, inspectError: null, httpStatus: 200, title: `A perfectly normal page title for ${p.path}`,
   description: `A description for ${p.path} that is long enough to pass the length checks without trouble, about one hundred and twenty chars.`, h1Count: 1, noindex: false,
   canonical: `${O}${p.path}`, auditedAt: new Date(NOW), indexNowAt: null, links: [], createdAt: new Date(NOW), updatedAt: new Date(NOW), ...p,
-});
-
-describe("pickForInspection", () => {
-  it("puts stale key pages first, then never-checked, then not-indexed, then old indexed; skips fresh and non-sitemap", () => {
-    const d = (h: number) => new Date(NOW - h * 3600_000);
-    const rows = [
-      { url: "fresh", important: false, verdict: "PASS", inspectedAt: d(1), inSitemap: true },
-      { url: "old-indexed", important: false, verdict: "PASS", inspectedAt: d(24 * 20), inSitemap: true },
-      { url: "not-indexed", important: false, verdict: "NEUTRAL", inspectedAt: d(72), inSitemap: true },
-      { url: "never", important: false, verdict: null, inspectedAt: null, inSitemap: true },
-      { url: "key", important: true, verdict: "PASS", inspectedAt: d(30), inSitemap: true },
-      { url: "gone", important: false, verdict: null, inspectedAt: null, inSitemap: false },
-    ];
-    expect(pickForInspection(rows, NOW, 10)).toEqual(["key", "never", "not-indexed", "old-indexed"]);
-    expect(pickForInspection(rows, NOW, 2)).toEqual(["key", "never"]);
-  });
 });
 
 describe("auditHtml", () => {
