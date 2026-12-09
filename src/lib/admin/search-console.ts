@@ -5,7 +5,7 @@ import { countApi } from "@/lib/usage";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const ROOT = "https://www.googleapis.com/webmasters/v3";
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
-const PROPERTY = process.env.GSC_PROPERTY?.trim() || "sc-domain:cs2police.com";
+const PROPERTY = process.env.GSC_PROPERTY?.trim() || process.env.GSC_SITE_URL?.trim() || "sc-domain:cs2police.com";
 const SECRET_PATH = process.env.GSC_CREDENTIALS_FILE?.trim() || "/etc/secrets/google-search-console.json";
 type Credentials = { type: "service_account"; client_email: string; private_key: string };
 export type SearchRow = { keys?: string[]; clicks: number; impressions: number; ctr: number; position: number };
@@ -21,7 +21,7 @@ class SearchConsoleError extends Error {}
 function b64(v: unknown): string { return Buffer.from(JSON.stringify(v)).toString("base64url"); }
 async function credentials(): Promise<Credentials> {
   let raw: string;
-  try { raw = await readFile(/* turbopackIgnore: true */ SECRET_PATH, "utf8"); } catch { throw new SearchConsoleError("Search Console secret file is missing. Add google-search-console.json to Render Secret Files."); }
+  try { raw = process.env.GSC_SERVICE_ACCOUNT_JSON?.trim() || await readFile(/* turbopackIgnore: true */ SECRET_PATH, "utf8"); } catch { throw new SearchConsoleError("Search Console secret file is missing. Set GSC_SERVICE_ACCOUNT_JSON or add google-search-console.json to Render Secret Files."); }
   let c: Partial<Credentials>;
   try { c = JSON.parse(raw); } catch { throw new SearchConsoleError("Search Console secret file is not valid JSON."); }
   if (!c || c.type !== "service_account" || typeof c.client_email !== "string" || !c.client_email.endsWith(".iam.gserviceaccount.com") || typeof c.private_key !== "string" || !c.private_key.includes("PRIVATE KEY")) throw new SearchConsoleError("Search Console secret file must contain Google service-account credentials.");

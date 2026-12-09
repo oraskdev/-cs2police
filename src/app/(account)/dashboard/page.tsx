@@ -9,6 +9,9 @@ import { flag, getSetting } from "@/lib/settings";
 import { leaderboardStatus } from "@/lib/inventory";
 import { fmtUsd } from "@/tools/inventory/shared";
 import { Notice } from "@/components/ui";
+import { ToolDirectory } from "@/components/ToolDirectory";
+import { LIVE_TOOLS } from "@/tools/registry";
+import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import BanTracker from "@/tools/steam/BanTracker";
 import { ApiButton, DeleteAccount, EmailForm, PrefsForm, SignOutButton } from "@/components/account/AccountClient";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
@@ -18,6 +21,7 @@ export const metadata = { title: "Your dashboard" };
 
 const TABS = [
   ["profile", "Profile"],
+  ["companion", "Command Center"],
   ["cases", "Cases"],
   ["watchlist", "Watchlist"],
   ["notifications", "Notifications"],
@@ -83,6 +87,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="mt-6 grid min-w-0 gap-6">
         {tab === "profile" && <ProfileTab user={user} sessionId={session.id} />}
+        {tab === "companion" && <Section id="companion-h" title="Your Command Center" lead="Quick access to practice, personal tools and your locally saved favorites."><div className="flex flex-wrap gap-2"><Link className="btn btn-ghost" href="/cs2-match-statistics-dashboard">My match log</Link><Link className="btn btn-ghost" href="/cs2-practice-routine-generator">Training plan</Link><Link className="btn btn-ghost" href="/aim-accuracy-tracker">Training history</Link><Link className="btn btn-ghost" href="/esports">Esports calendar</Link><Link className="btn btn-ghost" href="/dashboard?tab=saved">Saved configs</Link></div><ToolDirectory tools={LIVE_TOOLS.map(t=>({slug:t.slug,name:t.name,blurb:t.blurb,category:t.category,keywords:t.keywords}))} categories={(Object.keys(CATEGORY_LABEL) as ToolCategory[]).map(id=>({id,label:CATEGORY_LABEL[id]}))}/></Section>}
         {tab === "cases" && <CasesTab userId={user.id} />}
         {tab === "watchlist" && (
           <Section id="wl-h" title="Watchlist" lead="Private monitoring of public Steam ban records. A change never shows which game it applies to, why it happened, or that a report caused it.">

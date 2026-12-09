@@ -9,6 +9,7 @@ import { Crumbs, Notice, Unavailable } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { ToolCard } from "./ToolCard";
 import { ToolIcon } from "./ToolIcon";
+import { FavoriteButton, RememberTool } from "./ToolPreferences";
 import { Share } from "./Share";
 
 /** Shared shell for every tool landing page: answer-first summary, working UI, method, examples, FAQ, sources. */
@@ -24,6 +25,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{tool.summary}</p>
       </header>
 
+      {live && <div className="mt-3 flex items-center gap-2"><RememberTool slug={tool.slug}/><FavoriteButton slug={tool.slug} name={tool.name}/><span className="text-sm text-mute">Save to favorites on this device</span></div>}
       <section aria-label={`${tool.name} tool`} className="mt-8">
         {notice && <div className="mb-4"><Notice tone="warn" title="Maintenance notice">{notice}</Notice></div>}
         {tool.heuristic && <div className="mb-4"><Notice tone="warn" title="Heuristic output">Results from this tool are estimates based on limited information. They are uncertain and can be wrong. Treat them as a starting point, never as proof of anything about a player or a system.</Notice></div>}

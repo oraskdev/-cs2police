@@ -43,6 +43,7 @@ export const env = {
   get nowpaymentsSandbox() { return opt("NOWPAYMENTS_SANDBOX") === "1"; },
   get anthropicApiKey() { return opt("ANTHROPIC_API_KEY"); },
   get openaiApiKey() { return opt("OPENAI_API_KEY"); },
+  get pandaScoreToken() { return opt("PANDASCORE_API_TOKEN"); },
   get resendApiKey() { return opt("RESEND_API_KEY"); },
   get emailFrom() { return opt("EMAIL_FROM") ?? "CS2Police <notices@cs2police.com>"; },
   /** Optional dedicated-IP relay for Steam's public inventory endpoint, e.g. https://relay.example.com/inventory */
@@ -84,6 +85,8 @@ export function integrationStatus() {
     NOWPAYMENTS_IPN_SECRET: s(env.nowpaymentsIpnSecret),
     ANTHROPIC_API_KEY: s(env.anthropicApiKey),
     OPENAI_API_KEY: s(env.openaiApiKey),
+    PANDASCORE_API_TOKEN: s(env.pandaScoreToken),
+    GSC_SERVICE_ACCOUNT_JSON: s(opt("GSC_SERVICE_ACCOUNT_JSON")),
     RESEND_API_KEY: s(env.resendApiKey),
     FACEIT_API_KEY: s(env.faceitApiKey),
     LEETIFY_API_KEY: s(env.leetifyApiKey),

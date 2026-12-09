@@ -8,6 +8,7 @@ export const NAV = [
   { href: "/steam-profile-checker", label: "Player Check" },
   { href: "/vac-ban-checker", label: "VAC Checker" },
   { href: "/tools", label: "Tools" },
+  { href: "/esports", label: "Esports" },
   { href: "/news", label: "News" },
   { href: "/guides", label: "Guides" },
 ];
