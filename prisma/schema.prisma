@@ -533,8 +533,28 @@ model SavedConfig {
   name      String
   data      Json
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  /// Current version number; earlier versions live in ConfigVersion.
+  version   Int      @default(1)
+  /// Set only when the owner chooses to share: an unguessable id for the read-only /c/{shareId} page.
+  shareId   String?  @unique
+  sharedAt  DateTime?
+  versions  ConfigVersion[]
 
   @@index([userId, tool])
+}
+
+/// Earlier versions of a saved config (the newest 20 are kept).
+model ConfigVersion {
+  id        String      @id @default(cuid())
+  configId  String
+  config    SavedConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  version   Int
+  name      String
+  data      Json
+  createdAt DateTime    @default(now())
+
+  @@unique([configId, version])
 }
 
 model MetricSnapshot {

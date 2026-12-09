@@ -16,7 +16,7 @@ const CSP = [
   "worker-src 'self'",
 ].join("; ");
 
-const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api)(\/|$)/;
+const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c)(\/|$)/;
 
 type Redirects = Record<string, { to: string | null; status: number }>;
 let cache: { at: number; map: Redirects } | null = null;

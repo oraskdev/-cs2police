@@ -73,8 +73,8 @@ export const SAVED_CONFIG_SCHEMA = z.object({
 export type SavedConfigInput = z.infer<typeof SAVED_CONFIG_SCHEMA>;
 
 export async function listSavedConfigs(userId: string) {
-  const rows = await db.savedConfig.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: SAVED_CONFIG_MAX });
-  return rows.map((c) => ({ id: c.id, tool: c.tool, name: c.name, data: c.data, createdAt: c.createdAt.toISOString() }));
+  const rows = await db.savedConfig.findMany({ where: { userId }, orderBy: { updatedAt: "desc" }, take: SAVED_CONFIG_MAX });
+  return rows.map((c) => ({ id: c.id, tool: c.tool, name: c.name, data: c.data, version: c.version, shared: !!c.shareId, createdAt: c.createdAt.toISOString(), updatedAt: c.updatedAt.toISOString() }));
 }
 
 export async function createSavedConfig(userId: string, input: SavedConfigInput) {
@@ -227,7 +227,7 @@ export async function exportUserData(userId: string) {
     notifications: notifications.map((n) => ({ type: n.type, channel: n.channel, subject: n.subject, body: n.body, status: n.status, createdAt: iso(n.createdAt), sentAt: iso(n.sentAt), readAt: iso(n.readAt) })),
     tickets: tickets.map((t) => ({ reference: t.publicId, category: t.category, subject: t.subject, status: t.status, email: t.email, createdAt: iso(t.createdAt), updatedAt: iso(t.updatedAt), messages: t.messages.map((m) => ({ fromStaff: m.fromStaff, body: m.body, createdAt: iso(m.createdAt) })) })),
     abuseReports: abuseReports.map((r) => ({ subjectType: r.subjectType, subjectRef: r.subjectRef, message: r.message, contactEmail: r.contactEmail, status: r.status, createdAt: iso(r.createdAt) })),
-    savedConfigs: savedConfigs.map((c) => ({ tool: c.tool, name: c.name, data: c.data, createdAt: iso(c.createdAt) })),
+    savedConfigs: savedConfigs.map((c) => ({ tool: c.tool, name: c.name, data: c.data, version: c.version, shared: !!c.shareId, createdAt: iso(c.createdAt), updatedAt: iso(c.updatedAt) })),
     widgets: widgets.map((w) => ({ publicId: w.publicId, tool: w.toolSlug, name: w.name, siteDomain: w.siteDomain, createdAt: iso(w.createdAt), disabledAt: iso(w.disabledAt), disabledReason: w.disabledReason, loads: w.loads.map((l) => ({ day: l.day.toISOString().slice(0, 10), referringHost: l.refHost, loads: l.loads })) })),
     // API keys: the key itself and its hash are secrets and are never exported.
     apiKeys: apiKeys.map((k) => ({ name: k.name, prefix: `cs2p_${k.prefix}`, createdAt: iso(k.createdAt), lastUsedAt: iso(k.lastUsedAt), revokedAt: iso(k.revokedAt), requestsTotal: k.requestsTotal })),

@@ -67,6 +67,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/match-review" className="btn btn-ghost">Match review &amp; AI coach</Link>
+          <Link href="/vault" className="btn btn-ghost">Config vault</Link>
           <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
         </div>
       </header>
@@ -244,7 +245,7 @@ async function SavedTab({ userId }: { userId: string }) {
                 <p className="text-mute"><span className="mono break-all">{c.tool}</span> · saved {fmtD(c.createdAt)}</p>
               </div>
               <div className="flex flex-wrap items-start gap-2">
-                <Link href={`/${c.tool}`} className="btn btn-ghost btn-sm">Open tool</Link>
+                {c.tool === "config-vault" ? <Link href="/vault" className="btn btn-ghost btn-sm">Open in vault</Link> : <Link href={`/${c.tool}`} className="btn btn-ghost btn-sm">Open tool</Link>}
                 <ApiButton url={`/api/saved-configs/${c.id}`} method="DELETE" label="Delete" confirm={`Delete “${c.name}”?`} confirmLabel="Delete" fail="Could not delete that configuration." />
               </div>
             </li>
