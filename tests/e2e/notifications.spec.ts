@@ -94,7 +94,9 @@ test.describe("notification settings", () => {
   test("one-click unsubscribe page works without signing in", async ({ page, browser }) => {
     const login = await page.request.post("/api/auth/test-login", { data: { steamId: USER } });
     const { id } = await login.json();
-    const secret = process.env.SESSION_SECRET ?? "dev-only-session-secret-not-for-production-use";
+    // Sign with the same secret the server under test uses: its environment, else the local .env, else the dev default.
+    const fromDotEnv = (() => { try { return /^SESSION_SECRET=(.*)$/m.exec(readFileSync(".env", "utf8"))?.[1]?.trim().replace(/^["']|["']$/g, ""); } catch { return undefined; } })();
+    const secret = process.env.SESSION_SECRET || fromDotEnv || "dev-only-session-secret-not-for-production-use";
     const sig = createHmac("sha256", `${secret}:unsubscribe`).update(`unsub|v1|${id}|daily_briefing`).digest("hex").slice(0, 32);
     const anon = await browser.newContext();
     const p = await anon.newPage();
