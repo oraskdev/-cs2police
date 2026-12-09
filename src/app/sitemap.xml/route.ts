@@ -1,11 +1,11 @@
 import { env } from "@/lib/env";
-import { SITEMAP_NAMES, sitemapUrls } from "@/lib/sitemap";
+import { sitemapChildren, sitemapUrls } from "@/lib/sitemap";
 
 export const revalidate = 600;
 
 /** Sitemap index. Child maps are split by section (each stays far below the 50k URL / 50 MB limits). */
 export async function GET() {
-  const parts = await Promise.all(SITEMAP_NAMES.map(async (n) => ({ n, urls: await sitemapUrls(n) })));
+  const parts = await Promise.all((await sitemapChildren()).map(async (n) => ({ n, urls: await sitemapUrls(n) })));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
     .map(({ n, urls }) => {
       const last = urls.map((u) => u.lastmod).filter(Boolean).sort().pop();

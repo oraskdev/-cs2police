@@ -15,7 +15,7 @@ import { getSetting } from "./settings";
 import { env } from "./env";
 import { providerFetch } from "./usage";
 import { aiAvailable, aiComplete } from "./ai";
-import { SITEMAP_NAMES, sitemapUrls } from "./sitemap";
+import { sitemapChildren, sitemapUrls } from "./sitemap";
 import { gscClient, inspectUrl, searchRows, sitemapStatus, submitSitemaps, type GscClient } from "./admin/gsc";
 import { expectedCtr, type GscRow } from "./admin/gsc-core";
 import type { Prisma, SeoUrlStatus } from "@prisma/client";
@@ -36,7 +36,7 @@ const pathOf = (url: string) => { try { return new URL(url).pathname || "/"; } c
 /** Syncs SeoUrlStatus with every URL our sitemaps list. URLs that left the sitemaps are kept but marked. */
 export async function syncUrls(): Promise<{ total: number; added: number; removed: number }> {
   const urls = new Set<string>();
-  for (const name of SITEMAP_NAMES) for (const u of await sitemapUrls(name).catch(() => [])) urls.add(u.loc);
+  for (const name of await sitemapChildren()) for (const u of await sitemapUrls(name).catch(() => [])) urls.add(u.loc);
   const existing = await db.seoUrlStatus.findMany({ select: { url: true, inSitemap: true } });
   const known = new Set(existing.map((e) => e.url));
   const important = new Set(IMPORTANT_PATHS.map((p) => `${env.origin}${p === "/" ? "/" : p}`));

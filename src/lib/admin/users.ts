@@ -477,6 +477,11 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     await tx.inventoryLeaderboardEntry.deleteMany({ where: { OR: [{ userId: id }, { steamId: u.steamId }] } });
     await tx.inventorySnapshot.deleteMany({ where: { steamId: u.steamId } });
     await tx.inventoryCrawlQueue.deleteMany({ where: { steamId: u.steamId } });
+    // Skin Intelligence: value history (by SteamID), watchlist/wishlist, portfolio and price alerts.
+    await tx.inventoryValuePoint.deleteMany({ where: { steamId: u.steamId } });
+    await tx.priceAlert.deleteMany({ where: { userId: id } });
+    await tx.skinListItem.deleteMany({ where: { userId: id } });
+    await tx.portfolioHolding.deleteMany({ where: { userId: id } });
     const notifications = await tx.notification.deleteMany({ where: { userId: id } });
     await tx.emailVerification.deleteMany({ where: { userId: id } });
     // Widgets (their load counts cascade) and developer API keys go with the account.

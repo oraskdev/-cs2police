@@ -19,6 +19,7 @@ export const WIDGETS = [
   { id: "esports", title: "Esports calendar", source: "provider" },
   { id: "achievements", title: "Achievements", source: "computed" },
   { id: "notifications", title: "Notifications", source: "yours" },
+  { id: "wishlist", title: "Skin wishlist", source: "yours" },
 ] as const;
 export type WidgetId = (typeof WIDGETS)[number]["id"];
 export const WIDGET_IDS = WIDGETS.map((w) => w.id) as WidgetId[];
@@ -49,6 +50,7 @@ export const SHORTCUTS = [
   { id: "esports", label: "Esports calendar", href: "/esports", external: false },
   { id: "briefing", label: "Daily briefing", href: "/briefing", external: false },
   { id: "report", label: "Prepare a report", href: "/report-now", external: false },
+  { id: "skins", label: "My skins", href: "/skins/portfolio", external: false },
 ] as const;
 export type ShortcutId = (typeof SHORTCUTS)[number]["id"];
 export const DEFAULT_SHORTCUTS: ShortcutId[] = ["launch-cs2", "briefing", "match-prep", "training", "vault", "match-review", "esports"];

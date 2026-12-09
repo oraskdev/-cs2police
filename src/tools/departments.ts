@@ -128,6 +128,8 @@ const CONTENT: Record<DepartmentSlug, Content> = {
       { q: "Does the price comparison scrape other marketplaces?", a: "No. You enter the offers you have seen yourself and it compares them including fees, with an optional cached Skinport reference price. We do not scrape services that do not allow it." },
     ],
     links: [
+      { href: "/skins", label: "CS2 skin reference", note: "Rarity, collection, float range, prices per wear and daily price history." },
+      { href: "/stickers", label: "CS2 sticker reference", note: "Tournament, capsule and current price for every sticker." },
       { href: "/guides/steam-account-security-for-cs2-players", label: "Steam account security", note: "Scams, API key theft and how to protect your items." },
       { href: "/steam-profile-checker", label: "Steam profile checker", note: "Confirm who you are trading with before you accept." },
       { href: "/guides/vac-ban-vs-game-ban", label: "VAC ban vs game ban", note: "Which bans affect trading and the market." },

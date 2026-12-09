@@ -12,6 +12,9 @@ import { enqueue, type Handler } from "./queue";
 import { purgeGiveawayContactData } from "../giveaway";
 import { validateDraft, slugify } from "../news";
 import { refreshPrices } from "../prices";
+import { snapshotPrices } from "../skins/history";
+import { evaluateAlerts } from "../skins/alerts";
+import { importCatalog } from "../skins/catalog";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { submitSitemaps } from "../admin/gsc";
@@ -165,6 +168,7 @@ export const handlers: Record<string, Handler> = {
     ]);
     await db.steamProfileCache.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });
     await db.inventorySnapshot.deleteMany({ where: { fetchedAt: { lt: new Date(now.getTime() - 7 * 86400_000) } } });
+    await db.inventoryValuePoint.deleteMany({ where: { at: { lt: new Date(now.getTime() - 400 * 86400_000) } } });
     await db.metricSnapshot.deleteMany({ where: { key: "cs2.status", ts: { lt: new Date(now.getTime() - 2 * 86400_000) } } });
     await purgeGiveawayContactData(now).catch(() => null); // giveaway emails and trade links, 90 days after the end
     return { evidenceCleared: ev.count, pageviews: pv.count, events: evts.count, nonces: nonce.count, rateLimits: rl.count, sessions: sess.count, archivedCases: arch.count, errors: errs.count, jobs: jobs.count };
@@ -223,8 +227,22 @@ export const handlers: Record<string, Handler> = {
   /** Skinport public price list → ItemPrice. At most one request per run; Skinport allows 8 per 5 minutes. */
   "prices.refresh": async () => {
     if (!(await flag("flag.inventory_lookup"))) return { skipped: "flag off" };
-    return refreshPrices();
+    const r = await refreshPrices();
+    // Only after a successful refresh: today's snapshot (first one of the day wins) and one alert evaluation.
+    const day = new Date().toISOString().slice(0, 10);
+    await enqueue("prices.snapshot", {}, { idempotencyKey: `prices.snapshot:${day}`, maxAttempts: 3 });
+    await enqueue("prices.alerts", {}, { idempotencyKey: `prices.alerts:${Date.now()}`, maxAttempts: 2 });
+    return r;
   },
+
+  /** Daily price history from the cached prices (no provider call). Skips while prices are stale. */
+  "prices.snapshot": async () => snapshotPrices(),
+
+  /** Price alerts against cached prices and snapshots (no provider call). */
+  "prices.alerts": async () => evaluateAlerts(),
+
+  /** Vendored skin/sticker catalogue → SkinCatalogItem when its version changed. */
+  "catalog.import": async (payload) => importCatalog({ force: payload?.force === true }),
 
   /** Re-values listed leaderboard accounts sequentially, oldest first; drops private, below-minimum and excluded ones. */
   "inventory.leaderboard_refresh": async () => {

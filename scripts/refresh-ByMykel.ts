@@ -1,5 +1,5 @@
 /**
- * Refresh the vendored ByMykel/CSGO-API snapshot (stickers + Doppler phases).
+ * Refresh the vendored ByMykel/CSGO-API snapshot (stickers, Doppler phases and the skin catalogue).
  *
  * Usage: npx tsx scripts/refresh-ByMykel.ts [--commit <40-char sha>] [--dry-run]
  *
@@ -12,11 +12,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
-import { acceptRefresh, buildDopplerDataset, buildStickerDataset, rawUrl, validateDopplerDataset, validateStickerDataset, BYMYKEL_REPO_URL, type DopplerDataset, type StickerDataset } from "../src/tools/research/bymykel";
+import { acceptRefresh, buildDopplerDataset, buildSkinDataset, buildStickerDataset, rawUrl, validateDopplerDataset, validateSkinDataset, validateStickerDataset, BYMYKEL_REPO_URL, type DopplerDataset, type SkinDataset, type StickerDataset } from "../src/tools/research/bymykel";
 
 const DIR = path.resolve(__dirname, "../src/tools/research/data");
 const STICKERS = path.join(DIR, "stickers.json.gz");
 const DOPPLER = path.join(DIR, "doppler.json");
+const SKINS = path.join(DIR, "skins.json.gz");
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -55,21 +56,28 @@ async function main() {
 
   const stickers = buildStickerDataset(await download(rawUrl(commit, "stickers.json")), { commit, fetchedAt });
   validateStickerDataset(stickers);
-  const doppler = buildDopplerDataset(await download(rawUrl(commit, "skins.json")), { commit, fetchedAt });
+  const skinsRaw = await download(rawUrl(commit, "skins.json"));
+  const doppler = buildDopplerDataset(skinsRaw, { commit, fetchedAt });
   validateDopplerDataset(doppler);
+  const skins = buildSkinDataset(skinsRaw, { commit, fetchedAt });
+  validateSkinDataset(skins);
 
   const oldS = current<StickerDataset>(STICKERS, true);
   const oldD = current<DopplerDataset>(DOPPLER, false);
   const gs = acceptRefresh(oldS?.rows.length ?? 0, stickers.rows.length);
   const gd = acceptRefresh(oldD?.entries.length ?? 0, doppler.entries.length);
+  const oldK = current<SkinDataset>(SKINS, true);
+  const gk = acceptRefresh(oldK?.rows.length ?? 0, skins.rows.length);
+  console.log(`skins: ${oldK?.rows.length ?? 0} -> ${skins.rows.length}`);
   console.log(`stickers: ${oldS?.rows.length ?? 0} -> ${stickers.rows.length}; doppler entries: ${oldD?.entries.length ?? 0} -> ${doppler.entries.length}`);
-  if (!gs.ok || !gd.ok) {
-    console.error(`Refusing to replace the snapshot: ${[gs.reason, gd.reason].filter(Boolean).join("; ")}`);
+  if (!gs.ok || !gd.ok || !gk.ok) {
+    console.error(`Refusing to replace the snapshot: ${[gs.reason, gd.reason, gk.reason].filter(Boolean).join("; ")}`);
     process.exit(1);
   }
   if (dry) { console.log("Dry run: validated, nothing written."); return; }
   writeFileSync(STICKERS, gzipSync(Buffer.from(JSON.stringify(stickers)), { level: 9 }));
   writeFileSync(DOPPLER, JSON.stringify(doppler) + "\n");
+  writeFileSync(SKINS, gzipSync(Buffer.from(JSON.stringify(skins)), { level: 9 }));
   console.log(`Wrote ${path.relative(process.cwd(), STICKERS)} and ${path.relative(process.cwd(), DOPPLER)}. Update docs/DATA_SOURCES.md with the new commit.`);
 }
 

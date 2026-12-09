@@ -294,25 +294,73 @@ function fromSnapshot(s: InventorySnapshot, fromCache: boolean): InventoryOk {
   return {
     ok: true, steamId: s.steamId, totalUsdCents: s.totalUsdCents, itemCount: s.itemCount, pricedCount: s.pricedCount, unpricedCount: s.unpricedCount, nonMarketableCount: s.nonMarketableCount,
     topItems: s.topItems as unknown as TopItem[], byType: s.byType as unknown as TypeBreakdown[], items: s.items as unknown as InventoryItem[], truncated: s.truncated,
-    fetchedAt: s.fetchedAt.toISOString(), source: s.source === "community" || s.source === "steamwebapi" ? s.source : "steam_api", priceAsOf: s.priceAsOf.toISOString(),
+    fetchedAt: s.fetchedAt.toISOString(), source: s.source === "community" || s.source === "steamwebapi" || s.source === "import" ? s.source : "steam_api", priceAsOf: s.priceAsOf.toISOString(),
     pricesStale: s.fetchedAt.getTime() - s.priceAsOf.getTime() > PRICE_STALE_MS, fromCache,
   };
 }
 
+/**
+ * Appends one dated point to the inventory value history. Called for every successful valuation (never for a cached
+ * answer, an error or an empty inventory). Owner imports are stored with source "import" and are shown only to the
+ * signed-in owner.
+ */
+export async function recordValuePoint(steamId: string, v: { totalUsdCents: number; itemCount: number; pricedCount: number; unpricedCount: number; nonMarketableCount: number; priceAsOf: Date }, source: string, at = new Date()): Promise<void> {
+  await db.inventoryValuePoint.create({ data: { steamId, at, source, totalUsdCents: v.totalUsdCents, itemCount: v.itemCount, pricedCount: v.pricedCount, unpricedCount: v.unpricedCount, nonMarketableCount: v.nonMarketableCount, priceAsOf: v.priceAsOf } });
+}
+
+export type ValuePoint = { at: string; totalUsdCents: number; itemCount: number; pricedCount: number; source: string };
+
+/** History for one account, oldest first. `includeImports` only for the signed-in owner of that SteamID. */
+export async function valueHistory(steamId: string, opts: { includeImports?: boolean; days?: number } = {}): Promise<ValuePoint[]> {
+  if (!isSteamId64(steamId)) return [];
+  const rows = await db.inventoryValuePoint.findMany({
+    where: { steamId, at: { gte: new Date(Date.now() - (opts.days ?? 400) * 86400_000) }, ...(opts.includeImports ? {} : { source: { not: "import" } }) },
+    orderBy: { at: "desc" }, take: 2000,
+  });
+  return rows.reverse().map((r) => ({ at: r.at.toISOString(), totalUsdCents: r.totalUsdCents, itemCount: r.itemCount, pricedCount: r.pricedCount, source: r.source }));
+}
+
+// Request economy: one Steam lookup per account at a time (concurrent visitors share it), and a short pause after
+// Steam failed for an account so repeated clicks do not spend more requests on an answer that will not change.
+const inflight = new Map<string, Promise<InventoryResult>>();
+const recentFailure = new Map<string, { until: number; state: Exclude<InventoryErrorState, "no_prices">; rateLimited?: boolean }>();
+const FAILURE_TTL_MS = { steam_error: 2 * 60_000, private: 10 * 60_000, empty: 10 * 60_000 } as const;
+
+/** Test hook: forget the in-memory request de-duplication state. */
+export function resetInventoryRequestCache(): void { inflight.clear(); recentFailure.clear(); }
+
 /** `strict`: never fall back to an older snapshot when Steam fails (background jobs need the real outcome). */
 export async function valueInventory(steamId: string, opts: FetchOpts & { fresh?: boolean; strict?: boolean } = {}): Promise<InventoryResult> {
   if (!isSteamId64(steamId)) throw new Error("invalid SteamID64");
+  const key = `${steamId}|${opts.fresh ? 1 : 0}|${opts.strict ? 1 : 0}|${opts.officialOnly ? 1 : 0}`;
+  const running = inflight.get(key);
+  if (running) return running;
+  const p = valueInventoryOnce(steamId, opts).finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+
+async function valueInventoryOnce(steamId: string, opts: FetchOpts & { fresh?: boolean; strict?: boolean }): Promise<InventoryResult> {
   const cached = await db.inventorySnapshot.findUnique({ where: { steamId } });
   if (cached && !opts.fresh && Date.now() - cached.fetchedAt.getTime() < SNAPSHOT_TTL_MS) return fromSnapshot(cached, true);
   const ps = await priceStatus();
   if (!ps.asOf || (await db.itemPrice.count()) === 0) return cached && !opts.strict ? fromSnapshot(cached, true) : err(steamId, "no_prices");
+  // Background jobs (strict) always ask Steam; visitors get the recent failure instead of a new request.
+  const failed = opts.strict ? undefined : recentFailure.get(steamId);
+  if (failed && failed.until > Date.now()) {
+    if (failed.state === "steam_error" && cached) return fromSnapshot(cached, true);
+    return { ...err(steamId, failed.state), ...(failed.rateLimited ? { rateLimited: true } : {}) };
+  }
   const inv = await fetchInventory(steamId, opts);
   if (!inv.ok) {
+    recentFailure.set(steamId, { until: Date.now() + FAILURE_TTL_MS[inv.state], state: inv.state, rateLimited: inv.rateLimited });
+    if (recentFailure.size > 5000) recentFailure.delete(recentFailure.keys().next().value!);
     // Steam trouble: an older valuation, clearly dated, is better than nothing. Private or empty: the old one is dropped.
     if (inv.state === "steam_error" && cached && !opts.strict) return fromSnapshot(cached, true);
     if (inv.state !== "steam_error" && cached) await db.inventorySnapshot.deleteMany({ where: { steamId } });
     return { ...err(steamId, inv.state), ...(inv.rateLimited ? { rateLimited: true } : {}) };
   }
+  recentFailure.delete(steamId);
   const groups = groupItems(inv.assets, inv.descriptions);
   const v = valueItems(groups, await pricesFor(groups.filter((g) => g.marketable && g.marketHashName).map((g) => g.marketHashName!)));
   const data = {
@@ -321,7 +369,82 @@ export async function valueInventory(steamId: string, opts: FetchOpts & { fresh?
     truncated: inv.truncated, fetchedAt: new Date(), source: inv.source, priceAsOf: ps.asOf,
   };
   const saved = await db.inventorySnapshot.upsert({ where: { steamId }, create: { steamId, ...data }, update: data });
+  await recordValuePoint(steamId, { ...v, priceAsOf: ps.asOf }, inv.source, saved.fetchedAt).catch((e) => console.warn(`inventory.history ${String(e).slice(0, 120)}`));
   return fromSnapshot(saved, false);
+}
+
+// ——————————————————————————— Manual import (owner-pasted public inventory JSON) ———————————————————————————
+
+/** Upper bound for a pasted or uploaded inventory JSON (a full 2,000-item page is usually 1–4 MB). */
+export const IMPORT_MAX_BYTES = 12 * 1024 * 1024;
+export const IMPORT_MAX_PAGES = 5;
+
+export type ImportParse = { ok: true; assets: RawAsset[]; descriptions: RawDescription[]; ownerSteamId: string | null; more: boolean } | { ok: false; error: string };
+
+/**
+ * Reads the JSON a user copied from https://steamcommunity.com/inventory/<steamid64>/730/2?l=english&count=2000
+ * (one page, or an array of up to five pages). Uses the same parser as the automatic path. Steam's community JSON
+ * does not name the owner; when a SteamID is present (a `steamid` field) it is returned so the caller can compare it
+ * with the signed-in account.
+ */
+export function parseImport(raw: string): ImportParse {
+  if (raw.length > IMPORT_MAX_BYTES) return { ok: false, error: `That file is too large (limit ${Math.round(IMPORT_MAX_BYTES / 1024 / 1024)} MB).` };
+  let body: unknown;
+  try { body = JSON.parse(raw); } catch { return { ok: false, error: "That is not valid JSON. Copy the whole page Steam shows, from the first { to the last }." }; }
+  const pages = Array.isArray(body) ? body : [body];
+  if (!pages.length || pages.length > IMPORT_MAX_PAGES) return { ok: false, error: `Paste one inventory page, or a list of at most ${IMPORT_MAX_PAGES} pages.` };
+  const assets: RawAsset[] = [];
+  const descriptions = new Map<string, RawDescription>();
+  let owner: string | null = null, more = false;
+  for (const page of pages) {
+    if (page && typeof page === "object" && !Array.isArray(page)) {
+      const o = page as Record<string, unknown>;
+      if (o.success === false || o.success === 0) return { ok: false, error: "Steam's answer says the request failed (success: false). Make sure the inventory is public and try again later." };
+      for (const k of ["steamid", "steam_id", "steamId"]) {
+        const v = str(o[k]);
+        if (v && isSteamId64(v)) {
+          if (owner && owner !== v) return { ok: false, error: "These pages belong to different Steam accounts." };
+          owner = v;
+        }
+      }
+    }
+    const p = parseInventoryPage(page);
+    if (!p) return { ok: false, error: "This does not look like a Steam inventory page (no assets or descriptions found)." };
+    assets.push(...p.assets);
+    for (const d of p.descriptions) descriptions.set(`${d.classid}_${d.instanceid}`, d);
+    more = p.more;
+  }
+  if (!assets.length) return { ok: false, error: "The JSON contains no CS2 items. If your inventory is private Steam returns an empty or null answer." };
+  return { ok: true, assets, descriptions: [...descriptions.values()], ownerSteamId: owner, more };
+}
+
+export type ImportResult =
+  | { ok: true; valuation: InventoryOk; saved: boolean; reason: string | null; history: ValuePoint[] }
+  | { ok: false; status: number; error: string };
+
+/**
+ * Values pasted inventory JSON with our cached prices. Saved (as a private history point) only for a signed-in Steam
+ * user, and only when the JSON does not name a different SteamID. Never written to the public snapshot cache and never
+ * listed on the leaderboard: a pasted file cannot be verified as genuine.
+ */
+export async function importInventory(raw: string, user: { id: string; steamId: string } | null): Promise<ImportResult> {
+  const parsed = parseImport(raw);
+  if (!parsed.ok) return { ok: false, status: 400, error: parsed.error };
+  const ps = await priceStatus();
+  if (!ps.asOf || (await db.itemPrice.count()) === 0) return { ok: false, status: 503, error: INVENTORY_MESSAGES.no_prices };
+  const groups = groupItems(parsed.assets, parsed.descriptions);
+  const v = valueItems(groups, await pricesFor(groups.filter((g) => g.marketable && g.marketHashName).map((g) => g.marketHashName!)));
+  const now = new Date();
+  let saved = false, reason: string | null = null;
+  if (!user) reason = "Not saved: you are not signed in. Sign in with Steam to keep a private history of your imports.";
+  else if (!isSteamId64(user.steamId)) reason = "Not saved: your account is not linked to a Steam account.";
+  else if (parsed.ownerSteamId && parsed.ownerSteamId !== user.steamId) reason = "Not saved: this JSON names a different Steam account than the one you are signed in with. Shown as a one-off valuation only.";
+  else { await recordValuePoint(user.steamId, { ...v, priceAsOf: ps.asOf }, "import", now); saved = true; }
+  const valuation: InventoryOk = {
+    ok: true, steamId: saved ? user!.steamId : parsed.ownerSteamId ?? "", ...v, items: v.items.slice(0, 3000), truncated: parsed.more,
+    fetchedAt: now.toISOString(), source: "import", priceAsOf: ps.asOf.toISOString(), pricesStale: ps.stale, fromCache: false,
+  };
+  return { ok: true, valuation, saved, reason, history: saved ? await valueHistory(user!.steamId, { includeImports: true }) : [] };
 }
 
 // ——————————————————————————— Leaderboard: listing, exclusion, removal ———————————————————————————
@@ -355,6 +478,7 @@ async function dropListing(steamId: string): Promise<void> {
 /** Removes every trace we hold for an excluded account: board row, cached valuation, crawl queue row. */
 async function purgeAccount(steamId: string): Promise<void> {
   await db.inventoryLeaderboardEntry.deleteMany({ where: { steamId } });
+  await db.inventoryValuePoint.deleteMany({ where: { steamId } });
   await db.inventorySnapshot.deleteMany({ where: { steamId } });
   await db.inventoryCrawlQueue.deleteMany({ where: { steamId } });
 }

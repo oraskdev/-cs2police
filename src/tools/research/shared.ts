@@ -53,3 +53,11 @@ export function thumb(url: string | null, px = 128): string | null {
   if (!url) return null;
   return url.startsWith(ECON) ? `${url}/${px}fx${px}f` : url;
 }
+
+/**
+ * Trimmed skin catalogue (one row per skin name; Doppler phases merged into `ph`). Wear bitmask bit i = WEARS[i].
+ * Lookup lists keep the file small: `r` indexes `rarities`, `col` and `cr` index `sources`.
+ */
+export const WEARS = ["Factory New", "Minimal Wear", "Field-Tested", "Well-Worn", "Battle-Scarred"] as const;
+export type SkinRow = { n: string; w: string; f: string; c: string; r: number; lo: number | null; hi: number | null; st: 0 | 1; sv: 0 | 1; wr: number; col: number[]; cr: number[]; ph: string[]; img: string; pi: number | null };
+export type SkinDataset = { v: 1; source: StickerDataset["source"]; rarities: { name: string; color: string }[]; sources: string[]; rows: SkinRow[] };
