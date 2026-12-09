@@ -1,0 +1,7 @@
+# Tool expansion: December 2026
+
+50 requested ideas mapped to unique slugs, with 39 browser/manual-input or existing-source utilities implemented and 11 unavailable pending verified datasets. Unavailable pages use the existing noindex/exclusion rules and are not counted or shown in the free-tool directory. No invented prices, lineups, server lists, rating formulas or benchmark values. All existing and new tools have compact category-colored symbols on shared cards and headings. Free keyword variations, sitemap filtering, FAQ and software structured data, and completion analytics inherit the existing registry and page shell.
+
+Manual tools are explicitly labeled as such. Browser connection tests measure HTTP requests to this site, not UDP ping or packet loss. Mouse and keyboard tests measure browser events, not device hardware latency. Hardware estimates are input-based scenarios, not benchmark predictions. Demo timeline is bounded to the first 256 KB and does not reconstruct gameplay. Price lookup uses cached Skinport data; comparison and personal price history use user-entered observations.
+
+Before calling the expansion live, verify the deployment commit, type/build checks, calculator unit tests and browser smoke tests. Pending datasets: HLTV rating methodology; Case Hardened pattern classification; Doppler paint-kit reference; sticker catalog; grenade, smoke and flash lineups; spray/recoil patterns; wall penetration reference; community server list.

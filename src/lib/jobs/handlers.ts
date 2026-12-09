@@ -13,6 +13,7 @@ import { validateDraft, slugify } from "../news";
 import { refreshPrices } from "../prices";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
+import { submitSitemaps } from "../admin/gsc";
 
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -199,6 +200,14 @@ export const handlers: Record<string, Handler> = {
     }
     await db.setting.upsert({ where: { key: "seo.indexnow.last" }, create: { key: "seo.indexnow.last", value: { at: new Date().toISOString(), submitted: urls.length } }, update: { value: { at: new Date().toISOString(), submitted: urls.length } } });
     return { submitted: urls.length };
+  },
+
+  /** Daily sitemap resubmission to Google Search Console; skipped when not configured or already done today. */
+  "seo.gsc_sitemaps": async () => {
+    const r = await submitSitemaps("auto");
+    if ("skipped" in r) return r;
+    if (r.failed.length && !r.submitted.length) throw new Error(r.failed[0].error);
+    return { submitted: r.submitted.length, failed: r.failed.length };
   },
 
   /** Skinport public price list → ItemPrice. At most one request per run; Skinport allows 8 per 5 minutes. */

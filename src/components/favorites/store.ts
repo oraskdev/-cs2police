@@ -38,11 +38,23 @@ async function api(method: string, payload?: unknown): Promise<Favorite[]> {
   return dedupeFavorites(j.favorites);
 }
 
+/** One-time import of the earlier device-only favorites (cs2p:favorites:v1, tool slugs) and recents (cs2p:recent:v1). */
+const LEGACY_FAV = "cs2p:favorites:v1", LEGACY_RECENT = "cs2p:recent:v1";
+function migrateLegacy() {
+  const slugs = (k: string) => { const v = readLs<unknown>(k, []); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && /^[a-z0-9-]{1,80}$/.test(x)) : []; };
+  const fav = slugs(LEGACY_FAV), rec = slugs(LEGACY_RECENT);
+  if (fav.length) writeLs(LS_FAVORITES, dedupeFavorites([...readLs<unknown[]>(LS_FAVORITES, []), ...fav.map((ref) => ({ kind: "tool", ref }))]));
+  if (rec.length && !readLs<unknown[]>(LS_RECENT_TOOLS, []).length) writeLs(LS_RECENT_TOOLS, rec.slice(0, 20).map((slug, i) => ({ slug, at: Date.now() - i * 1000 })));
+  if (fav.length) writeLs(LEGACY_FAV, null);
+  if (rec.length) writeLs(LEGACY_RECENT, null);
+}
+
 let initPromise: Promise<void> | null = null;
 
 export function initFavorites(): Promise<void> {
   if (initPromise) return initPromise;
   initPromise = (async () => {
+    migrateLegacy();
     set({ items: readLocal() });
     const me = await fetchMe();
     if (!me.user) { set({ ready: true, signedIn: false }); return; }

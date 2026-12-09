@@ -582,14 +582,4 @@ export const steamTools: ToolMeta[] = [
     status: "live",
     tests: ["tests/unit/core/esports.test.ts", "tests/integration/esports.test.ts"],
   },
-  // ——— Honest "unavailable" entries: not indexed, not in sitemaps, not counted as shipped ———
-  ...(
-    [
-      ["cs2-skin-price-comparison", "CS2 Skin Price Comparison", "Compare skin prices across marketplaces.", "Needs licensed marketplace price data. We do not scrape restricted services."],
-    ] as const
-  ).map(([slug, name, blurb, reason]): ToolMeta => ({
-    slug, name, title: `${name} (not yet available)`, description: `${blurb} This tool is not available yet: ${reason}`, h1: name, category: slug.includes("faceit") || slug.includes("tournament") ? "gameplay" : "economy",
-    department: slug.includes("tournament") ? "pro-zone" : "skin-intelligence",
-    blurb, keywords: [], summary: `${blurb} It is not available yet.`, howTo: [], sections: [], faq: [], sources: [], dataDeps: [reason], updated: U, related: [], status: "unavailable", unavailableReason: reason, tests: [],
-  })),
 ];

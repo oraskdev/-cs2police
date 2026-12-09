@@ -72,6 +72,7 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "content.outdated", intervalSec: 86400, description: "Flag content and tool data that needs re-review" },
   { type: "alerts.check", intervalSec: 900, description: "Check error-rate thresholds and route alerts" },
   { type: "seo.indexnow", intervalSec: 3600, description: "Submit changed public URLs to IndexNow (if configured)" },
+  { type: "seo.gsc_sitemaps", intervalSec: 86400, description: "Resubmit our sitemaps to Google Search Console, at most once a day (if configured)" },
   { type: "prices.refresh", intervalSec: 1800, description: "Refresh CS2 item prices from the Skinport public price list" },
   { type: "inventory.leaderboard_refresh", intervalSec: 3600, description: "Re-value listed inventory leaderboard accounts (oldest first) and drop private or below-minimum ones" },
   { type: "esports.matches", intervalSec: 1800, description: "Refresh live, upcoming and recent pro CS2 matches from PandaScore (cached for the /esports pages)" },

@@ -43,6 +43,7 @@ export const env = {
   get nowpaymentsSandbox() { return opt("NOWPAYMENTS_SANDBOX") === "1"; },
   get anthropicApiKey() { return opt("ANTHROPIC_API_KEY"); },
   get openaiApiKey() { return opt("OPENAI_API_KEY"); },
+  get pandaScoreToken() { return opt("PANDASCORE_API_TOKEN"); },
   get resendApiKey() { return opt("RESEND_API_KEY"); },
   get emailFrom() { return opt("EMAIL_FROM") ?? "CS2Police <notices@cs2police.com>"; },
   /** Optional dedicated-IP relay for Steam's public inventory endpoint, e.g. https://relay.example.com/inventory */
