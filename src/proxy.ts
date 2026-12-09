@@ -16,7 +16,9 @@ const CSP = [
   "worker-src 'self'",
 ].join("; ");
 
-const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|share|unsubscribe|skins\/portfolio)(\/|$)/;
+// /teams (Team Finder and private team workspaces) is never indexed. /tournaments is not listed: only a public, completed
+// tournament may be indexed, and every other tournament page sends noindex in its own metadata.
+const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|share|unsubscribe|skins\/portfolio|teams)(\/|$)/;
 
 type Redirects = Record<string, { to: string | null; status: number }>;
 let cache: { at: number; map: Redirects } | null = null;

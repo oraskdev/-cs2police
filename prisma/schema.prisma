@@ -1569,3 +1569,305 @@ model PriceAlert {
   @@index([userId])
   @@index([active, marketHashName])
 }
+
+// ——— Team Finder, team workspace & tournament organizer (spec 22–24) ———
+
+/// Opt-in Team Finder profile. Hidden by default. Contact details are never shown on the listing:
+/// discordHandle is revealed only to a user whose contact request this user accepted (TeamContactRequest.revealed).
+model TeamFinderListing {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  /// "HIDDEN" | "SIGNED_IN" | "PUBLIC" (public listings are still never indexed)
+  visibility      String    @default("HIDDEN")
+  region          String
+  languages       String[]  @default([])
+  /// "premier" | "faceit" | "self" (self-declared skill)
+  skillKind       String    @default("self")
+  skillValue      String
+  maps            String[]  @default([])
+  roles           String[]  @default([])
+  /// [{ day: 0-6 (Mon=0), from: "HH:MM", to: "HH:MM" }] in `timezone`
+  availability    Json      @default("[]")
+  timezone        String    @default("UTC")
+  /// "competitive" | "casual" | "both"
+  goal            String    @default("both")
+  /// "team" | "players" | "both"
+  lookingFor      String    @default("team")
+  about           String    @default("")
+  /// Private: only revealed after the owner accepts a contact request and chooses to share it.
+  discordHandle   String?
+  hiddenByAdminAt DateTime?
+  hiddenReason    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([visibility, updatedAt])
+}
+
+/// A private message asking a Team Finder listing owner to share contact details.
+model TeamContactRequest {
+  id          String    @id @default(cuid())
+  fromUserId  String
+  toUserId    String
+  message     String
+  messageHash String
+  /// "PENDING" | "ACCEPTED" | "DECLINED" | "WITHDRAWN"
+  status      String    @default("PENDING")
+  /// What the recipient chose to reveal on acceptance: { steamProfile?: string, discord?: string }
+  revealed    Json?
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  @@index([toUserId, status, createdAt])
+  @@index([fromUserId, createdAt])
+  @@index([fromUserId, messageHash, createdAt])
+}
+
+/// A user's block of another user in community features (Team Finder, contact requests, team invites).
+model CommunityBlock {
+  id        String   @id @default(cuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+model Team {
+  id              String            @id @default(cuid())
+  name            String
+  tag             String?
+  favoriteMaps    String[]          @default([])
+  createdById     String?
+  hiddenByAdminAt DateTime?
+  hiddenReason    String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  members         TeamMember[]
+  invites         TeamInvite[]
+  notes           TeamNote[]
+  events          TeamEvent[]
+  matches         TeamMatch[]
+  matchLinks      TeamMatchLink[]
+  configShares    TeamConfigShare[]
+  boards          TeamBoard[]
+}
+
+model TeamMember {
+  id       String   @id @default(cuid())
+  teamId   String
+  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId   String
+  /// "OWNER" | "CAPTAIN" | "MEMBER"
+  role     String   @default("MEMBER")
+  joinedAt DateTime @default(now())
+
+  @@unique([teamId, userId])
+  @@index([userId])
+}
+
+/// Invite link (tokenHash set) or a direct invite to one registered user (invitedUserId set).
+model TeamInvite {
+  id            String    @id @default(cuid())
+  teamId        String
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  tokenHash     String?   @unique
+  invitedUserId String?
+  createdById   String
+  expiresAt     DateTime
+  maxUses       Int       @default(1)
+  uses          Int       @default(0)
+  revokedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([teamId])
+  @@index([invitedUserId])
+}
+
+model TeamNote {
+  id        String   @id @default(cuid())
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  authorId  String?
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([teamId, updatedAt])
+}
+
+model TeamEvent {
+  id          String   @id @default(cuid())
+  teamId      String
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  /// "TRAINING" | "MATCH"
+  kind        String
+  title       String
+  startsAt    DateTime
+  /// IANA time zone the event was entered in (display only; startsAt is UTC)
+  timezone    String
+  durationMin Int      @default(60)
+  opponent    String?
+  notes       String?
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  @@index([teamId, startsAt])
+}
+
+/// A team match result entered by a captain or owner (labelled "entered by team").
+model TeamMatch {
+  id          String   @id @default(cuid())
+  teamId      String
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  playedAt    DateTime
+  map         String
+  opponent    String
+  roundsWon   Int
+  roundsLost  Int
+  notes       String?
+  enteredById String?
+  createdAt   DateTime @default(now())
+
+  @@index([teamId, playedAt])
+}
+
+/// A member's own manually recorded match (MatchRecord) tagged to the team.
+model TeamMatchLink {
+  id            String   @id @default(cuid())
+  teamId        String
+  team          Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  matchRecordId String
+  userId        String
+  createdAt     DateTime @default(now())
+
+  @@unique([teamId, matchRecordId])
+  @@index([userId])
+  @@index([matchRecordId])
+}
+
+/// A member's Config Vault item shared read-only with the team. Removed when the config is deleted.
+model TeamConfigShare {
+  id        String   @id @default(cuid())
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  configId  String
+  userId    String
+  createdAt DateTime @default(now())
+
+  @@unique([teamId, configId])
+  @@index([userId])
+}
+
+/// A tactical planning board: map slug plus markers/text as JSON (schematic viewBox units).
+model TeamBoard {
+  id          String   @id @default(cuid())
+  teamId      String
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  map         String
+  name        String
+  data        Json     @default("{}")
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([teamId, updatedAt])
+}
+
+/// Community tournament. No wagering, entry fees or prize handling.
+model Tournament {
+  id               String             @id @default(cuid())
+  organizerId      String
+  name             String
+  description      String             @default("")
+  /// "SINGLE_ELIM" | "DOUBLE_ELIM" | "ROUND_ROBIN"
+  format           String
+  /// "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED"
+  status           String             @default("DRAFT")
+  /// "PRIVATE" | "PUBLIC" (public result page only when the organizer opts in)
+  visibility       String             @default("PRIVATE")
+  openRegistration Boolean            @default(false)
+  maxEntries       Int                @default(16)
+  bestOf           Int                @default(1)
+  startsAt         DateTime?
+  timezone         String             @default("UTC")
+  hiddenByAdminAt  DateTime?
+  hiddenReason     String?
+  completedAt      DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  entries          TournamentEntry[]
+  matches          TournamentMatch[]
+  invites          TournamentInvite[]
+
+  @@index([organizerId])
+  @@index([visibility, status])
+}
+
+/// A tournament participant: a team, a registered player or a named participant without an account.
+model TournamentEntry {
+  id           String     @id @default(cuid())
+  tournamentId String
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  name         String
+  teamId       String?
+  /// The registered player who entered (or was invited); manages the entry together with the team's owner/captains.
+  userId       String?
+  /// "INVITED" | "CONFIRMED" | "WITHDRAWN"
+  status       String     @default("CONFIRMED")
+  seed         Int?
+  createdAt    DateTime   @default(now())
+
+  @@index([tournamentId])
+  @@index([teamId])
+  @@index([userId])
+}
+
+/// Invite link for a tournament: a team captain/owner or a player redeems it to register.
+model TournamentInvite {
+  id           String     @id @default(cuid())
+  tournamentId String
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tokenHash    String     @unique
+  expiresAt    DateTime
+  maxUses      Int        @default(16)
+  uses         Int        @default(0)
+  revokedAt    DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([tournamentId])
+}
+
+/// One bracket or round-robin match. Participants of elimination matches are derived from srcA/srcB and confirmed results.
+model TournamentMatch {
+  id            String     @id @default(cuid())
+  tournamentId  String
+  tournament    Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  /// Stable key within the tournament, e.g. "W1-0", "L2-1", "GF1", "GF2", "R3-2"
+  code          String
+  /// "W" | "L" | "GF" | "RR"
+  bracket       String
+  round         Int
+  idx           Int
+  srcA          Json
+  srcB          Json
+  /// Maps (or games) won by each side
+  scoreA        Int?
+  scoreB        Int?
+  /// Total rounds won by each side (round-difference tiebreak)
+  roundsA       Int?
+  roundsB       Int?
+  /// "A" | "B" | "D" (draw, round robin only)
+  winner        String?
+  /// "OPEN" | "REPORTED" | "CONFIRMED" | "DISPUTED"
+  status        String     @default("OPEN")
+  reportedById  String?
+  reportedSide  String?
+  confirmedById String?
+  disputeNote   String?
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([tournamentId, code])
+}

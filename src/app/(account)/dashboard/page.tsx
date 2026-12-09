@@ -87,6 +87,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <Link href="/vault" className="btn btn-ghost">Config vault</Link>
           <Link href="/dashboard/share-cards" className="btn btn-ghost">Share cards</Link>
           <Link href="/skins/portfolio" className="btn btn-ghost">My skins</Link>
+          <Link href="/teams?tab=teams" className="btn btn-ghost">Teams &amp; Team Finder</Link>
+          <Link href="/tournaments" className="btn btn-ghost">Tournaments</Link>
           <Link href="/match-prep" className="btn btn-ghost">Before match</Link>
           <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
         </div>

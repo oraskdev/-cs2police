@@ -7,7 +7,7 @@ import { Empty, F, FilterBar, Kpi, PageHead, Pager, fmtDT } from "@/components/a
 export const metadata = { title: "Abuse reports" };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
-const TYPE_LABEL: Record<string, string> = { case_misuse: "Case misuse", harassment: "Harassment", content: "Content", impersonation: "Impersonation", other: "Other" };
+const TYPE_LABEL: Record<string, string> = { case_misuse: "Case misuse", harassment: "Harassment", content: "Content", impersonation: "Impersonation", other: "Other", team_finder: "Team Finder", team: "Team", tournament: "Tournament" };
 const tone = (s: string) => (s === "OPEN" ? "badge-warn" : s === "RESOLVED" ? "badge-ok" : "");
 
 export default async function AbusePage({ searchParams }: { searchParams: SP }) {

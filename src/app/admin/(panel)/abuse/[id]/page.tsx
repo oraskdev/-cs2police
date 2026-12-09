@@ -4,6 +4,7 @@ import { adminPage } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { can } from "@/lib/rbac";
 import { abuseLinks } from "@/lib/admin/safety";
+import { communitySubject } from "@/lib/community/moderation";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { Card, PageHead, fmtDT } from "@/components/admin/ui";
 
@@ -14,10 +15,11 @@ export default async function AbuseDetailPage({ params }: { params: Promise<{ id
   const { id } = await params;
   const r = await db.abuseReport.findUnique({ where: { id } });
   if (!r) notFound();
-  const [links, reporter, resolver] = await Promise.all([
+  const [links, reporter, resolver, community] = await Promise.all([
     abuseLinks(r.subjectRef).catch(() => null),
     r.reporterUserId ? db.user.findUnique({ where: { id: r.reporterUserId }, select: { id: true, personaName: true } }) : null,
     r.resolvedById ? db.user.findUnique({ where: { id: r.resolvedById }, select: { id: true, personaName: true } }) : null,
+    communitySubject(r.subjectRef).catch(() => null),
   ]);
   const mod = can(user.role, "cases.moderate");
   const noMod = mod ? undefined : "Requires the cases.moderate permission.";
@@ -57,6 +59,30 @@ export default async function AbuseDetailPage({ params }: { params: Promise<{ id
               </ul>
             )}
           </Card>
+
+          {community && (
+            <Card title="Community item">
+              {!community.exists ? <p className="text-sm text-mute">The reported {community.kind} no longer exists (deleted by its owner or with their account).</p> : (
+                <div className="grid gap-2 text-sm">
+                  <p className="text-silver">
+                    {community.kind === "listing" || community.kind === "contact" ? <>Team Finder {community.kind === "contact" ? "contact request" : "listing"}</> : community.kind === "team" ? <>Team <strong>{"name" in community ? community.name : ""}</strong> ({"members" in community ? community.members : 0} members)</> : <>Tournament <strong>{"name" in community ? community.name : ""}</strong> · {"status" in community ? community.status : ""} · {"visibility" in community ? community.visibility : ""}</>}
+                    {community.hidden && <span className="badge badge-warn ml-2">hidden</span>}
+                  </p>
+                  {"about" in community && community.about && <p className="whitespace-pre-wrap break-words rounded-lg border border-line bg-ink p-2 text-silver">{community.about}</p>}
+                  {community.user && <p>{community.kind === "tournament" ? "Organizer" : community.kind === "team" ? "Owner" : "Author"}: <Link className="text-blue-2 hover:underline" href={`/admin/users/${community.user.id}`}>{community.user.personaName}</Link> <span className="mono text-mute">{community.user.steamId}</span></p>}
+                  <p className="text-xs text-dim">Staff see metadata only: a team&apos;s private notes, boards and schedule are never shown here.</p>
+                  {(() => {
+                    const kind = community.kind === "contact" ? "listing" : community.kind;
+                    const target = community.kind === "contact" || community.kind === "listing" ? ("listingId" in community ? community.listingId : null) : community.id;
+                    if (!target) return <p className="text-mute">The sender has no Team Finder listing to hide; restrict the account instead if needed.</p>;
+                    return community.hidden
+                      ? <ActionButton label={`Restore ${kind}`} url="/api/admin/community" payload={{ kind, id: target, hidden: false }} reason confirm={`Make this ${kind} visible again?`} disabled={!mod} disabledReason={noMod} />
+                      : <ActionButton label={`Hide ${kind}`} tone="danger" url="/api/admin/community" payload={{ kind, id: target, hidden: true }} reason confirm={`Hide this ${kind} from search and public pages? Its owner sees the reason.`} disabled={!mod} disabledReason={noMod} />;
+                  })()}
+                </div>
+              )}
+            </Card>
+          )}
 
           <Card title="Resolution">
             {r.status === "OPEN" ? (

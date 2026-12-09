@@ -11,6 +11,7 @@ import { HttpError } from "./session";
 import { eraseFeedback, exportFeedback } from "./feedback";
 import { eraseLibrary, exportLibrary } from "./config-library/server";
 import { eraseShares, exportShares } from "./cards/server";
+import { eraseCommunity, exportCommunity } from "./community/moderation";
 
 /* ───────────────────────── Notification preferences ───────────────────────── */
 
@@ -215,6 +216,7 @@ export async function exportUserData(userId: string) {
     db.priceAlert.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
     db.inventoryValuePoint.findMany({ where: { steamId: user.steamId }, orderBy: { at: "asc" } }),
   ]);
+  const community = await exportCommunity(userId);
 
   return {
     export: {
@@ -287,6 +289,8 @@ export async function exportUserData(userId: string) {
       priceAlerts: priceAlerts.map((a) => ({ kind: a.kind, marketHashName: a.marketHashName, thresholdUsd: a.thresholdUsdCents === null ? null : (a.thresholdUsdCents / 100).toFixed(2), pct: a.pct, window: a.window, direction: a.direction, email: a.email, active: a.active, lastFiredAt: iso(a.lastFiredAt), createdAt: iso(a.createdAt) })),
       inventoryValueHistory: valueHistory.map((v) => ({ at: iso(v.at), totalUsd: (v.totalUsdCents / 100).toFixed(2), itemCount: v.itemCount, pricedCount: v.pricedCount, source: v.source, pricesAsOf: iso(v.priceAsOf) })),
     },
+    // Team Finder listing, contact requests, blocks, teams and tournaments.
+    community,
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -347,6 +351,8 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     // Published library configs (with their ratings/favourites/reports), the user's own ratings and favourites, and share links.
     await eraseLibrary(tx, userId);
     await eraseShares(tx, userId);
+    // Team Finder listing, contact requests, blocks, team memberships and unfinished tournaments they organized.
+    await eraseCommunity(tx, userId);
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });

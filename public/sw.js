@@ -7,7 +7,7 @@
 const VERSION = "v3";
 const CACHE = "cs2p-static-" + VERSION;
 const PAGES = "cs2p-pages-" + VERSION;
-const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|favorites|search|share|unsubscribe|skins\/portfolio)(\/|$)/;
+const PRIVATE = /^\/(admin|dashboard|cases|checkout|lookup|signin|api|match-review|vault|c|favorites|search|share|unsubscribe|skins\/portfolio|teams|tournaments)(\/|$)/;
 const OFFLINE_OK = /^\/[a-z0-9-]*(\/[a-z0-9-]+)?$/;
 const MAX_PAGES = 40;
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/offline.html", "/brand/mark.svg"]))); });
