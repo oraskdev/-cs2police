@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "fix-cs2-crashing-on-startup",
-  title: "Fix CS2 Crashing on Startup: Safe Steps Before Reinstalling",
+  title: "Fix CS2 Crashing on Startup Before You Reinstall",
   description: "CS2 closes or crashes at launch? Follow safe, ordered fixes: verify game files, update GPU drivers, clear launch options, close injecting apps, reset video.",
   category: "troubleshooting",
   summary: "Most startup crashes come from damaged game files, an outdated or faulty graphics driver, leftover launch options, or third-party software hooking into the game. Verify the integrity of the game files, update the GPU driver from the manufacturer, clear your launch options and close overlays and injectors, in that order, before you consider a reinstall.",

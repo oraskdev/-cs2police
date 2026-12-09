@@ -161,8 +161,8 @@ Four further tools are defined but `status: "unavailable"`; they are noindex, ou
 | `/guides/cs2-trust-factor-explained` | cs2 trust factor | how trust factor works, improve trust factor | informational | Guide: CS2 Trust Factor Explained: Confirmed Facts vs Speculation |
 | `/guides/how-to-find-your-steam-id` | find steam id | steamid64, steam id formats | informational | Guide: How to Find Your Steam ID: Every Format and Where to Look |
 | `/guides/cs2-cooldowns-and-competitive-bans` | cs2 cooldown | cs2 competitive ban duration, cs2 cooldown levels | informational | Guide: CS2 Cooldowns and Competitive Bans: Levels and Durations |
-| `/guides/steam-account-security-for-cs2-players` | steam guard | steam scams cs2, protect steam account | informational | Guide: Steam Account Security for CS2 Players: Scams and Steam Guard |
-| `/guides/what-to-do-if-you-are-falsely-banned-or-reported` | falsely banned cs2 | false vac ban, false report cs2 | informational | Guide: Falsely Banned or Reported in CS2? What You Can Actually Do |
+| `/guides/steam-account-security-for-cs2-players` | steam guard | steam scams cs2, protect steam account | informational | Guide: Steam Account Security for CS2: Scams and Steam Guard |
+| `/guides/what-to-do-if-you-are-falsely-banned-or-reported` | falsely banned cs2 | false vac ban, false report cs2 | informational | Guide: Falsely Banned or Reported in CS2? What You Can Do |
 
 #### Guides: Troubleshooting (10)
 
@@ -171,12 +171,12 @@ Four further tools are defined but `status: "unavailable"`; they are noindex, ou
 | `/guides/fix-vac-was-unable-to-verify-your-game-session` | vac was unable to verify your game session | vac unable to verify fix | informational | Guide: Fix VAC Was Unable to Verify Your Game Session in CS2 |
 | `/guides/fix-cs2-packet-loss-and-high-ping` | cs2 packet loss | cs2 high ping fix, cs2 lag | informational | Guide: Fix CS2 Packet Loss and High Ping: Ordered Network Checks |
 | `/guides/fix-cs2-stuttering-and-fps-drops` | cs2 stuttering | cs2 fps drops, cs2 stutter fix | informational | Guide: Fix CS2 Stuttering and FPS Drops: Safe Fixes in Order |
-| `/guides/fix-cs2-crashing-on-startup` | cs2 crashing on startup | cs2 crash fix, cs2 keeps crashing | informational | Guide: Fix CS2 Crashing on Startup: Safe Steps Before Reinstalling |
+| `/guides/fix-cs2-crashing-on-startup` | cs2 crashing on startup | cs2 crash fix, cs2 keeps crashing | informational | Guide: Fix CS2 Crashing on Startup Before You Reinstall |
 | `/guides/fix-cs2-failed-to-reach-any-official-servers` | failed to reach any official servers | cs2 cannot connect to official servers | informational | Guide: Fix CS2 Failed to Reach Any Official Servers Error Safely |
 | `/guides/fix-cs2-black-screen-or-wont-launch` | cs2 black screen | cs2 won't launch, cs2 not opening | informational | Guide: Fix CS2 Black Screen or Game Won't Launch: Ordered Steps |
 | `/guides/fix-cs2-mic-not-working` | cs2 mic not working | cs2 voice chat not working, cs2 microphone fix | informational | Guide: Fix CS2 Mic Not Working: Steam, Windows and In-Game Checks |
-| `/guides/fix-cs2-rubberbanding-and-teleporting` | cs2 rubberbanding | cs2 teleporting, cs2 jitter | informational | Guide: Fix CS2 Rubberbanding and Teleporting: Loss, Jitter, Sub-Tick |
-| `/guides/cs2-secure-mode-and-trusted-launch-errors` | cs2 secure mode | cs2 trusted launch, cs2 trusted mode error | informational | Guide: CS2 Secure Mode and Trusted Launch Errors: Causes and Fixes |
+| `/guides/fix-cs2-rubberbanding-and-teleporting` | cs2 rubberbanding | cs2 teleporting, cs2 jitter | informational | Guide: Fix CS2 Rubberbanding: Packet Loss, Jitter, Sub-Tick |
+| `/guides/cs2-secure-mode-and-trusted-launch-errors` | cs2 secure mode | cs2 trusted launch, cs2 trusted mode error | informational | Guide: CS2 Secure Mode and Trusted Launch Errors Explained |
 | `/guides/how-to-verify-cs2-game-files-and-clean-reinstall` | verify cs2 game files | verify integrity cs2, reinstall cs2 | informational | Guide: How to Verify CS2 Game Files and Do a Clean Reinstall |
 
 #### Guides: Settings & config (7)
@@ -208,7 +208,7 @@ Four further tools are defined but `status: "unavailable"`; they are noindex, ou
 | `/guides/cs2-premier-mode-and-cs-rating-explained` | cs2 premier | cs rating, cs2 premier rating explained | informational | Guide: CS2 Premier Mode and CS Rating Explained (Season Five) |
 | `/guides/cs2-ranks-explained` | cs2 ranks | cs2 skill groups, cs2 rank system | informational | Guide: CS2 Ranks Explained: Skill Groups, CS Rating, Profile Rank |
 | `/guides/how-to-practice-in-cs2` | cs2 practice mode | cs2 practice commands, cs2 practice routine | informational | Guide: How to Practice in CS2: Practice Mode, Commands, Routine |
-| `/guides/cs2-utility-basics` | cs2 utility | cs2 smokes, cs2 grenades guide | informational | Guide: CS2 Utility Basics: Smokes, Flashes, Molotovs and HE Grenades |
+| `/guides/cs2-utility-basics` | cs2 utility | cs2 smokes, cs2 grenades guide | informational | Guide: CS2 Utility Basics: Smokes, Flashes, Molotovs and HEs |
 | `/guides/cs2-map-callouts-how-to-learn-them` | learn cs2 callouts | cs2 map callouts, cs2 callouts guide | informational | Guide: CS2 Map Callouts: How to Learn Them Fast and Use Them Well |
 | `/guides/how-to-review-your-own-cs2-demos` | cs2 demo review | review cs2 demos, how to analyse cs2 demos | informational | Guide: How to Review Your Own CS2 Demos: A 20-Minute Method |
 

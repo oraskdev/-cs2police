@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "fix-cs2-rubberbanding-and-teleporting",
-  title: "Fix CS2 Rubberbanding and Teleporting: Loss, Jitter, Sub-Tick",
+  title: "Fix CS2 Rubberbanding: Packet Loss, Jitter, Sub-Tick",
   description: "Why CS2 rubber-bands or players teleport: missed ticks from packet loss and jitter. How to read the telemetry and fix it with a stable link and buffering.",
   category: "troubleshooting",
   summary: "Rubberbanding happens when the server corrects your position because your commands arrived late or not at all, and teleporting players are the same problem in the other direction. Sub-tick does not prevent this, because the game still depends on a steady stream of ticks. Watch the tick miss rate in the telemetry, fix loss and jitter on your connection, and add one step of buffering if misses remain.",

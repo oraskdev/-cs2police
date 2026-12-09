@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "cs2-utility-basics",
-  title: "CS2 Utility Basics: Smokes, Flashes, Molotovs and HE Grenades",
+  title: "CS2 Utility Basics: Smokes, Flashes, Molotovs and HEs",
   description: "CS2 utility basics for newer players: what smokes, flashbangs, Molotovs, HE grenades and decoys do, what they cost, how to throw them and when to use each.",
   category: "gameplay",
   summary: "Utility wins rounds by taking away what the other team can see or where they can stand. Smokes block a line of sight, flashbangs make a peek safe, Molotovs and incendiaries deny a position, and HE grenades finish damaged opponents or open a smoke. You can carry four grenades, at most two of them flashbangs, and a full set costs $1,100 to $1,200.",

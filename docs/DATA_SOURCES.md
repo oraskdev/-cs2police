@@ -50,6 +50,15 @@ Doppler cross-checks (no hand-written mapping):
 
 No per-material penetration numbers are published: they are not per-weapon values in the game data.
 
+Since 2026-12-09 the same snapshot also feeds the **weapon reference pages** (`/weapons`, `/weapons/[slug]`, 35 pages):
+
+| | |
+|---|---|
+| Extra fields from `weapons.vdata` | kill award, magazine size, full-auto flag, cycle time, burst mode, max speed (and scoped/alt speed), reload time (`m_flDisallowAttackAfterReloadStartDuration`; left empty for shell-by-shell shotguns and the Zeus), draw time, silencer (none/integrated/detachable), zoom levels. Reserve ammunition is deliberately omitted because its vdata interpretation could not be verified. |
+| Second file | `game/csgo/pak01_dir/scripts/items/items_game.txt` (KeyValues1) at the same commit: item definition index and team availability, from each weapon prefab's `used_by_classes` chain. |
+| Hitbox multipliers | Not per-weapon values in the game data. Head uses each weapon's own `m_flHeadshotMultiplier`; stomach ×1.25, chest/arms ×1, legs ×0.75 and which hitboxes armour covers are cited to the Counter-Strike Wiki "Armor and Damage System" page (https://counterstrikewiki.com/Armor_and_Damage_System). Every page states the formula and that walls are not modelled. |
+| Hand-written text | One role note per weapon (`src/content/weapons/notes.ts`) containing no numbers; every comparative claim in it is re-checked against the data by `tests/unit/weapons/weapons.test.ts`. |
+
 ### Steam Web API — CS2 Community Server Browser
 
 Live data, not vendored. `IGameServersService/GetServerList` on `api.steampowered.com` with our own `STEAM_API_KEY`, filter
@@ -74,6 +83,8 @@ Both are labelled unofficial in the UI; HLTV's 2.0/2.1/3.0 formulas are propriet
 | Its upstream | `csfloat/extension` `data/bluegem.json` (MIT, Copyright (c) 2026 CSFloat Inc.; commit `9d7a5035bf3c4a2c6e23cc7964d5624c48888875`) |
 | Original source | `tools/generate_bluegem_json.ts` in the CSFloat extension downloads the data from `https://cdn.bluegem.app/patterns/<type>.json` |
 | Why not shipped | bluegem.app publishes no licence or terms (no `/terms`, `/tos` or `/legal` page; checked 2026-12-09). The downstream MIT notices cover those repositories' own work and cannot grant rights the originator has not granted, so reuse rights cannot be verified. |
+| Other candidates checked (2026-12-09) | `helyux/cs2pattern`: GPL-3.0 code with pattern tables of unstated origin, so the provenance problem is the same and the licence would also be copyleft. No other source with both a licence and a stated origin was found. |
+| Could it be computed? | No. Blue percentages depend on Valve's texture files and the pattern-seed algorithm, neither of which is published under a licence we can use. |
 
 # Data sources and provenance
 
@@ -94,6 +105,9 @@ Every third-party dataset shipped with CS2Police is listed here with its licence
 | How to refresh | `git clone https://github.com/ReneRebsdorf/CS2-annotations /tmp/ann && npx tsx scripts/import-lineups.ts /tmp/ann/local <commit-sha>` — regenerates `src/content/lineups/data.ts`. Update the commit and date here and `LINEUP_SOURCE.snapshotDate`. |
 | Used by | `/cs2-smoke-lineup-trainer`, `/cs2-flashbang-lineup-trainer`, `/cs2-grenade-lineup-finder` |
 | Display | Positions are plotted from the dataset's own x/y numbers only. No Valve radar or map images are used. Each lineup view links back to the source repository and the author's Steam Workshop collection. |
+| Standalone pages (2026-12-09) | `/lineups`, `/lineups/[map]` (9) and `/lineups/[map]/[slug]` for **247 of the 426** lineups. A lineup gets a page only when it has full geometry, a grenade type, a name and at least one written author instruction beyond a technique word or setpos line (`isPageEligible` in `src/content/lineups/pages.ts`). The other 179 stay in the interactive tools only. Every page carries the MIT attribution and links to the source. |
+
+Other lineup sources checked on 2026-12-09 and not used: `kellran/annotations` (an MIT fork of the same repository, so the original is used directly), `maikklein/csgo-pro-nades` (MIT, but CS:GO-era positions that no longer match CS2 maps), and community demo-derived datasets under CC BY-SA (share-alike terms and positions taken from third-party demos).
 
 ### Weapon spray patterns: none shipped (illustrative patterns instead)
 
@@ -103,8 +117,16 @@ We looked for per-bullet spray data we could ship with a clear licence and prove
 |---|---|---|
 | captainzero93/cs2-ak-aim-train (`cs2-spray-trainer-11111.py`, commit `9e47d0292b05c035b700e271600d6536e246e3d8`) | MIT (code) | The 30-point AK-47 pattern in the script has no stated measurement method; the script's own comment says its timing follows "the AutoHotkey script I referenced for the pattern", i.e. the numbers come from an unidentified recoil-macro script. Unknown upstream licence, macro provenance and no verification against CS2, so it is not used. |
 
-Because no licensed, verifiable per-bullet data was found, `/cs2-recoil-control-trainer` and `/cs2-spray-pattern-trainer` use **illustrative training patterns** generated by a formula in `src/tools/training/recoil.logic.ts` (rifle-style, SMG-style, steady climb). Both pages say prominently that these are not the exact in-game sprays, and no pattern is named after a weapon. The drills contain no macro, input automation or game interaction.
+Computing the patterns ourselves is not possible either: `weapons.vdata` contains recoil magnitudes and a recoil seed (`m_nRecoilSeed`), but the generator that turns them into a per-bullet pattern is game code that is not published. Because no licensed, verifiable per-bullet data was found, `/cs2-recoil-control-trainer` and `/cs2-spray-pattern-trainer` use **illustrative training patterns** generated by a formula in `src/tools/training/recoil.logic.ts` (rifle-style, SMG-style, steady climb). Both pages say prominently that these are not the exact in-game sprays, and no pattern is named after a weapon. The drills contain no macro, input automation or game interaction.
 
 ### Callouts
 
 The callout quiz and daily callout challenge reuse the existing verified map data in `src/content/maps` (sources listed per map there).
+
+## Pro player settings: none shipped
+
+The brief allowed pro settings only with an official public source (the player's or team's own published config, with URL and a verified date). On 2026-12-09 no such source could be verified for any player: published settings lists are third-party aggregations without a stated method or date. Rather than fabricate or copy unverifiable numbers, no pro settings are shipped.
+
+## Guides (cluster C, 2026-12-09)
+
+The 23 troubleshooting and config guides in `src/content/guides/c` cite their sources per guide (`src/content/guides/c/sources.ts`): Steam Support pages, Valve release notes and store page, the live-build console and menu-layout dumps in SteamDatabase/GameTracking-CS2, and NVIDIA, AMD and Microsoft support pages. Menu labels, defaults and ranges were taken from the menu layout files and `csgo_english.txt` of the pinned build, not from memory.

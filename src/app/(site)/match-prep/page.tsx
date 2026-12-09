@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MatchPrep } from "./MatchPrep";
 
 const TITLE = "CS2 Pre-Match Checklist: Warm-Up, Settings & Goals";
-const DESC = "Free CS2 pre-match routine: pick your map, run a warm-up, check sensitivity and crosshair, test your connection, tick off audio and hardware, and set goals. Save it to reuse.";
+const DESC = "Free CS2 pre-match routine: pick a map, warm up, check sensitivity and crosshair, test your connection, tick off audio and hardware, and set goals.";
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESC, path: "/match-prep" });
 

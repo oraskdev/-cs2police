@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "cs2-secure-mode-and-trusted-launch-errors",
-  title: "CS2 Secure Mode and Trusted Launch Errors: Causes and Fixes",
+  title: "CS2 Secure Mode and Trusted Launch Errors Explained",
   description: "Why CS2 launches in insecure mode or blocks third-party software, what Trusted mode does, and safe fixes that keep you on VAC-secured servers.",
   category: "troubleshooting",
   summary: "CS2 starts in Trusted mode by default and blocks other programs from injecting into the game. If unsigned software forces its way in, the game launches in insecure mode and cannot join VAC-secured servers. The fix is to remove or close the interfering program and any launch options that disable Trusted mode, then restart the game.",

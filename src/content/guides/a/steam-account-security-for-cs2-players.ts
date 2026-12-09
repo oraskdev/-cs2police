@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "steam-account-security-for-cs2-players",
-  title: "Steam Account Security for CS2 Players: Scams and Steam Guard",
+  title: "Steam Account Security for CS2: Scams and Steam Guard",
   description: "Protect your Steam account and CS2 inventory: Steam Guard, the phishing patterns aimed at CS2 players, Web API key checks, trade holds and what to do if hit.",
   category: "account",
   summary: "Turn on the Steam Guard Mobile Authenticator, only ever type your password on Steam's own domains, and never act on a message about votes, reports or bans that arrives through chat. If you have signed in somewhere suspicious, sign out everywhere, change your password, and check steamcommunity.com/dev/apikey for a Web API key you did not create.",
