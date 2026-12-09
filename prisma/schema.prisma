@@ -60,16 +60,19 @@ model User {
   lastActiveAt       DateTime?
   deletedAt          DateTime?
 
-  sessions      Session[]
-  cases         Case[]
-  watchlist     WatchlistItem[]
-  orders        Order[]
-  entitlements  Entitlement[]
-  notifications Notification[]
-  savedConfigs  SavedConfig[]
-  favorites     UserFavorite[]
-  tickets       Ticket[]
-  notes         UserNote[]      @relation("noteSubject")
+  sessions        Session[]
+  cases           Case[]
+  watchlist       WatchlistItem[]
+  orders          Order[]
+  entitlements    Entitlement[]
+  notifications   Notification[]
+  savedConfigs    SavedConfig[]
+  favorites       UserFavorite[]
+  tickets         Ticket[]
+  notes           UserNote[]       @relation("noteSubject")
+  trainingResults TrainingResult[]
+  achievements    Achievement[]
+  trainingProfile TrainingProfile?
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -963,4 +966,43 @@ model EsportsTeam {
   modifiedAt DateTime?
   fetchedAt  DateTime
   updatedAt  DateTime  @updatedAt
+}
+
+/// Training Academy: one finished drill (reaction test, aim session, quiz, spray). Validated for plausibility on write.
+model TrainingResult {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         String
+  score        Float
+  durationMs   Int
+  detail       Json      @default("{}")
+  /// Set by staff to remove an entry from the public leaderboards (audited). The user still sees it.
+  hiddenAt     DateTime?
+  hiddenReason String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, kind])
+  @@index([kind, createdAt])
+}
+
+/// Practice achievements only (never for reporting or targeting players).
+model Achievement {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key        String
+  unlockedAt DateTime @default(now())
+
+  @@unique([userId, key])
+}
+
+/// Per-user training settings. The weekly leaderboard is strictly opt-in.
+model TrainingProfile {
+  userId           String   @id
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  leaderboardOptIn Boolean  @default(false)
+  weeklyGoal       Int      @default(5)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }

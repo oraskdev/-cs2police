@@ -4,6 +4,8 @@ import Link from "next/link";
 import { MAPS, getMap } from "@/content/maps";
 import { track } from "@/components/client-ui";
 import { MapSchematic } from "./MapSchematic";
+import { recordTraining, type RecordOutcome } from "../training/record";
+import { AcademyLink, SaveNote } from "../training/SaveNote";
 import { EMPTY_PROGRESS, applyAnswer, buildQuiz, scorePct, type QuizProgress, type QuizQuestion } from "./callouts.logic";
 
 type Phase = "setup" | "question" | "answered" | "done";
@@ -19,6 +21,16 @@ export default function CalloutTrainer() {
   const [progress, setProgress] = useState<QuizProgress>(EMPTY_PROGRESS);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const firstOptRef = useRef<HTMLButtonElement | null>(null);
+  const [outcome, setOutcome] = useState<RecordOutcome | null>(null);
+  const startedAt = useRef(0);
+
+  // Pre-select the day's challenge from the URL, e.g. /cs2-callout-trainer?map=nuke&n=10.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const m = p.get("map"), n = Number(p.get("n"));
+    if (m && getMap(m)) setSlug(m);
+    if ((LENGTHS as readonly number[]).includes(n) && p.has("n")) setLength(n);
+  }, []);
   const map = getMap(slug) ?? MAPS[0];
   const q = quiz[index];
 
@@ -28,6 +40,8 @@ export default function CalloutTrainer() {
     setIndex(0);
     setPicked(null);
     setProgress(EMPTY_PROGRESS);
+    setOutcome(null);
+    startedAt.current = performance.now();
     setPhase("question");
   }, [slug, length]);
 
@@ -43,12 +57,13 @@ export default function CalloutTrainer() {
     if (index + 1 >= quiz.length) {
       setPhase("done");
       track("tool_complete", "cs2-callout-trainer", { map: slug, questions: quiz.length });
+      void recordTraining({ kind: "callouts", score: progress.correct, durationMs: Math.round(performance.now() - startedAt.current), detail: { map: slug, asked: progress.asked, bestStreak: progress.bestStreak } }).then(setOutcome);
     } else {
       setIndex((i) => i + 1);
       setPicked(null);
       setPhase("question");
     }
-  }, [phase, index, quiz.length, slug]);
+  }, [phase, index, quiz.length, slug, progress]);
 
   useEffect(() => {
     if (phase === "answered") nextRef.current?.focus();
@@ -90,6 +105,7 @@ export default function CalloutTrainer() {
           <button type="button" className="btn btn-primary" onClick={start}>Start quiz</button>
           <Link href={`/maps/${map.slug}`} className="btn btn-ghost">Study {map.name} first</Link>
         </div>
+        <AcademyLink />
       </div>
     );
   }
@@ -101,6 +117,7 @@ export default function CalloutTrainer() {
         <p className="eyebrow">{map.name} · quiz complete</p>
         <p className="display mt-2 text-4xl font-bold text-white">{progress.correct} / {progress.asked}<span className="ml-3 text-xl font-medium text-mute">{pct}%</span></p>
         <p className="mt-2 text-[#cdd8ea]">Longest streak: <span className="mono font-semibold text-silver">{progress.bestStreak}</span> correct in a row.</p>
+        <SaveNote outcome={outcome} />
         <p className="mt-2 max-w-2xl text-sm text-mute">{pct === 100 ? "A clean run. Try a longer quiz or another map." : "Review the callouts you missed on the map page, then run it again. Questions are drawn in a new random order each time."}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={start}>Play again</button>

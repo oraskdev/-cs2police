@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@/components/client-ui";
 import { TRIALS, isAnticipation, randomDelay, summarize } from "./reaction.logic";
+import { recordTraining, type RecordOutcome } from "../training/record";
+import { AcademyLink, SaveNote } from "../training/SaveNote";
 
 type Phase = "idle" | "waiting" | "go" | "early" | "result" | "done";
 
@@ -23,6 +25,8 @@ export default function ReactionTimeTest() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raf = useRef<number | null>(null);
   const shownAt = useRef(0);
+  const setStart = useRef(0);
+  const [outcome, setOutcome] = useState<RecordOutcome | null>(null);
 
   const go = useCallback((p: Phase) => { phaseRef.current = p; setPhase(p); }, []);
   const clear = () => {
@@ -47,8 +51,9 @@ export default function ReactionTimeTest() {
   const act = useCallback(() => {
     const now = performance.now();
     const p = phaseRef.current;
+    if (p === "idle" && timesRef.current.length === 0) { setStart.current = now; setOutcome(null); }
     if (p === "idle" || p === "result" || p === "early") { arm(); return; }
-    if (p === "done") { timesRef.current = []; setTimes([]); setLast(null); arm(); return; }
+    if (p === "done") { timesRef.current = []; setTimes([]); setLast(null); setOutcome(null); setStart.current = now; arm(); return; }
     if (p === "waiting") { clear(); go("early"); return; }
     if (p === "go") {
       const ms = Math.max(0, Math.round(now - shownAt.current));
@@ -57,7 +62,12 @@ export default function ReactionTimeTest() {
       timesRef.current = next;
       setTimes(next);
       setLast(ms);
-      if (next.length >= TRIALS) { go("done"); track("tool_complete", "reaction-time-test"); }
+      if (next.length >= TRIALS) {
+        go("done");
+        track("tool_complete", "reaction-time-test");
+        const avg = summarize(next)?.average ?? 0;
+        void recordTraining({ kind: "reaction", score: avg, durationMs: Math.round(now - setStart.current), detail: { times: next } }).then(setOutcome);
+      }
       else go("result");
     }
   }, [arm, go]);
@@ -127,11 +137,13 @@ export default function ReactionTimeTest() {
             <p className="mt-2 text-sm text-mute">Your average, best and slowest times appear here after the first trial.</p>
           )}
           {phase === "done" && summary && <p className="mt-2 text-sm text-mute">Spread between best and slowest: <span className="mono text-silver">{summary.spread} ms</span>. A small spread means you were consistent.</p>}
+          {phase === "done" && <SaveNote outcome={outcome} />}
         </div>
       </div>
       <p className="mt-5 rounded-xl border border-line-2 bg-[rgba(66,141,255,.08)] px-4 py-3 text-sm leading-relaxed text-[#cdd8ea]">
         <strong className="text-silver">Read this number as relative, not absolute.</strong> Your browser, display and mouse or touchscreen each add delay that this page cannot measure, typically tens of milliseconds in total. Compare your results with your own earlier results on the same device, not with numbers from other people or other hardware.
       </p>
+      <AcademyLink />
     </div>
   );
 }

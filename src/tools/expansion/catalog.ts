@@ -594,46 +594,6 @@ export const EXPANSION: ExpansionSpec[] = [
     "formula": "Checked steps are saved only for this browser session. The checklist does not diagnose an ISP fault."
   },
   {
-    "slug": "cs2-grenade-lineup-finder",
-    "name": "CS2 Interactive Grenade Lineup Finder",
-    "cat": "gameplay",
-    "summary": "Find map-specific grenade lineups with starting positions and aim references.",
-    "mode": "pending",
-    "reason": "Requires verified current map lineups, diagrams and throw instructions."
-  },
-  {
-    "slug": "cs2-smoke-lineup-trainer",
-    "name": "CS2 Smoke Lineup Trainer",
-    "cat": "gameplay",
-    "summary": "Practice verified smoke lineup locations for each map.",
-    "mode": "pending",
-    "reason": "Needs an independently verified lineup dataset and visual references."
-  },
-  {
-    "slug": "cs2-flashbang-lineup-trainer",
-    "name": "CS2 Flashbang Lineup Trainer",
-    "cat": "gameplay",
-    "summary": "Practice current flashbang lineup locations and intended effects.",
-    "mode": "pending",
-    "reason": "Needs a reviewed lineup dataset with valid map geometry and visual references."
-  },
-  {
-    "slug": "cs2-spray-pattern-trainer",
-    "name": "CS2 Spray Pattern Trainer",
-    "cat": "gameplay",
-    "summary": "Practice representative recoil patterns in a browser trainer.",
-    "mode": "pending",
-    "reason": "Requires current, validated CS2 recoil pattern data and a tested simulation."
-  },
-  {
-    "slug": "cs2-recoil-control-trainer",
-    "name": "CS2 Recoil Control Trainer",
-    "cat": "gameplay",
-    "summary": "Practice recoil compensation with verified weapon pattern sequences.",
-    "mode": "pending",
-    "reason": "Requires recoil pattern data and calibrated practice mechanics; generic aim trainer is already available."
-  },
-  {
     "slug": "cs2-weapon-damage-calculator",
     "name": "CS2 Weapon Damage Scenario Calculator",
     "cat": "gameplay",

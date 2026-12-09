@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@/components/client-ui";
+import { recordTraining, type RecordOutcome } from "../training/record";
+import { AcademyLink, SaveNote } from "../training/SaveNote";
 import { DURATIONS, HISTORY_KEY, MODES, SIZES, addSession, accuracyPct, hitIndex, parseHistory, serializeHistory, sessionStats, spawnTarget, type AimDuration, type AimMode, type AimSession, type AimSize, type Target } from "./aim.logic";
 
 type Phase = "setup" | "running" | "done";
@@ -27,6 +29,8 @@ export default function AimTrainer() {
   const [result, setResult] = useState<AimSession | null>(null);
   const [saved, setSaved] = useState(true);
   const [announce, setAnnounce] = useState("");
+  const [outcome, setOutcome] = useState<RecordOutcome | null>(null);
+  const startedAt = useRef(0);
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -41,6 +45,13 @@ export default function AimTrainer() {
   const respawn = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cfg = useRef({ mode, size, duration, keyboard });
   useEffect(() => { cfg.current = { mode, size, duration, keyboard }; }, [mode, size, duration, keyboard]);
+  // Pre-select the day's challenge settings from the URL, e.g. /cs2-aim-trainer?mode=flick&duration=30.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const m = q.get("mode"), d = Number(q.get("duration"));
+    if (m && m in MODES) setMode(m as AimMode);
+    if ((DURATIONS as number[]).includes(d)) setDuration(d as AimDuration);
+  }, []);
 
   const arena = () => {
     const el = wrapRef.current;
@@ -119,6 +130,7 @@ export default function AimTrainer() {
     setPhase("done");
     setAnnounce(`Session finished. ${stats.hits} hits, ${stats.misses} misses, ${stats.accuracy} percent accuracy.`);
     track("tool_complete", "cs2-aim-trainer", { mode: c.mode, duration: c.duration });
+    void recordTraining({ kind: "aim", score: stats.score, durationMs: Math.round(performance.now() - startedAt.current), detail: { mode: c.mode, size: c.size, duration: c.duration, input: session.input, hits: stats.hits, misses: stats.misses, accuracy: stats.accuracy, avgTimeToHit: stats.avgTimeToHit } }).then(setOutcome);
   }, [draw]);
 
   const start = useCallback(() => {
@@ -131,6 +143,8 @@ export default function AimTrainer() {
     running.current = true;
     endAt.current = performance.now() + c.duration * 1000;
     setResult(null);
+    setOutcome(null);
+    startedAt.current = performance.now();
     setLive({ hits: 0, misses: 0, left: c.duration });
     setPhase("running");
     if (c.mode === "reaction") respawn.current = setTimeout(() => { if (running.current) { addTarget(); draw(); } }, 600);
@@ -280,12 +294,14 @@ export default function AimTrainer() {
             {saved ? "Saved in this browser only. " : <span className="text-danger" role="alert">Could not save this session (browser storage is unavailable). </span>}
             <Link href="/aim-accuracy-tracker" className="text-blue-2 underline underline-offset-2">See your progress in the Aim Accuracy Tracker</Link>.
           </p>
+          <SaveNote outcome={outcome} />
         </div>
       )}
 
       <p className="mt-5 rounded-xl border border-line-2 bg-[rgba(66,141,255,.08)] px-4 py-3 text-sm leading-relaxed text-[#cdd8ea]">
         <strong className="text-silver">This is a generic mouse-accuracy drill.</strong> It runs on a plain background in this browser tab, does not connect to, read from or interact with Counter-Strike 2 in any way, and uses no game assets. Targets appear and disappear instantly with no animation. If a pointer is hard for you to use, switch on keyboard mode or try the <Link href="/reaction-time-test" className="text-blue-2 underline underline-offset-2">reaction time test</Link>, which works with a single key.
       </p>
+      <AcademyLink />
     </div>
   );
 }

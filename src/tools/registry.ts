@@ -9,9 +9,10 @@ import { dataTools } from "./groups/data.meta";
 import { faceitTools } from "./groups/faceit.meta";
 import { expansionTools } from "./expansion/meta";
 import { researchTools } from "./groups/research.meta";
+import { trainingTools } from "./groups/training.meta";
 
 /** Single source of truth for every tool page. Group files own their own metadata. */
-export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools, ...expansionTools, ...researchTools].map(withFreeKeywords);
+export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools, ...expansionTools, ...researchTools, ...trainingTools].map(withFreeKeywords);
 
 const bySlug = new Map(ALL_TOOLS.map((t) => [t.slug, t]));
 if (bySlug.size !== ALL_TOOLS.length) {
