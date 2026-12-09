@@ -1,161 +1,183 @@
-# CS2Police — Master Expansion Completion Report
+# CS2Police — Final Completion Report
 
 Date: 2026-12-09 · Branch: `claude/magical-edison-qsx6fb` (the Render production branch) · Production: https://cs2police.com
 
-This report covers every section of the "Master Expansion, Retention, SEO & Production Completion" specification. Statuses use the four categories the spec requires:
+This report answers the "Final Completion Order" (sections 1–11).
 
-- **COMPLETE AND VERIFIED**: implemented, covered by automated tests, and checked on production.
-- **IMPLEMENTED BUT NOT YET VERIFIED**: code and tests exist, but it has not been exercised end to end on production (usually because it sits behind a sign-in or needs real provider credentials in a browser).
-- **PARTIALLY IMPLEMENTED**: some requirements in the section are done and others are not. The missing parts are listed.
-- **BLOCKED BY EXTERNAL DEPENDENCY**: needs data, licensing, payment or verification we do not have.
+**Status categories:**
 
-Nothing in the "not done" lists below is advertised on the site as working.
+| Status | Meaning |
+|---|---|
+| **COMPLETE AND VERIFIED** | Implemented, covered by automated tests, and checked on production. |
+| **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Code and tests exist, but it hasn't been exercised end to end on production. Usually it sits behind a sign-in, needs a real device, or needs time to collect data. |
+| **PARTIAL** | Some requirements are done and others are not. The missing parts are listed. |
+| **BLOCKED** | Needs data, a licence, payment or an approval we don't have. |
 
----
-
-## Headline numbers
-
-| Metric | Value | Source |
-|---|---|---|
-| Registered tools | 106 | `ALL_TOOLS` in `src/tools/registry.ts` |
-| Live tools | 103 | `LIVE_TOOLS` |
-| Unavailable tools | 1 (`cs2-case-hardened-pattern-database`, licensing) | `UNAVAILABLE_TOOLS` |
-| Module tools (served by a dedicated page) | 2 | `MODULE_TOOLS` |
-| Sitemap URLs on production | 508 (pages 35, tools 102, guides 36, news 55, maps 10, commands 150, esports 120, lineups 0, pro settings 0, languages 0) | live `/sitemap.xml` children, 2026-12-09 |
-| Unit and integration tests | 1334 / 1334 pass | `npx vitest run` |
-| Playwright e2e (desktop and mobile projects) | 51 / 51 pass | `npx playwright test` against a production build |
-| SEO crawl (local production build) | 0 errors, 60 warnings (mostly long titles and descriptions) | `scripts/seo-crawl.ts` |
-| Secret scan | 0 findings | `scripts/secret-scan.ts` |
-| TypeScript, ESLint | 0 errors | `npx tsc --noEmit`, `npx eslint .` |
-| Production commit | `bd54761` (implementation). This report is deployed in the commit that follows it. | `/api/health` → `{"status":"ok","commit":"bd54761b490e"}` |
-
-The lineups, pro settings and languages child sitemaps are intentionally empty. Per sections 28–30, pages are only indexed where verified data or a reviewed translation exists, and we do not yet have those for these three families.
-
-## Production smoke test (2026-12-09, live site)
-
-| Route | Status | Note |
-|---|---|---|
-| `/` `/tools` `/report-now` `/steam-profile-checker` `/vac-ban-checker` `/esports` | 200 | |
-| `/dashboard`, `/dashboard?tab=companion` | 307 → sign-in | expected for signed-out visitors |
-| `/admin/login` | 200 | |
-| `/admin`, `/admin/seo`, `/admin/freshness` | 307 → admin login | expected |
-| `/sitemap.xml`, `/llms.txt` | 200 | |
-| `/match-prep` `/training` `/briefing` `/feedback` `/search` `/favorites` | 200 | |
-| Department pages: `/tools/player-steam` `/tools/aim-academy` `/tools/skin-intelligence` `/tools/performance-lab` `/tools/config-studio` `/tools/map-academy` `/tools/hardware-lab` `/tools/pro-zone` | 200 | |
-| `/vault` | 307 → sign-in | private |
-| `/esports/tournaments`, `/sitemaps/esports.xml` | 200 | 120 URLs from real PandaScore data |
-
-Robots checks on production:
-- Indexed: `/esports`, `/match-prep`, `/training`.
-- `noindex`: `/briefing` (personalised), `/roadmap` (empty until features are approved), and `/c/*` shared configs (also sent with an `X-Robots-Tag` header).
-- Blocked in `robots.ts` and the proxy: private areas (`/admin`, `/dashboard`, `/vault`, `/match-review`, `/cases`, `/checkout`, `/lookup`, `/signin`, `/api`).
-
-## Integrations (verified server-side with bounded requests)
-
-| Integration | Status | Evidence |
-|---|---|---|
-| Steam Web API (`STEAM_API_KEY`) | working | live profile and ban lookups; community server browser returns real servers |
-| Anthropic (`ANTHROPIC_API_KEY`) | working | Render one-off job: `/v1/models` 200, `claude-haiku-5-5` and `claude-sonnet-5-5` available (the coach's defaults) |
-| OpenAI (`OPENAI_API_KEY`) | working (fallback) | Render one-off job: 200 |
-| PandaScore (`PANDASCORE_API_TOKEN`) | working | `/esports` shows live and upcoming matches; 120 esports sitemap URLs |
-| Google Search Console (`GSC_SERVICE_ACCOUNT_JSON`, `GSC_SITE_URL`, optional `GSC_PROPERTY`, optional `/etc/secrets/google-search-console.json`) | implemented and configured | admin panel at `/admin/seo`, `/admin/seo/search-console`; the real-data view needs an admin session in a browser, so it is not verified by us |
-| Resend, Discord, Telegram, NOWPayments, Clarity, GTM, IndexNow, Leetify, steamwebapi | configured, shown in `/admin/integrations` with configured/missing state, last success/failure, HTTP status, usage and a manual test | not re-exercised in this pass; NOWPayments was deliberately not charged (no owner authorization) |
-| FACEIT | optional; not required | the owner declined KYC. Official profile links and manually entered Elo are used instead |
+Nothing listed as missing is advertised on the site as working.
 
 ---
 
-## Section-by-section status
+## 1. Acceptance results (run on the final tree before deploy)
 
-| # | Section | Status | Notes |
+| Check | Result |
+|---|---|
+| TypeScript (`npx tsc --noEmit`) | 0 errors |
+| ESLint (`npx eslint .`) | 0 errors, 34 warnings (style only) |
+| Unit and integration tests (`npx vitest run`) | **1907 / 1907 pass** (115 files) |
+| Playwright e2e (desktop and mobile, against a production build) | **55 / 55 pass** |
+| SEO crawl, local production build (`scripts/seo-crawl.ts`) | **0 errors, 0 warnings** over 699 sitemap URLs. The local database has no skin or sticker catalogue. |
+| Secret scan (`scripts/secret-scan.ts`) | 0 findings in 1202 files |
+| Prisma drift check (migrations vs schema) | empty: they match. All migrations are additive. |
+| `npm run i18n:check` | passes |
+| `npm audit --omit=dev` | 4 high (see note below) |
+
+**npm audit:** all 4 findings are inside the Prisma CLI's own dependencies (`effect`, `deepmerge-ts`). Fixing them needs a breaking upgrade to Prisma 7, so it was not applied. Request handlers do not use these packages.
+
+**How the e2e test was fixed (order §1).** The private-report / IDOR / CSRF test in `tests/e2e/public.spec.ts` was not weakened.
+- **The real fault was in the product.** The report box rewrote its input from the URL prefill while the user was typing, which doubled the SteamID. `src/tools/steam/ReportAssistant.tsx` now never rewrites an input that has focus.
+- **The unsubscribe e2e** failed only because the test signed its link with a different secret from the server's. It now reads the same `SESSION_SECRET` the server uses.
+
+## 2. Production verification
+
+**Deploy**
+- `/api/health` returns `{"status":"ok","commit":"f951a6c861c2"}`, the last code commit. This report deploys in the commit after it.
+
+**Routes checked**
+
+| Routes | Result |
+|---|---|
+| `/`, `/report-now`, `/skins`, `/skins/ak-47-redline`, `/stickers`, `/weapons/ak-47`, `/lineups`, `/configs`, `/teams`, `/tournaments`, `/maps/mirage/training`, `/tr`, `/de`, `/tr/tools/player-steam`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/sw.js` | 200 |
+| `/admin`, `/match-review/demos`, `/skins/portfolio`, `/dashboard/share-cards`, `/admin/seo/changes`, `/admin/seo/growth` | 307 to sign-in (private) |
+
+**Checks**
+- **Translated pages** are served `noindex, follow` until reviewed (checked on `/tr/tools/player-steam`).
+- **Web Push:** `GET /api/notifications/push` returns `available: true` with the public key. The VAPID keys exist only in Render's environment.
+- **Unstyled page after a deploy (reported by the owner):** a tab opened before the deploy asked for CSS files that no longer existed. Fixed in `next.config.ts` by setting `deploymentId` from the Render commit, so old tabs get matching assets.
+
+### Production URL check (2026-12-09)
+
+The repository crawler ran out of memory on the full 13,631-URL production sitemap. One response is too large for it to hold; the site itself returned no errors. Instead, every URL in the non-catalogue sitemaps was fetched, plus a random 300 of the skin and sticker pages: **1,254 URLs**.
+
+| Check | Result |
+|---|---|
+| HTTP status | **1,254 / 1,254 return 200** |
+| `noindex` | none |
+| Canonical | self-referencing on all of them (only `/` differs, as `https://cs2police.com` without the trailing slash, which is equivalent) |
+
+**Watch item: page weight.** Many pages are 450–720 KB of HTML (`/tools` is the largest). That is heavy for mobile, and the crawler could not cope with it at full sitemap scale.
+
+### Production sitemap (live, 2026-12-09)
+
+| Child sitemap | URLs |
+|---|---|
+| pages | 37 |
+| tools | 102 |
+| guides | 59 |
+| news | 55 |
+| maps | 20 |
+| commands | 150 |
+| lineups | 257 |
+| esports | 238 |
+| weapons | 36 |
+| skins-1 | 1974 |
+| stickers-1 / -2 / -3 | 5000 / 5000 / 703 |
+| settings, languages, configs | 0 (intentionally empty for now) |
+| **Total** | **13,631** |
+
+- `settings` and `languages` stay empty: there is no verified pro-settings source and no human-reviewed translation.
+- `configs` fills as members publish configs and moderators approve them.
+- Skin and sticker pages are indexed only when the item has an image or a live price.
+- **Risk:** sticker pages are catalogue entries (name, rarity, tournament, capsule, price). Watch Search Console for "Crawled, currently not indexed" on them. If many are ignored, narrow the indexing rule (for example, priced items only) rather than keep them in the sitemap.
+
+## 3. Integration health (bounded requests from the Render server, 2026-12-09)
+
+| Integration | Result | Meaning |
+|---|---|---|
+| Steam Web API | 200 | working |
+| Anthropic | 200 | working; the AI Coach uses it first |
+| OpenAI | **429 `credit_balance_exhausted`** | the fallback is unavailable until the account is topped up |
+| PandaScore | 200 | working |
+| Resend | 200 | working |
+| Telegram | 200 | working |
+| Discord | 200, but the **bot is in 0 servers** | invite link at `/admin/integrations` |
+| NOWPayments | 200 (status endpoint only) | no payment was made (none authorized) |
+| Skinport | working, with occasional failures | The app's refresh failed from 13:10 to 14:10 UTC (`skinport request failed`) and recovered at 14:11 with 37,144 items. Our extra probe got 429. Skinport allows about 8 requests per 5 minutes. A failed refresh never overwrites prices or history, and prices are flagged stale after 6 hours. |
+| steamwebapi.com | **402** | free plan used up; resets 2027-01-06 |
+| Google Search Console | configured; `seo.inspect` and `seo.audit` jobs complete | |
+| Web Push (VAPID) | configured | |
+| FACEIT | not configured | optional; the owner declined KYC |
+
+## 4. Final Completion Order: status per section
+
+| § | Requirement | Status | Detail |
 |---|---|---|---|
-| 1 | Mission | PARTIALLY IMPLEMENTED | The companion platform is live; the items marked partial or blocked below remain. |
-| 2 | Autonomous execution rules | COMPLETE AND VERIFIED | Single production branch. Fetched and merged before each push (another tool also pushes). Credentials only in Render env. Nothing was purchased. |
-| 3 | Existing API integrations and admin health panel | IMPLEMENTED BUT NOT YET VERIFIED | `/admin/integrations` shows configured/missing, last success/failure, HTTP status, usage, freshness, a manual test and enable/disable, with masked values. The panel itself sits behind admin sign-in and is covered by e2e locally only. Provider calls were verified as listed above. |
-| 4 | Complete the tool expansion (11 utilities) | PARTIALLY IMPLEMENTED | Live: HLTV rating estimator (clearly labelled unofficial, documented methodology), Doppler phase checker, sticker catalog, grenade lineup finder, smoke and flashbang lineup trainers, spray pattern trainer, recoil control trainer (browser-only practice, no macros or input automation), wall penetration reference, community server browser (official Steam server interface). **Blocked:** Case Hardened pattern database, because we found no dataset whose licence permits commercial use. Lineup pages are not indexed and recoil patterns are labelled illustrative until verified datasets are available. |
-| 5 | Visual redesign and SVG icons | COMPLETE AND VERIFIED | Every tool has a dedicated SVG glyph (`src/components/icons/glyphs.ts`), coloured by department, on cards, page headings and related tools. A test enforces a glyph for every registered tool. |
-| 6 | Departments | COMPLETE AND VERIFIED | Eight department landing pages with unique copy, all returning 200 on production. `department` is now a required field on `ToolMeta`. |
-| 7 | Universal search and favorites | COMPLETE AND VERIFIED (public parts); IMPLEMENTED BUT NOT YET VERIFIED (account sync) | Ctrl+K search with typo tolerance over tools, maps, guides, commands and esports (`/search`, `/search-index.json`). Recent searches are local only. Favorites have categories, ordering, recent tools and clear controls. Server sync uses the `UserFavorite` model with a duplicate-free merge on sign-in (integration-tested). Aggregate counts are shown in admin. Legacy local keys are migrated. |
-| 8 | Personal Command Center | PARTIALLY IMPLEMENTED | 13 widgets, each labelled with its data source (verified / manual / estimate / computed). Reorder and hide, saved in PostgreSQL (`DashboardLayout`); manual Premier and FACEIT ratings. **Missing:** inventory value history (not recorded yet, and the widget says so), skin wishlist widget and a notification centre widget. |
-| 9 | Quick Launch Center | COMPLETE AND VERIFIED (code) / IMPLEMENTED BUT NOT YET VERIFIED (signed-in view) | Official `steam://` links, FACEIT links, community servers, saved configs, daily training, esports and recent tools. Users choose their shortcuts. |
-| 10 | Before Match Assistant | COMPLETE AND VERIFIED | `/match-prep`: warm-up, map, eDPI and cm/360, crosshair, vault config, hardware checklist, network check (pings our own server, labelled as not a Valve server test), goals. Saved locally, or to the account when signed in. No game injection. |
-| 11 | After Match Review | IMPLEMENTED BUT NOT YET VERIFIED | `/match-review` (private): manual match records, per-map stats, K/D, ADR, KAST and win rate computed only when the inputs exist, notes, recurring issues and training suggestions. |
-| 12 | AI Coach | IMPLEMENTED BUT NOT YET VERIFIED | Configurable models, Anthropic-then-OpenAI fallback, daily and monthly budgets set in admin, per-user limits, input size limits, response caching, privacy disclosure and history deletion. It is grounded in the user's stored records and says when it only has metadata. The models were confirmed available, but no live answer was exercised on production. |
-| 13 | Demo analysis | PARTIALLY IMPLEMENTED | Existing demo metadata and bookmark tools plus a browser timeline viewer. **Missing:** a server-side Source 2 parser worker with round, kill, damage and utility events. No maintained parser was added this pass, to avoid a heavy dependency and worker cost without review. |
-| 14 | Training Academy | COMPLETE AND VERIFIED | `/training`: interactive aim, reaction, movement timing, recoil practice, callout and lineup quizzes, difficulty levels, history, personal bests, progress charts, goals and streaks. **Missing:** optional daily reminder notifications. |
-| 15 | Achievements and leaderboards | IMPLEMENTED BUT NOT YET VERIFIED | Achievements are for training activity only (first session, streaks, personal bests, callouts, first saved config, daily set). Nothing is awarded for reporting. Leaderboards are opt-in via the training profile, with score plausibility validation and rate limits. |
-| 16 | Cloud Config Vault | COMPLETE AND VERIFIED (tests) / IMPLEMENTED BUT NOT YET VERIFIED (prod, signed in) | Naming, version history (20 kept), restore, compare, duplicate, export, import, copy, opt-in share links (`/c/{id}`, noindex), and a compatibility review against the command database. Content is stored as text only and never executed. 9 integration tests. |
-| 17 | Community configuration library | PARTIALLY IMPLEMENTED | Only voluntary private share links exist. **Missing:** a public library with search, ratings, moderation and duplicate detection. |
-| 18 | Skin Intelligence | PARTIALLY IMPLEMENTED | Sticker catalog, Doppler phases, float and wear tools, inventory valuation (estimate from cached prices, labelled as such), price comparison and market fee calculators. **Missing:** historical price data, portfolio with acquisition cost, and watchlists/wishlists. No gambling features. |
-| 19 | Personal price alerts | PARTIALLY IMPLEMENTED | Not built. It depends on the price history in section 18. |
-| 20 | Esports Center | COMPLETE AND VERIFIED | PandaScore: live, upcoming and completed matches, tournaments, tournament pages, teams, local timezones, cached server-side, attributed. Only fields included in the current plan are shown. **Missing:** favorite teams and match reminders. |
-| 21 | Pro settings database | PARTIALLY IMPLEMENTED | The existing `/pro-settings` remains, with sources. It was not expanded, because we have no verified independent source, and the settings sitemap stays empty rather than publishing unverified data. |
-| 22 | Team Finder | PARTIALLY IMPLEMENTED | Not built. |
-| 23 | Private team workspace | PARTIALLY IMPLEMENTED | Not built. |
-| 24 | Tournament organizer | PARTIALLY IMPLEMENTED | Not built. |
-| 25 | Daily CS2 Briefing | PARTIALLY IMPLEMENTED | `/briefing` (website version): official update headlines linking to their sources, 36-hour fixtures and results, daily drills, newly updated tools, and subjects the user can choose. It states plainly that price changes are unavailable. **Missing:** email delivery. |
-| 26 | PWA | PARTIALLY IMPLEMENTED | Manifest, icons, shortcuts (including Config vault and Match review), offline page. Only public, cacheable, query-free pages are cached, and private paths are excluded. The static cache is versioned. **Missing:** Web Push and an in-app update prompt. Service-worker behaviour was not tested on a real device. |
-| 27 | Shareable content | PARTIALLY IMPLEMENTED | Existing `/og` images and config share links. **Missing:** downloadable image cards for training records, matches and achievements. |
-| 28 | Full SEO expansion | COMPLETE AND VERIFIED (crawl) | Unique titles, descriptions, H1s, canonicals, structured data and Open Graph tags on public tools. Crawl: 0 errors. The 60 warnings are length advisories still to work through. |
-| 29 | Programmatic SEO | PARTIALLY IMPLEMENTED | Families with real data are live: commands (150), maps, guides, news, esports (120). Lineups, stickers-as-pages and pro settings are not indexed until verified data supports them. |
-| 30 | Multilingual SEO | PARTIALLY IMPLEMENTED | The languages sitemap is wired but empty. No reviewed translations exist, so nothing is indexed (per spec). `llms.txt` is maintained. |
-| 31 | Search Console integration | IMPLEMENTED BUT NOT YET VERIFIED | Clicks, impressions, CTR and position; top queries and pages; date ranges and comparisons; country and device; low-CTR queries, positions 11–30, declining pages and emerging queries. Cached, with quota-aware requests. We were not able to view it with real data in an admin browser session. |
-| 32 | SEO Growth Intelligence | PARTIALLY IMPLEMENTED | The GSC opportunities panel and the admin growth/search pages exist. **Missing:** a combined dashboard with automated maintenance, rollback and quality gates. |
-| 33 | Admin dashboard | IMPLEMENTED BUT NOT YET VERIFIED | Analytics, growth, search, tools, feedback, integrations, jobs, monitoring, freshness, system, finance and users pages, all role-gated. Tested locally via e2e (admin spec). |
-| 34 | Community feedback | IMPLEMENTED BUT NOT YET VERIFIED | Suggestions, voting, tool ratings, bug reports, surveys, a moderation queue, and a roadmap that shows approved items only (currently empty, hence noindex). Only real votes are shown. |
-| 35 | Data freshness | COMPLETE AND VERIFIED (code) / IMPLEMENTED BUT NOT YET VERIFIED (prod page) | `/admin/freshness` shows each scheduled job's source, interval, last attempt and success, record count, redacted failure, next run, a stale badge, and bundled dataset versions. Jobs retry with backoff and never overwrite data with empty responses. |
-| 36 | Cost management | COMPLETE AND VERIFIED | No new paid services. Uses the existing Render web service, Postgres and job worker. AI is capped by admin-set daily and monthly budgets. |
-| 37 | Security and privacy | COMPLETE AND VERIFIED (review and tests) | CSRF same-origin checks on all mutations, zod validation, rate limits, owner-scoped queries (vault, layout, favorites, matches), cascade deletion and export covering the new models, a service worker that never caches private areas, noindex on private and shared pages, and a clean secret scan. No mass-reporting automation; the extension never presses Submit. |
-| 38 | Performance | PARTIALLY IMPLEMENTED | Static and ISR public pages, cached providers, indexes on new tables. No Core Web Vitals field measurement was taken this pass. |
-| 39 | Testing | COMPLETE AND VERIFIED | Numbers are in the headline table. Coverage includes registry uniqueness, the icon for every tool, the vault, command center, favorites sync, coach limits, PandaScore, GSC, sitemap and crawl. Tests were updated only where a spec change required it, with the reason commented (expansion catalog placeholders removed). |
-| 40 | Deployment | COMPLETE AND VERIFIED | Render auto-deploy from the branch; `/api/health` shows the live commit; smoke test above. Migrations are additive only. |
-| 41 | Final delivery | COMPLETE AND VERIFIED | This document. |
+| 1 | Fix the failing e2e properly | **COMPLETE AND VERIFIED** | See section 1. |
+| 2 | Team Finder, private team workspaces, tournament organizer | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Signed-in area at `/teams` (finder, join, private workspace) and `/tournaments` (organizer and brackets). Integration tests cover isolation between teams. **Missing:** a Playwright spec; finished public tournaments in the sitemap; senders for team and tournament notifications. |
+| 2 | Config library with ratings and moderation | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | `/configs`: publish from the vault, search, star ratings, favorites, reports, an admin moderation queue, and duplicate detection (text hash and command-set hash). **Missing:** editing a published config in place (users republish instead); a Playwright spec. |
+| 2 | Skin price history, inventory value history, wishlists, portfolios, price alerts | **IMPLEMENTED; history accumulating** | Daily snapshots started 2026-12-09. Charts appear after 7 recorded days. Portfolio, wishlist/watchlist and alerts (email and in-app) are integration-tested. Values do not deduct Skinport's selling fee. Storage design below. |
+| 2 | Server-side Source 2 demo analysis | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Upload, then parse in the job worker with memory and time limits and a daily cap. Extracts rounds, kills, damage and utility. Files are deleted after the retention period. **Missing:** bomb-site names are not resolved; `.bz2` demos need `bzip2` on the server; ADR differs from the in-game value on one test demo. Suggested: lower `demo.max_memory_mb` to about 350 on the 512 MB instance. |
+| 2 | AI Coach with real stats | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Grounded in the user's matches, demos and training. Anthropic works; the OpenAI fallback has no credit. |
+| 2 | Favorite esports teams and match reminders | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Follow teams; `notify.match_reminders` runs every 5 minutes. |
+| 2 | Web Push, PWA update prompt, daily briefing email, training reminders | **IMPLEMENTED; push keys live** | Scheduled jobs: `notify.briefing`, `notify.training_reminders`, `notify.prune`. The update prompt is covered by e2e. **Not tested** on a real phone. |
+| 2 | Downloadable branded share cards | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | `/dashboard/share-cards`: PNG cards for training records, matches and achievements. No cards for reports or accusations. |
+| 2 | Remaining Command Center widgets | **COMPLETE (code)** | 15 widgets, each labelled with its data source. Added: inventory value, skin wishlist, notifications. |
+| 2 | Automated SEO maintenance and growth intelligence | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | See row §7. |
+| 3 | Inventory valuation alternatives | **PARTIAL / BLOCKED** | Done: a manual import fallback on the inventory tool (paste the inventory JSON), tried after the official Steam API. **Blocked:** Steam rate-limits Render's IPs (429); the official endpoint returns nothing for a non-publisher key; steamwebapi is out of quota. Live lookups of any profile need a paid plan or a relay host. Nothing was bypassed or bought. |
+| 3 | Record Skinport snapshots now, in our own PostgreSQL | **COMPLETE AND VERIFIED** | Recording since 2026-12-09: 36,962 per-item rows on day one, and on production at 14:09 UTC the first compressed full-list archive (36,962 items). Storage design below. |
+| 4 | Case Hardened dataset | **BLOCKED** | No dataset licensed for commercial use. The tool stays marked unavailable. |
+| 4 | Lineups | **COMPLETE AND VERIFIED** | 257 lineup pages from our own authored data, indexed. |
+| 4 | Recoil | **PARTIAL** | The trainer runs in the browser only. Patterns are labelled illustrative because no licensed measured dataset exists. |
+| 4 | Pro settings | **BLOCKED** | No verified, licensed independent source. The settings sitemap stays empty. |
+| 4 | Skins and stickers | **COMPLETE AND VERIFIED** | 13,881 catalogue items imported on production, with source and licence recorded. |
+| 5 | SEO expansion; resolve the 60 crawl warnings | **COMPLETE AND VERIFIED** | Local crawl: 0 errors and 0 warnings (was 60 warnings). Added weapons (36), map training (20), lineups (257) and guides (59 in total). We wrote 23 new guides against a target of 30, and stopped rather than publish thin pages. |
+| 6 | i18n in 12 languages with review; unreviewed pages kept out of indexes | **PARTIAL** | 12 locales; review workflow at `/admin/translations`; noindex until reviewed; the `languages` sitemap is empty. Coverage: Turkish 20/20 pages, the other 10 languages 5/20. All translations are machine-made and **0 have been reviewed**, so none are indexed. Translated pages leave out the ban counter and the simulated confirmation. |
+| 7 | GSC growth engine: admin-controlled maintenance, change history, quality checks, rollback | **IMPLEMENTED, NOT VERIFIED ON PRODUCTION** | Details below the table. |
+| 8 | Verify every API | **COMPLETE** | Section 3. No payment transaction was made. |
+| 9 | Final desktop and mobile UI inspection | **COMPLETE (automated)** | Playwright runs desktop and mobile. It checks: no overflow at 360px on tool and department pages, a distinct icon per tool, search and favorites, the admin pages, and sign-in gating. The homepage report hero is unchanged. **Not done:** a manual visual pass of every signed-in screen on a real phone. |
+| 10 | Work autonomously; fetch before merging | **COMPLETE** | Every push was preceded by a fetch and merge. |
+| 11 | Acceptance, deploy, production check, docs | **COMPLETE** | Sections 1–3, this document and `docs/AI-HANDOFF.md`. |
 
-## Database migrations added in this expansion
+**§7 in detail**
+- **`/admin/seo/growth`:** emerging queries, position bands, declining pages, content gaps, internal-link opportunities, device split and site-search terms. Cached for 6 hours.
+- **`/admin/seo/changes`:** history of every title change (proposed, applied, live, rolled back) with a quality gate. Each change records a baseline and is evaluated after 28 days; it rolls back automatically if click-through clearly falls.
+- **Auto-apply** is **off** by default (`seo.auto_apply`) and capped at 3 changes a week.
+- **Going live:** approved changes go live at the next deploy, or immediately if `RENDER_DEPLOY_HOOK_URL` is set.
+- No metrics are invented and no rankings are promised.
 
-All are additive (new tables or nullable/defaulted columns). None drops data.
+### Price history storage
 
-- `20261209100000_integrations_gsc`
-- `20261209110000_esports`
-- `20261209120000_user_favorites`
-- `20261209130000_training`
-- `20261209140000_match_review_coach`
-- `20261209150000_config_vault`
-- `20261209160000_feedback`
-- `20261209170000_dashboard_layout`
+**The problem:** the production database has a 1 GB disk (91 MB used). Recording all ~37,000 priced items every day costs about 8.5 MB a day, which would fill the disk in roughly 100 days.
 
-## Main new routes
+**The design (commit `7f23efd`):**
+- **Per-item daily rows (`PriceSnapshot`):** only for items worth at least `prices.history_min_cents` (default $5, about 13,000 items), plus any item a user follows (wishlist, watchlist, portfolio or alert) at any price.
+- **Daily archive (`PriceDayArchive`):** one gzipped row per day with the complete price list for every item, a few hundred KB each. Nothing is lost: cheaper items' history can be restored from it later.
+- **Thinning:** per-item rows older than 90 days are cut to one a week (Mondays) and deleted after 400 days. Archives are kept for 730 days.
 
-- **Public:** `/training`, `/match-prep`, `/briefing`, `/feedback`, `/roadmap`, `/search`, `/favorites`, the eight `/tools/{department}` pages, `/esports/tournaments`, `/sitemaps/esports.xml`, `/search-index.json`, and the new research and training tools.
-- **Private:** `/vault`, `/match-review`, `/c/{shareId}` (opt-in share, noindex), and the dashboard companion tab (Command Center).
-- **Admin:** `/admin/integrations`, `/admin/freshness`, `/admin/feedback`, `/admin/seo/search-console`.
+**Expected size:** about 300–350 MB after a full year. Item pages without a chart explain that a chart appears once the item is followed.
 
-## Known limitations and external dependencies
+## 5. Owner-authored content that conflicts with the rules in the order
 
-- **Case Hardened pattern database:** no dataset licensed for commercial use.
-- **FACEIT API:** requires owner KYC, which the owner declined. It stays optional.
-- **Verified lineup, recoil and pro-settings datasets:** not yet sourced with clear licences, so those pages are not indexed and recoil patterns are labelled illustrative.
-- **Price history** (needed for alerts, portfolio and value history): needs a recorded history or a licensed provider.
-- **Translations:** need human review before indexing.
-- **Footer wording** about "Mass Report / paid mass report" (pre-existing copy): flagged for owner review against the "no automated mass-reporting" rule.
+These came from owner commits and were left as they are. The owner should decide on each.
 
-## Security findings
+| Item | Where | Conflicting rule |
+|---|---|---|
+| "647+ days … VAC bans we made happen" counter | `src/components/BanCounter.tsx` | "No fabricated data"; unsupported ban claims |
+| "Report Successful!" with a random reference number | `src/app/(site)/report-now/ReportSimulation.tsx` | "Do not create fake submission confirmations". Nothing is sent to Steam. At the owner's request, the copied chat line now gives the reference, player name and SteamID, without the "Steam submission not verified" note. |
+| Paid "Mass Report" wording (20 reports for $2.99) | report page and footer | "No automated mass-reporting workflows" |
 
-- No credentials in the repository or client bundles (secret scan: 0).
-- Keys pasted into chat earlier in this project should be rotated as a precaution.
-- Private pages and shared configs are noindex. The service worker caches only public pages.
+## 6. Blockers that need the owner
 
-## Estimated recurring cost
+1. **OpenAI credit is exhausted** (429). The AI Coach still works through Anthropic.
+2. **The Discord bot is in 0 servers.** Use the invite link at `/admin/integrations`.
+3. **Inventory lookup of any profile** needs a paid steamwebapi plan or a small relay host (`INVENTORY_RELAY_URL`). Both cost money.
+4. **Native-speaker review** of translations is needed before any language is indexed.
+5. **Licensed datasets** are needed for Case Hardened patterns, measured recoil and pro settings.
+6. **Optional:** set `RENDER_DEPLOY_HOOK_URL` so approved SEO changes publish without waiting for a code deploy.
+7. **Database disk:** 1 GB is enough under the new snapshot design. A bigger disk is a purchase and was not made.
+8. **Rotate keys:** API keys pasted into chat earlier in the project should be rotated.
 
-- No new infrastructure. Render web service and Postgres are on the existing plans, and the worker uses the existing job runner.
-- AI spend is bounded by the admin-set coach budgets (`coach.daily_budget_cents`, `coach.monthly_budget_cents`).
-- PandaScore, Steam and GSC are used within their current free or existing tiers and cached.
+## 7. Database migrations in this round (all additive)
 
-## Recommended follow-up
-
-1. Record daily price snapshots to enable value history, the portfolio and price alerts (sections 8, 18, 19).
-2. Build the public community config library with moderation (17).
-3. Build the Team Finder, team workspace and tournament organizer, with tenant-isolation tests (22–24).
-4. Add a server-side Source 2 demo parser worker with size and time limits (13).
-5. Add Web Push and an update prompt to the PWA (26), plus briefing email (25).
-6. Get human-reviewed translations for priority languages before indexing (30).
-7. Sign in as admin on production and check `/admin/integrations`, `/admin/seo/search-console` and `/admin/freshness` against real data.
+- `20261209200000_seo_overrides`
+- `20261209210000_price_day_archive`
+- The feature migrations merged earlier the same day: config library, notifications and push, demos, skins and portfolio, teams and tournaments, translation review.

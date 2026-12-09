@@ -1,6 +1,6 @@
 # CS2Police: handoff for the next AI assistant
 
-Last updated: 2026-12-09 · Live commit: `c929227` · Site: https://cs2police.com
+Last updated: 2026-12-09 · Live commit: `f951a6c` (check `/api/health`) · Site: https://cs2police.com
 
 ## 1. Project at a glance
 
@@ -33,9 +33,9 @@ npx prisma generate
 DATABASE_URL=postgresql://cs2:cs2@localhost:5432/cs2police npx prisma migrate deploy
 npx tsc --noEmit
 npx eslint src tests --quiet
-npx vitest run                          # 1334 tests, needs local Postgres (cs2police_test)
+npx vitest run                          # 1907 tests, needs local Postgres (cs2police_test)
 npm run build && npm start &            # e2e needs the server already running on :3000
-npx playwright test --trace off         # 51 tests
+npx playwright test --trace off         # 55 tests
 npx tsx scripts/seo-crawl.ts http://localhost:3000   # then revert docs/seo-crawl-report.json
 npx tsx scripts/secret-scan.ts
 ```
@@ -48,57 +48,77 @@ npx tsx scripts/secret-scan.ts
   - Every tool needs a `department` and its own SVG glyph in `src/components/icons/glyphs.ts` (a test enforces this).
 - **External calls:** go through `providerFetch` (circuit breaker and usage tracking).
 
-## 4. What changed today
+## 4. Latest state (end of the Final Completion Order)
 
-| Area | Change | Files |
-|---|---|---|
-| Festive snow | Moved behind content (`body { isolation: isolate }`, `.snow { z-index: -1 }`). Now shown only in the side gutters on screens of 1280px and wider; hidden on phones. | `src/app/globals.css` |
-| Header | Solid background (was translucent and see-through when scrolled). Garland dots removed. The account and sign-in buttons are hidden below `lg` (they're in the ☰ menu) to stop mobile overflow. | `src/components/Header.tsx`, `src/components/HeaderClient.tsx` |
-| Admin top bar | Search takes a full-width row on phones (it showed as an empty box). Header is opaque. | `src/components/admin/Shell.tsx`, `src/app/admin/(panel)/layout.tsx` |
-| Worker heartbeat | Also written on a 20-second timer, so long jobs (inventory crawl) no longer show the worker as "Stale". | `src/lib/jobs/queue.ts` |
-| Search Console page | Window now ends yesterday with `dataState: "all"` (preliminary data included and labelled). Before, it ended 3 days ago and showed "No data" for this new site. | `src/lib/admin/gsc-core.ts`, `src/lib/admin/gsc.ts`, `src/app/admin/(panel)/seo/search-console/page.tsx`, `tests/unit/core/gsc.test.ts` |
-| Inventory | Background jobs (`officialOnly`) never call steamwebapi.com. After a 402 from steamwebapi, it is skipped for 24 hours; after a 429, for 10 minutes. | `src/lib/inventory.ts` |
+The authoritative per-requirement status, test numbers, integration health and sitemap counts are in `docs/CS2POLICE-MASTER-COMPLETION-REPORT.md`. This section is the short version for picking up work.
 
-All checks passed before deploy: tsc, eslint, vitest 1334/1334, Playwright 51/51, and secret scan clean.
+### What was added in this round
+
+| Area | Where |
+|---|---|
+| Config library (ratings, reports, moderation, duplicate detection) | `src/lib/config-library/`, `/configs`, `/admin/configs` |
+| Teams, finder, tournaments | `src/lib/community/`, `src/lib/tournaments/`, `/teams`, `/tournaments` (signed in) |
+| Skins catalogue, price snapshots, portfolio, wishlists, alerts, manual inventory import | `src/lib/skins/`, `/skins`, `/stickers`, `/skins/portfolio`, `src/tools/inventory/InventoryTools.tsx` |
+| Demo parsing worker | `src/lib/demo/`, jobs `demo.parse` and `demo.cleanup`, `/match-review/demos` |
+| Notifications, Web Push, PWA update prompt, briefing email, training and match reminders | `src/lib/notify/`, `src/lib/pwa/`, `public/sw.js` (v3) |
+| Share cards | `src/lib/cards/`, `/dashboard/share-cards` |
+| Weapons, lineups, map training, guides | `/weapons`, `/lineups`, `/maps/[map]/training`, `/guides` |
+| i18n (12 locales, all noindex until reviewed) | `src/i18n/`, `/admin/translations`, rewrite in `src/proxy.ts` to `/intl/[locale]` |
+| SEO change engine (title/description overrides with 28-day evaluation and rollback) | `src/lib/seo-overrides*.ts`, `/admin/seo/changes`; exported at build to `src/generated/seo-overrides.json` |
+| SEO growth intelligence | `src/lib/seo-growth*.ts`, `/admin/seo/growth` |
+| Discord integration test now counts servers and links to the bot invite | `src/lib/integrations.ts` |
+
+### Price history storage (important on the 1 GB database)
+- Per-item `PriceSnapshot` rows are written only for items at or above the `prices.history_min_cents` setting (default $5) and for items a user follows.
+- Every priced item goes into one gzipped `PriceDayArchive` row per day.
+- Per-item rows older than 90 days are cut to Mondays only; they are deleted after 400 days. Archives are kept for 730 days.
+- Code: `src/lib/skins/history.ts`.
+- Do not go back to writing all ~37k items per day: that was ~8.5 MB/day.
+
+### Production access patterns
+- The production database has no external IP allowlist.
+- To query it, post a one-off Render job on the web service that runs a small Node script with `@prisma/client`, then read the job's logs. Print with a BigInt-safe JSON replacer.
+- New environment variables take effect at the next deploy.
+
+### Gotchas
+- `next.config.ts` sets `deploymentId` from `RENDER_GIT_COMMIT`. This stops stale tabs from loading missing CSS after a deploy, so keep it.
+- `src/app/intl/[locale]/layout.tsx` needs `dynamicParams = true`. With `false`, the nested department and guide routes 404.
+- The private path list lives in three places that must agree: `src/proxy.ts` (`PRIVATE`), `src/app/robots.ts` and `public/sw.js`.
+- `scripts/seo-crawl.ts` rewrites `docs/seo-crawl-report.json`. Revert it unless you mean to commit it.
+- Agent worktrees under `.claude/worktrees` get picked up by `eslint .`. Remove them once they are merged.
 
 ## 5. Open problems (needs owner decision)
 
-### Inventory value checker cannot value inventories (BLOCKED)
+- **OpenAI** credit is exhausted (429), so the coach has no fallback. Its primary provider, Anthropic, works.
+- **Discord bot** is in 0 servers; the invite link is on `/admin/integrations`.
+- **Inventory lookups for arbitrary profiles:**
+  - steamwebapi.com returns 402 (free plan used up; resets 2027-01-06).
+  - Steam rate-limits Render's IPs.
+  - Options, both paid: a steamwebapi plan, or a relay host via `INVENTORY_RELAY_URL` / `INVENTORY_RELAY_KEY`.
+  - The manual JSON import works today.
+- **Translations:** 0 reviewed. Turkish covers 20/20 pages; the other locales 5/20.
+- **Datasets:**
+  - Case Hardened and pro settings: no licensed source.
+  - Recoil patterns are labelled illustrative.
+- **Owner-authored content that conflicts with the rules:**
+  - the BanCounter "VAC bans we made happen" counter;
+  - the "Report Successful!" simulated confirmation;
+  - paid "Mass Report" wording.
+  Ask the owner; do not change these unilaterally.
+- **Optional:** `RENDER_DEPLOY_HOOK_URL`, so approved SEO changes publish without a code deploy.
+- **Security:** rotate any keys that were pasted into chat.
+- **Dependencies:** `npm audit` shows 4 high findings inside the Prisma CLI; the fix needs a Prisma 7 upgrade.
 
-Verified from the Render server on 2026-12-09:
-
-| Source | Result |
-|---|---|
-| steamwebapi.com (`STEAMWEBAPI_KEY`) | HTTP 402. The free package allows 10 requests a month; it is used up and resets on 2027-01-06. |
-| Steam official `IEconService/GetInventoryItemsWithDescriptions` | HTTP 200 but `{"response":{}}`. It doesn't return inventories for a normal (non-publisher) key. |
-| `steamcommunity.com/inventory/...` | HTTP 429. Steam rate-limits Render's outbound IPs. |
-
-There are two fixes, and both cost money, so they need owner approval:
-1. **Paid steamwebapi.com plan.** No code change is needed.
-2. **A small relay server on a non-cloud-flagged IP** (e.g. Hetzner). The code already supports it through the `INVENTORY_RELAY_URL` and `INVENTORY_RELAY_KEY` env vars; the relay must proxy `GET /{steamId}/730/2?l=english&count=2000` to steamcommunity.com.
-
-Until then the page correctly says Steam isn't responding and shows no fake value.
-
-### Other items
-- **Footer copy** mentions "Mass Report / paid mass report". The owner should review it against the "no automated mass-reporting" rule.
-- **Keys:** API keys pasted in chat earlier should be rotated.
-- **Not built yet:**
-  - Team Finder, team workspace, tournament organizer.
-  - Public config library.
-  - Price history, which also blocks price alerts, the portfolio and inventory value history.
-  - Server-side demo parser.
-  - Web Push notifications, plus an update prompt for the installed app.
-  - Briefing email.
-  - Translations (the languages sitemap is intentionally empty until translations are human-reviewed).
-- **Datasets:** the Case Hardened pattern database is unavailable because no commercially licensed dataset was found. Lineup and pro-settings pages are not indexed until verified datasets exist.
-
-## 6. Integration status (2026-12-09)
+## 6. Integration status (2026-12-09, from the Render server)
 
 | Integration | Status |
 |---|---|
-| Steam Web API | Working: profiles, bans, server browser |
-| Anthropic / OpenAI | Working: coach models `claude-haiku-5-5` / `claude-sonnet-5-5`, OpenAI as fallback |
-| PandaScore | Working: /esports, 120 esports sitemap URLs |
-| Google Search Console | Working: data exists from 2026-12-08 onward |
-| steamwebapi.com | Quota exhausted (free plan) |
-| Discord, Telegram, Resend, NOWPayments, Clarity, GTM, IndexNow, Leetify | Configured; see `/admin/integrations`. No real payment test was done (owner authorization required). |
+| Steam Web API, Anthropic, PandaScore, Resend, Telegram | 200, working |
+| OpenAI | 429, credit exhausted |
+| Discord | Token valid, but the bot is in 0 servers |
+| NOWPayments | Status endpoint 200. No payment tested (owner authorization required). |
+| Skinport | Working through the app's jobs. Rate limit is about 8 requests per 5 minutes. |
+| steamwebapi.com | 402, quota exhausted |
+| Google Search Console | Configured; inspect and audit jobs run |
+| Web Push (VAPID) | Configured |
+| FACEIT | Not configured (optional) |
