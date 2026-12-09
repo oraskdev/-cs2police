@@ -13,6 +13,8 @@ import BanTracker from "@/tools/steam/BanTracker";
 import { ApiButton, DeleteAccount, EmailForm, PrefsForm, SignOutButton } from "@/components/account/AccountClient";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
 import { ApiKeysTab, WidgetsTab } from "@/components/account/DeveloperTabs";
+import { FavoritesManager } from "@/components/favorites/FavoritesManager";
+import { favoritesCatalog } from "@/lib/favorites";
 
 export const metadata = { title: "Your dashboard" };
 
@@ -20,6 +22,7 @@ const TABS = [
   ["profile", "Profile"],
   ["cases", "Cases"],
   ["watchlist", "Watchlist"],
+  ["favorites", "Favorites"],
   ["notifications", "Notifications"],
   ["payments", "Payments"],
   ["saved", "Saved configs"],
@@ -87,6 +90,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {tab === "watchlist" && (
           <Section id="wl-h" title="Watchlist" lead="Private monitoring of public Steam ban records. A change never shows which game it applies to, why it happened, or that a report caused it.">
             <BanTracker />
+          </Section>
+        )}
+        {tab === "favorites" && (
+          <Section id="fav-h" title="Favorites" lead="Starred tools, maps and categories saved to your account, plus tools you recently used in this browser.">
+            <FavoritesManager catalog={favoritesCatalog()} headingLevel={3} />
           </Section>
         )}
         {tab === "notifications" && <NotificationsTab userId={user.id} />}

@@ -67,6 +67,7 @@ model User {
   entitlements  Entitlement[]
   notifications Notification[]
   savedConfigs  SavedConfig[]
+  favorites     UserFavorite[]
   tickets       Ticket[]
   notes         UserNote[]      @relation("noteSubject")
 
@@ -535,6 +536,23 @@ model SavedConfig {
   createdAt DateTime @default(now())
 
   @@index([userId, tool])
+}
+
+/// A signed-in user's starred tool, map or tool category. Recently used tools are kept in the browser only (localStorage).
+/// Admin views only ever aggregate these by ref; who favorited what is never shown.
+model UserFavorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// "tool" | "map" | "category"
+  kind      String
+  /// Tool slug, map slug or tool category id.
+  ref       String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kind, ref])
+  @@index([kind, ref])
 }
 
 model MetricSnapshot {

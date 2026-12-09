@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { adminPage } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { favoriteCounts } from "@/lib/favorites";
+import { getTool } from "@/tools/registry";
+import { getMap } from "@/content/maps";
+import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import { SIMULATION_CLICK_EVENT, TRACKED_LOOKUP_EVENT } from "@/lib/steam/tracked-profile";
 import {
   REALTIME_WINDOW_MIN, SESSION_GAP_MIN, breakdown, checkoutFunnel, dailySeries, errorsByKind, fmtDelta, fmtPct, localDate, parseRange, pctChange, rangeQuery,
@@ -22,7 +26,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const prevFrom = localDate(r.prev.start, r.tz);
   const top = (dim: Dimension) => breakdown(dim, r.cur, r, 1, 8);
 
-  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, report, checkout, searches, errKinds, notFound, reportClicks, featuredLookups] = await Promise.all([
+  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, report, checkout, searches, errKinds, notFound, reportClicks, featuredLookups, noResultSearches, favTools, favOther] = await Promise.all([
     realtimeVisitors(r, now).catch(() => null),
     summary(r.cur, r),
     r.compare ? summary(r.prev, r) : null,
@@ -39,7 +43,12 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     breakdown("404s", r.cur, r, 1, 8),
     db.event.count({ where: { name: SIMULATION_CLICK_EVENT, ts: { gte: r.cur.start, lt: r.cur.end } } }).catch(() => null),
     db.event.count({ where: { name: TRACKED_LOOKUP_EVENT, ts: { gte: r.cur.start, lt: r.cur.end } } }).catch(() => null),
+    topSearches(r.cur, r, true),
+    favoriteCounts("tool", 15).catch(() => null),
+    Promise.all([favoriteCounts("map", 10), favoriteCounts("category", 10)]).then(([m, c]) => [...m, ...c]).catch(() => null),
   ]);
+  const favLabel = (f: { kind: string; ref: string }) =>
+    f.kind === "tool" ? getTool(f.ref)?.name ?? f.ref : f.kind === "map" ? `${getMap(f.ref)?.name ?? f.ref} (map)` : `${CATEGORY_LABEL[f.ref as ToolCategory] ?? f.ref} (category)`;
 
   const delta = (c: number, p: number | undefined) => (r.compare && p !== undefined ? fmtDelta(pctChange(c, p)) : undefined);
   const signups = regs.reduce((a, b) => a + b.n, 0);
@@ -112,8 +121,26 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <Note>Coarse 2-letter country from a trusted edge header only; never derived from IP addresses we store (we store none).</Note>
         </Card>
         <Card title="Top internal searches">
-          {searches.length === 0 ? <Empty>No data collected yet — the site does not emit a “search” event.</Empty> : (
+          {searches.length === 0 ? <Empty>No internal searches recorded in this period.</Empty> : (
             <BarTable caption="Top internal searches" rows={searches.map((s) => ({ label: s.q, value: s.n, sub: s.noResults ? `${s.noResults} with no results` : undefined }))} labelHead="Query" valueHead="Searches" empty="" />
+          )}
+          <Note>Universal search (site_search) and the tools-directory filter. Queries are stored lowercase and cut to 60 characters, with the result count only — never who searched.</Note>
+        </Card>
+        <Card title="No-result searches">
+          {noResultSearches.length === 0 ? <Empty>No searches without results in this period.</Empty> : (
+            <BarTable caption="Searches that returned no results" rows={noResultSearches.map((s) => ({ label: s.q, value: s.noResults, sub: `${s.n} searches in total` }))} labelHead="Query" valueHead="No-result searches" empty="" />
+          )}
+          <Note>Content or synonym gaps: what visitors looked for and did not find.</Note>
+        </Card>
+        <Card title="Favorites per tool">
+          {favTools === null ? <Empty>Unavailable — favorites could not be read.</Empty> : (
+            <BarTable caption="Number of accounts that favorited each tool" rows={favTools.map((f) => ({ label: favLabel(f), value: f.n }))} labelHead="Tool" valueHead="Accounts" empty="No tool has been favorited by a signed-in account yet." />
+          )}
+          <Note>All-time count of signed-in accounts that starred each tool. Aggregate only; which account favorited what is never shown. Anonymous favorites stay in visitors’ browsers and are not counted.</Note>
+        </Card>
+        <Card title="Favorite maps & categories">
+          {favOther === null ? <Empty>Unavailable — favorites could not be read.</Empty> : (
+            <BarTable caption="Number of accounts that favorited each map or tool category" rows={favOther.sort((a, b) => b.n - a.n).map((f) => ({ label: favLabel(f), value: f.n }))} labelHead="Map / category" valueHead="Accounts" empty="No map or category has been favorited by a signed-in account yet." />
           )}
         </Card>
       </div>

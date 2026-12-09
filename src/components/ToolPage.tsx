@@ -9,6 +9,8 @@ import { Crumbs, Notice, Unavailable } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { ToolCard } from "./ToolCard";
 import { Share } from "./Share";
+import { FavoriteButton } from "./favorites/FavoriteButton";
+import { RecentTracker } from "./favorites/RecentTracker";
 
 /** Shared shell for every tool landing page: answer-first summary, working UI, method, examples, FAQ, sources. */
 export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children: ReactNode; notice?: string }) {
@@ -20,6 +22,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
       <header className="mt-5 max-w-3xl">
         <p className="eyebrow">{CATEGORY_LABEL[tool.category]}{live ? " · Free online tool" : ""}</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">{tool.h1}</h1>
+        {live && <div className="mt-3"><FavoriteButton kind="tool" refId={tool.slug} label={tool.name} /><RecentTracker slug={tool.slug} /></div>}
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{tool.summary}</p>
       </header>
 

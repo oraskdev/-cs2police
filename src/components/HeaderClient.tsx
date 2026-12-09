@@ -2,14 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-
-type Me = { user: null | { name: string; avatar: string | null; staff: boolean } };
+import { fetchMe, type Me } from "./me";
 
 export function useMe(): Me | null {
   const [me, setMe] = useState<Me | null>(null);
   useEffect(() => {
     let on = true;
-    fetch("/api/me", { credentials: "same-origin" }).then((r) => r.json()).then((j) => on && setMe(j)).catch(() => on && setMe({ user: null }));
+    fetchMe().then((j) => on && setMe(j));
     return () => { on = false; };
   }, []);
   return me;
@@ -67,6 +66,9 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
                   <Link href={n.href} className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-silver hover:bg-[rgba(66,141,255,.1)]">{n.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/favorites" rel="nofollow" className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-silver hover:bg-[rgba(66,141,255,.1)]">Favorites</Link>
+              </li>
               <li className="mt-2 border-t border-line pt-3">
                 {me?.user ? <Link href="/dashboard" rel="nofollow" className="btn btn-ghost w-full">Dashboard — {me.user.name}</Link> : <SteamSignIn className="btn btn-primary w-full" />}
               </li>
