@@ -25,6 +25,7 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/widgets", label: "Widgets & API", perm: "tools.manage", group: "Operations" },
   { href: "/admin/inventory", label: "Inventory & leaderboard", perm: "tools.manage", group: "Operations" },
   { href: "/admin/jobs", label: "Jobs & workers", perm: "jobs.read", group: "Operations" },
+  { href: "/admin/freshness", label: "Data freshness", perm: "jobs.read", group: "Operations" },
   { href: "/admin/system", label: "System health", perm: "system.read", group: "Operations" },
   { href: "/admin/integrations", label: "Integrations", perm: "system.read", group: "Operations" },
   { href: "/admin/settings", label: "Settings & flags", perm: "settings.read", group: "Operations" },
