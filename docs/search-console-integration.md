@@ -1,0 +1,5 @@
+# Google Search Console read-only integration
+Server-only credentials: Render Secret Files -> google-search-console.json (default /etc/secrets/google-search-console.json). Optionally configure GSC_CREDENTIALS_FILE. Default GSC_PROPERTY=sc-domain:cs2police.com. For a URL prefix property set GSC_PROPERTY=https://cs2police.com/ exactly as shown in Search Console.
+Enable Search Console API in the service account's Google Cloud project. Grant the service-account email read access separately for each property. No Cloud IAM administrator roles or Search Console ownership are needed for performance analytics.
+The code uses the read-only OAuth scope, JWT signing with Node crypto, bounded requests, token and 15 minute result caching. No secret or access token is exposed to the browser or stored in git. Admin route remains protected by analytics.read permission.
+Open /admin/seo after deployment and choose a date range with finalized data. The panel shows errors honestly and does not invent search data or count indexed URLs from sitemap totals. No changes to indexing or rankings are made by this integration.

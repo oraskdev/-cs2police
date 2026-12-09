@@ -5,7 +5,7 @@ import { CopyButton, track } from "@/components/client-ui";
 import { EXPANSION, type ExpansionSpec } from "./catalog";
 import { calculate, fmt, pct, usd } from "./calculations";
 import { ITEMS } from "../gameplay/prices";
-import { parseSteamInput } from "../steam/ids";
+import { parseSteamInput } from "@/lib/steam/ids";
 import { DEMO_SLICE_BYTES, parseDemoStart } from "../gameplay/demo.logic";
 
 type Rows = string[][];

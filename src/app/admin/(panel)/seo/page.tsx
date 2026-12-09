@@ -6,6 +6,7 @@ import { aiReferrals, breakdown, decayingPages, fmtPct, parseRange, rangeQuery, 
 import { SEO_RULES, auditContent, auditTools, type SeoIssue } from "@/lib/admin/content";
 import { Card, Empty, Kpi, PageHead, fmtDT } from "@/components/admin/ui";
 import { RangeBar } from "@/components/admin/analytics/RangeBar";
+import { GoogleSearchConsole } from "@/components/admin/analytics/GoogleSearchConsole";
 import { BarTable, Note } from "@/components/admin/analytics/charts";
 
 export const metadata = { title: "SEO & search" };
@@ -34,8 +35,8 @@ async function Sitemaps() {
     <>
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">URLs in our sitemaps (counted now)</p><p className="mono text-xl font-bold">{inv.totalUrls === null ? <span className="text-base text-mute">Unavailable</span> : inv.totalUrls.toLocaleString("en-US")}</p></div>
-        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Submitted to search engines</p><p className="text-sm font-semibold text-mute">Unavailable until Search Console API is authorized</p></div>
-        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Indexed</p><p className="text-sm font-semibold text-mute">Unavailable until Search Console API is authorized</p></div>
+        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Submitted to search engines</p><p className="text-sm font-semibold text-mute">Not measured by this sitemap inventory</p></div>
+        <div className="rounded-lg border border-line p-3"><p className="text-xs text-dim">Indexed</p><p className="text-sm font-semibold text-mute">Not measured by this sitemap inventory</p></div>
       </div>
       <div className="table-wrap mt-3">
         <table className="table">
@@ -93,7 +94,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <ConsolePanel name="Google Search Console" token={integ.GOOGLE_SITE_VERIFICATION === "configured"} env="GOOGLE_SITE_VERIFICATION" />
+        <div className="xl:col-span-2"><Suspense fallback={<Card title="Google Search Console"><p className="text-sm text-mute">Loading Google search data…</p></Card>}><GoogleSearchConsole start={r.from} end={r.to}/></Suspense></div>
         <ConsolePanel name="Bing Webmaster Tools" token={integ.BING_SITE_VERIFICATION === "configured"} env="BING_SITE_VERIFICATION" />
       </div>
 
