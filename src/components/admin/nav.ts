@@ -22,6 +22,7 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/content", label: "Content (CMS)", perm: "content.read", group: "Content" },
   { href: "/admin/content/redirects", label: "Redirects", perm: "content.read", group: "Content" },
   { href: "/admin/social", label: "Social queue", perm: "content.read", group: "Content" },
+  { href: "/admin/translations", label: "Translations", perm: "content.read", group: "Content" },
   { href: "/admin/tools", label: "Tool registry", perm: "tools.manage", group: "Operations" },
   { href: "/admin/widgets", label: "Widgets & API", perm: "tools.manage", group: "Operations" },
   { href: "/admin/inventory", label: "Inventory & leaderboard", perm: "tools.manage", group: "Operations" },

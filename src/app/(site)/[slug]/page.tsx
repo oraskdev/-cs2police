@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { freeToolTitle, freeToolDescription } from "@/tools/free-seo";
 import { getSetting } from "@/lib/settings";
 import { faceitEnabled } from "@/lib/faceit";
+import { withAlternates } from "@/lib/i18n-seo";
 
 export const dynamicParams = false;
 export const revalidate = 300;
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The live report page is /report-now. Keep this tool working, but don't let it compete in search.
   if (tool.slug === "report-cs2-player") return pageMeta({ title: "Report a CS2 player", description: tool.description, path: "/report-now", noindex: true });
   const available = (tool.status === "live" || !!tool.module) && !disabled;
-  return pageMeta({ title: available ? freeToolTitle(tool) : tool.title, description: available ? freeToolDescription(tool) : tool.description, path: `/${tool.slug}`, noindex: !available });
+  // Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
+  return withAlternates(pageMeta({ title: available ? freeToolTitle(tool) : tool.title, description: available ? freeToolDescription(tool) : tool.description, path: `/${tool.slug}`, noindex: !available }), `/${tool.slug}`);
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

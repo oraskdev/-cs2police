@@ -19,6 +19,7 @@
     "db:dev": "prisma migrate dev",
     "seo:crawl": "tsx scripts/seo-crawl.ts",
     "secret-scan": "tsx scripts/secret-scan.ts",
+    "i18n:check": "tsx scripts/i18n-check.ts",
     "extension:zip": "cd extension && zip -q -r ../cs2police-extension.zip . -x \"*.md\""
   },
   "dependencies": {

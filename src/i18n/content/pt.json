@@ -1,0 +1,244 @@
+{
+  "/": {
+    "title": "CS2Police — Ferramenta grátis de denúncia de CS2 e verificador de perfil Steam",
+    "ogTitle": "Denuncie trapaceiros de CS2 do jeito certo",
+    "description": "Ferramentas grátis de denúncia de CS2: verifique perfis Steam e banimentos VAC, prepare uma denúncia de trapaça e aprenda a enviá-la pela Steam ou dentro do jogo.",
+    "eyebrow": "Jogue limpo. Combata os trapaceiros.",
+    "h1a": "Denuncie um",
+    "h1b": "trapaceiro de CS2.",
+    "lead": "Cole um perfil Steam ou SteamID. Verifique banimentos VAC e de jogo e depois envie a denúncia.",
+    "popularSearches": "Buscas populares",
+    "links": {
+      "reportTool": "Ferramenta de denúncia de CS2",
+      "reportBots": "Bots de denúncia de CS2 explicados",
+      "vac": "Verificador de banimento VAC no CS2",
+      "profile": "Verificador de perfil Steam",
+      "guide": "Como denunciar um trapaceiro no CS2"
+    },
+    "bullets": [
+      "A denúncia em massa salva o caso",
+      "Acompanhamento de banimento por 90 dias",
+      "Nunca pedimos sua senha da Steam",
+      "Não denuncie amigos de brincadeira"
+    ],
+    "figures": {
+      "label": "Números ao vivo",
+      "players": "Jogadores de CS2 online agora",
+      "playersSource": "Steam Web API, atualizado a cada 5 minutos",
+      "playersMissing": "A Steam não retornou um número",
+      "unavailable": "Indisponível",
+      "tools": "Ferramentas gratuitas funcionando",
+      "toolsSub": "Todas testadas e com fontes",
+      "commands": "Comandos de console documentados",
+      "commandsSub": "Verificados para o CS2",
+      "maps": "Mapas com callouts",
+      "mapsSub": "Esquemas originais"
+    },
+    "popular": {
+      "eyebrow": "Ferramentas populares",
+      "title": "O que os jogadores usam todo dia",
+      "lead": "Todas as ferramentas são gratuitas, não exigem conta e informam a fórmula ou a fonte de dados.",
+      "all": "Todas as {n} ferramentas"
+    },
+    "how": {
+      "eyebrow": "Como funciona",
+      "title": "Da suspeita a uma denúncia correta em três passos",
+      "step": "Passo {n}",
+      "steps": [
+        {
+          "t": "Verifique a conta",
+          "d": "Cole um link de perfil ou SteamID. Confirmamos a conta pela Steam Web API oficial e mostramos o registro público de banimentos."
+        },
+        {
+          "t": "Envie a denúncia",
+          "d": "Denunciar agora envia uma única denúncia. A Denúncia em massa é a opção mais forte: vinte denúncias em lotes de cinco sobre o mesmo jogador por US$ 2,99."
+        },
+        {
+          "t": "Acompanhamos o banimento",
+          "d": "Uma denúncia em massa paga salva o caso na sua conta. Monitoramos o registro público de banimentos por 90 dias e avisamos se um banimento aparecer."
+        }
+      ],
+      "note": "A Denúncia em massa é a opção a usar quando você quer o caso salvo e o banimento acompanhado por 90 dias.",
+      "noteLink": "Abrir a página de denúncia"
+    },
+    "mass": {
+      "eyebrow": "Denúncia em massa",
+      "title": "A melhor opção quando um trapaceiro precisa ser punido",
+      "lead": "Uma única denúncia é uma única anotação. A denúncia em massa a repete, salva o caso e monitora a conta até aparecer um banimento ou passarem 90 dias.",
+      "cards": [
+        {
+          "t": "Vinte denúncias, não uma",
+          "d": "A Denúncia em massa denuncia o mesmo jogador vinte vezes em lotes de cinco, para que o caso não fique isolado."
+        },
+        {
+          "t": "O caso fica na sua conta",
+          "d": "Ao iniciar uma denúncia em massa, o jogador, o SteamID e o motivo são salvos. Você pode voltar a ele depois."
+        },
+        {
+          "t": "Acompanhamento de banimento por 90 dias",
+          "d": "Após o pagamento, verificamos de novo o registro público de banimentos da Steam por 90 dias e avisamos se aparecer um banimento VAC, de jogo ou da comunidade."
+        }
+      ],
+      "cta": "Denúncia em massa de um jogador"
+    },
+    "guides": {
+      "eyebrow": "Guias",
+      "title": "Corrija, configure, entenda",
+      "all": "Todos os guias",
+      "englishNote": "Os guias estão em inglês."
+    },
+    "faqHead": {
+      "eyebrow": "Perguntas frequentes",
+      "title": "Respostas diretas",
+      "lead": "Uma única denúncia registra o que você viu. A denúncia em massa é o jeito de pressionar mais um trapaceiro e saber se vier um banimento."
+    },
+    "faq": [
+      {
+        "q": "O CS2Police é um bot de denúncia?",
+        "a": "Denunciar agora envia uma única denúncia. A Denúncia em massa (US$ 2,99) é a opção mais forte: vinte denúncias sobre o mesmo jogador, um caso salvo na sua conta e 90 dias de acompanhamento. Se um banimento público da Steam aparecer nesse período, avisamos você. Não denuncie ninguém que você não acredite ter quebrado as regras e não faça denúncia em massa de amigos de brincadeira."
+      },
+      {
+        "q": "Por que a denúncia em massa é a melhor forma de punir um trapaceiro?",
+        "a": "Uma única denúncia é uma única anotação. A denúncia em massa repete o mesmo caso vinte vezes em lotes de cinco, então a denúncia é mais difícil de ignorar. Ela também salva o caso e monitora a conta por 90 dias. Se um banimento aparecer no registro público da Steam, você recebe um aviso. Só a Valve aplica banimentos."
+      },
+      {
+        "q": "Vou ser avisado se ele for banido?",
+        "a": "Sim, com uma denúncia em massa paga. Verificamos de novo o registro público de banimentos por 90 dias e avisamos se aparecer um banimento VAC, de jogo ou da comunidade. Uma única denúncia gratuita não inclui esse acompanhamento."
+      },
+      {
+        "q": "O CS2Police tem ligação com a Valve, a Steam ou a polícia?",
+        "a": "Não. É um serviço comunitário independente. O nome é uma referência ao jogo limpo, não uma alegação de autoridade."
+      },
+      {
+        "q": "Preciso entrar com uma conta?",
+        "a": "Não. Verificações de perfil, preparação de denúncias e todas as calculadoras funcionam sem conta. Entrar com a Steam só é necessário para salvar casos privados, usar uma lista de observação de mudanças de banimento ou comprar a Denúncia avançada opcional."
+      },
+      {
+        "q": "O que vocês recebem quando entro com a Steam?",
+        "a": "Apenas o seu SteamID público, verificado pelo login oficial da Steam. Nunca vemos nem pedimos sua senha, seus códigos do Steam Guard ou seus cookies de sessão."
+      },
+      {
+        "q": "De onde vêm os dados?",
+        "a": "As informações de perfil e banimento vêm da Steam Web API oficial e são exibidas com o horário em que foram obtidas. Se a Steam não responder, dizemos que os dados estão indisponíveis em vez de adivinhar."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Ferramenta grátis de denúncia de CS2 — Denúncias no Counter-Strike 2",
+    "description": "Ferramenta grátis para preparar denúncias de CS2: verifique um perfil Steam ou SteamID, escolha uma categoria e aprenda a denunciar na Steam suspeitas de trapaça ou mau comportamento.",
+    "crumb": "Denunciar",
+    "eyebrow": "Ferramenta grátis para preparar denúncias de CS2",
+    "h1": "Denuncie um jogador de CS2",
+    "lead": "Escolha o jogador, indique o que você viu e envie a denúncia. A Denúncia em massa é a opção mais forte quando você quer o caso salvo e o banimento acompanhado por 90 dias.",
+    "step1": "1. Encontre o jogador",
+    "step1Lead": "Cole o link do perfil Steam ou o SteamID e confira se o avatar e o nome correspondem ao jogador que você viu.",
+    "step2": "2. Escolha o que você viu",
+    "categories": [
+      {
+        "t": "Aimbot",
+        "d": "Travadas de mira, viradas bruscas ou flicks que parecem assistidos por software."
+      },
+      {
+        "t": "Wallhack",
+        "d": "Acompanhar ou pré-mirar jogadores através de obstáculos sólidos sem informação."
+      },
+      {
+        "t": "Outros hacks",
+        "d": "Velocidade, movimentação ou outro software de trapaça além de mira ou parede."
+      },
+      {
+        "t": "Mau comportamento",
+        "d": "Sabotar deliberadamente o próprio time: dano ao time, bloquear passagem ou entregar a partida."
+      },
+      {
+        "t": "Comunicação abusiva",
+        "d": "Voz, chat de texto, nome ou avatar abusivos."
+      }
+    ],
+    "step3": "3. Envie a denúncia você mesmo",
+    "inGameTitle": "Durante a partida (o mais útil)",
+    "inGame": [
+      "Segure a tecla do placar (Tab por padrão).",
+      "Clique com o botão direito para ter um cursor no placar.",
+      "Clique no nome do jogador e escolha Denunciar.",
+      "Marque a categoria adequada e envie."
+    ],
+    "profileTitle": "Pelo perfil Steam (adiciona detalhes por escrito)",
+    "profile": [
+      "Abra o perfil da Comunidade Steam do jogador.",
+      "Clique no botão … no canto superior direito do perfil.",
+      "Escolha Denunciar jogador.",
+      "Escolha Está trapaceando em um jogo e depois Enviar esta conta para análise.",
+      "Digite o nome do jogo, descreva o que aconteceu (mapa, data, rodadas) e envie."
+    ],
+    "honesty": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos.",
+    "massTitle": "Denúncia em massa e acompanhamento do caso",
+    "massBody": "A Denúncia em massa paga, os casos salvos e o acompanhamento de banimento por 90 dias são oferecidos por enquanto na página de denúncia em inglês.",
+    "massCta": "Abrir a página de denúncia em inglês",
+    "faqTitle": "Denúncias no CS2: perguntas frequentes",
+    "faqIntro": "Uma denúncia precisa para jogadores de Counter-Strike 2 e do antigo CS:GO começa pela conta Steam certa e por um relato objetivo do que aconteceu. Siga {guide} para os passos oficiais de envio ou leia {bots}.",
+    "faqGuideLink": "o guia de denúncia de trapaceiros no CS2",
+    "faqBotsLink": "como os bots de denúncia de CS2 diferem das denúncias em massa",
+    "faq": [
+      {
+        "q": "A ferramenta de denúncia de CS2 é gratuita?",
+        "a": "As verificações públicas de perfil e a interface de preparação de denúncias são gratuitas. Você pode enviar a denúncia de graça pela interface oficial de denúncia da Steam ou do jogo. Serviços pagos opcionais são separados, e uma referência gerada localmente não confirma um envio à Steam."
+      },
+      {
+        "q": "Como denuncio um jogador de CS2?",
+        "a": "Verifique o perfil Steam com a ferramenta de denúncia de CS2 e escolha a categoria que corresponde ao que você observou diretamente. Envie uma denúncia precisa pelo placar do jogo ou pelo perfil oficial da Steam."
+      },
+      {
+        "q": "Posso denunciar alguém só pelo SteamID?",
+        "a": "O verificador de perfil aceita um SteamID64, um link steamcommunity.com/profiles ou uma URL personalizada da Steam. Confira o perfil público retornado para ter certeza de que encontrou a conta certa."
+      },
+      {
+        "q": "Um site de denúncia de CS2 pode garantir um banimento?",
+        "a": "Não. Só a Valve ou o operador do jogo ou servidor pode aplicar um banimento. Uma referência exibida em um site de terceiros não prova que a Steam recebeu ou analisou a denúncia."
+      },
+      {
+        "q": "Qual categoria de denúncia de trapaça no CS2 devo usar?",
+        "a": "Escolha a categoria que melhor descreve o que você viu: aimbot, wallhack, outros hacks, mau comportamento ou comunicação abusiva. Não denuncie jogadores só pela idade da conta, privacidade do perfil ou banimentos antigos."
+      },
+      {
+        "q": "Qual a diferença entre uma ferramenta de denúncia de CS2 e um bot de denúncia?",
+        "a": "Uma ferramenta de preparação ajuda você a identificar o perfil público correto e a organizar uma denúncia objetiva. Bots de denúncia automáticos enviam denúncias repetidas ou coordenadas. O número de denúncias não é prova de trapaça nem um caminho garantido para um banimento."
+      }
+    ]
+  },
+  "/tools": {
+    "title": "Ferramentas online grátis de CS2: calculadoras, verificadores e geradores de config",
+    "description": "Veja todas as ferramentas grátis do CS2Police: verificadores de Steam e VAC, conversores de sensibilidade, geradores de mira e config, calculadoras de economia e ferramentas de treino.",
+    "eyebrow": "Diretório de ferramentas",
+    "h1": "Ferramentas grátis de CS2",
+    "intro": "{n} ferramentas funcionando para jogadores de Counter-Strike 2, organizadas em oito departamentos. Sem conta e sem anúncios disfarçados de botões. Cada ferramenta informa sua fórmula ou fonte de dados e quando foi revisada pela última vez."
+  },
+  "/steam-profile-checker": {
+    "name": "Verificador de perfil Steam",
+    "title": "Verificador de perfil Steam: banimentos, horas, nível e Trust Score",
+    "description": "Verifique um perfil Steam: banimentos VAC e de jogo, idade da conta, nível, horas de CS2 e estatísticas gerais, além do nosso Trust Score transparente. Não é o Trust Factor da Valve.",
+    "h1": "Verificador de perfil Steam",
+    "blurb": "Banimentos, idade da conta, nível, horas de CS2 e nosso Trust Score para qualquer conta Steam.",
+    "summary": "Informe um link de perfil Steam, URL personalizada ou SteamID para ver o que a Steam informa publicamente sobre a conta: nome, avatar, SteamID64, data de criação, nível Steam, horas de CS2, jogos, número de amigos e, se o dono compartilhar, as estatísticas gerais de CS2, além do registro de banimentos VAC, de jogo, da comunidade e de troca. Se o jogador tiver um perfil público no Leetify, os dados de partidas do Leetify também aparecem. No topo fica o Trust Score do CS2Police: nossa própria estimativa de 0 a 100 com cada fator listado. Não é o Trust Factor da Valve nem prova de trapaça ou de jogo limpo. Cada resultado mostra quando os dados foram obtidos.",
+    "howTo": [
+      "Cole um link de perfil do steamcommunity.com, um nome de URL personalizada ou um SteamID64 de 17 dígitos.",
+      "Escolha Verificar perfil.",
+      "Leia o resumo de banimentos e as notas ao lado de cada número, principalmente a diferença entre banimentos VAC e banimentos de jogo.",
+      "Abra “What moved the score” para ver cada fator do Trust Score do CS2Police e “How this score is calculated” para a fórmula completa.",
+      "Use Preparar uma denúncia se quiser preparar uma denúncia sobre este jogador."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Verificador de banimento VAC",
+    "title": "Verificador de banimento VAC: veja se uma conta Steam tem banimentos VAC",
+    "description": "Verificador de banimento VAC grátis. Informe um perfil Steam ou SteamID para ver quantos banimentos VAC constam e há quantos dias foi o último, direto da Steam Web API.",
+    "h1": "Verificador de banimento VAC",
+    "blurb": "Veja os banimentos VAC registrados de qualquer conta Steam, com o horário da consulta.",
+    "summary": "Cole um link de perfil Steam ou SteamID para ver se a Steam informa algum banimento VAC nessa conta, quantos são e quantos dias se passaram desde o mais recente. Banimentos VAC são registros da conta inteira, e a Steam não informa de qual jogo vieram.",
+    "howTo": [
+      "Cole uma URL de perfil Steam, URL personalizada ou SteamID64.",
+      "Escolha Verificar status VAC.",
+      "Leia a caixa destacada “Banimentos VAC registrados” e depois as outras caixas de banimento para ter contexto."
+    ]
+  }
+}

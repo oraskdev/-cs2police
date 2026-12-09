@@ -90,7 +90,7 @@ export function Segmented<T extends string>({ label, value, onChange, options }:
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)} className={`btn btn-sm min-w-0 !whitespace-normal !min-h-[44px] text-left ${value === o.value ? "btn-primary" : "btn-ghost"}`}>
+        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)} className={`btn btn-sm min-w-0 !whitespace-normal !min-h-[44px] text-start ${value === o.value ? "btn-primary" : "btn-ghost"}`}>
           {o.label}
         </button>
       ))}

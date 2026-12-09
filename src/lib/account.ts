@@ -328,6 +328,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.abuseReport.updateMany({ where: { reporterUserId: userId }, data: { reporterUserId: null, contactEmail: null } });
     await tx.pageView.updateMany({ where: { userId }, data: { userId: null } });
     await tx.event.updateMany({ where: { userId }, data: { userId: null } });
+    await tx.translationReview.updateMany({ where: { reviewerId: userId }, data: { reviewerId: null, reviewerName: null } }); // reviewer attribution on translation approvals
     const entitlements = await tx.entitlement.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now, revokeReason: "account deleted" } });
     await tx.user.update({
       where: { id: userId },

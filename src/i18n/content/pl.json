@@ -1,0 +1,244 @@
+{
+  "/": {
+    "title": "CS2Police — Darmowe narzędzie do zgłaszania w CS2 i sprawdzanie profilu Steam",
+    "ogTitle": "Zgłaszaj oszustów w CS2 we właściwy sposób",
+    "description": "Darmowe narzędzia do zgłaszania w CS2: sprawdzaj profile Steam i bany VAC, przygotuj zgłoszenie oszusta i dowiedz się, jak wysłać je przez Steam lub w grze.",
+    "eyebrow": "Graj fair. Walcz z oszustami.",
+    "h1a": "Zgłoś",
+    "h1b": "oszusta w CS2.",
+    "lead": "Wklej profil Steam lub SteamID. Sprawdź bany VAC i bany w grach, a potem wyślij zgłoszenie.",
+    "popularSearches": "Popularne wyszukiwania",
+    "links": {
+      "reportTool": "Narzędzie do zgłaszania w CS2",
+      "reportBots": "Boty do zgłoszeń CS2 — wyjaśnienie",
+      "vac": "Sprawdzanie bana VAC w CS2",
+      "profile": "Sprawdzanie profilu Steam",
+      "guide": "Jak zgłosić oszusta w CS2"
+    },
+    "bullets": [
+      "Masowe zgłoszenie zapisuje sprawę",
+      "Śledzenie bana przez 90 dni",
+      "Nigdy nie prosimy o hasło do Steam",
+      "Nie zgłaszaj znajomych dla żartu"
+    ],
+    "figures": {
+      "label": "Dane na żywo",
+      "players": "Gracze CS2 online teraz",
+      "playersSource": "Steam Web API, odświeżane co 5 minut",
+      "playersMissing": "Steam nie zwrócił liczby",
+      "unavailable": "Niedostępne",
+      "tools": "Działające darmowe narzędzia",
+      "toolsSub": "Każde przetestowane i ze źródłami",
+      "commands": "Opisane komendy konsoli",
+      "commandsSub": "Zweryfikowane dla CS2",
+      "maps": "Mapy z calloutami",
+      "mapsSub": "Oryginalne schematy"
+    },
+    "popular": {
+      "eyebrow": "Popularne narzędzia",
+      "title": "Czego gracze używają codziennie",
+      "lead": "Każde narzędzie jest darmowe, nie wymaga konta i podaje swój wzór lub źródło danych.",
+      "all": "Wszystkie narzędzia ({n})"
+    },
+    "how": {
+      "eyebrow": "Jak to działa",
+      "title": "Od podejrzenia do poprawnego zgłoszenia w trzech krokach",
+      "step": "Krok {n}",
+      "steps": [
+        {
+          "t": "Zweryfikuj konto",
+          "d": "Wklej link do profilu lub SteamID. Potwierdzamy konto przez oficjalne Steam Web API i pokazujemy publiczny rejestr banów."
+        },
+        {
+          "t": "Wyślij zgłoszenie",
+          "d": "Zgłoś teraz wysyła jedno zgłoszenie. Masowe zgłoszenie to mocniejsza opcja: dwadzieścia zgłoszeń w paczkach po pięć na tego samego gracza za 2,99 $."
+        },
+        {
+          "t": "Śledzimy bana",
+          "d": "Płatne masowe zgłoszenie zapisuje sprawę na Twoim koncie. Obserwujemy publiczny rejestr banów przez 90 dni i powiadomimy Cię, jeśli pojawi się ban."
+        }
+      ],
+      "note": "Masowe zgłoszenie to opcja na wypadek, gdy chcesz zapisać sprawę i śledzić bana przez 90 dni.",
+      "noteLink": "Otwórz stronę zgłoszenia"
+    },
+    "mass": {
+      "eyebrow": "Masowe zgłoszenie",
+      "title": "Najlepsza opcja, gdy oszust ma zostać ukarany",
+      "lead": "Jedno zgłoszenie to jedna notatka. Masowe zgłoszenie ją powtarza, zapisuje sprawę i obserwuje konto, aż pojawi się ban lub minie 90 dni.",
+      "cards": [
+        {
+          "t": "Dwadzieścia zgłoszeń, nie jedno",
+          "d": "Masowe zgłoszenie zgłasza tego samego gracza dwadzieścia razy w paczkach po pięć, by sprawa nie była jednorazowa."
+        },
+        {
+          "t": "Sprawa zostaje na Twoim koncie",
+          "d": "Po rozpoczęciu masowego zgłoszenia zapisywane są gracz, SteamID i powód. Możesz do niej wrócić później."
+        },
+        {
+          "t": "Śledzenie bana przez 90 dni",
+          "d": "Po płatności przez 90 dni ponownie sprawdzamy publiczny rejestr banów Steam i powiadomimy Cię, jeśli pojawi się ban VAC, ban w grze lub ban społeczności."
+        }
+      ],
+      "cta": "Masowo zgłoś gracza"
+    },
+    "guides": {
+      "eyebrow": "Poradniki",
+      "title": "Napraw, ustaw, zrozum",
+      "all": "Wszystkie poradniki",
+      "englishNote": "Poradniki są po angielsku."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Konkretne odpowiedzi",
+      "lead": "Jedno zgłoszenie odnotowuje to, co widziałeś. Masowe zgłoszenie to sposób, by mocniej naciskać na oszusta i dowiedzieć się, jeśli przyjdzie ban."
+    },
+    "faq": [
+      {
+        "q": "Czy CS2Police to bot do zgłoszeń?",
+        "a": "Zgłoś teraz wysyła jedno zgłoszenie. Masowe zgłoszenie (2,99 $) to mocniejsza opcja: dwadzieścia zgłoszeń tego samego gracza, sprawa zapisana na Twoim koncie i 90 dni śledzenia. Jeśli w tym czasie pojawi się publiczny ban Steam, powiadomimy Cię. Nie zgłaszaj nikogo, kto Twoim zdaniem nie złamał zasad, i nie zgłaszaj masowo znajomych dla żartu."
+      },
+      {
+        "q": "Dlaczego masowe zgłoszenie to najlepszy sposób na ukaranie oszusta?",
+        "a": "Jedno zgłoszenie to jedna notatka. Masowe zgłoszenie powtarza tę samą sprawę dwadzieścia razy w paczkach po pięć, więc trudniej je przeoczyć. Zapisuje też sprawę i obserwuje konto przez 90 dni. Jeśli w publicznym rejestrze Steam pojawi się ban, dostaniesz powiadomienie. Bany nakłada wyłącznie Valve."
+      },
+      {
+        "q": "Czy dostanę powiadomienie, jeśli zostanie zbanowany?",
+        "a": "Tak, przy płatnym masowym zgłoszeniu. Przez 90 dni ponownie sprawdzamy publiczny rejestr banów i powiadomimy Cię, jeśli pojawi się ban VAC, ban w grze lub ban społeczności. Jedno darmowe zgłoszenie nie obejmuje tego śledzenia."
+      },
+      {
+        "q": "Czy CS2Police ma związek z Valve, Steam lub policją?",
+        "a": "Nie. To niezależny serwis społecznościowy. Nazwa nawiązuje do uczciwej gry, a nie do jakichkolwiek uprawnień."
+      },
+      {
+        "q": "Czy muszę się zalogować?",
+        "a": "Nie. Sprawdzanie profili, przygotowanie zgłoszeń i wszystkie kalkulatory działają bez konta. Logowanie przez Steam jest potrzebne tylko do zapisywania prywatnych spraw, korzystania z listy obserwowanych zmian banów lub zakupu opcjonalnego Zgłoszenia zaawansowanego."
+      },
+      {
+        "q": "Co otrzymujecie, gdy loguję się przez Steam?",
+        "a": "Tylko Twój publiczny SteamID, zweryfikowany przez oficjalne logowanie Steam. Nigdy nie widzimy ani nie prosimy o Twoje hasło, kody Steam Guard czy ciasteczka sesji."
+      },
+      {
+        "q": "Skąd pochodzą dane?",
+        "a": "Informacje o profilu i banach pochodzą z oficjalnego Steam Web API i są wyświetlane z czasem ich pobrania. Jeśli Steam nie odpowiada, piszemy, że dane są niedostępne, zamiast zgadywać."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Darmowe narzędzie do zgłaszania w CS2 — zgłoszenia w Counter-Strike 2",
+    "description": "Darmowe narzędzie do przygotowania zgłoszeń w CS2: sprawdź profil Steam lub SteamID, wybierz kategorię i dowiedz się, jak zgłosić w Steam podejrzenie oszukiwania lub szkodzenia drużynie.",
+    "crumb": "Zgłoś",
+    "eyebrow": "Darmowe narzędzie do przygotowania zgłoszeń w CS2",
+    "h1": "Zgłoś gracza CS2",
+    "lead": "Wybierz gracza, wskaż, co widziałeś, i wyślij zgłoszenie. Masowe zgłoszenie to mocniejsza opcja, gdy chcesz zapisać sprawę i śledzić bana przez 90 dni.",
+    "step1": "1. Znajdź gracza",
+    "step1Lead": "Wklej link do profilu Steam lub SteamID i sprawdź, czy awatar i nazwa pasują do gracza, którego widziałeś.",
+    "step2": "2. Wybierz, co widziałeś",
+    "categories": [
+      {
+        "t": "Aimbot",
+        "d": "Blokowanie celownika, gwałtowne obroty lub flicki, które wyglądają na wspomagane programem."
+      },
+      {
+        "t": "Wallhack",
+        "d": "Śledzenie lub przedcelowanie w graczy przez lite przeszkody bez informacji."
+      },
+      {
+        "t": "Inne cheaty",
+        "d": "Szybkość, ruch lub inne oprogramowanie do oszukiwania poza aimem i wallhackiem."
+      },
+      {
+        "t": "Szkodzenie drużynie",
+        "d": "Celowe sabotowanie własnej drużyny: obrażenia sojusznikom, blokowanie lub oddawanie meczu."
+      },
+      {
+        "t": "Obraźliwa komunikacja",
+        "d": "Obraźliwy głos, czat tekstowy, nazwa lub awatar."
+      }
+    ],
+    "step3": "3. Wyślij zgłoszenie samodzielnie",
+    "inGameTitle": "W trakcie meczu (najbardziej przydatne)",
+    "inGame": [
+      "Przytrzymaj klawisz tabeli wyników (domyślnie Tab).",
+      "Kliknij prawym przyciskiem myszy, aby uzyskać kursor w tabeli wyników.",
+      "Kliknij nazwę gracza i wybierz Zgłoś.",
+      "Zaznacz odpowiednią kategorię i wyślij."
+    ],
+    "profileTitle": "Z profilu Steam (z opisem na piśmie)",
+    "profile": [
+      "Otwórz profil gracza w Społeczności Steam.",
+      "Kliknij przycisk … w prawym górnym rogu profilu.",
+      "Wybierz Zgłoś gracza.",
+      "Wybierz Oszukuje w grze, a następnie Prześlij to konto do weryfikacji.",
+      "Wpisz nazwę gry, opisz, co się stało (mapa, data, rundy), i wyślij."
+    ],
+    "honesty": "CS2Police nigdy nie wysyła zgłoszeń za Ciebie i nie może zagwarantować żadnego wyniku. O banach decyduje wyłącznie Valve.",
+    "massTitle": "Masowe zgłoszenie i śledzenie sprawy",
+    "massBody": "Płatne masowe zgłoszenie, zapisane sprawy i 90-dniowe śledzenie bana są na razie dostępne na angielskiej stronie zgłoszenia.",
+    "massCta": "Otwórz angielską stronę zgłoszenia",
+    "faqTitle": "Zgłaszanie w CS2: najczęstsze pytania",
+    "faqIntro": "Dokładne zgłoszenie graczy Counter-Strike 2 i dawnego CS:GO zaczyna się od właściwego konta Steam i rzeczowego opisu tego, co się stało. Skorzystaj z {guide}, aby poznać oficjalne kroki, lub przeczytaj, {bots}.",
+    "faqGuideLink": "poradnika zgłaszania oszustów w CS2",
+    "faqBotsLink": "czym boty do zgłoszeń CS2 różnią się od masowych zgłoszeń",
+    "faq": [
+      {
+        "q": "Czy narzędzie do zgłaszania w CS2 jest darmowe?",
+        "a": "Publiczne sprawdzanie profili i interfejs przygotowania zgłoszenia są darmowe. Zgłoszenie możesz wysłać za darmo samodzielnie przez oficjalny interfejs zgłoszeń Steam lub gry. Opcjonalne płatne usługi są oddzielne, a lokalnie wygenerowany numer nie potwierdza wysłania do Steam."
+      },
+      {
+        "q": "Jak zgłosić gracza CS2?",
+        "a": "Sprawdź profil Steam narzędziem do zgłaszania w CS2 i wybierz kategorię zgodną z tym, co sam zaobserwowałeś. Wyślij dokładne zgłoszenie z tabeli wyników w grze lub z oficjalnego profilu Steam."
+      },
+      {
+        "q": "Czy mogę zgłosić kogoś tylko po SteamID?",
+        "a": "Sprawdzanie profilu akceptuje SteamID64, link steamcommunity.com/profiles lub własny adres URL profilu Steam. Przejrzyj zwrócony profil publiczny, aby upewnić się, że to właściwe konto."
+      },
+      {
+        "q": "Czy strona do zgłoszeń CS2 może zagwarantować bana?",
+        "a": "Nie. Bana może nałożyć tylko Valve lub operator danej gry albo serwera. Numer wyświetlony na stronie zewnętrznej nie dowodzi, że Steam otrzymał lub rozpatrzył zgłoszenie."
+      },
+      {
+        "q": "Której kategorii zgłoszenia oszustwa w CS2 użyć?",
+        "a": "Wybierz kategorię, która najlepiej opisuje to, co widziałeś: aimbot, wallhack, inne cheaty, szkodzenie drużynie lub obraźliwa komunikacja. Nie zgłaszaj graczy tylko z powodu wieku konta, prywatności profilu czy wcześniejszych banów."
+      },
+      {
+        "q": "Czym narzędzie do zgłaszania w CS2 różni się od bota do zgłoszeń?",
+        "a": "Narzędzie do przygotowania pomaga znaleźć właściwy profil publiczny i uporządkować rzeczowe zgłoszenie. Automatyczne boty wysyłają powtarzane lub skoordynowane zgłoszenia. Liczba zgłoszeń nie jest dowodem oszukiwania ani gwarantowaną drogą do bana."
+      }
+    ]
+  },
+  "/tools": {
+    "title": "Darmowe narzędzia online do CS2: kalkulatory, sprawdzarki i generatory configów",
+    "description": "Wszystkie darmowe narzędzia CS2Police: sprawdzanie Steam i VAC, konwertery czułości, generatory celownika i configu, kalkulatory ekonomii i narzędzia treningowe.",
+    "eyebrow": "Katalog narzędzi",
+    "h1": "Darmowe narzędzia do CS2",
+    "intro": "Działające narzędzia dla graczy Counter-Strike 2: {n}, podzielone na osiem działów. Bez konta i bez reklam udających przyciski. Każde narzędzie podaje swój wzór lub źródło danych oraz datę ostatniej weryfikacji."
+  },
+  "/steam-profile-checker": {
+    "name": "Sprawdzanie profilu Steam",
+    "title": "Sprawdzanie profilu Steam: bany, godziny, poziom i Trust Score",
+    "description": "Sprawdź profil Steam: bany VAC i bany w grach, wiek konta, poziom, godziny w CS2 i statystyki łączne, a także nasz przejrzysty Trust Score. To nie Trust Factor Valve.",
+    "h1": "Sprawdzanie profilu Steam",
+    "blurb": "Bany, wiek konta, poziom, godziny w CS2 i nasz Trust Score dla każdego konta Steam.",
+    "summary": "Wpisz link do profilu Steam, własny adres URL lub SteamID, aby zobaczyć, co Steam publicznie podaje o koncie: nazwę, awatar, SteamID64, datę utworzenia, poziom Steam, godziny w CS2, posiadane gry, liczbę znajomych oraz — jeśli właściciel je udostępnia — łączne statystyki CS2, a także rejestr banów VAC, w grach, społeczności i wymian. Jeśli gracz ma publiczny profil Leetify, pokazujemy też dane meczów z Leetify. Na górze znajduje się Trust Score CS2Police: nasza własna ocena od 0 do 100 z wypisanym każdym czynnikiem. To nie Trust Factor Valve ani dowód oszukiwania czy uczciwej gry. Każdy wynik pokazuje, kiedy pobrano dane.",
+    "howTo": [
+      "Wklej link do profilu steamcommunity.com, nazwę własnego adresu URL lub 17-cyfrowy SteamID64.",
+      "Wybierz Sprawdź profil.",
+      "Przeczytaj podsumowanie banów i uwagi przy każdej liczbie — zwłaszcza różnicę między banami VAC a banami w grach.",
+      "Otwórz „What moved the score”, aby zobaczyć każdy czynnik Trust Score CS2Police, oraz „How this score is calculated”, aby poznać pełny wzór.",
+      "Użyj Przygotuj zgłoszenie, jeśli chcesz przygotować zgłoszenie dotyczące tego gracza."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Sprawdzanie bana VAC",
+    "title": "Sprawdzanie bana VAC: sprawdź, czy konto Steam ma bany VAC",
+    "description": "Darmowe sprawdzanie bana VAC. Wpisz profil Steam lub SteamID, aby zobaczyć liczbę zarejestrowanych banów VAC i dni od ostatniego prosto ze Steam Web API.",
+    "h1": "Sprawdzanie bana VAC",
+    "blurb": "Zobacz zarejestrowane bany VAC dowolnego konta Steam wraz z czasem pobrania.",
+    "summary": "Wklej link do profilu Steam lub SteamID, aby sprawdzić, czy Steam zgłasza bany VAC na tym koncie, ile ich jest i ile dni minęło od ostatniego. Bany VAC dotyczą całego konta, a Steam nie podaje, z której gry pochodzą.",
+    "howTo": [
+      "Wklej adres profilu Steam, własny adres URL lub SteamID64.",
+      "Wybierz Sprawdź status VAC.",
+      "Przeczytaj wyróżnione pole „Zarejestrowane bany VAC”, a potem pozostałe pola banów dla kontekstu."
+    ]
+  }
+}

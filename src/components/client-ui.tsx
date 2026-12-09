@@ -1,8 +1,10 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import { useT } from "@/i18n/client";
 
-export function CopyButton({ value, label = "Copy", className = "" }: { value: string; label?: string; className?: string }) {
+export function CopyButton({ value, label, className = "" }: { value: string; label?: string; className?: string }) {
   const [done, setDone] = useState(false);
+  const t = useT();
   return (
     <button
       type="button"
@@ -11,7 +13,7 @@ export function CopyButton({ value, label = "Copy", className = "" }: { value: s
         try { await navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 1600); } catch {}
       }}
     >
-      <span aria-live="polite">{done ? "Copied" : label}</span>
+      <span aria-live="polite">{done ? t("common.copied", "Copied") : label ?? t("common.copy", "Copy")}</span>
     </button>
   );
 }
@@ -44,7 +46,7 @@ export function NumberField({ id, label, value, onChange, min, max, step, hint, 
     <Field label={label} hint={hint} htmlFor={id}>
       <div className="relative">
         <input id={id} className="input mono" type="number" inputMode="decimal" value={value} min={min} max={max} step={step ?? "any"} onChange={(e) => onChange(e.target.value === "" ? "" : Number(e.target.value))} />
-        {suffix && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-dim">{suffix}</span>}
+        {suffix && <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-sm text-dim">{suffix}</span>}
       </div>
     </Field>
   );
@@ -55,7 +57,7 @@ export function ResultRow({ label, value, copy }: { label: string; value: ReactN
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line py-2.5 last:border-0">
       <span className="text-sm text-mute">{label}</span>
       <span className="flex items-center gap-2">
-        <span className="mono text-right font-semibold text-silver break-all">{value}</span>
+        <span className="mono text-end font-semibold text-silver break-all">{value}</span>
         {copy !== undefined && <CopyButton value={copy} />}
       </span>
     </div>

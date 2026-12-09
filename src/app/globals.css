@@ -177,3 +177,8 @@ body { overflow-wrap: break-word; }
 .admin-main :where(pre, svg) { max-width: 100%; }
 .admin-main :where(pre) { overflow-x: auto; }
 .admin-main :where(table):not(.table-wrap table) { display: block; max-width: 100%; overflow-x: auto; }
+
+/* Right-to-left locales (spec section 30). SteamIDs, URLs and console commands are left-to-right data, so their
+   monospace inputs stay LTR inside an RTL page; Arabic is cursive, so letter-spacing would break its joins. */
+[dir="rtl"] input.mono { direction: ltr; }
+:root:lang(ar) * { letter-spacing: normal !important; }

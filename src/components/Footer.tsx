@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
 import { ToolIcon, hasToolIcon } from "./ToolIcon";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
+import { availability, linker } from "@/i18n/content";
+import { LanguageSuggestion, LanguageSwitcher } from "./i18n/LanguageSwitcher";
 
-const COLS: { title: string; links: [string, string][] }[] = [
+export const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Report & check", links: [["/report-now", "Report a CS2 player"], ["/rp", "Report shortcut (rp)"], ["/cs2-report-bot", "CS2 report bots explained"], ["/steam-profile-checker", "Steam profile checker"], ["/vac-ban-checker", "VAC ban checker"], ["/steamid-converter", "SteamID converter"], ["/steamid-finder", "SteamID finder"], ["/cs2-inventory-value", "Inventory value"], ["/inventory-leaderboard", "Inventory leaderboard"]] },
   { title: "Tools", links: [["/tools", "All tools"], ["/cs2-crosshair-generator", "Crosshair generator"], ["/cs2-sensitivity-converter", "Sensitivity converter"], ["/commands", "Console commands"], ["/maps", "Map callouts"], ["/match-prep", "Before match checklist"], ["/training", "Training Academy"], ["/status", "CS2 server status"]] },
   { title: "Learn", links: [["/guides", "Guides"], ["/news", "News & patch notes"], ["/patch-tracker", "Patch tracker"], ["/briefing", "Daily briefing"], ["/esports", "Esports"], ["/pro-settings", "Pro settings"], ["/research", "Research"], ["/news/rss.xml", "RSS feed"]] },
@@ -10,26 +14,30 @@ const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Legal", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/acceptable-use", "Acceptable use"], ["/disclaimer", "Disclaimer"], ["/refund-policy", "Payments & refunds"], ["/giveaway/rules", "Giveaway rules"]] },
 ];
 
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  // Localized pages translate labels and keep links in the locale where a translation exists; English is unchanged.
+  const t = getT(locale);
+  const L = linker(locale);
+  const available = availability();
   return (
     <footer className="mt-24 border-t border-line bg-ink-2">
       <div className="container-x py-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_3fr]">
           <div>
             <div className="flex items-center gap-2.5"><Mark size={36} /><Wordmark className="text-2xl" /></div>
-            <p className="eyebrow mt-3">Play Fair. Fight Cheaters.</p>
+            <p className="eyebrow mt-3">{t("footer.tagline", "Play Fair. Fight Cheaters.")}</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
-              CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.
+              {t("footer.independent", "CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.")}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">Report a player once, or use Mass Report when one report is not enough. A paid mass report saves the case and notifies you if a ban appears within 90 days. We never ask for your Steam password.</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "Report a player once, or use Mass Report when one report is not enough. A paid mass report saves the case and notifies you if a ban appears within 90 days. We never ask for your Steam password.")}</p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          <nav aria-label={t("footer.nav", "Footer")} className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLS.map((c) => (
               <div key={c.title}>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{c.title}</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{t(`footer.col:${c.title}`, c.title)}</h2>
                 <ul className="mt-3 grid gap-0.5">
                   {c.links.map(([href, label]) => (
-                    <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-9 items-center gap-2 text-sm text-mute hover:text-blue-2">{hasToolIcon(href.slice(1)) && <ToolIcon slug={href.slice(1)} small />}{label}</Link></li>
+                    <li key={href}><Link href={L(href)} prefetch={false} className="inline-flex min-h-9 items-center gap-2 text-sm text-mute hover:text-blue-2">{hasToolIcon(href.slice(1)) && <ToolIcon slug={href.slice(1)} small />}{t(`footer:${href}`, label)}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -37,10 +45,12 @@ export function Footer() {
           </nav>
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-dim">
-          <p>© {new Date().getFullYear()} CS2Police.com. Public Steam data is shown as provided by the Steam Web API with a timestamp.</p>
-          <p className="flex gap-4"><Link href="/sitemap.xml" prefetch={false} className="hover:text-blue-2">Sitemap</Link><Link href="/llms.txt" prefetch={false} className="hover:text-blue-2">llms.txt</Link></p>
+          <p>© {new Date().getFullYear()} CS2Police.com. {t("footer.data", "Public Steam data is shown as provided by the Steam Web API with a timestamp.")}</p>
+          <p className="flex gap-4"><Link href="/sitemap.xml" prefetch={false} className="hover:text-blue-2">{t("footer.sitemap", "Sitemap")}</Link><Link href="/llms.txt" prefetch={false} className="hover:text-blue-2">llms.txt</Link></p>
         </div>
+        <div className="mt-4 text-xs text-mute"><LanguageSwitcher available={available} /></div>
       </div>
+      <LanguageSuggestion available={available} />
     </footer>
   );
 }

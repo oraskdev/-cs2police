@@ -1,0 +1,244 @@
+{
+  "/": {
+    "title": "CS2Police — Outil de signalement CS2 gratuit et vérificateur de profil Steam",
+    "ogTitle": "Signalez correctement les tricheurs de CS2",
+    "description": "Outils de signalement CS2 gratuits : vérifiez les profils Steam et les bannissements VAC, préparez un signalement de triche et apprenez à l'envoyer depuis Steam ou en jeu.",
+    "eyebrow": "Jouez fair-play. Combattez les tricheurs.",
+    "h1a": "Signalez un",
+    "h1b": "tricheur CS2.",
+    "lead": "Collez un profil Steam ou un SteamID. Vérifiez les bannissements VAC et de jeu, puis envoyez le signalement.",
+    "popularSearches": "Recherches populaires",
+    "links": {
+      "reportTool": "Outil de signalement CS2",
+      "reportBots": "Les bots de signalement CS2 expliqués",
+      "vac": "Vérificateur de ban VAC CS2",
+      "profile": "Vérificateur de profil Steam",
+      "guide": "Comment signaler un tricheur dans CS2"
+    },
+    "bullets": [
+      "Le signalement massif enregistre le dossier",
+      "Suivi du bannissement pendant 90 jours",
+      "Nous ne demandons jamais votre mot de passe Steam",
+      "Ne signalez pas vos amis pour rire"
+    ],
+    "figures": {
+      "label": "Chiffres en direct",
+      "players": "Joueurs CS2 en ligne actuellement",
+      "playersSource": "Steam Web API, actualisé toutes les 5 minutes",
+      "playersMissing": "Steam n'a renvoyé aucun chiffre",
+      "unavailable": "Indisponible",
+      "tools": "Outils gratuits fonctionnels",
+      "toolsSub": "Tous testés et sourcés",
+      "commands": "Commandes console documentées",
+      "commandsSub": "Vérifiées pour CS2",
+      "maps": "Cartes avec callouts",
+      "mapsSub": "Schémas originaux"
+    },
+    "popular": {
+      "eyebrow": "Outils populaires",
+      "title": "Ce que les joueurs utilisent chaque jour",
+      "lead": "Chaque outil est gratuit, sans compte, et indique sa formule ou sa source de données.",
+      "all": "Les {n} outils"
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "Du soupçon à un signalement correct en trois étapes",
+      "step": "Étape {n}",
+      "steps": [
+        {
+          "t": "Vérifiez le compte",
+          "d": "Collez un lien de profil ou un SteamID. Nous confirmons le compte via la Steam Web API officielle et affichons son registre public de bannissements."
+        },
+        {
+          "t": "Envoyez le signalement",
+          "d": "Signaler maintenant envoie un seul signalement. Le Signalement massif est l'option la plus forte : vingt signalements par lots de cinq sur le même joueur pour 2,99 $."
+        },
+        {
+          "t": "Nous suivons le bannissement",
+          "d": "Un signalement massif payant enregistre le dossier sur votre compte. Nous surveillons le registre public des bannissements pendant 90 jours et vous prévenons si un bannissement apparaît."
+        }
+      ],
+      "note": "Le Signalement massif est l'option à utiliser quand vous voulez que le dossier soit enregistré et le bannissement suivi pendant 90 jours.",
+      "noteLink": "Ouvrir la page de signalement"
+    },
+    "mass": {
+      "eyebrow": "Signalement massif",
+      "title": "La meilleure option quand un tricheur doit être sanctionné",
+      "lead": "Un seul signalement est une seule note. Un signalement massif la répète, enregistre le dossier et surveille le compte jusqu'à l'apparition d'un bannissement ou pendant 90 jours.",
+      "cards": [
+        {
+          "t": "Vingt signalements, pas un",
+          "d": "Le Signalement massif signale le même joueur vingt fois par lots de cinq, pour que le dossier ne reste pas isolé."
+        },
+        {
+          "t": "Le dossier reste sur votre compte",
+          "d": "Quand vous lancez un signalement massif, le joueur, le SteamID et le motif sont enregistrés. Vous pouvez y revenir plus tard."
+        },
+        {
+          "t": "Suivi du bannissement pendant 90 jours",
+          "d": "Après le paiement, nous revérifions le registre public des bannissements Steam pendant 90 jours et vous prévenons si un bannissement VAC, de jeu ou de la communauté apparaît."
+        }
+      ],
+      "cta": "Signalement massif d'un joueur"
+    },
+    "guides": {
+      "eyebrow": "Guides",
+      "title": "Réparer, régler, comprendre",
+      "all": "Tous les guides",
+      "englishNote": "Les guides sont en anglais."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Des réponses claires",
+      "lead": "Un seul signalement consigne ce que vous avez vu. Un signalement massif permet de mettre plus de pression sur un tricheur et de savoir si un bannissement tombe."
+    },
+    "faq": [
+      {
+        "q": "CS2Police est-il un bot de signalement ?",
+        "a": "Signaler maintenant envoie un seul signalement. Le Signalement massif (2,99 $) est l'option la plus forte : vingt signalements sur le même joueur, un dossier enregistré sur votre compte et 90 jours de suivi. Si un bannissement Steam public apparaît pendant cette période, nous vous prévenons. Ne signalez personne si vous ne pensez pas qu'il a enfreint les règles, et ne faites pas de signalement massif de vos amis pour rire."
+      },
+      {
+        "q": "Pourquoi un signalement massif est-il la meilleure façon de sanctionner un tricheur ?",
+        "a": "Un seul signalement est une seule note. Un signalement massif répète le même dossier vingt fois par lots de cinq, ce qui le rend plus difficile à ignorer. Il enregistre aussi le dossier et surveille le compte pendant 90 jours. Si un bannissement apparaît dans le registre public de Steam, vous êtes prévenu. Seul Valve prononce les bannissements."
+      },
+      {
+        "q": "Serai-je prévenu s'il est banni ?",
+        "a": "Oui, avec un signalement massif payant. Nous revérifions le registre public des bannissements pendant 90 jours et vous prévenons si un bannissement VAC, de jeu ou de la communauté apparaît. Un seul signalement gratuit n'inclut pas ce suivi."
+      },
+      {
+        "q": "CS2Police est-il lié à Valve, Steam ou la police ?",
+        "a": "Non. C'est un service communautaire indépendant. Le nom est un clin d'œil au fair-play, pas une revendication d'autorité."
+      },
+      {
+        "q": "Dois-je me connecter ?",
+        "a": "Non. Les vérifications de profil, la préparation des signalements et tous les calculateurs fonctionnent sans compte. La connexion avec Steam n'est nécessaire que pour enregistrer des dossiers privés, utiliser une liste de surveillance des changements de bannissement ou acheter le Signalement avancé optionnel."
+      },
+      {
+        "q": "Que recevez-vous quand je me connecte avec Steam ?",
+        "a": "Uniquement votre SteamID public, vérifié par la connexion officielle de Steam. Nous ne voyons ni ne demandons jamais votre mot de passe, vos codes Steam Guard ou vos cookies de session."
+      },
+      {
+        "q": "D'où viennent les données ?",
+        "a": "Les informations de profil et de bannissement proviennent de la Steam Web API officielle et sont affichées avec l'heure de récupération. Si Steam ne répond pas, nous indiquons que les données sont indisponibles au lieu de deviner."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Outil de signalement CS2 gratuit — Signaler sur Counter-Strike 2",
+    "description": "Outil gratuit de préparation de signalement CS2 : vérifiez un profil Steam ou un SteamID, choisissez une catégorie et apprenez à signaler dans Steam une triche ou un comportement antijeu présumés.",
+    "crumb": "Signaler",
+    "eyebrow": "Outil gratuit de préparation de signalement CS2",
+    "h1": "Signaler un joueur CS2",
+    "lead": "Choisissez le joueur, indiquez ce que vous avez vu et envoyez le signalement. Le Signalement massif est l'option la plus forte quand vous voulez que le dossier soit enregistré et le bannissement suivi pendant 90 jours.",
+    "step1": "1. Trouvez le joueur",
+    "step1Lead": "Collez le lien du profil Steam ou le SteamID et vérifiez que l'avatar et le nom correspondent au joueur que vous avez vu.",
+    "step2": "2. Choisissez ce que vous avez vu",
+    "categories": [
+      {
+        "t": "Aimbot",
+        "d": "Verrouillages de visée, rotations brusques ou flicks qui semblent assistés par un logiciel."
+      },
+      {
+        "t": "Wallhack",
+        "d": "Suivre ou pré-viser des joueurs à travers des obstacles solides sans information."
+      },
+      {
+        "t": "Autres hacks",
+        "d": "Logiciel de vitesse, de déplacement ou autre triche en dehors de la visée ou des murs."
+      },
+      {
+        "t": "Antijeu",
+        "d": "Saboter délibérément sa propre équipe : dégâts alliés, blocage ou match vendu."
+      },
+      {
+        "t": "Communication abusive",
+        "d": "Voix, chat écrit, nom ou avatar abusifs."
+      }
+    ],
+    "step3": "3. Envoyez le signalement vous-même",
+    "inGameTitle": "Pendant le match (le plus utile)",
+    "inGame": [
+      "Maintenez la touche du tableau des scores (Tab par défaut).",
+      "Faites un clic droit pour obtenir un curseur sur le tableau des scores.",
+      "Cliquez sur le nom du joueur et choisissez Signaler.",
+      "Cochez la catégorie appropriée et envoyez."
+    ],
+    "profileTitle": "Depuis le profil Steam (ajoute des détails écrits)",
+    "profile": [
+      "Ouvrez le profil de la Communauté Steam du joueur.",
+      "Cliquez sur le bouton … en haut à droite du profil.",
+      "Choisissez Signaler le joueur.",
+      "Choisissez Triche dans un jeu, puis Soumettre ce compte pour examen.",
+      "Saisissez le nom du jeu, décrivez ce qui s'est passé (carte, date, manches) et envoyez."
+    ],
+    "honesty": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements.",
+    "massTitle": "Signalement massif et suivi du dossier",
+    "massBody": "Le Signalement massif payant, les dossiers enregistrés et le suivi du bannissement pendant 90 jours sont proposés pour l'instant sur la page de signalement en anglais.",
+    "massCta": "Ouvrir la page de signalement en anglais",
+    "faqTitle": "Signaler sur CS2 : questions fréquentes",
+    "faqIntro": "Un signalement précis pour les joueurs de Counter-Strike 2 et de l'ancien CS:GO commence par le bon compte Steam et un récit factuel de ce qui s'est passé. Suivez {guide} pour les étapes officielles ou lisez {bots}.",
+    "faqGuideLink": "le guide pour signaler un tricheur dans CS2",
+    "faqBotsLink": "en quoi les bots de signalement CS2 diffèrent des signalements massifs",
+    "faq": [
+      {
+        "q": "L'outil de signalement CS2 est-il gratuit ?",
+        "a": "Les vérifications publiques de profil et l'interface de préparation des signalements sont gratuites. Vous pouvez envoyer le signalement gratuitement vous-même via l'interface officielle de Steam ou du jeu. Les services payants optionnels sont distincts, et une référence générée localement ne confirme pas un envoi à Steam."
+      },
+      {
+        "q": "Comment signaler un joueur CS2 ?",
+        "a": "Vérifiez le profil Steam avec l'outil de signalement CS2 et choisissez la catégorie qui correspond à ce que vous avez directement observé. Envoyez un signalement précis depuis le tableau des scores en jeu ou depuis le profil Steam officiel."
+      },
+      {
+        "q": "Puis-je signaler quelqu'un uniquement avec son SteamID ?",
+        "a": "Le vérificateur de profil accepte un SteamID64, un lien steamcommunity.com/profiles ou une URL personnalisée de profil Steam. Examinez le profil public renvoyé pour vous assurer d'avoir trouvé le bon compte."
+      },
+      {
+        "q": "Un site de signalement CS2 peut-il garantir un bannissement ?",
+        "a": "Non. Seul Valve ou l'opérateur du jeu ou du serveur concerné peut prononcer un bannissement. Une référence affichée sur un site tiers ne prouve pas que Steam a reçu ou examiné le signalement."
+      },
+      {
+        "q": "Quelle catégorie de signalement de triche CS2 utiliser ?",
+        "a": "Choisissez la catégorie qui décrit le mieux ce que vous avez vu : aimbot, wallhack, autres hacks, antijeu ou communication abusive. Ne signalez pas des joueurs uniquement pour l'âge du compte, la confidentialité du profil ou d'anciens bannissements."
+      },
+      {
+        "q": "Quelle différence entre un outil de signalement CS2 et un bot de signalement ?",
+        "a": "Un outil de préparation vous aide à identifier le bon profil public et à organiser un signalement factuel. Les bots de signalement automatiques envoient des signalements répétés ou coordonnés. Le nombre de signalements n'est ni une preuve de triche ni un chemin garanti vers un bannissement."
+      }
+    ]
+  },
+  "/tools": {
+    "title": "Outils CS2 gratuits en ligne : calculateurs, vérificateurs et générateurs de config",
+    "description": "Parcourez tous les outils gratuits de CS2Police : vérificateurs Steam et VAC, convertisseurs de sensibilité, générateurs de viseur et de config, calculateurs d'économie et outils d'entraînement.",
+    "eyebrow": "Répertoire d'outils",
+    "h1": "Outils CS2 gratuits",
+    "intro": "{n} outils fonctionnels pour les joueurs de Counter-Strike 2, répartis en huit rubriques. Sans compte et sans publicités déguisées en boutons. Chaque outil indique sa formule ou sa source de données et sa date de dernière relecture."
+  },
+  "/steam-profile-checker": {
+    "name": "Vérificateur de profil Steam",
+    "title": "Vérificateur de profil Steam : bannissements, heures, niveau et Trust Score",
+    "description": "Vérifiez un profil Steam : bannissements VAC et de jeu, âge du compte, niveau, heures sur CS2 et statistiques globales, plus notre Trust Score transparent. Ce n'est pas le Trust Factor de Valve.",
+    "h1": "Vérificateur de profil Steam",
+    "blurb": "Bannissements, âge du compte, niveau, heures sur CS2 et notre Trust Score pour tout compte Steam.",
+    "summary": "Saisissez un lien de profil Steam, une URL personnalisée ou un SteamID pour voir ce que Steam indique publiquement sur le compte : nom, avatar, SteamID64, date de création, niveau Steam, heures sur CS2, jeux possédés, nombre d'amis et, si le propriétaire les partage, les statistiques globales de CS2, ainsi que le registre des bannissements VAC, de jeu, de la communauté et des échanges. Si le joueur a un profil Leetify public, les données de match Leetify sont aussi affichées. En haut figure le Trust Score de CS2Police : notre propre estimation de 0 à 100, avec chaque facteur détaillé. Ce n'est pas le Trust Factor de Valve, ni une preuve de triche ou de fair-play. Chaque résultat indique quand les données ont été récupérées.",
+    "howTo": [
+      "Collez un lien de profil steamcommunity.com, un nom d'URL personnalisée ou un SteamID64 à 17 chiffres.",
+      "Choisissez Vérifier le profil.",
+      "Lisez le résumé des bannissements et les notes à côté de chaque nombre, en particulier la différence entre bannissements VAC et bannissements de jeu.",
+      "Ouvrez « What moved the score » pour voir chaque facteur du Trust Score de CS2Police, et « How this score is calculated » pour la formule complète.",
+      "Utilisez Préparer un signalement si vous voulez préparer un signalement concernant ce joueur."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Vérificateur de ban VAC",
+    "title": "Vérificateur de ban VAC : vérifier les bannissements VAC d'un compte Steam",
+    "description": "Vérificateur de ban VAC gratuit. Saisissez un profil Steam ou un SteamID pour voir le nombre de bannissements VAC enregistrés et les jours écoulés depuis le dernier, directement depuis la Steam Web API.",
+    "h1": "Vérificateur de ban VAC",
+    "blurb": "Consultez les bannissements VAC enregistrés de tout compte Steam, avec l'heure de récupération.",
+    "summary": "Collez un lien de profil Steam ou un SteamID pour voir si Steam signale des bannissements VAC sur ce compte, combien, et combien de jours se sont écoulés depuis le plus récent. Les bannissements VAC concernent tout le compte et Steam n'indique pas de quel jeu ils proviennent.",
+    "howTo": [
+      "Collez une URL de profil Steam, une URL personnalisée ou un SteamID64.",
+      "Choisissez Vérifier le statut VAC.",
+      "Lisez l'encadré mis en avant « Bannissements VAC enregistrés », puis les autres encadrés pour le contexte."
+    ]
+  }
+}

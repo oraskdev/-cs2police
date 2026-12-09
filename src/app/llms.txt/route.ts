@@ -5,6 +5,9 @@ import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { MAPS } from "@/content/maps";
 import { COMMANDS } from "@/content/commands";
+import { reviewedPages } from "@/lib/i18n-review";
+import { LOCALE_INFO, PREFIXED_LOCALES } from "@/i18n/config";
+import { localizedPath } from "@/i18n/pages";
 
 export const revalidate = 3600;
 
@@ -13,6 +16,12 @@ export async function GET() {
   // Optional-module tools are listed only while their module is switched on.
   const LIVE_TOOLS = [...BASE_TOOLS, ...(await enabledModuleTools())];
   const o = env.origin;
+  // Other languages are listed only once a person has reviewed the translation (machine translations are noindex).
+  const reviewed = await reviewedPages().catch(() => []);
+  const languages = PREFIXED_LOCALES.filter((l) => reviewed.some((p) => p.locale === l)).flatMap((l) => [
+    `### ${LOCALE_INFO[l].english} (${LOCALE_INFO[l].native})`,
+    ...reviewed.filter((p) => p.locale === l).map((p) => `- ${o}${localizedPath(l, p.path)} (translation of ${o}${p.path === "/" ? "/" : p.path})`),
+  ]);
   const lines = [
     "# CS2Police",
     "",
@@ -36,6 +45,7 @@ export async function GET() {
     `- [About & methodology](${o}/about): data sources, verification and editorial standards`,
     "",
     ...DEPARTMENTS.flatMap((d) => [`## Tools: ${d.name}`, `${d.tagline} Overview: ${o}${departmentPath(d.slug)}`, ...LIVE_TOOLS.filter((t) => t.department === d.slug).map((t) => `- [${t.name}](${o}/${t.slug}): ${t.blurb}`), ""]),
+    ...(languages.length ? ["## Other languages", "Human-reviewed translations of selected pages. The English pages are the reference version.", ...languages, ""] : []),
     "## Guides",
     ...GUIDES.map((g) => `- [${g.title}](${o}/guides/${g.slug}): ${g.description}`),
     "",
