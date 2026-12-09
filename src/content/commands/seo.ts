@@ -16,7 +16,8 @@ const TITLE_NOUN: Record<CommandCategory, string> = {
   misc: "Console",
 };
 
-const TITLE_MAX = 60;
+// 58 so that "<title> | CS2Police" stays within the 70-character crawl limit.
+const TITLE_MAX = 58;
 
 /** Unique <title> (without brand suffix): the longest variant that fits in 60 characters. */
 export function commandTitle(c: Pick<CommandEntry, "name" | "category" | "type">): string {

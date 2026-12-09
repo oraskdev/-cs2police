@@ -6,6 +6,8 @@ import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
+import { WEAPONS, WEAPONS_UPDATED } from "@/content/weapons";
+import { LINEUP_PAGES_UPDATED, LINEUP_PAGE_MAPS, PAGE_LINEUPS, lineupPath } from "@/content/lineups/pages";
 import { getSetting } from "./settings";
 import { indexableBoardPaths } from "./inventory";
 import { indexableEsportsPaths } from "./esports/data";
@@ -16,9 +18,10 @@ import { indexableCatalog } from "./skins/catalog";
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
 const DEPARTMENTS_UPDATED = "2026-12-09";
+const MAP_TRAINING_UPDATED = "2026-12-09";
 
 /** Child sitemaps. Only canonical, indexable, 200-status URLs are ever listed. */
-export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports", "configs"] as const;
+export const SITEMAP_NAMES = ["pages", "tools", "guides", "news", "maps", "commands", "lineups", "settings", "languages", "esports", "configs", "weapons"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 /** Skin and sticker reference pages are listed in numbered chunks (skins-1, skins-2 … stickers-1 …). */
@@ -77,7 +80,20 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
       return rows.map((r) => ({ loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10) }));
     }
     case "maps":
-      return MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}`, lastmod: m.updated }));
+      return [
+        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}`, lastmod: m.updated })),
+        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}/training`, lastmod: MAP_TRAINING_UPDATED })),
+      ];
+    // Weapon reference: the index plus one page per firearm, all from game-file data.
+    case "weapons":
+      return [{ loc: `${o}/weapons`, lastmod: WEAPONS_UPDATED }, ...WEAPONS.map((w) => ({ loc: `${o}/weapons/${w.slug}`, lastmod: WEAPONS_UPDATED }))];
+    // Only lineups with complete data and an author instruction get a page (see src/content/lineups/pages.ts).
+    case "lineups":
+      return [
+        { loc: `${o}/lineups`, lastmod: LINEUP_PAGES_UPDATED },
+        ...LINEUP_PAGE_MAPS.map((m) => ({ loc: `${o}/lineups/${m}`, lastmod: LINEUP_PAGES_UPDATED })),
+        ...PAGE_LINEUPS.map((l) => ({ loc: `${o}${lineupPath(l)}`, lastmod: LINEUP_PAGES_UPDATED })),
+      ];
     case "commands":
       return COMMANDS.map((c) => ({ loc: `${o}/commands/${c.slug}`, lastmod: c.updated }));
     // Esports hub and detail pages with enough cached PandaScore data; thin pages are noindex and left out.
@@ -93,7 +109,6 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
       ];
     }
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
-    case "lineups":
     case "settings":
     case "languages":
       return [];

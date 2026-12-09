@@ -13,9 +13,10 @@ type Mode = "study" | "quiz";
 type Phase = "setup" | "question" | "answered" | "done";
 const LENGTHS = [5, 10, 15];
 
-export default function LineupTrainer({ type }: { type: GrenadeType }) {
+/** `fixedMap` locks the trainer to one map (used on /maps/[map]/training); it must be one of quizMaps(type). */
+export default function LineupTrainer({ type, fixedMap }: { type: GrenadeType; fixedMap?: string }) {
   const maps = useMemo(() => quizMaps(type), [type]);
-  const [map, setMap] = useState(maps[0]);
+  const [map, setMap] = useState(fixedMap && maps.includes(fixedMap) ? fixedMap : maps[0]);
   const [mode, setMode] = useState<Mode>("study");
   const [length, setLength] = useState(10);
   const [studyIndex, setStudyIndex] = useState(0);
@@ -30,8 +31,8 @@ export default function LineupTrainer({ type }: { type: GrenadeType }) {
 
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("map");
-    if (m && maps.includes(m)) setMap(m);
-  }, [maps]);
+    if (m && maps.includes(m) && !fixedMap) setMap(m);
+  }, [maps, fixedMap]);
 
   const pool = useMemo(() => filterLineups(LINEUPS, { map, type }), [map, type]);
   const proj = useMemo(() => projection(LINEUPS.filter((l) => l.map === map)), [map]);
@@ -77,12 +78,12 @@ export default function LineupTrainer({ type }: { type: GrenadeType }) {
 
   const setup = (
     <div className="grid gap-4 sm:grid-cols-3">
-      <div>
+      {!fixedMap && <div>
         <label className="label" htmlFor={`lt-${type}-map`}>Map</label>
         <select id={`lt-${type}-map`} className="select" value={map} onChange={(e) => { setMap(e.target.value); setStudyIndex(0); setPhase("setup"); }}>
           {maps.map((m) => <option key={m} value={m}>{LINEUP_MAP_NAME[m as LineupMap]} ({filterLineups(LINEUPS, { map: m, type }).length})</option>)}
         </select>
-      </div>
+      </div>}
       <div>
         <label className="label" htmlFor={`lt-${type}-mode`}>Mode</label>
         <select id={`lt-${type}-mode`} className="select" value={mode} onChange={(e) => { setMode(e.target.value as Mode); setPhase("setup"); }}>

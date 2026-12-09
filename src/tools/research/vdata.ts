@@ -94,6 +94,30 @@ export type WeaponStats = {
   headshotMultiplier: number;
   bullets: number;
   price: number | null;
+  /** Cash reward for a kill (m_nKillAward). */
+  killAward: number;
+  /** Rounds per magazine (m_iMaxClip1). */
+  clipSize: number;
+  /** Holding the trigger keeps firing (m_bIsFullAuto). */
+  fullAuto: boolean;
+  /** Seconds between shots in the primary mode (m_flCycleTime, first value). */
+  cycleTime: number;
+  /** Has a burst-fire secondary mode (m_bHasBurstMode). */
+  burstMode: boolean;
+  /** Maximum running speed with the weapon out, in units per second (m_flMaxSpeed, first value). */
+  maxSpeed: number;
+  /** Second m_flMaxSpeed value (scoped / alternate mode) when it differs from the first, otherwise null. */
+  maxSpeedAlt: number | null;
+  /**
+   * Seconds from starting a reload until the weapon can fire again (m_flDisallowAttackAfterReloadStartDuration).
+   * Null for weapons that do not reload a whole magazine at once (shell-by-shell shotguns, Zeus).
+   */
+  reloadTime: number | null;
+  /** Seconds to draw the weapon (m_flDeployDuration). */
+  deployTime: number;
+  silencer: "none" | "integrated" | "detachable";
+  /** Number of scope zoom levels (m_nZoomLevels). */
+  zoomLevels: number;
 };
 
 const GUN_TYPES = new Set(["WEAPONTYPE_PISTOL", "WEAPONTYPE_SUBMACHINEGUN", "WEAPONTYPE_RIFLE", "WEAPONTYPE_SHOTGUN", "WEAPONTYPE_SNIPER_RIFLE", "WEAPONTYPE_MACHINEGUN", "WEAPONTYPE_TASER"]);
@@ -101,6 +125,13 @@ const num = (v: KV3 | undefined, field: string, id: string): number => {
   if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`${id}: ${field} missing or not a number`);
   return v;
 };
+/** Some fields are a [primary, alternate] pair, some a scalar. Returns both (alternate = primary for scalars). */
+const pair = (v: KV3 | undefined, field: string, id: string): [number, number] => {
+  if (Array.isArray(v)) return [num(v[0], field, id), num(v[1] ?? v[0], field, id)];
+  const n = num(v, field, id);
+  return [n, n];
+};
+const SILENCER: Record<string, WeaponStats["silencer"]> = { WEAPONSILENCER_NONE: "none", WEAPONSILENCER_INTEGRATED: "integrated", WEAPONSILENCER_DETACHABLE: "detachable" };
 
 /** Extracts every firearm (and the Zeus) from a parsed weapons.vdata root. */
 export function extractWeapons(root: KV3): WeaponStats[] {
@@ -124,9 +155,31 @@ export function extractWeapons(root: KV3): WeaponStats[] {
       headshotMultiplier: num(e.m_flHeadshotMultiplier, "m_flHeadshotMultiplier", name),
       bullets: num(e.m_nNumBullets, "m_nNumBullets", name),
       price: typeof e.m_nPrice === "number" ? e.m_nPrice : null,
+      ...handling(e, name, type),
     });
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+function handling(e: Obj, name: string, type: string) {
+  const [speed, speedAlt] = pair(e.m_flMaxSpeed, "m_flMaxSpeed", name);
+  const silencer = SILENCER[typeof e.m_eSilencerType === "string" ? e.m_eSilencerType : "WEAPONSILENCER_NONE"];
+  if (!silencer) throw new Error(`${name}: unknown m_eSilencerType`);
+  // Shell-by-shell shotguns store reserve ammo as rounds, not magazines; their reload duration is per shell.
+  const wholeMagReload = type !== "WEAPONTYPE_TASER" && e.m_bReserveAmmoAsClips === true;
+  return {
+    killAward: num(e.m_nKillAward, "m_nKillAward", name),
+    clipSize: num(e.m_iMaxClip1, "m_iMaxClip1", name),
+    fullAuto: e.m_bIsFullAuto === true,
+    cycleTime: pair(e.m_flCycleTime, "m_flCycleTime", name)[0],
+    burstMode: e.m_bHasBurstMode === true,
+    maxSpeed: speed,
+    maxSpeedAlt: speedAlt !== speed ? speedAlt : null,
+    reloadTime: wholeMagReload ? num(e.m_flDisallowAttackAfterReloadStartDuration, "m_flDisallowAttackAfterReloadStartDuration", name) : null,
+    deployTime: num(e.m_flDeployDuration, "m_flDeployDuration", name),
+    silencer,
+    zoomLevels: typeof e.m_nZoomLevels === "number" ? e.m_nZoomLevels : 0,
+  };
 }
 
 /** Damage left after travelling `units` in open air (no wall): damage × rangeModifier^(units / 500). */

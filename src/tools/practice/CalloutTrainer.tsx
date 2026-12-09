@@ -11,8 +11,13 @@ import { EMPTY_PROGRESS, applyAnswer, buildQuiz, scorePct, type QuizProgress, ty
 type Phase = "setup" | "question" | "answered" | "done";
 const LENGTHS = [10, 20, 0] as const;
 
+/** `fixedMap` locks the quiz to one map (used on /maps/[map]/training); otherwise the player picks the map. */
 export default function CalloutTrainer() {
-  const [slug, setSlug] = useState("mirage");
+  return <CalloutQuiz />;
+}
+
+export function CalloutQuiz({ fixedMap }: { fixedMap?: string }) {
+  const [slug, setSlug] = useState(fixedMap && getMap(fixedMap) ? fixedMap : "mirage");
   const [length, setLength] = useState<number>(10);
   const [phase, setPhase] = useState<Phase>("setup");
   const [quiz, setQuiz] = useState<QuizQuestion[]>([]);
@@ -28,9 +33,9 @@ export default function CalloutTrainer() {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const m = p.get("map"), n = Number(p.get("n"));
-    if (m && getMap(m)) setSlug(m);
+    if (m && getMap(m) && !fixedMap) setSlug(m);
     if ((LENGTHS as readonly number[]).includes(n) && p.has("n")) setLength(n);
-  }, []);
+  }, [fixedMap]);
   const map = getMap(slug) ?? MAPS[0];
   const q = quiz[index];
 
@@ -87,12 +92,12 @@ export default function CalloutTrainer() {
     return (
       <div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
+          {!fixedMap && <div>
             <label className="label" htmlFor="ct-map">Map</label>
             <select id="ct-map" className="select" value={slug} onChange={(e) => setSlug(e.target.value)}>
               {MAPS.map((m) => <option key={m.slug} value={m.slug}>{m.name} ({m.callouts.length} callouts)</option>)}
             </select>
-          </div>
+          </div>}
           <div>
             <label className="label" htmlFor="ct-len">Questions</label>
             <select id="ct-len" className="select" value={length} onChange={(e) => setLength(Number(e.target.value))}>
@@ -121,7 +126,7 @@ export default function CalloutTrainer() {
         <p className="mt-2 max-w-2xl text-sm text-mute">{pct === 100 ? "A clean run. Try a longer quiz or another map." : "Review the callouts you missed on the map page, then run it again. Questions are drawn in a new random order each time."}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={start}>Play again</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setPhase("setup")}>Change map</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setPhase("setup")}>{fixedMap ? "Change length" : "Change map"}</button>
           <Link href={`/maps/${map.slug}`} className="btn btn-ghost">{map.name} callout list</Link>
         </div>
       </div>

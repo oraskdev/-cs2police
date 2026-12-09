@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "what-to-do-if-you-are-falsely-banned-or-reported",
-  title: "Falsely Banned or Reported in CS2? What You Can Actually Do",
+  title: "Falsely Banned or Reported in CS2? What You Can Do",
   description: "Calm, factual steps if you were reported or banned in CS2 unfairly: why reports alone do not ban, what Steam Support will and will not do, and scams to avoid.",
   category: "account",
   summary: "Being reported does not ban you: Steam Support says nobody is VAC banned on reports alone and that false reports are disregarded. If you have actually received a VAC ban, game ban or cooldown, Steam Support will not remove it and there is no appeal form, but Valve states that penalties issued in error are reversed automatically. Your job is to confirm what you really have, secure the account and avoid the scams that target worried players.",

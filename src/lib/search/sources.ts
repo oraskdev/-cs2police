@@ -3,6 +3,9 @@ import { CATEGORY_LABEL } from "@/tools/types";
 import { MAPS } from "@/content/maps";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
+import { CATEGORY_LABEL as WEAPON_CATEGORY, WEAPONS, rpm } from "@/content/weapons";
+import { LINEUP_MAP_NAME, type LineupMap } from "@/content/lineups/types";
+import { LINEUP_PAGE_MAPS, pageLineupsFor } from "@/content/lineups/pages";
 import { getSetting } from "@/lib/settings";
 import { publishedNews } from "@/lib/content";
 import { enabledModuleTools } from "@/lib/faceit";
@@ -41,6 +44,8 @@ const PAGES: { title: string; url: string; desc: string; kw: string[] }[] = [
   { title: "CS2 map callouts", url: "/maps", desc: "Callout schematics for Active Duty and reserve maps.", kw: ["maps callouts"] },
   { title: "CS2 guides", url: "/guides", desc: "Plain-English guides: reporting, settings, troubleshooting.", kw: ["guides help how to"] },
   { title: "CS2 console commands", url: "/commands", desc: "Every verified console command and cvar with defaults.", kw: ["console commands cvars"] },
+  { title: "CS2 weapon stats", url: "/weapons", desc: "Damage, fire rate, prices and kill tables for every gun, from the game files.", kw: ["weapons guns stats damage"] },
+  { title: "CS2 grenade lineups", url: "/lineups", desc: "Smoke, flash, molotov and HE lineups by map, with practice commands.", kw: ["lineups nades smokes flashes"] },
   { title: "CS2 news", url: "/news", desc: "CS2 update and patch-note coverage.", kw: ["news updates patch notes"] },
   { title: "Roadmap and feature requests", url: "/roadmap", desc: "Approved feature suggestions with real vote counts. Suggest a feature or vote.", kw: ["roadmap feature request suggestion vote feedback"] },
   { title: "Your favorites", url: "/favorites", desc: "Starred tools, maps and categories, plus recently used tools.", kw: ["favorites starred bookmarks recent history"] },
@@ -48,8 +53,9 @@ const PAGES: { title: string; url: string; desc: string; kw: string[] }[] = [
 
 /**
  * Index sources, in display-group order. To make a new section searchable, append a source here (or call
- * `registerSearchSource` from that section's server module). Pro settings, lineups and esports have no published,
- * verified entries yet, so they contribute nothing until they do.
+ * `registerSearchSource` from that section's server module). Pro settings and esports have no published,
+ * verified entries yet, so they contribute nothing until they do. Lineups are indexed per map (not per lineup) to keep
+ * the browser index small.
  */
 export const SEARCH_SOURCES: SearchSource[] = [
   {
@@ -77,6 +83,16 @@ export const SEARCH_SOURCES: SearchSource[] = [
     type: "callout",
     label: "Callouts",
     load: () => MAPS.flatMap((m) => m.callouts.map((c) => doc({ id: `callout:${m.slug}:${c.id}`, type: "callout", title: `${c.name} (${m.name})`, url: `/maps/${m.slug}#callout-${c.id}`, desc: `${c.area} — ${c.description}`, kw: keywordString(c.name, [...c.aliases, "callout"]) }))),
+  },
+  {
+    type: "weapon",
+    label: "Weapons",
+    load: () => WEAPONS.map((w) => doc({ id: `weapon:${w.slug}`, type: "weapon", title: `${w.name} stats`, url: `/weapons/${w.slug}`, desc: `${WEAPON_CATEGORY[w.type]} · ${w.price != null ? `$${w.price}` : "no price"} · ${w.damage} damage · ${rpm(w)} RPM`, kw: keywordString(w.name, [w.slug, w.id, WEAPON_CATEGORY[w.type], "weapon gun stats damage"]), ref: w.slug })),
+  },
+  {
+    type: "lineup",
+    label: "Lineups",
+    load: () => LINEUP_PAGE_MAPS.map((m) => doc({ id: `lineup:${m}`, type: "lineup", title: `${LINEUP_MAP_NAME[m as LineupMap]} grenade lineups`, url: `/lineups/${m}`, desc: `${pageLineupsFor(m).length} smoke, flash, molotov and HE lineups with practice commands`, kw: keywordString(LINEUP_MAP_NAME[m as LineupMap], [m, "lineups nades smokes flashes molotov utility"]) })),
   },
   {
     type: "guide",
