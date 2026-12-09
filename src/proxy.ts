@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { PREFIXED_LOCALES } from "@/i18n/config";
 
 const CSP = [
   "default-src 'self'",
@@ -15,6 +16,9 @@ const CSP = [
   "manifest-src 'self'",
   "worker-src 'self'",
 ].join("; ");
+
+// Localized pages (spec section 30): /{locale}/… is served by the internal /intl/{locale}/… route tree.
+const LOCALE_PATH = new RegExp(`^/(${PREFIXED_LOCALES.join("|")})(/|$)`);
 
 // /teams (Team Finder and private team workspaces) is never indexed. /tournaments is not listed: only a public, completed
 // tournament may be indexed, and every other tournament page sends noindex in its own metadata.
@@ -84,7 +88,10 @@ export async function proxy(req: NextRequest) {
     if (clean !== path) return NextResponse.redirect(`${base}${clean}${url.search}`, 301);
   }
 
-  const res = NextResponse.next();
+  // The internal route tree is never a public URL. There is deliberately no Accept-Language redirect: crawlers and
+  // people get the page they asked for, and a language is only ever chosen with the switcher.
+  if (/^\/intl(\/|$)/.test(path)) return NextResponse.redirect(`${canonical || url.origin}${path.slice(5) || "/"}${url.search}`, 301);
+  const res = LOCALE_PATH.test(path) ? NextResponse.rewrite(new URL(`/intl${path}${url.search}`, req.url)) : NextResponse.next();
   const embed = path.startsWith("/embed/");
   // Pages that show a live preview of an embeddable tool may frame our own /embed/* documents, nothing else.
   const previews = /^\/(widgets|dashboard|admin\/widgets)(\/|$)/.test(path);

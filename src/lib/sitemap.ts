@@ -14,6 +14,8 @@ import { indexableEsportsPaths } from "./esports/data";
 import { lastRoadmapUpdate } from "./feedback";
 import { LIBRARY_INDEX_MIN, indexableConfigs } from "./config-library/server";
 import { indexableCatalog } from "./skins/catalog";
+import { reviewedPages } from "./i18n-review";
+import { localizedPath } from "@/i18n/pages";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
@@ -109,8 +111,10 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
       ];
     }
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
-    case "settings":
+    // Localized pages (spec section 30): only translations a person has reviewed. Machine translations are noindex.
     case "languages":
+      return (await reviewedPages().catch(() => [])).map((p) => ({ loc: `${o}${localizedPath(p.locale, p.path)}`, ...(p.updatedAt ? { lastmod: p.updatedAt.toISOString().slice(0, 10) } : {}) }));
+    case "settings":
       return [];
     default:
       return [];

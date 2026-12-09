@@ -6,14 +6,16 @@ import { ToolDirectory } from "@/components/ToolDirectory";
 import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, toolsInDepartment } from "@/tools/departments";
 import { visibleTools } from "./visible";
+import { withAlternates } from "@/lib/i18n-seo";
 
 export const revalidate = 300;
 
-export const metadata = pageMeta({
+// Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
+export const generateMetadata = () => withAlternates(pageMeta({
   title: "Free CS2 Tools: Calculators, Checkers & Config Builders",
   description: "Browse every free CS2Police tool: Steam and VAC checkers, sensitivity converters, crosshair and config generators, economy calculators and practice tools.",
   path: "/tools",
-});
+}), "/tools");
 
 export default async function ToolsPage() {
   const all = await visibleTools();

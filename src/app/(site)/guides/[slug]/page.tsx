@@ -10,6 +10,7 @@ import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolCard } from "@/components/ToolCard";
 import { Share } from "@/components/Share";
+import { withAlternates } from "@/lib/i18n-seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
@@ -17,7 +18,7 @@ export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
-  return pageMeta({ title: g.title, description: g.description, path: `/guides/${g.slug}`, type: "article", publishedTime: g.published, modifiedTime: g.updated });
+  return withAlternates(pageMeta({ title: g.title, description: g.description, path: `/guides/${g.slug}`, type: "article", publishedTime: g.published, modifiedTime: g.updated }), `/guides/${g.slug}`);
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

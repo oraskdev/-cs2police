@@ -9,6 +9,7 @@ import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, getDepartment, toolsInDepartment } from "@/tools/departments";
 import { UNAVAILABLE_TOOLS } from "@/tools/registry";
 import { visibleTools } from "../visible";
+import { withAlternates } from "@/lib/i18n-seo";
 
 export const dynamicParams = false;
 export const revalidate = 300;
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ department: string }> }): Promise<Metadata> {
   const d = getDepartment((await params).department);
   if (!d) return {};
-  return pageMeta({ title: d.title, description: d.description, path: departmentPath(d.slug), ogTitle: d.name });
+  return withAlternates(pageMeta({ title: d.title, description: d.description, path: departmentPath(d.slug), ogTitle: d.name }), departmentPath(d.slug));
 }
 
 export default async function DepartmentPage({ params }: { params: Promise<{ department: string }> }) {

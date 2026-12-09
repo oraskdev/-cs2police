@@ -6,6 +6,7 @@ import { SITE_NAME, TAGLINE } from "@/lib/seo";
 import { Beacon } from "@/components/Beacon";
 import { ServiceWorker } from "@/components/pwa/ServiceWorker";
 import { claritySnippet, googleTagSnippet } from "@/lib/gtag";
+import { HtmlShell, SkipLink } from "@/i18n/HtmlShell";
 
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -26,7 +27,8 @@ export const viewport: Viewport = { themeColor: "#0B111B", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${chakra.variable} ${inter.variable} ${jb.variable}`}>
+    // lang/dir follow the URL locale (/es/…, /ar/…); English output is unchanged.
+    <HtmlShell className={`${chakra.variable} ${inter.variable} ${jb.variable}`}>
       {(env.gtmId || env.clarityId) && (
         <head>
           {env.gtmId && <script id="google-tag" dangerouslySetInnerHTML={{ __html: googleTagSnippet(env.gtmId) }} />}
@@ -34,11 +36,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </head>
       )}
       <body>
-        <a href="#main" className="skip-link">Skip to content</a>
+        <SkipLink />
         {children}
         <Beacon />
         <ServiceWorker />
       </body>
-    </html>
+    </HtmlShell>
   );
 }

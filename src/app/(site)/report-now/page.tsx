@@ -5,6 +5,7 @@ import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { getSetting } from "@/lib/settings";
 import { ReportSimulation } from "./ReportSimulation";
+import { withAlternates } from "@/lib/i18n-seo";
 
 const PATH = "/report-now";
 const TITLE = "Free CS2 Report Tool — Counter-Strike 2 Reporting";
@@ -20,7 +21,8 @@ const FAQ = [
 ];
 
 export const revalidate = 15;
-export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH });
+// Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
+export const generateMetadata = () => withAlternates(pageMeta({ title: TITLE, description: DESC, path: PATH }), PATH);
 
 export default async function Page() {
   const [disclaimerTitle, disclaimerBody] = await Promise.all([

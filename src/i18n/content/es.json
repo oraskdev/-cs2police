@@ -1,0 +1,244 @@
+{
+  "/": {
+    "title": "CS2Police — Herramienta gratuita de reportes de CS2 y comprobador de perfiles de Steam",
+    "ogTitle": "Reporta a los tramposos de CS2 correctamente",
+    "description": "Herramientas gratuitas de reportes de CS2: comprueba perfiles de Steam y baneos VAC, prepara un reporte de trampas y aprende a enviarlo desde Steam o desde el juego.",
+    "eyebrow": "Juega limpio. Combate a los tramposos.",
+    "h1a": "Reporta a un",
+    "h1b": "tramposo de CS2.",
+    "lead": "Pega un perfil de Steam o un SteamID. Comprueba los baneos VAC y de juego y luego envía el reporte.",
+    "popularSearches": "Búsquedas populares",
+    "links": {
+      "reportTool": "Herramienta de reportes de CS2",
+      "reportBots": "Bots de reporte de CS2 explicados",
+      "vac": "Comprobador de baneos VAC de CS2",
+      "profile": "Comprobador de perfiles de Steam",
+      "guide": "Cómo reportar a un tramposo en CS2"
+    },
+    "bullets": [
+      "El reporte masivo guarda el caso",
+      "Seguimiento de baneos durante 90 días",
+      "Nunca pedimos tu contraseña de Steam",
+      "No reportes a tus amigos en broma"
+    ],
+    "figures": {
+      "label": "Cifras en directo",
+      "players": "Jugadores de CS2 conectados ahora",
+      "playersSource": "Steam Web API, se actualiza cada 5 minutos",
+      "playersMissing": "Steam no devolvió ninguna cifra",
+      "unavailable": "No disponible",
+      "tools": "Herramientas gratuitas en funcionamiento",
+      "toolsSub": "Todas probadas y con fuentes",
+      "commands": "Comandos de consola documentados",
+      "commandsSub": "Verificados para CS2",
+      "maps": "Mapas con callouts",
+      "mapsSub": "Esquemas originales"
+    },
+    "popular": {
+      "eyebrow": "Herramientas populares",
+      "title": "Lo que los jugadores usan a diario",
+      "lead": "Todas las herramientas son gratuitas, no requieren cuenta e indican su fórmula o fuente de datos.",
+      "all": "Las {n} herramientas"
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "De la sospecha a un reporte correcto en tres pasos",
+      "step": "Paso {n}",
+      "steps": [
+        {
+          "t": "Verifica la cuenta",
+          "d": "Pega un enlace de perfil o un SteamID. Confirmamos la cuenta mediante la Steam Web API oficial y mostramos su registro público de baneos."
+        },
+        {
+          "t": "Envía el reporte",
+          "d": "Reportar ahora envía un único reporte. El Reporte masivo es la opción más fuerte: veinte reportes en tandas de cinco sobre el mismo jugador por 2,99 $."
+        },
+        {
+          "t": "Seguimos el baneo",
+          "d": "Un reporte masivo de pago guarda el caso en tu cuenta. Vigilamos el registro público de baneos durante 90 días y te avisamos si aparece un baneo."
+        }
+      ],
+      "note": "El Reporte masivo es la opción que debes usar cuando quieres que el caso se guarde y que el baneo se siga durante 90 días.",
+      "noteLink": "Abrir la página de reportes"
+    },
+    "mass": {
+      "eyebrow": "Reporte masivo",
+      "title": "La mejor opción cuando hay que castigar a un tramposo",
+      "lead": "Un solo reporte es una sola nota. Un reporte masivo la repite, guarda el caso y vigila la cuenta hasta que aparezca un baneo o pasen 90 días.",
+      "cards": [
+        {
+          "t": "Veinte reportes, no uno",
+          "d": "El Reporte masivo reporta al mismo jugador veinte veces en tandas de cinco, para que el caso no sea algo aislado."
+        },
+        {
+          "t": "El caso queda en tu cuenta",
+          "d": "Al iniciar un reporte masivo se guardan el jugador, el SteamID y el motivo. Puedes volver a consultarlo más tarde."
+        },
+        {
+          "t": "Seguimiento de baneos durante 90 días",
+          "d": "Tras el pago, volvemos a comprobar el registro público de baneos de Steam durante 90 días y te avisamos si aparece un baneo VAC, de juego o de comunidad."
+        }
+      ],
+      "cta": "Reporte masivo a un jugador"
+    },
+    "guides": {
+      "eyebrow": "Guías",
+      "title": "Soluciona, configura, entiende",
+      "all": "Todas las guías",
+      "englishNote": "Las guías están en inglés."
+    },
+    "faqHead": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Respuestas claras",
+      "lead": "Un solo reporte deja constancia de lo que viste. Un reporte masivo es la forma de presionar más a un tramposo y enterarte si llega un baneo."
+    },
+    "faq": [
+      {
+        "q": "¿CS2Police es un bot de reportes?",
+        "a": "Reportar ahora envía un único reporte. El Reporte masivo (2,99 $) es la opción más fuerte: veinte reportes sobre el mismo jugador, un caso guardado en tu cuenta y 90 días de seguimiento. Si en ese tiempo aparece un baneo público en Steam, te avisamos. No reportes a nadie si no crees que haya roto las reglas, y no hagas reportes masivos a tus amigos en broma."
+      },
+      {
+        "q": "¿Por qué un reporte masivo es la mejor forma de castigar a un tramposo?",
+        "a": "Un solo reporte es una sola nota. Un reporte masivo repite el mismo caso veinte veces en tandas de cinco, así que el reporte es más difícil de pasar por alto. También guarda el caso y vigila la cuenta durante 90 días. Si aparece un baneo en el registro público de Steam, recibes un aviso. Solo Valve emite baneos."
+      },
+      {
+        "q": "¿Me avisarán si lo banean?",
+        "a": "Sí, con un reporte masivo de pago. Volvemos a comprobar el registro público de baneos durante 90 días y te avisamos si aparece un baneo VAC, un baneo de juego o un baneo de comunidad. Un único reporte gratuito no incluye ese seguimiento."
+      },
+      {
+        "q": "¿CS2Police está relacionado con Valve, Steam o la policía?",
+        "a": "No. Es un servicio comunitario independiente. El nombre es un guiño al juego limpio, no una reivindicación de autoridad."
+      },
+      {
+        "q": "¿Tengo que iniciar sesión?",
+        "a": "No. Las comprobaciones de perfiles, la preparación de reportes y todas las calculadoras funcionan sin cuenta. Iniciar sesión con Steam solo es necesario para guardar casos privados, usar una lista de seguimiento de cambios de baneo o comprar el Reporte avanzado opcional."
+      },
+      {
+        "q": "¿Qué obtenéis cuando inicio sesión con Steam?",
+        "a": "Solo tu SteamID público, verificado por el inicio de sesión oficial de Steam. Nunca vemos ni pedimos tu contraseña, tus códigos de Steam Guard ni tus cookies de sesión."
+      },
+      {
+        "q": "¿De dónde salen los datos?",
+        "a": "La información de perfiles y baneos procede de la Steam Web API oficial y se muestra con la hora en que se obtuvo. Si Steam no responde, decimos que los datos no están disponibles en lugar de adivinar."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Herramienta gratuita de reportes de CS2 — Reportes de Counter-Strike 2",
+    "description": "Herramienta gratuita para preparar reportes de CS2: comprueba un perfil de Steam o un SteamID, elige una categoría y aprende a reportar en Steam sospechas de trampas o mal comportamiento.",
+    "crumb": "Reportar",
+    "eyebrow": "Herramienta gratuita para preparar reportes de CS2",
+    "h1": "Reporta a un jugador de CS2",
+    "lead": "Elige al jugador, indica lo que viste y envía el reporte. El Reporte masivo es la opción más fuerte cuando quieres que el caso se guarde y que el baneo se siga durante 90 días.",
+    "step1": "1. Encuentra al jugador",
+    "step1Lead": "Pega el enlace del perfil de Steam o el SteamID y comprueba que el avatar y el nombre coinciden con el jugador que viste.",
+    "step2": "2. Elige lo que viste",
+    "categories": [
+      {
+        "t": "Aimbot",
+        "d": "Bloqueos de mira, giros bruscos o flicks que parecen asistidos por software."
+      },
+      {
+        "t": "Wallhack",
+        "d": "Seguir o preapuntar a jugadores a través de obstáculos sólidos sin información."
+      },
+      {
+        "t": "Otros hacks",
+        "d": "Velocidad, movimiento u otro software de trampas además del aim o los muros."
+      },
+      {
+        "t": "Mal comportamiento",
+        "d": "Sabotear deliberadamente al propio equipo: daño al equipo, bloquear el paso o vender la partida."
+      },
+      {
+        "t": "Comunicación abusiva",
+        "d": "Voz, chat de texto, nombre o avatar abusivos."
+      }
+    ],
+    "step3": "3. Envía el reporte tú mismo",
+    "inGameTitle": "Durante la partida (lo más útil)",
+    "inGame": [
+      "Mantén pulsada la tecla del marcador (Tab por defecto).",
+      "Haz clic derecho para obtener un cursor en el marcador.",
+      "Haz clic en el nombre del jugador y elige Reportar.",
+      "Marca la categoría que corresponda y envía."
+    ],
+    "profileTitle": "Desde el perfil de Steam (añade detalles por escrito)",
+    "profile": [
+      "Abre el perfil de la Comunidad Steam del jugador.",
+      "Haz clic en el botón … arriba a la derecha del perfil.",
+      "Elige Reportar jugador.",
+      "Elige Hace trampas en un juego y luego Enviar esta cuenta para revisión.",
+      "Escribe el nombre del juego, describe lo que pasó (mapa, fecha, rondas) y envía."
+    ],
+    "honesty": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos.",
+    "massTitle": "Reporte masivo y seguimiento del caso",
+    "massBody": "El Reporte masivo de pago, los casos guardados y el seguimiento de baneos durante 90 días se ofrecen por ahora en la página de reportes en inglés.",
+    "massCta": "Abrir la página de reportes en inglés",
+    "faqTitle": "Reportes en CS2: preguntas frecuentes",
+    "faqIntro": "Un reporte preciso para jugadores de Counter-Strike 2 y del antiguo CS:GO empieza por la cuenta de Steam correcta y una descripción objetiva de lo ocurrido. Sigue {guide} para los pasos oficiales de envío o lee {bots}.",
+    "faqGuideLink": "la guía para reportar tramposos en CS2",
+    "faqBotsLink": "en qué se diferencian los bots de reporte de CS2 de los reportes masivos",
+    "faq": [
+      {
+        "q": "¿La herramienta de reportes de CS2 es gratuita?",
+        "a": "Las comprobaciones públicas de perfiles y la interfaz de preparación de reportes son gratuitas. Puedes enviar el reporte gratis tú mismo desde la interfaz oficial de reportes de Steam o del juego. Los servicios de pago opcionales son aparte, y una referencia generada localmente no confirma un envío a Steam."
+      },
+      {
+        "q": "¿Cómo reporto a un jugador de CS2?",
+        "a": "Comprueba el perfil de Steam con la herramienta de reportes de CS2 y elige la categoría que coincida con lo que observaste directamente. Envía un reporte preciso desde el marcador del juego o desde el perfil oficial de Steam."
+      },
+      {
+        "q": "¿Puedo reportar a alguien solo con su SteamID?",
+        "a": "El comprobador de perfiles acepta un SteamID64, un enlace steamcommunity.com/profiles o una URL personalizada de Steam. Revisa el perfil público devuelto para asegurarte de que has encontrado la cuenta correcta."
+      },
+      {
+        "q": "¿Puede una web de reportes de CS2 garantizar un baneo?",
+        "a": "No. Solo Valve o el operador del juego o servidor correspondiente puede emitir un baneo. Una referencia mostrada en una web de terceros no prueba que Steam haya recibido o revisado el reporte."
+      },
+      {
+        "q": "¿Qué categoría de reporte de trampas de CS2 debo usar?",
+        "a": "Elige la categoría que mejor describa lo que viste: aimbot, wallhack, otros hacks, mal comportamiento o comunicación abusiva. No reportes a jugadores solo por la antigüedad de la cuenta, la privacidad del perfil o baneos anteriores."
+      },
+      {
+        "q": "¿En qué se diferencia una herramienta de reportes de CS2 de un bot de reportes?",
+        "a": "Una herramienta de preparación te ayuda a identificar el perfil público correcto y a organizar un reporte objetivo. Los bots de reportes automáticos envían reportes repetidos o coordinados. El número de reportes no es una prueba de trampas ni un camino garantizado hacia un baneo."
+      }
+    ]
+  },
+  "/tools": {
+    "title": "Herramientas online gratuitas de CS2: calculadoras, comprobadores y generadores de config",
+    "description": "Explora todas las herramientas gratuitas de CS2Police: comprobadores de Steam y VAC, conversores de sensibilidad, generadores de mira y config, calculadoras de economía y herramientas de entrenamiento.",
+    "eyebrow": "Directorio de herramientas",
+    "h1": "Herramientas gratuitas de CS2",
+    "intro": "{n} herramientas en funcionamiento para jugadores de Counter-Strike 2, organizadas en ocho departamentos. Sin cuenta y sin anuncios disfrazados de botones. Cada herramienta indica su fórmula o fuente de datos y la fecha de su última revisión."
+  },
+  "/steam-profile-checker": {
+    "name": "Comprobador de perfiles de Steam",
+    "title": "Comprobador de perfiles de Steam: baneos, horas, nivel y Trust Score",
+    "description": "Comprueba un perfil de Steam: baneos VAC y de juego, antigüedad de la cuenta, nivel, horas de CS2 y estadísticas históricas, además de nuestro Trust Score transparente. No es el Trust Factor de Valve.",
+    "h1": "Comprobador de perfiles de Steam",
+    "blurb": "Baneos, antigüedad, nivel, horas de CS2 y nuestro Trust Score de cualquier cuenta de Steam.",
+    "summary": "Introduce un enlace de perfil de Steam, una URL personalizada o un SteamID para ver lo que Steam informa públicamente sobre la cuenta: nombre, avatar, SteamID64, fecha de creación, nivel de Steam, horas de CS2, juegos, número de amigos y, si el propietario los comparte, las estadísticas históricas de CS2, además del registro de baneos VAC, de juego, de comunidad y de intercambio. Si el jugador tiene un perfil público en Leetify, también se muestran sus datos de partidas. Arriba aparece el Trust Score de CS2Police: nuestra propia estimación de 0 a 100 con cada factor detallado. No es el Trust Factor de Valve ni una prueba de trampas o de juego limpio. Cada resultado muestra cuándo se obtuvieron los datos.",
+    "howTo": [
+      "Pega un enlace de perfil de steamcommunity.com, un nombre de URL personalizada o un SteamID64 de 17 dígitos.",
+      "Elige Comprobar perfil.",
+      "Lee el resumen de baneos y las notas junto a cada número, sobre todo la diferencia entre baneos VAC y baneos de juego.",
+      "Abre «What moved the score» para ver cada factor del Trust Score de CS2Police y «How this score is calculated» para la fórmula completa.",
+      "Usa Preparar un reporte si quieres preparar un reporte sobre este jugador."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Comprobador de baneos VAC",
+    "title": "Comprobador de baneos VAC: comprueba si una cuenta de Steam tiene baneos VAC",
+    "description": "Comprobador gratuito de baneos VAC. Introduce un perfil de Steam o un SteamID para ver cuántos baneos VAC constan y cuántos días han pasado desde el último, directamente desde la Steam Web API.",
+    "h1": "Comprobador de baneos VAC",
+    "blurb": "Consulta los baneos VAC registrados de cualquier cuenta de Steam, con la hora de la consulta.",
+    "summary": "Pega un enlace de perfil de Steam o un SteamID para ver si Steam informa de algún baneo VAC en esa cuenta, cuántos hay y cuántos días han pasado desde el más reciente. Los baneos VAC son registros de toda la cuenta y Steam no indica de qué juego proceden.",
+    "howTo": [
+      "Pega una URL de perfil de Steam, una URL personalizada o un SteamID64.",
+      "Elige Comprobar estado VAC.",
+      "Lee la casilla destacada «Baneos VAC registrados» y luego las demás casillas de baneos para tener contexto."
+    ]
+  }
+}

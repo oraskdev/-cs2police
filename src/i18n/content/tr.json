@@ -1,0 +1,320 @@
+{
+  "/": {
+    "title": "CS2Police — Ücretsiz CS2 Rapor Aracı ve Steam Profil Denetleyici",
+    "ogTitle": "CS2 hilecilerini doğru şekilde raporlayın",
+    "description": "Ücretsiz CS2 raporlama araçları: Steam profillerini ve VAC yasaklarını kontrol edin, hile raporu hazırlayın ve raporu Steam'den veya oyun içinden nasıl göndereceğinizi öğrenin.",
+    "eyebrow": "Adil oyna. Hilecilerle mücadele et.",
+    "h1a": "Bir CS2 hilecisini",
+    "h1b": "raporlayın.",
+    "lead": "Bir Steam profili veya SteamID yapıştırın. VAC ve oyun yasaklarını kontrol edin, ardından raporu gönderin.",
+    "popularSearches": "Popüler aramalar",
+    "links": {
+      "reportTool": "CS2 rapor aracı",
+      "reportBots": "CS2 rapor botları açıklaması",
+      "vac": "CS2 VAC yasağı denetleyici",
+      "profile": "Steam profil denetleyici",
+      "guide": "CS2'de hileci nasıl raporlanır"
+    },
+    "bullets": ["Toplu raporda vaka kaydedilir", "90 günlük yasak takibi", "Asla Steam şifresi istemeyiz", "Arkadaşlarınızı şaka olsun diye raporlamayın"],
+    "figures": {
+      "label": "Canlı rakamlar",
+      "players": "Şu anda çevrim içi CS2 oyuncusu",
+      "playersSource": "Steam Web API, 5 dakikada bir yenilenir",
+      "playersMissing": "Steam bir sayı döndürmedi",
+      "unavailable": "Mevcut değil",
+      "tools": "Çalışan ücretsiz araç",
+      "toolsSub": "Her biri testli ve kaynaklı",
+      "commands": "Belgelenmiş konsol komutu",
+      "commandsSub": "CS2 için doğrulandı",
+      "maps": "Bölge adları olan harita",
+      "mapsSub": "Özgün şemalar"
+    },
+    "popular": { "eyebrow": "Popüler araçlar", "title": "Oyuncuların her gün kullandığı araçlar", "lead": "Her araç ücretsizdir, hesap gerektirmez ve formülünü veya veri kaynağını belirtir.", "all": "{n} aracın tümü" },
+    "how": {
+      "eyebrow": "Nasıl çalışır",
+      "title": "Şüpheden düzgün bir rapora üç adımda",
+      "step": "Adım {n}",
+      "steps": [
+        { "t": "Hesabı doğrulayın", "d": "Bir profil bağlantısı veya SteamID yapıştırın. Hesabı resmi Steam Web API üzerinden doğrular ve herkese açık yasak kaydını gösteririz." },
+        { "t": "Raporu gönderin", "d": "Şimdi Raporla tek bir rapor gönderir. Toplu Rapor daha güçlü seçenektir: aynı oyuncu için beşer beşer yirmi rapor, 2,99 $ karşılığında." },
+        { "t": "Yasağı takip ederiz", "d": "Ücretli bir toplu rapor vakayı hesabınıza kaydeder. Herkese açık yasak kaydını 90 gün boyunca izler ve bir yasak görünürse sizi bilgilendiririz." }
+      ],
+      "note": "Vakanın kaydedilmesini ve 90 günlük yasak takibini istediğinizde kullanmanız gereken seçenek Toplu Rapor'dur.",
+      "noteLink": "Rapor sayfasını açın"
+    },
+    "mass": {
+      "eyebrow": "Toplu Rapor",
+      "title": "Bir hilecinin cezalandırılması gerektiğinde en iyi seçenek",
+      "lead": "Tek bir rapor tek bir nottur. Toplu rapor bunu tekrarlar, vakayı kaydeder ve bir yasak görünene ya da 90 gün geçene kadar hesabı izler.",
+      "cards": [
+        { "t": "Bir değil, yirmi rapor", "d": "Toplu Rapor aynı oyuncuyu beşer beşer yirmi kez raporlar, böylece vaka tek seferlik kalmaz." },
+        { "t": "Vaka hesabınızda kalır", "d": "Toplu raporu başlattığınızda oyuncu, SteamID ve sebep kaydedilir. Daha sonra geri dönebilirsiniz." },
+        { "t": "90 günlük yasak takibi", "d": "Ödemeden sonra herkese açık Steam yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC, oyun veya topluluk yasağı görünürse sizi bilgilendiririz." }
+      ],
+      "cta": "Bir oyuncuyu toplu raporla"
+    },
+    "guides": { "eyebrow": "Rehberler", "title": "Düzelt, ayarla, anla", "all": "Tüm rehberler", "englishNote": "Rehberler İngilizcedir." },
+    "faqHead": { "eyebrow": "SSS", "title": "Net yanıtlar", "lead": "Tek bir rapor gördüğünüzü kayda geçirir. Toplu rapor ise bir hileciye daha fazla baskı yapmanın ve bir yasak gelirse haberdar olmanın yoludur." },
+    "faq": [
+      { "q": "CS2Police bir rapor botu mu?", "a": "Şimdi Raporla tek bir rapor gönderir. Toplu Rapor (2,99 $) daha güçlü seçenektir: aynı oyuncu için yirmi rapor, hesabınızda kayıtlı bir vaka ve 90 günlük takip. Bu süre içinde herkese açık bir Steam yasağı görünürse sizi bilgilendiririz. Birinin kuralları çiğnediğine inanmıyorsanız onu raporlamayın ve arkadaşlarınızı şaka olsun diye toplu raporlamayın." },
+      { "q": "Bir hileciyi cezalandırmanın en iyi yolu neden toplu rapor?", "a": "Tek bir rapor tek bir nottur. Toplu rapor aynı vakayı beşer beşer yirmi kez tekrarlar, böylece rapor daha zor göz ardı edilir. Ayrıca vakayı kaydeder ve hesabı 90 gün boyunca izler. Herkese açık Steam kaydında bir yasak görünürse bildirim alırsınız. Yasağı yalnızca Valve verir." },
+      { "q": "Yasaklanırlarsa bana haber verilecek mi?", "a": "Evet, ücretli bir toplu raporda. Herkese açık yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC yasağı, oyun yasağı veya topluluk yasağı görünürse sizi bilgilendiririz. Tek bir ücretsiz rapor bu takibi içermez." },
+      { "q": "CS2Police'in Valve, Steam veya polisle bir bağlantısı var mı?", "a": "Hayır. Bağımsız bir topluluk hizmetidir. Ad, adil oyuna bir göndermedir; bir yetki iddiası değildir." },
+      { "q": "Giriş yapmam gerekiyor mu?", "a": "Hayır. Profil kontrolleri, rapor hazırlama ve tüm hesaplayıcılar hesap olmadan çalışır. Steam ile giriş yalnızca özel vakaları kaydetmek, yasak değişikliği izleme listesini kullanmak veya isteğe bağlı Gelişmiş Rapor'u satın almak için gerekir." },
+      { "q": "Steam ile giriş yaptığımda ne alıyorsunuz?", "a": "Yalnızca Steam'in resmi girişiyle doğrulanan herkese açık SteamID'nizi. Şifrenizi, Steam Guard kodlarınızı veya oturum çerezlerinizi asla görmeyiz ve istemeyiz." },
+      { "q": "Veriler nereden geliyor?", "a": "Profil ve yasak bilgileri resmi Steam Web API'sinden gelir ve alındığı zamanla birlikte gösterilir. Steam yanıt vermezse tahmin etmek yerine verinin mevcut olmadığını söyleriz." }
+    ]
+  },
+  "/report-now": {
+    "title": "Ücretsiz CS2 Rapor Aracı — Counter-Strike 2 Raporlama",
+    "description": "Ücretsiz CS2 rapor hazırlama aracı: bir Steam profilini veya SteamID'yi kontrol edin, kategori seçin ve şüpheli hile ya da trollük için Steam'de nasıl rapor vereceğinizi öğrenin.",
+    "crumb": "Rapor",
+    "eyebrow": "Ücretsiz CS2 rapor hazırlama aracı",
+    "h1": "Bir CS2 oyuncusunu raporlayın",
+    "lead": "Oyuncuyu seçin, ne gördüğünüzü belirleyin ve raporu gönderin. Vakanın kaydedilmesini ve 90 günlük yasak takibini istediğinizde Toplu Rapor daha güçlü seçenektir.",
+    "step1": "1. Oyuncuyu bulun",
+    "step1Lead": "Steam profil bağlantısını veya SteamID'yi yapıştırın ve avatar ile adın gördüğünüz oyuncuyla eşleştiğini kontrol edin.",
+    "step2": "2. Ne gördüğünüzü seçin",
+    "categories": [
+      { "t": "Nişan hilesi (aimbot)", "d": "Yazılım destekli görünen nişangâh kilitlenmeleri, ani dönüşler veya flick'ler." },
+      { "t": "Duvar hilesi (wallhack)", "d": "Hiçbir bilgi olmadan oyuncuları katı engellerin arkasından takip etmek veya önceden nişan almak." },
+      { "t": "Diğer hileler", "d": "Nişan veya duvar dışında hız, hareket ya da başka hile yazılımları." },
+      { "t": "Trollük (griefing)", "d": "Kendi takımını kasıtlı olarak sabote etmek: takım hasarı, yol kesme veya maçı satmak." },
+      { "t": "Taciz edici iletişim", "d": "Taciz edici ses, yazılı sohbet, ad veya avatar." }
+    ],
+    "step3": "3. Raporu kendiniz gönderin",
+    "inGameTitle": "Maç sırasında (en faydalısı)",
+    "inGame": [
+      "Skor tablosu tuşunu basılı tutun (varsayılan olarak Tab).",
+      "Skor tablosunda imleç almak için farenin sağ tuşuna basın.",
+      "Oyuncunun adına tıklayın ve Raporla'yı seçin.",
+      "Uygun kategoriyi işaretleyip gönderin."
+    ],
+    "profileTitle": "Steam profilinden (yazılı ayrıntı ekler)",
+    "profile": [
+      "Oyuncunun Steam Topluluğu profilini açın.",
+      "Profilin sağ üstündeki … düğmesine tıklayın.",
+      "Oyuncuyu Bildir'i seçin.",
+      "Bir oyunda hile yapıyor'u, ardından Bu hesabı incelemeye gönder'i seçin.",
+      "Oyunun adını yazın, ne olduğunu anlatın (harita, tarih, raundlar) ve gönderin."
+    ],
+    "honesty": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir.",
+    "massTitle": "Toplu Rapor ve vaka takibi",
+    "massBody": "Ücretli Toplu Rapor, kayıtlı vakalar ve 90 günlük yasak takibi şu anda İngilizce rapor sayfasında sunulmaktadır.",
+    "massCta": "İngilizce rapor sayfasını açın",
+    "faqTitle": "CS2 raporlama: sık sorulan sorular",
+    "faqIntro": "Counter-Strike 2 ve eski CS:GO oyuncuları için doğru raporlama, doğru Steam hesabıyla ve olanların gerçeklere dayalı bir anlatımıyla başlar. Resmi gönderim adımları için {guide} izleyin veya {bots} okuyun.",
+    "faqGuideLink": "CS2 hileci raporlama rehberini",
+    "faqBotsLink": "CS2 rapor botları ile toplu raporların farkını",
+    "faq": [
+      { "q": "CS2 rapor aracı ücretsiz mi?", "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz." },
+      { "q": "Bir CS2 oyuncusunu nasıl raporlarım?", "a": "CS2 rapor aracıyla Steam profilini kontrol edin ve bizzat gözlemlediğiniz şeye uyan kategoriyi seçin. Doğru bir raporu oyun içi skor tablosundan veya resmi Steam profilinden gönderin." },
+      { "q": "Birini yalnızca SteamID ile raporlayabilir miyim?", "a": "Profil denetleyici bir SteamID64, steamcommunity.com/profiles bağlantısı veya özel bir Steam profil URL'si kabul eder. Doğru hesabı bulduğunuzdan emin olmak için dönen herkese açık profili kontrol edin." },
+      { "q": "Bir CS2 raporlama sitesi yasak garanti edebilir mi?", "a": "Hayır. Yasağı yalnızca Valve ya da ilgili oyun veya sunucu işletmecisi verebilir. Üçüncü taraf bir sitede gösterilen bir referans, Steam'in raporu aldığının veya incelediğinin kanıtı değildir." },
+      { "q": "Hangi CS2 hile raporu kategorisini kullanmalıyım?", "a": "Gördüğünüzü en iyi anlatan kategoriyi seçin: nişan hilesi, duvar hilesi, diğer hileler, trollük veya taciz edici iletişim. Oyuncuları yalnızca hesap yaşı, profil gizliliği veya geçmiş yasaklar nedeniyle raporlamayın." },
+      { "q": "CS2 rapor aracı ile rapor botu arasındaki fark nedir?", "a": "Rapor hazırlama aracı, doğru herkese açık profili bulmanıza ve gerçeklere dayalı bir rapor düzenlemenize yardımcı olur. Otomatik rapor botları tekrarlanan veya koordineli raporlar gönderir. Rapor sayısı hile kanıtı ya da garantili bir yasak yolu değildir." }
+    ]
+  },
+  "/steam-profile-checker": {
+    "name": "Steam Profil Denetleyici",
+    "title": "Steam Profil Denetleyici: Yasaklar, Saatler, Seviye ve Güven Puanı",
+    "description": "Bir Steam profilini kontrol edin: VAC ve oyun yasakları, hesap yaşı, seviye, CS2 saatleri ve ömür boyu istatistikler, ayrıca şeffaf Güven Puanımız. Valve'ın Trust Factor'ü değildir.",
+    "h1": "Steam profil denetleyici",
+    "blurb": "Her Steam hesabı için yasaklar, hesap yaşı, seviye, CS2 saatleri ve Güven Puanımız.",
+    "summary": "Steam'in hesap hakkında herkese açık olarak bildirdiklerini görmek için bir Steam profil bağlantısı, özel URL veya SteamID girin: ad, avatar, SteamID64, hesap oluşturma tarihi, Steam seviyesi, CS2 saatleri, sahip olunan oyunlar, arkadaş sayısı ve sahibi paylaşıyorsa CS2 ömür boyu istatistikleri ile VAC, oyun, topluluk ve takas yasağı kaydı. Oyuncunun herkese açık bir Leetify profili varsa Leetify maç verileri de gösterilir. En üstte CS2Police Güven Puanı yer alır: her etkeni listelenmiş, 0–100 arası kendi tahminimiz. Valve'ın Trust Factor'ü değildir; hile ya da adil oyun kanıtı da değildir. Her sonuç verinin ne zaman alındığını gösterir.",
+    "howTo": [
+      "Bir steamcommunity.com profil bağlantısı, özel URL adı veya 17 haneli SteamID64 yapıştırın.",
+      "Profili kontrol et'i seçin.",
+      "Yasak özetini ve her sayının yanındaki notları okuyun — özellikle VAC yasakları ile oyun yasakları arasındaki farkı.",
+      "CS2Police Güven Puanı'nın ardındaki her etkeni görmek için “What moved the score” bölümünü, formülün tamamı için “How this score is calculated” bölümünü açın.",
+      "Bu oyuncu için bir rapor hazırlamak istiyorsanız Rapor hazırla'yı kullanın."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "VAC Yasağı Denetleyici",
+    "title": "VAC Yasağı Denetleyici: Bir Steam Hesabında VAC Yasağı Kontrolü",
+    "description": "Ücretsiz VAC yasağı denetleyici. Kayıtlı VAC yasağı sayısını ve son yasaktan bu yana geçen günleri doğrudan Steam Web API'sinden görmek için bir Steam profili veya SteamID girin.",
+    "h1": "VAC yasağı denetleyici",
+    "blurb": "Her Steam hesabının kayıtlı VAC yasaklarını alınma zamanıyla birlikte görün.",
+    "summary": "Steam'in o hesap için herhangi bir VAC yasağı bildirip bildirmediğini, kaç tane olduğunu ve son yasaktan bu yana kaç gün geçtiğini görmek için bir Steam profil bağlantısı veya SteamID yapıştırın. VAC yasakları hesap genelindeki kayıtlardır ve Steam hangi oyundan geldiklerini açıklamaz.",
+    "howTo": [
+      "Bir Steam profil URL'si, özel URL veya SteamID64 yapıştırın.",
+      "VAC durumunu kontrol et'i seçin.",
+      "Vurgulanan “Kayıtlı VAC yasakları” kutusunu, ardından bağlam için diğer yasak kutularını okuyun."
+    ]
+  },
+  "/cs2-sensitivity-converter": {
+    "name": "CS2 Hassasiyet Dönüştürücü",
+    "title": "CS2 Hassasiyet Dönüştürücü: Her Oyundan Nişanınızı Eşleyin",
+    "description": "Fare hassasiyetini Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends veya CS:GO'dan CS2'ye ve tersine dönüştürün; her sonuç için cm/360 ve eDPI gösterilir.",
+    "h1": "CS2 hassasiyet dönüştürücü",
+    "blurb": "Hassasiyeti CS2 ile altı nişancı oyunu arasında cm/360 ve eDPI ile dönüştürün.",
+    "summary": "Geldiğiniz oyunu seçin, o oyundaki hassasiyetinizi ve fare DPI'ınızı girin; dönüştürücü tam bir 360° dönüş için aynı fare mesafesini gerektiren CS2 hassasiyetini verir. İki yönde de çalışır ve cm/360 ile eDPI değerlerini de gösterir. CS:GO hassasiyeti CS2'ye değişmeden aktarılır.",
+    "howTo": [
+      "Diğer oyunu seçin: Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends veya CS:GO.",
+      "Yönü seçin: CS2'ye ya da CS2'den diğer oyuna.",
+      "O oyunun ayarlar menüsündeki hassasiyeti ve fare DPI'ınızı girin.",
+      "sensitivity komutunu kopyalayıp CS2 geliştirici konsoluna yapıştırın ve cm/360 değerinin mousepad'iniz için mantıklı olduğunu kontrol edin."
+    ]
+  },
+  "/edpi-calculator": {
+    "name": "eDPI Hesaplayıcı",
+    "title": "CS2 için eDPI Hesaplayıcı: DPI × Hassasiyet Açıklaması",
+    "description": "CS2 eDPI değerinizi fare DPI'ı ve oyun içi hassasiyetten hesaplayın, karşılık gelen cm/360'ı görün ve düşük, orta ve yüksek eDPI'ın gerçek mesafede ne anlama geldiğini öğrenin.",
+    "h1": "CS2 için eDPI hesaplayıcı",
+    "blurb": "DPI'ı hassasiyetle çarpın ve bu sayının santimetre cinsinden anlamını görün.",
+    "summary": "eDPI (etkin DPI), fare DPI'ınızın oyun içi hassasiyetinizle çarpımıdır. Farklı DPI değerleri kullanan CS2 kurulumlarını karşılaştırmayı sağlayan tek bir sayıdır: hassasiyet 2'de 400 DPI ile hassasiyet 1'de 800 DPI'ın ikisi de 800 eDPI'dır ve tam olarak aynı mesafede döner.",
+    "howTo": [
+      "Fare yazılımınızda ayarlı DPI'ı girin.",
+      "CS2 hassasiyetinizi girin.",
+      "eDPI'ı, 360° başına mesafeyi ve sade dildeki hız aralığını okuyun.",
+      "Nişanınızı değiştirmeden DPI değiştirmek istiyorsanız tablodan başka bir DPI için eşdeğer hassasiyeti kopyalayın."
+    ]
+  },
+  "/cs2-crosshair-generator": {
+    "name": "CS2 Nişangâh Oluşturucu",
+    "title": "CS2 Nişangâh Oluşturucu: Canlı Önizleme, Kod ve Komutlar",
+    "description": "Canlı önizlemeyle bir CS2 nişangâhı oluşturun, ardından paylaşım kodunu ve konsol komutlarını kopyalayın. Eylül 2026'da tanıtılan piksel tabanlı nişangâh sistemini kullanır.",
+    "h1": "CS2 nişangâh oluşturucu",
+    "blurb": "Bir nişangâh tasarlayın, beş arka planda önizleyin, kodu veya komutları kopyalayın.",
+    "summary": "Bir stil seçin, uzunluk, kalınlık ve boşluğu piksel cinsinden ayarlayın, bir renk ve kontur seçin ve önizlemenin güncellenmesini izleyin. Oluşturucu, CS2'nin 30 Eylül 2026'dan beri kullandığı biçimde bir paylaşım kodu ve buna karşılık gelen cl_crosshair konsol komutlarını üretir. Eski CSGO- nişangâh kodları artık oyun tarafından kabul edilmiyor; oluşturucu Eylül 2026 kodlarını sizin için dönüştürebilir.",
+    "howTo": [
+      "Bir stil seçin. Stil 4 ve 5 sabit artılardır; 0, 1, 2 ve 7 hareket ve ateşe tepki verir.",
+      "Uzunluk, kalınlık ve boşluğu ayarlayın. Her birim, stilin yanında gösterilen ekran yüksekliğinde bir ekran pikselidir.",
+      "Hazır bir renk veya özel bir renk seçin, ardından kontur ve orta nokta konusunda karar verin.",
+      "Nişangâhın her yerde görünür kalması için önizlemeyi koyu, açık, kum, çim ve gökyüzü arka planlarında kontrol edin.",
+      "Paylaşım kodunu CS2'de Ayarlar > Nişangâh/Dürbünler'e kopyalayın ya da konsol komutlarını geliştirici konsoluna yapıştırın."
+    ]
+  },
+  "/steamid-converter": {
+    "name": "SteamID Dönüştürücü",
+    "title": "SteamID Dönüştürücü: SteamID64, SteamID3 ve SteamID2",
+    "description": "SteamID64, SteamID3, SteamID2 ve hesap ID'si arasında tarayıcınızda anında dönüştürme yapın. Tam dönüştürme formülünü ve çözümlü örnekleri içerir.",
+    "h1": "SteamID dönüştürücü",
+    "blurb": "SteamID64 ⇄ SteamID3 ⇄ SteamID2 arasında anında, çevrimdışı dönüştürün.",
+    "summary": "Herhangi bir biçimde bir SteamID yazın — 17 haneli SteamID64, [U:1:N] SteamID3 veya STEAM_X:Y:Z SteamID2 — ve diğer tüm biçimleri hemen alın. Dönüştürme saf aritmetiktir ve tarayıcınızda çalışır; hiçbir yere bir şey gönderilmez.",
+    "howTo": [
+      "Yaygın biçimlerden birinde bir SteamID ya da bir /profiles/ bağlantısı yapıştırın veya yazın.",
+      "Dönüştürülen değerleri okuyun ve kopyalama düğmelerini kullanın.",
+      "Özel URL'ler (steamcommunity.com/id/ad) için SteamID Bulucu'yu kullanın, çünkü bunları yalnızca Steam çözümleyebilir."
+    ]
+  },
+  "/steamid-finder": {
+    "name": "SteamID Bulucu",
+    "title": "SteamID Bulucu: Profil Bağlantısından SteamID64 Bulun",
+    "description": "Herhangi bir Steam profil bağlantısı veya özel URL için SteamID64, SteamID3 ve SteamID2'yi bulun. Herkese açık profil özetiyle resmi Steam Web API üzerinden çözümlenir.",
+    "h1": "SteamID bulucu",
+    "blurb": "Herhangi bir profil bağlantısını veya özel URL'yi SteamID64/3/2'ye çevirin.",
+    "summary": "Bir Steam profil bağlantısı veya özel URL yapıştırın ve hesabın kalıcı SteamID64'ünü, ayrıca SteamID3, SteamID2, hesap ID'si ve kullanıcı özel URL'sini değiştirse bile çalışmaya devam eden kalıcı bir profil bağlantısı alın.",
+    "howTo": [
+      "Bir steamcommunity.com/id/… veya /profiles/… bağlantısı ya da yalnızca özel URL adını yapıştırın.",
+      "SteamID'yi bul'u seçin.",
+      "İhtiyacınız olan biçimi kopyalayın. Alttaki profil özeti doğru hesabı bulduğunuzu doğrular."
+    ]
+  },
+  "/cs2-console-commands": {
+    "name": "CS2 Konsol Komutu Arama",
+    "title": "CS2 Komut Arama: Her Konsol Komutunu Hızla Bulun",
+    "description": "Bir CS2 komutunu saniyeler içinde bulun. Doğrulanmış 150 konsol komutunu ada veya işleve göre arayın, varsayılan değeri görün ve komutu tek tıkla kopyalayın.",
+    "h1": "Bir CS2 konsol komutu bulun",
+    "blurb": "Doğrulanmış CS2 komutlarını ada veya amaca göre arayın ve kopyalayın.",
+    "summary": "Bir komut adının bir kısmını ya da sadece neyi değiştirmek istediğinizi yazın; arama, tek satırlık açıklama, varsayılan değer ve kopyalama düğmesiyle eşleşen CS2 konsol komutlarını döndürür. Dizin, canlı oyun sürümüne göre kontrol edilmiş 150 komut ve ayarı kapsar, bu yüzden sonuçlar artık çalışmayan eski CS:GO komutları olmaz.",
+    "howTo": [
+      "Arama kutusuna bir komut adı veya sade bir açıklama yazın, örneğin crosshair gap, radar zoom, fps veya noclip.",
+      "İsterseniz sonuçları Nişangâh, Tuş atamaları ve config veya Antrenman gibi kategori menüsüyle daraltın.",
+      "İstediğiniz komut olduğunu doğrulamak için tek satırlık özeti ve varsayılan değeri okuyun. Sarı sv_cheats 1 rozeti yalnızca antrenmanda çalışan komutları işaretler.",
+      "Komut adını panonuza almak için Kopyala'yı seçin, ardından CS2 konsoluna yapıştırıp bir değer ekleyin.",
+      "Kabul edilen değerler, örnekler, ilgili komutlar ve kaynaklarla tam sayfasını açmak için komut adını seçin (İngilizce)."
+    ]
+  },
+  "/tools": {
+    "title": "Ücretsiz Çevrim İçi CS2 Araçları: Hesaplayıcılar, Denetleyiciler ve Config Oluşturucular",
+    "description": "Tüm ücretsiz CS2Police araçlarına göz atın: Steam ve VAC denetleyicileri, hassasiyet dönüştürücüler, nişangâh ve config oluşturucular, ekonomi hesaplayıcıları ve antrenman araçları.",
+    "eyebrow": "Araç dizini",
+    "h1": "Ücretsiz CS2 araçları",
+    "intro": "Counter-Strike 2 oyuncuları için sekiz bölüme ayrılmış {n} çalışan araç. Hesap gerekmez, düğme kılığında reklam yoktur. Her araç formülünü veya veri kaynağını ve son inceleme tarihini belirtir."
+  },
+  "/tools/player-steam": {
+    "name": "Oyuncu ve Steam Araçları",
+    "tagline": "Steam profillerini, yasakları ve SteamID'leri kontrol edin, hesabınızı güvende tutun ve doğru bir rapor hazırlayın.",
+    "title": "CS2 Oyuncu ve Steam Araçları: Profiller, Yasaklar, SteamID'ler",
+    "description": "Ücretsiz CS2 oyuncu ve Steam araçları: profilleri ve VAC ya da oyun yasaklarını kontrol edin, SteamID dönüştürün, şüpheli bağlantıları inceleyin, hesabınızı koruyun ve rapor hazırlayın.",
+    "h1": "CS2 için oyuncu ve Steam araçları",
+    "intro": "Bir Counter-Strike 2 hesabını tanımlamak ve herkese açık kaydını okumak için ihtiyacınız olan her şey. Bir profil bağlantısı, özel URL veya herhangi bir SteamID biçimi yapıştırın; bu araçlar hesabı resmi Steam Web API üzerinden doğrular, herkese açık yasak geçmişini gösterir ve gerekirse doğru bir rapor vermenize yardımcı olur."
+  },
+  "/tools/aim-academy": {
+    "name": "Nişan Akademisi",
+    "tagline": "Tarayıcıda tepki, nişan, geri tepme, sprey ve counter-strafe çalışmaları, ayrıca günlük antrenman planı.",
+    "title": "CS2 Nişan Akademisi: Nişan, Geri Tepme ve Tepki Antrenörleri",
+    "description": "Ücretsiz CS2 nişan araçları: tepki süresi testi, nişan antrenörü, geri tepme, sprey deseni ve counter-strafe çalışmaları ile ısınma için antrenman rutini oluşturucu.",
+    "h1": "Nişan Akademisi: ücretsiz CS2 nişan ve tepki araçları",
+    "intro": "Nişan Akademisi, Counter-Strike 2'nin mekanik tarafını ölçen ve geliştiren araçları bir araya getirir: ne kadar hızlı tepki verdiğiniz ve nişangâhı hedefe ne kadar hızlı ve temiz koyduğunuz. İndirme gerektirmeden tarayıcınızda çalışırlar; böylece maç öncesi ısınma ya da o gün kendinizi nasıl hissettiğinize dair hızlı bir kontrol olarak kullanılabilirler."
+  },
+  "/tools/skin-intelligence": {
+    "name": "Skin Analizi",
+    "tagline": "Envanter değeri, float ve aşınma, trade-up'lar, pazar ücretleri, çıkartmalar ve Doppler fazları.",
+    "title": "CS2 Skin Araçları: Envanter Değeri, Float, Trade-Up ve Ücretler",
+    "description": "Ücretsiz CS2 skin araçları: herkese açık bir envanteri değerleyin, float ve aşınmayı, trade-up maliyetlerini ve Steam Pazarı ücretlerini hesaplayın, çıkartma ve Doppler fazlarını arayın.",
+    "h1": "Skin Analizi: CS2 envanter ve skin araçları",
+    "intro": "Skin Analizi, Counter-Strike 2'nin kozmetik ekonomisini kapsar: herkese açık bir envanterde ne olduğu, açık piyasada kabaca ne kadar ettiği ve bir eşyanın float değerinin aşınma durumuna nasıl karşılık geldiği. Fiyatlar, alınma zamanıyla birlikte adı belirtilen bir pazar kaynağından gelir ve veri eksik olduğunda hiçbir şey uydurulmaz."
+  },
+  "/tools/performance-lab": {
+    "name": "Performans Laboratuvarı",
+    "tagline": "İstikrarlı gelişim için maç istatistikleri ve derecelendirmeler, demo inceleme, silah verileri ve ekonomi planlaması.",
+    "title": "CS2 Performans Laboratuvarı: İstatistikler, Derecelendirmeler, Demolar ve Ekonomi",
+    "description": "Ücretsiz CS2 gelişim araçları: K/D, ADR, KAST ve rating hesaplayıcıları, demo inceleme, silah hasarı ve delme verileri, ekonomi ve raund zamanlayıcı araçları.",
+    "h1": "Performans Laboratuvarı: CS2 oyununuzu incelemek ve geliştirmek için araçlar",
+    "intro": "Performans Laboratuvarı, maçların etrafında yapılan işler içindir: neyin yanlış gittiğini incelemek, kendi istatistiklerinizi ve derecelendirmelerinizi ölçmek, alışkanlığa dönüşen notlar tutmak ve bir raund içinde para, silah ve zaman konusunda daha iyi kararlar vermek. Bu araçların hiçbiri oyunu sizin yerinize oynamaz; üzerinde çalışmaya değer anları bulmayı hızlandırır ve öğrendiklerinizi hatırlamayı kolaylaştırır."
+  },
+  "/tools/config-studio": {
+    "name": "Config Stüdyosu",
+    "tagline": "Yapıştırmaya hazır komutlar üreten hassasiyet, nişangâh, tuş atama, viewmodel ve autoexec araçları.",
+    "title": "CS2 Config Stüdyosu: Hassasiyet, Nişangâh ve Config Araçları",
+    "description": "Ücretsiz CS2 config araçları: hassasiyeti başka oyunlardan dönüştürün, eDPI ve cm/360 hesaplayın, nişangâh, tuş atamaları, viewmodel, başlatma seçenekleri ve tam bir autoexec oluşturun.",
+    "h1": "Config Stüdyosu: CS2 config'inizi oluşturun ve ayarlayın",
+    "intro": "Config Stüdyosu, Counter-Strike 2'yi istediğiniz gibi kurup öyle tuttuğunuz yerdir. Hassasiyetinizi başka bir oyundan dönüştürün, bir nişangâh tasarlayın, tuş atamaları ve viewmodel oluşturun, ardından hepsini bilgisayarlar arasında taşıyabileceğiniz bir autoexec'te toplayın. Her araç ürettiği konsol komutlarını tam olarak gösterir, böylece neyin değiştiğini her zaman bilirsiniz."
+  },
+  "/tools/map-academy": {
+    "name": "Harita Akademisi",
+    "tagline": "Bölge adlarını öğrenin, gerçek smoke ve flash atışlarını bulup çalışın ve bir antrenman sunucusu kurun.",
+    "title": "CS2 Harita Akademisi: Bölge Adları, Atışlar ve Antrenman Araçları",
+    "description": "Ücretsiz CS2 harita araçları: bölge adlarını arayın, her haritada kendinizi test edin, smoke, flash, molotof ve HE atışlarını bulup öğrenin ve bir antrenman config'i oluşturun.",
+    "h1": "Harita Akademisi: CS2 bölge adları ve harita antrenman araçları",
+    "intro": "Harita Akademisi, Counter-Strike 2 haritalarını takımların konuştuğu şekilde öğrenmenize yardımcı olur. Duyduğunuz her bölge adını arayın, isimler otomatikleşene kadar çalışın ve boş bir sunucuda smoke, flash ve molotof çalışmak için bir antrenman config'i oluşturun. Her araç, her harita için özgün etiketli bir şema içeren harita rehberlerimize bağlantı verir."
+  },
+  "/tools/hardware-lab": {
+    "name": "Donanım Laboratuvarı",
+    "tagline": "FPS, kare süresi, çözünürlük, giriş ve ekran testleri, ağ kontrolleri ve CS2 hataları için çözümler.",
+    "title": "CS2 Donanım Laboratuvarı: FPS, Giriş Testleri, Ağ ve Çözümler",
+    "description": "Ücretsiz CS2 donanım araçları: FPS ve kare süresi hesaplayıcıları, fare, klavye ve yenileme hızı testleri, ağ kontrolleri, ses ayarları ve bir hata bulucu.",
+    "h1": "Donanım Laboratuvarı: CS2 performans ve donanım araçları",
+    "intro": "Donanım Laboratuvarı, bilgisayarınızla oyun arasındaki bağlantıyı kapsar: kaç kare aldığınız ve ne kadar düzenli geldikleri, hangi çözünürlük ve en-boy oranında oynadığınız, farenizin ve kulaklığınızın ne yaptığı ve CS2 bir hata verdiğinde ne denemeniz gerektiği. Araçlar sihirli bir artış vaat etmek yerine her ayarın gerçek ödünleşimini açıklar."
+  },
+  "/tools/pro-zone": {
+    "name": "Pro Bölgesi",
+    "tagline": "CS2 için yama notları, sunucu durumu, oyuncu sayıları ve profesyonel turnuva takvimi.",
+    "title": "CS2 Pro Bölgesi: Yamalar, Sunucular, Oyuncular ve Turnuvalar",
+    "description": "Oyunu takip etmek için ücretsiz CS2 araçları: yama takipçisi, canlı sunucu durumu, güncel oyuncu sayısı, profesyonel turnuva takvimi ve profesyonel ayarlar.",
+    "h1": "Pro Bölgesi: rekabetçi CS2'nin durumunu takip edin",
+    "intro": "Pro Bölgesi, Counter-Strike 2'yi rekabetçi bir oyun olarak takip etmek için araçları bir araya getirir: son güncellemede neyin değiştiği, Valve sunucularının şu anda sağlıklı olup olmadığı ve kaç kişinin oynadığı. Her rakam, alınma zamanıyla birlikte resmi ya da adı belirtilen bir kaynaktan gelir ve düzgün kaynak gösteremediğimiz her şey açıkça mevcut değil olarak işaretlenir."
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "CS2'de Hileci Nasıl Raporlanır: Steam ve Oyun İçi Raporlama",
+    "description": "CS2 hileci raporlama rehberi: nişan hilesi, duvar hilesi ve trollüğü resmi oyun içi skor tablosundan veya Steam profilinden raporlayın ve sonrasında ne olduğunu görün.",
+    "summary": "En faydalı rapor, maç hâlâ sürerken skor tablosundan oyun içinde verdiğiniz rapordur, çünkü o maça bağlıdır. Daha sonra oyuncunun Steam profilinden yazılı bir rapor ekleyebilirsiniz. Valve size sonucu söylemez ve Steam Destek, kimsenin yalnızca raporlar yüzünden VAC yasağı almadığını belirtir.",
+    "sections": [
+      { "heading": "CS2 raporlama: kısa özet", "body": "1. Gördüğünüze uyan kategoriyle, skor tablosundan **oyun içinde, bir kez** raporlayın.\n2. Faydalı ayrıntılarınız varsa (harita, tarih, raundlar), **oyuncunun Steam profilinden yazılı bir rapor** ekleyin.\n3. Oynamaya devam edin. Maçtan çıkmayın, oylama savaşı başlatmayın ve oyuncuyu herkesin önünde suçlamayın.\n\nBu sayfadaki diğer her şey bu üç adımı açıklar ve sonrasında ne olacağı konusunda dürüsttür." },
+      { "heading": "Yöntem 1: skor tablosundan oyun içinde raporlama", "body": "En önemli rapor budur, çünkü ikinizin de bulunduğu maça bağlıdır.\n\n1. Skor tablosu tuşunu basılı tutun (varsayılan olarak **Tab**).\n2. Skor tablosunda fare imleci almak için ikincil ateş tuşunuza basın (varsayılan olarak **farenin sağ tuşu**).\n3. Oyuncunun adına tıklayın ve **Raporla**'yı seçin.\n4. Uygun kategoriyi işaretleyip gönderin.\n\nSteam Destek bu akışı belgeler ve hile kategorilerini duvar hilesi, nişan hilesi ve diğer hileler olarak adlandırır. Makalesinde hâlâ CS:GO başlığı bulunsa da skor tablosu akışı Counter-Strike 2'de aynıdır. Pencere, taciz edici iletişim ve trollük için hile dışı kategoriler de sunar; tam etiketler güncellemeler arasında değişebilir, bu yüzden her şeyi işaretlemek yerine en yakın eşleşmeyi seçin.\n\n### Doğru kategoriyi seçmek\n\n| Ne gördünüz | Uygun kategori |\n| --- | --- |\n| Oyuncuları duvarların arkasından takip etmek, her raund görünmeyen pozisyonlara önceden nişan almak | Duvar hilesi |\n| Anlık kilitlenmeler, imkânsız sprey kontrolü, başka yöne bakarken isabet ettirmek | Nişan hilesi |\n| Yazılım desteğine benzeyen diğer her şey | Diğer hileler |\n| Takım hasarı, yol kesme, raundları kasıtlı olarak satmak | Trollük |\n| Hakaret, taciz, seste veya yazıda spam | Taciz edici iletişim seçeneği |\n\nHile yaptığına inandığınız birine trollük raporu vermek (ya da tersi) kimseye yardımcı olmaz. Doğru olun ve kendinize karşı dürüst olun: iyi oyuncular ve şanslı raundlar o an şüpheli görünebilir. Emin değilseniz önce demoyu izleyin. [CS2 demolarını izleme ve indirme](/guides/how-to-watch-and-download-cs2-demos) rehberimiz nasıl yapılacağını gösterir (İngilizce)." },
+      { "heading": "Yöntem 2: Steam profilinden raporlama", "body": "Profil raporu yazılı bağlam eklemenizi sağlar. Steam Destek adımları şöyle açıklar:\n\n1. Oyuncunun Steam Topluluğu profilini açın. Maç sırasında Steam Arayüzü için **Shift+Tab**'a basın, Arkadaşlar panelinde **Oyuncuları Görüntüle**'ye tıklayın ve oyuncuyu seçin.\n2. Profilin sağ üstündeki **...** düğmesine tıklayın.\n3. **Oyuncuyu Bildir**'i seçin.\n4. **Bir oyunda hile yapıyor**'u, ardından **Bu hesabı incelemeye gönder**'i seçin.\n5. Oyunun adını yazın, ne olduğunu anlatın ve gönderin.\n\nAçıklamayı kısa ve gerçeklere dayalı tutun: harita, tarih ve yaklaşık saat, maç sonucunuz ve incelenmeye değer raundlar. \"7., 11. ve 14. raund, B'de smoke'un içinden takip ediyor\" faydalıdır. \"Belli ki hileci, banlayın\" değildir. [Rapor asistanı](/report-now) doğru profili bulduğunuzu kontrol etmenize yardımcı olur ve bu ayrıntıların özel bir notunu tutar; [demo yer imi aracı](/cs2-demo-bookmarks) da raund ve tick referanslarını bir arada tutar. Hiçbiri sizin yerinize bir şey göndermez. Raporu kendiniz gönderirsiniz." },
+      { "heading": "Raporladıktan sonra ne olur", "body": "Valve'ın herkese açık olarak söyledikleri şunlardır, fazlası değil:\n\n- **Raporlar tek başına kimseye VAC yasağı getirmez.** Steam Destek bunu doğrudan belirtir ve başka etkenlerin de dikkate alındığını ekler.\n- **VAC otomatik bir tespit sistemidir.** VAC korumalı bir sunucuya bağlı bilgisayarda hile yazılımı arar. Bir rapor tek başına VAC yasağını tetiklemez.\n- **Demo incelemesi vardır.** Nisan 2024'te Valve'ın sürüm notları \"güvenilir ortaklar tarafından maç demosu incelemesini sağlamak için\" bir Overwatch sistemi ekledi. Valve, inceleyenlerin kim olduğunu veya vakaların nasıl seçildiğini yayımlamadı.\n- **Canlı maçlar iptal edilebilir.** Steam Destek'in bekleme süresi makalesine göre, VAC'ın oynanışını düzensiz bulduğu oyuncuların bağlantısı kesilir ve bekleme süresi alırlar; partilerindeki oyuncular da öyle.\n- **Hilecilerle parti kurmanın bir bedeli vardır.** CS2 çıkış notlarına göre parti üyeleri hile yapmaktan suçlu bulunup kalıcı olarak yasaklandığında, onlarla oynayanlar Profil Rütbesi ve CS Rating kaybeder.\n- **Trollük raporları bekleme süresine yol açabilir.** Steam Destek'e göre aşırı sayıda oyun içi trollük raporu alan oyunculara, kötüye kullanıma karşı önlemlerle birlikte rekabetçi bekleme süresi verilebilir." },
+      { "heading": "Yapılmaması gerekenler", "body": "- **Steam'de SteamID veya suçlama paylaşmayın.** Steam Destek, kullanıcılardan Steam tartışmalarında SteamID, hile veya hile sitelerine bağlantı paylaşmamalarını ister. Herkesin önünde suçlamalar, yanıldığınızda da çok hızlı bir şekilde tacize dönüşür.\n- **Maçı terk etmeyin.** Çıkmak size bekleme süresi verir; diğer oyuncuya hiçbir şey yapmaz.\n- **Yasak için baskı yapmak amacıyla raporları koordine etmeyin veya tekrarlamayın.** Rapor sayısının neden hile kanıtı ya da garantili yasak olmadığını öğrenmek için [CS2 rapor botları ve toplu raporlama açıklaması](/cs2-report-bot) sayfasına bakın (İngilizce).\n- **Hırsla raporlamayın.** Kuralları çiğnemeyen bir oyuncuya karşı verilen rapor, çalışmasını istediğiniz bir sistemde gürültüdür." },
+      { "heading": "Topluluk ve üçüncü taraf sunucular", "body": "Yukarıdaki adımlar Valve'ın resmi sunucuları için geçerlidir. Bir topluluk sunucusunda veya üçüncü taraf bir eşleştirme platformunda, o sunucunun yöneticilerine raporlayın ya da o platformun kendi araçlarını kullanın. Steam Destek orada olanlar hakkında işlem yapamaz." }
+    ],
+    "faq": [
+      { "q": "CS2'de bir oyuncuyu raporlamak gerçekten bir işe yarıyor mu?", "a": "Rapor, Valve'ın sistemlerinin kullanabileceği bir sinyaldir, bir hüküm değildir. Steam Destek, kullanıcıların yalnızca raporlara dayanarak VAC yasağı almadığını ve başka etkenlerin de dikkate alındığını söyler. Valve raporların nasıl ağırlıklandırıldığını yayımlamaz." },
+      { "q": "Raporladığım oyuncu yasaklanırsa bana haber verilecek mi?", "a": "Valve garantili bir bildirim belgelemez ve hiçbir üçüncü taraf raporunuza ne olduğunu göremez. Oyuncunun Steam profilindeki herkese açık yasak kaydını daha sonra kontrol edebilirsiniz, ancak sonradan gelen bir yasak bunun raporunuz yüzünden olduğunu kanıtlamaz." },
+      { "q": "Birden fazla kez raporlamalı mıyım ya da arkadaşlarımdan da raporlamalarını mı istemeliyim?", "a": "Hayır. Valve rapor sayısının yasak getirdiğini hiçbir zaman söylemedi; koordineli veya otomatik raporlama sistemin kötüye kullanılmasıdır. Doğru kategoriyle verilmiş tek ve doğru bir oyun içi rapor meşru yoldur." },
+      { "q": "Bir topluluk sunucusundaki hileciyi nasıl raporlarım?", "a": "Steam Destek'e göre korumasız veya topluluk sunucularındaki hileler o sunucunun yöneticisine raporlanmalıdır. Steam Destek o sunuculardaki etkinlikler nedeniyle oyuncuları yasaklayamaz." }
+    ]
+  }
+}

@@ -1871,3 +1871,23 @@ model TournamentMatch {
 
   @@unique([tournamentId, code])
 }
+
+// ——— Translations (spec section 30) ———
+/// Review status of one localized page. Overrides src/i18n/review.json so staff can approve a translation in
+/// production without a deploy. Only "reviewed" pages are indexable and part of hreflang clusters and sitemaps.
+model TranslationReview {
+  id           String   @id @default(cuid())
+  locale       String
+  /// English path of the page, e.g. "/report-now" ("/" for the home page).
+  path         String
+  /// "machine" | "reviewed"
+  status       String
+  note         String?
+  /// Staff member who last changed the status (id and display name at the time; no FK so the record survives).
+  reviewerId   String?
+  reviewerName String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([locale, path])
+}

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { FavoriteKind } from "@/lib/favorites-shared";
 import { isFavorite, toggleFavorite, useFavorites } from "./store";
+import { useT } from "@/i18n/client";
 
 export function StarIcon({ filled, size = 18 }: { filled: boolean; size?: number }) {
   return (
@@ -18,10 +19,11 @@ export function StarIcon({ filled, size = 18 }: { filled: boolean; size?: number
 export function FavoriteButton({ kind, refId, label, variant = "full", className = "" }: { kind: FavoriteKind; refId: string; label: string; variant?: "full" | "icon"; className?: string }) {
   const { items, error } = useFavorites();
   const [busy, setBusy] = useState(false);
+  const t = useT();
   const on = isFavorite(items, { kind, ref: refId });
   // Toggle buttons keep a stable name; aria-pressed carries the state.
-  const aria = `Favorite ${label}`;
-  const tip = on ? `Remove ${label} from favorites` : `Add ${label} to favorites`;
+  const aria = t("fav.aria", "Favorite {label}", { label });
+  const tip = on ? t("fav.remove", "Remove {label} from favorites", { label }) : t("fav.add", "Add {label} to favorites", { label });
   const click = async () => {
     if (busy) return;
     setBusy(true);
@@ -39,7 +41,7 @@ export function FavoriteButton({ kind, refId, label, variant = "full", className
     <span className={`inline-flex flex-col items-start ${className}`}>
       <button type="button" onClick={click} aria-pressed={on} title={tip} data-fav={`${kind}:${refId}`} className={`btn btn-ghost btn-sm ${on ? "!border-[#7a5b10] !text-warn" : ""}`}>
         <StarIcon filled={on} size={16} />
-        <span>Favorite<span className="sr-only"> {label}</span></span>
+        <span>{t("fav.button", "Favorite")}<span className="sr-only"> {label}</span></span>
       </button>
       {error && <span role="status" className="mt-1 text-xs text-danger">{error}</span>}
     </span>

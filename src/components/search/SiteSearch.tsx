@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { analyticsQuery, groupHits, searchDocs } from "@/lib/search/fuzzy";
 import type { SearchDoc, SearchIndex } from "@/lib/search/types";
 import { track } from "../client-ui";
+import { useT } from "@/i18n/client";
 
 /* ---------- index loading (once per page load, HTTP-cached) ---------- */
 
@@ -81,6 +82,7 @@ export function SiteSearch({ renderIcon }: { renderIcon?: (doc: SearchDoc) => Re
   const router = useRouter();
   const path = usePathname();
   const uid = useId().replace(/:/g, "");
+  const t = useT();
   const listId = `ss-list-${uid}`;
   const optId = (i: number) => `ss-opt-${uid}-${i}`;
 
@@ -123,11 +125,11 @@ export function SiteSearch({ renderIcon }: { renderIcon?: (doc: SearchDoc) => Re
     if (q.trim()) return groupHits(hits, labels, 5).map((g) => ({ id: g.type, label: g.label, opts: g.hits.map((h) => ({ key: h.doc.id, kind: "doc" as const, doc: h.doc })) }));
     const byId = new Map(idx.docs.map((d) => [d.id, d]));
     const out: Section[] = [];
-    if (recent.length) out.push({ id: "recent", label: "Recent searches", opts: recent.map((r) => ({ key: `recent:${r}`, kind: "recent" as const, q: r })) });
+    if (recent.length) out.push({ id: "recent", label: t("search.recent", "Recent searches"), opts: recent.map((r) => ({ key: `recent:${r}`, kind: "recent" as const, q: r })) });
     const sug = idx.suggested.map((id) => byId.get(id)).filter((d): d is SearchDoc => !!d);
-    if (sug.length) out.push({ id: "suggested", label: "Suggested", opts: sug.map((d) => ({ key: d.id, kind: "doc" as const, doc: d })) });
+    if (sug.length) out.push({ id: "suggested", label: t("search.suggested", "Suggested"), opts: sug.map((d) => ({ key: d.id, kind: "doc" as const, doc: d })) });
     return out;
-  }, [idx, q, hits, labels, recent]);
+  }, [idx, q, hits, labels, recent, t]);
   const flat = useMemo(() => sections.flatMap((s) => s.opts), [sections]);
 
   useEffect(() => { setActive(q.trim() ? 0 : -1); }, [q]);
@@ -189,29 +191,29 @@ export function SiteSearch({ renderIcon }: { renderIcon?: (doc: SearchDoc) => Re
     <>
       <button type="button" onClick={() => setOpen(true)} onMouseEnter={prefetch} onFocus={prefetch} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" className="btn btn-ghost btn-sm !min-h-11 !px-3" data-testid="site-search-button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <span className="sr-only sm:not-sr-only">Search</span>
+        <span className="sr-only sm:not-sr-only">{t("search.button", "Search")}</span>
         <kbd aria-hidden="true" className="mono hidden rounded border border-line-2 px-1.5 text-[.7rem] text-dim xl:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
       {open && createPortal(
         <div className="fixed inset-0 z-[60] flex items-start justify-center bg-[rgba(5,9,16,.74)] p-3 pt-[7vh] backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
           <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby={`ss-title-${uid}`} onKeyDown={onDialogKey} className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line-2 bg-ink-2 shadow-2xl">
-            <h2 id={`ss-title-${uid}`} className="sr-only">Search CS2Police</h2>
+            <h2 id={`ss-title-${uid}`} className="sr-only">{t("search.title", "Search CS2Police")}</h2>
             <form role="search" action="/search" method="get" onSubmit={(e) => e.preventDefault()} className="flex items-center gap-2 border-b border-line p-3">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="ml-1 shrink-0 text-dim"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <label htmlFor={`ss-in-${uid}`} className="sr-only">Search tools, maps, guides and commands</label>
+              <label htmlFor={`ss-in-${uid}`} className="sr-only">{t("search.label", "Search tools, maps, guides and commands")}</label>
               <input
                 ref={input} id={`ss-in-${uid}`} name="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onInputKey}
                 role="combobox" aria-expanded={flat.length > 0} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={active >= 0 && flat[active] ? optId(active) : undefined}
-                placeholder="Search tools, maps, callouts, guides, commands…" autoComplete="off" spellCheck={false} maxLength={100}
+                placeholder={t("search.placeholder", "Search tools, maps, callouts, guides, commands…")} autoComplete="off" spellCheck={false} maxLength={100}
                 className="min-h-11 w-full flex-1 bg-transparent text-base text-silver outline-none placeholder:text-dim"
               />
-              <button type="button" onClick={close} className="btn btn-ghost btn-sm shrink-0">Close<span className="sr-only"> search</span></button>
+              <button type="button" onClick={close} className="btn btn-ghost btn-sm shrink-0">{t("search.close", "Close")}<span className="sr-only">{t("search.closeSr", " search")}</span></button>
             </form>
 
             <div className="min-h-0 flex-1 overflow-y-auto p-2">
               {failed && <p className="p-4 text-sm text-mute">Search could not load right now. <Link className="text-blue-2 underline" href={`/search?q=${encodeURIComponent(q)}`}>Open the search page</Link> instead.</p>}
-              {!idx && !failed && <p className="p-4 text-sm text-mute" role="status">Loading search…</p>}
-              <div id={listId} role="listbox" aria-label="Search results">
+              {!idx && !failed && <p className="p-4 text-sm text-mute" role="status">{t("search.loading", "Loading search…")}</p>}
+              <div id={listId} role="listbox" aria-label={t("search.results", "Search results")}>
                 {sections.map((s) => (
                   <div key={s.id} role="group" aria-labelledby={`ss-g-${uid}-${s.id}`} className="mb-2">
                     <div id={`ss-g-${uid}-${s.id}`} className="eyebrow px-3 pb-1 pt-2 !text-[.65rem] !text-dim">{s.label}</div>
@@ -240,9 +242,9 @@ export function SiteSearch({ renderIcon }: { renderIcon?: (doc: SearchDoc) => Re
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2 text-xs text-dim">
               <span aria-hidden="true"><kbd className="mono">↑</kbd> <kbd className="mono">↓</kbd> move · <kbd className="mono">Enter</kbd> open · <kbd className="mono">Esc</kbd> close</span>
               <span className="flex flex-wrap items-center gap-3">
-                {!q.trim() && recent.length > 0 && <button type="button" onClick={clearRecent} className="font-semibold text-blue-2 hover:underline">Clear recent searches</button>}
-                {q.trim() && <Link href={`/search?q=${encodeURIComponent(q.trim())}`} onClick={() => setOpen(false)} className="font-semibold text-blue-2 hover:underline">All results</Link>}
-                <Link href="/favorites" rel="nofollow" onClick={() => setOpen(false)} className="font-semibold text-blue-2 hover:underline">Your favorites</Link>
+                {!q.trim() && recent.length > 0 && <button type="button" onClick={clearRecent} className="font-semibold text-blue-2 hover:underline">{t("search.clearRecent", "Clear recent searches")}</button>}
+                {q.trim() && <Link href={`/search?q=${encodeURIComponent(q.trim())}`} onClick={() => setOpen(false)} className="font-semibold text-blue-2 hover:underline">{t("search.all", "All results")}</Link>}
+                <Link href="/favorites" rel="nofollow" onClick={() => setOpen(false)} className="font-semibold text-blue-2 hover:underline">{t("search.favorites", "Your favorites")}</Link>
               </span>
             </div>
           </div>

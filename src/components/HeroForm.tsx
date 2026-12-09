@@ -1,6 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useLocale, useT } from "@/i18n/client";
+import { localizedPath } from "@/i18n/pages";
 
 /** The one above-the-fold action: paste a profile, start a report (or just check the player). */
 export function HeroForm() {
@@ -8,10 +10,12 @@ export function HeroForm() {
   const [v, setV] = useState("");
   const [preview, setPreview] = useState<{ name: string; avatar: string | null; steamId: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const t = useT();
+  const locale = useLocale();
 
   const go = (path: string) => {
     if (!v.trim()) return;
-    router.push(`${path}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`);
+    router.push(`${localizedPath(locale, path)}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`);
   };
 
   async function prepareReport() {
@@ -24,7 +28,7 @@ export function HeroForm() {
         const j = await r.json();
         if (j.summary) {
           setPreview({
-            name: j.summary.personaName || "Unknown",
+            name: j.summary.personaName || t("hero.unknown", "Unknown"),
             avatar: j.summary.avatar || null,
             steamId: j.steamId || v.trim(),
           });
@@ -46,7 +50,7 @@ export function HeroForm() {
       }}
     >
       <div className="cut bg-ink-2 p-4 md:p-5">
-        <label htmlFor="hero-in" className="eyebrow block">Steam profile URL or SteamID</label>
+        <label htmlFor="hero-in" className="eyebrow block">{t("hero.label", "Steam profile URL or SteamID")}</label>
         <div className="mt-2 flex flex-col gap-2 md:flex-row">
           <input
             id="hero-in"
@@ -61,10 +65,10 @@ export function HeroForm() {
             required
           />
           <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base" disabled={loading}>
-            {loading ? "Looking up…" : "Prepare report"}
+            {loading ? t("hero.loading", "Looking up…") : t("hero.prepare", "Prepare report")}
           </button>
           <button type="button" className="btn btn-ghost !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
-            Check player
+            {t("hero.check", "Check player")}
           </button>
         </div>
 
@@ -82,7 +86,7 @@ export function HeroForm() {
           </div>
         )}
 
-        <p className="mt-2.5 text-sm text-dim">Free. No account needed. You submit the report yourself in Steam — we never do it for you.</p>
+        <p className="mt-2.5 text-sm text-dim">{t("hero.note", "Free. No account needed. You submit the report yourself in Steam — we never do it for you.")}</p>
       </div>
     </form>
   );

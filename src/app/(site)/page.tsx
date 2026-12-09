@@ -13,16 +13,20 @@ import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
 import { BanCounter } from "@/components/BanCounter";
 import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
+import { withAlternates } from "@/lib/i18n-seo";
 
 export const revalidate = 300;
 
-export const metadata = pageMeta({
+const META = pageMeta({
   title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
   absoluteTitle: true,
   ogTitle: "Report CS2 cheaters the right way",
   description: "Free CS2 reporting tools: check Steam profiles and VAC bans, prepare a cheater report, and learn how to submit it through Steam or in-game.",
   path: "/",
 });
+
+// Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
+export const generateMetadata = () => withAlternates(META, "/");
 
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
 

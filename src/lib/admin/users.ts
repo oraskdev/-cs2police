@@ -497,6 +497,7 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     await tx.pushSubscription.deleteMany({ where: { userId: id } });
     await tx.notificationDispatch.deleteMany({ where: { userId: id } });
     await tx.esportsFollow.deleteMany({ where: { userId: id } });
+    await tx.translationReview.updateMany({ where: { reviewerId: id }, data: { reviewerId: null, reviewerName: null } }); // reviewer attribution on translation approvals
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId: id }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId: id }, data: { email: null } });

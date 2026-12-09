@@ -1,0 +1,244 @@
+{
+  "/": {
+    "title": "CS2Police — Kostenloses CS2-Melde-Tool & Steam-Profil-Checker",
+    "ogTitle": "CS2-Cheater richtig melden",
+    "description": "Kostenlose CS2-Melde-Tools: Prüfe Steam-Profile und VAC-Sperren, bereite eine Cheat-Meldung vor und erfahre, wie du sie über Steam oder im Spiel absendest.",
+    "eyebrow": "Fair spielen. Cheater bekämpfen.",
+    "h1a": "Melde einen",
+    "h1b": "CS2-Cheater.",
+    "lead": "Füge ein Steam-Profil oder eine SteamID ein. Prüfe VAC- und Spielsperren und sende dann die Meldung ab.",
+    "popularSearches": "Beliebte Suchen",
+    "links": {
+      "reportTool": "CS2-Melde-Tool",
+      "reportBots": "CS2-Report-Bots erklärt",
+      "vac": "CS2-VAC-Sperren-Checker",
+      "profile": "Steam-Profil-Checker",
+      "guide": "So meldest du einen Cheater in CS2"
+    },
+    "bullets": [
+      "Mass Report speichert den Fall",
+      "90 Tage Sperren-Verfolgung",
+      "Wir fragen nie nach deinem Steam-Passwort",
+      "Melde keine Freunde zum Spaß"
+    ],
+    "figures": {
+      "label": "Live-Zahlen",
+      "players": "CS2-Spieler gerade online",
+      "playersSource": "Steam Web API, alle 5 Minuten aktualisiert",
+      "playersMissing": "Steam hat keine Zahl geliefert",
+      "unavailable": "Nicht verfügbar",
+      "tools": "Funktionierende kostenlose Tools",
+      "toolsSub": "Alle getestet und mit Quellen",
+      "commands": "Dokumentierte Konsolenbefehle",
+      "commandsSub": "Für CS2 geprüft",
+      "maps": "Maps mit Callouts",
+      "mapsSub": "Eigene Karten"
+    },
+    "popular": {
+      "eyebrow": "Beliebte Tools",
+      "title": "Was Spieler jeden Tag nutzen",
+      "lead": "Jedes Tool ist kostenlos, braucht kein Konto und nennt seine Formel oder Datenquelle.",
+      "all": "Alle {n} Tools"
+    },
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "title": "Vom Verdacht zur sauberen Meldung in drei Schritten",
+      "step": "Schritt {n}",
+      "steps": [
+        {
+          "t": "Konto bestätigen",
+          "d": "Füge einen Profillink oder eine SteamID ein. Wir bestätigen das Konto über die offizielle Steam Web API und zeigen das öffentliche Sperrprotokoll."
+        },
+        {
+          "t": "Meldung absenden",
+          "d": "Jetzt melden sendet eine einzelne Meldung. Mass Report ist die stärkere Option: zwanzig Meldungen in Fünferblöcken für denselben Spieler für 2,99 $."
+        },
+        {
+          "t": "Wir verfolgen die Sperre",
+          "d": "Ein bezahlter Mass Report speichert den Fall in deinem Konto. Wir beobachten das öffentliche Sperrprotokoll 90 Tage lang und benachrichtigen dich, wenn eine Sperre erscheint."
+        }
+      ],
+      "note": "Mass Report ist die Option, wenn der Fall gespeichert und die Sperre 90 Tage lang verfolgt werden soll.",
+      "noteLink": "Meldeseite öffnen"
+    },
+    "mass": {
+      "eyebrow": "Mass Report",
+      "title": "Die beste Option, wenn ein Cheater bestraft werden soll",
+      "lead": "Eine einzelne Meldung ist eine einzelne Notiz. Ein Mass Report wiederholt sie, speichert den Fall und beobachtet das Konto, bis eine Sperre erscheint oder 90 Tage vergangen sind.",
+      "cards": [
+        {
+          "t": "Zwanzig Meldungen statt einer",
+          "d": "Mass Report meldet denselben Spieler zwanzigmal in Fünferblöcken, damit der Fall kein Einzelfall bleibt."
+        },
+        {
+          "t": "Der Fall bleibt in deinem Konto",
+          "d": "Wenn du einen Mass Report startest, werden Spieler, SteamID und Grund gespeichert. Du kannst später darauf zurückkommen."
+        },
+        {
+          "t": "90 Tage Sperren-Verfolgung",
+          "d": "Nach der Zahlung prüfen wir das öffentliche Steam-Sperrprotokoll 90 Tage lang erneut und benachrichtigen dich, wenn eine VAC-, Spiel- oder Community-Sperre erscheint."
+        }
+      ],
+      "cta": "Spieler per Mass Report melden"
+    },
+    "guides": {
+      "eyebrow": "Ratgeber",
+      "title": "Beheben, einrichten, verstehen",
+      "all": "Alle Ratgeber",
+      "englishNote": "Die Ratgeber sind auf Englisch."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Klare Antworten",
+      "lead": "Eine einzelne Meldung hält fest, was du gesehen hast. Ein Mass Report ist der Weg, mehr Druck auf einen Cheater auszuüben und zu erfahren, wenn eine Sperre kommt."
+    },
+    "faq": [
+      {
+        "q": "Ist CS2Police ein Report-Bot?",
+        "a": "Jetzt melden sendet eine einzelne Meldung. Mass Report (2,99 $) ist die stärkere Option: zwanzig Meldungen für denselben Spieler, ein gespeicherter Fall in deinem Konto und 90 Tage Verfolgung. Erscheint in dieser Zeit eine öffentliche Steam-Sperre, benachrichtigen wir dich. Melde niemanden, von dem du nicht glaubst, dass er gegen die Regeln verstoßen hat, und melde Freunde nicht zum Spaß per Mass Report."
+      },
+      {
+        "q": "Warum ist ein Mass Report der beste Weg, einen Cheater zu bestrafen?",
+        "a": "Eine einzelne Meldung ist eine einzelne Notiz. Ein Mass Report wiederholt denselben Fall zwanzigmal in Fünferblöcken, sodass die Meldung schwerer zu übersehen ist. Er speichert außerdem den Fall und beobachtet das Konto 90 Tage lang. Erscheint im öffentlichen Steam-Protokoll eine Sperre, wirst du benachrichtigt. Nur Valve verhängt Sperren."
+      },
+      {
+        "q": "Werde ich benachrichtigt, wenn er gesperrt wird?",
+        "a": "Ja, bei einem bezahlten Mass Report. Wir prüfen das öffentliche Sperrprotokoll 90 Tage lang erneut und benachrichtigen dich, wenn eine VAC-Sperre, Spielsperre oder Community-Sperre erscheint. Eine einzelne kostenlose Meldung enthält diese Verfolgung nicht."
+      },
+      {
+        "q": "Hat CS2Police etwas mit Valve, Steam oder der Polizei zu tun?",
+        "a": "Nein. Es ist ein unabhängiger Community-Dienst. Der Name ist eine Anspielung auf faires Spiel, kein Anspruch auf Befugnisse."
+      },
+      {
+        "q": "Muss ich mich anmelden?",
+        "a": "Nein. Profilprüfungen, Meldungsvorbereitung und alle Rechner funktionieren ohne Konto. Die Anmeldung mit Steam ist nur nötig, um private Fälle zu speichern, eine Beobachtungsliste für Sperränderungen zu nutzen oder den optionalen Advanced Report zu kaufen."
+      },
+      {
+        "q": "Was erhaltet ihr, wenn ich mich mit Steam anmelde?",
+        "a": "Nur deine öffentliche SteamID, bestätigt durch die offizielle Steam-Anmeldung. Wir sehen oder verlangen nie dein Passwort, deine Steam-Guard-Codes oder deine Sitzungs-Cookies."
+      },
+      {
+        "q": "Woher stammen die Daten?",
+        "a": "Profil- und Sperrinformationen stammen aus der offiziellen Steam Web API und werden mit dem Abrufzeitpunkt angezeigt. Antwortet Steam nicht, sagen wir, dass die Daten nicht verfügbar sind, statt zu raten."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Kostenloses CS2-Melde-Tool — Counter-Strike 2 melden",
+    "description": "Kostenloses Tool zur Vorbereitung von CS2-Meldungen: Prüfe ein Steam-Profil oder eine SteamID, wähle eine Kategorie und erfahre, wie du Verdacht auf Cheating oder Griefing in Steam meldest.",
+    "crumb": "Melden",
+    "eyebrow": "Kostenloses Tool zur Vorbereitung von CS2-Meldungen",
+    "h1": "Einen CS2-Spieler melden",
+    "lead": "Wähle den Spieler, gib an, was du gesehen hast, und sende die Meldung ab. Mass Report ist die stärkere Option, wenn der Fall gespeichert und die Sperre 90 Tage lang verfolgt werden soll.",
+    "step1": "1. Spieler finden",
+    "step1Lead": "Füge den Steam-Profillink oder die SteamID ein und prüfe, ob Avatar und Name zu dem Spieler passen, den du gesehen hast.",
+    "step2": "2. Wähle, was du gesehen hast",
+    "categories": [
+      {
+        "t": "Aimbot",
+        "d": "Zielaufschaltungen, ruckartige Drehungen oder Flicks, die softwaregestützt wirken."
+      },
+      {
+        "t": "Wallhack",
+        "d": "Spieler ohne Information durch feste Hindernisse verfolgen oder vorzielen."
+      },
+      {
+        "t": "Andere Hacks",
+        "d": "Geschwindigkeits-, Bewegungs- oder andere Cheat-Software neben Aim oder Wallhack."
+      },
+      {
+        "t": "Griefing",
+        "d": "Das eigene Team absichtlich sabotieren: Teamschaden, Wege blockieren oder das Match verschenken."
+      },
+      {
+        "t": "Beleidigende Kommunikation",
+        "d": "Beleidigender Voice- oder Textchat, Name oder Avatar."
+      }
+    ],
+    "step3": "3. Sende die Meldung selbst ab",
+    "inGameTitle": "Während des Matches (am nützlichsten)",
+    "inGame": [
+      "Halte die Scoreboard-Taste gedrückt (standardmäßig Tab).",
+      "Klicke mit der rechten Maustaste, um einen Cursor im Scoreboard zu erhalten.",
+      "Klicke auf den Namen des Spielers und wähle Melden.",
+      "Wähle die passende Kategorie und sende ab."
+    ],
+    "profileTitle": "Über das Steam-Profil (mit schriftlichen Details)",
+    "profile": [
+      "Öffne das Steam-Community-Profil des Spielers.",
+      "Klicke oben rechts im Profil auf die Schaltfläche ….",
+      "Wähle Spieler melden.",
+      "Wähle Betrügt in einem Spiel und dann Dieses Konto zur Überprüfung einreichen.",
+      "Gib den Namen des Spiels ein, beschreibe, was passiert ist (Map, Datum, Runden), und sende ab."
+    ],
+    "honesty": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve.",
+    "massTitle": "Mass Report und Fallverfolgung",
+    "massBody": "Der bezahlte Mass Report, gespeicherte Fälle und die 90-tägige Sperren-Verfolgung werden derzeit auf der englischen Meldeseite angeboten.",
+    "massCta": "Englische Meldeseite öffnen",
+    "faqTitle": "CS2 melden: häufige Fragen",
+    "faqIntro": "Eine genaue Meldung für Spieler von Counter-Strike 2 und dem früheren CS:GO beginnt mit dem richtigen Steam-Konto und einer sachlichen Schilderung des Geschehens. Folge {guide} für die offiziellen Schritte oder lies {bots}.",
+    "faqGuideLink": "dem Ratgeber zum Melden von CS2-Cheatern",
+    "faqBotsLink": "wie sich CS2-Report-Bots von Mass Reports unterscheiden",
+    "faq": [
+      {
+        "q": "Ist das CS2-Melde-Tool kostenlos?",
+        "a": "Die öffentlichen Profilprüfungen und die Oberfläche zur Meldungsvorbereitung sind kostenlos. Du kannst die Meldung selbst kostenlos über die offizielle Melde-Oberfläche von Steam oder im Spiel absenden. Optionale kostenpflichtige Dienste sind getrennt, und eine lokal erzeugte Referenz bestätigt keine Übermittlung an Steam."
+      },
+      {
+        "q": "Wie melde ich einen CS2-Spieler?",
+        "a": "Prüfe das Steam-Profil mit dem CS2-Melde-Tool und wähle die Kategorie, die zu dem passt, was du selbst beobachtet hast. Sende eine genaue Meldung über das Scoreboard im Spiel oder das offizielle Steam-Profil ab."
+      },
+      {
+        "q": "Kann ich jemanden nur mit seiner SteamID melden?",
+        "a": "Der Profil-Checker akzeptiert eine SteamID64, einen steamcommunity.com/profiles-Link oder eine benutzerdefinierte Steam-Profil-URL. Prüfe das zurückgegebene öffentliche Profil, um sicherzugehen, dass du das richtige Konto gefunden hast."
+      },
+      {
+        "q": "Kann eine CS2-Meldeseite eine Sperre garantieren?",
+        "a": "Nein. Nur Valve oder der zuständige Spiel- oder Serverbetreiber kann eine Sperre verhängen. Eine Referenz auf einer Drittanbieterseite beweist nicht, dass Steam die Meldung erhalten oder geprüft hat."
+      },
+      {
+        "q": "Welche CS2-Cheat-Meldekategorie soll ich verwenden?",
+        "a": "Wähle die Kategorie, die am besten beschreibt, was du gesehen hast: Aimbot, Wallhack, andere Hacks, Griefing oder beleidigende Kommunikation. Melde Spieler nicht nur wegen Kontoalter, Profil-Privatsphäre oder früherer Sperren."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen einem CS2-Melde-Tool und einem Report-Bot?",
+        "a": "Ein Vorbereitungstool hilft dir, das richtige öffentliche Profil zu finden und eine sachliche Meldung zu ordnen. Automatische Report-Bots senden wiederholte oder koordinierte Meldungen. Die Zahl der Meldungen ist kein Beweis für Cheating und kein garantierter Weg zu einer Sperre."
+      }
+    ]
+  },
+  "/tools": {
+    "title": "Kostenlose CS2-Online-Tools: Rechner, Checker und Config-Generatoren",
+    "description": "Alle kostenlosen CS2Police-Tools: Steam- und VAC-Checker, Sensitivity-Umrechner, Fadenkreuz- und Config-Generatoren, Wirtschaftsrechner und Trainingstools.",
+    "eyebrow": "Tool-Verzeichnis",
+    "h1": "Kostenlose CS2-Tools",
+    "intro": "{n} funktionierende Tools für Counter-Strike-2-Spieler, in acht Bereiche gegliedert. Kein Konto, keine als Schaltflächen getarnte Werbung. Jedes Tool nennt seine Formel oder Datenquelle und das Datum der letzten Prüfung."
+  },
+  "/steam-profile-checker": {
+    "name": "Steam-Profil-Checker",
+    "title": "Steam-Profil-Checker: Sperren, Stunden, Level und Trust Score",
+    "description": "Prüfe ein Steam-Profil: VAC- und Spielsperren, Kontoalter, Level, CS2-Stunden und Gesamtstatistiken sowie unseren transparenten Trust Score. Nicht Valves Trust Factor.",
+    "h1": "Steam-Profil-Checker",
+    "blurb": "Sperren, Kontoalter, Level, CS2-Stunden und unser Trust Score für jedes Steam-Konto.",
+    "summary": "Gib einen Steam-Profillink, eine benutzerdefinierte URL oder eine SteamID ein, um zu sehen, was Steam öffentlich über das Konto meldet: Name, Avatar, SteamID64, Erstellungsdatum, Steam-Level, CS2-Stunden, Spiele, Anzahl der Freunde und – wenn der Besitzer sie teilt – die CS2-Gesamtstatistiken sowie das Protokoll der VAC-, Spiel-, Community- und Handelssperren. Hat der Spieler ein öffentliches Leetify-Profil, werden auch Leetify-Matchdaten angezeigt. Ganz oben steht der CS2Police Trust Score: unsere eigene Schätzung von 0 bis 100 mit jedem einzelnen Faktor. Er ist nicht Valves Trust Factor und kein Beweis für Cheating oder faires Spiel. Jedes Ergebnis zeigt, wann die Daten abgerufen wurden.",
+    "howTo": [
+      "Füge einen steamcommunity.com-Profillink, einen benutzerdefinierten URL-Namen oder eine 17-stellige SteamID64 ein.",
+      "Wähle Profil prüfen.",
+      "Lies die Sperrübersicht und die Hinweise neben jeder Zahl – vor allem den Unterschied zwischen VAC-Sperren und Spielsperren.",
+      "Öffne „What moved the score“, um jeden Faktor des CS2Police Trust Score zu sehen, und „How this score is calculated“ für die vollständige Formel.",
+      "Nutze Meldung vorbereiten, wenn du eine Meldung zu diesem Spieler vorbereiten willst."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "VAC-Sperren-Checker",
+    "title": "VAC-Sperren-Checker: Steam-Konto auf VAC-Sperren prüfen",
+    "description": "Kostenloser VAC-Sperren-Checker. Gib ein Steam-Profil oder eine SteamID ein, um die Zahl der erfassten VAC-Sperren und die Tage seit der letzten direkt aus der Steam Web API zu sehen.",
+    "h1": "VAC-Sperren-Checker",
+    "blurb": "Sieh die erfassten VAC-Sperren jedes Steam-Kontos mit Abrufzeitpunkt.",
+    "summary": "Füge einen Steam-Profillink oder eine SteamID ein, um zu sehen, ob Steam für dieses Konto VAC-Sperren meldet, wie viele es sind und wie viele Tage seit der letzten vergangen sind. VAC-Sperren gelten für das ganze Konto, und Steam gibt nicht an, aus welchem Spiel sie stammen.",
+    "howTo": [
+      "Füge eine Steam-Profil-URL, eine benutzerdefinierte URL oder eine SteamID64 ein.",
+      "Wähle VAC-Status prüfen.",
+      "Lies das hervorgehobene Feld „Erfasste VAC-Sperren“ und dann die anderen Sperrfelder für den Kontext."
+    ]
+  }
+}
