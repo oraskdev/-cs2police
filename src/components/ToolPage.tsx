@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { ToolMeta } from "@/tools/types";
 import { CATEGORY_LABEL } from "@/tools/types";
 import { relatedTools } from "@/tools/registry";
+import Link from "next/link";
+import { freeToolDescription } from "@/tools/free-seo";
 import { breadcrumbLd, faqLd, softwareLd } from "@/lib/seo";
 import { Crumbs, Notice, Unavailable } from "./ui";
 import { JsonLd } from "./JsonLd";
@@ -16,7 +18,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Tools", href: "/tools" }, { name: tool.name }]} />
       <header className="mt-5 max-w-3xl">
-        <p className="eyebrow">{CATEGORY_LABEL[tool.category]}</p>
+        <p className="eyebrow">{CATEGORY_LABEL[tool.category]}{live ? " · Free online tool" : ""}</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">{tool.h1}</h1>
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{tool.summary}</p>
       </header>
@@ -90,7 +92,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
             </dl>
             <div className="mt-4 border-t border-line pt-4"><Share title={tool.title} path={`/${tool.slug}`} /></div>
           </div>
-          <Notice>CS2Police is independent and not affiliated with Valve or Steam. Free tools need no account.</Notice>
+          <Notice>CS2Police is independent and not affiliated with Valve or Steam. {live && <>Explore more <Link href="/tools" className="text-blue-2 underline">free CS2 tools</Link>, or use the <Link href="/report-now" className="text-blue-2 underline">free report preparation tool</Link> to identify a public Steam profile and choose a report category.</>}</Notice>
         </aside>
       </div>
 
@@ -102,7 +104,7 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
       )}
 
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }, { name: tool.name, path: `/${tool.slug}` }])} />
-      {live && <JsonLd data={softwareLd({ name: tool.name, description: tool.description, path: `/${tool.slug}`, updated: tool.updated })} />}
+      {live && <JsonLd data={softwareLd({ name: tool.name, description: freeToolDescription(tool), path: `/${tool.slug}`, updated: tool.updated })} />}
       {live && tool.faq.length > 0 && <JsonLd data={faqLd(tool.faq)} />}
     </div>
   );

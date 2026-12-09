@@ -7,9 +7,10 @@ import { getSetting } from "@/lib/settings";
 import { ReportSimulation } from "./ReportSimulation";
 
 const PATH = "/report-now";
-const TITLE = "CS2 Report Tool — Report a Counter-Strike 2 Player";
-const DESC = "CS2 cheater reporting tool: check a Steam profile or SteamID, choose a report category, and learn how to report suspected cheating, griefing or abusive chat.";
+const TITLE = "Free CS2 Report Tool — Counter-Strike 2 Reporting";
+const DESC = "Free CS2 report preparation tool: check a Steam profile or SteamID, choose a category, and learn how to report suspected cheating or griefing in Steam.";
 const FAQ = [
+  { q: "Is the CS2 report tool free?", a: "Public profile checks and the report preparation interface are free. You can submit a report yourself for free through the official Steam or in-game reporting interface. Optional paid services are separate, and a locally generated reference does not verify Steam submission." },
   { q: "How do I report a CS2 player?", a: "Use the CS2 report tool to check the Steam profile and choose the category that matches what you personally observed. Submit an accurate report from the in-game scoreboard or the official Steam profile." },
   { q: "Can I report someone with only a SteamID?", a: "The profile checker accepts a SteamID64, a steamcommunity.com/profiles link or a custom Steam profile URL. Check the returned public profile to make sure you have the right account." },
   { q: "Can a CS2 reporting website guarantee a ban?", a: "No. Only Valve or the relevant game or server operator can issue a ban. A reference shown on a third-party site is not proof that Steam received or reviewed a report." },
@@ -30,7 +31,7 @@ export default async function Page() {
     <div className="container-x pb-10 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "Report Agent" }]} />
       <header className="mt-5">
-        <p className="eyebrow">CS2 Report Agent</p>
+        <p className="eyebrow">Free CS2 report preparation tool</p>
         <h1 className="mt-2 text-4xl font-bold leading-tight md:text-6xl">Report a CS2 player</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#cdd8ea]">
           Pick the player, choose what you saw, and file the report. Mass Report is the stronger option when you want the case saved and a 90-day ban follow-up.

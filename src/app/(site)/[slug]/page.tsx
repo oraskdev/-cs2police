@@ -4,6 +4,7 @@ import { ALL_TOOLS, getTool } from "@/tools/registry";
 import { TOOL_COMPONENTS } from "@/tools/components";
 import { ToolPage } from "@/components/ToolPage";
 import { pageMeta } from "@/lib/seo";
+import { freeToolTitle, freeToolDescription } from "@/tools/free-seo";
 import { getSetting } from "@/lib/settings";
 import { faceitEnabled } from "@/lib/faceit";
 
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const disabled = !!(await getSetting("tools.overrides").catch(() => ({} as Record<string, { disabled?: boolean }>)))[tool.slug]?.disabled;
   // The live report page is /report-now. Keep this tool working, but don't let it compete in search.
   if (tool.slug === "report-cs2-player") return pageMeta({ title: "Report a CS2 player", description: tool.description, path: "/report-now", noindex: true });
-  return pageMeta({ title: tool.title, description: tool.description, path: `/${tool.slug}`, noindex: (tool.status !== "live" && !tool.module) || disabled });
+  const available = (tool.status === "live" || !!tool.module) && !disabled;
+  return pageMeta({ title: available ? freeToolTitle(tool) : tool.title, description: available ? freeToolDescription(tool) : tool.description, path: `/${tool.slug}`, noindex: !available });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

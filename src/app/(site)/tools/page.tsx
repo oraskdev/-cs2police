@@ -10,7 +10,7 @@ import { getSetting } from "@/lib/settings";
 export const revalidate = 300;
 
 export const metadata = pageMeta({
-  title: "Free CS2 Tools: Calculators, Checkers & Config Builders",
+  title: "Free CS2 Tools Online: Calculators, Checkers & Config Builders",
   description: "Browse every free CS2Police tool: Steam and VAC checkers, sensitivity converters, crosshair and config generators, economy calculators and practice tools.",
   path: "/tools",
 });

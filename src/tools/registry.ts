@@ -1,4 +1,5 @@
 import type { ToolMeta, ToolCategory } from "./types";
+import { withFreeKeywords } from "./free-seo";
 import { steamTools } from "./groups/steam.meta";
 import { sensTools } from "./groups/sens.meta";
 import { configTools } from "./groups/config.meta";
@@ -8,7 +9,7 @@ import { dataTools } from "./groups/data.meta";
 import { faceitTools } from "./groups/faceit.meta";
 
 /** Single source of truth for every tool page. Group files own their own metadata. */
-export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools];
+export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools].map(withFreeKeywords);
 
 const bySlug = new Map(ALL_TOOLS.map((t) => [t.slug, t]));
 if (bySlug.size !== ALL_TOOLS.length) {

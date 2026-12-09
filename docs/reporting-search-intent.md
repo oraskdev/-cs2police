@@ -14,3 +14,6 @@ Monitor impressions and clicks by query and canonical URL in Search Console and 
 
 ## Keyboard-error query coverage
 Added 289 unique English QWERTY typo variants in [reporting-keyboard-typos.csv](reporting-keyboard-typos.csv), with normalized query and existing canonical destination. [Regex groups](reporting-keyboard-typos-regex.txt) can be pasted individually into Search Console Performance > Query > Custom (regex). These are editorial candidates, not verified searches or volumes. Do not publish typo lists, hidden keywords or duplicate doorway pages; search engines can match corrected spelling to relevant canonical content. No Search Console connection or ranking improvement is implied.
+
+## Free-tool search intent
+All available free tools now receive relevant free/online search variants in the registry and directory search, truthful free titles and descriptions, and a visible free-tool label. Each tool links to the free tools directory and free report preparation page. Reporting terms apply to preparation and official self-submission, not guaranteed or automated reports. Paid features are not advertised as free. No keyword meta spam, duplicate pages or claimed search volume.

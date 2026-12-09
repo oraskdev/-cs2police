@@ -17,10 +17,10 @@ import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
 export const revalidate = 300;
 
 export const metadata = pageMeta({
-  title: `${SITE_NAME} — CS2 Report Tool & Steam Profile Checker`,
+  title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
   absoluteTitle: true,
   ogTitle: "Report CS2 cheaters the right way",
-  description: "CS2 reporting tools for Counter-Strike 2: check Steam profiles and VAC bans, prepare a cheater report, and learn how to submit it through Steam or in-game.",
+  description: "Free CS2 reporting tools: check Steam profiles and VAC bans, prepare a cheater report, and learn how to submit it through Steam or in-game.",
   path: "/",
 });
 
