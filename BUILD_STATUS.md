@@ -98,6 +98,32 @@ charges on the Render and Spaceship billing pages; they were not readable from t
 - Lighthouse was run with the analytics tags blocked; real-visitor performance will be somewhat lower.
 - The site is new: there are no rankings, backlinks or traffic figures to report, and none are claimed.
 
+## Release notes, 2026-12-09 (universal search, favorites)
+
+- **Universal search.** Search button in the header (desktop and mobile), `Ctrl+K` / `Cmd+K` or `/` from any page.
+  One small cached JSON index at `/search-index.json` (tools, core pages, maps, callouts, guides, console commands,
+  published news; regenerated at most every 10 minutes) built from pluggable sources in `src/lib/search/sources.ts`
+  (`SEARCH_SOURCES` / `registerSearchSource`; pro settings, lineups and esports add a source once they have verified
+  entries). Matching runs in the browser with a small typo-tolerant scorer (`src/lib/search/fuzzy.ts`: exact, prefix,
+  substring, Damerau-Levenshtein ≤ 1, ≤ 2 for long words). Accessible dialog (combobox + listbox,
+  `aria-activedescendant`, focus trap, focus restored on close). Recent searches are kept in `localStorage` only and
+  can be cleared. `/search?q=` is the no-JavaScript fallback and is `noindex`.
+- **Search analytics.** Event `site_search` with `q` (lowercase, ≤ 60 chars), `results` and `noResults` only — no
+  personal data. Shown with the older tools-directory `search` event in `/admin/analytics` ("Top internal searches",
+  "No-result searches") and in the SEO screen's no-result list.
+- **Favorites.** Star button on every live tool page, on tool cards, on map pages and on tools-directory category
+  headings. Anonymous favorites live in `localStorage`; signed-in favorites are stored in `UserFavorite`
+  (migration `20261209120000_user_favorites`, additive) through `GET/POST/PUT/DELETE /api/me/favorites` (session
+  required, same-origin check, 300 changes per hour). On the first signed-in page load, browser favorites are merged
+  into the account (idempotent: duplicates and unknown items are skipped) and the browser copy is removed.
+  Managed on `/favorites` (works without an account, `noindex`) and the dashboard's Favorites tab: reorder with
+  up/down buttons, remove, clear all. Favorites are included in the data export and deleted with the account.
+- **Recently used tools are browser-only by design.** Opening a tool page records it in `localStorage`
+  (`cs2p:recentTools`, last 20). There is no server-side history table: it would add personal browsing data to the
+  account for little benefit. Clear it on `/favorites`.
+- **Admin.** `/admin/analytics` shows "Favorites per tool" and "Favorite maps & categories": all-time counts of
+  signed-in accounts per item. Who favorited what is never shown.
+
 ## Release notes, 2026-12-06 (giveaway, inventory, widgets, API, email)
 
 | Item | State | Evidence / what is missing |

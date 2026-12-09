@@ -184,11 +184,12 @@ export async function exportUserData(userId: string) {
     db.event.findMany({ where: { userId }, orderBy: { ts: "desc" }, take: 5000, select: { ts: true, name: true, tool: true } }),
   ]);
   const casePublicId = new Map(cases.map((c) => [c.id, c.publicId]));
-  const [widgets, apiKeys, matches, coach] = await Promise.all([
+  const [widgets, apiKeys, matches, coach, favorites] = await Promise.all([
     db.widget.findMany({ where: { userId }, orderBy: { createdAt: "asc" }, include: { loads: { orderBy: { day: "asc" } } } }),
     db.apiKey.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
     db.matchRecord.findMany({ where: { userId }, orderBy: { playedAt: "asc" } }),
     db.coachMessage.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.userFavorite.findMany({ where: { userId }, orderBy: [{ kind: "asc" }, { position: "asc" }] }),
   ]);
 
   return {
@@ -221,6 +222,7 @@ export async function exportUserData(userId: string) {
         submittedMarkedAt: v.submittedMarkedAt, archivedAt: v.archivedAt, removedAt: iso(c.removedAt), removedReason: c.removedReason,
       };
     }),
+    favorites: favorites.map((f) => ({ kind: f.kind, ref: f.ref, position: f.position, createdAt: iso(f.createdAt) })),
     watchlist: watchlist.map((w) => ({ targetSteamId: w.targetSteamId, targetName: w.targetName, source: w.source, notify: w.notify, lastBans: w.lastBans, lastCheckedAt: iso(w.lastCheckedAt), expiresAt: iso(w.expiresAt), createdAt: iso(w.createdAt) })),
     orders: orders.map((o) => ({ publicId: o.publicId, product: o.product, case: o.caseId ? casePublicId.get(o.caseId) ?? null : null, priceUsd: (o.priceUsdCents / 100).toFixed(2), status: o.status, payCurrency: o.payCurrency, payAmount: num(o.payAmount), actuallyPaid: num(o.actuallyPaid), transactionId: o.txId, createdAt: iso(o.createdAt), confirmedAt: iso(o.confirmedAt) })),
     entitlements: entitlements.map((e) => ({ product: e.product, source: e.source, case: e.caseId ? casePublicId.get(e.caseId) ?? null : null, reason: e.reason, startsAt: iso(e.startsAt), expiresAt: iso(e.expiresAt), revokedAt: iso(e.revokedAt), revokeReason: e.revokeReason })),
@@ -287,6 +289,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId } });
     await tx.matchRecord.deleteMany({ where: { userId } });
     await tx.coachMessage.deleteMany({ where: { userId } });
+    await tx.userFavorite.deleteMany({ where: { userId } });
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });

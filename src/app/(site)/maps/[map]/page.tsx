@@ -6,6 +6,7 @@ import { articleLd, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolCard } from "@/components/ToolCard";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { getTool } from "@/tools/registry";
 import { MapExplorer } from "@/tools/practice/MapSchematic";
 
@@ -45,6 +46,7 @@ export default async function MapPage({ params }: { params: Promise<{ map: strin
       <header className="mt-5 max-w-3xl">
         <p className="eyebrow">Map callouts · {m.status === "active-duty" ? "Active Duty" : "Reserve map"}</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">{seo.h1}</h1>
+        <div className="mt-3"><FavoriteButton kind="map" refId={m.slug} label={m.name} /></div>
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">
           {m.name} ({m.file}) is a bomb defusal map with {m.sites.length} bombsites and {m.callouts.length} widely used callouts in this guide: {countText}. Select a zone on the schematic to see what it is called, or scroll to the table for every callout with a plain description.
         </p>

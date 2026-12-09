@@ -67,6 +67,7 @@ model User {
   entitlements  Entitlement[]
   notifications Notification[]
   savedConfigs  SavedConfig[]
+  favorites     UserFavorite[]
   tickets       Ticket[]
   notes         UserNote[]      @relation("noteSubject")
 
@@ -545,18 +546,18 @@ model GscCache {
 }
 
 model SavedConfig {
-  id        String   @id @default(cuid())
+  id        String          @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   tool      String
   name      String
   data      Json
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @default(now()) @updatedAt
   /// Current version number; earlier versions live in ConfigVersion.
-  version   Int      @default(1)
+  version   Int             @default(1)
   /// Set only when the owner chooses to share: an unguessable id for the read-only /c/{shareId} page.
-  shareId   String?  @unique
+  shareId   String?         @unique
   sharedAt  DateTime?
   versions  ConfigVersion[]
 
@@ -574,6 +575,23 @@ model ConfigVersion {
   createdAt DateTime    @default(now())
 
   @@unique([configId, version])
+}
+
+/// A signed-in user's starred tool, map or tool category. Recently used tools are kept in the browser only (localStorage).
+/// Admin views only ever aggregate these by ref; who favorited what is never shown.
+model UserFavorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// "tool" | "map" | "category"
+  kind      String
+  /// Tool slug, map slug or tool category id.
+  ref       String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kind, ref])
+  @@index([kind, ref])
 }
 
 model MetricSnapshot {
@@ -812,44 +830,44 @@ model InventoryExclusion {
 
 /// A match the player recorded themselves (manual entry). Private to the owner; never shown publicly.
 model MatchRecord {
-  id          String   @id @default(cuid())
-  userId      String
-  playedAt    DateTime
-  map         String
-  mode        String   @default("premier")
-  result      String
-  roundsWon   Int
-  roundsLost  Int
-  kills       Int
-  deaths      Int
-  assists     Int      @default(0)
+  id         String   @id @default(cuid())
+  userId     String
+  playedAt   DateTime
+  map        String
+  mode       String   @default("premier")
+  result     String
+  roundsWon  Int
+  roundsLost Int
+  kills      Int
+  deaths     Int
+  assists    Int      @default(0)
   /// Total damage dealt (for ADR). Null when not entered.
-  damage      Int?
+  damage     Int?
   /// Rounds with a kill, assist, survival or trade (for KAST). Null when not entered.
-  kastRounds  Int?
-  headshots   Int?
-  mistakes    String[] @default([])
-  notes       String?
-  source      String   @default("manual")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  kastRounds Int?
+  headshots  Int?
+  mistakes   String[] @default([])
+  notes      String?
+  source     String   @default("manual")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   @@index([userId, playedAt])
 }
 
 /// One AI coach exchange. The question and answer are the user's own and deletable by them.
 model CoachMessage {
-  id         String   @id @default(cuid())
-  userId     String
-  question   String
-  answer     String
-  provider   String
-  model      String
-  inputTokens  Int    @default(0)
-  outputTokens Int    @default(0)
-  costMicros Int      @default(0)
-  cached     Boolean  @default(false)
-  createdAt  DateTime @default(now())
+  id           String   @id @default(cuid())
+  userId       String
+  question     String
+  answer       String
+  provider     String
+  model        String
+  inputTokens  Int      @default(0)
+  outputTokens Int      @default(0)
+  costMicros   Int      @default(0)
+  cached       Boolean  @default(false)
+  createdAt    DateTime @default(now())
 
   @@index([userId, createdAt])
   @@index([createdAt])

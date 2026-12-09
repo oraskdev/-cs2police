@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { track } from "./client-ui";
 import { ToolCard } from "./ToolCard";
+import { FavoriteButton } from "./favorites/FavoriteButton";
 import type { ToolCategory } from "@/tools/types";
 
 type T = { slug: string; name: string; blurb: string; category: ToolCategory; keywords: string[] };
@@ -40,7 +41,10 @@ export function ToolDirectory({ tools, categories }: { tools: T[]; categories: {
         if (!list.length) return null;
         return (
           <section key={c.id} className="mt-8" aria-labelledby={`cat-${c.id}`}>
-            <h2 id={`cat-${c.id}`} className="text-xl font-bold">{c.label}</h2>
+            <div className="flex items-center gap-2">
+              <h2 id={`cat-${c.id}`} className="text-xl font-bold">{c.label}</h2>
+              <FavoriteButton kind="category" refId={c.id} label={`${c.label} category`} variant="icon" />
+            </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((t) => <ToolCard key={t.slug} t={t} compact />)}</div>
           </section>
         );
