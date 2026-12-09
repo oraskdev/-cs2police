@@ -188,6 +188,11 @@ export async function exportUserData(userId: string) {
     db.widget.findMany({ where: { userId }, orderBy: { createdAt: "asc" }, include: { loads: { orderBy: { day: "asc" } } } }),
     db.apiKey.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
   ]);
+  const [trainingResults, achievements, trainingProfile] = await Promise.all([
+    db.trainingResult.findMany({ where: { userId }, orderBy: { createdAt: "asc" } }),
+    db.achievement.findMany({ where: { userId }, orderBy: { unlockedAt: "asc" } }),
+    db.trainingProfile.findUnique({ where: { userId } }),
+  ]);
 
   return {
     export: {
@@ -231,6 +236,12 @@ export async function exportUserData(userId: string) {
     apiKeys: apiKeys.map((k) => ({ name: k.name, prefix: `cs2p_${k.prefix}`, createdAt: iso(k.createdAt), lastUsedAt: iso(k.lastUsedAt), revokedAt: iso(k.revokedAt), requestsTotal: k.requestsTotal })),
     inventoryLeaderboard: inventoryLeaderboard ? { steamId: inventoryLeaderboard.steamId, personaName: inventoryLeaderboard.personaName, country: inventoryLeaderboard.country, totalUsd: (inventoryLeaderboard.totalUsdCents / 100).toFixed(2), itemCount: inventoryLeaderboard.itemCount, joinedAt: iso(inventoryLeaderboard.joinedAt), updatedAt: iso(inventoryLeaderboard.updatedAt), hiddenAt: iso(inventoryLeaderboard.hiddenAt), hiddenReason: inventoryLeaderboard.hiddenReason } : null,
     inventoryLeaderboardExclusion: inventoryExclusion ? { reason: inventoryExclusion.reason, source: inventoryExclusion.source, createdAt: iso(inventoryExclusion.createdAt) } : null,
+    training: {
+      results: trainingResults.map((r) => ({ kind: r.kind, score: r.score, durationMs: r.durationMs, detail: r.detail, createdAt: iso(r.createdAt), hiddenFromLeaderboardAt: iso(r.hiddenAt) })),
+      achievements: achievements.map((a) => ({ key: a.key, unlockedAt: iso(a.unlockedAt) })),
+      leaderboardOptIn: trainingProfile?.leaderboardOptIn ?? false,
+      weeklyGoal: trainingProfile?.weeklyGoal ?? null,
+    },
     sessions: sessions.map((s) => ({ createdAt: iso(s.createdAt), lastSeenAt: iso(s.lastSeenAt), expiresAt: iso(s.expiresAt), revokedAt: iso(s.revokedAt), revokedReason: s.revokedReason, userAgent: s.userAgent, browser: browserFromUa(s.userAgent) })),
     usage: {
       pageViews: pageViews.map((p) => ({ at: iso(p.ts), path: p.path, device: p.device, locale: p.locale, country: p.country })),
@@ -292,6 +303,10 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     // Widgets (their load counts cascade) and developer API keys go with the account.
     await tx.widget.deleteMany({ where: { userId } });
     await tx.apiKey.deleteMany({ where: { userId } });
+    // Training Academy history, achievements and leaderboard opt-in go with the account.
+    await tx.trainingResult.deleteMany({ where: { userId } });
+    await tx.achievement.deleteMany({ where: { userId } });
+    await tx.trainingProfile.deleteMany({ where: { userId } });
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
     await tx.ticket.updateMany({ where: { userId }, data: { email: null } });

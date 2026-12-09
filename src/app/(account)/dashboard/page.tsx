@@ -13,6 +13,9 @@ import BanTracker from "@/tools/steam/BanTracker";
 import { ApiButton, DeleteAccount, EmailForm, PrefsForm, SignOutButton } from "@/components/account/AccountClient";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
 import { ApiKeysTab, WidgetsTab } from "@/components/account/DeveloperTabs";
+import { TrainingOverview } from "@/components/training/TrainingOverview";
+import { getSummary } from "@/lib/training/server";
+import { utcDay } from "@/lib/training/stats";
 
 export const metadata = { title: "Your dashboard" };
 
@@ -23,6 +26,7 @@ const TABS = [
   ["notifications", "Notifications"],
   ["payments", "Payments"],
   ["saved", "Saved configs"],
+  ["training", "Training"],
   ["widgets", "Widgets"],
   ["api", "API keys"],
   ["settings", "Email & alerts"],
@@ -92,6 +96,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {tab === "notifications" && <NotificationsTab userId={user.id} />}
         {tab === "payments" && <PaymentsTab userId={user.id} />}
         {tab === "saved" && <SavedTab userId={user.id} />}
+        {tab === "training" && <TrainingTab userId={user.id} />}
         {tab === "widgets" && <WidgetsTab userId={user.id} />}
         {tab === "api" && <ApiKeysTab userId={user.id} />}
         {tab === "settings" && <SettingsTab user={user} emailParam={sp.email} />}
@@ -248,6 +253,20 @@ async function SavedTab({ userId }: { userId: string }) {
           ))}
         </ul>
       )}
+    </Section>
+  );
+}
+
+async function TrainingTab({ userId }: { userId: string }) {
+  const t = await getSummary(userId);
+  return (
+    <Section id="tr-h" title="Training" lead="Results from the Training Academy drills saved while you were signed in. Days are counted in UTC."
+      action={<Link href="/training" className="btn btn-ghost btn-sm">Today’s challenges</Link>}>
+      <TrainingOverview records={t.records} today={utcDay(Date.now())} weeklyGoal={t.profile.weeklyGoal} achievements={t.achievements} scope="account" />
+      <div className="mt-6 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line p-3">
+        <p className="min-w-0 max-w-2xl text-sm text-[#cdd8ea]">{t.profile.leaderboardOptIn ? "You are on the weekly training leaderboards under your Steam name." : "You are not on the weekly training leaderboards. Joining is optional and shows only your Steam name and best weekly results."}</p>
+        <ApiButton url="/api/training/profile" payload={{ leaderboardOptIn: !t.profile.leaderboardOptIn }} label={t.profile.leaderboardOptIn ? "Leave the leaderboards" : "Join the leaderboards"} />
+      </div>
     </Section>
   );
 }
