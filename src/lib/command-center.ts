@@ -47,10 +47,11 @@ export const SHORTCUTS = [
   { id: "vault", label: "Config vault", href: "/vault", external: false },
   { id: "match-review", label: "Match review", href: "/match-review", external: false },
   { id: "esports", label: "Esports calendar", href: "/esports", external: false },
+  { id: "briefing", label: "Daily briefing", href: "/briefing", external: false },
   { id: "report", label: "Prepare a report", href: "/report-now", external: false },
 ] as const;
 export type ShortcutId = (typeof SHORTCUTS)[number]["id"];
-export const DEFAULT_SHORTCUTS: ShortcutId[] = ["launch-cs2", "match-prep", "training", "vault", "match-review", "esports"];
+export const DEFAULT_SHORTCUTS: ShortcutId[] = ["launch-cs2", "briefing", "match-prep", "training", "vault", "match-review", "esports"];
 
 export type Layout = { order: WidgetId[]; hidden: WidgetId[]; shortcuts: ShortcutId[]; premierRating: number | null; faceitElo: number | null };
 
