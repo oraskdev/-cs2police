@@ -770,3 +770,57 @@ model InventoryExclusion {
   by        String?
   createdAt DateTime @default(now())
 }
+
+/// A match the player recorded themselves (manual entry). Private to the owner; never shown publicly.
+model MatchRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  playedAt    DateTime
+  map         String
+  mode        String   @default("premier")
+  result      String
+  roundsWon   Int
+  roundsLost  Int
+  kills       Int
+  deaths      Int
+  assists     Int      @default(0)
+  /// Total damage dealt (for ADR). Null when not entered.
+  damage      Int?
+  /// Rounds with a kill, assist, survival or trade (for KAST). Null when not entered.
+  kastRounds  Int?
+  headshots   Int?
+  mistakes    String[] @default([])
+  notes       String?
+  source      String   @default("manual")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, playedAt])
+}
+
+/// One AI coach exchange. The question and answer are the user's own and deletable by them.
+model CoachMessage {
+  id         String   @id @default(cuid())
+  userId     String
+  question   String
+  answer     String
+  provider   String
+  model      String
+  inputTokens  Int    @default(0)
+  outputTokens Int    @default(0)
+  costMicros Int      @default(0)
+  cached     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+/// Short-lived cache of coach answers keyed by a hash of the (anonymised) prompt.
+model CoachCache {
+  key       String   @id
+  answer    String
+  provider  String
+  model     String
+  createdAt DateTime @default(now())
+}

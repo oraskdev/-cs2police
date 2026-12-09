@@ -21,6 +21,7 @@ export const SETTING_GROUPS = [
   { id: "analytics", title: "Analytics & consent", lead: "First-party, cookieless analytics. Do Not Track and Global Privacy Control are always honoured." },
   { id: "alerts", title: "Alerts routing", lead: "Where the alerts.check job sends notifications." },
   { id: "legal", title: "Legal documents", lead: "Date shown as “last updated” on the legal pages." },
+  { id: "ai", title: "AI coach spending", lead: "Hard limits checked before every AI request. Costs are estimates from token counts and the published list prices in src/lib/coach.ts." },
   { id: "managed", title: "Managed elsewhere", lead: "Stored as settings but edited from their own module." },
 ] as const;
 export type SettingGroupId = (typeof SETTING_GROUPS)[number]["id"];
@@ -43,6 +44,13 @@ const webhook = z.string().trim().max(500).refine((v) => {
 const KNOWN_LOCALES = ["en", ...PLANNED_LOCALES] as string[];
 
 export const SETTING_META: Record<SettingKey, Meta> = {
+  "flag.coach": flagMeta("AI coach", "Off: the AI coach answers no new questions. Match review keeps working (it does not use AI)."),
+  "coach.daily_budget_cents": intMeta("ai", "Daily AI budget (all users)", "Estimated spend per UTC day across all coach requests. Once reached, the coach pauses until tomorrow.", 0, 100_000, "US cents"),
+  "coach.monthly_budget_cents": intMeta("ai", "Monthly AI budget (all users)", "Estimated spend per calendar month. Once reached, the coach pauses until next month.", 0, 1_000_000, "US cents"),
+  "coach.per_user_daily": intMeta("ai", "Coach questions per user per day", "Answers served from the cache do not count.", 0, 200, "questions"),
+  "coach.model_simple": { group: "ai", label: "Model for short questions", help: "Anthropic model id used for short questions (economical).", editor: "text", schema: z.string().trim().min(3).max(80) },
+  "coach.model_complex": { group: "ai", label: "Model for full reviews", help: "Anthropic model id used for weekly reviews and longer questions.", editor: "text", schema: z.string().trim().min(3).max(80) },
+  "coach.model_fallback": { group: "ai", label: "Fallback model (OpenAI)", help: "OpenAI model id used only if the Anthropic request fails.", editor: "text", schema: z.string().trim().min(3).max(80) },
   "flag.reporting": flagMeta("Report assistant", "Off: the report assistant stops preparing or saving cases; existing cases stay readable."),
   "flag.premium_checkout": flagMeta("Premium checkout (live payments)", "Off: no new orders or invoices can be created. Keep off until live payments and the legal review are approved."),
   "flag.watchlist": flagMeta("Watchlist & ban monitoring", "Off: the watchlist.poll job skips its run and no ban-change notifications are created."),

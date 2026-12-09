@@ -22,6 +22,14 @@ export const SETTING_DEFAULTS = {
   "flag.maintenance": false,
   "flag.jobs_paused": false,
   "flag.analytics": true,
+  "flag.coach": true, // AI coach: also needs ANTHROPIC_API_KEY or OPENAI_API_KEY
+  // AI coach spending controls (US cents). Requests stop for everyone once a budget is reached.
+  "coach.daily_budget_cents": 300,
+  "coach.monthly_budget_cents": 3000,
+  "coach.per_user_daily": 8,
+  "coach.model_simple": "claude-haiku-5-5",
+  "coach.model_complex": "claude-sonnet-5-5",
+  "coach.model_fallback": "gpt-4o-mini",
   // Commerce
   "price.enhanced_report_cents": 299,
   "payments.currencies": ["btc", "eth", "ltc", "usdtbsc", "usdcbsc", "usdtmatic", "trx", "sol", "xrp", "ton", "doge"],

@@ -455,6 +455,8 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     const cases = await tx.case.deleteMany({ where: { reporterId: id } });
     const watchlist = await tx.watchlistItem.deleteMany({ where: { userId: id } });
     const savedConfigs = await tx.savedConfig.deleteMany({ where: { userId: id } });
+    await tx.matchRecord.deleteMany({ where: { userId: id } });
+    await tx.coachMessage.deleteMany({ where: { userId: id } });
     await tx.giveawayEntry.deleteMany({ where: { userId: id } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: u.steamId }, create: { steamId: u.steamId, reason: "CS2Police account deleted", source: "system", by: actor.id }, update: {} });

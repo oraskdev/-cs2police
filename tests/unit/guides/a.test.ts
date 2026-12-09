@@ -19,7 +19,9 @@ describe("GUIDES_A", () => {
       expect(g.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(["reporting", "account", "troubleshooting"]).toContain(g.category);
       expect(g.published).toBe("2026-12-06");
-      expect(g.updated).toBe("2026-12-06");
+      // Edited guides carry a later "updated" date; it may never precede publication.
+      expect(g.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.updated >= g.published).toBe(true);
     });
 
     it("has title, description and summary within limits", () => {

@@ -65,7 +65,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <h1 className="truncate text-2xl font-bold md:text-3xl">{user.personaName}</h1>
           </div>
         </div>
-        <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/match-review" className="btn btn-ghost">Match review &amp; AI coach</Link>
+          <Link href="/report-now" className="btn btn-primary">Prepare a report</Link>
+        </div>
       </header>
 
       <nav aria-label="Dashboard sections" className="-mx-4 mt-6 overflow-x-auto px-4 md:mx-0 md:px-0">
