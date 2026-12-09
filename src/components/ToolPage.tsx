@@ -13,6 +13,7 @@ import { Share } from "./Share";
 import { FavoriteButton } from "./favorites/FavoriteButton";
 import { RecentTracker } from "./favorites/RecentTracker";
 import { IconTile, deptStyle } from "./icons/ToolIcon";
+import { ToolRating } from "./feedback/ToolRating";
 
 /** Shared shell for every tool landing page: answer-first summary, working UI, method, examples, FAQ, sources. */
 export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children: ReactNode; notice?: string }) {
@@ -102,6 +103,8 @@ export function ToolPage({ tool, children, notice }: { tool: ToolMeta; children:
             </dl>
             <div className="mt-4 border-t border-line pt-4"><Share title={tool.title} path={`/${tool.slug}`} /></div>
           </div>
+          {/* Real user ratings only; deliberately no AggregateRating structured data. */}
+          {live && <ToolRating slug={tool.slug} name={tool.name} />}
           <Notice>CS2Police is independent and not affiliated with Valve or Steam. {live && <>Explore more <Link href="/tools" className="text-blue-2 underline">free CS2 tools</Link>, or use the <Link href="/report-now" className="text-blue-2 underline">free report preparation tool</Link> to identify a public Steam profile and choose a report category.</>}</Notice>
         </aside>
       </div>

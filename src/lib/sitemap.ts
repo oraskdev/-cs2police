@@ -9,6 +9,7 @@ import { MAPS } from "@/content/maps";
 import { getSetting } from "./settings";
 import { indexableBoardPaths } from "./inventory";
 import { indexableEsportsPaths } from "./esports/data";
+import { lastRoadmapUpdate } from "./feedback";
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 const LAUNCH = "2026-12-06";
@@ -36,6 +37,8 @@ export async function sitemapUrls(name: SitemapName): Promise<SitemapUrl[]> {
         ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: DEPARTMENTS_UPDATED })),
         // Inventory leaderboards are listed only while they are indexable (enough opted-in entries, tools switched on).
         ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
+        // The public roadmap is listed only once it has at least one approved item (an empty roadmap is noindex).
+        ...(await lastRoadmapUpdate().then((d) => (d ? [{ loc: `${o}/roadmap`, lastmod: d.toISOString().slice(0, 10) }] : [])).catch(() => [])),
       ];
     case "tools": {
       const overrides = await getSetting("tools.overrides");

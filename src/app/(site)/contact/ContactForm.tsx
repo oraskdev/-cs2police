@@ -11,12 +11,16 @@ const CATEGORIES: [string, string][] = [
   ["privacy", "Privacy request"],
   ["security", "Security report"],
   ["press", "Press"],
+  ["bug", "Bug report"],
+  ["feedback", "General feedback about the site"],
 ];
 const HINTS: Record<string, string> = {
   appeal: "Tell us which restriction you are appealing and why you think it is wrong. If your account is suspended you cannot sign in, so add an email address and your SteamID64.",
   refund: "Include your order ID (starts with ORD-), what went wrong and, for a crypto return, the wallet address and network.",
   payment: "Include your order ID (starts with ORD-) and, if you have it, the transaction ID from your wallet.",
   security: "Describe the issue and the steps to reproduce it. Do not include other people’s personal data.",
+  bug: "Tell us the page address, what you did, what you expected and what happened instead. Add your browser and device if it looks like a display problem.",
+  feedback: "Tell us what works, what does not and what would make the site more useful. To suggest a new feature that others can vote on, use the roadmap’s suggestion form instead.",
   privacy: "Export and deletion are self-service in your dashboard. For anything else, tell us what you need.",
 };
 

@@ -42,6 +42,7 @@ const PAGES: { title: string; url: string; desc: string; kw: string[] }[] = [
   { title: "CS2 guides", url: "/guides", desc: "Plain-English guides: reporting, settings, troubleshooting.", kw: ["guides help how to"] },
   { title: "CS2 console commands", url: "/commands", desc: "Every verified console command and cvar with defaults.", kw: ["console commands cvars"] },
   { title: "CS2 news", url: "/news", desc: "CS2 update and patch-note coverage.", kw: ["news updates patch notes"] },
+  { title: "Roadmap and feature requests", url: "/roadmap", desc: "Approved feature suggestions with real vote counts. Suggest a feature or vote.", kw: ["roadmap feature request suggestion vote feedback"] },
   { title: "Your favorites", url: "/favorites", desc: "Starred tools, maps and categories, plus recently used tools.", kw: ["favorites starred bookmarks recent history"] },
 ];
 
