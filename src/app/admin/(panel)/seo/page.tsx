@@ -4,7 +4,7 @@ import { adminPage } from "@/lib/admin";
 import { integrationStatus } from "@/lib/env";
 import { aiReferrals, breakdown, decayingPages, fmtPct, parseRange, rangeQuery, sitemapInventory, topSearches } from "@/lib/admin/analytics";
 import { SEO_RULES, auditContent, auditTools, type SeoIssue } from "@/lib/admin/content";
-import { Card, Empty, Kpi, PageHead, fmtDT } from "@/components/admin/ui";
+import { Card, Empty, Kpi, PageHead, Pager, fmtDT } from "@/components/admin/ui";
 import { RangeBar } from "@/components/admin/analytics/RangeBar";
 import { BarTable, Note } from "@/components/admin/analytics/charts";
 import { GscPanel } from "@/components/admin/analytics/GscPanel";
@@ -66,7 +66,7 @@ function IssueTable({ issues }: { issues: SeoIssue[] }) {
       <table className="table">
         <caption className="sr-only">SEO audit issues</caption>
         <thead><tr><th scope="col">Severity</th><th scope="col">Issue</th><th scope="col">Where</th><th scope="col">Detail</th></tr></thead>
-        <tbody>{issues.map((i, k) => <tr key={k}><td><span className={`badge ${SEV[i.severity]}`}>{i.severity}</span></td><td className="whitespace-nowrap">{i.kind}</td><td className="mono max-w-[260px] break-words text-xs">{i.href ? <Link className="text-blue-2 hover:underline" href={i.href}>{i.where}</Link> : i.where}</td><td className="text-mute">{i.detail}</td></tr>)}</tbody>
+        <tbody>{issues.map((i, k) => <tr key={k}><td><span className={`badge ${SEV[i.severity]}`}>{i.severity}</span></td><td className="whitespace-nowrap">{i.kind}</td><td className="mono max-w-[260px] break-words text-xs">{i.href ? <Link prefetch={false} className="text-blue-2 hover:underline" href={i.href}>{i.where}</Link> : i.where}</td><td className="text-mute">{i.detail}</td></tr>)}</tbody>
       </table>
     </div>
   );
@@ -83,12 +83,18 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
     u.set("gsc", String(d));
     return `/admin/seo?${u}#gsc`;
   };
+  const sitemapParams = new URLSearchParams(Object.entries(sp).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  sitemapParams.set("sitemaps", "1");
   const q = rangeQuery(r);
   const integ = integrationStatus();
   const toolAudit = auditTools();
   const [contentIssues, ai, noResults, notFound, decay] = await Promise.all([auditContent(), aiReferrals(r.cur, r), topSearches(r.cur, r, true), breakdown("404s", r.cur, r, 1, 10), decayingPages(r)]);
   const order = { error: 0, warn: 1, info: 2 };
   const issues = [...toolAudit.issues, ...contentIssues].sort((a, b) => order[a.severity] - order[b.severity] || a.kind.localeCompare(b.kind));
+  const issueSize = 40;
+  const requestedPage = Number(sp.page);
+  const issuePage = Number.isSafeInteger(requestedPage) && requestedPage > 0
+    ? Math.min(requestedPage, Math.max(1, Math.ceil(issues.length / issueSize))) : 1;
   const aiViews = ai.reduce((a, x) => a + x.views, 0);
   return (
     <>
@@ -104,8 +110,8 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
 
       <div id="gsc" className="mt-4 scroll-mt-20">
         <p className="mb-2 text-sm"><a className="text-blue-2 underline" href="/admin/seo/search-console">Open the full Search Console report and sitemap resubmission</a></p>
-        <p className="mb-2 text-sm"><Link className="text-blue-2 underline" href="/admin/seo/autopilot">Open the SEO autopilot: Google index coverage, live page audit and the prioritised action list</Link></p>
-        <p className="mb-2 text-sm"><Link className="text-blue-2 underline" href="/admin/seo/changes">SEO changes: title and description history, measurement and rollback</Link> · <Link className="text-blue-2 underline" href="/admin/seo/growth">Growth intelligence: emerging queries, positions 11–30, declining pages, internal searches</Link></p>
+        <p className="mb-2 text-sm"><Link prefetch={false} className="text-blue-2 underline" href="/admin/seo/autopilot">Open the SEO autopilot: Google index coverage, live page audit and the prioritised action list</Link></p>
+        <p className="mb-2 text-sm"><Link prefetch={false} className="text-blue-2 underline" href="/admin/seo/changes">SEO changes: title and description history, measurement and rollback</Link> · <Link prefetch={false} className="text-blue-2 underline" href="/admin/seo/growth">Growth intelligence: emerging queries, positions 11–30, declining pages, internal searches</Link></p>
         <Suspense fallback={<Card title="Google Search Console"><p className="text-sm text-mute" role="status">Loading Search Console data…</p></Card>}><GscPanel days={gscDays} hrefFor={gscHref} /></Suspense>
         <p className="mt-1 text-xs text-dim">Site ownership token (GOOGLE_SITE_VERIFICATION): {integ.GOOGLE_SITE_VERIFICATION}. The token only verifies ownership; the data above comes from the separate read-only API.</p>
       </div>
@@ -116,12 +122,16 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
 
       <div className="mt-4 grid gap-4">
         <Card title="Sitemap inventory">
-          <Suspense fallback={<p className="text-sm text-mute" role="status">Fetching our sitemaps…</p>}><Sitemaps /></Suspense>
+          <div id="sitemaps" className="scroll-mt-32">
+            {sp.sitemaps === "1" ? <Suspense fallback={<p className="text-sm text-mute" role="status">Checking live sitemaps…</p>}><Sitemaps /></Suspense> :
+              <Link prefetch={false} className="btn btn-ghost btn-sm" href={`/admin/seo?${sitemapParams}#sitemaps`}>Check live sitemaps</Link>}
+          </div>
         </Card>
 
         <div id="audit" className="scroll-mt-20">
           <Card title="SEO audit (computed locally)">
-            <IssueTable issues={issues} />
+            <IssueTable issues={issues.slice((issuePage - 1) * issueSize, issuePage * issueSize)} />
+            {issues.length > issueSize && <Pager page={issuePage} size={issueSize} total={issues.length} base="/admin/seo" params={Object.fromEntries(Object.entries(sp).filter((v): v is [string, string] => typeof v[1] === "string" && v[0] !== "sitemaps"))} />}
             <Note>Checks live tools in the registry and published CMS content: missing or duplicate titles, descriptions outside {SEO_RULES.descMin}–{SEO_RULES.descMax} characters, duplicate H1s, thin content (tools under {SEO_RULES.thinToolWords} words of explanatory copy, articles under {SEO_RULES.thinContentWords} words), and published items flagged noindex or outdated. It does not crawl rendered pages.</Note>
           </Card>
         </div>
@@ -137,7 +147,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
           </div>
           <Card title="Missing internal links">
             {toolAudit.inbound.length === 0 ? <Empty>Every live tool has at least {SEO_RULES.minInbound} inbound “related” references.</Empty> : (
-              <div className="table-wrap max-h-80 overflow-y-auto"><table className="table"><caption className="sr-only">Tools with few inbound related links</caption><thead><tr><th scope="col">Tool</th><th scope="col" className="text-right">Inbound “related” references</th></tr></thead><tbody>{toolAudit.inbound.map((t) => <tr key={t.slug}><td className="mono"><Link className="text-blue-2 hover:underline" href={`/${t.slug}`}>/{t.slug}</Link></td><td className="mono text-right">{t.inbound}</td></tr>)}</tbody></table></div>
+              <div className="table-wrap max-h-80 overflow-y-auto"><table className="table"><caption className="sr-only">Tools with few inbound related links</caption><thead><tr><th scope="col">Tool</th><th scope="col" className="text-right">Inbound “related” references</th></tr></thead><tbody>{toolAudit.inbound.map((t) => <tr key={t.slug}><td className="mono"><Link prefetch={false} className="text-blue-2 hover:underline" href={`/${t.slug}`}>/{t.slug}</Link></td><td className="mono text-right">{t.inbound}</td></tr>)}</tbody></table></div>
             )}
             <Note>Live tools referenced by fewer than {SEO_RULES.minInbound} other live tools in the registry’s `related` lists.</Note>
           </Card>
@@ -155,9 +165,9 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">Site searches with no results</h3>
               {noResults.length === 0 ? <Empty>No data collected yet — the site does not emit a “search” event with result counts.</Empty> : <BarTable caption="Searches with no results" rows={noResults.map((s) => ({ label: s.q, value: s.noResults }))} labelHead="Query" valueHead="No-result searches" empty="" />}
             </div>
-            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">404 paths <Link className="ml-1 text-xs text-blue-2" href={`/admin/analytics/404s${q}`}>View all →</Link></h3>
+            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">404 paths <Link prefetch={false} className="ml-1 text-xs text-blue-2" href={`/admin/analytics/404s${q}`}>View all →</Link></h3>
               <BarTable caption="404 paths" rows={notFound.rows.map((x) => ({ label: String(x.key), value: Number(x.hits) }))} labelHead="Path" valueHead="Hits" empty="No 404s recorded in the error log for this period." />
-              <p className="mt-2 text-xs text-dim">Fix with a <Link className="text-blue-2 underline" href="/admin/content/redirects">redirect</Link> or new content.</p>
+              <p className="mt-2 text-xs text-dim">Fix with a <Link prefetch={false} className="text-blue-2 underline" href="/admin/content/redirects">redirect</Link> or new content.</p>
             </div>
             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">Pages with decaying views</h3>
               {!r.compare ? <Empty>Turn comparison on to see decaying pages.</Empty> : decay.length === 0 ? <Empty>No page with at least 10 views in the previous period lost views.</Empty> : (

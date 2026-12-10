@@ -13,7 +13,7 @@ export function PageHead({ title, lead, actions }: { title: string; lead?: strin
 /** KPI card that always links to the underlying filtered records. `value === null` renders "Unavailable", never 0. */
 export function Kpi({ label, value, href, sub, approx }: { label: string; value: number | string | null; href: string; sub?: string; approx?: boolean }) {
   return (
-    <Link href={href} className="panel panel-hover block p-4">
+    <Link prefetch={false} href={href} className="panel panel-hover block p-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-dim">{label}</p>
       <p className="mono mt-1 text-2xl font-bold text-silver">{value === null ? <span className="text-base font-semibold text-mute">Unavailable</span> : <>{approx ? "≈ " : ""}{typeof value === "number" ? value.toLocaleString("en-US") : value}</>}</p>
       {sub && <p className="mt-1 text-xs text-dim">{sub}</p>}
@@ -52,16 +52,18 @@ export function Card({ title, children, actions }: { title?: string; children: R
 /** GET filter form: all filters live in the URL so every view is linkable from KPI cards. */
 export function FilterBar({ children, action }: { children: ReactNode; action: string }) {
   return (
-    <form method="get" action={action} className="panel mb-4 flex flex-wrap items-end gap-3 p-3">
+    <form method="get" action={action} className="panel mb-4 grid grid-cols-1 items-end gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
       {children}
-      <button className="btn btn-primary btn-sm">Apply</button>
-      <Link href={action} className="btn btn-ghost btn-sm">Reset</Link>
+      <div className="col-span-full flex flex-wrap gap-2">
+        <button className="btn btn-primary btn-sm">Apply</button>
+        <Link prefetch={false} href={action} className="btn btn-ghost btn-sm">Reset</Link>
+      </div>
     </form>
   );
 }
 
 export function F({ label, name, children }: { label: string; name: string; children: ReactNode }) {
-  return <div className="min-w-[130px] flex-1 sm:flex-none"><label className="label !text-xs" htmlFor={`f-${name}`}>{label}</label>{children}</div>;
+  return <div className="min-w-0"><label className="label !text-xs" htmlFor={`f-${name}`}>{label}</label>{children}</div>;
 }
 
 export const fmtDT = (d: Date | string | null | undefined) => (d ? new Date(d).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—");

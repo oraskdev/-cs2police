@@ -50,4 +50,24 @@ describe("SEO autopilot lifecycle", () => {
     expect(o.stats.inspected).toBe(1);
     expect(o.last?.gsc).toBe("not_configured");
   });
+
+  it("pages actions and coverage while counting every match", async () => {
+    const paths = Array.from({ length: 28 }, (_, i) => `/qa/paged-${String(i).padStart(2, "0")}`);
+    await db.seoUrlStatus.createMany({ data: paths.map((path, i) => ({
+      path, url: env.origin + path, verdict: "PASS", coverageState: i % 2 ? "PASS" : null,
+    })) });
+    await db.seoAction.createMany({ data: paths.map((path, i) => ({
+      path, key: path, kind: "qa", severity: i === 27 ? "high" : "low", title: path, detail: path,
+    })) });
+    const first = await autopilotOverview({ kind: "qa", cov: "PASS" });
+    expect(first.actions).toHaveLength(25);
+    expect(first.actions[0].severity).toBe("high");
+    expect(first.actionTotal).toBe(28);
+    expect(first.coverageTotal).toBe(28);
+    expect(first.covRows).toHaveLength(25);
+    const next = await autopilotOverview({ kind: "qa", cov: "PASS", page: "2", covPage: "2" });
+    expect(next.actions).toHaveLength(3);
+    expect(next.covRows).toHaveLength(3);
+    expect(new Set([...first.covRows, ...next.covRows].map((r) => r.url)).size).toBe(28);
+  });
 });

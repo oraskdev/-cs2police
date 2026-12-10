@@ -18,7 +18,7 @@ import { aiAvailable, aiComplete } from "./ai";
 import { sitemapChildren, sitemapUrls } from "./sitemap";
 import { gscClient, inspectUrl, searchRows, sitemapStatus, submitSitemaps, type GscClient } from "./admin/gsc";
 import { expectedCtr, type GscRow } from "./admin/gsc-core";
-import type { Prisma, SeoUrlStatus } from "@prisma/client";
+import { Prisma, type SeoAction, type SeoUrlStatus } from "@prisma/client";
 
 /** Pages that matter most to the business: re-inspected daily and treated as high priority when not indexed. */
 export const IMPORTANT_PATHS = [
@@ -183,7 +183,7 @@ const STOP = new Set(["the", "a", "an", "and", "or", "of", "in", "on", "for", "t
 const tokens = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t));
 
 /** Pure: every action the current data calls for. Keys are stable, so re-running never duplicates. */
-export function buildActions(rows: SeoUrlStatus[], pages: PageRow[], queries: QueryPageRow[], origin: string): DesiredAction[] {
+export function buildActions(rows: Omit<SeoUrlStatus, "links">[], pages: PageRow[], queries: QueryPageRow[], origin: string): DesiredAction[] {
   const out: DesiredAction[] = [];
   const live = rows.filter((r) => r.inSitemap);
   for (const r of live) {
@@ -215,8 +215,22 @@ export function buildActions(rows: SeoUrlStatus[], pages: PageRow[], queries: Qu
   // Duplicates across pages.
   const dup = (field: "title" | "description", kind: string, sev: Severity) => {
     const by = new Map<string, string[]>();
-    for (const r of live) { const v = r[field]; if (v && r.httpStatus === 200 && !r.noindex) by.set(v, [...(by.get(v) ?? []), r.path]); }
-    for (const [v, paths] of by) if (paths.length > 1) for (const p of paths) out.push({ key: `dup-${field}:${p}`, kind, severity: sev, path: p, title: `Same ${field} as ${paths.length - 1} other page(s)`, detail: `“${v.slice(0, 120)}” is also used on ${paths.filter((x) => x !== p).slice(0, 3).join(", ")}. Each page needs its own.`, data: { others: paths.filter((x) => x !== p).slice(0, 10) } });
+    for (const r of live) {
+      const value = r[field];
+      if (!value || r.httpStatus !== 200 || r.noindex) continue;
+      const paths = by.get(value);
+      if (paths) paths.push(r.path);
+      else by.set(value, [r.path]);
+    }
+    for (const [value, paths] of by) {
+      if (paths.length < 2) continue;
+      const sample = paths.slice(0, 11);
+      for (const path of paths) {
+        const others = sample.filter((p) => p !== path).slice(0, 10);
+        out.push({ key: `dup-${field}:${path}`, kind, severity: sev, path, title: `Same ${field} as ${paths.length - 1} other page(s)`,
+          detail: `“${value.slice(0, 120)}” is also used on ${others.slice(0, 3).join(", ")}. Each page needs its own.`, data: { others } });
+      }
+    }
   };
   dup("title", "duplicate_title", "medium");
   dup("description", "duplicate_description", "low");
@@ -311,10 +325,10 @@ export async function runAutopilot(opts: { maxProposals?: number } = {}): Promis
     } catch (e) { gsc = "error"; gscError = e instanceof Error ? e.message.slice(0, 200) : "failed"; }
   }
 
-  const rows = await db.seoUrlStatus.findMany();
+  const rows = await db.seoUrlStatus.findMany({ omit: { links: true } });
   const desired = buildActions(rows, pages, queries, env.origin);
   const now = new Date();
-  const existing = await db.seoAction.findMany({ where: { auto: false } });
+  const existing = await db.seoAction.findMany({ where: { auto: false }, select: { id: true, key: true, status: true, data: true, resolvedAt: true } });
   const byKey = new Map(existing.map((a) => [a.key, a]));
   let opened = 0, resolved = 0, proposals = 0;
   const maxProposals = opts.maxProposals ?? 5;
@@ -372,23 +386,72 @@ export async function runAutopilot(opts: { maxProposals?: number } = {}): Promis
 
 // ——————————————————————————— Admin overview ———————————————————————————
 
-export async function autopilotOverview() {
-  const [rows, actions, last] = await Promise.all([
-    db.seoUrlStatus.findMany({ where: { inSitemap: true }, orderBy: [{ important: "desc" }, { path: "asc" }] }),
-    db.seoAction.findMany({ orderBy: [{ updatedAt: "desc" }], take: 400 }),
+export const SEO_PAGE_SIZE = 25;
+
+export type OverviewFilter = { status?: string; sev?: string; kind?: string; cov?: string; page?: string; covPage?: string };
+
+function pageOf(value: string | undefined, total: number) {
+  const page = Number(value);
+  return Number.isSafeInteger(page) && page > 0 ? Math.min(page, Math.max(1, Math.ceil(total / SEO_PAGE_SIZE))) : 1;
+}
+
+export async function autopilotOverview(filter: OverviewFilter = {}) {
+  const [groups, actionGroups, important, autos, last] = await Promise.all([
+    db.seoUrlStatus.groupBy({
+      by: ["important", "verdict", "coverageState"], where: { inSitemap: true }, _count: { _all: true, auditedAt: true },
+    }),
+    db.seoAction.groupBy({ by: ["auto", "status", "severity", "kind"], _count: { _all: true } }),
+    db.seoUrlStatus.findMany({ where: { important: true, inSitemap: true }, orderBy: { path: "asc" },
+      select: { url: true, path: true, verdict: true, coverageState: true } }),
+    db.seoAction.findMany({ where: { auto: true }, orderBy: [{ updatedAt: "desc" }, { id: "asc" }], take: 15,
+      select: { id: true, title: true, resolvedAt: true, updatedAt: true } }),
     db.setting.findUnique({ where: { key: LAST_RUN_KEY } }),
   ]);
-  const inspected = rows.filter((r) => r.verdict);
-  const coverage = new Map<string, number>();
-  for (const r of inspected) coverage.set(r.coverageState ?? r.verdict ?? "Unknown", (coverage.get(r.coverageState ?? r.verdict ?? "Unknown") ?? 0) + 1);
-  return {
-    rows, actions, last: (last?.value ?? null) as AutopilotRun | null,
-    stats: {
-      urls: rows.length, inspected: inspected.length, indexed: inspected.filter((r) => r.verdict === "PASS").length,
-      notIndexed: inspected.filter((r) => r.verdict !== "PASS").length, audited: rows.filter((r) => r.auditedAt).length,
-      important: rows.filter((r) => r.important).length, importantIndexed: rows.filter((r) => r.important && r.verdict === "PASS").length,
-      open: actions.filter((a) => a.status === "OPEN").length, high: actions.filter((a) => a.status === "OPEN" && a.severity === "high").length,
-    },
-    coverage: [...coverage.entries()].sort((a, b) => b[1] - a[1]),
-  };
+  const stats = { urls: 0, inspected: 0, indexed: 0, notIndexed: 0, audited: 0, important: 0, importantIndexed: 0, open: 0, high: 0 };
+  const buckets = new Map<string, number>();
+  for (const group of groups) {
+    const n = group._count._all;
+    stats.urls += n;
+    stats.audited += group._count.auditedAt;
+    if (group.important) stats.important += n;
+    if (!group.verdict) continue;
+    stats.inspected += n;
+    if (group.verdict === "PASS") {
+      stats.indexed += n;
+      if (group.important) stats.importantIndexed += n;
+    } else stats.notIndexed += n;
+    const label = group.coverageState ?? group.verdict;
+    buckets.set(label, (buckets.get(label) ?? 0) + n);
+  }
+
+  const status = filter.status ?? "OPEN";
+  const openKinds = new Set<string>();
+  let actionTotal = 0;
+  for (const group of actionGroups) {
+    if (group.status === "OPEN") {
+      stats.open += group._count._all;
+      if (group.severity === "high") stats.high += group._count._all;
+      if (!group.auto) openKinds.add(group.kind);
+    }
+    if (!group.auto && (status === "ALL" || group.status === status) && (!filter.sev || group.severity === filter.sev) && (!filter.kind || group.kind === filter.kind)) actionTotal += group._count._all;
+  }
+  const page = pageOf(filter.page, actionTotal);
+  const coverageTotal = buckets.get(filter.cov ?? "") ?? 0;
+  const covPage = pageOf(filter.covPage, coverageTotal);
+  const [actions, covRows] = await Promise.all([
+    db.$queryRaw<SeoAction[]>`
+      SELECT * FROM "SeoAction" WHERE NOT "auto"
+        ${status === "ALL" ? Prisma.empty : Prisma.sql`AND "status" = ${status}`}
+        ${filter.sev ? Prisma.sql`AND "severity" = ${filter.sev}` : Prisma.empty}
+        ${filter.kind ? Prisma.sql`AND "kind" = ${filter.kind}` : Prisma.empty}
+      ORDER BY CASE "severity" WHEN 'high' THEN 0 WHEN 'medium' THEN 1 WHEN 'low' THEN 2 ELSE 3 END, "path", "id"
+      LIMIT ${SEO_PAGE_SIZE} OFFSET ${(page - 1) * SEO_PAGE_SIZE}`,
+    filter.cov && coverageTotal ? db.seoUrlStatus.findMany({
+      where: { inSitemap: true, verdict: { not: null }, OR: [{ coverageState: filter.cov }, { coverageState: null, verdict: filter.cov }] },
+      orderBy: [{ important: "desc" }, { path: "asc" }, { url: "asc" }], skip: (covPage - 1) * SEO_PAGE_SIZE, take: SEO_PAGE_SIZE,
+      select: { url: true, path: true, lastCrawlAt: true, inspectedAt: true, httpStatus: true, title: true },
+    }) : [],
+  ]);
+  return { actions, autos, important, covRows, stats, page, actionTotal, covPage, coverageTotal, kinds: [...openKinds].sort(),
+    coverage: [...buckets.entries()].sort((a, b) => b[1] - a[1]), last: (last?.value ?? null) as AutopilotRun | null };
 }

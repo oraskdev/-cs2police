@@ -18,7 +18,7 @@ export function AdminNav({ nav }: { nav: { href: string; label: string; group: s
             <p className="px-2 pb-1 text-[.65rem] font-bold uppercase tracking-widest text-dim">{g}</p>
             <ul>
               {nav.filter((n) => n.group === g).map((n) => (
-                <li key={n.href}><Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className={`flex min-h-10 items-center rounded-lg px-2.5 text-sm ${active(n.href) ? "bg-[rgba(66,141,255,.16)] font-semibold text-silver" : "text-mute hover:bg-[rgba(66,141,255,.08)] hover:text-silver"}`}>{n.label}</Link></li>
+                <li key={n.href}><Link prefetch={false} href={n.href} aria-current={active(n.href) ? "page" : undefined} className={`flex min-h-10 items-center rounded-lg px-2.5 text-sm ${active(n.href) ? "bg-[rgba(66,141,255,.16)] font-semibold text-silver" : "text-mute hover:bg-[rgba(66,141,255,.08)] hover:text-silver"}`}>{n.label}</Link></li>
               ))}
             </ul>
           </div>

@@ -437,7 +437,14 @@ export type SitemapInventory = { fetchedAt: string; index: SitemapRow; children:
 const countTag = (xml: string, tag: string) => (xml.match(new RegExp(`<${tag}[\\s>]`, "g")) ?? []).length;
 
 /** Fetches our own /sitemap.xml and each child sitemap on our origin and counts the URLs they list. */
-export async function sitemapInventory(): Promise<SitemapInventory> {
+let pendingInventory: Promise<SitemapInventory> | undefined;
+
+export function sitemapInventory(): Promise<SitemapInventory> {
+  pendingInventory ??= fetchInventory().finally(() => { pendingInventory = undefined; });
+  return pendingInventory;
+}
+
+async function fetchInventory(): Promise<SitemapInventory> {
   const root = await probeOwn("/sitemap.xml", true);
   const fetchedAt = new Date().toISOString();
   const xml = root.body ?? "";
@@ -452,9 +459,10 @@ export async function sitemapInventory(): Promise<SitemapInventory> {
   }
   const limited = paths.slice(0, 40);
   skipped += paths.length - limited.length;
-  const children = await Promise.all(limited.map(async (p): Promise<SitemapRow> => {
-    const c = await probeOwn(p, true);
-    return { path: p, status: c.status, ok: c.ok, urls: c.ok ? countTag(c.body ?? "", "url") : null, error: c.error };
-  }));
+  const children: SitemapRow[] = [];
+  for (const path of limited) {
+    const c = await probeOwn(path, true);
+    children.push({ path, status: c.status, ok: c.ok, urls: c.ok ? countTag(c.body ?? "", "url") : null, error: c.error });
+  }
   return { fetchedAt, index, children, totalUrls: children.every((c) => c.urls === null) ? null : children.reduce((a, c) => a + (c.urls ?? 0), 0), skipped };
 }

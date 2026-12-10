@@ -359,18 +359,28 @@ export function auditTools(tools = ALL_TOOLS): { issues: SeoIssue[]; excluded: {
 }
 
 export async function auditContent(): Promise<SeoIssue[]> {
-  const items = await db.contentItem.findMany({ where: { status: "PUBLISHED" }, select: { id: true, type: true, slug: true, locale: true, title: true, description: true, body: true, noindex: true, outdatedFlag: true }, take: 2000 });
   const issues: SeoIssue[] = [];
-  for (const c of items) {
-    const href = `/admin/content/${c.id}`;
-    const where = `${publicPath(c)} (${c.locale})`;
-    if (!c.title.trim()) issues.push({ severity: "error", kind: "Missing title", where, href, detail: "Published item has no title." });
-    if (!c.description.trim()) issues.push({ severity: "error", kind: "Missing description", where, href, detail: "Published item has no meta description." });
-    else if (c.description.length < SEO_RULES.descMin || c.description.length > SEO_RULES.descMax) issues.push({ severity: "warn", kind: "Description length", where, href, detail: `${c.description.length} characters (target ${SEO_RULES.descMin}–${SEO_RULES.descMax}).` });
-    const w = wordCount(c.body);
-    if (w < SEO_RULES.thinContentWords) issues.push({ severity: "warn", kind: "Thin content", where, href, detail: `${w} words (threshold ${SEO_RULES.thinContentWords}).` });
-    if (c.noindex) issues.push({ severity: "info", kind: "Published but noindex", where, href, detail: "Search engines are told not to index this published item." });
-    if (c.outdatedFlag) issues.push({ severity: "warn", kind: "Outdated", where, href, detail: c.outdatedFlag });
+  const items: Pick<ContentItem, "type" | "slug" | "locale" | "title" | "description">[] = [];
+  let after: string | undefined;
+  while (items.length < 2000) {
+    const batch: Pick<ContentItem, "id" | "type" | "slug" | "locale" | "title" | "description" | "body" | "noindex" | "outdatedFlag">[] = await db.contentItem.findMany({
+      where: { status: "PUBLISHED", id: { gt: after } }, orderBy: { id: "asc" }, take: 50,
+      select: { id: true, type: true, slug: true, locale: true, title: true, description: true, body: true, noindex: true, outdatedFlag: true },
+    });
+    for (const c of batch) {
+      items.push({ type: c.type, slug: c.slug, locale: c.locale, title: c.title, description: c.description });
+      const href = `/admin/content/${c.id}`;
+      const where = `${publicPath(c)} (${c.locale})`;
+      if (!c.title.trim()) issues.push({ severity: "error", kind: "Missing title", where, href, detail: "Published item has no title." });
+      if (!c.description.trim()) issues.push({ severity: "error", kind: "Missing description", where, href, detail: "Published item has no meta description." });
+      else if (c.description.length < SEO_RULES.descMin || c.description.length > SEO_RULES.descMax) issues.push({ severity: "warn", kind: "Description length", where, href, detail: `${c.description.length} characters (target ${SEO_RULES.descMin}–${SEO_RULES.descMax}).` });
+      const w = wordCount(c.body);
+      if (w < SEO_RULES.thinContentWords) issues.push({ severity: "warn", kind: "Thin content", where, href, detail: `${w} words (threshold ${SEO_RULES.thinContentWords}).` });
+      if (c.noindex) issues.push({ severity: "info", kind: "Published but noindex", where, href, detail: "Search engines are told not to index this published item." });
+      if (c.outdatedFlag) issues.push({ severity: "warn", kind: "Outdated", where, href, detail: c.outdatedFlag });
+    }
+    if (batch.length < 50) break;
+    after = batch[batch.length - 1].id;
   }
   for (const [k, v] of dupes(items, (c) => `${c.locale}|${c.title}`)) issues.push({ severity: "error", kind: "Duplicate title", where: v.map((c) => publicPath(c)).join(", "), detail: `“${k.split("|")[1]}” is used by ${v.length} published items (titles double as the H1).` });
   for (const [, v] of dupes(items, (c) => `${c.locale}|${c.description}`)) if (v[0].description.trim()) issues.push({ severity: "error", kind: "Duplicate description", where: v.map((c) => publicPath(c)).join(", "), detail: `Same meta description on ${v.length} published items.` });

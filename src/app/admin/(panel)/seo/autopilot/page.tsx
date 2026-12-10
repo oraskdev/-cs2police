@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { adminPage } from "@/lib/admin";
 import { can } from "@/lib/rbac";
-import { autopilotOverview } from "@/lib/seo-autopilot";
+import { autopilotOverview, SEO_PAGE_SIZE, type OverviewFilter } from "@/lib/seo-autopilot";
 import { Card, Empty, PageHead, fmtDT } from "@/components/admin/ui";
 import { ResultAction } from "@/components/admin/finance/ResultAction";
 
@@ -9,7 +9,6 @@ export const metadata = { title: "SEO autopilot" };
 export const dynamic = "force-dynamic";
 
 const SEV: Record<string, string> = { high: "badge-danger", medium: "badge-warn", low: "badge" };
-const SEV_ORDER: Record<string, number> = { high: 0, medium: 1, low: 2 };
 const KIND_LABEL: Record<string, string> = {
   broken_url: "Broken URL", noindex_in_sitemap: "Noindex in sitemap", canonical_mismatch: "Canonical", google_canonical: "Google canonical", robots_blocked: "robots.txt",
   google_fetch_error: "Fetch error", crawled_not_indexed: "Crawled, not indexed", not_discovered: "Not indexed yet", title_length: "Title length", title_missing: "Missing title",
@@ -17,23 +16,16 @@ const KIND_LABEL: Record<string, string> = {
   low_ctr: "Low CTR", striking_distance: "Striking distance", query_not_in_title: "Query vs title", auto_indexnow: "IndexNow", auto_sitemap: "Sitemap",
 };
 
-type Search = { status?: string; sev?: string; kind?: string; cov?: string };
+type Search = OverviewFilter;
 
 export default async function SeoAutopilotPage({ searchParams }: { searchParams: Promise<Search> }) {
   const { user } = await adminPage("analytics.read");
   const sp = await searchParams;
   const manage = can(user.role, "jobs.manage");
   const edit = can(user.role, "content.publish");
-  const o = await autopilotOverview();
+  const o = await autopilotOverview(sp);
   const status = sp.status ?? "OPEN";
-  const human = o.actions.filter((a) => !a.auto);
-  const shown = human
-    .filter((a) => (status === "ALL" ? true : a.status === status) && (!sp.sev || a.severity === sp.sev) && (!sp.kind || a.kind === sp.kind))
-    .sort((a, b) => (SEV_ORDER[a.severity] ?? 3) - (SEV_ORDER[b.severity] ?? 3) || a.path.localeCompare(b.path));
-  const autos = o.actions.filter((a) => a.auto).slice(0, 15);
-  const kinds = [...new Set(human.filter((a) => a.status === "OPEN").map((a) => a.kind))].sort();
-  const important = o.rows.filter((r) => r.important);
-  const covRows = sp.cov ? o.rows.filter((r) => (r.coverageState ?? r.verdict ?? "") === sp.cov) : [];
+  const { actions: shown, autos, kinds, important, covRows } = o;
   const q = (p: Partial<Search>) => {
     const s = new URLSearchParams(Object.entries({ status, sev: sp.sev, kind: sp.kind, ...p }).filter(([, v]) => v) as [string, string][]);
     return `/admin/seo/autopilot?${s}`;
@@ -64,20 +56,20 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card
-          title={`Actions (${shown.length})`}
+          title={`Actions (${o.actionTotal})`}
           actions={
             <div className="flex flex-wrap gap-2 text-sm">
-              {["OPEN", "DONE", "DISMISSED", "RESOLVED", "ALL"].map((st) => <Link key={st} href={q({ status: st })} className={`btn btn-sm ${status === st ? "btn-primary" : "btn-ghost"}`}>{st === "RESOLVED" ? "Auto-resolved" : st.charAt(0) + st.slice(1).toLowerCase()}</Link>)}
+              {["OPEN", "DONE", "DISMISSED", "RESOLVED", "ALL"].map((st) => <Link prefetch={false} key={st} href={q({ status: st })} className={`btn btn-sm ${status === st ? "btn-primary" : "btn-ghost"}`}>{st === "RESOLVED" ? "Auto-resolved" : st.charAt(0) + st.slice(1).toLowerCase()}</Link>)}
             </div>
           }
         >
           <div className="mb-3 flex flex-wrap gap-2 text-xs">
-            {["high", "medium", "low"].map((v) => <Link key={v} href={q({ sev: sp.sev === v ? undefined : v })} className={`badge ${sp.sev === v ? "badge-blue" : SEV[v]}`}>{v}</Link>)}
-            {kinds.map((k) => <Link key={k} href={q({ kind: sp.kind === k ? undefined : k })} className={`badge ${sp.kind === k ? "badge-blue" : ""}`}>{KIND_LABEL[k] ?? k}</Link>)}
+            {["high", "medium", "low"].map((v) => <Link prefetch={false} key={v} href={q({ sev: sp.sev === v ? undefined : v })} className={`badge ${sp.sev === v ? "badge-blue" : SEV[v]}`}>{v}</Link>)}
+            {kinds.map((k) => <Link prefetch={false} key={k} href={q({ kind: sp.kind === k ? undefined : k })} className={`badge ${sp.kind === k ? "badge-blue" : ""}`}>{KIND_LABEL[k] ?? k}</Link>)}
           </div>
           {shown.length === 0 ? <Empty>{status === "OPEN" ? (o.last ? "Nothing to do in this view." : "The first run has not happened yet. Press Run now or wait for the schedule.") : "No actions in this view."}</Empty> : (
             <ul className="divide-y divide-line">
-              {shown.slice(0, 200).map((a) => {
+              {shown.map((a) => {
                 const sug = (a.data as { suggestion?: { title: string; description: string } } | null)?.suggestion;
                 return (
                   <li key={a.id} className="py-3">
@@ -112,6 +104,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
               })}
             </ul>
           )}
+          {o.actionTotal > SEO_PAGE_SIZE && <PageLinks page={o.page} total={o.actionTotal} href={(page) => q({ page: String(page), cov: sp.cov, covPage: sp.covPage })} />}
         </Card>
 
         <div className="space-y-6">
@@ -119,7 +112,7 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
             {o.coverage.length === 0 ? <Empty>No inspections yet.</Empty> : (
               <ul className="space-y-1 text-sm">
                 {o.coverage.map(([label, count]) => (
-                  <li key={label} className="flex justify-between gap-3"><Link href={`/admin/seo/autopilot?cov=${encodeURIComponent(label)}`} className="text-blue-2 underline underline-offset-2">{label}</Link><span className="mono text-silver">{count}</span></li>
+                  <li key={label} className="flex justify-between gap-3"><Link prefetch={false} href={`/admin/seo/autopilot?cov=${encodeURIComponent(label)}`} className="text-blue-2 underline underline-offset-2">{label}</Link><span className="mono text-silver">{count}</span></li>
                 ))}
               </ul>
             )}
@@ -143,17 +136,27 @@ export default async function SeoAutopilotPage({ searchParams }: { searchParams:
       </div>
 
       {sp.cov && (
-        <Card title={`URLs: ${sp.cov} (${covRows.length})`} actions={<Link href="/admin/seo/autopilot" className="btn btn-ghost btn-sm">Close</Link>}>
-          <div className="overflow-x-auto">
+        <Card title={`URLs: ${sp.cov} (${o.coverageTotal})`} actions={<Link prefetch={false} href="/admin/seo/autopilot" className="btn btn-ghost btn-sm">Close</Link>}>
+          <div id="coverage" className="overflow-x-auto scroll-mt-32">
             <table className="table w-full text-sm">
               <thead><tr><th>Path</th><th>Last crawl</th><th>Inspected</th><th>HTTP</th><th>Title</th></tr></thead>
               <tbody>{covRows.map((r) => <tr key={r.url}><td className="mono break-all">{r.path}</td><td>{fmtDT(r.lastCrawlAt)}</td><td>{fmtDT(r.inspectedAt)}</td><td>{r.httpStatus ?? "—"}</td><td className="max-w-[28rem] truncate">{r.title ?? "—"}</td></tr>)}</tbody>
             </table>
           </div>
+          {o.coverageTotal > SEO_PAGE_SIZE && <PageLinks page={o.covPage} total={o.coverageTotal} href={(page) => q({ cov: sp.cov, covPage: String(page), page: sp.page }) + "#coverage"} />}
         </Card>
       )}
     </>
   );
+}
+
+function PageLinks({ page, total, href }: { page: number; total: number; href: (page: number) => string }) {
+  const pages = Math.ceil(total / SEO_PAGE_SIZE);
+  return <nav aria-label="Pagination" className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+    {page > 1 && <Link prefetch={false} className="btn btn-ghost btn-sm" href={href(page - 1)}>Previous</Link>}
+    <span>Page {page} of {pages}</span>
+    {page < pages && <Link prefetch={false} className="btn btn-ghost btn-sm" href={href(page + 1)}>Next</Link>}
+  </nav>;
 }
 
 function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "warn" | "danger" }) {

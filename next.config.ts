@@ -4,6 +4,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@node-rs/argon2"],
   compress: true,
+  // Leave room for concurrent renders on the 512 MiB web instance.
+  cacheMaxMemorySize: 8 * 1024 * 1024,
   reactStrictMode: true,
   images: { unoptimized: true },
   // CSS is inlined into each HTML document so session-replay tools (Microsoft Clarity) record the styles with the page.
