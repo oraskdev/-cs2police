@@ -28,7 +28,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHead title="Support inbox" lead="Messages sent through the contact page, including account appeals. Replies are stored on the ticket; email is attempted only when the ticket has an address." />
+      <PageHead title="Support inbox" lead="Review contact requests and incoming partnership emails. Staff replies are saved on each ticket." actions={<Link href="/admin/support?category=partnership" className="btn btn-ghost btn-sm">Partnership inbox</Link>} />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <Kpi label="Open" value={open} href="/admin/support?status=OPEN" sub="Waiting for staff" />
         <Kpi label="Pending" value={pending} href="/admin/support?status=PENDING" sub="Replied, waiting for user" />

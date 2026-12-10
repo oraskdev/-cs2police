@@ -488,6 +488,7 @@ model ErrorLog {
 }
 
 model Ticket {
+  receivedEmailId String? @unique
   id         String   @id @default(cuid())
   publicId   String   @unique
   userId     String?

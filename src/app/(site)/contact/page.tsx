@@ -1,3 +1,4 @@
+import { PARTNERSHIP_EMAIL } from "@/lib/partnership-address";
 import Link from "next/link";
 import { Notice } from "@/components/ui";
 import { DocPage, docMeta } from "../privacy/doc";
@@ -16,6 +17,10 @@ export default function Page() {
       lead={<p>Use this form for account help, appeals against a restriction or suspension, payment and refund questions, privacy requests, corrections and press enquiries. You will get a reference number straight away, and signed-in users can read staff replies on this page.</p>}
       aside={
         <>
+          <section className="panel p-5" id="partnerships">
+            <h2 className="display text-base font-semibold">Partnerships</h2>
+            <p className="mt-2 text-sm text-mute">For sponsorships, creator collaborations, and community partnerships, email <a className="text-blue-2 underline" href={`mailto:${PARTNERSHIP_EMAIL}`}>{PARTNERSHIP_EMAIL}</a> or choose “Partnership enquiry” in the form.</p>
+          </section>
           <Notice tone="warn" title="We cannot help with bans or reports">CS2Police is not Valve. We cannot ban or unban anyone, look up the result of a report, or pass anything to Valve. For Steam account or ban issues, use Steam Support.</Notice>
           <div className="panel p-5">
             <h2 className="display text-base font-semibold">Faster routes</h2>

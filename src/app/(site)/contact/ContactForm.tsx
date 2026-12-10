@@ -11,6 +11,7 @@ const CATEGORIES: [string, string][] = [
   ["privacy", "Privacy request"],
   ["security", "Security report"],
   ["press", "Press"],
+  ["partnership", "Partnership enquiry"],
   ["bug", "Bug report"],
   ["feedback", "General feedback about the site"],
 ];

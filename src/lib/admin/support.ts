@@ -1,3 +1,4 @@
+import { PARTNERSHIP_EMAIL } from "../partnership-address";
 import type { Prisma, Ticket } from "@prisma/client";
 import { db } from "../db";
 import { audit } from "../audit";
@@ -8,7 +9,7 @@ import type { Actor } from "./users";
 
 export const TICKET_STATUSES = ["OPEN", "PENDING", "CLOSED"] as const;
 export type TicketStatus = (typeof TICKET_STATUSES)[number];
-export const TICKET_CATEGORIES = ["general", "account", "appeal", "payment", "refund", "privacy", "security", "press", "bug", "feedback"] as const;
+export const TICKET_CATEGORIES = ["general", "account", "appeal", "payment", "refund", "privacy", "security", "press", "partnership", "bug", "feedback"] as const;
 
 /** Fixed reply templates. They only pre-fill the reply box; staff always review and edit before sending. */
 export const REPLY_TEMPLATES: { key: string; label: string; body: string }[] = [
@@ -73,7 +74,7 @@ export async function replyToTicket(actor: Actor, ticketId: string, body: string
   if (text.length < 5) throw new HttpError(400, "A reply needs at least 5 characters.", "validation");
   const t = await loadTicket(ticketId);
   let emailStatus: "SENT" | "SKIPPED" | "FAILED" = "SKIPPED"; let emailDetail: string | undefined = "ticket has no email address";
-  if (t.email) { const r = await sendEmail(t.email, `Re: [${t.publicId}] ${t.subject}`.slice(0, 200), text); emailStatus = r.status; emailDetail = r.detail; }
+  if (t.email) { const r = await sendEmail(t.email, `Re: [${t.publicId}] ${t.subject}`.slice(0, 200), text, t.category === "partnership" ? PARTNERSHIP_EMAIL : undefined); emailStatus = r.status; emailDetail = r.detail; }
   const before = { status: t.status, assigneeId: t.assigneeId };
   const after = { status: t.status === "CLOSED" ? "CLOSED" : "PENDING", assigneeId: t.assigneeId ?? actor.id };
   const m = await db.$transaction(async (tx) => {

@@ -98,7 +98,7 @@ export default async function Page() {
             <tr><td>Render</td><td>Hosting and the database</td><td>Everything stored by the service, on our behalf</td></tr>
             <tr><td>Valve (Steam Web API and Steam sign-in)</td><td>Sign-in and public profile lookups</td><td>The SteamIDs being looked up; your sign-in happens on Steam directly</td></tr>
             <tr><td>NOWPayments</td><td>Crypto invoices for the Enhanced Report</td><td>Our order ID, the price and the currency you chose; whatever you provide on their invoice page</td></tr>
-            <tr><td>Resend</td><td>Sending email — only if email is enabled on the service</td><td>Your email address and the message being sent</td></tr>
+            <tr><td>Resend</td><td>Sending service emails and receiving partnership enquiries</td><td>Email addresses, message content and any attachments you send by email</td></tr>
             {!!env.clarityId && <tr><td>Microsoft (Clarity)</td><td>Usage insight on public pages: aggregated heatmaps and session replays of how pages are used</td><td>IP address, browser details, public page addresses, clicks and scrolling. Text typed into form fields is masked by Clarity. Never loaded on private pages, cases or lookups, and skipped when your browser sends Global Privacy Control or Do Not Track</td></tr>}
             {googleTag && <tr><td>Google (Google Tag Manager and measurement products)</td><td>Audience measurement on public pages</td><td>IP address, browser details and public page addresses — never private pages, cases or lookups</td></tr>}
             <tr><td>Anthropic</td><td>AI-assisted drafting of news articles from public Valve announcements</td><td>Public source text only — no personal data, no cases, no account information</td></tr>

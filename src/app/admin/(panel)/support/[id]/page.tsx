@@ -35,7 +35,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <p className="mb-3 text-sm"><Link href="/admin/support" className="text-blue-2 hover:underline">← Support inbox</Link></p>
-      <PageHead title={t.subject} lead={`Ticket ${t.publicId} · ${t.category} · opened ${fmtDT(t.createdAt)}`} />
+      <PageHead title={t.subject} lead={`Ticket ${t.publicId} · ${t.category}${t.receivedEmailId ? " · received by email" : ""} · opened ${fmtDT(t.createdAt)}`} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
           <Card title="Conversation" actions={<span className={`badge ${t.status === "OPEN" ? "badge-warn" : t.status === "PENDING" ? "badge-blue" : ""}`}>{t.status}</span>}>
@@ -83,7 +83,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
 
           <Card title="Account context">
             {!u ? (
-              <p className="text-sm text-mute">Sent by a visitor who was not signed in. {t.email ? "They left an email address for the reply." : "No email address was given, so a reply cannot reach them."}</p>
+              <p className="text-sm text-mute">{t.receivedEmailId ? "Received from the partnership mailbox." : "Sent by a visitor who was not signed in."} {t.email ? "They left an email address for the reply." : "No email address was given, so a reply cannot reach them."}</p>
             ) : (
               <>
                 <div className="flex items-center gap-3">

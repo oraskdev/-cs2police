@@ -150,6 +150,7 @@ export default function Page() {
             <li>• The tools are free. The only paid item is an optional one-time Enhanced Report for a single case.</li>
             <li>• Its own analytics are cookieless; private case notes are encrypted.</li>
           </ul>
+          <p className="mt-4 text-sm text-mute">For sponsorships and collaborations, <Link className="text-blue-2 underline underline-offset-2" href="/contact?category=partnership#partnerships">contact the partnerships team</Link>.</p>
           <p className="mt-4 text-sm text-mute">More detail: <Link className="text-blue-2 underline underline-offset-2" href="/about">About &amp; methodology</Link>. Press questions and requests for other formats: <Link className="text-blue-2 underline underline-offset-2" href="/contact">contact us</Link> (category “Press”).</p>
         </section>
       </div>
