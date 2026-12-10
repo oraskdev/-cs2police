@@ -254,7 +254,7 @@ export function EntryPanel(props: Props) {
   return (
     <section id="enter" aria-labelledby="gw-enter-h" className="panel scroll-mt-24 p-5 md:p-6">
       <h2 id="gw-enter-h" className="display text-xl font-bold">{me?.entry ? t("gw.yourEntry", "Your entry") : t("gw.enter", "Enter the giveaway")}</h2>
-      <div className="mt-4 min-h-[7rem]">{content}</div>
+      <div className="mt-4 min-h-[12rem]">{content}</div>
     </section>
   );
 }

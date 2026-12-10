@@ -92,7 +92,7 @@
   "footer.col:Tools": "Työkalut",
   "footer.data": "Julkiset Steam-tiedot näytetään Steam Web API:n tarjoaman mukaisesti ajanlaskenta.",
   "footer.independent": "CS2Police on itsenäinen yhteisön palvelu. se ei ole sidoksissa, tukee tai liittyy Valve Corporationin, Steamin tai lainvalvontaviranomaisen kanssa. Counter-Strike ja Steam ovat Valve Corporationin tavaramerkkejä.",
-  "footer.massReport": "Ilmoita pelaaja kerran tai käytä Mass Report, kun yksi raportti ei riitä. maksettu mass report säästää tapauksen ja ilmoittaa sinulle, jos kiellon ilmestyy 90 päivän kuluessa. Emme koskaan pyydä Steam-salasanaasi.",
+  "footer.massReport": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta.",
   "footer.nav": "Jalka",
   "footer.sitemap": "Sitemappi",
   "footer.tagline": "Pelaa Fair. taistella petollisia",

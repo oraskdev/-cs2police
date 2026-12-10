@@ -92,7 +92,7 @@
   "footer.col:Tools": "工具",
   "footer.data": "公开的 Steam 数据按 Steam Web API 提供的原样显示，并附有时间戳。",
   "footer.independent": "CS2Police 是一个独立的社区服务，与 Valve Corporation、Steam 或任何执法机构均无隶属、认可或关联关系。Counter-Strike 和 Steam 是 Valve Corporation 的商标。",
-  "footer.massReport": "举报一名玩家一次；如果一次举报不够，可使用批量举报。付费批量举报会保存案件，并在 90 天内出现封禁时通知你。我们绝不会索要你的 Steam 密码。",
+  "footer.massReport": "CS2Police 绝不会代你提交举报，也无法保证任何结果。封禁只由 Valve 决定。",
   "footer.nav": "页脚",
   "footer.sitemap": "网站地图",
   "footer.tagline": "公平竞技，打击作弊。",

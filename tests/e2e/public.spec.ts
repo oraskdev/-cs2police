@@ -113,6 +113,13 @@ test.describe("report flow and account isolation", () => {
     const a = await browser.newContext({ baseURL });
     await login(a.request, ALICE);
     const page = await a.newPage();
+    // This flow starts with a resolved profile. CI has no Steam API key.
+    await page.route("**/api/lookup", (route) => route.fulfill({ json: {
+      profile: {
+        steamId: TARGET, summary: { steamId: TARGET, personaName: "Test player", profileUrl: `https://steamcommunity.com/profiles/${TARGET}`, avatar: null, visibility: 3, timeCreated: null, countryCode: null },
+        bans: null, fetchedAt: new Date().toISOString(), fromCache: true, unavailable: null,
+      },
+    } }));
     await page.goto(`/report-cs2-player?id=${TARGET}`);
     await page.locator("#ra-in").fill(TARGET);
     await page.getByRole("button", { name: "Find player" }).click();

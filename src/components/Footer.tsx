@@ -29,7 +29,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
               {t("footer.independent", "CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.")}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "Report a player once, or use Mass Report when one report is not enough. A paid mass report saves the case and notifies you if a ban appears within 90 days. We never ask for your Steam password.")}</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "CS2Police helps you prepare a report. Submit it through Steam or in the game. Valve decides on VAC bans.")}</p>
           </div>
           <nav aria-label={t("footer.nav", "Footer")} className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLS.map((c) => (

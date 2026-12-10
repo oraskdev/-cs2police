@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { hubData, PANDASCORE_CREDIT } from "@/lib/esports/data";
 import regions from "@/lib/esports/regions.json";
+import { LOCALE_INFO, isPrefixedLocale } from "@/i18n/config";
 import { pageMeta } from "@/lib/seo";
 
 const load = cache(() => hubData().catch(() => null));
@@ -15,7 +16,10 @@ export async function regionMetadata(locale: string, country: string) {
   const r = region(locale, country);
   const data = await load();
   const meta = pageMeta({ title: r.title, description: r.intro, path: regionPath(r), noindex: locale !== "en" || !data?.upcoming.length });
-  if (locale !== "en") meta.alternates = { canonical: regionPath(r) };
+  if (isPrefixedLocale(locale)) {
+    meta.alternates = { canonical: regionPath(r) };
+    meta.openGraph = { ...meta.openGraph, locale: LOCALE_INFO[locale].og };
+  }
   return meta;
 }
 

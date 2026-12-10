@@ -92,7 +92,7 @@
   "footer.col:Tools": "verktyg",
   "footer.data": "Public Steam data visas som tillhandahålls av Steam Web API med en timestamp.",
   "footer.independent": "CS2Police är en oberoende gemenskapstjänst. Det är inte anslutet till, godkända av eller kopplat till Valve Corporation, Steam eller någon brottsbekämpande byrå. Counter-Strike och Steam är varumärken för Valve Corporation.",
-  "footer.massReport": "Rapportera en spelare en gång, eller använda Mass Report när en rapport inte är tillräcklig. En betald massrapport sparar fallet och meddelar dig om ett förbud visas inom 90 dagar.",
+  "footer.massReport": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat.",
   "footer.nav": "foten",
   "footer.sitemap": "Sitemap",
   "footer.tagline": "Spela Fair. bekämpa bedragare.",

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Giveaway({ params }: Props) {
   const locale = requirePage((await params).locale, path);
   const t = getT(locale);
-  const g = await publicGiveaway();
+  const g = await publicGiveaway().catch(() => null);
   const currentTitle = g?.title === "Christmas Giveaway: win 5 knives + 5 pairs of gloves";
   const currentPrize = g?.prizeText === "5 CS2 knives and 5 pairs of CS2 gloves: 10 prizes, one per winner. The first 5 winners drawn each receive a knife and the next 5 each receive a pair of gloves. The exact items are chosen by CS2Police and announced together with the winners.";
   return <div className="container-x py-8">

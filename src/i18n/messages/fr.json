@@ -92,7 +92,7 @@
   "footer.col:Tools": "Outils",
   "footer.data": "Les données publiques de Steam sont affichées telles que fournies par la Steam Web API, avec un horodatage.",
   "footer.independent": "CS2Police est un service communautaire indépendant. Il n'est ni affilié, ni approuvé, ni lié à Valve Corporation, à Steam ou à un service de police. Counter-Strike et Steam sont des marques de Valve Corporation.",
-  "footer.massReport": "Signalez un joueur une fois, ou utilisez le Signalement massif quand un seul signalement ne suffit pas. Un signalement massif payant enregistre le dossier et vous prévient si un bannissement apparaît dans les 90 jours. Nous ne demandons jamais votre mot de passe Steam.",
+  "footer.massReport": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements.",
   "footer.nav": "Pied de page",
   "footer.sitemap": "Plan du site",
   "footer.tagline": "Jouez fair-play. Combattez les tricheurs.",

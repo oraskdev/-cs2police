@@ -92,7 +92,7 @@
   "footer.col:Tools": "Narzędzia",
   "footer.data": "Publiczne dane Steam są wyświetlane tak, jak dostarcza je Steam Web API, wraz ze znacznikiem czasu.",
   "footer.independent": "CS2Police to niezależny serwis społecznościowy. Nie jest powiązany z Valve Corporation, Steam ani żadnymi organami ścigania, ani przez nie popierany. Counter-Strike i Steam są znakami towarowymi Valve Corporation.",
-  "footer.massReport": "Zgłoś gracza raz albo użyj Masowego zgłoszenia, gdy jedno zgłoszenie nie wystarcza. Płatne masowe zgłoszenie zapisuje sprawę i powiadomi Cię, jeśli w ciągu 90 dni pojawi się ban. Nigdy nie prosimy o hasło do Steam.",
+  "footer.massReport": "CS2Police nigdy nie wysyła zgłoszeń za Ciebie i nie może zagwarantować żadnego wyniku. O banach decyduje wyłącznie Valve.",
   "footer.nav": "Stopka",
   "footer.sitemap": "Mapa strony",
   "footer.tagline": "Graj fair. Walcz z oszustami.",

@@ -79,10 +79,17 @@ export default async function GiveawayPage() {
             <p className="flex flex-wrap items-center gap-3"><span className="eyebrow">Giveaway · free to enter</span>{stateBadge}</p>
             <h1 className="mt-3 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">{g.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#cdd8ea]">{g.prizeText}</p>
-            {g.open && <a href="#enter" className="btn btn-primary mt-4 lg:hidden">Go to free entry</a>}
           </header>
 
-          <div className="panel mt-6 grid gap-5 p-5 sm:grid-cols-2">
+        </div>
+
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <EntryPanel open={g.open} endsAt={g.endsAt} status={g.status} notStarted={notStarted} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
+          <Notice title="No purchase necessary">Free to enter. One entry per person and Steam account. 18+ or the age of majority where you live. Void where prohibited. See the <Link className="text-blue-2 underline underline-offset-2" href="/giveaway/rules">official rules</Link>.</Notice>
+          <p className="text-xs leading-relaxed text-dim">Not sponsored, endorsed or administered by Valve Corporation or Steam.</p>
+        </div>
+
+          <div className="panel min-w-0 lg:col-start-1 lg:row-start-2 grid gap-5 p-5 sm:grid-cols-2">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-dim">{g.open ? "Entries close in" : notStarted ? "Entries open" : "Entry period"}</p>
               <div className="mt-2">{g.open ? <Countdown endsAt={g.endsAt} /> : <p className="mono text-sm font-semibold text-mute">{notStarted ? <time dateTime={g.startsAt}>{fmtEnd(g.startsAt)}</time> : "Entries are closed. Winners will be announced here."}</p>}</div>
@@ -97,13 +104,6 @@ export default async function GiveawayPage() {
               </div>
             </dl>
           </div>
-        </div>
-
-        <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <EntryPanel open={g.open} endsAt={g.endsAt} status={g.status} notStarted={notStarted} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
-          <Notice title="No purchase necessary">Free to enter. One entry per person and Steam account. 18+ or the age of majority where you live. Void where prohibited. See the <Link className="text-blue-2 underline underline-offset-2" href="/giveaway/rules">official rules</Link>.</Notice>
-          <p className="text-xs leading-relaxed text-dim">Not sponsored, endorsed or administered by Valve Corporation or Steam.</p>
-        </div>
 
         <div className="min-w-0 lg:col-start-1">
           {isSeasonal(g.title) && (

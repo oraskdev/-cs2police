@@ -92,7 +92,7 @@
   "footer.col:Tools": "Tools",
   "footer.data": "Öffentliche Steam-Daten werden so angezeigt, wie sie die Steam Web API liefert, mit Zeitstempel.",
   "footer.independent": "CS2Police ist ein unabhängiger Community-Dienst. Er ist nicht mit der Valve Corporation, Steam oder einer Strafverfolgungsbehörde verbunden, von ihnen unterstützt oder ihnen angeschlossen. Counter-Strike und Steam sind Marken der Valve Corporation.",
-  "footer.massReport": "Melde einen Spieler einmal oder nutze Mass Report, wenn eine Meldung nicht reicht. Ein bezahlter Mass Report speichert den Fall und benachrichtigt dich, wenn innerhalb von 90 Tagen eine Sperre erscheint. Wir fragen nie nach deinem Steam-Passwort.",
+  "footer.massReport": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve.",
   "footer.nav": "Fußzeile",
   "footer.sitemap": "Sitemap",
   "footer.tagline": "Fair spielen. Cheater bekämpfen.",
