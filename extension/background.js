@@ -15,3 +15,17 @@ chrome.runtime.onMessage.addListener(function (m, sender) {
     }
   });
 });
+
+// Only extension pages and the worker can read the credential from storage.
+const secureStorage = chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (sender.id !== chrome.runtime.id || sender.frameId !== 0 || sender.url?.split(/[?#]/)[0] !== "https://cs2police.com/chrome-extension/connect") return;
+  if (typeof message.connectRewards !== "string" || !/^[\w-]{1,128}\.[0-9a-f]{64}$/.test(message.connectRewards)) return;
+  secureStorage.then(() => chrome.storage.local.set({ rewardConnection: message.connectRewards }))
+    .then(() => respond({ ok: true }), () => respond({ ok: false }));
+  return true;
+});
+
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") void chrome.tabs.create({ url: "https://cs2police.com/chrome-extension/connect" });
+});

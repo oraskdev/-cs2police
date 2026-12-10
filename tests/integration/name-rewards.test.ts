@@ -70,3 +70,13 @@ it("checks every due member across Steam batches, including members above 100", 
   expect(await observeRewards()).toMatchObject({ checked: 101, earned: 0, unavailable: 0 });
   expect(vi.mocked(fetchSummaries).mock.calls.map(([ids]) => ids.length)).toEqual([100, 1]);
 });
+
+it("limits the Chrome credential to an active website session and rejects a tampered signature", async () => {
+  const { rewardConnection, rewardViewer } = await import("@/lib/reward-connection");
+  const session = await db.session.create({ data: { userId: member.id, tokenHash: "name-rewards-connection-test", expiresAt: new Date(Date.now() + HOUR) } });
+  const token = rewardConnection(session.id);
+  expect((await rewardViewer("Bearer " + token)).id).toBe(member.id);
+  await expect(rewardViewer("Bearer " + token + "1")).rejects.toMatchObject({ status: 401 });
+  await db.session.update({ where: { id: session.id }, data: { revokedAt: new Date() } });
+  await expect(rewardViewer("Bearer " + token)).rejects.toMatchObject({ status: 401 });
+});

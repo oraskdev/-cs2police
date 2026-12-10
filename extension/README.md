@@ -14,9 +14,9 @@ In both cases a small helper panel shows the report text with a Copy button and 
 button** so the only remaining action is one press.
 
 **It never presses Submit.** The report is filed only when the user presses Steam's button, from their own
-signed-in Steam session. Opening the popup fetches a read-only reward summary from cs2police.com using the existing signed-in site session. The popup stores no credentials or reward data. Enrollment and redemption use the website. The popup links to the full dashboard for all other account features.
+signed-in Steam session. Opening the popup fetches a read-only reward summary from cs2police.com using a read-only credential saved in local extension storage when installation opens the signed-in CS2Police connection page. Signing out or expiring the website session invalidates it. Reward data stays in the popup. Enrollment and redemption use the website. The popup links to the full dashboard for all other account features.
 
-The extension uses activeTab and scripting for the Steam report helper, a background worker for a user-triggered form action, and host access to steamcommunity.com and cs2police.com. It does not request the cookies API.
+The extension uses local storage for the connection, activeTab and scripting for the Steam report helper, a background worker for a user-triggered form action, and host access to steamcommunity.com and cs2police.com. It does not request the cookies API.
 
 Steam's page structure is not documented and can change. Every step is best-effort and falls back to a written
 instruction in the helper panel; the text is always available to copy. **Test on a signed-in Steam account before

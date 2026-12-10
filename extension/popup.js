@@ -44,11 +44,19 @@ async function loadRewards() {
   const label = document.getElementById("reward");
   const link = document.getElementById("reward-link");
   try {
-    const response = await fetch("https://cs2police.com/api/name-rewards", { credentials: "include", cache: "no-store", signal: AbortSignal.timeout(10000) });
+    const { rewardConnection } = await chrome.storage.local.get("rewardConnection");
+    function connect() {
+      account.textContent = "Open CS2Police to sign in and see your rewards.";
+      link.textContent = "Open my dashboard";
+      link.href = "https://cs2police.com/chrome-extension/connect";
+    }
+    if (!rewardConnection) { connect(); return; }
+    const response = await fetch("https://cs2police.com/api/name-rewards", {
+      headers: { Authorization: "Bearer " + rewardConnection }, credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(10000),
+    });
     if (response.status === 401) {
-      account.textContent = "Sign in with Steam on CS2Police to see your rewards here.";
-      link.textContent = "Sign in with Steam";
-      link.href = "https://cs2police.com/api/auth/steam/login?next=%2Fdashboard%3Ftab%3Drewards";
+      await chrome.storage.local.remove("rewardConnection");
+      connect();
       return;
     }
     if (!response.ok) throw new Error();

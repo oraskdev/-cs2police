@@ -1,3 +1,4 @@
+import { rewardViewer } from "@/lib/reward-connection";
 import { z } from "zod";
 import { body, json, route } from "@/lib/http";
 import { requireUser } from "@/lib/session";
@@ -15,8 +16,9 @@ export const POST = route(async (req) => {
 });
 
 /** Read-only summary for the Chrome popup. The session determines whose balance is returned. */
-export const GET = route(async () => {
-  const { user } = await requireUser();
+export const GET = route(async (req) => {
+  const auth = req.headers.get("authorization");
+  const user = auth ? await rewardViewer(auth) : (await requireUser()).user;
   const { place, open } = await rewardStatus(user.id);
   const hours = place ? Math.floor(place.progressMs / HOUR) : 0;
   return json({ name: user.personaName, open, reward: place && {

@@ -1,8 +1,10 @@
+import { chromeStoreUrl } from "@/lib/chrome-store";
 import Link from "next/link";
 import { HOUR, rewardStatus } from "@/lib/name-rewards";
 import { RewardAction } from "./Actions";
 
 export async function Pilot({ userId }: { userId?: string }) {
+  const store = chromeStoreUrl();
   const { open, place } = await rewardStatus(userId);
   const hours = place ? Math.floor(place.progressMs / HOUR) : 0;
   return <section id="skin-credit" className="panel scroll-mt-24 space-y-4 p-5">
@@ -19,6 +21,6 @@ export async function Pilot({ userId }: { userId?: string }) {
       {userId ? <RewardAction action="enroll" /> : <a className="btn btn-primary" href="/api/auth/steam/login?next=%2Fsupporter%23skin-credit">Sign in with Steam to start earning</a>}
     </> : <p role="status">New enrollments are paused. Existing members can continue earning and redeeming in their dashboard.</p>}
     {userId && <Link className="text-sm text-blue-2 underline" href="/dashboard?tab=rewards">View my rewards dashboard</Link>}
-    {userId && <Link className="ms-3 text-sm text-blue-2 underline" href="/chrome-extension">Get the Chrome extension</Link>}
+    {userId && store && <a className="btn btn-primary ms-3" href={store}>Add to Chrome</a>}
   </section>;
 }

@@ -1,3 +1,4 @@
+import { chromeStoreUrl } from "@/lib/chrome-store";
 import Link from "next/link";
 import { Suspense } from "react";
 import { adminPage } from "@/lib/admin";
@@ -21,7 +22,7 @@ async function Distribution() {
   const rows: Dist[] = [
     { name: "Discord", state: discordCreds && discordFlag ? "configured" : "not configured", detail: `Credentials (DISCORD_BOT_TOKEN + DISCORD_PUBLIC_KEY): ${discordCreds ? "configured" : "missing"} · flag.discord: ${discordFlag ? "on" : "off"}` },
     { name: "Telegram", state: integ.TELEGRAM_BOT_TOKEN === "configured" && telegramFlag ? "configured" : "not configured", detail: `Credential (TELEGRAM_BOT_TOKEN): ${integ.TELEGRAM_BOT_TOKEN} · flag.telegram: ${telegramFlag ? "on" : "off"}` },
-    { name: "Browser extension", state: "configured", detail: "The desktop Chrome download and install instructions are at /chrome-extension. The toolbar shows hourly reward progress and links to the member dashboard." },
+    { name: "Browser extension", state: chromeStoreUrl() ? "configured" : "not configured", detail: "The install button at /chrome-extension uses the published Chrome Web Store listing. The toolbar shows reward progress and links to the full dashboard." },
     { name: "Embeds", state: embed.ok ? "configured" : "not configured", detail: `Self-check of /embed: ${http(embed)}. Embed traffic is attributed when links carry utm_medium=embed.` },
     { name: "RSS feed", state: rss.ok ? "configured" : "not configured", detail: `Self-check of /news/rss.xml: ${http(rss)}` },
     { name: "PWA (installable app)", state: manifest.ok && sw.ok ? "configured" : "not configured", detail: `Self-check of /manifest.webmanifest: ${http(manifest)} · /sw.js: ${http(sw)}` },

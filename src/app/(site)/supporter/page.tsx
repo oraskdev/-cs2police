@@ -1,3 +1,4 @@
+import { chromeStoreUrl } from "@/lib/chrome-store";
 import Link from "next/link";
 import { CopyButton } from "@/components/client-ui";
 import { SaveSite } from "@/components/favorites/SaveSite";
@@ -14,6 +15,7 @@ export const metadata = pageMeta({ path: "/supporter", title: "CS2Police Steam N
 
 export default async function SupporterPage() {
   const auth = await getAuth();
+  const store = chromeStoreUrl();
   return <div className="container-x max-w-3xl space-y-6 py-10">
     <Crumbs items={[{ name: "Home", href: "/" }, { name: "Steam name perks" }]} />
     <h1 className="text-4xl font-bold">Steam name perks</h1>
@@ -30,7 +32,7 @@ export default async function SupporterPage() {
       <p className="text-sm text-mute">Add the tag to your Steam profile name and save it. CS2Police checks the public display name on the Steam account you sign in with.</p>
       <Claim signedIn={!!auth} />
     </section>
-    <Link className="inline-block text-blue-2 underline" href="/chrome-extension">Check your reward hours from Chrome</Link>
+    {store && !auth && <a className="btn btn-primary" href={store}>Add to Chrome</a>}
     <SaveSite />
     <Link className="inline-block text-blue-2 underline" href="/giveaway">See the current giveaway and its entry rules</Link>
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Steam name perks", path: "/supporter" }])} />
