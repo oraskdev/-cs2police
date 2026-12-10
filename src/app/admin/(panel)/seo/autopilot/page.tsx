@@ -18,9 +18,9 @@ const KIND_LABEL: Record<string, string> = {
 
 type Search = OverviewFilter;
 
-export default async function SeoAutopilotPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default async function SeoAutopilotPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { user } = await adminPage("analytics.read");
-  const sp = await searchParams;
+  const sp: Search = Object.fromEntries(Object.entries(await searchParams).filter((v): v is [string, string] => typeof v[1] === "string"));
   const manage = can(user.role, "jobs.manage");
   const edit = can(user.role, "content.publish");
   const o = await autopilotOverview(sp);

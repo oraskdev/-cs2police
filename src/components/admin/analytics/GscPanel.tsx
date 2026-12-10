@@ -58,13 +58,13 @@ export async function GscPanel({ days, hrefFor }: { days: GscDays; hrefFor: (d: 
   const r = await gscReport(days);
   const picker = (
     <nav aria-label="Search Console date range" className="flex flex-wrap gap-2">
-      {GSC_RANGES.map((d) => <Link key={d} href={hrefFor(d)} aria-current={d === days ? "true" : undefined} className={`btn btn-sm ${d === days ? "btn-primary" : "btn-ghost"}`}>{d} days</Link>)}
+      {GSC_RANGES.map((d) => <Link prefetch={false} key={d} href={hrefFor(d)} aria-current={d === days ? "true" : undefined} className={`btn btn-sm ${d === days ? "btn-primary" : "btn-ghost"}`}>{d} days</Link>)}
     </nav>
   );
   if (r.state !== "ok") {
     const badge = r.state === "error" ? <span className="badge badge-danger">Error{r.status ? ` · HTTP ${r.status}` : ""}</span> : r.state === "disabled" ? <span className="badge badge-warn">Switched off</span> : <span className="badge badge-warn">Not configured</span>;
     return (
-      <Card title="Google Search Console" actions={<Link className="text-xs font-semibold text-blue-2" href="/admin/integrations">Integration status →</Link>}>
+      <Card title="Google Search Console" actions={<Link prefetch={false} className="text-xs font-semibold text-blue-2" href="/admin/integrations">Integration status →</Link>}>
         <p>{badge}</p>
         <p className="mt-2 text-sm text-mute">{r.detail}</p>
         <Note>Nothing is shown when the API is not available — no numbers are estimated. {r.state === "error" && r.status === 403 ? "HTTP 403 usually means the service account has not been added as a user of this property in Search Console." : ""}</Note>
