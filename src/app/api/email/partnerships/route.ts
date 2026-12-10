@@ -20,6 +20,6 @@ export const POST = route(async (req) => {
   let event: unknown;
   try { event = verifyEmailEvent(Buffer.concat(chunks).toString("utf8"), req.headers, secret); }
   catch { return fail(401, "Invalid event signature."); }
-  await importPartnershipEmail(event, process.env.RESEND_RECEIVING_API_KEY || env.resendApiKey);
-  return json({ ok: true });
+  const reference = await importPartnershipEmail(event, process.env.RESEND_RECEIVING_API_KEY || env.resendApiKey);
+  return json({ ok: true, reference });
 }, { csrf: false });

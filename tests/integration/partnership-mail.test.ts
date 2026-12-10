@@ -30,9 +30,10 @@ describe("partnership mailbox", () => {
       id, to, from: "Partner <sender@example.org>", reply_to: ["reply@example.org"], subject: "Partnership",
       text: null, html: "<p>Hello <b>CS2Police</b></p>", attachments: [{ filename: "brief.pdf" }],
     }));
-    await Promise.all([importPartnershipEmail(event, "test"), importPartnershipEmail(event, "test")]);
+    const receipts = await Promise.all([importPartnershipEmail(event, "test"), importPartnershipEmail(event, "test")]);
     const ticket = await db.ticket.findUniqueOrThrow({ where: { receivedEmailId: id }, include: { messages: true } });
     expect(ticket).toMatchObject({ category: "partnership", email: "reply@example.org", status: "OPEN", userId: null });
+    expect(receipts).toEqual([ticket.publicId, ticket.publicId]);
     expect(ticket.messages).toHaveLength(1);
     expect(ticket.messages[0].body).toContain("Hello CS2Police");
     expect(ticket.messages[0].body).toContain("brief.pdf");

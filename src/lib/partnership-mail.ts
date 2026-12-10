@@ -39,7 +39,10 @@ export async function importPartnershipEmail(event: unknown, apiKey: string | un
   if (envelope.type !== "email.received") return;
   const data = receivedEvent.parse(envelope.data);
   if (!isPartnershipMail(data)) return;
-  if (await db.ticket.findUnique({ where: { receivedEmailId: data.email_id }, select: { id: true } })) return;
+  const where = { receivedEmailId: data.email_id };
+  const select = { publicId: true } as const;
+  const existing = await db.ticket.findUnique({ where, select });
+  if (existing) return existing.publicId;
   if (!apiKey) throw new Error("Receiving API key is missing");
   const res = await providerFetch("resend-receiving", `https://api.resend.com/emails/receiving/${data.email_id}?html_format=cid`, {
     headers: { Authorization: `Bearer ${apiKey}` }, cache: "no-store",
@@ -55,13 +58,17 @@ export async function importPartnershipEmail(event: unknown, apiKey: string | un
     files.length ? `Attachments held in Resend: ${files.join(", ")}` : "",
   ].filter(Boolean).join("\n\n").replaceAll("\u0000", "");
   try {
-    await db.ticket.create({ data: {
+    const ticket = await db.ticket.create({ select, data: {
       receivedEmailId: mail.id, publicId: publicId("T", 8), category: "partnership",
       email: (mail.reply_to ?? []).map(mailbox).find(Boolean) ?? mailbox(mail.from),
       subject: mail.subject?.replaceAll("\u0000", "").trim() || "(No subject)", messages: { create: { body } },
     } });
+    return ticket.publicId;
   } catch (e) {
-    if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002" &&
-      await db.ticket.findUnique({ where: { receivedEmailId: mail.id }, select: { id: true } }))) throw e;
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+      const duplicate = await db.ticket.findUnique({ where, select });
+      if (duplicate) return duplicate.publicId;
+    }
+    throw e;
   }
 }
