@@ -6,10 +6,11 @@ import { SUPPORTER_TAG } from "@/lib/supporter";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { Pilot } from "@/components/name-rewards/Pilot";
 import { Claim } from "./Claim";
 
 export const dynamic = "force-dynamic";
-export const metadata = pageMeta({ path: "/supporter", title: "CS2Police Steam Name Perks and Practice Downloads", description: "Add CS2Police.com to your Steam display name to unlock a local CS2 practice preset and your personal 30-day training export. See how to verify your name." });
+export const metadata = pageMeta({ path: "/supporter", title: "CS2Police Steam Name Perks and Practice Downloads", description: "Earn $1.68 in CS2 skin credit for seven verified days with CS2Police in your Steam name. Check eligibility, Steam delivery and supporter practice downloads." });
 
 export default async function SupporterPage() {
   const auth = await getAuth();
@@ -21,6 +22,7 @@ export default async function SupporterPage() {
       <li><strong>Local practice preset.</strong> Start a long practice round with instant buying anywhere and a full practice budget.</li>
       <li><strong>Personal training log.</strong> Export the last 30 days of your signed-in CS2Police drills with scores, times and durations in a spreadsheet.</li>
     </ul>
+    <Pilot userId={auth?.user.id} />
     <section className="panel space-y-4 p-5">
       <h2 className="text-2xl font-bold">Add the tag and claim your perks</h2>
       <p>For example, <span dir="ltr" className="mono">Alex | CS2Police.com</span>.</p>
@@ -28,6 +30,7 @@ export default async function SupporterPage() {
       <p className="text-sm text-mute">Add the tag to your Steam profile name and save it. CS2Police checks the public display name on the Steam account you sign in with.</p>
       <Claim signedIn={!!auth} />
     </section>
+    <Link className="inline-block text-blue-2 underline" href="/chrome-extension">Check your reward hours from Chrome</Link>
     <SaveSite />
     <Link className="inline-block text-blue-2 underline" href="/giveaway">See the current giveaway and its entry rules</Link>
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Steam name perks", path: "/supporter" }])} />

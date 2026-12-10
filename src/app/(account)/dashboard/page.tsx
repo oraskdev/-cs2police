@@ -1,3 +1,4 @@
+import { Pilot } from "@/components/name-rewards/Pilot";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { pageUser } from "@/lib/guard";
@@ -31,6 +32,7 @@ export const metadata = { title: "Your dashboard" };
 
 const TABS = [
   ["profile", "Profile"],
+  ["rewards", "Skin rewards"],
   ["companion", "Command Center"],
   ["cases", "Cases"],
   ["watchlist", "Watchlist"],
@@ -108,6 +110,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </nav>
 
       <div className="mt-6 grid min-w-0 gap-6">
+        {tab === "rewards" && <Pilot userId={user.id} />}
         {tab === "profile" && <ProfileTab user={user} sessionId={session.id} />}
         {tab === "companion" && <Section id="companion-h" title="Your Command Center" lead="Your widgets, in the order you choose. Each one says where its numbers come from: Steam, your own entries, your saved results or an estimate."><CommandCenter user={user} /></Section>}
         {tab === "cases" && <CasesTab userId={user.id} />}

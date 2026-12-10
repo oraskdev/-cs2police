@@ -38,3 +38,40 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   check.addEventListener("click", () => open("/steam-profile-checker", "q"));
   report.addEventListener("click", () => open("/report-cs2-player", "id"));
 });
+
+async function loadRewards() {
+  const account = document.getElementById("account");
+  const label = document.getElementById("reward");
+  const link = document.getElementById("reward-link");
+  try {
+    const response = await fetch("https://cs2police.com/api/name-rewards", { credentials: "include", cache: "no-store", signal: AbortSignal.timeout(10000) });
+    if (response.status === 401) {
+      account.textContent = "Sign in with Steam on CS2Police to see your rewards here.";
+      link.textContent = "Sign in with Steam";
+      link.href = "https://cs2police.com/api/auth/steam/login?next=%2Fdashboard%3Ftab%3Drewards";
+      return;
+    }
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    account.textContent = data.name;
+    const reward = data.reward;
+    if (!reward) {
+      label.textContent = data.open ? "Earn a skin for 168 verified hours." : "New reward enrollments are paused.";
+      return;
+    }
+    const states = { earning: "Earning skin credit", earned: "Ready to redeem", requested: "Awaiting Steam delivery", delivered: "Skin delivered" };
+    label.textContent = states[reward.state];
+    const hours = document.getElementById("hours");
+    hours.value = reward.hours;
+    hours.classList.remove("hidden");
+    const usd = (cents) => "$" + (cents / 100).toFixed(2);
+    document.getElementById("balance").textContent = reward.state === "delivered"
+      ? reward.skin + " · " + usd(reward.steamPriceCents) + " on Steam · " + reward.priceDate.slice(0, 10)
+      : reward.hours + "/168 verified hours · " + usd(reward.pendingCents) + " pending · " + usd(reward.availableCents) + " redeemable";
+    const observations = { match: "Tag verified", missing: "Tag missing", unknown: "Verification paused" };
+    document.getElementById("checked").textContent = observations[reward.observation] + " · " + new Date(reward.checkedAt).toLocaleString();
+  } catch {
+    account.textContent = "Couldn’t load your rewards. Reopen the popup to retry or visit your dashboard.";
+  }
+}
+void loadRewards();

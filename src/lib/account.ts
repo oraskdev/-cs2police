@@ -172,6 +172,10 @@ const num = (d: { toString(): string } | null | undefined) => (d === null || d =
 export async function exportUserData(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) throw new HttpError(404, "Account not found.", "not_found");
+  const nameReward = await db.nameRewardMember.findUnique({ where: { userId }, select: {
+    enrolledAt: true, checkedAt: true, observation: true, progressMs: true, earnedAt: true, requestedAt: true,
+    deliveredAt: true, offerId: true, skin: true, steamPriceCents: true, priceDate: true,
+  } });
   const inventoryLeaderboard = await db.inventoryLeaderboardEntry.findUnique({ where: { steamId: user.steamId } });
   const inventoryExclusion = await db.inventoryExclusion.findUnique({ where: { steamId: user.steamId } });
   const [cases, watchlist, orders, entitlements, notifications, tickets, savedConfigs, sessions, abuseReports, pageViews, events] = await Promise.all([
@@ -219,6 +223,7 @@ export async function exportUserData(userId: string) {
   const community = await exportCommunity(userId);
 
   return {
+    nameReward,
     export: {
       generatedAt: new Date().toISOString(),
       service: "CS2Police.com",
@@ -353,6 +358,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await eraseShares(tx, userId);
     // Team Finder listing, contact requests, blocks, team memberships and unfinished tournaments they organized.
     await eraseCommunity(tx, userId);
+    await tx.nameRewardMember.updateMany({ where: { userId }, data: { userId: null, tradeUrlEnc: null, nextCheckAt: null, revision: { increment: 1 } } });
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.
     await tx.inventoryExclusion.upsert({ where: { steamId: user.steamId }, create: { steamId: user.steamId, reason: "CS2Police account deleted", source: "system", by: userId }, update: {} });

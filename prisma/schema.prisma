@@ -24,6 +24,7 @@ enum UserState {
 }
 
 model User {
+  nameReward NameRewardMember?
   id                 String    @id @default(cuid())
   steamId            String    @unique
   personaName        String
@@ -1903,4 +1904,32 @@ model TranslationReview {
   updatedAt    DateTime @updatedAt
 
   @@unique([locale, path])
+}
+
+model NameRewardProgram {
+  id   Int     @id
+  open Boolean @default(true)
+}
+
+model NameRewardMember {
+  number          Int       @id @default(autoincrement())
+  userId          String?   @unique
+  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  accountKey      String    @unique
+  enrolledAt      DateTime  @default(now())
+  progressMs      Int       @default(0)
+  observation     String
+  checkedAt       DateTime
+  nextCheckAt     DateTime?
+  earnedAt        DateTime?
+  requestedAt     DateTime?
+  tradeUrlEnc     String?
+  deliveredAt     DateTime?
+  offerId         String?   @unique
+  skin            String?
+  steamPriceCents Int?
+  priceDate       DateTime? @db.Date
+  revision        Int       @default(0)
+
+  @@index([nextCheckAt])
 }

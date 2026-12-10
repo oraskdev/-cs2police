@@ -94,7 +94,9 @@ export default async function SearchConsolePage() {
           </table></div>
           {!digest.previous && <p className="text-sm text-mute">Google returned no comparison for the previous calendar day.</p>}
           <h3 className="mt-4 font-semibold">Most-seen pages with zero clicks</h3>
-          {digest.opportunities.length ? <ol className="mt-2 space-y-1">{digest.opportunities.map((p) => <li key={p.url} className="break-all text-sm">{path(p.url)} · {n(p.impressions)} impressions · avg. position {p.position.toFixed(1)}</li>)}</ol> : <p className="text-sm text-mute">No reported page had impressions and zero clicks on this date.</p>}
+          {digest.opportunities.length ? <ol className="mt-2 space-y-1">{digest.opportunities.map((p) => <li key={p.url} className="break-all text-sm">{path(p.url)} · {n(p.impressions)} impressions · avg. position {p.position.toFixed(1)}
+            {p.queries && <span className="block ps-4 text-mute">{p.queries.length ? p.queries.map((q) => q.term + " (" + q.impressions + " impressions, position " + q.position.toFixed(1) + ")").join(" · ") : "Individual search terms unavailable for this day."}</span>}
+          </li>)}</ol> : <p className="text-sm text-mute">No reported page had impressions and zero clicks on this date.</p>}
         </> : <Empty>The daily worker is waiting for its first finalized Search Console report.</Empty>}
       </Card>}
 
@@ -118,6 +120,7 @@ export default async function SearchConsolePage() {
         return (
           <div className="grid gap-4">
             <p className="text-sm text-mute">{r.siteUrl} · {r.windows.cur.start} to {r.windows.cur.end} vs {r.windows.prev.start} to {r.windows.prev.end} · last updated {fmtDT(r.fetchedAt)} (cached for one hour)</p>
+            <h2 className="mt-3 text-xl font-semibold">28-day search totals</h2>
             <Kpis r={r} />
 
             <Card title="Daily trend">

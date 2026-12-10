@@ -80,6 +80,7 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "esports.teams", intervalSec: 21600, description: "Refresh team details and rosters from PandaScore for teams in stored matches" },
   { type: "seo.inspect", intervalSec: 7200, description: "SEO autopilot: Google URL Inspection for up to 30 sitemap URLs (key pages daily, then never-checked, not-indexed, stale)" },
   { type: "seo.audit", intervalSec: 43200, description: "SEO autopilot: live audit of every sitemap URL (status, noindex, canonical, title, description, H1)" },
+  { type: "rewards.names", intervalSec: 300, description: "Check pilot accounts due for hourly Steam name verification" },
   { type: "seo.daily_search", intervalSec: 86400, description: "Refresh the private daily search summary using finalized Google Search Console data" },
   { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
   { type: "demo.cleanup", intervalSec: 3600, description: "Demo analysis: fail uploads stuck for over an hour and delete orphaned temporary demo files" },

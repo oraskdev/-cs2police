@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CS2Police Report Helper</title>
+<title>CS2Police Dashboard</title>
 <style>
-  body { margin: 0; width: 300px; padding: 14px; background: #0B111B; color: #E6EDF7; font: 14px/1.45 system-ui, sans-serif; }
+  body { margin: 0; width: 320px; padding: 14px; background: #0B111B; color: #E6EDF7; font: 14px/1.45 system-ui, sans-serif; }
   h1 { font-size: 15px; margin: 0 0 4px; }
   h1 b { color: #428DFF; }
   p { margin: 0 0 10px; color: #A3B3CC; }
@@ -14,11 +14,28 @@
   button:disabled { opacity: .5; cursor: not-allowed; }
   .sep { border: 0; border-top: 1px solid #1d2c44; margin: 10px 0; }
   small { display: block; margin-top: 8px; color: #8496B3; }
+  a { color: #91bcff; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 12px; }
+  progress { width:100%; accent-color:#428dff; }
+  h2 { font-size:14px; margin-bottom:4px; }
   .hidden { display: none; }
 </style>
 </head>
 <body>
-  <h1>CS2<b>POLICE</b> report helper</h1>
+  <h1>CS2<b>POLICE</b> dashboard</h1>
+  <p id="account" aria-live="polite">Loading your account…</p>
+  <section aria-label="Steam name rewards">
+    <strong id="reward"></strong>
+    <progress id="hours" class="hidden" max="168" value="0" aria-label="Verified hours"></progress>
+    <p id="balance"></p><small id="checked"></small>
+    <a id="reward-link" target="_blank" rel="noopener" href="https://cs2police.com/dashboard?tab=rewards">Open my rewards</a>
+  </section>
+  <nav aria-label="Dashboard" style="margin-top:10px">
+    <a target="_blank" rel="noopener" href="https://cs2police.com/dashboard">Full dashboard</a>
+    <a target="_blank" rel="noopener" href="https://cs2police.com/dashboard?tab=favorites">Favorites</a>
+    <a target="_blank" rel="noopener" href="https://cs2police.com/dashboard?tab=notifications">Notifications</a>
+    <a target="_blank" rel="noopener" href="https://cs2police.com/dashboard?tab=training">Training</a>
+  </nav><hr class="sep"><h2>Steam profile tools</h2>
   <p id="msg">Checking the current tab…</p>
 
   <div id="pick" class="hidden">

@@ -17,6 +17,7 @@ import { evaluateAlerts } from "../skins/alerts";
 import { importCatalog } from "../skins/catalog";
 import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
+import { observeRewards } from "../name-rewards";
 import { refreshDailySearchSummary } from "../admin/daily-search";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
@@ -223,6 +224,7 @@ export const handlers: Record<string, Handler> = {
 
   "seo.inspect": async (payload) => runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
   "seo.audit": async () => runAudit(),
+  "rewards.names": observeRewards,
   "seo.daily_search": refreshDailySearchSummary,
   "seo.autopilot": async () => runAutopilot() as unknown as Record<string, unknown>,
 

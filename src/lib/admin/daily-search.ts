@@ -34,11 +34,20 @@ export async function refreshDailySearchSummary() {
   if (!date) return { skipped: "No finalized search data in the last two weeks" };
   const pages = await searchRange(c, ["page"], date, date, 25000, "final");
   const summary = dailySearchSummary(days, pages, now.toISOString())!;
-  await db.setting.upsert({ where: { key: key(c.siteUrl) }, create: { key: key(c.siteUrl), value: summary }, update: { value: summary } });
+  const opportunities = await Promise.all(summary.opportunities.map(async (page) => {
+    const rows = await searchRange(c, ["query"], date, date, 25000, "final", page.url).catch(() => []);
+    const queries = rows.filter((r) => r.keys?.[0]).sort((a, b) => b.impressions - a.impressions).slice(0, 3)
+      .map((r) => ({ term: r.keys![0], impressions: r.impressions, position: r.position }));
+    return { ...page, queries };
+  }));
+  const report = { ...summary, opportunities };
+  await db.setting.upsert({ where: { key: key(c.siteUrl) }, create: { key: key(c.siteUrl), value: report }, update: { value: report } });
   return { date, pagesReported: pages.length };
 }
 
 export async function latestDailySearch() {
   const record = await db.setting.findUnique({ where: { key: key(gscSiteUrl()) }, select: { value: true } });
-  return record?.value as ReturnType<typeof dailySearchSummary> | undefined;
+  type Summary = NonNullable<ReturnType<typeof dailySearchSummary>>;
+  type Opportunity = Summary["opportunities"][number] & { queries?: { term: string; impressions: number; position: number }[] };
+  return record?.value as (Omit<Summary, "opportunities"> & { opportunities: Opportunity[] }) | undefined;
 }
