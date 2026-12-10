@@ -101,6 +101,7 @@
   "footer:/briefing": "每日简报",
   "footer:/commands": "控制台指令",
   "footer:/contact": "联系与支持",
+  "footer:/contact?category=partnership#partnerships": "商务合作",
   "footer:/cs2-crosshair-generator": "准星生成器",
   "footer:/cs2-inventory-value": "库存价值",
   "footer:/cs2-report-bot": "CS2 举报机器人解析",

@@ -101,6 +101,7 @@
   "footer:/briefing": "Resumen diario",
   "footer:/commands": "Comandos de consola",
   "footer:/contact": "Contacto y soporte",
+  "footer:/contact?category=partnership#partnerships": "Colaboraciones",
   "footer:/cs2-crosshair-generator": "Generador de mira",
   "footer:/cs2-inventory-value": "Valor del inventario",
   "footer:/cs2-report-bot": "Bots de reporte de CS2 explicados",
