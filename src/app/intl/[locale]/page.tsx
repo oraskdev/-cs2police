@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { HeroForm } from "@/components/HeroForm";
 import { ToolCard } from "@/components/ToolCard";
 import { SectionHead } from "@/components/ui";
-import { Mark } from "@/components/Logo";
+import { HomeReward } from "@/components/name-rewards/HomeReward";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { LIVE_TOOLS, getTool } from "@/tools/registry";
 import { playerCount } from "@/lib/metrics";
@@ -58,15 +58,18 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
       <section className="relative overflow-hidden border-b border-line">
         <div className="grid-bg absolute inset-0" aria-hidden="true" />
         <div className="scanline" aria-hidden="true" />
-        <div className="container-x relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.25fr_.75fr]">
+        <div className="container-x relative grid gap-x-10 gap-y-5 py-10 md:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,.85fr)] lg:items-center">
           <div>
             <p className="eyebrow rise">{c.eyebrow}</p>
             <h1 className="rise rise-2 mt-3 text-[2.5rem] font-bold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
               {c.h1a}<br /><span className="text-blue">{c.h1b}</span>
             </h1>
             <p className="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-[#cdd8ea]">{c.lead}</p>
-            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
-            <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label={c.popularSearches}>
+            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm showRewardLink /></div>
+          </div>
+          <HomeReward locale={locale} />
+          <div className="lg:col-start-1">
+            <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label={c.popularSearches}>
               <Link className="text-blue-2 underline underline-offset-4" href={L("/report-now")}>{c.links.reportTool}</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/cs2-report-bot" hrefLang="en">{c.links.reportBots}</Link>
               <Link className="text-blue-2 underline underline-offset-4" href={L("/vac-ban-checker")}>{c.links.vac}</Link>
@@ -80,10 +83,6 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
               ))}
             </ul>
             <TranslationNotice locale={locale} path={PATH} />
-          </div>
-          <div className="relative hidden justify-center lg:flex" aria-hidden="true">
-            <div className="absolute inset-0 m-auto h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(66,141,255,.28),transparent_65%)]" />
-            <Mark size={300} className="relative drop-shadow-[0_20px_60px_rgba(66,141,255,.35)]" />
           </div>
         </div>
       </section>
