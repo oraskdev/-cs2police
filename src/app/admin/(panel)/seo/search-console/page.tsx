@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminPage } from "@/lib/admin";
 import { can } from "@/lib/rbac";
+import { latestDailySearch } from "@/lib/admin/daily-search";
 import { getGscReport, gscSiteUrl, lastSubmit, type GscReport } from "@/lib/admin/gsc";
 import type { GscRow, OpportunityKind } from "@/lib/admin/gsc-core";
 import { Card, Empty, PageHead, fmtDT } from "@/components/admin/ui";
@@ -68,7 +69,7 @@ function Rows({ title, rows, head }: { title: string; rows: GscRow[]; head: stri
 
 export default async function SearchConsolePage() {
   const { user } = await adminPage("analytics.read");
-  const [res, last] = await Promise.all([getGscReport(), lastSubmit()]);
+  const [res, last, digest] = await Promise.all([getGscReport(), lastSubmit(), latestDailySearch()]);
   const canSubmit = can(user.role, "jobs.manage");
   const blocked = !canSubmit ? "Requires the jobs.manage permission (Admin or Owner)." : res.state === "not_configured" ? "Search Console is not configured." : undefined;
 
@@ -79,6 +80,23 @@ export default async function SearchConsolePage() {
         lead="Google Search performance for the 28 days up to yesterday (the last two or three days are preliminary and can still change), turned into prioritized, data-driven SEO actions. Our sitemaps are resubmitted to Google automatically once a day."
         actions={<ResultAction label="Resubmit sitemaps" url="/api/admin/seo/gsc-sitemaps" confirm="Submit our sitemap index (and any of our sitemaps already registered) to Google Search Console now?" small disabled={!!blocked} disabledReason={blocked} />}
       />
+
+      {(digest || res.state === "ok") && <Card title="Daily search summary">
+        {digest ? <>
+          <p className="text-sm text-mute">Google’s latest finalized reporting day was {digest.date} (Pacific time) when the worker checked on {fmtDT(digest.checkedAt)}. Refreshes daily.</p>
+          <div className="table-wrap mt-3"><table className="table">
+            <caption className="sr-only">Google web search performance by reporting day</caption>
+            <thead><tr><th>Period</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Average position</th></tr></thead>
+            <tbody>{[{ label: "Latest finalized day", row: digest.current }, { label: "Previous calendar day", row: digest.previous }].map(({ label, row }) => {
+              if (!row) return null;
+              return <tr key={label}><th scope="row">{label}</th><td>{n(row.impressions)}</td><td>{n(row.clicks)}</td><td>{pct(row.ctr)}</td><td>{row.position.toFixed(1)}</td></tr>;
+            })}</tbody>
+          </table></div>
+          {!digest.previous && <p className="text-sm text-mute">Google returned no comparison for the previous calendar day.</p>}
+          <h3 className="mt-4 font-semibold">Most-seen pages with zero clicks</h3>
+          {digest.opportunities.length ? <ol className="mt-2 space-y-1">{digest.opportunities.map((p) => <li key={p.url} className="break-all text-sm">{path(p.url)} · {n(p.impressions)} impressions · avg. position {p.position.toFixed(1)}</li>)}</ol> : <p className="text-sm text-mute">No reported page had impressions and zero clicks on this date.</p>}
+        </> : <Empty>The daily worker is waiting for its first finalized Search Console report.</Empty>}
+      </Card>}
 
       {res.state === "not_configured" && (
         <Card title="Not configured">

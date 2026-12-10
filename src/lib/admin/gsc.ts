@@ -69,8 +69,8 @@ async function call<T>(sa: ServiceAccount, method: "GET" | "POST" | "PUT", url: 
 const site = (s: string) => `${API}/sites/${encodeURIComponent(s)}`;
 const message = (e: unknown) => (e instanceof GscError || e instanceof GscConfigError ? e.message : e instanceof Error && e.name === "TimeoutError" ? "Google did not answer within 15 seconds." : "Unable to reach Google Search Console.");
 
-async function query(sa: ServiceAccount, siteUrl: string, w: { start: string; end: string }, dimensions: string[], rowLimit: number): Promise<GscRow[]> {
-  const r = await call<{ rows?: GscRow[] }>(sa, "POST", `${site(siteUrl)}/searchAnalytics/query`, { startDate: w.start, endDate: w.end, dimensions, rowLimit, type: "web", dataState: "all" });
+async function query(sa: ServiceAccount, siteUrl: string, w: { start: string; end: string }, dimensions: string[], rowLimit: number, dataState: "all" | "final" = "all"): Promise<GscRow[]> {
+  const r = await call<{ rows?: GscRow[] }>(sa, "POST", `${site(siteUrl)}/searchAnalytics/query`, { startDate: w.start, endDate: w.end, dimensions, rowLimit, type: "web", dataState });
   return (r?.rows ?? []).filter((x) => [x.clicks, x.impressions, x.ctr, x.position].every(Number.isFinite));
 }
 
@@ -236,7 +236,7 @@ export async function sitemapStatus(c: GscClient): Promise<SitemapInfo[]> {
 }
 
 /** Search Analytics rows for an explicit date range (inclusive, YYYY-MM-DD). */
-export async function searchRange(c: GscClient, dimensions: string[], start: string, end: string, rowLimit = 5000): Promise<GscRow[]> {
-  try { return await query(c.sa, c.siteUrl, { start, end }, dimensions, rowLimit); }
+export async function searchRange(c: GscClient, dimensions: string[], start: string, end: string, rowLimit = 5000, dataState: "all" | "final" = "all"): Promise<GscRow[]> {
+  try { return await query(c.sa, c.siteUrl, { start, end }, dimensions, rowLimit, dataState); }
   catch (e) { throw new Error(message(e)); }
 }
