@@ -6,7 +6,8 @@ import { hmac, encrypt, decrypt } from "./crypto";
 import { HttpError } from "./session";
 import { fetchSummaries } from "./steam/api";
 import { isSteamId64 } from "./steam/ids";
-import { parseTradeUrl } from "./giveaway";
+import { SUPPORTER_TAG } from "./supporter";
+import { hasBonusTag, parseTradeUrl } from "./giveaway";
 import { rateLimit } from "./ratelimit";
 
 export const HOUR = 3600000;
@@ -14,9 +15,9 @@ export const TARGET = 168 * HOUR;
 type Observation = "match" | "missing" | "unknown";
 type Actor = Pick<User, "id" | "role">;
 
-function tag(name?: string): Observation {
+function tag(name: string | undefined, requiredTag: string): Observation {
   if (!name?.trim()) return "unknown";
-  return /cs2police/i.test(name) ? "match" : "missing";
+  return hasBonusTag(name, requiredTag) ? "match" : "missing";
 }
 
 /** Only intervals bounded by successful checks count. Older or repeated observations never advance a balance. */
@@ -35,7 +36,7 @@ export async function rewardStatus(userId?: string) {
   const [program, place] = await Promise.all([
     db.nameRewardProgram.findUniqueOrThrow({ where: { id: 1 } }),
     userId ? db.nameRewardMember.findUnique({ where: { userId }, select: {
-      number: true, skin: true, steamPriceCents: true, priceDate: true, checkedAt: true, observation: true,
+      number: true, requiredTag: true, skin: true, steamPriceCents: true, priceDate: true, checkedAt: true, observation: true,
       progressMs: true, earnedAt: true, requestedAt: true, deliveredAt: true, offerId: true,
     } }) : null,
   ]);
@@ -60,9 +61,9 @@ export async function enrollReward(user: Pick<User,"id" | "steamId">) {
   if (!(await db.nameRewardProgram.findUniqueOrThrow({ where: { id: 1 } })).open) throw enrollmentClosed();
   if (!(await rateLimit("reward-enroll:" + user.id, 6, 600)).ok) throw new HttpError(429, "Try again in ten minutes.", "rate_limited");
   const names = await fetchSummaries([user.steamId]).catch(() => []);
-  const outcome = tag(names.find((n) => n.steamId === user.steamId)?.personaName);
+  const outcome = tag(names.find((n) => n.steamId === user.steamId)?.personaName, SUPPORTER_TAG);
   if (outcome === "unknown") throw new HttpError(503, "Steam could not verify your name. Try again shortly.", "steam_unavailable");
-  if (outcome === "missing") throw new HttpError(409, "Add CS2Police to your Steam display name, save it, then try again.", "tag_missing");
+  if (outcome === "missing") throw new HttpError(409, `Add ${SUPPORTER_TAG} to your Steam display name, save it, then try again.`, "tag_missing");
   await db.$transaction(async (tx) => {
     // Serialize enrollment with owner changes. A verification started before a pause must still pass this check.
     const [program] = await tx.$queryRaw<{ open: boolean }[]>`SELECT "open" FROM "NameRewardProgram" WHERE id = 1 FOR UPDATE`;
@@ -72,7 +73,7 @@ export async function enrollReward(user: Pick<User,"id" | "steamId">) {
     if (!program?.open) throw enrollmentClosed();
     const now = new Date();
     await tx.nameRewardMember.create({ data: {
-      userId: user.id, accountKey, checkedAt: now, nextCheckAt: new Date(+now + HOUR), observation: "match",
+      userId: user.id, accountKey, requiredTag: SUPPORTER_TAG, checkedAt: now, nextCheckAt: new Date(+now + HOUR), observation: "match",
     } });
   });
 }
@@ -90,7 +91,7 @@ export async function observeRewards() {
     const names = new Map(profiles.map((p) => [p.steamId, p.personaName]));
     const now = new Date();
     for (const row of rows) {
-      const observation = tag(names.get(row.user!.steamId));
+      const observation = tag(names.get(row.user!.steamId), row.requiredTag);
       const progressMs = measure(row, observation, now);
       const vested = progressMs === TARGET;
       const changed = await db.nameRewardMember.updateMany({ where: { number: row.number, revision: row.revision, earnedAt: null }, data: {

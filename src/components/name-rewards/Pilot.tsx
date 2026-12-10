@@ -1,3 +1,4 @@
+import { SUPPORTER_TAG } from "@/lib/supporter";
 import { chromeStoreUrl } from "@/lib/chrome-store";
 import Link from "next/link";
 import { HOUR, rewardStatus } from "@/lib/name-rewards";
@@ -9,7 +10,7 @@ export async function Pilot({ userId }: { userId?: string }) {
   const hours = place ? Math.floor(place.progressMs / HOUR) : 0;
   return <section id="skin-credit" className="panel scroll-mt-24 space-y-4 p-5">
     <h2 className="text-2xl font-bold">Seven-day skin reward</h2>
-    <p>Keep <strong>CS2Police</strong> in your Steam display name to earn one cent in skin credit per verified hour. After 168 verified hours, redeem $1.68 in skin credit. Each Steam account can complete one seven-day reward.</p>
+    <p>Keep <strong>{place?.requiredTag ?? SUPPORTER_TAG}</strong> in your Steam display name to earn one cent in skin credit per verified hour. After 168 verified hours, redeem $1.68 in skin credit. Each Steam account can complete one seven-day reward.</p>
     <p className="text-sm text-mute">You can close the site and the game after enrolling. We check your public Steam name about once an hour, even while you are offline. A confirmed missing tag resets unfinished progress. A missed check pauses the timer until verification resumes. Earned credit stays yours. We send a skin from our inventory with the Steam Community Market price closest to $1.68 USD on the day we send the offer. The exact skin and price can vary. You receive the item through Steam. You never need to send an item or pay a fee.</p>
     {place ? <>
       {!open && <p role="status">New enrollments are paused. Your membership, progress and redemption stay active.</p>}

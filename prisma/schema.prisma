@@ -1917,6 +1917,7 @@ model NameRewardMember {
   user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
   accountKey      String    @unique
   enrolledAt      DateTime  @default(now())
+  requiredTag     String    @default("CS2Police")
   progressMs      Int       @default(0)
   observation     String
   checkedAt       DateTime

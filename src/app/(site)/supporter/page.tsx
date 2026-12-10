@@ -12,7 +12,7 @@ import { Pilot } from "@/components/name-rewards/Pilot";
 import { Claim } from "./Claim";
 
 export const dynamic = "force-dynamic";
-export const metadata = pageMeta({ path: "/supporter", title: "Earn a CS2 Skin With Your Steam Name", ogTitle: "$1.68 in CS2 skin credit after 168 verified hours", description: "Earn $1.68 in CS2 skin credit for seven verified days with CS2Police in your Steam name. Check eligibility, Steam delivery and supporter practice downloads." });
+export const metadata = pageMeta({ path: "/supporter", title: "Earn a CS2 Skin With Your Steam Name", ogTitle: "$1.68 in CS2 skin credit after 168 verified hours", description: "Earn $1.68 in CS2 skin credit for seven verified days with CS2Police.com in your Steam name. Check eligibility, Steam delivery and supporter practice downloads." });
 
 export default async function SupporterPage() {
   const auth = await getAuth();
@@ -21,7 +21,7 @@ export default async function SupporterPage() {
     <Crumbs items={[{ name: "Home", href: "/" }, { name: "Steam name perks" }]} />
     <h1 className="text-4xl font-bold">CS2 skin rewards for your Steam name</h1>
     <Pilot userId={auth?.user.id} />
-    <Share title="Earn a one-time CS2 skin reward with your Steam name" path="/supporter" />
+    <Share title="Add CS2Police.com to your Steam name for a one-time CS2 skin reward" path="/supporter" />
     <h2 className="text-2xl font-bold">Supporter practice downloads</h2>
     <p>Keep your usual name and add <strong>{SUPPORTER_TAG}</strong> to unlock two downloads. You can claim them without entering a giveaway.</p>
     <ul className="list-disc space-y-2 ps-5">

@@ -6,7 +6,7 @@ import { enrollReward, fulfillReward, HOUR, measure, observeRewards, requestSkin
 vi.mock("@/lib/steam/api", () => ({ fetchSummaries: vi.fn() }));
 const accountIds = Array.from({ length: 104 }, (_, i) => 650021000 + i);
 const steamIds = accountIds.map(accountIdToSteamId64);
-const profile = (steamId: string) => ({ steamId, personaName: "Player | Cs2Police" } as SteamSummary);
+const profile = (steamId: string) => ({ steamId, personaName: "Player | Cs2Police.CoM" } as SteamSummary);
 const owner = { id: "name-reward-test-0", role: "OWNER" } as const;
 const member = { id: "name-reward-test-1", steamId: steamIds[1] };
 const newcomer = { id: "name-reward-test-2", steamId: steamIds[2] };
@@ -34,6 +34,13 @@ it("stops unverified intervals and resets only an observed missing tag", () => {
   expect(measure(row, "match", new Date(HOUR))).toBe(56 * HOUR);
 });
 
+it("requires the full domain at signup", async () => {
+  for (const name of ["Player | CS2Police", "Player | CS2PoliceXcom"]) {
+    vi.mocked(fetchSummaries).mockResolvedValueOnce([{ ...profile(member.steamId), personaName: name }]);
+    await expect(enrollReward(member)).rejects.toMatchObject({ code: "tag_missing" });
+  }
+});
+
 it("closes to newcomers mid-verification, vests and settles an existing member once, and reopens", async () => {
   await Promise.all([enrollReward(member), enrollReward(member)]);
   await expect(requestSkin(member, trade)).rejects.toMatchObject({ code: "not_earned" });
@@ -49,6 +56,7 @@ it("closes to newcomers mid-verification, vests and settles an existing member o
   await Promise.all([observeRewards(), observeRewards()]);
   const { place, open } = await rewardStatus(member.id);
   expect(open).toBe(false);
+  expect(place?.requiredTag).toBe("CS2Police.com");
   expect(place?.earnedAt).toBeTruthy();
   expect(place?.progressMs).toBe(TARGET);
   await Promise.all([requestSkin(member, trade), requestSkin(member, trade)]);
@@ -67,6 +75,8 @@ it("checks every due member across Steam batches, including members above 100", 
     checkedAt: new Date(now - HOUR), nextCheckAt: new Date(now - 1), observation: "match",
   })) });
   vi.mocked(fetchSummaries).mockClear();
+  // Previously enrolled members still qualify with the original shorter tag.
+  vi.mocked(fetchSummaries).mockImplementation(async (ids) => ids.map(id => ({ ...profile(id), personaName: "Legacy | CS2Police" })));
   expect(await observeRewards()).toMatchObject({ checked: 101, earned: 0, unavailable: 0 });
   expect(vi.mocked(fetchSummaries).mock.calls.map(([ids]) => ids.length)).toEqual([100, 1]);
 });
@@ -79,4 +89,14 @@ it("limits the Chrome credential to an active website session and rejects a tamp
   await expect(rewardViewer("Bearer " + token + "1")).rejects.toMatchObject({ status: 401 });
   await db.session.update({ where: { id: session.id }, data: { revokedAt: new Date() } });
   await expect(rewardViewer("Bearer " + token)).rejects.toMatchObject({ status: 401 });
+});
+
+
+it("resets a new member’s unfinished streak when only the shorter name is present", async () => {
+  await db.nameRewardMember.update({ where: { userId: newcomer.id }, data: {
+    progressMs: HOUR, checkedAt: new Date(Date.now() - HOUR), nextCheckAt: new Date(0),
+  } });
+  vi.mocked(fetchSummaries).mockResolvedValueOnce([{ ...profile(newcomer.steamId), personaName: "Player | CS2Police" }]);
+  await observeRewards();
+  expect((await rewardStatus(newcomer.id)).place).toMatchObject({ progressMs: 0, observation: "missing" });
 });

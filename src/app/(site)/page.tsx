@@ -21,7 +21,7 @@ const META = pageMeta({
   title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
   absoluteTitle: true,
   ogTitle: "CS2 report tools and Steam name skin rewards",
-  description: "Check Steam profiles and VAC bans, prepare a CS2 cheater report, or earn a one-time CS2 skin reward by keeping CS2Police in your Steam display name.",
+  description: "Check Steam profiles and VAC bans, prepare a CS2 cheater report, or earn a one-time CS2 skin reward by keeping CS2Police.com in your Steam display name.",
   path: "/",
 });
 
@@ -34,7 +34,7 @@ const FAQ = [
   { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) is the stronger option: twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
   { q: "Why is a mass report the best way to punish a cheater?", a: "One report is a single note. A mass report repeats the same case twenty times, five at a time, so the report is harder to ignore. It also saves the case and watches the account for 90 days. You get a notification if a ban shows up on the public Steam record. Only Valve issues the ban." },
   { q: "Will I be told if they get banned?", a: "Yes, on a paid mass report. We re-check the public ban record for 90 days and notify you if a VAC ban, game ban or community ban appears. A single free report does not include that follow-up." },
-  { q: "How do Steam name rewards work?", a: "Enroll with CS2Police in your Steam display name. CS2Police checks your name automatically, even when the game is closed. Each verified hour earns $0.01 in skin credit. After 168 verified hours, you can redeem $1.68 in credit for a CS2 skin sent through Steam. Each Steam account can earn this reward once. A confirmed missing tag resets unfinished progress." },
+  { q: "How do Steam name rewards work?", a: "Enroll with CS2Police.com in your Steam display name. CS2Police checks your name automatically, even when the game is closed. Each verified hour earns $0.01 in skin credit. After 168 verified hours, you can redeem $1.68 in credit for a CS2 skin sent through Steam. Each Steam account can earn this reward once. A confirmed missing tag resets unfinished progress." },
   { q: "Is CS2Police affiliated with Valve, Steam or the police?", a: "No. It is an independent community service. The name is a nod to fair play, not a claim of authority." },
   { q: "Do I need to sign in?", a: "No. Profile checks, report preparation and every calculator work without an account. Signing in with Steam is only needed to enroll in Steam name rewards, save private cases, use the ban-change watchlist or buy the optional Enhanced Report." },
   { q: "What do you get when I sign in with Steam?", a: "Only your public SteamID, confirmed through Steam’s official sign-in. We never see or ask for your password, Steam Guard codes or session cookies." },
