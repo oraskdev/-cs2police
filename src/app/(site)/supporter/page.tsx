@@ -33,6 +33,7 @@ export default async function SupporterPage() {
       <Claim signedIn={!!auth} />
     </section>
     {store && !auth && <a className="btn btn-primary" href={store}>Add to Chrome</a>}
+    <Link className="text-sm text-blue-2 underline" href="/chrome-extension">About the CS2Police Chrome extension</Link>
     <SaveSite />
     <Link className="inline-block text-blue-2 underline" href="/giveaway">See the current giveaway and its entry rules</Link>
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Steam name perks", path: "/supporter" }])} />
