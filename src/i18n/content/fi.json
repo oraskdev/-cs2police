@@ -697,7 +697,7 @@
     "description": "Etsi Steam-markkinoiden nimi, harvinaisuus tai turnaus löytääksesi merkkiä, sen kapselia ja sen saatavilla olevia Skinport -hintoja."
   },
   "/giveaway": {
-    "title": "CS2 GiveAway -ohjelma",
+    "title": "CS2-arvonta",
     "description": "Kirjoita ilmainen CS2Police palkinnon piirustus Steam-tilillesi. Tarkista palkinnot, kelpoisuus ja sulkemisaika ennen sisäänpääsyä."
   }
 }

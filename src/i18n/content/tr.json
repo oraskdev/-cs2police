@@ -697,7 +697,7 @@
     "description": "Steam pazar adı, nadirlik veya turnuva ile bir etiket, kapsül ve mevcut Skinport fiyatları bulmak için arama yapın."
   },
   "/giveaway": {
-    "title": "C2 Giveaway için",
+    "title": "CS2 çekilişi",
     "description": "Ücretsiz CS2Police ödül çizimini Steam hesabınızla girin. Giriş öncesi ödül, uygunluk ve kapanma saatlerini kontrol edin."
   }
 }

@@ -697,7 +697,7 @@
     "description": "Cerca per nome di mercato, rarità o torneo di Steam per trovare uno sticker, la sua capsula e i suoi prezzi disponibili Skinport."
   },
   "/giveaway": {
-    "title": "C2 Giveaway",
+    "title": "Estrazione a premi di CS2",
     "description": "Inserisci il disegno gratuito CS2Police con il tuo account Steam. Verificare i premi, l'elezione e il tempo di chiusura prima dell'ingresso."
   }
 }
