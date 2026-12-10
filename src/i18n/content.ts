@@ -15,6 +15,14 @@ import pl from "./content/pl.json";
 import uk from "./content/uk.json";
 import zh from "./content/zh.json";
 import he from "./content/he.json";
+import bg from "./content/bg.json";
+import fi from "./content/fi.json";
+import el from "./content/el.json";
+import sv from "./content/sv.json";
+import it from "./content/it.json";
+import nl from "./content/nl.json";
+import cs from "./content/cs.json";
+import ro from "./content/ro.json";
 import ar from "./content/ar.json";
 import { PREFIXED_LOCALES, type Locale, type PrefixedLocale } from "./config";
 import { LOCALIZED_PATHS, localHref } from "./pages";
@@ -23,15 +31,22 @@ import { DEPARTMENT_LABEL, type DepartmentSlug, type ToolMeta } from "@/tools/ty
 import { overlay, type Coverage } from "./overlay";
 
 type ContentFile = Record<string, unknown>;
-export const CONTENT: Record<PrefixedLocale, ContentFile> = { es, pt, ru, de, fr, tr, pl, uk, zh, he, ar };
+export const CONTENT: Record<PrefixedLocale, ContentFile> = { es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro };
 
 export function hasPage(locale: PrefixedLocale, path: string): boolean {
   return LOCALIZED_PATHS.includes(path) && CONTENT[locale]?.[path] != null && englishSource(path) != null;
 }
 
+const pathCache = new Map<PrefixedLocale, string[]>();
+
 /** English paths translated in a locale (drives the language switcher and static params). */
 export function availablePaths(locale: PrefixedLocale): string[] {
-  return LOCALIZED_PATHS.filter((p) => hasPage(locale, p));
+  let paths = pathCache.get(locale);
+  if (!paths) {
+    paths = LOCALIZED_PATHS.filter((p) => hasPage(locale, p));
+    pathCache.set(locale, paths);
+  }
+  return paths;
 }
 
 export function availability(): Record<PrefixedLocale, string[]> {

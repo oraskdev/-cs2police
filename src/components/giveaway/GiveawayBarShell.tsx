@@ -16,7 +16,7 @@ export function GiveawayBarShell({ storageKey, startsAt, endsAt, text }: { stora
   return (
     <div id="gw-bar" role="region" aria-label="Giveaway announcement" className="relative z-40 border-b border-[#2f5fae] bg-[linear-gradient(90deg,#10203a,#17355f_50%,#10203a)]">
       <div className="container-x flex min-h-11 items-center gap-2 py-1.5">
-        <Link href="/giveaway" className="flex min-h-9 min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-center text-sm font-semibold leading-snug text-silver hover:text-white">
+        <Link href="/giveaway#enter" className="flex min-h-9 min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-center text-sm font-semibold leading-snug text-silver hover:text-white">
           <span className="min-w-0">{text}</span>
           <span aria-hidden="true" className="hidden text-dim sm:inline">—</span>
           <span className="inline-flex items-center gap-1 whitespace-nowrap text-blue-2 underline underline-offset-4">enter free <span aria-hidden="true">→</span></span>

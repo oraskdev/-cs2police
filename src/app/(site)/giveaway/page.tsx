@@ -1,10 +1,11 @@
+import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { publicGiveaway, type PublicGiveaway, WINNER_RESPONSE_DAYS } from "@/lib/giveaway";
 import { Crumbs, Notice } from "@/components/ui";
-import { getSetting } from "@/lib/settings";
 import { JsonLd } from "@/components/JsonLd";
+import { getSetting } from "@/lib/settings";
 import { Countdown } from "@/components/giveaway/Countdown";
 import { EntryPanel } from "@/components/giveaway/EntryPanel";
 import { EntryCount } from "@/components/giveaway/EntryCount";
@@ -21,13 +22,13 @@ async function load(): Promise<PublicGiveaway | null> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const g = await load();
-  return pageMeta({
+  return withAlternates(pageMeta({
     title: g ? (/giveaway/i.test(g.title) ? g.title : `${g.title}: Free CS2 Giveaway`) : "CS2Police Giveaway",
     description: g
       ? `Free CS2Police giveaway: ${g.winnersCount} winners, drawn at random. Sign in with Steam, add your email and trade link. No purchase necessary. Ends ${fmtEnd(g.endsAt)}.`
       : "CS2Police giveaways: free to enter with a Steam sign-in, winners drawn at random, official rules published. No giveaway is open right now.",
     path: PATH,
-  });
+  }), PATH);
 }
 
 function faq(g: PublicGiveaway) {
@@ -45,8 +46,7 @@ function faq(g: PublicGiveaway) {
 }
 
 export default async function GiveawayPage() {
-  const g = await load();
-  const social = await getSetting("giveaway.social_joined");
+  const [g, social] = await Promise.all([load(), getSetting("giveaway.social_joined")]);
   const crumbs = <Crumbs items={[{ name: "Home", href: "/" }, { name: "Giveaway" }]} />;
   const ld = <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Giveaway", path: PATH }])} />;
 
@@ -72,13 +72,6 @@ export default async function GiveawayPage() {
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       {crumbs}
-      {isSeasonal(g.title) && (
-        <figure className="mt-5 overflow-hidden rounded-2xl border border-line-2 bg-[#0c1524]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/giveaway/christmas-hero.webp" srcSet="/giveaway/christmas-hero-754.webp 754w, /giveaway/christmas-hero.webp 1507w" sizes="(min-width: 1200px) 1150px, 100vw" width={1507} height={624} alt="CS2Police Christmas Giveaway artwork: win 5 knives and 5 pairs of gloves" className="block h-auto w-full" fetchPriority="high" />
-          <figcaption className="border-t border-line-2 px-4 py-2.5 text-sm text-mute"><strong className="text-silver">Image for illustration only.</strong> The knives and gloves pictured are examples, not the actual prizes. The exact items are chosen by CS2Police and announced with the winners.</figcaption>
-        </figure>
-      )}
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
         <div className="min-w-0 lg:col-start-1">
           <header className="relative overflow-hidden">
@@ -86,6 +79,7 @@ export default async function GiveawayPage() {
             <p className="flex flex-wrap items-center gap-3"><span className="eyebrow">Giveaway · free to enter</span>{stateBadge}</p>
             <h1 className="mt-3 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">{g.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#cdd8ea]">{g.prizeText}</p>
+            {g.open && <a href="#enter" className="btn btn-primary mt-4 lg:hidden">Go to free entry</a>}
           </header>
 
           <div className="panel mt-6 grid gap-5 p-5 sm:grid-cols-2">
@@ -97,8 +91,9 @@ export default async function GiveawayPage() {
             <dl className="grid grid-cols-2 gap-3 self-start">
               <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">Winners</dt><dd className="mono mt-1 text-3xl font-bold text-blue">{g.winnersCount}</dd></div>
               <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">{social > 0 ? "Joined" : "Entries"}</dt>
-                <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} extra={social} /></dd>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">Confirmed entries</dt>
+                <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} /></dd>
+                {social > 0 && <dd className="mt-1 text-xs text-dim">Separately reported on social channels: {social.toLocaleString("en-US")}</dd>}
               </div>
             </dl>
           </div>
@@ -111,6 +106,13 @@ export default async function GiveawayPage() {
         </div>
 
         <div className="min-w-0 lg:col-start-1">
+          {isSeasonal(g.title) && (
+            <figure className="mt-5 overflow-hidden rounded-2xl border border-line-2 bg-[#0c1524]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/giveaway/christmas-hero.webp" srcSet="/giveaway/christmas-hero-754.webp 754w, /giveaway/christmas-hero.webp 1507w" sizes="(min-width: 1200px) 1150px, 100vw" width={1507} height={624} alt="CS2Police Christmas Giveaway artwork: win 5 knives and 5 pairs of gloves" className="block h-auto w-full" loading="lazy" />
+              <figcaption className="border-t border-line-2 px-4 py-2.5 text-sm text-mute"><strong className="text-silver">Image for illustration only.</strong> The knives and gloves pictured are examples, not the actual prizes. The exact items are chosen by CS2Police and announced with the winners.</figcaption>
+            </figure>
+          )}
           <section className="pt-4" aria-labelledby="gw-how-h">
             <p className="eyebrow">How it works</p>
             <h2 id="gw-how-h" className="mt-2 text-2xl font-bold md:text-3xl">Three steps, no purchase</h2>

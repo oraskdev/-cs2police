@@ -23,7 +23,7 @@ export async function GiveawayHomeSection() {
             {g.bonusTickets > 0 && <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" /><span>Put <strong className="text-silver">{g.bonusNameTag}</strong> in your Steam name for {g.bonusTickets} extra tickets.</span></li>}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="/giveaway" className="btn btn-primary">Enter the giveaway</Link>
+            <Link href="/giveaway#enter" className="btn btn-primary">Enter the giveaway</Link>
             <Link href="/giveaway/rules" className="btn btn-ghost">Official rules</Link>
           </div>
         </div>

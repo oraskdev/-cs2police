@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "singapore-major-playoffs-schedule",
+    "title": "Singapore Major playoffs: the bracket in UTC",
+    "description": "Find all four quarterfinal pairings, their scheduled start times in Singapore and UTC, and the dates Valve lists for the semifinal and championship rounds.",
+    "body": "Eight teams qualified for the Singapore Indoor Stadium. Two arrived without dropping a series in Stage III, and the last three qualifiers each needed five matches. Valve's December announcement pairs teams from those different paths in the opening playoff round.\n\n## The quarterfinal schedule\n\n| Date | Match | Singapore | UTC |\n| --- | --- | --- | --- |\n| December 10 | G2 Esports vs. Ninjas in Pyjamas | 17:00 | 09:00 |\n| December 10 | FUT vs. Natus Vincere | 20:00 | 12:00 |\n| December 11 | Vitality vs. The One | 17:00 | 09:00 |\n| December 11 | FURIA vs. Team Spirit | 20:00 | 12:00 |\n\nThese are the announced start times. For a replay, search by both team names and the local match date. Valve scheduled the semifinals for December 12 and the grand final for December 13.\n\n## How the field got here\n\nFUT and FURIA advanced at 3–0. G2, Vitality and The One finished 3–1. Ninjas in Pyjamas, Natus Vincere and Team Spirit went through at 3–2. Those records describe Stage III and give context to the pairings. They do not establish the outcome of any quarterfinal.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694279538276829776",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-12-08T17:21:42+00:00",
+    "category": "tournament-news"
+  },
+  {
+    "slug": "singapore-major-stickers-and-souvenirs",
+    "title": "Singapore Major items: choosing a sticker or souvenir",
+    "description": "Valve's Singapore announcement explains which finishes buyers can select directly, how the souvenir choice works and where proceeds from tournament items go.",
+    "body": "The Singapore Major Shop asks two different questions. A sticker buyer chooses a team or player design and its finish. A souvenir buyer starts with the weapon and its rarity. Valve described the choices in its November introduction to Singapore's tournament items.\n\n## Buying a specific finish\n\nThe announcement names Paper, Foil, Holo and Gold. The point of direct selection is that a fan looking for one particular design can select it at its listed price. Check the team or player, the finish and the displayed price together before confirming. A favourite design can appear more than once in the shop because the finish is a separate choice.\n\n## Choosing a souvenir\n\nValve says souvenirs can be crafted at a fixed price based on the rarity of the weapon you choose. Read the details of the selected weapon in the Major Shop itself before deciding. The announcement also says that half the proceeds from tournament items go to players, teams and the tournament organizer. That describes how purchases support participants. It does not establish any future resale price for an item.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-11-17T23:38:40+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "where-to-queue-cobblestone",
+    "title": "Where to play the returning Cobblestone in CS2",
+    "description": "Looking for Cobblestone in the play menu? Here are the queues Valve listed for its return and a way to learn the revised map before a Competitive match.",
+    "body": "Cobblestone's return prompted a simple question for players opening the menu again. Which queue actually contains it? The November release notes list Casual, Competitive, Wingman, Retakes and Deathmatch. Valve's companion announcement adds that the map has its own group in Casual, Deathmatch and Retakes.\n\n## Pick the queue for the task\n\nIf your aim is to recognise the map again, start by finding its named group. In a Deathmatch session, use repeated spawns to connect locations that look familiar in isolation. In Retakes, pay attention to where a route comes out relative to the objective. Competitive makes more sense once you and your teammates can describe the same positions without stopping to consult the overview.\n\n## Old callouts need a second look\n\nValve calls out drop, chicken coop and stables as familiar locations and says that there are new paths. A returning player can know an old callout yet arrive from a direction their teammate does not expect. Walk the connection in both directions before relying on that call in a match. The queue list above applies to the release that reintroduced the map. The live play menu is the place to confirm later rotations.\n\n[Related Valve announcement](https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289).",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/687522235410286588",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-11-17T23:40:07+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "swiss-x-ray-scanner-inventory",
+    "title": "How the Swiss CS2 inventory scanner works",
+    "description": "Valve added an X-Ray Scanner tab for players in Switzerland. Its release notes explain the initial P250 claim and how the new container-opening flow begins.",
+    "body": "A player in Switzerland looking for the familiar container-opening sequence may find a different inventory tab. Valve's November update describes a Switzerland-specific X-Ray Scanner. For the players covered by the change, the scanner is the route through which containers can be opened.\n\n## What appears on the first visit\n\nValve says the scanner comes with a one-time Genuine P250 | X-Ray. It is non-tradable and must be claimed before the scanner can reveal items in other containers. That order matters if someone opens the tab expecting to select a different container immediately. The preloaded item is a prerequisite in the published instructions.\n\n## Reading the announcement accurately\n\nThe release note identifies a country, the scanner tab and the initial claim. It does not give an item valuation or say that the preloaded pistol can be transferred to another account. Anyone comparing inventories across regions should keep the country-specific scope in mind. For the actual claim, read the item name and restrictions inside the game client. There is no step in Valve's announcement requiring a third-party inventory site.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694278269818634560",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-11-19T00:57:59+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "retesting-cobblestone-practice-notes",
+    "title": "Which Cobblestone practice notes need another look?",
+    "description": "The November Cobblestone fixes changed several places that older practice notes might describe. Use this list to decide which routes and utility clips to recheck.",
+    "body": "An old practice clip can show a real result from a version of the map that no longer exists. Valve's November Cobblestone notes make that distinction particularly important around princess tower and the B site. A spot where a dropped bomb could become unreachable was corrected in the tower. At B, the update addressed a location where grenades could fall through the world.\n\n## Sort the notes by what changed\n\nSeparate your team's notes into movement routes, grenade demonstrations and visual references. Valve also mentions corrections to boosts, walkable ledges, movement and gaps in the world. A screenshot that helps identify a doorway can still be useful even if a movement clip recorded at the same doorway needs replacing.\n\n## Record a reproducible check\n\nOpen the current map in practice, start at the position shown in the old clip and capture the approach as well as the result. Keep the original date beside the replacement so a teammate can tell which demonstration to use. The patch notes identify categories of fixes. They do not say that every route, grenade or surface on Cobblestone changed.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694278269818635489",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-11-23T23:02:07+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "retakes-instant-defuse-conditions",
+    "title": "When does a Retakes defuse finish instantly?",
+    "description": "Valve describes two conditions for an instant finish in Retakes. Here is how to distinguish that end-of-round shortcut from an ordinary contested defuse.",
+    "body": "A Retakes clip can appear to jump from the start of a defuse straight to the end of the round. Valve explicitly added that behaviour to the mode in November. Its description has two conditions. There must be enough time remaining for the defuse, and there must be no active utility left that could prevent it.\n\n## Reading a replay\n\nStart with the mode and the round clock. Then look at utility still in play when the defender starts the interaction. A clip that begins at the moment of the defuse can hide information needed to explain the finish. Watching a few seconds earlier is more informative than judging the progress animation on its own.\n\nThe same release shortened freeze time and the round restart delay in Retakes. Those are separate changes affecting the gaps between rounds. Together they explain why a session can feel faster even when the contested part of each retake plays out normally. Valve described this shortcut specifically for Retakes, so the note alone does not support a claim about Competitive or Premier.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694277000588690212",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-11-05T00:54:07+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "silent-reload-hold-or-toggle",
+    "title": "Silent reload in CS2: hold or toggle?",
+    "description": "Compare the two silent reload inputs, what happens when you release the key, and how to return to a fast reload under Valve's toggle setting.",
+    "body": "Silent reload has a timing trade-off and an input preference. Valve introduced a quieter, slower reload in its Rush update, then added a setting in October that lets players choose between holding the key and toggling the action. Confusing those changes can make two players describe different controls for the same mechanic.\n\n## What the toggle changes\n\nWith toggle enabled, start the silent reload and release the reload button. The slow reload continues. Valve says a further tap cancels it and returns to a fast reload. If you learned the original hold interaction, that second tap is the important difference to remember.\n\n## Compare the inputs in practice\n\nTry each setting with the same weapon and watch what happens immediately after releasing the button. Then repeat the toggle test and tap a second time midway through. Keeping the weapon and situation constant makes it easier to separate your input choice from the reload animation itself. The October notes also mention a fix for an initial reload sound that could play regardless of the requested mode. An older recording may therefore sound different from the intended behaviour.\n\n[Related Valve announcement](https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686).",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694276363007296021",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-10-28T21:48:09+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "review-paused-demo-camera",
+    "title": "Review a CS2 round with the paused demo camera",
+    "description": "Use the paused free and chase cameras to separate a positioning question from a timing question. Valve's demo update also added download progress and seeking fixes.",
+    "body": "A useful demo review starts with a question narrow enough to answer from one round. For positioning, pause just before the moment of interest and inspect where the players are. Valve's October demo update made free and chase cameras usable while paused and changed the camera controls to a click-and-drag scheme.\n\n## Two passes through the same moment\n\nOn the first pass, stay close to the player whose decision you are reviewing. Note the last piece of information visible before the decision. On a second pass, pause at the same point and move the camera to understand the space around them. An observer can see positions the player could not. Keeping those two views distinct helps avoid explaining a decision with information revealed only by the replay.\n\nValve also added a progress bar for demo and replay downloads and fixed some issues when seeking. If your review partner lands on a different moment, agree on the round and a visible event before comparing camera angles. Those two references are easier to communicate than a vague instruction to rewind a little.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/687519694976975305",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-10-14T23:02:48+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "premier-map-selection-four-picks",
+    "title": "Premier map selection: how the four picks work",
+    "description": "Valve's Premier update spells out the order of map picks and the final random selection. Here is how to read the pool before a match begins.",
+    "body": "A team can select a map in Premier and still end up playing somewhere else. The September release notes explain why. The selections build a four-map pool. The game makes the final choice from that pool after both teams have contributed.\n\n## Follow the selection order\n\nThe first team picks one map. The second team picks two. The first team then adds the final map. Each side has contributed two choices when selection ends, although the teams make their choices at different points. Valve says one of the four maps is then selected randomly and the match begins.\n\n## Prepare for more than one result\n\nIf a team wants to practise its Premier preparation, write down an opening plan for each of its picks before queueing. When the pool appears, identify the maps selected by the other side as well. This avoids treating the team's first choice as a guarantee. The source specifies a random choice but gives no additional weighting formula in the selection instructions. The order in which the names appeared is not evidence that one was promised.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-09-22T23:37:36+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "rush-mode-towers-and-timeouts",
+    "title": "CS2 Rush explained: towers, arenas and timeouts",
+    "description": "Valve's Rush announcement describes how a three-player team advances through arenas and why the tower matters when a round reaches its time limit.",
+    "body": "Rush puts a team of three into a sequence of battle arenas on the way to the opposing castle. The arenas are selected for the match, so a route learned in one session is not a complete plan for the next. Valve's introduction makes control of the tower central to how rounds finish.\n\n## Read the objective before the fight\n\nLocate the tower when a new arena appears. A teammate who only calls out where an opponent was last seen leaves out the other part of the round. The group also needs to know who can reach the objective and from which direction. That becomes particularly important as time runs down.\n\nValve's accompanying release notes tell players to control the tower when the enemy team is eliminated or time expires to win the round. That wording explains why an objective-focused review should include the end of the round after the last duel. For a practice session, compare two rounds in different arenas and record how the route back to the tower changes. The objective is the common reference point.\n\n[Related Valve announcement](https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686).",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/711161056325533827",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-09-22T23:38:37+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "cs2-bomb-damage-preview-timing",
+    "title": "When the CS2 bomb damage preview appears",
+    "description": "The bomb's audible range and the health preview are connected. Valve's July notes also describe what the explosion can do to nearby smoke and fire.",
+    "body": "A player moving away from a planted bomb can see a damage preview appear during the escape. Valve's July update ties the reveal of the health preview to the point when the bomb becomes audible. The release note describes the trigger for displaying information. It does not give a universal safe position or a damage table for every map.\n\n## Use the same moment for comparisons\n\nIf two clips seem to disagree, compare the moment the preview first appears in each one. A clip beginning after the display has already appeared cannot show what triggered it. Note the player's position, the audible cue and the display in that order before drawing conclusions about the interface.\n\nThe same release says that the explosion interacts with smoke grenade clouds and Molotov or incendiary fire. That is a change to the scene around the explosion, distinct from the player's health display. In a replay, watch the health information before detonation and the environment after it. Separating those observations makes the clip much easier to explain to someone who was not in the round.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/698770449667982801",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-07-20T23:13:36+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "workshop-call-to-arms-theme-check",
+    "title": "Workshop submissions: matching artwork to Valve's brief",
+    "description": "Valve's July creative brief assigned Fairy Tales, Cryptids and Pop Art to specific item types. Here is how to read the brief before preparing a submission.",
+    "body": "A theme can fit the artwork perfectly and still belong to a different submission category. In its July Call to Arms announcement, Valve requested a Fairy Tales weapon collection and two sticker collections, Cryptids and Pop Art. The distinction matters when preparing the item in the Counter-Strike 2 Workshop Tool.\n\n## Check the item type first\n\nStart with the intended output. A weapon finish belongs with the weapon collection brief. A sticker belongs with one of the two sticker briefs listed in that announcement. Write the item type and the intended collection together in your working notes so the association follows the art from the first sketch to submission.\n\nValve directs artists to select the appropriate option in the Workshop Tool and says that inclusion requires agreement to the supplemental terms. Read those terms through the official submission interface before confirming. The July post documents what Valve requested at the time. Anyone preparing a new submission today should check the current options in the tool before committing further work to an older brief.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/698770449667981488",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-07-16T23:39:54+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "workshop-maps-play-menu",
+    "title": "Finding downloaded Workshop maps in the CS2 play menu",
+    "description": "Valve added play-menu controls for downloaded Workshop maps. Use them to separate finding a map in your library from selecting an official matchmaking queue.",
+    "body": "When a teammate asks you to open a particular Workshop map, the first question is whether that map is already downloaded. Valve added buttons to the play menu specifically for managing downloaded Workshop maps in its October update. That is a useful place to start when the item is on your machine but you cannot find it among the official queues.\n\n## Agree on the map before launching\n\nAsk the group to share the Workshop item's page as well as the display name. Similar names and old practice instructions can otherwise lead different people to different items. Check the title against the downloaded map shown in the play menu, then follow that map's own instructions for the practice session.\n\nThe release note describes management controls for downloaded maps. It does not announce that every Workshop map has joined official matchmaking. If your goal is an official Competitive or Casual game, use the relevant official queue. If your goal is a particular creator's practice environment, the Workshop item and its description are the more useful references.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/675133527946168309",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-10-05T23:39:43+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "workshop-hostage-events",
+    "title": "Workshop map logic: following a hostage interaction",
+    "description": "Valve's CS2 map scripting update gives creators separate events for pickup, abort, drop and rescue. That distinction helps diagnose a scenario that ends too early.",
+    "body": "A custom hostage scenario needs to know whether an interaction started, failed or finished. Treating every pickup attempt as a successful rescue can end a round before the player has even left the room. Valve's October map scripting update exposes distinct events for these moments.\n\n## Trace one interaction at a time\n\nThe release notes list pickup start, pickup abort, drop, rescue and kill events. For a private Workshop test, record the event names as they occur and compare the sequence with the action the tester actually performed. Run one uninterrupted pickup, then deliberately cancel the next one. If the scenario advances on both attempts, the two sequences show where its state tracking needs attention.\n\nValve also lists queries on the hostage itself, including whether it is being picked up, carried or rescued. Those queries are useful when inspecting the current state, while the event sequence records how the scenario reached it. Distinguishing the two gives a map author a more precise bug report than a screenshot of a round that ended unexpectedly.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/694275728822244200",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-10-22T22:56:10+00:00",
+    "category": "explainer"
+  },
+  {
+    "slug": "cologne-ranked-stickers-retrospective",
+    "title": "What the Cologne Ranked Series sticker records",
+    "description": "A retrospective on Cologne's Ranked Series explains what the design records, how Valve described pricing, and why a July shop notice is historical information.",
+    "body": "Two stickers can feature the same team and still represent different moments in a Major. Valve's July announcement introduced a Cologne Ranked Series whose design indicates the team's final standing. For someone identifying an item after the tournament, the finishing position is a useful distinction from an Event Series design.\n\n## Read the original pricing note in context\n\nValve said the earlier dynamic pricing system showed relative interest in players and teams, but that the prices it produced were unreasonable. It described the Ranked Series as cheaper while retaining the relationships between players and teams from the Event Series at the time of that update. That statement concerns the shop's original prices. It is not a present-day price list for individual items.\n\nThe announcement gave September 29 as the shop's purchase deadline and said half of royalties supported participants and the organizer. When documenting a collection now, keep the series name, tournament and recorded standing together. The original notice is useful evidence about the design even after the purchasing window it described has passed.",
+    "sourceUrl": "https://steamcommunity.com/games/CSGO/announcements/detail/676253085555756224",
+    "sourceName": "Valve",
+    "sourcePublishedAt": "2026-07-29T00:38:10+00:00",
+    "category": "explainer"
+  }
+]

@@ -1,3 +1,4 @@
+import { withAlternates } from "@/lib/i18n-seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageMeta, breadcrumbLd, articleLd } from "@/lib/seo";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!n) return { robots: { index: false, follow: false } };
   const m = pageMeta({ title: n.title, description: n.description, path: `/news/${n.slug}`, type: "article", noindex: n.noindex, publishedTime: (n.publishedAt ?? n.createdAt).toISOString(), modifiedTime: n.updatedAt.toISOString() });
   if (n.canonicalOverride && n.canonicalOverride.startsWith("/")) m.alternates = { canonical: n.canonicalOverride };
-  return m;
+  return n.canonicalOverride ? m : withAlternates(m, `/news/${n.slug}`);
 }
 
 export default async function NewsPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,14 +29,14 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
       <Crumbs items={[{ name: "Home", href: "/" }, { name: "News", href: "/news" }, { name: n.title }]} />
       <article className="mx-auto mt-5 max-w-3xl">
         <header>
-          <p className="eyebrow">News</p>
+          <p className="eyebrow">{n.category === "explainer" ? "Explainer" : n.category === "analysis" ? "Analysis" : "News"}</p>
           <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.5rem]">{n.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{n.description}</p>
           <p className="mt-3 text-sm text-dim">Published <time dateTime={pub.toISOString()}>{pub.toISOString().slice(0, 10)}</time> · Updated <time dateTime={n.updatedAt.toISOString()}>{n.updatedAt.toISOString().slice(0, 10)}</time>{n.sourceUrl && <> · Source: <a className="text-blue-2 underline underline-offset-2" href={n.sourceUrl} rel="noopener nofollow" target="_blank">{n.sourceName ?? "official post"}</a></>}</p>
         </header>
         {n.outdatedFlag && <div className="mt-5"><Notice tone="warn" title="This article may be out of date">{n.outdatedFlag}. Check the original source for the latest information.</Notice></div>}
         <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(n.body) }} />
-        {n.aiGenerated && <p className="mt-8 rounded-xl border border-line p-4 text-sm text-mute">How this was written: an AI-assisted draft was generated strictly from the linked official post, automatically checked against that source, and reviewed by an editor before publication.</p>}
+        {n.aiGenerated && <p className="mt-8 rounded-xl border border-line p-4 text-sm text-mute">This article was prepared with AI assistance. The linked source gives the original announcement and its publication context.</p>}
         {corrections.length > 0 && (
           <section className="mt-8">
             <h2 className="text-xl font-bold">Corrections and updates</h2>

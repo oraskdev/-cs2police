@@ -1,3 +1,5 @@
+import { promoGiveaway } from "@/components/giveaway/GiveawayBar";
+import { getT } from "@/i18n/messages";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { organizationLd, websiteLd, faqLd, SITE_NAME, ORIGIN } from "@/lib/seo";
@@ -9,12 +11,13 @@ import { Mark } from "@/components/Logo";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { LIVE_TOOLS, getTool } from "@/tools/registry";
 import { playerCount } from "@/lib/metrics";
-import { GUIDES } from "@/content/guides";
+import { getGuide } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
 import { HOME_EN } from "@/i18n/sources/home";
+import { guideSource } from "@/i18n/sources";
 import { linker, localizedCard, pageContent } from "@/i18n/content";
-import { localizedPath } from "@/i18n/pages";
+import { LOCALIZED_GUIDES, localizedPath } from "@/i18n/pages";
 import { LOCALE_INFO } from "@/i18n/config";
 import { pageLocale, requirePage } from "@/i18n/route";
 import { inLanguage, localizedMeta } from "@/lib/i18n-seo";
@@ -37,9 +40,17 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
   const c = pageContent(locale, PATH, HOME_EN);
   const L = linker(locale);
   const nf = new Intl.NumberFormat(LOCALE_INFO[locale].htmlLang);
-  const players = await playerCount().catch(() => null);
+  const [players, giveaway] = await Promise.all([playerCount().catch(() => null), promoGiveaway()]);
+  const t = getT(locale);
   const popular = POPULAR.map(getTool).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
-  const guides = GUIDES.slice(0, 6);
+  const guides = LOCALIZED_GUIDES.flatMap((slug) => {
+    const path = `/guides/${slug}`;
+    const guide = getGuide(slug);
+    const source = guideSource(slug);
+    if (!guide || !source || L(path) === path) return [];
+    const translated = pageContent(locale, path, source);
+    return [{ ...guide, title: translated.title, description: translated.description, summary: translated.summary }];
+  });
   const lang = inLanguage(locale);
   return (
     <>
@@ -61,6 +72,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
               <Link className="text-blue-2 underline underline-offset-4" href={L("/vac-ban-checker")}>{c.links.vac}</Link>
               <Link className="text-blue-2 underline underline-offset-4" href={L("/steam-profile-checker")}>{c.links.profile}</Link>
               <Link className="text-blue-2 underline underline-offset-4" href={L("/guides/how-to-report-a-cheater-in-cs2")}>{c.links.guide}</Link>
+              {giveaway && <Link className="text-blue-2 underline underline-offset-4" href={L("/giveaway") + "#enter"}>{t("gw.title", "CS2 giveaway")}</Link>}
             </nav>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute">
               {c.bullets.map((t) => (
@@ -136,11 +148,11 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
 
         {guides.length > 0 && (
           <section className="pt-20" aria-labelledby="guides-h">
-            <SectionHead eyebrow={c.guides.eyebrow} title={c.guides.title} lead={c.guides.englishNote} action={<Link href="/guides" hrefLang="en" className="btn btn-ghost">{c.guides.all}</Link>} />
+            <SectionHead eyebrow={c.guides.eyebrow} title={c.guides.title} action={<Link href="/guides" hrefLang="en" className="btn btn-ghost">{c.guides.all}</Link>} />
             <h2 id="guides-h" className="sr-only">{c.guides.eyebrow}</h2>
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {guides.map((g) => (
-                <Link key={g.slug} href={`/guides/${g.slug}`} hrefLang="en" lang="en" className="panel panel-hover p-5">
+                <Link key={g.slug} href={L(`/guides/${g.slug}`)} className="panel panel-hover p-5">
                   <span className="display block text-lg font-semibold">{g.title}</span>
                   <span className="mt-1 block text-sm text-mute">{g.description}</span>
                 </Link>

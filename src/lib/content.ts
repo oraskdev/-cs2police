@@ -26,7 +26,7 @@ export function wordCount(text: string): number {
 
 export async function publishedNews(limit = 20, skip = 0) {
   try {
-    return await db.contentItem.findMany({ where: { type: "NEWS", status: "PUBLISHED", locale: "en" }, orderBy: { publishedAt: "desc" }, take: limit, skip });
+    return await db.contentItem.findMany({ where: { type: "NEWS", status: "PUBLISHED", locale: "en" }, orderBy: [{ publishedAt: "desc" }, { slug: "asc" }], take: limit, skip });
   } catch {
     return [];
   }

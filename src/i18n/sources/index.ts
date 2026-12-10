@@ -6,6 +6,8 @@
  * Tool and department pages translate the answer-first content (name, title, description, H1, summary, steps).
  * Their long methodology sections stay in English and are linked, not machine-translated wholesale.
  */
+import catalogEn from "../catalog/en.json";
+import newsEdition from "../../../content/news/2026-12-10.json";
 import { getTool } from "@/tools/registry";
 import { getDepartment } from "@/tools/departments";
 import { getGuide } from "@/content/guides";
@@ -39,13 +41,32 @@ export function guideSource(slug: string): GuideSource | null {
     const nl = chunk.indexOf("\n");
     return { heading: chunk.slice(0, nl).trim(), body: chunk.slice(nl + 1).trim() };
   });
-  return { title: g.title, description: g.description, summary: g.summary, sections: parts.filter((p) => GUIDE_SECTIONS.includes(p.heading)), faq: g.faq ?? [] };
+  return { title: g.title, description: g.description, summary: g.summary, sections: slug === "how-to-report-a-cheater-in-cs2" ? parts.filter((p) => GUIDE_SECTIONS.includes(p.heading)) : parts, faq: g.faq ?? [] };
+}
+
+export const NEWS_INDEX = {
+  title: "CS2 news and explainers",
+  description: "Read tournament coverage and practical explainers about Counter-Strike 2 updates. Each article links to its original source.",
+  source: "Original source",
+  explainer: "Explainer",
+  published: "Published",
+  empty: "There are no published articles in this language yet.",
+};
+export function newsSource(slug: string) {
+  const item = newsEdition.find((article) => article.slug === slug);
+  if (!item) return null;
+  return { title: item.title, description: item.description, body: item.body };
 }
 
 /** English source for a localized page path (null if the path is not a localized page). */
 export function englishSource(path: string): unknown {
   if (path === "/") return HOME_EN;
   if (path === "/report-now") return REPORT_EN;
+  if (path === "/giveaway") return { title: "CS2 giveaway", description: "Enter the free CS2Police prize draw with your Steam account. Check the prizes, eligibility and closing time before entering." };
+  if (path === "/skins") return { title: catalogEn.skinTitle, description: catalogEn.skinIntro };
+  if (path === "/stickers") return { title: catalogEn.stickerTitle, description: catalogEn.stickerIntro };
+  if (path === "/news") return NEWS_INDEX;
+  if (path.startsWith("/news/")) return newsSource(path.slice(6));
   if (path === "/tools") return TOOLS_EN;
   const dept = /^\/tools\/([a-z-]+)$/.exec(path)?.[1];
   if (dept && (DEPARTMENT_SLUGS as readonly string[]).includes(dept)) return departmentSource(dept);

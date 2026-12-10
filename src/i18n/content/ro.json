@@ -1,0 +1,703 @@
+{
+  "/": {
+    "title": "CS2Police | Verificare profil Steam · Instrumente pentru CS2",
+    "ogTitle": "Verificare profil Steam",
+    "description": "Lipește linkul profilului Steam sau un SteamID pentru a vedea datele publice ale contului și interdicțiile înregistrate. Verifică datele și trimite personal raportarea prin Steam sau din joc.",
+    "eyebrow": "Instrumente pentru CS2",
+    "h1a": "Verifică profilul",
+    "h1b": "unui jucător de CS2",
+    "lead": "Lipește linkul profilului Steam sau un SteamID pentru a vedea datele publice ale contului și interdicțiile înregistrate.",
+    "popularSearches": "Căutări populare",
+    "links": {
+      "reportTool": "Pregătește o raportare",
+      "reportBots": "CS2 raportul bots explicat",
+      "vac": "Verificare interdicții VAC",
+      "profile": "Verificare profil Steam",
+      "guide": "Cum să raportezi un fraudator în CS2"
+    },
+    "bullets": [
+      "Cazul a fost salvat pe raportul de masă",
+      "90 de zile interzicerea urmăririi",
+      "Nu există parolă Steam – niciodată",
+      "Nu raportați prietenii pentru o glumă"
+    ],
+    "figures": {
+      "label": "Numere live",
+      "players": "CS2 jucători online acum",
+      "playersSource": "API-ul web Steam, refrescat la fiecare 5 minute",
+      "playersMissing": "Steam nu a reîntoarce un număr",
+      "unavailable": "Inadecvată",
+      "tools": "Lucrarea cu instrumente gratuite",
+      "toolsSub": "Fiecare cu teste și surse",
+      "commands": "Comanda console documentată",
+      "commandsSub": "Verificate pentru CS2",
+      "maps": "Cărți cu callouts",
+      "mapsSub": "Schemă originală"
+    },
+    "popular": {
+      "eyebrow": "Utilități populare",
+      "title": "Instrumente pentru jucătorii folosind zilnic",
+      "lead": "Fiecare instrument este gratuit, funcționează fără cont și își prezintă formula sau sursa de date.",
+      "all": "toate {n} Instrumentele"
+    },
+    "how": {
+      "eyebrow": "Cum funcționează",
+      "title": "De la suspiciune la un raport corect în trei etape",
+      "step": "Pasul {n}",
+      "steps": [
+        {
+          "t": "Verificați contul",
+          "d": "Puneți un link de profil sau SteamID. confirmăm contul prin intermediul API-ului oficial Steam Web și afișăm înregistrarea interdicției sale publice."
+        },
+        {
+          "t": "3.Să trimiteți raportul singur",
+          "d": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+        },
+        {
+          "t": "Urmăm interdicția",
+          "d": "Un raport de masă plătită salvează cazul la contul dvs. Vă monitorizăm înregistrarea interdicției publice timp de 90 de zile și vă notificăm dacă apare o interdicție."
+        }
+      ],
+      "note": "Verifică datele și trimite personal raportarea prin Steam sau din joc.",
+      "noteLink": "Pregătește o raportare"
+    },
+    "mass": {
+      "eyebrow": "Raportul de masă",
+      "title": "Raportul de masă și urmărirea cazului",
+      "lead": "Raportul de masă plătit, cazurile salvate și urmărirea interdicției de 90 de zile sunt disponibile în prezent pe pagina de raport engleză.",
+      "cards": [
+        {
+          "t": "3.Să trimiteți raportul singur",
+          "d": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+        },
+        {
+          "t": "Casul rămâne pe contul tău",
+          "d": "Player, SteamID și motiv sunt salvate atunci când începeți raportul de masă."
+        },
+        {
+          "t": "90 de zile interzicerea urmăririi",
+          "d": "După plată, vom revizui înregistrarea publică a interdicției de Steam timp de 90 de zile și vă vom notifica dacă apare o interdicție VAC, joc sau comunitate."
+        }
+      ],
+      "cta": "Agenți de raportare"
+    },
+    "guides": {
+      "eyebrow": "Ghiduri",
+      "title": "Îl înțelegeți, îl înțelegeți, îl",
+      "all": "Toate ghidurile",
+      "englishNote": "Ghidurile sunt în limba engleză."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Răspunsuri drepte",
+      "lead": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+    },
+    "faq": [
+      {
+        "q": "CS2Police este un bot de raportare?",
+        "a": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+      },
+      {
+        "q": "Este CS2 un instrument de raportare gratuit?",
+        "a": "Verificările de profil public și interfața de pregătire a raportului sunt gratuite. puteți trimite un raport pentru dvs. gratuit prin intermediul interfaței oficiale Steam sau in-game de raportare. Serviciile plătite opționale sunt separate, iar o referință generată local nu verifică depunerea Steam."
+      },
+      {
+        "q": "Va fi spus dacă sunt interzise?",
+        "a": "Da, pe un raport de masă plătită. re-checăm înregistrarea interdicției publice timp de 90 de zile și vă notificăm dacă apare o interdicție VAC, interdicția jocurilor sau interdicția comunității."
+      },
+      {
+        "q": "CS2Police este afiliată cu Valve, Steam sau poliția?",
+        "a": "Nu. este un serviciu comunitar independent. numele este un nod pentru joc echitabil, nu o cerere de autoritate."
+      },
+      {
+        "q": "Trebuie să mă înscriu?",
+        "a": "Nu verificați profilul, pregătiți raportul și fiecare calculator funcționează fără un cont. Înregistrarea cu Steam este necesară numai pentru a salva cazurile private, utilizați lista de watch-change sau cumpărați raportul opțional Enhanced."
+      },
+      {
+        "q": "Ce obțineți când vă înscrieți cu Steam?",
+        "a": "Numai SteamID-ul dvs. public, confirmat prin înregistrarea oficială a Steam. nu vă vedem sau nu solicităm parola, codurile Steam Guard sau cookie-urile de sesiune."
+      },
+      {
+        "q": "De unde provin datele?",
+        "a": "Informațiile de profil și interdicție provin din API-ul oficial Steam Web și sunt afișate cu timpul în care a fost prins. Dacă Steam nu răspunde, spunem că datele nu sunt disponibile în loc de a gândi."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Pregătește o raportare | CS2",
+    "description": "Free CS2 raport preparare instrument: verificați un profil Steam sau SteamID, alegeți o categorie și aflați cum să raportați suspecta de fraudă sau regret în Steam.",
+    "crumb": "Agenți de raportare",
+    "eyebrow": "Free CS2 Raport preparare instrument",
+    "h1": "Afișează un jucător CS2",
+    "lead": "Selectați jucătorul, alegeți ceea ce ați văzut și aruncați raportul. Raportul de masă este opțiunea mai puternică atunci când doriți ca cazul să fie salvat și o urmărire interzisă de 90 de zile.",
+    "step1": "1. găsiți jucătorul",
+    "step1Lead": "Puneți link-ul de profil Steam sau SteamID și verificați că avatarul și numele corespund jucătorului pe care l-ați văzut.",
+    "step2": "2. alege ce ai văzut",
+    "categories": [
+      {
+        "t": "HACCĂRĂ",
+        "d": "Scaune de coadă, blocuri sau flicii care arată software-assisted."
+      },
+      {
+        "t": "Wallul de hacking",
+        "d": "Urmăriți sau pre-aiming jucătorii prin acoperirea solidă, fără informații."
+      },
+      {
+        "t": "Alte hackeri",
+        "d": "Viteza, mișcarea sau alte software-uri de fraudă care nu sunt țintă sau pereți."
+      },
+      {
+        "t": "griji",
+        "d": "Sabotați deliberat echipa lor: deteriorarea echipei, blocarea sau aruncarea."
+      },
+      {
+        "t": "Comunicarea abuzivă",
+        "d": "Vocație abuzivă, chat text, nume sau avatar."
+      }
+    ],
+    "step3": "3.Să trimiteți raportul singur",
+    "inGameTitle": "În meci (cel mai util)",
+    "inGame": [
+      "Păstrați cheia scoreboard (Tab prin default).",
+      "Apăsați butonul de mouse drept pentru a obține un cursor pe scoreboard.",
+      "Faceți clic pe numele jucătorului și alegeți Raport.",
+      "Etichetați categoria care se potrivește și trimiteți."
+    ],
+    "profileTitle": "Din profilul Steam (ads detaliile scrise)",
+    "profile": [
+      "Deschideți profilul de comunitate Steam al jucătorului.",
+      "Faceți clic pe butonul ... în partea de sus dreaptă a profilului.",
+      "Alegeți raportul jucător.",
+      "Selectați Sunt înșelătoare într-un joc, apoi trimiteți acest cont pentru recenzie.",
+      "Numele jocului, descrierea ceea ce s-a întâmplat (mapă, dată, runde) și depune."
+    ],
+    "honesty": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat.",
+    "massTitle": "Raportul de masă și urmărirea cazului",
+    "massBody": "Raportul de masă plătit, cazurile salvate și urmărirea interdicției de 90 de zile sunt disponibile în prezent pe pagina de raport engleză.",
+    "massCta": "A se deschide pagina de raport engleză",
+    "faqTitle": "CS2 raportare: întrebări frecvente",
+    "faqIntro": "Pentru Counter-Strike 2 și jucătorii CS:GO anumiți, raportarea exactă începe cu contul Steam corect și o descriere reală a ceea ce s-a întâmplat. {guide} pentru pașii oficiali de prezentare, sau citiți {bots}.",
+    "faqGuideLink": "CS2 Cheater Ghidul de raportare",
+    "faqBotsLink": "Cum diferă CS2 raportul de bots și raportul de masă",
+    "faq": [
+      {
+        "q": "Este CS2 un instrument de raportare gratuit?",
+        "a": "Verificările de profil public și interfața de pregătire a raportului sunt gratuite. puteți trimite un raport pentru dvs. gratuit prin intermediul interfaței oficiale Steam sau in-game de raportare. Serviciile plătite opționale sunt separate, iar o referință generată local nu verifică depunerea Steam."
+      },
+      {
+        "q": "Cum să raport un jucător CS2?",
+        "a": "Utilizați instrumentul de raportare CS2 pentru a verifica profilul Steam și alegeți categoria care corespunde ceea ce ați observat personal."
+      },
+      {
+        "q": "Pot să raport cineva cu un singur SteamID?",
+        "a": "Verificatorul de profil acceptă un SteamID64, un link la steamcommunity.com/profile sau un URL personalizat al profilului Steam."
+      },
+      {
+        "q": "O site-ul CS2 de raportare poate garanta o interdicție?",
+        "a": "Numai Valve sau operatorul de jocuri sau serverele relevante pot emite o interdicție. o referință afișată pe un site al unei terțe părți nu dovedește că Steam a primit sau a revizuit un raport."
+      },
+      {
+        "q": "Ce categorie de raportare CS2 mai scuză ar trebui să folosesc?",
+        "a": "Alegeți categoria care descrie cel mai bine ceea ce ați văzut: hacking-ul țintă, hacking-ul de perete, alte fraude, regret sau comunicare abuzivă. nu raportați jucătorii numai din cauza vârstei contului, confidențialității profilului sau interdicțiilor anterioare."
+      },
+      {
+        "q": "Care este diferența dintre un CS2 raporting tool și un reporting bot?",
+        "a": "Un instrument de pregătire a rapoartelor vă ajută să identificați profilul public corect și să organizați un raport de fapt. bots de rapoarte automată trimit rapoarte repetate sau coordonate. volumul rapoartelor nu este dovada fraudei sau o cale garantată către o interdicție."
+      }
+    ]
+  },
+  "/steam-profile-checker": {
+    "name": "Verificare profil Steam",
+    "title": "Verificare profil Steam",
+    "description": "Verificați un profil Steam: VAC și interdicțiile de joc, vârsta contului, nivelul, CS2 ore și statisticile de viață, plus propriul nostru Scor transparent Trust.",
+    "h1": "Verificare profil Steam",
+    "blurb": "Banii, vârsta contului, nivelul, CS2 ore și Scorul nostru de încredere pentru orice cont Steam.",
+    "summary": "Introduceți un link de profil Steam, URL personalizat sau SteamID pentru a vedea ce informează public Steam despre cont: nume, avatar, SteamID64, data creării contului, nivel Steam, CS2 ore, jocuri de proprietate, număr de prieteni și statisticile de viață CS2 în care proprietarul le împărtășește, și VAC-ul său, joc, comunitate și recordul interdicției comerciale. În cazul în care jucătorul are un profil public Leetify, se afișează și datele de matching din Leetify. Pe partea de sus se află CS2Police Trust Score: estimarea noastră 0-100 cu fiecare factor listat. Nu este Valve's Trust Factor și nu este dovada de fraudă sau de joc echitabil. Fiecare rezultat arată atunci când datele au fost capturate.",
+    "howTo": [
+      "Puneți un link de profil pe Steamcommunity.com, un nume URL personalizat sau un SteamID de 17 cifre64.",
+      "Selectaţi profilul de verificare.",
+      "Citiți rezumatul interdicției și notele lângă fiecare număr - mai ales diferența dintre interdicțiile VAC și interdicțiile jocurilor.",
+      "Deschideți „Ce a schimbat scorul” pentru a vedea fiecare factor din spatele CS2Police Trust Score, și „Cum se calculează acest scor” pentru formula completă.",
+      "Utilizați Pregătiți un raport dacă doriți să organizați un raport pentru acest jucător."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Verificare interdicții VAC",
+    "title": "Verificare interdicții VAC",
+    "description": "Introduceți un profil Steam sau un ID Steam pentru a vedea numărul de interdicții VAC pe record și zile de la ultima interdicție, direct de la API-ul web Steam.",
+    "h1": "Verificare interdicții VAC",
+    "blurb": "Vezi interdicțiile VAC pe înregistrare pentru orice cont Steam, cu timpul de plimbare.",
+    "summary": "Pasteaza un link de profil Steam sau SteamID pentru a vedea daca Steam raporteaza orice interdictii VAC pentru contul respectiv, cat de multe si cat de multe zile au trecut de la cea mai recentă interdictie.",
+    "howTo": [
+      "Adăugați un URL de profil Steam, URL personalizat sau SteamID64.",
+      "Selectați Verificați VAC.",
+      "Citiți tabloul „VAC interzic pe record”, apoi celelalte tablouri interzic pentru context."
+    ]
+  },
+  "/cs2-sensitivity-converter": {
+    "name": "Convertor de sensibilitate pentru CS2",
+    "title": "Convertor de sensibilitate pentru CS2",
+    "description": "Convertați sensibilitatea mouse-ului la CS2 de la Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends sau CS:GO și înapoi, cu cm/360 și eDPI afișate pentru fiecare rezultat.",
+    "h1": "Convertor de sensibilitate pentru CS2",
+    "blurb": "Convertați sensibilitatea între CS2 și șase alți shooteri, cu cm/360 și eDPI.",
+    "summary": "Alegeți jocul de la care veniti, introduceți sensibilitatea sa și DPI-ul mouseului, iar convertorul returnează sensibilitatea CS2 care necesită exact aceeași distanță a mouseului pentru o rotație completă 360°. Funcționează în ambele direcții și arată, de asemenea, cm/360 și eDPI.",
+    "howTo": [
+      "Alegeți celelalte jocuri: Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends sau CS:GO.",
+      "Alegeţi direcţia, fie în CS2 sau de la CS2 la celălalt joc.",
+      "Introduceți sensibilitatea din meniul setărilor jocului și DPI-ul mouse-ului.",
+      "Copiați comanda de sensibilitate, adăugați-o în consola CS2 de dezvoltare și confirmați că cifrele cm/360 arată corect pentru mousepad."
+    ]
+  },
+  "/edpi-calculator": {
+    "name": "Calculator eDPI",
+    "title": "Calculator eDPI",
+    "description": "Calculați eDPI-ul CS2 de la DPI mouse și sensibilitatea în joc, vedeți cm/360 corespunzător și aflați ce înseamnă eDPI-ul scăzut, mediu și ridicat la distanță reală.",
+    "h1": "Calculator eDPI",
+    "blurb": "Multiplicati DPI prin sensibilitate si vezi ce inseamna numarul in centimetri.",
+    "summary": "eDPI (DPI eficient) este DPI-ul mouse-ului multiplicat de sensibilitatea dvs. in joc. Este un număr unic care vă permite să comparați setările CS2 care folosesc valori diferite DPI: 400 DPI la sensibilitate 2 și 800 DPI la sensibilitate 1 sunt atât 800 eDPI și se întoarce exact aceeași distanță.",
+    "howTo": [
+      "Introduceți DPI setat în software-ul de mouse.",
+      "Introduceți sensibilitatea CS2.",
+      "Citiți eDPI, distanța la 360° și bandă de viteză în limbă plain.",
+      "Utilizați tabelul pentru a copia sensibilitatea echivalentă pentru un alt DPI dacă doriți să schimbați DPI fără a vă schimba obiectivul."
+    ]
+  },
+  "/cs2-crosshair-generator": {
+    "name": "Generator de ținte pentru CS2",
+    "title": "Generator de ținte pentru CS2",
+    "description": "Construiește un scaun CS2 cu o preview live, apoi copiează codul de acțiune și comandele consolei. Folosește sistemul de scaun cross pe bază de pixel introdus în septembrie 2026.",
+    "h1": "Generator de ținte pentru CS2",
+    "blurb": "Design un scaun, prezintă-l pe cinci fundaluri, copiează codul sau comenzi.",
+    "summary": "Selectați un stil, setati lungimea, grosimea și lățimea în pixeli, alegeți o culoare și o linie de ieșire și urmăriți actualizarea preview. Generatorul scoate un cod de partajare în format CS2 a folosit din 30 septembrie 2026 plus corespondența cl_crosshair Comandele console. codurile CSGO- mai vechi nu sunt acceptate de joc, iar generatorul poate converti cele din septembrie 2026 pentru tine.",
+    "howTo": [
+      "Stile 4 și 5 sunt cruce statice; 0, 1, 2 și 7 reacționează la mișcare și focare.",
+      "Set lungimea, grosimea și lățimea. Fiecare unitate este un pixel de ecran la înălțimea ecranului afișat lângă stil.",
+      "Alegeți o prețetă de culoare sau o culoare personalizată, apoi decideți despre o linie de ieșire și un punct central.",
+      "Verificați preview-ul pe întuneric, lumină, nisip, iarbă și cer în fundal, astfel încât scaunul de croazieră să rămână vizibil peste tot.",
+      "Copiați codul de partajare în Setări > Crosshair/Scopes în CS2, sau puneți comenzi console în consola de dezvoltare."
+    ]
+  },
+  "/steamid-converter": {
+    "name": "Convertor SteamID",
+    "title": "Convertor SteamID",
+    "description": "Convertați între SteamID64, SteamID3, SteamID2 și ID-ul contului instantaneu în browserul dvs. Include formula de conversie exactă și exemplele de lucru.",
+    "h1": "Convertor SteamID",
+    "blurb": "Convertați SteamID64  ⁇  SteamID3  ⁇  SteamID2 instantaneu, offline.",
+    "summary": "Tipati un SteamID in orice format - 17-digit SteamID64, [U:1:N] SteamID3 sau STEAM_X:Y:Z SteamID2 - si obtineti fiecare alt format imediat.",
+    "howTo": [
+      "Puneți sau introduceți un SteamID în orice format comun, sau un /profile/link.",
+      "Citiți valorile converte și utilizați butonul de copiere.",
+      "Pentru URL-urile personalizate (steamcommunity.com/id/name) utilizați SteamID Finder, deoarece numai Steam poate rezolva aceste URL-uri."
+    ]
+  },
+  "/steamid-finder": {
+    "name": "Căutare SteamID",
+    "title": "Căutare SteamID",
+    "description": "Găsiți SteamID64, SteamID3 și SteamID2 pentru orice link de profil Steam sau URL-uri personalizate. rezolvat prin intermediul API-ului oficial Steam Web cu un rezumat public al profilului.",
+    "h1": "Căutare SteamID",
+    "blurb": "Conversați orice link de profil sau URL-uri personalizate în SteamID64/3/2.",
+    "summary": "Puneți un link de profil Steam sau URL-ul personalizat și obțineți contul permanent SteamID64, plus SteamID3, SteamID2, ID-ul contului și un link permanent de profil care continuă să funcționeze chiar dacă utilizatorul își schimbă URL-ul personalizat.",
+    "howTo": [
+      "Puneți un link pe steamcommunity.com/id/... sau /profile/... sau doar numele URL-ului personalizat.",
+      "Selectaţi pentru a găsi SteamID.",
+      "Copiați formatul de care aveți nevoie. rezumatul profilului de mai jos confirmă că ați găsit contul potrivit."
+    ]
+  },
+  "/cs2-console-commands": {
+    "name": "Comenzi de consolă pentru CS2",
+    "title": "Comenzi de consolă pentru CS2",
+    "description": "Căutați comenzi de console verificate 150 prin nume sau prin ceea ce fac, vedeți valoarea predefinită și copiați comanda cu un clic.",
+    "h1": "Comenzi de consolă pentru CS2",
+    "blurb": "Căutați comenzi verificate CS2 prin nume sau scop și le copiați.",
+    "summary": "Tipati o parte a unui nume de comanda, sau pur si simplu ceea ce vrei sa schimbi, iar cauta se intoarce in conformitate cu comenzi CS2 console cu o explicatie unilaterala, valoarea standard si un buton de copiere. Indicele acoperă 150 de comenzi si setari verificate impotriva constructiei jocului live, astfel incat rezultatele nu sunt niciodata in afara comenzi CS:GO care nu mai functioneaza.",
+    "howTo": [
+      "Introduceți un nume de comanda sau o descriere placă în caseta de căutare, de exemplu, o gaură de șir, un zoom radar, fps sau un noclip.",
+      "Opțional, restrângeți rezultatele cu meniul de categorie, cum ar fi Crosshair, Binds & config sau Practice.",
+      "Citiți rezumatul unilateral și valoarea de bază pentru a confirma că este comanda pe care o doriți. sv_cheats 1 semn de semn practică-numai comenzi.",
+      "Selectați Copie pentru a pune numele comenzii pe clipboard, apoi adăugați-l în consola CS2 și adăugați o valoare.",
+      "Selectați numele comenzii pentru a deschide pagina sa completă cu valori acceptate, exemple, comenzi conexe și surse."
+    ]
+  },
+  "/tools": {
+    "title": "Free CS2 Tools Online: Calculatoare, Checkers & Config Builders",
+    "description": "Navighează fiecare instrument gratuit CS2Police: verificatori de Steam și VAC, convertori de sensibilitate, generatoare de scaune și config, calculatoare economice și instrumente de practică.",
+    "eyebrow": "Directori de instrumente",
+    "h1": "C2 gratuit",
+    "intro": "{n} instrumentele de lucru pentru jucătorii Counter-Strike 2, organizate în opt departamente. nu este nevoie de cont, nu sunt anunțuri care pretind că sunt butoni. Fiecare instrument enumeră formula sau sursa de date și data când a fost ultima revizuire."
+  },
+  "/tools/player-steam": {
+    "name": "Jocuri cu Steam & Player",
+    "tagline": "Verificați profilurile Steam, interdicțiile și ID-urile Steam, păstrați contul în siguranță și pregătiți un raport precis.",
+    "title": "CS2 Player & Steam Tools: Profile, interdicții, SteamID-uri",
+    "description": "Free CS2 player și Steam instrumente: verificați profilurile și interzicerea jocului, convertiți SteamID-uri, verificați link-urile suspecte, asigurați contul și pregătiți un raport.",
+    "h1": "Instrumente de player & Steam pentru CS2",
+    "intro": "Puneți un link de profil, URL-uri personalizate sau orice format SteamID, iar aceste instrumente confirmă contul prin intermediul API-ului oficial Steam Web, afișează istoria interdicției publice și vă ajută să înregistrați un raport precis dacă aveți nevoie."
+  },
+  "/tools/aim-academy": {
+    "name": "Academie de",
+    "tagline": "Reacția, obiectivul, recularea, spray-ul și contra-tranzele în browser, plus un plan de practică zilnică.",
+    "title": "CS2 Aim Academy: antrenori de Aim, Recoil & Reaction",
+    "description": "CS2 gratuit instrumente de țintă: testul timpului de reacție, antrenorul țintă, recul, modelul de spray și antrenamente contra-strafe, și un generator de rutină de practică pentru încălzire.",
+    "h1": "Aim Academy: CS2 gratuit obiectiv și instrumente de reacție",
+    "intro": "Aim Academy colectează instrumentele care măsoară și instruiește partea mecanică a Counter-Strike 2: cât de repede reacționați și cât de rapid și curat puneți scaunul de croazieră pe un țintă. Acestea rulează în browserul dvs. fără descărcare, astfel încât acestea funcționează ca o încălzire înainte de o meci sau ca o verificare rapidă a modul în care vă simțițiți într-o zi."
+  },
+  "/tools/skin-intelligence": {
+    "name": "Inteligenta pielii",
+    "tagline": "Valorile inventariilor, float-ul si degetul, tranzactiile, taxele de piata, stickers si fazele Doppler.",
+    "title": "CS2 Skin Tools: Valorile inventarii, float, Trade-Ups & Fees",
+    "description": "Free CS2 Skin Tools: valorificați un inventari public, calculați float și uscare, costurile de tranzacționare și taxele de piață Steam, și etichetele de căutare și fazele Doppler.",
+    "h1": "Inteligenta pielii: CS2 inventari si instrumente pentru piele",
+    "intro": "Skin Intelligence acoperă economia cosmetică a Counter-Strike 2: ceea ce este într-un inventari public, aproximativ ceea ce este valabil pe piața deschisă și modul în care un element se bazează pe harta valorilor floate pentru starea sa de purtare."
+  },
+  "/tools/performance-lab": {
+    "name": "Laboratorul de performanță",
+    "tagline": "Statisticile de meci și ratingurile, evaluarea demo-ului, datele de arme și planificarea economiei pentru îmbunătățirea constantă.",
+    "title": "CS2 Performance Lab: Statele, ratingurile, demonstrațiile și economia",
+    "description": "Instrumentele de îmbunătățire CS2 gratuite: K/D, ADR, calculatoare KAST și rating, evaluare demo, date de deteriorare a armamentului și penetrare, precum și instrumente economice și de timer rotund.",
+    "h1": "Performance Lab: instrumente pentru a revizui și îmbunătăți jocul CS2",
+    "intro": "Performance Lab este pentru munca care se întâmplă în jurul meciurilor: revizuirea ceea ce a fost greșit, măsurarea propriilor statistici și ratinguri, păstrarea notelor care se transformă în obiceiuri și luarea unor decizii mai bune cu privire la bani, arme și timp într-un tur. Niciuna dintre aceste instrumente joacă jocul pentru tine; ele fac mai repede să găsească momentele valoroase de studiu și mai ușor să-ți amintești ce ai învățat."
+  },
+  "/tools/config-studio": {
+    "name": "Studio de configuri",
+    "tagline": "Sensibilitate, crosshair, cheibinds, model de vedere și autoexec instrumente care producerea comandă gata pentru pas.",
+    "title": "CS2 Config Studio: Sensitivitate, Crosshair & Config Tools",
+    "description": "Free CS2 config tools: convertirea sensibilitatii din alte jocuri, calcularea eDPI si cm/360, construirea de crosshairs, legături, model de vizualizare, opțiuni de lansare și un autoexec complet.",
+    "h1": "Config Studio: construiți și tuneți config CS2",
+    "intro": "Config Studio este unde configurați Counter-Strike 2 așa cum doriți și păstrați-l așa. Convertați sensibilitatea de la un alt joc, proiectați o scaună de croazieră, generați legături și un model de vizualizare, apoi colectați totul într-un autoexec pe care îl puteți purta între PC-uri. Fiecare instrument arată comenzi exacte ale consolei pe care le produce, astfel încât să știi întotdeauna ce se schimbă."
+  },
+  "/tools/map-academy": {
+    "name": "Academie de hartă",
+    "tagline": "Aflați apelurile, găsiți și curățați liniile de fum real și flash și instalați un server de practică.",
+    "title": "CS2 Map Academy: Callouts, Lineups și instrumente de practică",
+    "description": "Free CS2 map tools: căutați callout-uri, vă gândiți pe fiecare hartă, găsiți și învățați fumat, flash, molotov și HE lineups și generați o configurare practică.",
+    "h1": "Academie de hărți: CS2 callouts și instrumente de practică a hărților",
+    "intro": "Academia de hărți vă ajută să învățați cărțile Counter-Strike 2 cum echipele vorbesc despre ele. Uitați-vă la orice apel pe care îl auziți, curgeți numele până când sunt automate și construiți o configurație practică pentru a lucra pe fume, flashuri și molotov într-un server gol. Fiecare instrument conectează înapoi ghidurile noastre de hărți, care au un schemă etichetată originală pentru fiecare hartă."
+  },
+  "/tools/hardware-lab": {
+    "name": "Laboratorul de hardware",
+    "tagline": "FPS, timp de cadru, rezoluție, teste de intrare și afișare, verificări de rețea și corectări pentru erori CS2.",
+    "title": "CS2 Hardware Lab: FPS, Testele de intrare, Rețeaua și Fixele",
+    "description": "Free CS2 hardware tools: calculatoare FPS și timp cadru, mouse, tastatură și testare rate de refresh, verificări de rețea, setări audio și un detector de eroare.",
+    "h1": "Hardware Lab: performanță CS2 și instrumente hardware",
+    "intro": "Hardware Lab acoperă legătura dintre PC-ul și jocul: câte cadre obțineți și cum se ajunge în mod egal, ce rezoluție și raport de aspect jucați, ce face mouse-ul și headphones-ul și ce să încercați atunci când CS2 aruncă o eroare."
+  },
+  "/tools/pro-zone": {
+    "name": "Zona Pro",
+    "tagline": "Notele de patch, statutul serverului, numărul jucătorilor și calendarul turneului pro pentru CS2.",
+    "title": "CS2 Pro Zone: Patch-uri, servere, jucători și turnee",
+    "description": "CS2 gratuit pentru urmărirea jocului: un patch tracker, status live server, numărul actual de jucători, un calendar de turneu pro, plus setările pro.",
+    "h1": "Pro Zone: urmăriți starea CS2 competitivă",
+    "intro": "Pro Zone colectează instrumentele pentru a rămâne cu Counter-Strike 2 ca un joc competitiv: ceea ce s-a schimbat în ultima actualizare, dacă serverele Valve sunt sănătoase acum și cât de mulți oameni se joacă. Fiecare cifră vine dintr-o sursă oficială sau numită cu timpul când a fost prinsă, și tot ce nu putem sursă corect este clar marcat ca fiind inaccesibil."
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Cum să raportați un frauder în CS2: Steam & In-Game Reporting",
+    "description": "CS2 cheater reporting guide: raportul se adresează hacking-ului, hacking-ului și regretării prin scoreboardul oficial în joc sau profilul Steam și vedeți ce se întâmplă mai târziu.",
+    "summary": "Cel mai util raport este cel pe care îl înregistrați în joc de la scoreboard în timp ce meciul este încă în curs, deoarece este legat de acel meci. Puteți adăuga un raport scris din profilul Steam al jucătorului ulterior. Valve nu vă spune rezultatul, iar Steam Support afirmă că nimeni nu este interzis VAC numai în rapoarte.",
+    "sections": [
+      {
+        "heading": "CS2 raportare: versiunea scurtă",
+        "body": "Raport **in-game, o dată**, din scoreboard, cu categoria care corespunde ceea ce ați văzut.\nDacă aveți detalii utile (mapă, dată, runde), adăugați un raport scris din profilul Steam al jucătorului**.\nNu părăsiți meciul, nu începeți un război de vot și nu acuzați public jucătorul.\n\nTot ce este mai mult pe această pagină explică aceste trei pași și este sincer despre ceea ce se întâmplă mai târziu."
+      },
+      {
+        "heading": "Metoda 1: raportarea in-game din scoreboard",
+        "body": "Acesta este raportul care contează cel mai mult, deoarece este atașat la meciul în care sunteți amândoi.\n\n1.Păstrați cheia scoreboardului (**Tab** în mod implicit).\nApăsați cheia de foc secundară (** dreapta butonul de mouse** în mod implicit) pentru a obține un cursor de mouse pe scoreboard.\nFaceți clic pe numele jucătorului și alegeți **Raport**.\n4.Ticeti categoria care se potrivește și trimite.\n\nSteam Support documentă acest flux și numește categoriile de fraudă, cum ar fi hackingul de perete, hacking-ul țintă și alte hacking-uri. articolul său are încă un titlu CS:GO, dar fluxul scoreboard este același în Counter-Strike 2. Dialogul oferă, de asemenea, categorii non-fraud pentru comunicarea abuzivă și regretare; etichetele exacte pot schimba între actualizări, deci alegeți cel mai apropiat meci în loc să pictați totul.\n\n## Selecția categoriei potrivite\n\nCe ați văzut pe o categorie sensibila\n| --- | --- |\nSpectacolul de jocuri prin pereți, pre-aiming pozitii invisibile în fiecare runda a zidului de hacking\nSnips instant, controlul imposibil de spray, lovit de focuri în timp ce privește departe Snips Aim hacking Snips\nOrice altceva care pare ca un software de asistență Orice altceva hacking\nEchipa de răni, blocare, aruncarea runde pe scopul de răni\nSlurs, har, spam în voce sau text\n\nUn raport de plângere împotriva unui om pe care îl crezi este înșelătorie (sau invers) nu ajută nimeni. Fiți exact, și fiți onesti cu tine: jucători buni și runde de noroc arată suspect în acest moment. Dacă sunteți nesigur, uitați-vă la demo mai întâi. Ghidul nostru pentru [vezi și descărcați demo CS2](/guides/how-to-watch-and-download-cs2-demos) arată cum"
+      },
+      {
+        "heading": "Metoda 2: raportul din profilul Steam",
+        "body": "Un raport de profil vă permite să adăugați un context scris. sprijinul Steam descrie etapele:\n\nÎntr-un meci, apăsați **Shift+Tab** pentru Steam Overlay, faceți clic pe **View Players** în panourile Prieteni și selectați jucătorul.\nFaceți clic pe butonul **...** în partea de sus dreaptă a profilului.\nSelectați * Reportați jucătorul *.\nSelectați **Ei sunt înșelătoare într-un joc**, apoi **Să trimiteți acest cont pentru recenzie**.\nNumele jocului, descrierea ceea ce s-a întâmplat și prezentarea.\n\nPăstrați descrierea scurtă și reală: hartă, dată și timp aproximat, rezultatul meciului dvs. și rundele care merită revizuite. „Round 7, 11 și 14, urmează prin fum pe B” este util. „Obiectiv de înșelător, interzice-l” nu este.(/report-now) vă ajută să verificați dacă aveți profilul corect și păstrează o notă privată a acestor detalii, precum și [toolul de marcat demo](/cs2-demo-bookmarks) păstrează în jurul și ține referințele împreună. nici nu depune nimic pentru tine. trimiteți raportul singur."
+      },
+      {
+        "heading": "Ce se întâmplă după ce ați raportat",
+        "body": "Iată ce a spus Valve public, și nimic mai mult:\n\n- **Raporturile singure nu interzic VAC pe nimeni.** Steam Support afirmă acest lucru direct și adaugă că alți factori sunt luate în considerare.\n- **VAC este detectarea automată.** Căuta software-ul de fraudă pe mașină conectată la un server securizat VAC.\n- **Revizuirea demo există.** În aprilie 2024 notele de lansare ale Valve au adăugat un sistem Overwatch \"pentru a permite revizuirea demo match de către parteneri de încredere\".\n- **Lifele live pot fi anulate.** Articolul de cooldown al Steam Support spune că jucătorii ale căror jocuri VAC determină să fie neregulate sunt dezconectate și primesc un cooldown, iar astfel jucătorii din partidul lor fac acest lucru.\n- **Parting cu fraudatori are un cost.** Notele de lansare CS2 spun că atunci când membrii partidului sunt condamnați pentru fraudă și interzise permanent, asociatele lor pierd Rank Profile și CS Rating.\n- **Raporturile de greșeală pot duce la răceli.** Suportul Steam spune că jucătorii care primesc un număr excesiv de rapoarte de greșeală în joc pot primi o răceliță competitivă, cu garanții împotriva abuzului."
+      },
+      {
+        "heading": "Lucruri pe care nu trebuie să le faci",
+        "body": "**Nu publicați SteamID-uri sau acuzații pe Steam.** Suportul Steam cere utilizatorilor să nu posteze SteamID-uri, fraude sau link-uri pentru a înșela site-urile în discuțiile Steam.\n- **Nu renunțați la meci.** Lasarea vă dă o răceliță; nu face nimic pentru celălalt jucător.\n- **Nu coordonezi sau repetați rapoartele pentru a pune presiunea asupra unei interdicții.** Vezi [Boti de raportare CS2 și rapoarte în masă explicate](/cs2-report-bot) de ce volumul raportului nu este dovada fraudei sau a unei interdicții garantate.\n- **Nu raportați de frustrare.** Un raport împotriva unui jucător legitim este zgomot în sistemul pe care doriți să îl funcționați."
+      },
+      {
+        "heading": "Servicii de comunitate și terțe părți",
+        "body": "Pasele de mai sus se aplică serverelor oficiale ale Valve. pe un server comunitar sau pe o platformă de matchmaking terță parte, raportează administratorilor acestui server sau folosește propriile instrumente ale platformei."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Raportarea unui jucător în CS2 face cu adevărat ceva?",
+        "a": "Un raport este un semnal că sistemele Valve pot folosi, nu o hotărâre. Steam Support spune că utilizatorii nu sunt interzise VAC pe baza rapoartelor singure și că alți factori sunt luate în considerare."
+      },
+      {
+        "q": "Va fi spus dacă jucătorul pe care îl am cu siguranță este interzis?",
+        "a": "Valve nu documentă nicio notificare garantată, iar nici o terță parte nu poate vedea ce s-a întâmplat cu raportul dvs. Puteți verifica înregistrarea interdicției publice pe profilul Steam al jucătorului mai târziu, dar o interdicție ulterioară nu dovedește că raportul dvs. a cauzat acest lucru."
+      },
+      {
+        "q": "Ar trebui să raporteze mai mult de o dată sau să-i cer pe prieteni să raporteze și ei?",
+        "a": "Valve nu a spus niciodată că raportul este interzis, iar raportarea coordonată sau automată este abuzul sistemului."
+      },
+      {
+        "q": "Cum pot raporta un cont de fraudă pe un server comunitar?",
+        "a": "Steam Support spune că înșelările pe servere nesigure sau comunitate trebuie raportate administratorului serverului respectiv."
+      }
+    ]
+  },
+  "/guides/vac-ban-vs-game-ban": {
+    "title": "VAC Jocul interzis vs. jocul interzis Steam – Poți să apelezi?",
+    "description": "Comparați cine face VAC interzicerea jocurilor, cât timp durează CS2Ce detalii puteți verifica într-un public Steam Profila de profil.",
+    "summary": "A VAC interdicția este emisă automat de Valve Anti-Cheat atunci când detectează software-ul de fraudă pe o mașină conectată la un VAC-server securizat. o interdicție de joc este emisă pe instrucțiunile dezvoltatorului unui joc; în CS2 Acest dezvoltator este ValveAmbele sunt permanente în Counter-Strike 2Nici nu este eliminată de Steam SupportProfila publică arată că există o interdicție, dar nu de ce.",
+    "sections": [
+      {
+        "heading": "Compararea laterală",
+        "body": "| | VAC interzicerea | Jocuri de noroc (CS2) |\n| --- | --- | --- |\n| Cine decide | ValveSistemul automat anti-cheat | dezvoltator al jocului; pentru CS2 Aceasta este Valve |\n| Tire tipică | Software-ul fraudulos detectat pe o mașină conectată la un VAC- serverul asigurat | Înșelăciune, manipulare de rang, înșelăciune sau automatizare, interferență cu serverele sau cu alți jucători |\n| Durata | Permanent | Permanent în CS2 (Alți dezvoltatori pot alege interdicții temporare) |\n| Apelul | N. Interdicțiile incorecte sunt îndepărtate automat după investigare | Niciunul pentru CS2 |\n| Îndepărtate de Steam Support | Nu | Nu |\n| A fost prezentat Steam Profilul | Da | Da, când este permanent |\n| Motivul dezvăluit | Nu | Nu |\n\nTotul din această masă vine de la Steam SupportArticolele sale, care sunt listate la final."
+      },
+      {
+        "heading": "Ce a VAC interzicerea este",
+        "body": "VAC Se opune Valve Încă de anti-cheat Steam Support descriu ca fiind un sistem automat care detecteaza fraude instalate pe computerul unui utilizator. VAC-serverul securizat de la o mașină cu un fraudă identificabilă, sistemul interzice contul de VAC- servere sigure pentru acest joc.\n\nPunctele care Steam Support Se spune explicit:\n\n- **Permanent şi neconversibil.** Steam Support Nu se poate elimina un VAC interzicerea\n- **Nu există apel.** Dacă se constată că o interdicție a fost emisă incorect, aceasta este eliminată automat.\n- **Nu există niciun motiv dat.** Valve nu spune care software a fost detectat, deoarece aceste informații ar ajuta înșelătorilor de dezvoltare.\n- **Contul este responsabil.** O interdicție rămâne chiar dacă altcineva a folosit contul în acel moment.\n- **Serverul Admins nu poate fi VAC interzicerea** O interdicție de la un server comunitar este o interdicție de server, care este separată și mult mai puțin gravă.\n- **Hardware și driver nu declanșează VAC.** Configurările hardware ale sistemului și driverele actualizate sunt listate ca lucruri care nu vor provoca o interdicție.\n- **Numerele de telefon pot conecta conturile.** Pentru jocurile care folosesc caracteristica, a VAC interzicerea se aplică tuturor conturilor care au un număr de telefon în momentul infracțiunii.\n\nA VAC-Accountul interzis își păstrează jocurile și poate juca încă un singur jucător, LAN și servere nesigurate unde un joc le oferă. pentru jocul interzis, contul nu poate tranzacționa sau să-și mișce elementele la alt cont, nu poate dona acel joc și pierde unele caracteristici ale comunității, cum ar fi încărcarea conținutului în hubul jocului."
+      },
+      {
+        "heading": "Ce este o interdicție de joc",
+        "body": "Jocurile au fost interzise pentru ca dezvoltatorii să poată folosi Valveinterzice infrastructura cu propria lor detectie. dezvoltatorii spun Valve că un cont ar trebui interzis, și Valve pentru jocuri de terțe părți, Steam Support spune ca dezvoltatorul este singurul responsabil pentru decizia si ca apelurile merg catre acest dezvoltator.\n\nCounter-Strike 2 este Valvejocul propriu, astfel încât CS2 Reguli sunt mai stricte și mai clare. Steam Support's CS2 Articolul spune că interdicțiile de joc sunt emise atunci când un jucător încearcă să circumventă sau să interfere cu sistemele de joc în detrimentul altora, și oferă următoarele exemple:\n\nÎnșelătorie .\n- Manipularea clasamentului de matchmaking, prin deranțarea sau ridicarea falsă a unui grup de abilități sau CS Rating.\n- Botting sau automatizare\nInterferă intenționat cu funcționarea normală a serverelor de joc sau a altor jucători.\n\nAcelași articol spune CS2 Interdicțiile de joc sunt permanente, nu pot fi atacate, nu sunt îndepărtate indiferent de cine a folosit contul și motivul nu este dezvăluit.\n\nÎn practică, o interdicție de joc este modul în care o interdicție poate rezulta din ceva altceva decât detecția software-ului pe PC-ul dvs., de exemplu, o revizuire a demo-urilor de jocuri. Valve Nu a fost publicat niciun detaliu despre modul în care au fost luate aceste decizii."
+      },
+      {
+        "heading": "Ce arată înregistrarea publică",
+        "body": "Oricine poate vedea statutul interdicției pe un Steam Profile comunitare, și instrumente precum [VAC Caută de cecare(/vac-ban-checker) (Cea mai bună versiune a jocului)(/steam-game-ban-checker) Citiți aceleași date publice prin SteamAPI web. care conține:\n\nDacă contul este VAC interzisă şi, în **Numărul de VAC interzicerea**;\n- în **Numărul de jocuri interzise**;\n- în **Zilele de la ultima interdicție**;\n- dacă contul are o interdicție comunitară sau o interdicție economică (trade).\n\nSteam Support spune că informațiile interzise au fost adăugate la profiluri din două motive: astfel interzise utilizatorii înțeleg de ce nu se pot alătura serverelor protejate, și astfel alți jucători pot vedea dacă un cont pe care le suspectează a fost de fapt eliminat de la matchmaking."
+      },
+      {
+        "heading": "Ce nu arată înregistrările publice",
+        "body": "Acest lucru este important, deoarece oamenii interzic în mod constant să citească prea mult.\n\n- **Nu motivul** Nimeni din afara Valve Știu de ce a fost interzis un anumit cont.\n- **Nu întotdeauna jocul.** Datele publice sunt un număr și o dată. a VAC interzicerea pe record poate fi pentru un joc complet diferit, de la mulți ani în urmă.\n- **Nu amenzi temporare.** Steam Support Se afișează doar interdicții permanente de jocuri. răceli concurențiale și suspendări temporare sunt invizibile.\n- **Nu o dată pe interdicție.** \"Ziua de la ultima interdicție\" se referă numai la cea mai recentă.\n- **Nu şi inocenţa.** O interdicție poate veni mult după eveniment, așa că un record curat astăzi spune puțin despre meciul de noapte trecuta.\n\nDeci, o interdicție pe record vă spune un singur fapt: acest cont a primit o interdicție permanentă a acestui tip la un moment dat. Nu este dovada a ceea ce s-a întâmplat în meciul dvs., și un record curat nu este dovada nici măcar.(/steam-profile-checker) Aceasta incertitudine este identificata din aceeaşi cauză."
+      },
+      {
+        "heading": "Poate fi greșit interzicerea?",
+        "body": "rar, dar da, și Valve A spus aşa. a CS2 Notele de lansare includ mai multe cazuri în care un bug a provocat un număr mic de utilizatori să primească erori VAC interzicerea și în cazul în care aceste interziceri au fost apoi inversate, inclusiv în octombrie 2023 (în funcție de driverele grafice AMD incompatibile), decembrie 2025 și ianuarie 2026. Steam SupportPolitica: nu există nici o formă de apel, dar interdicțiile emise în eroare sunt rulate înapoi prin Valve.\n\nDacă credeţi că s-a întâmplat cu voi, citiţi [ce trebuie să faceţi dacă sunteţi interzise în mod fals sau raportate](/guides/what-to-do-if-you-are-falsely-banned-or-reported) Înainte de a face altceva."
+      },
+      {
+        "heading": "Alte restricții care nu sunt interzise",
+        "body": "- **Coordonate competitive** Sunt sancțiuni temporare de corespondență cu niveluri fix. a se vedea [CS2 Coldowns și interdicții competitive(/guides/cs2-cooldowns-and-competitive-bans).\n- **Interdicții comunitare și interdicții comerciale** sunt Steam Restricţii de cont pentru comportamentul Steam pentru tine, nu pentru a înșela într-un joc.\n- **interzicerea serverului** vine de la operatorul unui server comunitar și se aplică numai acolo.\n\nDacă doriți să știți când se schimbă un record public de interdicție, [trackerul de interdicție](/cs2-ban-tracker) poate vizualiza un profil în mod privat. o schimbare încă nu vă va spune motivul."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este o interdicție de joc mai puțin serioasă decât o VAC interzicerea în CS2?",
+        "a": "Nu în practică. Steam Support Descriere CS2 jocul este interzis ca permanent, neconduit și nu îndepărtat de Steam Supportcare este aceeaşi formulare pe care o foloseşte pentru VAC Amândouă opresc jocul pe serverele securizate oficiale."
+      },
+      {
+        "q": "poate a VAC interzicerea sau CS2 Interzicerea jocurilor de noroc este revocată?",
+        "a": "Steam Support Nu se poate face nici o apelare, spune şi VAC interdicția constatată că a fost emisă incorect este îndepărtată automat după investigare, și Valve A fost o lovitură de interdicții eronate în trecut."
+      },
+      {
+        "q": "A face a Steam Profila arată pentru ce joc este interzis?",
+        "a": "Nu este de încredere. înregistrarea publică arată numărul de VAC interzicerea, numărul de interziceri de joc și zilele din ultima interdicție. nu se arată motivul, iar jocul nu este întotdeauna identificat."
+      },
+      {
+        "q": "Se afișează interdicții temporare sau răceli pe un profil?",
+        "a": "Nu în Steam Support Se arată că numai interdicțiile permanente de jocuri sunt afișate pe un profil. interdicțiile temporare de jocuri și cooldowns competitive nu sunt afișate public."
+      }
+    ]
+  },
+  "/guides/cs2-ranks-explained": {
+    "title": "CS2 Râuri în ordine – argint pentru Global Elite & Premier",
+    "description": "Vezi toate clasele competitive în ordine. aflați de ce marcajul dvs. poate diferă prin hartă, unde Wingman se potrivește și cum Premier CS Rating diferă de profilul de clasament.",
+    "summary": "CS2 are trei lucruri separate pe care jucătorii le numesc un rang. Wingman utilizează 18 grupuri de abilități clasice, de la Silver I la The Global Elite, și în Competitive aveți o separată pentru fiecare hartă. Premier Folosește un număr CS Rating Profile Rank, numărul de la 1 la 40, măsoară doar punctele experienței și nu spune nimic despre abilități.",
+    "sections": [
+      {
+        "heading": "Trei sisteme, trei semnificații",
+        "body": "Când cineva se întreabă „ce rang ești?” în CS2Răspunsul sincer este: „în ce mod?”.\n\n| Sistemul | În cazul în care se aplică | Ce arată | Ce măsoară |\n|---|---|---|---|\n| Grupul de abilități | Competitiv (pe hartă) și Wingman | Un semn, argintul pentru Global Elite | Rezultate de joc în acest mod |\n| CS Rating | Premier | Un număr cu o culoare | Rezultate de meci în Premier |\n| Profilul de rang | Contul tău întreg | Un număr de la 1 la 40 | Experiență puncte de joc |\n\nSteam Support este explicit că acestea sunt calibrate separat: grupul de abilități prin concurență numai, CS Rating Prin Premier Doar ."
+      },
+      {
+        "heading": "18 grupuri de competențe",
+        "body": "Numele, în ordine de la cel mai mic la cel mai înalt, așa cum apar în fișierele jocului:\n\n| Tărie | Grupuri de abilități |\n|---|---|\n| argint | Silver I, Silver II, Silver III, Silver IV, Silver Elite, Silver Elite Master |\n| Aur nou | Cuvânt cheie: Gold Nova I, Gold Nova II, Gold Nova III, Gold Nova Master |\n| Maestrul Guardian | Master Guardian I, Master Guardian II, Master Guardian Elite, Distinguished Master Guardian |\n| Eagle și mai sus | Eagle Legendary, Masterul Eagle Legendary, Maestrul Suprem al Primului Classe, Maestrul Eagle Legendary Global Elite |\n\nSteam Support compară grupurile de abilități cu un rating Elo în șah: ei prezic cât de bine vor juca jucătorii împotriva celuilalt, astfel încât două echipe echivalente să câștige aproximativ jumătate din jocurile lor fiecare. Valve nu publică calculul sau modul în care jucătorii sunt distribuiți în grupuri. diagrame care arată un procent de jucători pe rang provin din site-uri terțe care își mostrează propriile utilizatori, așa că le citesc ca indicații stricte."
+      },
+      {
+        "heading": "Competitiv: un grup de abilități pe hartă",
+        "body": "În Competitive alegeți care hărți să căutați, iar grupul dvs. de abilități este urmărit separat pe fiecare dintre ele. Un jucător poate fi Master Guardian pe o hartă pe care o joacă în fiecare zi și nu se clasează pe una pe care nu o ating niciodată.\n\nCum funcţionează, în conformitate cu Steam Support şi notele de eliberare:\n\n1. **Câștigă un grup de abilități.** Din 25 iunie 2024 grupurile de abilități pe hartă sunt dezvăluite după două victorii pe hartă.\n2. **unde este prezentat.** În meniul principal, în lobby-urile de partid și pe scoreboard lângă numele tău.\n3. **şi inactivitatea** După o rupere prelungită, grupul de abilități este ascuns, deoarece sistemul este mai puțin încrezător în ceea ce privește locul unde vă potrivi.\n4. **reînnoire .** 21 ianuarie 2026 Valve ajustate valorile de clasament subiacente și expirate toate grupurile de abilități existente pe hartă, pentru a fi afișate din nou odată ce câștigurile necesare au fost câștigate.\n\nBeneficiul sistemului per-map este că puteți învăța o nouă hartă fără a trage un rang pe care l-ați câștigat în altă parte și fără a fi corespunzător ca și cum știți deja.\n\n##Joc cu prietenii de rang mai jos\n\nSteam Support Matchmaking ia în considerare un prieten mai puțin calificat atunci când găsește un meci, iar sistemul prezice modul în care fiecare membru al echipei va funcționa, astfel încât o pierdere cu un coleg mai puțin calificat este puțin probabil să afecteze în mod semnificativ grupul de abilități."
+      },
+      {
+        "heading": "Wingman",
+        "body": "Wingman este modul de două-prea-două pe layout-uri mai mici de hărți. folosește aceleași 18 nume, dar este un grup de abilități separate: jocul îl etichetă pe un Wingman Grupul de abilități și urmăriți-l independent de Competitiv. Ca în Competitiv, jocul vă spune cât de multe victorii aveți încă nevoie pentru a stabili."
+      },
+      {
+        "heading": "Premier: CS Rating",
+        "body": "Premier înlocuieste cu un număr, iar tu îl stabilesti câştigând zece Premier Se mișcă în sus și în jos cu fiecare rezultat, iar culoarea sa se schimbă la fiecare 5.000 de puncte. Premier De asemenea, utilizați piscina de hărți Active Duty și o fază de selecție a hărților în loc să vă permiteți să alegeți hărți.\n\nNu există nici o conversie oficială între CS Rating tabele care echivalează, spuneți, o anumită rating cu Gold Nova sunt estimări făcute de jucători.Premier Modul şi CS Rating explicată )(/guides/cs2-premier-mode-and-cs-rating-explained)."
+      },
+      {
+        "heading": "Profilul de rang",
+        "body": "Profile Rank este numărul afișat pe profilul dvs., deasupra grupului de abilități. Steam Support Descriu-l astfel de lucruri:\n\n- Se mărește prin meciul XP, care este câștigat atât în meciuri casual și competitive și acordat atunci când se termină un meci.\n- maximul este de 40.\n- La maximum puteți alege să primiți o Medalia de Serviciu, care vă reînnoiește Rank-ul Profilului la 1.Această activitate nu afectează grupul dvs. de competențe sau eligibilitatea dvs. Prime.\n\nUn jucător de clasament 40 și un jucător de clasament 5 pot avea aceeași abilitate."
+      },
+      {
+        "heading": "De ce un rang poate scădea sau dispare",
+        "body": "| Ce vezi tu | Probabil motivul |\n|---|---|\n| Nu există un grup de abilități pe hartă | Nu ați câștigat numărul de meciuri necesar încă. |\n| „Expiraţie” sau un semn ascuns | Inactivitate: câștigă un meci |\n| Grupul de abilități mai mic după o pauză | Sistemul te evaluează când te întorci |\n| Pierdere bruscă a victoriei sau a clasamentului | Steam SupportDacă un membru al partidelor recente a fost interzis permanent pentru înșelăciune, câștigurile și grupul de abilități pot fi ajustate |\n| CS Rating ascunsă | A fost eliminată prin inactivitate; câștigă un Premier meciuri |\n\nAdaptarea legată de fraudă merită luată în serios. notele de lansare pentru CS2 declară că atunci când un membru al partidului este condamnat pentru fraudă și interzis permanent, asociatul său este pedepsit cu o pierdere a Profile Rank și CS RatingJoaca cu oamenii pe care ii incredeti."
+      },
+      {
+        "heading": "Ce crește într-adevăr un rang",
+        "body": "Steam SupportSfatul este scurt: grupurile de abilități sunt calculate automat și nu pot fi modificate, și dacă jucați întotdeauna cel mai bun grupul de abilități vă va oferi colegii și adversarii bine îndeplinite. cu alte cuvinte, un rang urmează rezultatele dvs. nu poate fi împins direct. Nu acoperim boosting, smurfing sau alte moduri în jurul sistemului, care fac meciurile mai rele pentru toată lumea și vă poate costa stația contului.\n\nCeea ce ajuta cu incredere:\n\n1. **Mai puțin jocuri mai bune.** În Competitiv, alegeți două sau trei hărți și aflați [callouts](/guides/cs2-map-callouts-how-to-learn-them) şi granate comune.\n2. **Practică cu un scop.** Cincizeci de minute focalizate înainte de a bate o oră de meci de moarte neînsemnată. CS2](/guides/how-to-practice-in-cs2).\n3. **Revizuirea pierderilor** O demo revizuită învață mai mult de cinci meciuri mai multe jucate în același mod.(/guides/how-to-review-your-own-cs2-demos)."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Câte runde sunt în CS2?",
+        "a": "Competitiv şi Wingman utilizează 18 grupuri de abilități, de la Silver I la The Global Elite. Premier nu le foloseşte; arată un număr CS Rating Un coloran care se schimbă la fiecare 5.000 de puncte."
+      },
+      {
+        "q": "De ce am un clasament diferit pe fiecare hartă?",
+        "a": "Deoarece CS2 Grupurile de competențe competitive sunt atribuite pe hartă. Steam Support spune că trebuie să câștigați numărul de meciuri afișate pe o hartă pentru a câștiga un grup de abilități acolo; din iunie 2024, acest număr este două."
+      },
+      {
+        "q": "De ce a făcut-o pe CS2 Războiul dispare?",
+        "a": "Steam Support oferă două motive: inactivitate, în cazul în care câștigătorul unui meci îl arată din nou, sau o ajustare pentru că cineva cu care ai fost interzis permanent pentru a înșela. Valve De asemenea, toate grupurile de competențe per-map au expirat în ianuarie 2026, când a ajustat valorile de bază."
+      },
+      {
+        "q": "Profile Rank afectează matchmaking?",
+        "a": "Profile Rank este câștigat prin XP și reflectă timpul de joacă, nu abilitatea. Steam Support descriu-o separat de grupurile de competențe și CS RatingMaxima este de 40, după care puteți solicita o Medalia de Serviciu și începe din nou de la locul 1."
+      }
+    ]
+  },
+  "/guides/cs2-sub-tick-explained": {
+    "title": "Cum CS2 Sub-Tick funcționează pe 64-Tick servere",
+    "description": "Ce se întâmplă între ticurile serverului atunci când se mișcă, arde sau aruncă o granată? CS2 timestamps intră și care setări afectează ceea ce simțiți într-un meci.",
+    "summary": "CS2 Server-urile simulă încă jocul de 64 de ori pe secundă, dar fiecare dintre intrările dvs. este trimis cu un timestamp precis, astfel încât serverul știe momentul exact în cadrul unui pic că ați mișcat, a lovit sau a aruncat o granadă. ValveScopul menționat este că rata de picătură nu mai contează pentru mișcare, fotografiere sau aruncă. nu există setări sub-tick pentru a permite și nu există opțiune 128-tick pe servere oficiale; ceea ce puteți controla este rata de cadru și calitatea conexiunii.",
+    "sections": [
+      {
+        "heading": "Tic, pe scurt",
+        "body": "Un joc online nu poate simula lumea în mod continuu. serverul avansă jocul în pași fixe numite ticks: citiți intrarea tuturor, mișcați jucătorii, rezolvați golurile, trimiteți rezultatul. Steam Support Se spune că Counter-Strike 2 utilizează 64 de tics pe secundă, astfel încât un pas este de aproximativ 15,6 milisecunde.\n\nÎntr-un joc bazat pe pur tick, orice faceți între două tick este tratat ca și cum s-ar întâmpla pe următorul tick.Doi jucători care presă focul timp de 10 milisecunde separat pot ateriza în același tick, iar un salt presat la momentul \"sfârșit\" în interiorul unui tick ar putea produce o lovitură ușor diferită. CS:GO• pași mai scurte înseamnă erori mai mici de rotundare."
+      },
+      {
+        "heading": "Ce sub-tick adaugă",
+        "body": "ValveDescrierea lui pe CS2 pagina este scurtă: anterior serverul a evaluat lumea numai în intervalele discrete, iar cu arhitectura sub-tick, serverele știu exact momentul în care mișcarea începe, un tir este aruncat sau o granată este aruncată. secțiunea este intitulată \"Moving Beyond Tick Rate\" și spune că rata de tick nu mai contează pentru mișcare, împușcare sau aruncare.\n\nÎn termeni clari:\n\nClientul dvs. înregistrează timpul exact al fiecărei intrări, între tics.\nAcest timestamp se deplasează la server cu intrarea.\nCând serverul procesă tick-ul, acesta folosește timestampul pentru a lucra la ceea ce lumea arăta în acel moment exact și rezolvă acțiunea acolo.\n\nAstfel, serverul încă treacă 64 de ori pe secundă, dar rezultatul unui film este calculat pentru momentul în care ați făcut clic, nu pentru limita de picătură după ea."
+      },
+      {
+        "heading": "Ce nu face",
+        "body": "Sub-tick este despre precizia intrărilor. mai multe plângeri comune sunt despre altceva.\n\n| Experiență | Cauza actuală |\n|---|---|\n| Moartea după ce a ajuns la acoperiș | Rețea întârziere. shooterul te-a văzut puțin în trecut, iar serverul acceptă hit-uri care au fost valabile pe ecranul lor |\n| Un adversar apare și te omoară \"în timp\" | Același întârziere, combinat cu avantajul pe care un jucător în mișcare îl are peste un staționar online |\n| Scurturi care au privit pe țintă dispărută | Adesea, inexactitatea armamentului în timp ce se mișcă sau se reculează; uneori pierderea pachetului |\n| Cutere sau bandaj de rubă | Ticuri pierdute din pierdere sau de jitter, vizibile în ecranul telemetriilor |\n\nNiciunul dintre acestea nu este fixat printr-un sub-tick etichetat, deoarece nu există un astfel de set. Acestea sunt reduse printr-o conexiune stabilă și o rată cadru stabilă."
+      },
+      {
+        "heading": "Cum Valve Am ajustat-o de la lansare",
+        "body": "Sub-tick a fost tonificat în mod repetat. notele de eliberare au fost înregistrate, printre altele:\n\n| Data | schimbare |\n|---|---|\n| 17 octombrie 2023 | Aliaza a câștigat precizia sub-tick |\n| 8 noiembrie 2023 | Feedback-ul vizual și audio de la intrările sub-tick, cum ar fi accelerarea mișcării și flash-urile muzzle, acum întotdeauna rinde pe următorul cadru |\n| 6 februarie 2024 | diferite ajustări la sub-tick de fotografiere, și a `cl_ticktiming` Comanda pentru statisticile de tipărire |\n| 7 februarie 2024 | `cl_interp` Nu mai pot fi schimbate de jucători |\n| 19 august 2024 | Jump aruncări făcute fiabile fără un legătură; legături combinând mai multe mișcări sau intrări de atac ignorate în mod implicit |\n| 10 septembrie 2024 | Jocurile de practică sunt în modul de întoarcere a motorului, eliminând un pic de întârziere pentru gazdă |\n| 16 septembrie 2025 | Îmbunătățirea coerenței de a împușca sub-tick |\n| 21 ianuarie 2026 | Lansarea cu sub-tick cu precizie |\n| 18 mai 2026 | Îmbunătățirea continuă a coerenței de salt-drop |\n\nNoi le listăm pentru a arăta direcția, nu pentru a explica internalele. ValveNotele sunt scurte, iar orice mai detaliat decât ceea ce spun ar fi o lucrare de ghicire din partea noastră."
+      },
+      {
+        "heading": "De ce rata de cadru contează mai mult decât înainte",
+        "body": "Deoarece intrările sunt timestampate de clientul dvs., clienții au propriile probleme de timp. Un intrare este citit atunci când un cadru este procesat, astfel încât o rată mai steadică, mai mare a cadru oferă jocului mai multe oportunități de înregistrare exact atunci când ați făcut clic.\n\nValve nu a publicat detaliile, deci tratați-l ca un principiu general mai degrabă decât o specificare.\n\nAlegerea unui cap cadru PC-ul tău poate păstra în mod constant. CS2 Instalări pentru FPS](/guides/best-cs2-settings-for-fps).\nActivarea modului de latență pentru cardul grafic, așa cum este descris în [Guida Reflex și Anti-Lag](/guides/nvidia-reflex-and-amd-anti-lag-in-cs2).\nVerificați timpul cel mai lent de cadru în ecranul telemetriilor, nu numai media."
+      },
+      {
+        "heading": "Ce poți controla pe partea de rețea",
+        "body": "- **Rata de tip Tick Miss.** Întoarceți readout-ul rețelei descrise în [Cum să afișați statisticile FPS și rețelei](/guides/how-to-show-fps-and-network-stats-in-cs2)Aceasta arata cat de multe ticuri au fost pierdute sau întârziate in fiecare directie.\n- **în bufă.** În cadrul setării **Scăderea pentru a fi netedă peste pierderea pachetului / jitter** (None, 1 tick, 2 ticks) tranzacționează un pic de întârziere suplimentară pentru mai puține tick pierdute.\n- **legătura .** O conexiune wired îndepărtează majoritatea jitter. Nici o setare de joc nu poate compensa Wi-Fi instabil.\n\nVechile comenzi de interpolare și rate au dispărut. `cl_updaterate` şi `cl_cmdrate` nu sunt în construcția actuală, și `cl_interp` doar raportează o valoare. configuri care le stabilește nu fac nimic."
+      },
+      {
+        "heading": "Grenade și mișcare",
+        "body": "Valve's pretinderea sub-tick include că grenade \"va ateriza întotdeauna în același mod\" indiferent de rata de tick. În practică, care a luat unele iterare. De la august 2024 actualizarea un salt este consecvent atunci când pur și simplu sa salt și elibereze, fără legătură necesară, iar camera de preview grenade poate arăta rezultatul unui salt în timp ce cheia de salt este ținută. [guidul de bază utilitate](/guides/cs2-utility-basics) Cuvintele se aruncă în mai multe detalii.\n\nAcelaşi update este unde Valve Bindurile care conțin mai mult de un comandă de mișcare sau atac sunt ignorate în mod implicit, iar caracteristicile hardware care automat contra-tracking pot duce la o lovitură dintr-o întâlnire pe ValveCuvânt cheie: raţionamentul dat în ValvePostul este că aceste acțiuni sunt destinate să fie o abilitate realizată de jucător."
+      },
+      {
+        "heading": "Servicii de comunitate și 128 tick",
+        "body": "Platforme terțe și servere comunitare operează propriile servere cu propriile lor configurații. Nu am verificat de la o sursă primară ce rate de tick orice platformă specifică funcționează în prezent sau cum sub-tick interacționează cu ea, așa că nu facem nici o reclamație. ValveÎn conformitate cu matricula oficială, cifra documentată este de 64 de tics pe secundă cu intrarea sub-tick."
+      }
+    ],
+    "faq": [
+      {
+        "q": "este CS2 64 de puncte sau 128 de puncte?",
+        "a": "Steam Support Se spune că Counter-Strike 2 Se adaugă sub-tick timestampuri pe partea de sus, astfel încât serverul poate pune o intrare în momentul exact care s-a întâmplat între două tics."
+      },
+      {
+        "q": "Pot să întoarcem sub-tick-ul sau să trec la 128 tick?",
+        "a": "Sub-tick face parte din modul în care jocul trimite intrarea și nu are setări. opțiunea de lansare a vechei -tickrate și cl_updaterate şi cl_cmdrate Variabilele nu există în construcția actuală."
+      },
+      {
+        "q": "De ce am murit în spatele acoperirii dacă sub-tick este exact?",
+        "a": "Sub-tick face timingul intrărilor precise; nu îndepărtează retragerea rețelei. adversarul tău te-a văzut ușor în trecut, iar serverul onorează ceea ce au văzut."
+      },
+      {
+        "q": "Sunt încă importanți legăturile de salt-drop?",
+        "a": "Nu în Valve a făcut salt aruncă în mod constant fără un legătură în august 2024 și a îmbunătățit coerența din nou în mai 2026. legăturile care combină mai multe comenzi de mișcare sau atac sunt ignorate în mod implicit pe servere oficiale."
+      }
+    ]
+  },
+  "/news": {
+    "title": "Știri și explicații despre CS2",
+    "description": "Citește știri despre turnee și află ce aduc actualizările Counter-Strike 2. Fiecare articol include o trimitere la sursa originală.",
+    "source": "Sursa originală",
+    "explainer": "Explicații",
+    "published": "Publicat",
+    "empty": "Nu există încă articole publicate în această limbă."
+  },
+  "/skins": {
+    "title": "Piele CS2: finisuri, uscare și prețuri",
+    "description": "Căutați prin numele de piață Steam pentru a găsi o finisare, vedeți gama sa de floate și comparați prețurile de listare Skinport pe niveluri de pierdere."
+  },
+  "/stickers": {
+    "title": "Stickers CS2: echipe, capsule și prețuri",
+    "description": "Căutați prin Steam numele de piață, rară sau turneu pentru a găsi un sticker, capsula sa și prețurile sale disponibile Skinport."
+  },
+  "/news/singapore-major-playoffs-schedule": {
+    "title": "Playoffs-uri majore din Singapore: bracket-ul în UTC",
+    "description": "Găsiți toate cele patru pariuri de semifinale, orele lor planificate de pornire în Singapore și UTC, precum și datele listelor Valve pentru semifinale și tururile de campionat.",
+    "body": "Opt echipe s-au calificat pentru Singapore Indoor Stadium. Două au ajuns fără a pierde o serie în Stage III, iar ultimele trei calificări fiecare avea nevoie de cinci meciuri. Anunțul de decembrie al Valve cuprinde echipe din acele căi diferite în turul de deschidere.\n\n## Calendarul trimestrial\n\n| Data | meciuri | Singapore | UTC |\n| --- | --- | --- | --- |\n| 2026-12-10 | G2 Esports – Ninjas in Pyjamas | 17:00 | 09:00 |\n| 2026-12-10 | FUT – Natus Vincere | 20:00 | 12:00 |\n| 2026-12-11 | Vitality – The One | 17:00 | 09:00 |\n| 2026-12-11 | FURIA – Team Spirit | 20:00 | 12:00 |\n\nAcestea sunt orele de pornire anunțate. Pentru o replay, căutați prin ambele nume ale echipei și data meciului local. Valve a programat semifinale pentru 12 decembrie şi Grand Final pentru 13 decembrie.\n\n## Cum a ajuns terenul aici\n\n3–0 · FUT, FURIA\n\n3–1 · G2 Esports, Vitality, The One\n\n3–2 · Ninjas in Pyjamas, Natus Vincere, Team Spirit"
+  },
+  "/news/singapore-major-stickers-and-souvenirs": {
+    "title": "Articole majore din Singapore: alegerea unui sticker sau a unui souvenir",
+    "description": "Anunțul de la Valve din Singapore explică care finisare cumpărătorii pot alege direct, cum funcționează alegerea souvenir-ului și unde se duc veniturile din elementele de turneu.",
+    "body": "Magazinul Major Singapore pune două întrebări diferite. Un cumpărător de sticker alege un design de echipă sau jucător și finalizarea acestuia. Un cumpărător de suvenir începe cu arma și raritatea sa. Valve a descris alegerile în introducerea sa din noiembrie la elementele de turneu din Singapore.\n\n## Cumpărați un final specific\n\nAnunțul se numește Paper, Foil, Holo și Gold. Punctul de selecție directă este că un fan care caută un anumit design îl poate alege la prețul său listat. Verificați echipa sau jucătorul, finalul și prețul afișat împreună înainte de a confirma. Un design preferat poate apărea mai mult de o dată în magazin, deoarece finalizarea este o alegere separată.\n\n## Alegerea unui souvenir\n\nValve spune că suvenirurile pot fi realizate la un preț fix, bazându-se pe raritatea armamentului pe care îl alegeți. Citiți detaliile armamentului selectat în magazinul major înainte de a decide. Anunțul spune, de asemenea, că jumătate din veniturile obținute din elementele de turneu se adresează jucătorilor, echipelor și organizatorului turneului. Aceasta descrie modul în care achizițiile sprijină participanții. Nu stabilește niciun preț de vânzare ulterioară pentru un produs."
+  },
+  "/news/where-to-queue-cobblestone": {
+    "title": "Unde să joci Cobblestone înapoi în CS2",
+    "description": "Căutați Cobblestone în meniul de joc? Iată ceasurile Valve listate pentru întoarcerea sa și o modalitate de a afla harta revizuit înainte de un meci competitiv.",
+    "body": "Revenirea lui Cobblestone a provocat o întrebare simplă pentru jucătorii care au deschis din nou meniul. Ce coajă îl conține de fapt? În luna noiembrie, înregistrările sunt listate cu Casual, Competitive, Wingman, Retakes și Deathmatch. Anunțul companiei Valve adaugă că harta are propriul grup în Casual, Deathmatch și Retakes.\n\n## Selectați coada pentru sarcină\n\nDacă scopul dvs. este de a recunoaște din nou harta, începeți prin găsirea grupului numit. Într-o sesiune Deathmatch, folosiți spunse repetate pentru a conecta locații care par familiare în izolare. În Retakes, acordați atenție unde o rată iese în raport cu obiectivul. Competitivitatea face mai mult sens, odată ce tu și colegii tăi de echipă poți descrie aceleași poziții fără a înceta să consulte ansamblul.\n\n## Vârstnicii au nevoie de o a doua privire\n\nValve apelează la scădere, coapă de pui și stable ca locații familiare și spune că există noi căi. Un jucător care se întoarce poate cunoaște un vechi apel, dar vine dintr-o direcție pe care colegul lor nu o așteaptă. Mergeți conexiunea în ambele direcții înainte de a se baza pe acel apel într-un meci. Lista de cireșe de mai sus se referă la versiunea care a reintrodus harta. Menu live play este locul unde se confirmă rotațiile ulterioare.\n\n[Related Valve anunț]https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289)."
+  },
+  "/news/swiss-x-ray-scanner-inventory": {
+    "title": "Cum funcționează scanatorul de inventari Swiss CS2",
+    "description": "Valve a adăugat un tab X-Ray Scanner pentru jucători din Elveția. Notele sale de lansare explică cererea inițială P250 și modul în care începe noul flux de deschidere a containerului.",
+    "body": "Un jucător din Elveția care caută secvența de deschidere a conținutului familiar poate găsi o fila diferită a inventarii. Actualizarea din noiembrie a Valve descrie un scaner X-Ray special pentru Elveția. Pentru jucătorii acoperiți de schimbare, scanatorul este ruta prin care pot fi deschise containere.\n\n## Ce apare la prima vizită\n\nValve spune că scanatorul vine cu un P250 real de o singură dată | cu raze X. Este non-comercial și trebuie revendicat înainte ca scanerul să poată dezvălui elemente în alte containere. Această comandă contează dacă cineva deschide tabul așteptând să aleagă imediat un alt container. Elementul încărcat este o condiție prealabilă în instrucțiunile publicate.\n\n## Citiți anunțul cu atenție\n\nNotele de lansare identifică o țară, tabul scaner și reclamația inițială. Nu oferă o evaluare a elementului sau spune că pistolul încărcat poate fi transferat la un alt cont. Oricine compară inventariile în diferite regiuni ar trebui să țină cont de scara specifică țării. Pentru reclamația reală, citiți numele elementului și restricțiile din clientul de joc. Nu există nicio etapă în anunțul Valve care să necesite un site de inventare al unei terțe părți."
+  },
+  "/news/retesting-cobblestone-practice-notes": {
+    "title": "Ce notele de practică Cobblestone au nevoie de o altă privire?",
+    "description": "Fixele Cobblestone din noiembrie au schimbat mai multe locuri pe care notele de practică mai vechi ar putea descrie. Utilizați această listă pentru a decide care rute și clipe de utilitate să se retragă.",
+    "body": "Un clip vechi de practică poate arăta un rezultat real dintr-o versiune a hărții care nu mai există. Notele de noiembrie Cobblestone ale Valve fac ca această distincție să fie deosebit de importantă în jurul turnului prințesă și al site-ului B. Un loc unde o bombă ar putea deveni inaccesibilă a fost corectat în turn. La B, actualizarea se adresează unui loc în care grenade ar putea cădea prin lume.\n\n## Sortează notele prin ceea ce s-a schimbat\n\nSeparați notele echipei dvs. în rute de mișcare, demonstrații cu granate și referințe vizuale. Valve menționează, de asemenea, corecțiile la boost-uri, leddele pe care le pot merge, mișcările și golurile din lume. Un ecran care ajută la identificarea unei ușe poate fi util chiar dacă un clip de mișcare înregistrat la aceeași ușă trebuie înlocuit.\n\n## Înregistrarea unui control reproducător\n\nDeschideți harta curentă în practică, începeți la poziția afișată în clipul vechi și captați abordarea și rezultatul. Păstrați data inițială lângă înlocuirea, astfel încât un membru de echipă să poată spune ce demonstrație să folosească. Notele de patch identifică categoriile de fixări. Ei nu spun că fiecare traseu, grenada sau suprafața de pe Cobblestone s-a schimbat."
+  },
+  "/news/retakes-instant-defuse-conditions": {
+    "title": "Când se termină instantaneu un Retakes defuse?",
+    "description": "Valve descrie două condiții pentru o finalizare instantă în Retakes. Iată cum să distingeți această scurtă durată de la o defuză obișnuită contestată.",
+    "body": "Un clip Retakes poate părea să sari de la începutul unui defuz direct la sfârșitul rundei. Valve a adăugat în mod explicit acest comportament la modul din noiembrie. Descrierea sa are două condiții. Trebuie să rămână suficient timp pentru defuză, și nu trebuie să rămână nici un utilitate activă care să o poată împiedica.\n\n## Citește o replay\n\nÎncepeți cu modul și ceasul rotund. Apoi, uitați-vă la utilitatea încă în joc atunci când apărătorul începe interacțiunea. Un clip care începe la momentul defuziei poate ascunde informațiile necesare pentru a explica finalizarea. A privi câteva secunde mai devreme este mai informativ decât a judeca progresul animației în sine.\n\nAceeași lansare a redus timpul de îngheț și întârzierea redeschiderii runde în Retakes. Acestea sunt schimbări separate care afectează diferențele dintre runde. Împreună, ei explică de ce o sesiune se poate simți mai rapid chiar și atunci când partea contestată a fiecărui retragere se joacă în mod normal. Valve a descris această scurtitudine în mod specific pentru Retakes, astfel încât nota nu susține o reclamație privind Competitive sau Premier."
+  },
+  "/news/silent-reload-hold-or-toggle": {
+    "title": "Răspândirea tăcută în CS2: țineți sau țineți?",
+    "description": "Comparați cele două intrări de încărcare silențială, ce se întâmplă atunci când eliberați cheia și cum să vă întoarceți la o încărcare rapidă sub setarea de încărcare a valvei.",
+    "body": "Reîncărcarea silențială are o tranzacție temporară și o preferință de intrare. Valve a introdus o reîncărcare mai liniștită și mai lentă în actualizarea Rush, apoi a adăugat un setare în octombrie care permite jucătorilor să aleagă între ținerea cheii și trezirea acțiunii. Confundarea acestor schimbări poate face ca doi jucători să descrie controale diferite pentru aceeași mecanică.\n\n## Ce se schimbă în Togo\n\nCu toggle activat, începeți reîncărcarea liniștită și eliberați butonul de reîncărcare. Încălzirea încetă continuă. Valve spune că un tip suplimentar îl anulează și se întoarce la o încărcare rapidă. Dacă ați învățat interacțiunea originală de păstrare, acel al doilea tip este diferența importantă de a vă aminti.\n\n## Comparați inapoiul în practică\n\nÎncercați fiecare setare cu aceeași armă și observați ce se întâmplă imediat după eliberarea butonului. Apoi repetați testul de trecere și treceți pentru a doua oară prin mijloc. Menținerea armamentului și a situației constante face mai ușor să vă separați alegerea de intrare de animația încărcată în sine. Octombrie notează, de asemenea, menționează o fixare pentru un sunet de reîncărcare inițială care ar putea juca indiferent de modul solicitat. În consecință, o înregistrare mai veche poate sună diferită de comportamentul intenționat.\n\n[Related Valve anunț]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/review-paused-demo-camera": {
+    "title": "Revizuiește un CS2 cu camera demo pauzată",
+    "description": "Utilizați camerele de pauză gratuite și de căutare pentru a separa o întrebare de poziționare de o întrebare de timp. Actualizarea demo a Valve a adăugat, de asemenea, progresul descărcării și căutarea corectărilor.",
+    "body": "O recenzie demo utilă începe cu o întrebare suficient de îngustă pentru a răspunde dintr-un singur tur. Pentru poziționare, pauza imediat înainte de momentul interesului și verificați unde sunt jucătorii. Actualizarea demo a lui Valve din octombrie a făcut gratuit și camerele de căutare disponibile în timp ce se opresc și au schimbat controlul camerei într-un schemă de clic-and-drag.\n\n## Două trecătoare în același moment\n\nLa primul pas, stai aproape de jucătorul ale cărui decizie revizuiți. Notă ultimul fragment de informații vizibile înainte de decizie. La un al doilea pas, pauza la același punct și mișcați camera pentru a înțelege spațiul din jurul lor. Un observator poate vedea pozițiile pe care jucătorul nu le-a putut. Păstrarea acestor două viziuni separate ajută la evitarea explicării unei decizii cu informații dezvăluite numai de replay.\n\nValve a adăugat, de asemenea, o linie de progres pentru descărcările demo și replay și a rezolvat unele probleme atunci când căutați. Dacă partenerul dvs. de recenzie se află într-un moment diferit, acceptați un eveniment vizibil și un tur înainte de a compara unghiile camerei. Aceste două referințe sunt mai ușor de comunicat decât o instrucțiune vago pentru a reveni puțin."
+  },
+  "/news/premier-map-selection-four-picks": {
+    "title": "Selecția principală a hărții: cum funcționează cele patru picuri",
+    "description": "Actualizarea Premiului Valve dezvăluie ordinea picturilor de hărți și selecția randomă finală. Iată cum să citiți piscina înainte de a începe un meci.",
+    "body": "O echipă poate selecta o hartă în Premier și încă se termină să joace undeva altundeva. Notele din septembrie explică de ce. Selecțiile construiesc o piscină cu patru hărți. Jocul face alegerea finală din acea piscină după ce ambele echipe au contribuit.\n\n## Urmăriți ordinea de selecție\n\nPrima echipă a făcut o hartă. A doua echipă a făcut două picături. Prima echipă adăuga apoi harta finală. Fiecare parte a contribuit la două alegeri atunci când selecția se termină, deși echipe fac alegerea lor la puncte diferite. Valve spune că una dintre cele patru hărți este apoi selectată aleatoriu și meciul începe.\n\n## Pregătiți-vă pentru mai mult de un rezultat\n\nDacă o echipă dorește să-și practice pregătirea pentru Premier, scrie un plan de deschidere pentru fiecare dintre picurile sale înainte de a cova. Când apare piscina, identificați și hărțile selectate de cealaltă parte. Acest lucru evită tratarea primei alegeri ale echipei ca o garanție. Sursa specifică o alegere aleatorie, dar nu oferă nici o formulă suplimentară de greutate în instrucțiunile de selecție. Ordinul în care au apărut numele nu este dovada că unul a fost promis."
+  },
+  "/news/rush-mode-towers-and-timeouts": {
+    "title": "CS2 Rush explicat: turnuri, arene și timout-uri",
+    "description": "Anunțul Rush de la Valve descrie modul în care o echipă cu trei jucători progresează prin arenele și de ce turnul contează atunci când un tur ajunge la limita sa de timp.",
+    "body": "Rush pune o echipă de trei într-o secvență de arene de luptă pe calea spre castelul opus. Arenele sunt selectate pentru meci, astfel încât o rută învățată într-o singură sesiune nu este un plan complet pentru următoarea. Introducerea valvei face controlul turnului central asupra modului în care se termină rundele.\n\n## Citiți obiectivul înainte de luptă\n\nLocalizează turnul când apare o nouă arenă. Un coleg de echipă care nu se adresează decât unde un adversar a fost văzut ultima dată lasă din partea cealaltă a rundei. Grupul trebuie, de asemenea, să știe cine poate atinge obiectivul și în ce direcție. Acest lucru devine deosebit de important, pe măsură ce timpul scade.\n\nNotele de eliberare însoțite de Valve spun jucătorilor să controleze turnul atunci când echipa inamică este eliminată sau timpul expiră pentru a câștiga rundă. Această formulare explică de ce o revizuire axată pe obiectiv ar trebui să includă sfârșitul turului după ultimul duel. Pentru o sesiune de practică, comparați două rânduri în diferite arene și înregistrați modul în care se schimbă ruta înapoi la turn. Obiectivul este punctul de referință comun.\n\n[Related Valve anunț]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/cs2-bomb-damage-preview-timing": {
+    "title": "Când se afișează preview-ul de deteriorare a bombelor CS2",
+    "description": "Rata audibilă a bombelor și previziunea de sănătate sunt conectate. Notele de iulie ale Valve descriu, de asemenea, ceea ce explozia poate face cu fumul și focul din apropiere.",
+    "body": "Un jucător care se îndepărtează de o bombă plantată poate vedea un preaviz de daune apare în timpul escapei. Actualizarea de iulie a lui Valve leagă dezvăluirea previziunii de sănătate la punctul în care bomba devine audibilă. Notă de lansare descrie triggerul pentru afișarea informațiilor. Nu oferă o poziție sigură universală sau un tabel de deteriorare pentru fiecare hartă.\n\n## Utilizați același moment pentru comparații\n\nDacă două clipuri par să nu fie de acord, comparați momentul în care preview-ul apare mai întâi în fiecare dintre ele. Un clip care începe după ce afișarea a apărut deja nu poate arăta ceea ce l-a declanșat. Notă poziția jucătorului, cuia audibilă și afișarea în acea ordine înainte de a trage concluzii despre interfața.\n\nAceeași comunicare spune că explozia interacționează cu nori de granate de fum și molotov sau foc incendiar. Aceasta este o schimbare a scenei în jurul exploziei, diferită de afișarea sănătății jucătorului. În replay, urmăriți informațiile de sănătate înainte de detonare și mediul după ea. Separarea acestor observații face ca clipul să fie mult mai ușor de explicat pentru cineva care nu a fost în rundă."
+  },
+  "/news/workshop-call-to-arms-theme-check": {
+    "title": "Subiecții de atelier: însoțirea lucrărilor de artă cu scurtul lui Valve",
+    "description": "Brieful creativ al lui Valve din iulie a atribuit Fairy Tales, Cryptids și Pop Art tipurilor specifice de articole. Iată cum să citiți scurtul înainte de a pregăti o depunere.",
+    "body": "O temă poate să se potrivească perfect cu lucrarea de artă și încă aparține unei categorii diferite de prezentare. În anunțul său de iulie Call to Arms, Valve a solicitat o colecție de arme Fairy Tales și două colecții de sticker, Cryptids și Pop Art. Diferența este importantă atunci când pregătiți elementul în Counter-Strike 2 Workshop Tool.\n\n## Verificați primul tip de element\n\nÎncepeți cu rezultatul prevăzut. O finisare a armamentului aparține cu colecția de arme scurtă. Un sticker aparține unuia dintre cele două scrisori de sticker enumerate în acest anunț. Scrieți tipul articolului și colecția intenționată împreună în notele de lucru, astfel încât asociația să urmeze arta de la primul sketch până la prezentare.\n\nValve îndreaptă artiștii să aleagă opțiunea corespunzătoare în Instrumentul de lucru și spune că includerea necesită acordul cu termenii suplimentari. Citiți acești termeni prin intermediul interfeței oficiale de depunere înainte de a confirma. Postul din iulie documentă ceea ce Valve a cerut în acel moment. Oricine pregătește o nouă depunere astăzi ar trebui să verifice opțiunile actuale din instrument înainte de a se angaja mai multă muncă la un scurt mai vechi."
+  },
+  "/news/workshop-maps-play-menu": {
+    "title": "Găsiți hărțile de workshop descărcate în meniul CS2 de joc",
+    "description": "Valve a adăugat controluri de meni de joc pentru hărțile de workshop descărcate. Utilizați-le pentru a separa găsirea unei hărți în biblioteca dvs. de a alege o coadă oficială de corespondență.",
+    "body": "Atunci când un membru al echipei vă cere să deschideți o anumită hartă de lucru, prima întrebare este dacă harta este deja descărcată. Valve a adăugat butonuri în meniul de joc specific pentru gestionarea hărților de workshop descărcate în actualizarea sa din octombrie. Acesta este un loc util pentru a începe atunci când articolul este pe mașina dvs., dar nu îl puteți găsi printre coafurile oficiale.\n\n## Acord pe hartă înainte de lansare\n\nÎntreabă grupul să împărtășească pagina elementului Workshop, precum și numele afișării. Numele similare și instrucțiunile vechi de practică pot duce altfel persoane diferite la elemente diferite. Verificați titlul împotriva hărții descărcate afișate în meniul de joc, apoi urmați instrucțiunile proprii ale acestei hărți pentru sesiunea de practică.\n\nNotă de lansare descrie controlurile de management pentru hărțile descărcate. Nu se anunță că fiecare hartă a Workshop-ului a fost adăugată la matchmaking oficial. Dacă obiectivul dvs. este un joc oficial Competitiv sau Casual, utilizați coada oficială relevantă. Dacă obiectivul dvs. este un anumit mediu de practică al creatorului, elementul Workshop și descrierea sa sunt cele mai utile referințe."
+  },
+  "/news/workshop-hostage-events": {
+    "title": "LOGICA MAPA: urmărirea unei interacțiuni cu oaspeții",
+    "description": "Actualizarea de scriptare a hărților CS2 a Valve oferă creatorilor evenimente separate pentru recuperare, avort, descărcare și salvare. Această distincție ajută la diagnosticarea unui scenariu care se termină prea devreme.",
+    "body": "Un scenariu de ostatici personalizat trebuie să știe dacă o interacțiune a început, a eşuat sau a terminat. Tratarea fiecărei încercări de recuperare ca o salvare de succes poate termina un tur înainte ca jucătorul să părăsească chiar și camera. Actualizarea de scriptare a hărții de octombrie a Valve expune evenimente distincte pentru aceste momente.\n\n## Urmăriți o interacțiune la un moment dat\n\nÎnregistrările de eliberare sunt listate începând cu pickup, avortul pickup, descărcarea, salvarea și uciderea evenimentelor. Pentru un test de atelier privat, înregistrați numele evenimentelor în timp ce acestea apar și comparați secvența cu acțiunea pe care testatorul a efectuat-o. Răspundeți un pickup neîntrerupt, apoi anulați deliberat următorul. Dacă scenariul progresează pe ambele încercări, cele două secvențe arată unde urmărirea stării sale are nevoie de atenție.\n\nValve prezintă, de asemenea, întrebări cu privire la răpitorul însuși, inclusiv dacă acesta este preluat, transportat sau salvat. Aceste întrebări sunt utile atunci când se inspectează starea actuală, în timp ce secvența evenimentelor înregistrează modul în care scenariul a ajuns la ea. Diferența dintre cele două oferă unui autor de hărți un raport mai precis al bug-urilor decât o captura de ecran a unei runde care s-a încheiat neașteptat."
+  },
+  "/news/cologne-ranked-stickers-retrospective": {
+    "title": "Ce înregistrează Cologne Ranked Series Sticker",
+    "description": "O retrospectivă pe seria clasată din Cologne explică ceea ce înregistrează designul, cum Valve a descris prețurile și de ce un anunț al magazinului din iulie este o informație istorică.",
+    "body": "Două stickere pot avea aceeași echipă și încă reprezintă momente diferite într-un Major. Anunțul de iulie al Valve a introdus o serie Cologne Ranked, designul căreia indică poziția finală a echipei. Pentru cineva care identifică un obiect după turneu, poziția de finalizare este o distincție utilă de designul unui serial de evenimente.\n\n## Citiți notele de preț originale în context\n\nValve a declarat că sistemul de prețuri dinamic anterior a arătat un interes relativ pentru jucători și echipe, dar că prețurile pe care le-a produs au fost nesemnificative. Acesta a descris seria clasată ca fiind mai ieftină, menținând în același timp relațiile dintre jucători și echipe din seria Evenimentului la momentul actualizării. Această declarație se referă la prețurile originale ale magazinului. Nu este o listă de prețuri actuale pentru produsele individuale.\n\nAnunțul a dat 29 septembrie ca termen de achiziție al magazinului și a spus că jumătate din royalties au sprijinit participanții și organizatorul. Atunci când documentați acum o colecție, mențineți numele serialului, turneul și înregistrările împreună. Notele originale sunt dovezi utile despre design chiar și după ce fereastra de cumpărare descrise a trecut."
+  },
+  "/giveaway": {
+    "title": "C2 Giveaway",
+    "description": "Introduceți desenul gratuit CS2Police cu contul dvs. Steam. Verificați premiile, eligibilitatea și timpul de închidere înainte de intrare."
+  }
+}

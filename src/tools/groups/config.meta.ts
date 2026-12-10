@@ -34,8 +34,8 @@ export const configTools: ToolMeta[] = [
   {
     slug: "cs2-crosshair-generator",
     name: "CS2 Crosshair Generator",
-    title: "CS2 Crosshair Generator: Live Preview, Code & Commands",
-    description: "Build a CS2 crosshair with a live preview, then copy the share code and console commands. Uses the pixel-based crosshair system introduced in September 2026.",
+    title: "Free CS2 Crosshair Generator – Preview & Copy Your Code",
+    description: "Design a CS2 crosshair for free. Adjust the gap, dot, outline and colour, preview it on five backgrounds, then copy the share code or console commands into CS2.",
     h1: "CS2 crosshair generator",
     category: "config",
     department: "config-studio",

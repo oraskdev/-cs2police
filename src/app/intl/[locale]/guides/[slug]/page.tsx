@@ -61,14 +61,14 @@ export default async function LocalizedGuidePage({ params }: { params: Promise<{
       <div className="mt-5 max-w-3xl">
         <article className="min-w-0">
           <header>
-            <p className="eyebrow">{t("guide.eyebrow", "Reporting")}</p>
+            <p className="eyebrow">{t("crumb.guides", "Guides")}</p>
             <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.5rem]">{c.title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{c.summary}</p>
             <p className="mt-3 text-sm text-dim">{t("guide.byline", "By the CS2Police editorial team · Last reviewed")} <time dateTime={g.updated}>{g.updated}</time></p>
             <TranslationNotice locale={locale} path={enPath} />
           </header>
           <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(body) }} />
-          <p className="mt-6 text-sm text-mute">{t("guide.full", "The complete guide, including what Valve has not disclosed and how to check the public ban record later, is in English:")} <Link href={enPath} hrefLang="en" className="text-blue-2 underline">{t("tool.moreLink", "Read the English page")}</Link></p>
+          {g.slug === "how-to-report-a-cheater-in-cs2" && <p className="mt-6 text-sm text-mute">{t("guide.full", "The complete guide, including what Valve has not disclosed and how to check the public ban record later, is in English:")} <Link href={enPath} hrefLang="en" className="text-blue-2 underline">{t("tool.moreLink", "Read the English page")}</Link></p>}
           {c.faq.length > 0 && (
             <section className="mt-10">
               <h2 className="text-2xl font-bold">{t("tool.faq", "Frequently asked questions")}</h2>

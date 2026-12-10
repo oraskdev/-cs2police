@@ -1,0 +1,51 @@
+import { createHash } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { z } from "zod";
+import { db } from "../src/lib/db";
+import { wordCount } from "../src/lib/content";
+
+const article = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: z.string().min(10).max(70),
+  description: z.string().min(80).max(170),
+  body: z.string().refine((body) => wordCount(body) >= 150, "Article is shorter than 150 words"),
+  category: z.enum(["tournament-news", "patch-notes", "explainer", "analysis"]),
+  sourceUrl: z.url({ protocol: /^https$/ }),
+  sourceName: z.string().min(1),
+  sourcePublishedAt: z.coerce.date(),
+});
+
+async function main() {
+  const directory = path.resolve("content/news");
+  const slugs = new Set<string>();
+  for (const file of (await readdir(directory)).sort()) {
+    if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) continue;
+    const raw = await readFile(path.join(directory, file), "utf8");
+    const articles = z.array(article).min(1).parse(JSON.parse(raw));
+    for (const item of articles) {
+      if (slugs.has(item.slug)) throw new Error(`Duplicate news slug: ${item.slug}`);
+      slugs.add(item.slug);
+    }
+    if (process.argv.includes("--check")) continue;
+    await db.$transaction(async (tx) => {
+      // One claim per edition, including concurrent or repeated deployments. Later CMS edits stay authoritative.
+      const claim = await tx.sourceItem.createMany({ skipDuplicates: true, data: [{
+        feed: "editorial_editions", externalId: file, url: "/news", title: file,
+        raw: "", hash: createHash("sha256").update(raw).digest("hex"), state: "PUBLISHED",
+      }] });
+      if (!claim.count) return;
+      const publishedAt = new Date();
+      await tx.contentItem.createMany({ data: articles.map((item) => ({
+        ...item, type: "NEWS", locale: "en", status: "PUBLISHED", publishedAt,
+        aiGenerated: true, provenance: { edition: file, workflow: "source-checked edition" },
+      })) });
+    });
+  }
+  console.log(`Validated ${slugs.size} editorial articles.`);
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => db.$disconnect());

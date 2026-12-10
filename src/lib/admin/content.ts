@@ -1,3 +1,4 @@
+import { PREFIXED_LOCALES } from "@/i18n/config";
 import { z } from "zod";
 import type { ContentItem, Prisma, Redirect } from "@prisma/client";
 import { db } from "../db";
@@ -15,7 +16,7 @@ export type Actor = { id: string; role: string; log: (a: Omit<AuditInput, "actor
 
 export const CONTENT_TYPES = ["NEWS", "GUIDE", "PAGE"] as const;
 export const CONTENT_STATUSES = ["DRAFT", "REVIEW", "PUBLISHED", "UNPUBLISHED"] as const;
-export const PLANNED_LOCALES = ["ru", "pt-br", "tr", "pl", "de", "es", "fr", "zh-cn", "uk", "sv", "fi"] as const;
+export const PLANNED_LOCALES = [...PREFIXED_LOCALES, "pt-br", "zh-cn"] as const;
 export const PUBLISH_RULES = { descMin: 80, descMax: 170, minWords: 120 } as const;
 
 export async function localeOptions(): Promise<{ code: string; enabled: boolean }[]> {

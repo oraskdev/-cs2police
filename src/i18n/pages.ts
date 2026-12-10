@@ -2,6 +2,7 @@
  * Which pages exist in other languages. Client-safe (used by the language switcher and header links).
  * A page is identified by its English path; the localized URL is /{locale}{path} (home: /{locale}).
  */
+import newsSlugs from "./news-paths.json";
 import { DEPARTMENT_SLUGS } from "@/tools/types";
 import { DEFAULT_LOCALE, PREFIXED_LOCALES, localeFromPath, stripLocale, type Locale } from "./config";
 
@@ -9,12 +10,17 @@ import { DEFAULT_LOCALE, PREFIXED_LOCALES, localeFromPath, stripLocale, type Loc
 export const LOCALIZED_TOOLS = ["steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands"] as const;
 export type LocalizedTool = (typeof LOCALIZED_TOOLS)[number];
 
-export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2"] as const;
+export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2", "vac-ban-vs-game-ban", "cs2-ranks-explained", "cs2-sub-tick-explained"] as const;
 
 /** English paths of every localized page, in admin display order. */
 export const LOCALIZED_PATHS: string[] = [
   "/",
   "/report-now",
+  "/giveaway",
+  "/skins",
+  "/stickers",
+  "/news",
+  ...newsSlugs.map((slug) => `/news/${slug}`),
   ...LOCALIZED_TOOLS.map((s) => `/${s}`),
   "/tools",
   ...DEPARTMENT_SLUGS.map((d) => `/tools/${d}`),
@@ -33,11 +39,18 @@ export function localizedPath(locale: Locale, enPath: string): string {
   return enPath === "/" ? `/${locale}` : `/${locale}${enPath}`;
 }
 
+// Catalogue identifiers are Steam market slugs. Account pages beneath /skins have their own routes.
+function catalogHubFor(path: string): string | null {
+  const match = /^\/(skins|stickers)\/[a-z0-9-]+$/.exec(path);
+  return match && path !== "/skins/portfolio" ? `/${match[1]}` : null;
+}
+
 /** Link target inside a localized page: stays in the locale when that page is translated, otherwise English. */
 export function localHref(locale: Locale, href: string, available?: readonly string[]): string {
   if (locale === DEFAULT_LOCALE || !href.startsWith("/")) return href;
   const [path, rest = ""] = href.split(/(?=[?#])/);
-  return (available ? available.includes(path) : isLocalizedPath(path)) ? localizedPath(locale, path) + rest : href;
+  const hub = catalogHubFor(path);
+  return (available ? available.includes(path) || (!!hub && available.includes(hub)) : isLocalizedPath(path) || !!hub) ? localizedPath(locale, path) + rest : href;
 }
 
 /**
@@ -48,7 +61,8 @@ export function switchHref(currentPath: string, target: Locale, available?: Part
   const path = currentPath.split(/[?#]/)[0] || "/";
   const enPath = stripLocale(path);
   if (target === DEFAULT_LOCALE) return localeFromPath(path) === DEFAULT_LOCALE ? path : enPath;
-  const has = available ? (available[target] ?? []).includes(enPath) : isLocalizedPath(enPath);
+  const hub = catalogHubFor(enPath);
+  const has = available ? (available[target] ?? []).includes(hub ?? enPath) : isLocalizedPath(hub ?? enPath);
   return has ? localizedPath(target, enPath) : localizedPath(target, "/");
 }
 

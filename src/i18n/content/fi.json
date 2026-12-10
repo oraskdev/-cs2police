@@ -1,0 +1,703 @@
+{
+  "/": {
+    "title": "CS2Police | Steam-profiilin tarkistus · CS2-työkalut",
+    "ogTitle": "Steam-profiilin tarkistus",
+    "description": "Liitä Steam-profiilin osoite tai SteamID, niin näet tilin julkiset tiedot ja pelikiellot. Tarkista tiedot ja lähetä ilmoitus itse Steamin kautta tai pelissä.",
+    "eyebrow": "CS2-työkalut",
+    "h1a": "Tarkista",
+    "h1b": "CS2-pelaajan profiili",
+    "lead": "Liitä Steam-profiilin osoite tai SteamID, niin näet tilin julkiset tiedot ja pelikiellot.",
+    "popularSearches": "Suosittuja etsimyksiä",
+    "links": {
+      "reportTool": "Valmistele ilmoitus",
+      "reportBots": "CS2 raportti bots selitetään",
+      "vac": "VAC-pelikieltojen tarkistus",
+      "profile": "Steam-profiilin tarkistus",
+      "guide": "Miten raportoida petos CS2: ssä"
+    },
+    "bullets": [
+      "Tapaus pelastettiin massaportilla",
+      "90 päivän kiellon seuranta",
+      "Ei Steam-salasana - koskaan",
+      "Älä raportoi ystäviä vitseistä"
+    ],
+    "figures": {
+      "label": "Elävät numerot",
+      "players": "CS2 pelaajat verkossa nyt",
+      "playersSource": "Steam Web API, joka päivitetään 5 minuutin välein",
+      "playersMissing": "Steam ei palauttanut laskun",
+      "unavailable": "Ei käytettävissä",
+      "tools": "Työskentelevät ilmaiset työkalut",
+      "toolsSub": "Jokainen testin ja lähteiden kanssa",
+      "commands": "Konsolin käskyjä on dokumentoitu",
+      "commandsSub": "Tarkistettu CS2",
+      "maps": "Kartat callouts kanssa",
+      "mapsSub": "Alkuperäinen kaava"
+    },
+    "popular": {
+      "eyebrow": "Suosittuja hyötyjä",
+      "title": "Toimintoja pelaajat käyttävät joka päivä",
+      "lead": "Jokainen työkalu on ilmainen, toimii ilman tiliä ja ilmoittaa sen kaavan tai tietolähteen.",
+      "all": "Kaikki {n} Työkalut"
+    },
+    "how": {
+      "eyebrow": "Miten se toimii",
+      "title": "Valitettavasti asianmukainen raportti on kolme askelta",
+      "step": "Vaihe {n}",
+      "steps": [
+        {
+          "t": "Tarkista tili",
+          "d": "Pidä profiilin linkki tai SteamID. Me vahvistamme tilin virallisen Steam Web API: n kautta ja näytämme sen julkisen kiellon rekisterin."
+        },
+        {
+          "t": "3. Lähetä raportti itse",
+          "d": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+        },
+        {
+          "t": "Seuraamme kiellon",
+          "d": "Maksettu joukkoraportti tallentaa tapauksen tilillesi. tarkkailemme julkista kiellon rekisteriä 90 päivää ja ilmoitamme sinulle, jos kielto ilmenee."
+        }
+      ],
+      "note": "Tarkista tiedot ja lähetä ilmoitus itse Steamin kautta tai pelissä.",
+      "noteLink": "Valmistele ilmoitus"
+    },
+    "mass": {
+      "eyebrow": "Massan raportti",
+      "title": "Mass Report ja tapauksen seuranta",
+      "lead": "Maksettu Mass Report, säästettyjä tapauksia ja 90-päivän kiellon seuranta ovat tällä hetkellä saatavilla Englannin raportin sivuilla.",
+      "cards": [
+        {
+          "t": "3. Lähetä raportti itse",
+          "d": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+        },
+        {
+          "t": "Tapaus pysyy tilillesi",
+          "d": "Pelaaja, SteamID ja syy tallennetaan, kun aloitat massaportin."
+        },
+        {
+          "t": "90 päivän kiellon seuranta",
+          "d": "Maksun jälkeen tarkastamme uudelleen julkisen Steam-kiellon rekisterin 90 päivän ajan ja ilmoitamme sinulle, jos VAC, peli tai yhteisön kiellon ilmenee."
+        }
+      ],
+      "cta": "Raportti agentti"
+    },
+    "guides": {
+      "eyebrow": "Ohjeet",
+      "title": "Korjaa se, tuntee se, ymmärrä se",
+      "all": "Kaikki opastukset",
+      "englishNote": "Ohjeet ovat englanniksi."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Oikeat vastaukset",
+      "lead": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+    },
+    "faq": [
+      {
+        "q": "Onko CS2Police raportti bot?",
+        "a": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+      },
+      {
+        "q": "Onko CS2 raportti työkalu ilmainen?",
+        "a": "Julkiset profiilin tarkastukset ja raportin valmistelu-yhteys ovat ilmaisia. Voit lähettää raportin itse ilmaiseksi virallisen Steam- tai pelisivun kautta. Valinnaiset maksulliset palvelut ovat erillisiä, ja paikallisesti luotu viittaus ei vahvista Steam-yhteys."
+      },
+      {
+        "q": "Kerrotaanko, jos niitä kielletään?",
+        "a": "Kyllä, maksullisessa massaportissa. tarkastamme uudelleen julkisen kiellon rekisterin 90 päivän ajan ja ilmoitamme sinulle, jos VAC-kielto, pelisäädös tai yhteisön kielto ilmestyy."
+      },
+      {
+        "q": "Onko CS2Police liittyy Valve, Steam tai poliisi?",
+        "a": "Ei, se on itsenäinen yhteisön palvelu. nimi on ydin oikeudenmukaiseen pelaamiseen, ei viranomaisuuden vaatimukseen."
+      },
+      {
+        "q": "Tarvitsenko minun allekirjoittaa?",
+        "a": "Ei profiilin tarkastuksia, raporttien valmistelua ja jokainen laskentatila toimii ilman tiliä.Signaaminen Steamilla on vain tarpeen yksityisten tapausten tallentamiseksi, kiellettyjen tarkastusluetteloiden käyttämiseksi tai valinnaisen Korkeennetun raportin ostamiseksi."
+      },
+      {
+        "q": "Mitä sinä saat, kun kirjaudun sisään Steamilla?",
+        "a": "Vain julkinen SteamID, vahvistettu virallisen kirjautumisen kautta. emme koskaan näe tai pyydä salasanan, Steam Guard-koodeja tai istuntoevästeitä."
+      },
+      {
+        "q": "Mistä tiedot tulevat?",
+        "a": "Profile ja kielletty tieto tulee virallisesta Steam Web API:stä ja näytetään ajan myötä. Jos Steam ei vastaa, sanomme tietojen olevan käytettävissä arvaamisen sijaan."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Valmistele ilmoitus | CS2",
+    "description": "Ilmainen CS2 raportti valmistelu työkalu: tarkista Steam profiili tai SteamID, valitse kategoria ja oppia raportoimaan epäilty petos tai vika Steamissa.",
+    "crumb": "Raportti agentti",
+    "eyebrow": "Ilmainen CS2 raportin valmistelu työkalu",
+    "h1": "Tutustu CS2 pelaajalle",
+    "lead": "Valitse pelaaja, valitse mitä näet ja tallenna raportti. Mass Report on vahvempi vaihtoehto, kun haluat tapauksen säästetty ja 90-päivän kiellon seuranta.",
+    "step1": "1. Löydä pelaaja",
+    "step1Lead": "Paina Steam-profiilisi linkki tai SteamID ja varmista, että avatar ja nimi vastaavat näkemääsi pelaajia.",
+    "step2": "2. Valitse mitä näet",
+    "categories": [
+      {
+        "t": "Haku hakkerointi",
+        "d": "Ristipään pyyhkeet, lukot tai fliksit, jotka näyttävät ohjelmistohälyttöiltä."
+      },
+      {
+        "t": "seinä hakkerointi",
+        "d": "Seuraa tai etukäteen pelata pelaajia kiinteän katon kautta, ilman tietoa."
+      },
+      {
+        "t": "Muut hakkerit",
+        "d": "Nopeus, liikunta tai muu huijaus ohjelmisto, joka ei ole kohdistettu tai seinät."
+      },
+      {
+        "t": "Huoli",
+        "d": "Tietysti sabotao oman tiimin: tiimin vahinko, estäminen tai heittäminen."
+      },
+      {
+        "t": "Väärä kommunikaatio",
+        "d": "Äänestäminen, teksti chat, nimi tai avatar."
+      }
+    ],
+    "step3": "3. Lähetä raportti itse",
+    "inGameTitle": "Peli (eniten hyödyllinen)",
+    "inGame": [
+      "Pidä pistepöytä avain (Tab default).",
+      "Paina oikeaa hiiren painiketta saadaksesi kurssin pistepöydälle.",
+      "Klikkaa pelaajan nimi ja valitse raportti.",
+      "Valitse kategoria, joka sopii ja esittää."
+    ],
+    "profileTitle": "Steam-profiilista (lisät kirjalliset tiedot)",
+    "profile": [
+      "Avaa pelaajan Steam Community -profiili.",
+      "Klikkaa ... -painiketta profiilin yläpuolella oikealla puolella.",
+      "Valitse raportti pelaaja.",
+      "Valitse He ovat petoksia pelin, sitten Lähetä tämä tili tarkistuksen.",
+      "Nimi peli, kuvaile mitä tapahtui (kartta, päivämäärä, kierrokset) ja lähetä."
+    ],
+    "honesty": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta.",
+    "massTitle": "Mass Report ja tapauksen seuranta",
+    "massBody": "Maksettu Mass Report, säästettyjä tapauksia ja 90-päivän kiellon seuranta ovat tällä hetkellä saatavilla Englannin raportin sivuilla.",
+    "massCta": "Avaa englannin raportti sivu",
+    "faqTitle": "CS2 raportointi: usein kysyttyjä kysymyksiä",
+    "faqIntro": "Counter-Strike 2 ja entiset CS:GO -pelaajat aloittavat tarkkaan raportoinnin oikealla Steam-tilillä ja tosiasiallisella kuvauksella tapahtuneesta. {guide} virallisten toimenpiteiden tai lukemisen {bots}.",
+    "faqGuideLink": "CS2 Cheater raportointiopas",
+    "faqBotsLink": "Miten CS2 raportointibot ja massatilastoja eroavat",
+    "faq": [
+      {
+        "q": "Onko CS2 raportti työkalu ilmainen?",
+        "a": "Julkiset profiilin tarkastukset ja raportin valmistelu-yhteys ovat ilmaisia. Voit lähettää raportin itse ilmaiseksi virallisen Steam- tai pelisivun kautta. Valinnaiset maksulliset palvelut ovat erillisiä, ja paikallisesti luotu viittaus ei vahvista Steam-yhteys."
+      },
+      {
+        "q": "Miten voin ilmoittaa CS2 pelaajalle?",
+        "a": "Käytä CS2 -raportti työkalua tarkistaa Steam-profiili ja valitse kategorian, joka vastaa sitä, mitä henkilökohtaisesti havaitsit."
+      },
+      {
+        "q": "Voinko ilmoittaa jonkun, jolla on vain SteamID?",
+        "a": "Profileja tarkastaja hyväksyy SteamID64, linkki steamcommunity.com/profiles tai räätälöidyn Steam-profiilin URL. Tarkista palautetun julkisen profiilin varmistaaksesi, että sinulla on oikea tili."
+      },
+      {
+        "q": "Voiko CS2 -raportointiverkkosivusto taata kiellon?",
+        "a": "Vain Valve tai sen asiaankuuluva pelin tai palvelimen ylläpitäjä voi kieltää. kolmansien osapuolten verkkosivustolla näkyvä viittaus ei ole todiste siitä, että Steam on vastaanottanut tai tarkastellut raporttia."
+      },
+      {
+        "q": "Minkä CS2:n haittaohjelman luokan pitäisi käyttää?",
+        "a": "Valitse luokka, joka parhaiten kuvailee mitä näet: kohdistettu hakkerointi, seinähakkerointi, muut petokset, surullinen tai väärinkäytösviestintä. Älä raportoi pelaajia vain tilin ikä, profiilin yksityisyys tai aikaisempia kielloksia."
+      },
+      {
+        "q": "Mikä on ero CS2 raportti työkalun ja raportti botin välillä?",
+        "a": "Raporttivalmistus työkalu auttaa sinua tunnistamaan oikean julkisen profiilin ja järjestämään tosiasiallisen raportin. Automaattiset raporttirobot lähettävät toistuvia tai koordinoituja raportteja. Raporttipitoisuus ei ole todiste petoksesta tai taattu reitti kieltämiseen."
+      }
+    ]
+  },
+  "/steam-profile-checker": {
+    "name": "Steam-profiilin tarkistus",
+    "title": "Steam-profiilin tarkistus",
+    "description": "Tarkista Steam-profiili: VAC ja pelisäännökset, tilin ikä, taso, CS2 tunti ja elinikä tilastoja sekä oma läpinäkyvä luottamuspiste.",
+    "h1": "Steam-profiilin tarkistus",
+    "blurb": "Kiellot, tilin ikä, taso, CS2 tunti ja luottamuksemme pisteitä mihin tahansa Steam-tilille.",
+    "summary": "Kirjoita Steam-profiilin linkki, räätälöity URL tai SteamID nähdäksesi, mitä Steam julkisesti raportoi tilistä: nimi, avatar, SteamID64, tilin luomisaika, Steam-taso, CS2 tunti, pelit omistettu, ystävä lasku ja CS2 elinikä tilastoja, joissa omistaja jakaa niitä, ja sen VAC, peli, yhteisö ja kauppa kiellon rekisteri. Jos pelaaja on julkinen Leetify profiili, vastaavat tiedot Leetify näkyy myös. Ylempi sijoittuu CS2Police Trust Score: oma 0-100 arvio jokaisella tekijällä lueteltu. Se ei ole Valve's Trust Factor ja se ei ole todiste petoksesta tai oikeudenmukaisesta pelistä. Jokainen tulos näyttää, kun tiedot otettiin kiinni.",
+    "howTo": [
+      "Sisällytä steamcommunity.com-profiililiitto, räätälöity URL-nimi tai 17-digitainen SteamID64.",
+      "Valitse tarkistaa profiili.",
+      "Lue kiellon yhteenveto ja jokaisen numeron vieressä olevat merkinnät – tietenkin VAC-kiellon ja pelisäädösten välinen ero.",
+      "Avaa ”Mitä pistettä muutti” nähdäksesi jokaisen tekijän CS2Police Trust Scoren takana ja ”Kuinka tämä pistettä lasketaan” koko kaavalle.",
+      "Käytä Valmista raportti, jos haluat järjestää raportin tämän pelaajan."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "VAC-pelikieltojen tarkistus",
+    "title": "VAC-pelikieltojen tarkistus",
+    "description": "VAC-kiellon tarkistus.Todista Steam-profiili tai SteamID nähdäksesi VAC-kiellon määrä rekisteriin ja päivinä viimeisen kiellon jälkeen, suoraan Steam Web API:stä.",
+    "h1": "VAC-pelikieltojen tarkistus",
+    "blurb": "Katso VAC-kiellot rekisteröityä mihin tahansa Steam-tilille, jossa on aika.",
+    "summary": "Pidä Steam-profiilisi linkki tai SteamID nähdäksesi, että Steam raportoi mitään VAC-kiellon tilille, kuinka monta ja kuinka monta päivää on kulunut viimeisimmän kiellon jälkeen.",
+    "howTo": [
+      "Sisällytä Steam-profiilin URL, mukautettu URL tai SteamID64.",
+      "Valitse VAC tilan tarkistus.",
+      "Lue korostetut ”VAC-kiellot rekisterissä” -levy, sitten muut kiellot kontekstiin."
+    ]
+  },
+  "/cs2-sensitivity-converter": {
+    "name": "CS2-herkkyysmuunnin",
+    "title": "CS2-herkkyysmuunnin",
+    "description": "Muunna hiiren herkkyys CS2:lle Valorantista, Fortniteista, PUBG:stä, Overwatch 2:stä tai Apex Legendsista tai CS:GO:stä ja takaisin, jossa cm/360 ja eDPI näkyvät jokaisesta tuloksesta.",
+    "h1": "CS2-herkkyysmuunnin",
+    "blurb": "Muunna herkkyys CS2 ja kuuden muun ampujan välillä, cm/360 ja eDPI.",
+    "summary": "Valitse peli, josta tulet, kirjoita sen herkkyys ja hiiresi DPI, ja muunnin palauttaa CS2 herkkyys, joka tarvitsee täsmälleen saman hiiren etäisyyden täydelliseen 360° kierrokselle. Se toimii molemmissa suuntiin ja näyttää myös cm/360 ja eDPI. CS:GO herkkyys siirtyy CS2 muuttumaton.",
+    "howTo": [
+      "Valitse toinen peli: Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends tai CS:GO.",
+      "Valitse suunta, joko CS2 tai CS2 toiseen peliin.",
+      "Kirjoita herkkyys pelin asetukset -valikosta ja hiiren DPI: stä.",
+      "Kopioi herkkyyskomanda, kiinnitä se CS2 kehittäjän konsoliin ja vahvista cm/360-kuva näyttää oikealta hiiresi."
+    ]
+  },
+  "/edpi-calculator": {
+    "name": "eDPI-laskuri",
+    "title": "eDPI-laskuri",
+    "description": "Laske CS2 eDPI hiiren DPI ja pelissä herkkyys, katso vastaava cm/360, ja oppia, mitä alhainen, keskisuuret ja korkeat eDPI tarkoittaa todellisessa etäisyydessä.",
+    "h1": "eDPI-laskuri",
+    "blurb": "Moninkertaista DPI herkkyys ja katso, mitä numero tarkoittaa senttimetrina.",
+    "summary": "eDPI (todellinen DPI) on hiiresi DPI, joka lisääntyy pelissä olevasta herkkyydestäsi. se on yksi numero, jonka avulla voit verrata CS2 -asetuksia, jotka käyttävät erilaisia DPI-arvoja: 400 DPI herkkyydellä 2 ja 800 DPI herkkyydellä 1 ovat sekä 800 eDPI ja kääntää juuri sama etäisyys.",
+    "howTo": [
+      "Kirjoita DPI, joka on asetettu hiiren ohjelmistoon.",
+      "Sisällytä CS2 herkkyys.",
+      "Lue eDPI, etäisyys 360°: n ja kielen nopeusliittymä.",
+      "Käytä taulukkoa kopioimaan vastaava herkkyys toiselle DPI:lle, jos haluat muuttaa DPIä muuttamatta tavoitteesi."
+    ]
+  },
+  "/cs2-crosshair-generator": {
+    "name": "CS2-tähtäingeneraattori",
+    "title": "CS2-tähtäingeneraattori",
+    "description": "Rakenna CS2 risteilyä live-lähetyksen kanssa, kopioi sitten osakekodin ja konsolin komentoja. Käytä pixelipohjaista risteilyjärjestelmää, joka otettiin käyttöön syyskuussa 2026.",
+    "h1": "CS2-tähtäingeneraattori",
+    "blurb": "Suunnittele risteily, tarkastele sitä viidellä taustaalla, kopioi koodi tai komentoja.",
+    "summary": "Valitse tyyli, asettaa pituus, paksuus ja aukko pixelissä, valitse väri ja ulosviiva ja katso ennakko-päivitystä. Tuotemies lähtee osakekodin muodossa CS2 on käytetty vuodesta 30 syyskuuta 2026 plus vastaaminen cl_crosshair Konsolin komentoja. vanhempi CSGO- risti koodit eivät enää hyväksy peliä, ja tuottaja voi muuntaa syyskuun 2026 niitä sinulle.",
+    "howTo": [
+      "Tyylit 4 ja 5 ovat staattisia risteitä; 0, 1, 2 ja 7 reagoivat liikkeeseen ja ampumaan.",
+      "Määritä pituus, paksuus ja etäisyys. Jokainen yksikkö on yksi näytön pikseli näytön korkeudessa näytön tyylin vieressä.",
+      "Valitse väri- tai mukautettu väri, ja sitten päättää lähtökohdan ja keskipisteen.",
+      "Tarkista ennakkoarvostelu pimeällä, valolla, hiekalla, ruoalla ja taivaalla taustalla, jotta risteily pysyy näkyvänä kaikkialla.",
+      "Kopioi osakode asetuksiin > Crosshairin / kopioiden CS2: ssä tai paina konsolin komentoja kehittäjän konsoliin."
+    ]
+  },
+  "/steamid-converter": {
+    "name": "SteamID-muunnin",
+    "title": "SteamID-muunnin",
+    "description": "Muunna SteamID64, SteamID3, SteamID2 ja tili-ID välittömästi selaimessasi. Sisältää tarkka muuntomuoto ja työskentelevät esimerkit.",
+    "h1": "SteamID-muunnin",
+    "blurb": "Muunna SteamID64  ⁇  SteamID3  ⁇  SteamID2 välittömästi, offline.",
+    "summary": "Kirjoita SteamID missä tahansa muodossa - 17-digit SteamID64, [U:1:N] SteamID3 tai STEAM_X:Y:Z SteamID2 - ja saada kaikki muut muodot välittömästi.",
+    "howTo": [
+      "Paina tai kirjoita SteamID missä tahansa yleisessä muodossa tai /profiilit/linkki.",
+      "Lue muuntuneet arvot ja käytä kopiointipainikkeita.",
+      "Käytä ominaisia URL-osoitteita (steamcommunity.com/id/name) SteamID Finderin avulla, koska vain Steam voi ratkaista ne."
+    ]
+  },
+  "/steamid-finder": {
+    "name": "SteamID-haku",
+    "title": "SteamID-haku",
+    "description": "Löydä SteamID64, SteamID3 ja SteamID2 mihin tahansa Steam-profiililiin tai räätälöityyn URL:hen.",
+    "h1": "SteamID-haku",
+    "blurb": "Muokkaa profiililiitto tai räätälöity URL SteamID64/3/2.",
+    "summary": "Pidä Steam-profiililiitin tai mukautetun URL:n ja saat tilin pysyvän SteamID64 sekä SteamID3, SteamID2, tilin ID ja pysyvä profiilin linkki, joka toimii edelleen, vaikka käyttäjä muuttaa mukautetun URL:n.",
+    "howTo": [
+      "Paina linkki steamcommunity.com/id/... tai /profiilit/... tai vain mukautetun URL-nimen.",
+      "Valitse Etsi SteamID.",
+      "Kopioi tarvittava muoto.Profiilikuvauksen alla vahvistetaan, että olet löytänyt oikean tilin."
+    ]
+  },
+  "/cs2-console-commands": {
+    "name": "CS2-konsolikomennot",
+    "title": "CS2-konsolikomennot",
+    "description": "Etsi 150 todistettua konsolin komentoa nimen tai sen mukaan, mitä ne tekevät, katso oletusarvo ja kopioi komento yhdellä napsautuksella.",
+    "h1": "CS2-konsolikomennot",
+    "blurb": "Etsi todistetut CS2 komentoja nimen tai tarkoituksen mukaan ja kopioi ne.",
+    "summary": "Kirjoita osa komennon nimi, tai yksinkertaisesti mitä haluat muuttaa, ja hakukone palautuu vastaavan CS2 konsolin komentoja yhden rivin selitys, oletusarvo ja kopiointipainiketta. indeksi kattaa 150 komentoja ja asetuksia tarkastettu vastaan live-peli rakennus, joten tulokset eivät koskaan jää pois CS:GO komentoja, jotka eivät enää toimi.",
+    "howTo": [
+      "Kirjoita komennon nimi tai suora kuvaus hakukoneeseen, esimerkiksi risteilyä, radarin zoomausta, fps- tai noclip-levyä.",
+      "Valintakehyksellisesti tiivistää tulokset luokan valikolla, kuten Crosshair, Binds & config tai Practice.",
+      "Lue yksilinjan yhteenvedon ja oletusarvo vahvistaaksesi sen on komento, jota haluat. sv_cheats 1 merkki merkitsee käytännön - vain komentoja.",
+      "Valitse Kopioi, jotta voit laittaa komennon nimen clipboardille, sitten liitä se CS2-konsoliin ja lisää arvoa.",
+      "Valitse komennon nimi, jotta voit avata sen täyden sivun hyväksytyn arvot, esimerkit, siihen liittyvät komennot ja lähteet."
+    ]
+  },
+  "/tools": {
+    "title": "Ilmainen CS2 Tools Online: Laskuttajat, tarkkailijat ja konfig-rakentajat",
+    "description": "Etsi jokainen ilmainen CS2Police -työkalu: Steam ja VAC-tunnisteet, herkkyysmuunntimet, risteily- ja konfig-generaattorit, talouden laskentatoimet ja käytäntö työkalut.",
+    "eyebrow": "Työkalurekisteri",
+    "h1": "Ilmainen CS2 työkalut",
+    "intro": "{n} Työkalut Counter-Strike 2 pelaajille, järjestetty kahdeksan osastoa. Ei tili tarvitaan, ei mainoksia, jotka näyttävät olevan painikkeita. Jokainen työkalu luettelee sen kaava tai tietolähteen ja päivämäärä se viimeksi tarkastettu."
+  },
+  "/tools/player-steam": {
+    "name": "Pelaaja & Steam Tools",
+    "tagline": "Tarkista Steam-profiilit, kiellot ja SteamID:t, pidä tilisi turvalliseksi ja valmistele tarkka raportti.",
+    "title": "CS2 Player & Steam Tools: Profileja, Kiellot, SteamIDs",
+    "description": "Ilmainen CS2 pelaaja ja Steam työkalut: tarkista profiilit ja VAC tai pelisäädöksiä, muuttaa SteamIDs, tarkistaa epäilyttäviä linkkejä, turvata tilisi ja valmistaa raportin.",
+    "h1": "Player & Steam työkalut CS2",
+    "intro": "Kaikki mitä sinun tarvitsee tunnistaa Counter-Strike 2 tili ja lukea sen julkinen rekisteri. Pidä profiilin linkki, räätälöity URL tai minkä tahansa SteamID-muoto, ja nämä työkalut vahvistavat tilin virallisen Steam Web API: n kautta, osoittavat sen julkisen kiellon historian ja auttavat sinua tallentamaan tarkka raportti, jos tarvitset sitä."
+  },
+  "/tools/aim-academy": {
+    "name": "AIM akatemia",
+    "tagline": "Reaktio, tavoite, kierrätys, spray ja vastakkainen rangaistus harjoitukset selaimessa sekä päivittäinen harjoitusohjelma.",
+    "title": "CS2 Aim Academy: Aim, Recoil & Reaction -kouluttajat",
+    "description": "Ilmainen CS2 kohdistus työkalut: reaktio-aika testi, kohdistuskouluttaja, rekrytointi, spray pattern ja vastarintamallit, ja harjoittaminen rutiininergia lämmitys-up.",
+    "h1": "Aim Academy: ilmainen CS2 tavoitteita ja reaktio työkaluja",
+    "intro": "Aim Academy kerää työkalut, jotka mittaavat ja kouluttavat Counter-Strike 2:n mekaanista puolta: kuinka nopeasti reagoit ja kuinka nopeasti ja puhtaasti asetatte risteilyn kohteeseen. Ne juoksevat selaimessasi ilman latausta, joten ne toimivat lämmityskuljetuksena ennen ottelua tai nopeana tarkastuksena siitä, miten sinulla on tunne tietyllä päivällä."
+  },
+  "/tools/skin-intelligence": {
+    "name": "Ihon älykkyys",
+    "tagline": "Inventarin arvo, float ja wear, kaupankäynnin, markkinamaksut, stickers ja Doppler-vaiheet.",
+    "title": "CS2 Skin Tools: Inventory Value, Float, Trade-Ups & Fees",
+    "description": "Ilmainen CS2 iho työkalut: arvostaa julkista varastoa, laskea float ja wear, kaupankäyntikustannukset ja Steam Market maksuja, ja hakukoneet ja Doppler vaiheita.",
+    "h1": "Ihon älykkyys: CS2 -resurssi ja iho työkalut",
+    "intro": "Skin Intelligence kattaa Counter-Strike 2: n kosmeettisen talouden: mitä on julkisessa varastossa, millaista se on avoimessa markkinoilla ja miten esineiden arvokartat sen käytön tilalle. Hinnat tulevat nimeltään markkinalähteestä, kun ne saatiin kiinni, ja mikään ei keksitty, kun tiedot puuttuvat."
+  },
+  "/tools/performance-lab": {
+    "name": "suorituskyky Lab",
+    "tagline": "Matkustaminen tilastoja ja arvioita, demo-arviointi, aseet tiedot ja talouden suunnittelu pysyvän parantamisen kannalta.",
+    "title": "CS2 Performance Lab: Tilat, luokitukset, demonstratsi ja talous",
+    "description": "Ilmaiset CS2 parantamisvälineet: K/D, ADR, KAST ja luokitus laskijat, demo-arviointi, ase vahinko ja tunkeutumistiedot sekä talous ja kierroksen ajoneuvot.",
+    "h1": "Performance Lab: työkalut tarkastella ja parantaa CS2 peliä",
+    "intro": "Performance Lab on työ, joka tapahtuu matkojen ympärillä: tarkastelemalla, mitä meni väärin, mittaamalla omia tilastoja ja arvioita, pitämällä muistiinpanoja, jotka muuttuvat tottumuksiksi, ja tekemällä parempia päätöksiä rahaa, aseita ja aikaa kierroksen sisällä."
+  },
+  "/tools/config-studio": {
+    "name": "Luo Studio",
+    "tagline": "Herkkä, risteys, avainpisteet, näkymalli ja autoexec työkalut, jotka tuotto valmiiksi-paste komentoi.",
+    "title": "CS2 Config Studio: Sensitivity, Crosshair & Config Tools -ohjelmat",
+    "description": "Ilmainen CS2 konfig -työkalut: muuttaa herkkyyttä muista peleistä, laskea eDPI ja cm/360, rakentaa risteilyjä, sidoksia, näkymallia, käynnistämismallia ja täyden autoexec.",
+    "h1": "Config Studio: rakenna ja tunnetta CS2 -konfig",
+    "intro": "Config Studio on paikka, jossa asetat Counter-Strike 2 tavalla, jota haluat ja pidät sen niin. Muunna herkkyys toisesta pelistä, suunnittele risteily, tuota sidoksia ja näkymallia, kerää sitten kaikki automaattiseen suoratoistoon, jonka voit kuljettaa tietokoneiden välillä. Jokainen työkalu näyttää tarkan konsolin komentoja se tuottaa, joten tiedät aina, mitä muutetaan."
+  },
+  "/tools/map-academy": {
+    "name": "Kartta akatemian",
+    "tagline": "Opettele puheluja, löydä ja kaivaa todellisia savua ja flash-linjupia ja aseta harjoittelupalvelin.",
+    "title": "CS2 Map Academy: Callouts, Lineups & Practice -työkalut",
+    "description": "Ilmaiset CS2 -kartta-työkalut: etsi puheluita, tutustu jokaiseen karttaan, löydä ja oppia savua, flashia, molotovia ja HE-linjauksia ja luo käytännön konfig.",
+    "h1": "Kartta Academy: CS2 callouts ja kartta-käytäntö työkalut",
+    "intro": "Kartta Academy auttaa sinua oppimaan Counter-Strike 2 karttoja, miten tiimit puhuvat niistä. Katso kaikki puhelut kuulet, kaivaa nimet, kunnes ne ovat automaattisia, ja rakentaa käytännön konfiguri työskentelemään savua, flashes ja molotovit tyhjässä palvelimessa. Jokainen työkalu linkittää takaisin meidän kartan oppaat, joilla on alkuperäinen merkitty aikataulu jokaiselle kartalle."
+  },
+  "/tools/hardware-lab": {
+    "name": "Laitteisto Lab",
+    "tagline": "FPS, puiteaika, resoluutio, sisään- ja näytötesti, verkko tarkastukset ja korjaukset CS2 virheille.",
+    "title": "CS2 -laitteisto Lab: FPS, sisäänkäynti-testit, verkko & korjaus",
+    "description": "Ilmaiset CS2 -laitteisto-työkalut: FPS ja kehyksen ajan laskentat, hiiri, näppäimistö ja päivitysnopeus testit, verkko tarkastukset, äänen asetukset ja virheen löytäjä.",
+    "h1": "Hardware Lab: CS2 suorituskyky ja laitteisto työkalut",
+    "intro": "Hardware Lab kattaa yhteyden tietokoneen ja pelin välillä: kuinka monta kehystä saat ja miten tasaisesti ne saapuvat, mikä resoluutio ja näkösuunta pelaat, mitä hiiri ja kuulokkeet tekevät ja mitä kokeilla, kun CS2 heittää virheen."
+  },
+  "/tools/pro-zone": {
+    "name": "Pro alue",
+    "tagline": "Patch-tunnukset, palvelimen tila, pelaajan lasku ja CS2:n pro-turnauksen kalenteri.",
+    "title": "CS2 Pro Zone: Patches, Server, Pelaajat & Turnaukset",
+    "description": "Ilmaiset CS2 työkalut pelin seuraamiseen: patch tracker, live server status, nykyinen pelaajan lasku, pro turnauksen kalenteri, plus pro asetukset.",
+    "h1": "Pro Zone: seuraa kilpailukykyisen CS2: n tilaa",
+    "intro": "Pro Zone kerää työkalut pysyä Counter-Strike 2 kilpailukykyisenä pelinä: mitä viimeisimmällä päivityksellä muuttui, onko Valven palvelimet terveitä juuri nyt ja kuinka monta ihmistä pelaa. Jokainen luku tulee virallisesta tai nimeltään lähteestä sen ajan myötä, ja kaikki, mitä emme voi lähteä oikein, on selvästi merkitty saatavilla."
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Miten raportoida petollinen CS2: Steam & In-Game raportointi",
+    "description": "CS2 petollinen raportointi opas: raportointi pyrkii hakkeroimaan, seinähakkeroimaan ja surulliseen läpi virallisen pelin pistepöytä tai Steam-profiili ja nähdä, mitä seuraavassa tapahtuu.",
+    "summary": "Hyödyllisin raportti on se, jonka talletat pelissä scoreboardista, kun peli on vielä käynnissä, koska se liittyy siihen otteluun. Voit lisätä kirjallisen raportin pelaajan Steam-profiilista myöhemmin. Valve ei kerro tulosta, ja Steam Support sanoo, että kukaan ei ole VAC kielletty raportointiin yksin.",
+    "sections": [
+      {
+        "heading": "CS2 -raportti: lyhyt versio",
+        "body": "1. Raportoi **pelissä, kerran**, pistepöydästä, jonka luokitus vastaa sitä, mitä näet.\n2. Jos sinulla on hyödyllisiä yksityiskohtia (kappale, päivämäärä, kierrokset), lisää **kirjallinen raportti pelaajan Steam-profiilista**.\nÄlä jätä ottelua, älä aloita äänestyssotaa ja älä syytä pelaajaa julkisesti.\n\nKaikki muu tässä sivussa selittää nämä kolme askelta ja on rehellinen siitä, mitä seuraavaksi tapahtuu."
+      },
+      {
+        "heading": "Menetelmä 1: Raportoi pelissä scoreboardista",
+        "body": "Tämä on raportti, joka on tärkeintä, koska se liittyy otteluun, jossa molemmat ovat.\n\n1. Pidä pistepöytä avain (**Tab** oletusarvoisesti).\n2. Paina toissijainen paloketju (** oikea hiiren painiketta** oletusarvoisesti) saadaksesi hiiren kurssin pistepöydälle.\n3. Klikkaa pelaajan nimi ja valitse **Raport**.\n4. Valitse kategoria, joka sopii ja esittää.\n\nSteam Support dokumentoi tämän virran ja nimittää petollisia luokkia, kuten seinähacking, kohdennetun hakkerointi ja muut hakkerointi. sen artikkeli on edelleen CS:GO-osoitteen, mutta pistepöytävirta on sama Counter-Strike 2. Dialogi tarjoaa myös epäpetollisia luokkia väärinkäytön viestinnän ja surun vuoksi; tarkka merkinnät voivat vaihdella päivitysten välillä, joten valitse lähimpänä vastaus kuin kaikki.\n\n## Valitse oikea luokka\n\nMitä näet, mitä näet, mitä näet, mitä näet, mitä näet\n| --- | --- |\nSeinäköpät pelaajat seinämien läpi, etukäteen näkymättömien paikkojen jäljittäminen joka kierros Seinäköpät hakkerointi Seinäköpät\nAikavaihe, mahdoton suihkun hallinta, hyökkäävät ampumiset katsellessaan kaukana Aim hakkeroida Aim\nKaikki muu, joka näyttää ohjelmiston apuvälineistä, muut hakkerit\nTiimin vahinko, estäminen, heittäminen kierroksia tarkoituksella\nSuhtautuminen, ahdistuminen, roskaposti äänessä tai tekstissä Suhtautuminen väärinkäytösten kanssa\n\nRaportti surullisesta vastaan joku uskot petosta (tai päinvastoin) auttaa ketään. Ole tarkka ja ole rehellinen itsesi kanssa: hyvät pelaajat ja onnekas kierrokset näyttävät epäilyttäviltä tällä hetkellä. Jos olet epävarma, katso demo ensin.(/guides/how-to-watch-and-download-cs2-demos) Näytä miten."
+      },
+      {
+        "heading": "2. menetelmä: raportti Steam-profiilista",
+        "body": "Profileja koskeva raportti antaa sinulle mahdollisuuden lisätä kirjallista kontekstia. Steam Support kuvailee seuraavia vaiheita:\n\n1. Avaa pelaajan Steam Community -profiili. ottelussa paina **Shift+Tab** Steam Overlayin, napsauta **View Players** ystävien paneelissa ja valitse pelaaja.\n2. Klikkaa **...** -painiketta profiilin yläpuolella oikealla puolella.\n3. Valitse **Raport Player**.\n4. Valitse **He pettivät pelin**, sitten **Kirjoita tämä tili tarkistukseen**.\n5. Nimeä peli, kuvaile mitä tapahtui ja lähetä.\n\nPidä kuvaus lyhyt ja tosiasiallinen: kartta, päivämäärä ja lähellä aikaa, ottelun tulos ja kierrokset kannattaa tarkistaa. ”Kierros 7, 11 ja 14, jäljellä tupakkaa B” on hyödyllistä. ”Avoin pettaja, kieltää hänet” ei ole.(/report-now) auttaa sinua tarkistamaan, että sinulla on oikea profiili ja pitää yksityinen huomautus näistä tiedoista, ja [demo-kirjainstrumentti](/cs2-demo-bookmarks) Pidä pyöreitä ja työtä viittauksia yhteen. Ei lähetä mitään sinulle. Lähetät raportin itse."
+      },
+      {
+        "heading": "Mitä tapahtuu, kun ilmoitat",
+        "body": "Tässä on se, mitä Valve on julkisesti sanonut, eikä mitään muuta:\n\n- **Raportit yksin eivät kieltäneet VAC:ää kenenkään.** Steam Support ilmoittaa tästä suoraan ja lisää, että muut tekijät otetaan huomioon.\n**VAC on automaattinen havaitseminen.** Se etsii VAC-varmistettuun palvelimeen kytkettyä laitteistoa.\n- **Demo-arvostelu on olemassa.** Valven julkaisemisviittaukset lisättiin huhtikuussa 2024 Overwatch-järjestelmään \"tunnustuksen demo-arvostelun mahdollistamiseksi luotettavien kumppaneiden kautta\". Valve ei ole julkaissut, kuka tarkastajat ovat tai miten tapauksia valitaan.\n- **Live-ottelut voidaan peruuttaa.** Steam Supportin kylmäpeliartikkelissa sanotaan, että pelaajat, joiden pelit VAC päättää olevan epäsäännöllisiä, ovat kytketty pois ja saavat kylmäpeliartikkelin, ja niin pelaajat osallistuvat heidän puolueensa.\n- **Puolella petollisten kanssa on kustannuksia.** CS2: n käynnistämiskirjeen mukaan kun puolueen jäseniä syytetään petoksesta ja pysyvästi kielletään, heidän kumppaninsa menettävät Profile Rankin ja CS Ratingin.\n- **Snapportti-ilmoitukset voivat johtaa kylmävuotoon.** Steam Support sanoo, että pelaajat, jotka saavat liiallisen määrän pelissä tapahtuvia häiriöilmoituksia, saattavat saada kilpailukykyisen kylmävuotoa, ja turvautuminen väärinkäytösten torjumiseksi."
+      },
+      {
+        "heading": "Asiat, joita ei tehdä",
+        "body": "* Älä lähetä SteamID:itä tai syytöksiä Steamissa.** Steam Support pyytää käyttäjiä, jotka eivät lähetä SteamID:itä, petoksia tai linkkejä Steam-keskustelujen petoksiin.\n* Älä luovuta ottelua. * Jätä antaa sinulle kylmäpohjan; se ei tee mitään toiselle pelaajalle.\n- **Älä koordinoi tai toista raportointia estääkseen kiellon.** Katso [CS2 raportointivoitteet ja massan raportointi selitetään](/cs2-report-bot) miksi raportin määrä ei ole todiste petoksesta tai taattu kielto.\n* Älä raportoi turhautumista. * Raportointi oikeutettuun pelaajalle on melu järjestelmässä, jonka haluat työskennellä."
+      },
+      {
+        "heading": "Yhteisö ja kolmannen osapuolen palvelimet",
+        "body": "Edellä mainitut vaiheet koskevat Valven virallisia palvelimia. yhteisön palvelimella tai kolmannen osapuolen vastaavuusalustalla raportoi kyseisen palvelimen hallinnoijille tai käytä kyseisen alustan omia työkaluja. Steam-tuki ei voi toimia siinä tapahtumassa."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Onko CS2:ssä pelaajan raportointi todella jotain?",
+        "a": "Raportti on signaali, että Valven järjestelmät voivat käyttää, ei tuomio. Steam Support sanoo, että käyttäjät eivät ole VAC kiellettyjen perusteella yksin raportointi ja että muut tekijät otetaan huomioon. Valve ei julkaise, miten raportointi painotetaan."
+      },
+      {
+        "q": "Tulenko kerrottavaksi, jos pelaaja, jonka olen varmasti kielletty?",
+        "a": "Valve ei tallenna mitään taattuja ilmoituksia, eikä kolmas osapuoli voi nähdä, mitä raporttisi tapahtui. Voit tarkistaa julkisen kiellon rekisterin pelaajan Steam-profiilissa myöhemmin, mutta myöhempi kielto ei osoita raporttasi aiheuttanut sitä."
+      },
+      {
+        "q": "Pitäisikö minun raportoida enemmän kuin kerran tai pyytää ystäviä raportoimaan myös?",
+        "a": "Valve ei ole koskaan sanonut, että raportti-tilan ongelmat kielletään, ja koordinoitu tai automaattinen raportointi on järjestelmän väärinkäyttö."
+      },
+      {
+        "q": "Miten raportoin petokseen yhteisön palvelimella?",
+        "a": "Steam Support sanoo, että petokset epävarmuilla tai yhteisön palvelimilla on ilmoitettava kyseisen palvelimen hallinnoijalle."
+      }
+    ]
+  },
+  "/guides/vac-ban-vs-game-ban": {
+    "title": "VAC Pelin kieltäminen vs. peli kieltäminen Steam Voitteko valittaa?",
+    "description": "Vertaa, kuka aiheuttaa VAC kiellot ja pelit kiellot, kuinka kauan ne kestävät CS2, ja mitä yksityiskohtia voit todella tarkistaa yleisölle Steam ja profiili.",
+    "summary": "A VAC Kielto on automaattisesti myönnetty Valve Anti-Cheat, kun se havaitsee huijauksen ohjelmisto koneessa, joka on kytketty VACpelin kiellon antaminen on pelin kehittäjän ohjeiden mukaan; CS2 Tämä kehittäjä on ValveMolemmat ovat pysyviä Counter-Strike 2Ei myöskään poisteta Steam SupportJa julkinen profiili osoittaa, että kiellon on olemassa, mutta ei miksi.",
+    "sections": [
+      {
+        "heading": "Sivun vertailua",
+        "body": "| | VAC kielletty | Pelin käyttö (CS2) |\n| --- | --- | --- |\n| Kuka päättää | ValveAutomaattinen anti-cheat järjestelmä | pelin kehittäjä; ja CS2 Tämä on Valve |\n| Tyypillinen trigger | Pettämätön ohjelmisto havaittu koneeseen, joka on kytketty VACTurvallinen palvelin | petokset, rank manipulointi, pudotus tai automaatio, häiritsee palvelimia tai muita pelaajia |\n| Kesto | pysyvä | pysyvässä CS2 (Muita kehittäjiä voi valita väliaikaiset kiellot) |\n| Valitus | Ei; virheelliset kiellot poistetaan automaattisesti tutkinnan jälkeen | Ei mitään CS2 |\n| poistettu Steam Support | Ei | Ei |\n| Näytetään Steam Profileja | Kyllä | Kyllä, kun pysyvä |\n| Syyt paljastettu | Ei | Ei |\n\nKaikki tässä pöydässä on peräisin Steam Supportomat artikkelit, jotka on lueteltu lopussa."
+      },
+      {
+        "heading": "Mikä a VAC Kielto on",
+        "body": "VAC Vastataan Valve ja anti-cheat Steam Support kuvailee sitä automaattisena järjestelmänä, joka havaitsee käyttäjän tietokoneeseen asennetut petokset. VAC-varmuuden varmistettu palvelin koneesta, jossa on tunnistettavissa oleva petos, järjestelmä kieltää tilin VAC- Turvalliset palvelimet kyseiselle pelille.\n\nTätä pisteitä Steam Support Hän sanoo selkeästi:\n\n- **pysyvä ja neuvottelemattomat.** Steam Support ei voi poistaa a VAC Ja kielletty.\n- **Ei mitään apua.** Jos kiellon havaitaan olevan virheellisesti, se poistetaan automaattisesti.\n- **Ei mitään syytä annettua.** Valve ei kerro, mikä ohjelmisto havaittiin, koska nämä tiedot auttavat petämään kehittäjiä.\n- **Tilin on vastuussa.** Kielto pysyy, vaikka joku muu käytti tiliä tuolloin.\n- **Palvelin admin ei voi VAC Ja kielletty.** Yhteisön palvelimen kiellon on palvelimen kiellon, joka on erillinen ja paljon vähemmän vakava.\n- **Ohjelmisto ja kuljettajat eivät käynnistä VAC.** Järjestelmän laitteiston konfiguraatiot ja päivitetyt ohjaimet luetellaan asioiksi, jotka eivät aiheuta kiellon.\n- **Puhelinnumerot voivat linkittää tilit.** Pelit, jotka käyttävät ominaisuutta, a VAC kiellon sovelletaan kaikkiin tiliin, jotka jakavat puhelinnumeron rikkomisen hetkellä.\n\nA VAC-kielletty tili pitää pelinsä ja voi edelleen pelata yksittäisiä pelaajia, LAN- ja turvattomia palvelimia, joissa peli tarjoaa niitä. kiellettyyn pelin, tili ei voi kauppaa tai siirtää esineitä toiseen tiliin, ei voi lahjoittaa tätä peliä, ja menettää joitakin yhteisön ominaisuuksia, kuten ladata sisältöä pelin keskustalle."
+      },
+      {
+        "heading": "Mikä on pelin kiellon",
+        "body": "Pelit kiellettiin, jotta kehittäjät voivat käyttää Valvekielletty infrastruktuuri omalla havainnollisuudellaan. kehittäjä kertoo Valve että tili on kielletty, ja Valve 3. kolmannen osapuolen pelien osalta, Steam Support kehittäjä on vastuussa päätöksestä ja tämä valitus menee kehittäjälle.\n\nCounter-Strike 2 on Valveomasta pelistä, niin että CS2 Säännöt ovat tiukempia ja selkeämpiä. Steam Support's CS2 Artikkeli sanoo, että pelisäädökset myönnetään, kun pelaaja yrittää ympäröidä tai häiritä pelisysteemejä muiden vahingoittamiseksi, ja antaa nämä esimerkit:\n\nJa petos on.\n- manipuloida matkapuhelinten luokkaa häiritsemällä tai väärin nostamalla taito-ryhmän tai CS Rating.\n- Pysähdys tai automaatio\n- tarkoituksellisesti häiritsee peliservereiden tai muiden pelaajien normaalia toimintaa.\n\nSama artikkeli sanoo CS2 Pelisäädökset ovat pysyviä, niitä ei voida valittaa, ne eivät poisteta riippumatta siitä, kuka käyttää tiliä, ja että syy ei ole paljastettu.\n\nKäytännössä pelin kiellon on, miten kiellon voi johtua jotain muuta kuin ohjelmistojen havaitseminen tietokoneella, esimerkiksi tarkastelu match demo. Valve Hän ei ole julkaissut yksityiskohtia siitä, miten nämä päätökset tehdään."
+      },
+      {
+        "heading": "Mitä julkinen rekisteri näyttää",
+        "body": "Jokainen voi nähdä kiellon tilan a Steam Yhteisön profiili ja työkalut, kuten meidän [VAC Kiellettyä tarkastus)(/vac-ban-checker) ja [Game Ban Checker](/steam-game-ban-checker) Lue samat julkiset tiedot SteamWeb API. Tämä tieto sisältää:\n\nJos tili on VAC kielletty ja **Numero on VAC kielletty**;\n- ja **Pelien määrä kielletty**;\n- ja **Viimeisen kiellon jälkeen**;\n- onko tilillä yhteisön kiellon tai talouden (kaupankäynti) kiellon.\n\nSteam Support kiellettyjä tietoja lisättiin profiileihin kahdesta syystä: niin kiellettyjä käyttäjiä ymmärtää, miksi he eivät voi liittyä suojattujen palvelinten, ja niin muut pelaajat voivat nähdä, onko heidän epäilty tili oli tosiasiallisesti poistettu matchmaking."
+      },
+      {
+        "heading": "Mitä julkinen rekisteri ei näytä",
+        "body": "Tämä on tärkeää, koska ihmiset liiallinen lukeminen kielletään rekisteröityjä jatkuvasti.\n\n- **Ei syytä ole.** Kukaan ulkopuolella Valve Tiedät miksi tietyn tilin kielletty.\n- **Ei aina peliä.** Julkiset tiedot ovat lasku ja päivämäärä. a VAC Kielto rekisteriin voi olla täysin erilainen peli, joka on ollut monta vuotta sitten.\n- **Ei väliaikaisia rangaistuksia.** Steam Support Pysyvät vain pysyviä pelisääntöjä. kilpailevat jäähdytykset ja väliaikaiset keskeytykset ovat näkymättömiä.\n- **Ei yhtään päivämäärää kiellosta.** \"Tämä päivä on viimeisen kiellon jälkeen\" viittaa vain viimeiseen.\n- **Ei syyllisyyttä** Kielto voi tulla pitkään tapahtuman jälkeen, joten puhdas ennätys tänään kertoo vähän eilen illan ottelusta.\n\nJoten kiellon rekisteri kertoo sinulle yhden tosiasian: tämä tili on saanut pysyvän kiellon tämän tyyppistä jossain vaiheessa. se ei ole todiste siitä, mitä tapahtui ottelussa, ja puhdas rekisteri ei ole todiste missään tapauksessa.(/steam-profile-checker) Tämä epävarmuus on merkitty samasta syystä."
+      },
+      {
+        "heading": "Voiko kiellot olla väärin?",
+        "body": "Harvoin, mutta kyllä ja Valve Hän on sanonut niin. CS2 julkaisu-ilmoitukset sisältävät useita tapauksia, joissa virhe aiheutti pienen määrän käyttäjiä saamaan virheitä VAC kiellot ja missä kiellot käännettiin sitten, mukaan lukien lokakuussa 2023 (tämä koskee epäyhteensopivia AMD-graafisia ajoneuvoja), joulukuussa 2025 ja tammikuussa 2026. Steam Supportpolitiikka: ei ole valituslomaketta, mutta virheellisesti antamat kiellot kierretään takaisin Valve.\n\nJos uskot, että se on tapahtunut sinulle, lue [mitä tehdä, jos olet väärin kielletty tai ilmoitettu](/guides/what-to-do-if-you-are-falsely-banned-or-reported) Ennen kuin teet mitään muuta."
+      },
+      {
+        "heading": "Muut rajoitukset, jotka eivät ole kiellettyjä",
+        "body": "- **Kilpailukykyiset kylmäaineet** Säädös on kiinteän tason väliaikainen.Vieraile [CS2 Kilpailun ja kilpailun kiellon lisääminen)(/guides/cs2-cooldowns-and-competitive-bans).\n- **Yhteisön kiellot ja kaupan kiellot** ovat Steam Tilin rajoitus käyttäytymiseen Steam itse, ei petoksesta pelissä.\n- **Palvelin kielletty** Se tulee yhteisön palvelimen toiminnanharjoittajalta ja soveltuu vain siellä.\n\nJos haluat tietää, kun julkinen kiellon rekisteri muuttuu, [kiellon muutos jäljennös](/cs2-ban-tracker) Voit tarkastella profiilia yksityisesti. muutos ei vielä kerro syytä."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Onko pelin kiellon vähemmän vakava kuin VAC Kiellettyä CS2?",
+        "a": "Ei käytännössä ole. Steam Support kuvaavat CS2 pelin kielletään pysyvä, neuvottelemattoman ja poistamattomana Steam SupportSe on sama sanasto, jota se käyttää VAC Molemmat lopettavat pelaamisen virallisilla turvatuilla palvelimilla."
+      },
+      {
+        "q": "Voiko a VAC kielletty tai CS2 Pelitilanteessa kielletään?",
+        "a": "Steam Support ei voi olla valituksi, hän sanoo myös VAC kiellon, joka on havaittu virheellisesti, poistetaan automaattisesti tutkinnan jälkeen ja Valve Hän on kääntänyt väärän kiellon taistelut menneisyydessä."
+      },
+      {
+        "q": "tekee a Steam Profileja, joiden pelin kiellon on?",
+        "a": "Ei ole luotettavaa. julkinen rekisteri osoittaa, kuinka monta VAC kiellot, pelisäätöjen määrä ja viimeisen kiellon jälkeen päivät. se ei ilmoita syytä, eikä peli aina tunnisteta."
+      },
+      {
+        "q": "Näytyvätkö tilapäiset kiellot tai jäähdytykset profiilissa?",
+        "a": "Ei ei Steam Support vain pysyviä pelisäädöksiä on näytetty profiilissa. tilapäiset pelisäädöksiä ja kilpailevia kooldowns ei ole julkisesti näytetty."
+      }
+    ]
+  },
+  "/guides/cs2-ranks-explained": {
+    "title": "CS2 Rangaus järjestyksessä – hopean Global Elite & Premier",
+    "description": "Katso kaikki 18 Kilpailukykyistä luokkaa järjestyksessä. selvitä, miksi merkki voi vaihdella kartalla, missä Wingman Tätä sopii ja miten Premier CS Rating Erilainen profiilin taso.",
+    "summary": "CS2 on kolme erillistä asiaa, jotka pelaajat kutsuvat luokkaan. kilpailu ja Wingman Käytä 18 klassista taitoryhmää, Silver I:sta The Global Elite, ja kilpailussa pidät erillisen yhden jokaiselle kartalle. Premier Käytä numerot CS Rating Profile Rank, numero 1 - 40, vain mittaa kokemuksen pisteitä ja ei kerro mitään taitoja.",
+    "sections": [
+      {
+        "heading": "Kolme järjestelmää, kolme merkitystä",
+        "body": "Kun joku kysyy \"mikä asema olet?\" CS2”Oikein vastaus on ”millä tavalla?”\n\n| Järjestelmä | Missä se sovelletaan | Mitä se näyttää | Mitä se mittaa |\n|---|---|---|---|\n| Taitojen ryhmä | Kilpailukyky (kappaleiden mukaan) ja Wingman | Tähti, hopean minä Global Elite | Tällainen peli on tuolla tavalla |\n| CS Rating | Premier | Numero, jossa on väri | Ottelun tulokset Premier |\n| Profileja Rank | Koko tilisi | Luku 1 - 40 | Kokemus pisteistä pelaamisesta |\n\nSteam Support on selkeä, että nämä kalibroidaan erikseen: taitoryhmä kilpailukykyisen vastaamisen kautta vain, CS Rating kautta Premier Vain vain."
+      },
+      {
+        "heading": "18 osaamisryhmät",
+        "body": "Nimet, järjestyksessä alhaisimmasta korkeimpaan, kuten ne näkyvät pelitiedostoissa:\n\n| Tyyli | Taitoja ryhmät |\n|---|---|\n| hopeaa | Silver I, Silver II, Silver III, Silver IV, Silver Elite, Silver Elite Master |\n| Uusi kulta | Gold Nova I, Gold Nova II, Gold Nova III ja Gold Nova Master |\n| Päällikkö Guardian | Master Guardian I, Master Guardian II, Master Guardian Elite, erotettu Master Guardian |\n| Elegantti ja ylös | Legendary Eagle, Legendary Eagle Master, Supreme Master First Class, The Global Elite |\n\nSteam Support vertaa taitoja ryhmille Elo-laskelman shessissa: he ennustavat, kuinka hyvin pelaajat suorittavat toisiaan vastaan, joten kaksi tasaisesti vastaavaa joukkuetta voittaa noin puolet pelistä kunkin. Valve ei julkaise laskelmaa tai miten pelaajat jakautuvat ryhmien välillä. kaavioita, jotka osoittavat prosenttiosuuden pelaajista per luokitus tulevat kolmannen osapuolen sivustoilta, jotka näyttivät omia käyttäjiään, joten lue ne jäyksi indikaatioksi."
+      },
+      {
+        "heading": "Kilpailukyky: yksi taito ryhmä kartalla",
+        "body": "Kilpailussa valitset, mitä karttoja etsitään, ja taitojasi seurataan erikseen kussakin. Pelaaja voi olla Master Guardian joka päivä pelaavansa kartalla ja ei ole sijoitettu johon he eivät koskaan kosketa.\n\nMiten se toimii, mukaan Steam Support Ja vapautusviittaukset:\n\n1. **Hanki osaamisryhmä.** Sinun täytyy voittaa kartalla näkyvien otteluiden määrä. 25. kesäkuuta 2024 alkaen per-map taitoja ryhmät paljastuvat kahden voiton jälkeen kyseisessä kartassa.\n2. **missä se on osoitettu.** Päävalikossa, puolueellisissa loobiissa ja pistepöydässä nimesi vieressä.\n3. **ja inaktiivisuus .** Pitkän romahduksen jälkeen taitoryhmä piilotetaan, koska järjestelmä on vähemmän luottavainen siitä, missä sopii.\n4. **ja uudelleen.** 21 päivänä tammikuuta 2026 Valve mukautettuja alakohtaisia luokitusarvoja ja päättyneet kaikki olemassa olevat per-map taito ryhmät, näytetään uudelleen, kun vaaditut voitot saatiin.\n\nPer-map -järjestelmän etuna on, että voit oppia uuden kartan ilman, että se vetää alas sijaa, jonka olet saanut muualla, ja ilman, että sitä vastaa kuin olisit jo tiennyt sen.\n\n## Pelaa alempien ystävien kanssa\n\nSteam Support Vastaus suoraan: sinun ei tarvitse välttää sitä. Matchmaking ottaa alempana taitava ystävä huomioon, kun löytää ottelun, ja järjestelmä ennustaa, miten jokainen joukkueen jäsen suorittaa, joten menetykset alempana taitavan joukkueyhteistyöntekijän kanssa on epätodennäköistä vaikuttaa taitojasi merkittävästi."
+      },
+      {
+        "heading": "Wingman",
+        "body": "Wingman on kaksi-lähellä-kaksi tilaa pienemmillä kartan asetuksilla. se käyttää samaa 18 nimeä, mutta se on erillinen taitoryhmä: peli merkkii sen Wingman Taito ryhmä ja seurata sitä itsenäisesti kilpailukyky. Kuten kilpailukyky, peli kertoo, kuinka monta voittoa sinun on vielä perustettava se."
+      },
+      {
+        "heading": "Premier: CS Rating",
+        "body": "Premier korvaa merkkejä numeroon. voit määrittää sen voittamalla kymmenen Premier Se liikkuu ylös ja alas jokaisen tuloksen kanssa, ja sen väri muuttuu joka 5000 pistettä. Premier Käytä myös Active Duty -kartta-pussia ja kartan valintavaihetta sen sijaan, että voit valita karttoja.\n\nVirallista kääntämistä ei ole CS Rating ja taitoja ryhmät. Tabelit, jotka vastaavat, sanokaa, tietty arvio Gold Nova ovat arvioita pelaajien tekemässä.Premier Muoti ja CS Rating selitetään )(/guides/cs2-premier-mode-and-cs-rating-explained)."
+      },
+      {
+        "heading": "Profileja Rank",
+        "body": "Profile Rank on profiilisi numero, joka näkyy profiilisi yläpuolella taitoryhmän yläpuolella. Steam Support Kuvaile sitä seuraavasti:\n\n- Se kasvaa ottelun XP: n kautta, joka on ansaittu sekä satunnaisessa että kilpailussa ja palkittu ottelun päättyessä.\nMaksimi on 40\n- Maksimummin voit valita palvelumedaalin saamiseksi, joka uudistaa profiilijärjestelmän 1. Tämä ei vaikuta taitojakoon tai Prime-vaatimusten saavuttamiseen.\n\nSiinä on mitta pelataikaa. 40 pelaajan ja 5 pelaajan luokitus voi olla samanlainen taito."
+      },
+      {
+        "heading": "Miksi taso voi pudota tai katoaa",
+        "body": "| Mitä näet | Ehkä syy |\n|---|---|\n| Ei taitoja kartalla | Et ole vielä voittanut tarvittavaa otteluita. |\n| ”Käytetty” tai piilotettu merkki | Vapaa-arvo: voittaa yksi ottelu |\n| Taitojen ryhmä pienenee taukojen jälkeen | Järjestelmä arvioi sinut uudelleen, kun palaat |\n| Yhtäkkiä menettää voittoja tai rankit | Steam SupportJos jäsentä viimeisimmistä puolueistasi on pysyvästi kielletty petoksesta, voitot ja taitojen ryhmä voidaan mukauttaa |\n| CS Rating Piilotettu | Kävitty inaktiivisuuden kautta; voittaa yksi Premier Ottelu |\n\nPettämiseen liittyvä sopeutuminen kannattaa ottaa vakavasti. käynnistyksen merkinnät CS2 ilmoittaa, että kun osapuolen jäsenen tuomitaan petoksesta ja pysyvästi kielletään, heidän kumppaninsa rangaistaan menetyksellä Profile Rank -järjestelmään ja CS RatingPelaa ihmisten kanssa, joihin luotat."
+      },
+      {
+        "heading": "Mikä todella nostaa rankin",
+        "body": "Steam Supportneuvoja on lyhyt: taitoja ryhmät lasketaan automaattisesti ja niitä ei voi muuttaa, ja jos pelaat aina parhaiten taitoja ryhmä antaa sinulle hyvin vastaavia joukkueita ja vastustajia. Toisin sanoen, luokitus seuraa tuloksia; se ei voi painaa suoraan. Emme kattaa lisätä, smurfing tai muita tapoja ympäri järjestelmää, mikä tekee otteluja pahempi kaikille ja voi maksaa sinulle tilin pysyvyys.\n\nAsiat, jotka auttavat luotettavasti:\n\n1. **Pelaa vähemmän karttoja paremmin.** Kilpailukykyisessä valitse kaksi tai kolme karttaa ja opi niiden [kallot](/guides/cs2-map-callouts-how-to-learn-them) ja yhteisiä grenateja.\n2. **Käytetään tarkoituksella.** Viisi minuuttia ennen kuohua, joka lyö tunti kohtuuttoman kuolemanpeliä. CS2](/guides/how-to-practice-in-cs2).\n3. **Tarkastellaan tappioita** Yksi tarkistettu demo opettaa enemmän kuin viisi muuta ottelua pelattiin samalla tavalla.(/guides/how-to-review-your-own-cs2-demos)."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kuinka monta sarjaa on siellä CS2?",
+        "a": "Kilpailukykyinen ja Wingman 18 osaamisryhmää, Silver I:sta Global Elite. Premier ei käytä niitä; se osoittaa numeron CS Rating Värin väri muuttuu joka 5000 pisteen välein."
+      },
+      {
+        "q": "Miksi minulla on eri taso jokaisessa kartassa?",
+        "a": "Koska CS2 Kilpailukykyiset taidot jaetaan kartalla. Steam Support sanovat, että sinun täytyy voittaa kartalla näytettyjen otteluiden määrä taitojen ryhmän saamiseksi; kesäkuusta 2024 lähtien tämä luku on kaksi."
+      },
+      {
+        "q": "Miksi minun CS2 Onko Ranga kadonnut?",
+        "a": "Steam Support antaa kaksi syytä: inaktiivisuus, jossa tapauksessa voittaa yksi ottelu näyttää sen uudelleen, tai sopeutuminen, koska joku olet kiusannut oli pysyvästi kielletty petoksesta. Valve myös päättyi kaikki per-map taito ryhmät tammikuussa 2026, kun se mukautti alakohtaiset arvot."
+      },
+      {
+        "q": "Vaikuttaako profiilien ranking matkapuhelin?",
+        "a": "Profile Rank on saatu ottelun XP: n kautta ja heijastaa leikkiaikaa, ei taitoa. Steam Support Se on erillinen taitojen ryhmistä ja CS RatingMaksimi on 40, jonka jälkeen voit hakea palvelumedaalia ja aloittaa uudelleen sijoituksesta 1."
+      }
+    ]
+  },
+  "/guides/cs2-sub-tick-explained": {
+    "title": "Miten CS2 Sub-Tick toimii 64-Tick palvelimilla",
+    "description": "Mitä tapahtuu palvelin ticks, kun siirryt, palat tai heitetään grenade? CS2 aikakauslevyjä ja mitkä asetukset vaikuttavat siihen, mitä tunnet ottelussa.",
+    "summary": "CS2 palvelimet silti simuloida peli 64 kertaa sekunnissa, mutta jokainen tulos lähetetään tarkan ajanlaskun kanssa, joten palvelin tietää tarkka hetki tick, että siirret, amput tai heittää grenadin. Valve's mainittu tavoite on, että tick-taso ei ole enää tärkeää liikkua, ampua tai heittää. ei ole sub-tick asetuksia sallia ja ei 128-tick vaihtoehtoja virallisilla palvelimilla; mitä voit hallita on kerman taso ja yhteyden laatu.",
+    "sections": [
+      {
+        "heading": "Tick, lyhyesti",
+        "body": "Online-peli ei voi simuloida maailmaa jatkuvasti. palvelin edistää peliä kiinteissä vaiheissa nimeltään ticks: lue kaikkien sisäänpääsy, liikuttaa pelaajia, ratkaista tuloksia, lähettää tuloksen. Steam Support Sanotaan, että Counter-Strike 2 Käytetään 64 tiksia sekunnissa, joten yksi askel on noin 15,6 millisekuntia.\n\nPelissä, joka perustuu puhtaasti tick-pohjaiseen peliin, mitä tahansa teet kahden tickin välillä, käsitellään niin kuin se tapahtuisi seuraavalla tickilla.Kaksi pelaajaa, jotka painavat tulen 10 millisekuntia erikseen, voivat laskea samassa tickissa ja hyppää \"pohjan\" hetken sisällä tick voisi tuottaa hieman erilaisen ampumisen. CS:GOLyhyemmät vaiheet tarkoittavat pienempiä pyöreitä virheitä."
+      },
+      {
+        "heading": "Mitä sub-tick lisää",
+        "body": "Valvekuvaus siitä, että CS2 sivun lyhyt: aiemmin palvelin arvioi maailman vain syrjään ajassa, ja sub-tick arkkitehtuurin kanssa palvelimet tietävät tarkan hetken, jolloin liikettä alkaa, ampuma amputaan tai grenada amputaan.\n\nSelkeissä sanoissa:\n\n1. Asiakas tallentaa kunkin sisäänpääsyn tarkkan ajan, tikkien välillä.\n2. Tämä aikavyöhyke kulkee palvelimeen sisäänkäynnin kanssa.\n3. Kun palvelin käsittelee tick, se käyttää aikavyötä työskennellä mitä maailma näytti juuri tuolloin ja ratkaisee toiminnan siellä.\n\nJoten palvelin on edelleen vaiheet 64 kertaa sekunnissa, mutta tulos lasketaan hetken klikkaamalla, ei sen jälkeen piirtämisen raja."
+      },
+      {
+        "heading": "Mitä se ei tee",
+        "body": "Sub-tick on tarkasti tulosten. Useat yleiset valitukset ovat jotain muuta.\n\n| Kokemusta | Nykyinen syy |\n|---|---|\n| Kuolema vasta kun pääsee kattoon | Verkko viivästyminen. ampujat näkivät sinut hieman menneisyydessä, ja palvelin hyväksyy hyppyjä, jotka olivat voimassa heidän näytönsä |\n| Vastustaja ilmestyy ja tappaa sinut \"silloin\" | Sama viivästyminen, yhdistettynä etuun liikkuvan pelaajan on yli staattinen yksi verkossa |\n| Tavoitteen katsominen puuttuva | Usein aseiden epätarkkuus liikkuessaan tai takaisin; joskus paketin menetys |\n| Ruuan tai reppujen liimaaminen | Kadonnut tikkit kadonneesta tai jitterista, näkyvät telemetrian näytössä |\n\nMikään näistä ei ole kiinnitetty asetuksella merkittyjen alatyökalujen avulla, koska tällaista asetusta ei ole. Ne vähenevät vakaalla yhteydellä ja vakaalla kehyksellä."
+      },
+      {
+        "heading": "Miten Valve Sitä on ajanut käynnistyksen jälkeen.",
+        "body": "Sub-tick on puhdistettu toistuvasti. julkaisu muistiinpanoja, muun muassa:\n\n| Päivämäärä | muutos |\n|---|---|\n| 17 lokakuuta 2023 | Aliaasit saivat sub-tick tarkkuuden |\n| 8. marraskuuta 2023 | Visuaalinen ja äänen palaute sub-tick-tulosta, kuten liikkeen nopeuttaminen ja muzzle-paloja, nyt aina kääntyy seuraavassa kehässä |\n| 6. helmikuuta 2024 | Muita muutoksia sub-tick ampumiseen, ja `cl_ticktiming` Tilastojen kirjoittaminen painettujen tilastojen ajankohdan |\n| 7. helmikuuta 2024 | `cl_interp` Pelaajia ei voi enää muuttaa |\n| 19 elokuuta 2024 | Jump heitetään luotettavaksi ilman sidettä; sidokset yhdistää useita liikkeitä tai hyökkäys tuloksia, jotka on varalta sivuutettu |\n| 10. syyskuuta 2024 | Käytännön ottelut suoritetaan moottorin kierroksen taka-tilassa, poistamalla viivästyksen tyyli hostelle |\n| 16 syyskuuta 2025 | Sub-tick ampumisen johdonmukaisuuden parantaminen |\n| 21 tammikuuta 2026 | Jump-lento käsitellään sub-tick tarkkuudella |\n| 18 toukokuuta 2026 | Jatkaminen ja hyppy-hävittäminen johdonmukaisuuden parantamiseksi |\n\nLuettelemme nämä osoittaaksemme suuntaan, emmekä selittämään sisäisiä. ValveHuomautukset ovat lyhyitä, ja mitä tahansa yksityiskohtaisempaa kuin mitä he sanovat olisi arvaus meidän puolestamme."
+      },
+      {
+        "heading": "Miksi kehysaste on tärkeämpää kuin ennen",
+        "body": "Koska sisäänkirjaukset ovat ajallisesti luetellut asiakkaan, asiakkaan omat aikarajan. sisäänkirjaus lukee, kun kerma on käsitelty, joten tasaisempi, korkeampi kermanopeus antaa pelille useammin mahdollisuuksia rekisteröidä juuri klikkaamalla.\n\nValve ei ole julkaissut yksityiskohtia, joten pidä sitä yleisenä periaatteena eikä eritelmänä.\n\n1. Valitse kehyksen kaappi, jonka PC voi pitää johdonmukaisesti. CS2 FPS:n asetus(/guides/best-cs2-settings-for-fps).\n2. Aktivoi graafisen kortin latenssitila, kuten [Reflex ja Anti-Lag opas](/guides/nvidia-reflex-and-amd-anti-lag-in-cs2).\n3. Katso hitain kerman aika telemetria-näytössä, ei vain keskimääräinen."
+      },
+      {
+        "heading": "Mitä voit hallita verkoston sivulla",
+        "body": "- **Tick Miss -koko on** Käännä verkko uudelleenkäynnistä kuvailtu [kuinka näyttää FPS ja verkko tilastoja](/guides/how-to-show-fps-and-network-stats-in-cs2)Se osoittaa, kuinka monta tikkia on kadonnut tai myöhässä kussakin suuntaan.\n- **ja Buffers.** Asennuksen **Sekoitus sujuvasti paketin menetys / jitter** (Ei, 1 tick, 2 ticks) kauppaa hieman ylimääräistä viivästystä vähemmän kadonneita tick. Jätä se None puhtaalla yhteydellä.\n- **Yhteyden kanssa .** Wired-yhteys poistaa useimmat jitterit. Ei pelin asetuksia voi korvata epävakaa Wi-Fi.\n\nVanhat interpolat ja nopeuskommentit ovat kadonneet. `cl_updaterate` ja `cl_cmdrate` ei ole nykyisessä rakennuksessa, ja `cl_interp` vain raportoi arvoa. vahvistukset, jotka asettaa ne eivät tee mitään."
+      },
+      {
+        "heading": "Grenadit ja liikunta",
+        "body": "Valve's väite sub-tick sisältää, että grenade \"jokainen on aina laskeutunut samalla tavalla\" riippumatta tick-taso. Käytännössä se otti jonkin verran iteraatio. Koska elokuussa 2024 päivitys hyppy ampuma on johdonmukaista, kun vain hypätä ja vapauttaa, ilman liima vaaditaan, ja grenade ennakko kamera voi näyttää tuloksen hyppy ampuma kun hyppy avain pidetään. [käyttöön perustuva opas](/guides/cs2-utility-basics) Katto heittää yksityiskohtaisemmin.\n\nPäivitykset ovat siinä missä Valve Liitot, jotka sisältävät enemmän kuin yhden liikkeen tai hyökkäyskommentin, sivuutetaan oletusarvoisesti ja laitteistoominaisuudet, jotka automaattinen vastarintamääräys voi johtaa hyppyyn ottelun Valve- Säätiö: Syytteen mukaan annettu ValveSanan mukaan nämä toimet on tarkoitettu pelaajan suorittamaan taitoon."
+      },
+      {
+        "heading": "Yhteisön palvelimet ja 128 tick",
+        "body": "Kolmannen osapuolen alustoja ja yhteisön palvelimia käyttävät omia palvelimia omilla konfiguraatioillaan. Emme ole tarkistanut ensisijaisesta lähteestä, mitä tick-tasoilla jokin tietyn alustan tällä hetkellä toimii tai miten sub-tick vuorovaikutuksessa sen kanssa, joten emme tee mitään vaatimuksia. ValveVirallinen matchmaking, dokumentoitu luku on 64 ticks sekunnissa sub-tick sisäänpääsy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "on CS2 64 tai 128 pistettä?",
+        "a": "Steam Support Sanotaan, että Counter-Strike 2 Sub-tick-tunnisteita lisätään sen yläpuolelle, joten palvelin voi sijoittaa sisäänkäynnin tarkkaan hetken aikana, kun se tapahtui kahden tikkin välillä."
+      },
+      {
+        "q": "Voinko vaihtaa sub-tick tai siirtää 128 tick?",
+        "a": "No. Sub-tick on osa sitä, miten peli lähettää sisäänkäyntiä ja ei ole asetusta. vanha -tickrate käynnistämismahdollisuus ja cl_updaterate ja cl_cmdrate Muuttujia ei ole olemassa nykyisessä rakenteessa."
+      },
+      {
+        "q": "Miksi kuolen katon takana, jos sub-tick on tarkka?",
+        "a": "Sub-tick tekee sisäänpäätösten ajanjakson tarkka; se ei poista verkko viivästys. vastustaja näki sinut hieman menneisyydessä, ja palvelin kunnioittaa mitä he näkivät. Korkeampi ping kummassakin puolella tekee tästä näkyvämmän missä tahansa online-soteri."
+      },
+      {
+        "q": "Onko Jump-Drow -liitäntä vielä tärkeää?",
+        "a": "Ei ei Valve tehty hyppy heittää johdonmukaisesti ilman sidettä elokuussa 2024 ja parannettu johdonmukaisuus jälleen toukokuussa 2026. sidokset, jotka yhdistävät useita liikkeen tai hyökkäys komentoja, on sivuutettu oletusarvoisesti virallisilla palvelimilla."
+      }
+    ]
+  },
+  "/news": {
+    "title": "CS2-uutiset ja taustajutut",
+    "description": "Lue Counter-Strike 2:n turnausuutiset ja päivitysten taustat. Jokaisessa jutussa on linkki alkuperäiseen lähteeseen.",
+    "source": "Alkuperäinen lähde",
+    "explainer": "Taustajuttu",
+    "published": "Julkaistu",
+    "empty": "Tällä kielellä ei ole vielä julkaistu artikkeleita."
+  },
+  "/news/singapore-major-playoffs-schedule": {
+    "title": "Singaporen tärkeimmät pelit: UTC:n taistelu",
+    "description": "Löydä kaikki neljä neljännesvuosittaista parannusta, niiden aikataulun aloitusajat Singaporessa ja UTC: ssä sekä päivämäärät Valve-luettelot semifinaaleille ja mestaruuskierroksille.",
+    "body": "Kahdeksan joukkuetta pääsi Singapore Indoor Stadiumille. Kaksi saapui ilman, että he jättivät sarjan vaiheessa III, ja viimeiset kolme pätevää jokainen tarvitsi viisi ottelua. Valven joulukuun ilmoitus jakaa joukkueet näistä eri reiteistä avausrunnassa.\n\n## Neljännesvuoden aikataulu\n\n| päivämäärä | Otteluja | Singaporen | UTC |\n| --- | --- | --- | --- |\n| 2026-12-10 | G2 Esports – Ninjas in Pyjamas | 17:00 | 09:00 |\n| 2026-12-10 | FUT – Natus Vincere | 20:00 | 12:00 |\n| 2026-12-11 | Vitality – The One | 17:00 | 09:00 |\n| 2026-12-11 | FURIA – Team Spirit | 20:00 | 12:00 |\n\nNämä ovat ilmoitetut aloitusajat. Toistamiseen etsi sekä joukkueen nimet että paikallinen ottelu päivämäärä. Valve suunnitteli semifinaaleja 12. joulukuuta ja Grandfinaleja 13. joulukuuta.\n\n## Miten kenttä tuli tänne\n\n3–0 · FUT, FURIA\n\n3–1 · G2 Esports, Vitality, The One\n\n3–2 · Ninjas in Pyjamas, Natus Vincere, Team Spirit"
+  },
+  "/news/singapore-major-stickers-and-souvenirs": {
+    "title": "Singaporen tärkeimmät kohteet: valita merkki tai muisto",
+    "description": "Valven Singaporen ilmoitus selittää, mitkä lopputulos ostajat voivat valita suoraan, miten muistovalinta toimii ja mihin tulot turnauksen kohteista menevät.",
+    "body": "Singapore Major Shop kysyy kaksi eri kysymystä. Painikkeen ostaja valitsee tiimin tai pelaajan suunnittelun ja sen päättymisen. Muisto-ostelija alkaa aseesta ja sen harvinaisuudesta. Valve kuvaili valintoja marraskuun esityksessään Singaporen turnauksen kohteisiin.\n\n## Hanki erityinen lopputulos\n\nIlmoituksen nimi on Paper, Foil, Holo ja Gold. Suoran valinnan kohde on, että fani, joka etsii tiettyä muotoilua, voi valita sen listattuun hintaan. Tarkista joukkue tai pelaaja, lopputulos ja näytetty hinta yhdessä ennen vahvistusta. Suosituin muotoilu voi näkyä enemmän kuin kerran myymälässä, koska loppu on erillinen valinta.\n\n## Valitse muisto\n\nValve sanoo, että muistoja voidaan luoda kiinteällä hinnalla valitsemasi aseen harvinaisuuden perusteella. Lue valitun aseen yksityiskohdat suurkaupassa itsessään ennen päätöstä. Ilmoitus kertoo myös, että puolet turnauksen kohteista saaduista tuloista menee pelaajille, joukkueille ja turnauksen järjestäjälle. Se kertoo, miten ostokset tukevat osallistujia. Se ei määritä mitään tulevaisuuden jälleenmyyntihintaa kohteen."
+  },
+  "/news/where-to-queue-cobblestone": {
+    "title": "Missä pelata paluu Cobblestone CS2",
+    "description": "Etsitkö Cobblestonea pelimenuissa? Tässä ovat Valve-levyjä, jotka on lueteltu palautumiseksi ja tapa oppia tarkistettu kartta ennen kilpailukykyä.",
+    "body": "Cobblestonin paluu aiheutti yksinkertaisen kysymyksen pelaajille, jotka avaavat valikon uudelleen. Minkälainen laatikko sitä oikeasti sisältää? Marraskuussa julkaistun raportin luettelot Casual, Competitive, Wingman, Retakes ja Deathmatch. Valven kumppanin ilmoitus lisää, että kartalla on oma ryhmä Casual, Deathmatch ja Retakes.\n\n## Valitse kuutio tehtävästä\n\nJos tavoitteena on tunnistaa kartta uudelleen, aloita löytämällä sen nimetty ryhmä. Deathmatch-istunnon aikana käytä toistuvia spawneja yhdistääksesi paikkoja, jotka näyttävät tuttavilta eristyksessä. Retakesissa kiinnitä huomiota siihen, mistä reitti tulee suhteessa tavoitteeseen. Kilpailukyky on järkevämpää, kun sinä ja tiimin kumppanit pystyt kuvaamaan samat asemat ilman, että lopetat tarkastelemasta yleiskuvaa.\n\n## Vanhat calloutit tarvitsevat toisen näköisen\n\nValve kutsuu pudotusta, kanaa kooppia ja vakiintuneita tuttuja paikkoja ja sanoo, että on uusia polkuja. Paluu pelaaja voi tuntea vanhan puhelun, mutta se tulee suuntaan, jota heidän joukkueen kumppani ei odota. Kävely yhteys molemmissa suunnoissa ennen kuin luotat siihen soittamiseen ottelussa. Edellä mainittu luettelo koskee julkaisuja, jotka uudelleen tuovat kartan. Live play -valikko on paikka, jossa voidaan vahvistaa myöhemmät kierrokset.\n\n[Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: (https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289)."
+  },
+  "/news/swiss-x-ray-scanner-inventory": {
+    "title": "Kuinka Sveitsin CS2 inventarisskanneri toimii",
+    "description": "Valve lisäsi X-Ray Scanner -välilehden pelaajille Sveitsissä. Sen julkaisuilmoitukset selittävät alkuperäisen P250-vaatimuksen ja sen, miten uusi konttorin avausvirta alkaa.",
+    "body": "Pelaaja Sveitsissä etsimässä tuttua säiliön avausjakson voi löytää toisen varastotiedoston. Valven marraskuun päivitys kuvailee Sveitsin erityistä X-ray Scanneria. Muutos kattaa pelaajille skanneri on tie, jonka kautta konttorit voidaan avata.\n\n## Mitä näkyy ensimmäisessä vierailussa\n\nValve kertoo, että skanneri tulee yhden kerran True P250:n kanssa | ja X-ray Se ei ole kaupallinen ja sitä on vaadittava ennen kuin skanner voi paljastaa kohteita muissa säiliöissä. Tämä tilaus on tärkeää, jos joku avaa taulukon odottaen valita toinen säiliö välittömästi. Ennen lataama elementti on julkaistussa ohjeessa edellytys.\n\n## Lue ilmoitus tarkasti\n\nJulkaisun huomautus tunnistaa maan, skannerin ja alkuperäisen vaatimuksen. Se ei anna kohteen arvontaa tai sanoo, että ennakkoon ladattava ase voidaan siirtää toiseen tiliin. Jokainen, joka vertaa varastoja eri alueilla, pitäisi pitää mielessä maakohtaisen laajuuden. Todellista vaatimusta varten lue kohteen nimi ja rajoitukset pelin asiakkaan sisällä. Valven ilmoituksessa ei ole askelta, joka edellyttää kolmansien osapuolten varastointipaikkaa."
+  },
+  "/news/retesting-cobblestone-practice-notes": {
+    "title": "Mikä Cobblestone käytäntö merkinnät tarvitsevat toisen näköisen?",
+    "description": "Marraskuussa Cobblestone korjaukset muuttivat useita paikkoja, jotka vanhemmat käytännön muistiinpanoja voisi kuvata. Käytä tätä luetteloa päättääksesi, mitkä reitit ja hyödyllisyydet klippit rekrytoida.",
+    "body": "Vanha käytäntö klippi voi näyttää todellisen tuloksen kartan versiosta, joka ei enää ole olemassa. Valven marraskuun Cobblestone-artikkelit tekevät tästä erosta erityisen tärkeää prinsessa tornen ja B-paikan ympärillä. Paikka, jossa pudonnut pommi voisi tulla saavuttamattomaksi, korjattiin tornissa. B:ssä päivitys koski paikkaa, jossa grenadeja voisi pudota ympäri maailmaa.\n\n## Muokkaa muistiinpanoja sen mukaan, mitä muutettiin\n\nJaa tiimin muistiinpanoja liikennemuotoihin, grenadan demonstrointiin ja visuaalisiin viittauksiin. Valve mainitsee myös korjauksia vahvistuksille, kävelylle, liikkeelle ja kaukoille maailmassa. Kuvankuva, joka auttaa tunnistamaan ovi voi silti olla hyödyllinen, vaikka samaan oviin tallennettu liikeklipsi tarvitsee korvata.\n\n## Rekisteröi toistettavissa oleva tarkastus\n\nAvaa nykyinen kartta käytännössä, aloita vanhassa klippissä näkyvillä paikoilla ja otetaan lähestymistapa sekä tulos. Pidä alkuperäinen päivämäärä korvauksen vieressä, jotta joukkueen jäsen voi kertoa, minkä näytön käytettäväksi. Patch-merkinnät tunnistavat korjausten luokitukset. He eivät sanoneet, että jokainen reitti, grenadi tai pinta Cobblestonissa muuttui."
+  },
+  "/news/retakes-instant-defuse-conditions": {
+    "title": "Milloin Retakes defuse lopettaa välittömästi?",
+    "description": "Valve kuvailee kaksi ehtoa välittömälle lopputulokselle Retakes. Tässä on, miten erottaa tämä lopullinen lyhyt lyhyt lyhyt lyhyt lyhyt lyhyt lyhyt lyhyt.",
+    "body": "Retakes-klipsi voi näyttää hyppäävän kaivoksen alusta suoraan kierroksen loppuun. Valve lisäsi selkeästi tätä käyttäytymistä marraskuussa. Sen kuvauksella on kaksi edellytystä. On oltava riittävästi aikaa jäädäkseen kaatumiseen, eikä ole enää aktiivista hyötyä, joka voisi estää sen.\n\n## Lue uudelleen\n\nAloita tilalla ja pyöreällä kellolla. Sitten katso, että hyödyllisyys on vielä käynnissä, kun puolustaja aloittaa vuorovaikutuksen. Klippu, joka alkaa kaatumisen hetkellä, voi piilottaa tiedot, joita tarvitaan päättymisen selittämiseksi. Muutaman sekunnin aikaisemmin katsominen on informatiivisempaa kuin edistymisen animaation arviointi itsessään.\n\nSama vapautus lyhentänyt jäätelöaikaa ja kierroksen uudelleenkäynnistyksen viivästyminen Retakesissa. Nämä ovat erillisiä muutoksia, jotka vaikuttavat kierroksen välisiin erotteluihin. Yhdessä he selittävät, miksi istunto voi tuntea nopeammin myös silloin, kun kunkin kierroksen riidanalainen osa suoritetaan normaalisti. Valve kuvaili tätä lyhytkestoa erityisesti Retakesille, joten yksin huomautus ei tue kilpailukykyä tai Premieria koskevaa vaatimusta."
+  },
+  "/news/silent-reload-hold-or-toggle": {
+    "title": "Hiljainen uudelleen lataus CS2: pidä vai vetää?",
+    "description": "Vertaa kaksi hiljaista uudelleen latausta, mitä tapahtuu, kun pääset avaimen irti ja miten palaat nopealle uudelleen lataukselle Valven kaistan asetuksen alla.",
+    "body": "Hiljainen lataus on ajan myötä kauppa-off ja sisäänpääsy suosio. Valve esitteli hiljaisemman, hitaamman latauksen Rush-päivityksessään, ja lisäsi sitten asetuksen lokakuussa, jonka avulla pelaajat voivat valita avaimen pitämisen ja toiminnan sulkemisen välillä. Nämä muutokset voivat johtaa siihen, että kaksi pelaajaa kuvaavat eri ohjauksia samalle mekaaniselle.\n\n## Mitä tärkkely muuttuu\n\nJos toggle on käytössä, aloita hiljainen uudelleen lataus ja vapauta uudelleen latauspainikke. Säähä uudelleenlataus jatkuu. Valve sanoo, että lisää painiketta poistetaan ja palautuu nopealle lataukselle. Jos olet oppinut alkuperäisen tarttuvan vuorovaikutuksen, tämä toinen paina on tärkeä ero muistaa.\n\n## Vertaa tuloksia käytännössä\n\nKokeile jokaista asetusta samalla aseella ja katso, mitä tapahtuu heti painikkeen vapauttamisen jälkeen. Sitten toista taivutustesti ja napsauta toisen kerran keskellä. Pidä ase ja tilanne jatkuvasti tekee siitä helpompaa erottaa sisällön valinta uudelleen latauksesta animaatiosta itsestään. Lokakuun huomautukset mainitsevat myös korjauksen alkuperäiselle uudelleen lataukselle, joka voisi soittaa riippumatta pyydetystä tilasta. Vanhempi tallennus voi siis kuulostaa erilaiselta kuin tarkoitettu käyttäytyminen.\n\n[Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: (https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/review-paused-demo-camera": {
+    "title": "Katso CS2 kierroksella levitetyn demo-kameran kanssa",
+    "description": "Käytä pysähtyneitä ilmaisia ja etsi kameroita erottamaan sijainti kysymys ajankysymyksestä. Valven demo-päivityksessä lisättiin myös latauksen etenemistä ja korjausten etsimistä.",
+    "body": "Hyödyllinen demo-arvostelu alkaa kysymyksestä, joka on tarpeeksi kapea vastaamaan yhdestä kierroksesta. Positioning, tauon juuri ennen hetken kiinnostusta ja tarkistaa, missä pelaajat ovat. Valven lokakuun demo-päivitys teki ilmaisia ja metsästys kameroita käytettävissä, kun se pysähtyi ja muutti kameran ohjausjärjestelmän klikkauksen ja vetämisen järjestelmään.\n\n## Kaksi kulkee samana hetken läpi\n\nEnsimmäisessä passissa pysy lähellä pelaajaa, jonka päätöksen tarkastelet. Huomaa viimeinen tieto näkyvä ennen päätöksen tekemistä. Toisessa passissa, levätä samassa kohdassa ja siirtää kamera ymmärtää tilaa ympärillään. Tarkkailija voi nähdä paikkoja, joita pelaaja ei voinut. Näiden kahden näkemyksen pitäminen erillään auttaa välttämään päätöksen selittämistä vain uudelleenkäytön avulla paljastetuilla tiedoilla.\n\nValve lisäsi myös edistymisviestin demo- ja uudelleenkäynnit ja korjasi joitakin ongelmia etsimässä. Jos arviointi kumppanisi laskeutuu toisessa hetkessä, sopii kierroksesta ja näkyvistä tapahtumista ennen kuin verrataan kameran kulmat. Nämä kaksi viittausta ovat helpompi kommunikoida kuin virheellinen ohje kääntää hieman."
+  },
+  "/news/premier-map-selection-four-picks": {
+    "title": "Ensimmäinen kartan valinta: miten neljä piikkiä toimii",
+    "description": "Valve's Premier -päivitykset paljastavat kartan huippujen järjestyksen ja lopullisen satunnaisen valinnan. Tässä on, miten lukea uima ennen ottelun alkua.",
+    "body": "Joukkue voi valita kartan Premierissä ja silti lopettaa pelaamisen jonnekin muualle. Syyskuun julkaisussa julkaistut raportit selittävät miksi. Valinnat rakentavat neljän kartan uima-altaan. Peli tekee lopullisen valinnan tästä uima-altaasta, kun molemmat joukkueet ovat osallistuneet.\n\n## Noudata valintamääräystä\n\nEnsimmäinen joukkue kuvasi yhden kartan. Toinen joukkue pyyhkii kaksi. Ensimmäinen joukkue lisää lopullisen kartan. Jokainen osapuoli on tehnyt kaksi valintaa, kun valinta päättyy, vaikka joukkueet tekevät valintansa eri pisteissä. Valve sanoo, että yksi neljästä kartasta valitaan satunnaisesti ja ottelu alkaa.\n\n## Valmistaudu useampaan kuin yhteen tulokseen\n\nJos joukkue haluaa harjoittaa Premier-valmistustaan, kirjoita avaussuunnitelma kunkin huippukokouksensa varten ennen kuvankertaa. Kun uima-allas näkyy, tunnista myös toiselta puolelta valitut kartat. Tämä estää joukkueen ensimmäisen valinnan käsittelemisen takana. Lähde määrittää satunnaisen valinnan, mutta ei anna lisäpainotaulukon valintaohjeissa. Säännös, jossa nimet ilmestyvät, ei ole todiste siitä, että yksi on lupaettu."
+  },
+  "/news/rush-mode-towers-and-timeouts": {
+    "title": "CS2 Rush selitti: torneja, areneja ja timeouts",
+    "description": "Valven Rush-ilmoitus kertoo, miten kolmen pelaajan joukkue edistää areneja ja miksi torni on tärkeää, kun kierros saavuttaa aikarajansa.",
+    "body": "Rush asettaa kolmesta joukkueesta taistelu-arenoiden sarjan vastakkaiseen linnan suuntaan. Peliä valitaan otteluun, joten yhden istunnon aikana oppinut reitti ei ole täydellinen suunnitelma seuraavalle. Valven käyttöönotto tekee tornin ohjauksesta keskeisen, miten kierrokset päättyvät.\n\n## Lue tarina ennen taistelua\n\nSijaitse torni, kun uusi arena ilmestyy. Joukkueen kumppani, joka soittaa vain siitä, missä vastustaja on viimeksi nähty, jättää toiselle puolelle kierrosta. Ryhmän on myös tiedettävä, kuka voi saavuttaa tavoitteen ja mihin suuntaan. Tämä on erityisen tärkeää, kun aika laskee.\n\nValven mukana olevat julkaisuilmoitukset kertovat pelaajille hallita tornia, kun vihollisen joukkue poistetaan tai aika päättyy voittamaan kierroksen. Tämä muotoilu selittää, miksi objektiivisesti keskittyvä tarkastus olisi sisällytettävä kierroksen lopun viimeisen duelin jälkeen. Harjoittelussa vertaile kaksi kierrosta eri arenoissa ja tallenna, miten reitti takaisin tornille muuttuu. Tavoite on yhteinen viitekohta.\n\n[Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: (https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/cs2-bomb-damage-preview-timing": {
+    "title": "Kun CS2 pommi vahingoittumisen ennuste ilmestyy",
+    "description": "Räjähdyksen kuulokohta ja terveysennuste ovat yhteensopivia. Valven heinäkuun muistiinpanoja kuvaavat myös, mitä räjähdys voi tehdä lähellä olevan savun ja tulen suhteen.",
+    "body": "Pelaaja, joka siirtyy pois istutetusta pommasta, voi nähdä vaurioiden ennakoinnin, joka ilmestyy pakenemisen aikana. Valven heinäkuun päivitys yhdistää terveysennusteen paljastuksen siihen pisteeseen, kun pommi tulee kuultavaksi. Julkaisun muistiinpano kuvailee tiedon näyttämisen käynnistäjää. Se ei anna yleismaailmallista turvallista sijaintia tai vahinkotaulukkoa jokaiselle kartalle.\n\n## Käytä samaa hetkeä vertailuihin\n\nJos kaksi klippiä näyttävät eri mieltä, vertaile hetkeä, jolloin ennakkoilmoitus ilmestyy ensin kukin. Videon, joka alkaa sen jälkeen, kun näyttö on jo näkynyt, ei voi näyttää, mikä sen aiheutti. Huomaa pelaajan sijainti, kuunteleva koe ja näytön tuossa järjestyksessä ennen kuin tehdään johtopäätöksiä käyttöliittymästä.\n\nSama julkaisu kertoo, että räjähdys vuorovaikutuksessa savukerroksen pilvien ja Molotovin tai tulipalon kanssa. Se on muutos räjähdyksen ympärillä olevaan kohtaukseen, joka erottuu pelaajan terveysnäytöstä. Katso terveystiedot ennen räjähdyksen ja ympäristön jälkeen. Näiden havaintojen erottaminen tekee videosta paljon helpompaa selittää jollekin, joka ei ollut kierroksessa."
+  },
+  "/news/workshop-call-to-arms-theme-check": {
+    "title": "Työpaikkojen esitykset: taideteoksen vastaaminen Valven lyhyen",
+    "description": "Valven heinäkuun luova lyhyt kirje määritti Fairy Tales, Cryptids ja Pop Art tiettyihin kohteiden tyypeihin. Tässä on, miten lukea lyhyt ennen esityksen valmistelua.",
+    "body": "Teema voi sopia taiteelliseen teoksiin täydellisesti ja kuuluu edelleen erilaiseen esityskategiaan. Heinäkuun Call to Arms -julkaisussa Valve pyytää Fairy Talesin aseiden kokoelmaa ja kahta piirtäjää, Cryptidsia ja Pop Artia. Erilaisuus on tärkeää Counter-Strike 2 Workshop -työkalun esineen valmistelussa.\n\n## Tarkista kohteen tyyppi ensin\n\nAloita suunnitellusta tuonnista. Aseen loppu kuuluu aseiden keräys lyhyt. Tyyppi kuuluu johonkin näissä ilmoituksissa luetelluista kahdesta tyypistä. Kirjoita kohteen tyyppi ja tarkoitettu kokoelma yhdessä työpöytäkirjoihisi, jotta yhdistys seuraa taidetta ensimmäisestä skitistä esittämiseen.\n\nValve ohjaa taiteilijoita valitsemaan sopivan vaihtoehdon työkalussa ja sanoo, että sisällyttäminen edellyttää sopimusta lisäsäännöistä. Lue nämä ehdot virallisen esityksen käyttöliittymän kautta ennen vahvistamista. Heinäkuun postit kertovat, mitä Valve pyytää tuolloin. Jokainen, joka valmistaa uuden esityksen tänään pitäisi tarkistaa työkalun nykyiset vaihtoehdot ennen kuin suorittaa lisää työtä vanhemman lyhyen."
+  },
+  "/news/workshop-maps-play-menu": {
+    "title": "Etsi ladattavat työpajojen kartat CS2 -pelimenneissä",
+    "description": "Valve lisätti levy-valikon ohjaimet ladatuille Workshopin karttoille. Käytä niitä erottamaan löytää kartta kirjastoon valitsemasta virallinen matchmaking kuutio.",
+    "body": "Kun joukkueen jäsen pyytää sinua avaamaan tiettyä työpöydän karttaa, ensimmäinen kysymys on, onko kyseinen kartta jo ladattu. Valve lisäsi painikkeita leikkimenuun erityisesti ladattujen Workshopin karttojen hallinnoimiseksi lokakuun päivityksessä. Se on hyödyllinen paikka aloittaa, kun tuote on koneellasi, mutta et voi löytää sitä virallisissa reunoissa.\n\n## Hyväksyn kartan ennen käynnistämistä\n\nPyydä ryhmää jakamaan työpöydän kohdan sivu sekä näytön nimi. Samankaltaiset nimet ja vanhat käytännön ohjeet voivat muuten johtaa eri ihmisiä erilaisiin kohteisiin. Tarkista otsikko verrattuna latautuneeseen karttaan, joka on näytetty pelimenä, ja seuraa sitten kyseisen kartan omia ohjeita harjoittelukierrokselle.\n\nJulkaisun muistiinpano kuvailee lataamien karttojen hallintakontrollejä. Se ei ilmoita, että jokainen Workshopin kartta on liitetty viralliseen otteluun. Jos tavoitteesi on virallinen kilpailu- tai satunnainen peli, käytä asiaankuuluvaa virallista kuutiota. Jos tavoitteesi on tietyn luojan käytäntöympäristö, työpöytäkirja ja sen kuvaus ovat hyödyllisimpiä viittauksia."
+  },
+  "/news/workshop-hostage-events": {
+    "title": "Työpaikan kartta logiikka: seuraa hyökkääjän vuorovaikutusta",
+    "description": "Valven CS2 -kartta skriptipäivitys antaa luojille erillisiä tapahtumia pickup-, abortti-, drop- ja pelastustarkoituksiin. Tämä ero auttaa diagnosoimaan skenaario, joka päättyy liian aikaisin.",
+    "body": "Yksilöllisen hyökkääjän skenaario tarvitsee tietää, onko vuorovaikutus aloitettu, epäonnistunut tai päättynyt. Jokaisen pickup-kokeen käsitteleminen onnistuneena pelastuksena voi päättyä kierrokselle ennen kuin pelaaja on edes poistunut huoneesta. Valven lokakuun kartan kirjoituspäivitys paljastaa näiden hetkien erillisiä tapahtumia.\n\n## Seuraa yhden vuorovaikutuksen kerralla\n\nJulkaisun huomautukset luettelo pickup aloitus, pickup abortti, laskeutuminen, pelastaminen ja tappaminen tapahtumia. Yksityisen työpöytäkokeen tapauksessa tallennetaan tapahtumien nimet, kun ne tapahtuvat, ja verrataan seurausta toimintaan, jonka testaaja tosiasiallisesti suoritti. Käynnistä yksi keskeytymätön pickup, sitten tahallaan peruuttaa seuraavan. Jos skenaario edistyy molemmissa yrityksissä, kaksi sekvenssia osoittaa, missä sen tilan seuranta tarvitsee huomiota.\n\nValve luettelee myös kysymyksiä itselleen, mukaan lukien se, onko hänet otettu vastaan, kuljetettu tai pelastettu. Nämä kyselyt ovat hyödyllisiä tarkastettaessa nykyistä tilaa, kun taas tapahtumien seuraus tallentaa sen, miten skenaario saavutti sen. Molempien erottaminen antaa kartan tekijälle tarkemman vika-raportin kuin kierroksen näytönkuva, joka päättyi odottamattomasti."
+  },
+  "/news/cologne-ranked-stickers-retrospective": {
+    "title": "Mitä Cologne Ranked Series -merkintärekisterit",
+    "description": "Kolumbian Ranked Series -sarjan retrospektiivi selittää, mitä suunnittelu on tallennettu, miten Valve kuvaili hinnoittelua ja miksi heinäkuun myymälän ilmoitus on historiallinen tieto.",
+    "body": "Kahdella tyylillä voi olla sama tiimi ja silti edustaa eri hetkiä Majorissa. Valven heinäkuun ilmoitus esitteli Cologne Ranked Series -sarjan, jonka muotoilu osoittaa joukkueen lopullisen aseman. Jollekin, joka tunnistaa kohteen turnauksen jälkeen, lopullinen asema on hyödyllinen ero tapahtumien sarjan suunnittelusta.\n\n## Lue alkuperäinen hinnoittelu kontekstissa\n\nValve sanoi, että aikaisemmat dynaamiset hinnoittelujärjestelmät osoittivat pelaajien ja joukkueiden suhteellista kiinnostusta, mutta sen tuottamat hinnat olivat kohtuuttomia. Se kuvaili Ranked Series:tä halvemmaksi ja säilyttäen samanaikaisesti tapahtuma-sarjan pelaajien ja joukkueiden väliset suhteet päivityksen ajankohtana. Tämä ilmoitus koskee myymälän alkuperäisiä hintoja. Se ei ole nykypäivän hintaluettelo yksittäisille tuotteille.\n\nIlmoitus antoi 29. syyskuuta myymälän ostopäivänä ja sanoi, että puolet royalties tukee osallistujia ja järjestäjää. Kun tallennat kokoelman nyt, pidä sarjan nimi, turnaus ja tallennetut yhdessä. Alkuperäinen huomautus on hyödyllinen näyttö suunnittelusta myös sen jälkeen, kun kuvattu ostosikkuna on kulunut."
+  },
+  "/skins": {
+    "title": "CS2 ihoja: lopputulos, laihtuminen ja hinnat",
+    "description": "Etsi Steam-markkinoiden nimi löytääkseen loppuun, katso sen laajuus ja vertaile Skinport listan hintoja laihtumistasojen välillä."
+  },
+  "/stickers": {
+    "title": "CS2 -näppäimet: joukkueet, kapselit ja hinnat",
+    "description": "Etsi Steam-markkinoiden nimi, harvinaisuus tai turnaus löytääksesi merkkiä, sen kapselia ja sen saatavilla olevia Skinport -hintoja."
+  },
+  "/giveaway": {
+    "title": "CS2 GiveAway -ohjelma",
+    "description": "Kirjoita ilmainen CS2Police palkinnon piirustus Steam-tilillesi. Tarkista palkinnot, kelpoisuus ja sulkemisaika ennen sisäänpääsyä."
+  }
+}

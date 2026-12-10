@@ -1,0 +1,703 @@
+{
+  "/": {
+    "title": "CS2Police | Kontrola profilu služby Steam · Nástroje pro CS2",
+    "ogTitle": "Kontrola profilu služby Steam",
+    "description": "Vložte odkaz na profil služby Steam nebo SteamID a podívejte se na veřejné údaje účtu a záznamy o zákazech. Ověřte údaje a odešlete hlášení přímo ve službě Steam nebo ve hře.",
+    "eyebrow": "Nástroje pro CS2",
+    "h1a": "Ověřte profil",
+    "h1b": "hráče CS2",
+    "lead": "Vložte odkaz na profil služby Steam nebo SteamID a podívejte se na veřejné údaje účtu a záznamy o zákazech.",
+    "popularSearches": "Populární vyhledávání",
+    "links": {
+      "reportTool": "Připravit hlášení",
+      "reportBots": "CS2 report boty vysvětlené",
+      "vac": "Kontrola zákazů VAC",
+      "profile": "Kontrola profilu služby Steam",
+      "guide": "Jak zveřejnit podvodník v CS2"
+    },
+    "bullets": [
+      "Případ zachránil na masové zprávě",
+      "90 dní zákaz sledování",
+      "Žádná hesla Steam - nikdy",
+      "Nepoznámte přátele s vtipem"
+    ],
+    "figures": {
+      "label": "Živé čísla",
+      "players": "CS2 hráči online nyní",
+      "playersSource": "Steam Web API, vylepšená každých 5 minut",
+      "playersMissing": "Steam nevrátil účet",
+      "unavailable": "nedostupné",
+      "tools": "Práce volných nástrojů",
+      "toolsSub": "Každý s testy a zdroji",
+      "commands": "Konzulární příkazy dokumentované",
+      "commandsSub": "Zkontrolované pro CS2",
+      "maps": "Mapy s callouty",
+      "mapsSub": "originální schémata"
+    },
+    "popular": {
+      "eyebrow": "Populární utility",
+      "title": "Nástroje, které hráči používají každý den",
+      "lead": "Každý nástroj je zdarma, funguje bez účtu a uvádí svůj vzorec nebo zdroj dat.",
+      "all": "Všechny {n} nástroje"
+    },
+    "how": {
+      "eyebrow": "Jak to funguje",
+      "title": "Od podezření k správnému zprávě ve třech krocích",
+      "step": "Krok {n}",
+      "steps": [
+        {
+          "t": "Zkontrolujte účet",
+          "d": "Připojte se na profilový odkaz nebo SteamID. potvrzujeme účet prostřednictvím oficiálního API Steam Web a zobrazíme jeho veřejný záznam zakázání."
+        },
+        {
+          "t": "3. předložíte zprávu sami",
+          "d": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+        },
+        {
+          "t": "Sledujeme zákaz",
+          "d": "Platená masová zpráva ukládá případ na váš účet. sledujeme veřejný záznam zákazu po dobu 90 dnů a oznámíme vám, pokud se objeví zákaz."
+        }
+      ],
+      "note": "Ověřte údaje a odešlete hlášení přímo ve službě Steam nebo ve hře.",
+      "noteLink": "Připravit hlášení"
+    },
+    "mass": {
+      "eyebrow": "Masová zpráva",
+      "title": "Množství zpráv a případové sledování",
+      "lead": "Platené masové zprávy, zachráněné případy a 90-denní zákaz sledování jsou v současnosti k dispozici na anglické stránce zprávy.",
+      "cards": [
+        {
+          "t": "3. předložíte zprávu sami",
+          "d": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+        },
+        {
+          "t": "Případ zůstává na vašem účtu",
+          "d": "Hráč, SteamID a důvod jsou uloženy, když začnete masovou zprávu."
+        },
+        {
+          "t": "90 dní zákaz sledování",
+          "d": "Po zaplacení zkontrolujeme veřejný záznam o zakázce Steam po dobu 90 dnů a oznámíme vám, zda se objeví zákaz VAC, hry nebo komunity."
+        }
+      ],
+      "cta": "Reportážní agent"
+    },
+    "guides": {
+      "eyebrow": "Příručky",
+      "title": "Opravte to, tune to, porozumět tomu",
+      "all": "Všechny průvodce",
+      "englishNote": "Průvodce je v angličtině."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Přesné odpovědi",
+      "lead": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+    },
+    "faq": [
+      {
+        "q": "Je CS2Police reportovací bot?",
+        "a": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+      },
+      {
+        "q": "Je nástroj CS2 reporting zdarma?",
+        "a": "Veřejné profilové kontroly a rozhraní přípravy zpráv jsou zdarma.Můžete si bezplatně předložit zprávu prostřednictvím oficiálního rozhraní Steam nebo v hře.Vybratelné placené služby jsou odděleny a místně generovaná reference neprověří předložení Steam."
+      },
+      {
+        "q": "Budu se ptát, jestli je zakázáno?",
+        "a": "Ano, na platené masové zprávě. znovu zkontrolujeme záznam veřejné zakázky po dobu 90 dnů a oznámíme vám, zda se objeví zákaz VAC, zákaz her nebo zákaz komunity."
+      },
+      {
+        "q": "Je CS2Police affiliate s Valve, Steam nebo policií?",
+        "a": "Jméno je uzem k spravedlivé hře, ne nárok na autoritu."
+      },
+      {
+        "q": "Potřebuji se podepsat?",
+        "a": "No. Profil kontroly, příprava zpráv a každý kalkulačka pracuje bez účtu. Přihlášení se pomocí Steamu je nutné pouze pro zachování soukromých případů, použití zakázané hodnocení nebo nákup volitelného Zlepšeného zpráva."
+      },
+      {
+        "q": "Co se vám stane, když se přihlásím na Steam?",
+        "a": "Pouze vaše veřejné SteamID, potvrzené prostřednictvím oficiálního přihlášení společnosti Steam. nikdy nevidíme nebo žádáme o vaše heslo, kódy Steam Guard nebo soubory cookie pro sezení."
+      },
+      {
+        "q": "Odkud pocházejí údaje?",
+        "a": "Profil a informace o zákazu pocházejí z oficiálního webového API Steam a jsou zobrazeny s časem, kdy byl získán. Pokud Steam neodpovídá, říkáme, že údaje nejsou k dispozici namísto odhadování."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Připravit hlášení | CS2",
+    "description": "Bezplatné nástroj pro přípravu zpráv CS2: zkontrolujte profil Steam nebo SteamID, vyberte kategorii a dozvíte se, jak hlásit podezřelé podvody nebo podvod v Steamu.",
+    "crumb": "Reportážní agent",
+    "eyebrow": "Bezplatné CS2 reportovací přípravné nástroje",
+    "h1": "Zobrazit hru CS2",
+    "lead": "Vyberte si hráče, vyberte to, co jste viděli, a přihlaste zprávu. Masová zpráva je silnější volba, když chcete případ zachráněn a 90-denní zákaz sledování.",
+    "step1": "1. najít hráče",
+    "step1Lead": "Uložte Steam profilový odkaz nebo SteamID a zkontrolujte, zda avatar a jméno odpovídá hráči, který jste viděli.",
+    "step2": "2.Vyberte to, co jste viděli",
+    "categories": [
+      {
+        "t": "Aim hacker",
+        "d": "Křížové klíče, zámky nebo fliky, které vypadají software-asistent."
+      },
+      {
+        "t": "Zámek hacker",
+        "d": "Sledování nebo předem přehrávače hráčů přes pevné krytiny, bez informací."
+      },
+      {
+        "t": "Další hacking",
+        "d": "Rychlost, pohyb nebo jiný podvodný software, který není cílem nebo stěny."
+      },
+      {
+        "t": "Strach",
+        "d": "Úmyslně sabotovat svůj vlastní tým: týmy poškození, blokování nebo hodit."
+      },
+      {
+        "t": "Zneužitá komunikace",
+        "d": "Zneužívající hlas, textový chat, jméno nebo avatar."
+      }
+    ],
+    "step3": "3. předložíte zprávu sami",
+    "inGameTitle": "V zápase (nejlepší)",
+    "inGame": [
+      "Udržujte klíč do skóre (Tab dle výchozího nastavení).",
+      "Stiskněte pravou myš tlačítko, abyste získali kurzor na skóre.",
+      "Klikněte na jméno hráče a vyberte Zpráva.",
+      "Zadejte kategorii, která se hodí a předloží."
+    ],
+    "profileTitle": "Z profilu Steam (přesněji psané detaily)",
+    "profile": [
+      "Otevřete profil Steam Community hráče.",
+      "Klikněte na tlačítko ... v pravém horním okně profilu.",
+      "Vyberte si report Player.",
+      "Vyberte Zloděj v hře, a pak předložit tento účet pro recenzi.",
+      "Jmenujte hru, popište to, co se stalo (map, datum, kola) a předložit."
+    ],
+    "honesty": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky.",
+    "massTitle": "Množství zpráv a případové sledování",
+    "massBody": "Platené masové zprávy, zachráněné případy a 90-denní zákaz sledování jsou v současnosti k dispozici na anglické stránce zprávy.",
+    "massCta": "Otevřete anglickou zprávu",
+    "faqTitle": "CS2 reporting: Časté otázky",
+    "faqIntro": "Pro Counter-Strike 2 a bývalé hráče CS:GO začíná přesná zpráva správným účtem Steam a skutečným popisem toho, co se stalo. {guide} pro oficiální podání kroků, nebo číst {bots}.",
+    "faqGuideLink": "CS2 Cheater reporting průvodce",
+    "faqBotsLink": "Jak se CS2 reporting bots a masové zprávy liší",
+    "faq": [
+      {
+        "q": "Je nástroj CS2 reporting zdarma?",
+        "a": "Veřejné profilové kontroly a rozhraní přípravy zpráv jsou zdarma.Můžete si bezplatně předložit zprávu prostřednictvím oficiálního rozhraní Steam nebo v hře.Vybratelné placené služby jsou odděleny a místně generovaná reference neprověří předložení Steam."
+      },
+      {
+        "q": "Jak si přihlásit hráče CS2?",
+        "a": "Pomocí nástroje CS2 zpráva se podíváte na profil Steam a vyberte kategorii, která odpovídá tomu, co jste osobně pozorovali."
+      },
+      {
+        "q": "Můžu nahlásit někoho, kdo má pouze SteamID?",
+        "a": "Profilový kontrolor přijímá SteamID64, odkaz na steamcommunity.com/profiles nebo určité URL profilu Steam."
+      },
+      {
+        "q": "Může webová stránka CS2 zpravodajství zaručit zákaz?",
+        "a": "Pouze Valve nebo příslušný provozovatel hry nebo serveru může vydat zákaz. Odkaz uvedený na webové stránce třetí strany není důkazem, že společnost Steam obdržela nebo přezkoumala zprávu."
+      },
+      {
+        "q": "Jakou CS2 podvodnou kategorii by mělo být používáno?",
+        "a": "Vyberte kategorii, která nejlépe popisuje to, co jste viděli: cílové hacking, wall hacking, jiné podvody, žalování nebo zneužívající komunikace. Nepoznámte hráče pouze kvůli věku účtu, soukromí profilu nebo minulým zákazům."
+      },
+      {
+        "q": "Jaký je rozdíl mezi nástrojem CS2 reporting a reporting bot?",
+        "a": "Nástroj pro přípravu zpráv vám pomůže identifikovat správný veřejný profil a organizovat faktickou zprávu. Automatické reportovací boty odesílají opakované nebo koordinované zprávy. Objem zpráv není důkazem podvodu nebo zaručenou cestou k zákazu."
+      }
+    ]
+  },
+  "/steam-profile-checker": {
+    "name": "Kontrola profilu služby Steam",
+    "title": "Kontrola profilu služby Steam",
+    "description": "Zkontrolujte profil Steam: VAC a zákazy her, věk účtu, úroveň, hodina CS2 a životní statistiky, plus náš vlastní transparentní důvěryhodný skóre.",
+    "h1": "Kontrola profilu služby Steam",
+    "blurb": "Závazky, věk účtu, úroveň, CS2 hodiny a naše hodnocení důvěry pro jakýkoli účet Steam.",
+    "summary": "Vložte si odkaz na profil Steam, určité URL nebo SteamID, abyste viděli, co společnost Steam veřejně uvádí o účtu: jméno, avatar, SteamID64, datum vytvoření účtu, úroveň Steam, CS2 hodiny, hry vlastněné, účet přátel a životní statistiky CS2, kde je majitel sdílí, a její VAC, hra, komunita a obchodní záznam. Kde hráč má veřejný profil Leetify, jsou zobrazeny rovněž údaje o shodě z Leetify. Na vrcholu se nachází skóre důvěry CS2Police: naše vlastní odhad 0-100 s každým faktorem uvedeným. To není důvěra faktoru Valve a to není důkaz podvodu nebo fair play. Každý výsledek ukazuje, když byly data zachyceny.",
+    "howTo": [
+      "Vložte si profilový odkaz na steamcommunity.com, přizpůsobené URL nebo 17-digitní SteamID64.",
+      "Vyberte si profil kontroly.",
+      "Přečtěte si souhrn zákazu a poznámky vedle každého čísla – zejména rozdíl mezi zákaznami VAC a zákaznami hry.",
+      "Otevřete „Co změnilo skóre“ a zobrazte každý faktor za CS2Police Trust Score a „Jak se tento skóre vypočítá“ pro kompletní vzorec.",
+      "Použijte Připravte zprávu, pokud chcete pro tuto hru zorganizovat zprávu."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Kontrola zákazů VAC",
+    "title": "Kontrola zákazů VAC",
+    "description": "Zadejte profil Steam nebo SteamID, abyste viděli počet zakázek VAC na záznamu a dny od posledního zákazu, přímo z API Steam Web.",
+    "h1": "Kontrola zákazů VAC",
+    "blurb": "Zobrazit VAC zákazy na záznamu pro jakýkoli účet Steam, s časem pletení.",
+    "summary": "Uložte si odkaz na profil Steam nebo SteamID, abyste zjistili, zda společnost Steam uvádí jakékoli zákazy VAC pro tento účet, kolik a kolik dní uplynulo od poslední zákazu.",
+    "howTo": [
+      "Vložte si profil Steam URL, určité URL nebo SteamID64.",
+      "Vyberte možnost Zkontrolujte status VAC.",
+      "Přečtěte si zdůrazněný „VAC zakazuje na rekord“ štítek, pak ostatní zákaznické štítky pro kontext."
+    ]
+  },
+  "/cs2-sensitivity-converter": {
+    "name": "Převod citlivosti myši v CS2",
+    "title": "Převod citlivosti myši v CS2",
+    "description": "Konvertovat citlivost myši na CS2 z Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends nebo CS:GO a zpět, s cm/360 a eDPI zobrazen pro každý výsledek.",
+    "h1": "Převod citlivosti myši v CS2",
+    "blurb": "Konverzujte citlivost mezi CS2 a šesti dalšími střelci, s cm/360 a eDPI.",
+    "summary": "Vyberte si hru, ze které pocházíte, zadejte její citlivost a myš DPI, a konvertor vrací CS2 citlivost, která potřebuje přesně stejnou vzdálenost myši pro plný 360° otočení.",
+    "howTo": [
+      "Vyberte si další hru: Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends nebo CS:GO.",
+      "Vyberte směr, buď do CS2 nebo z CS2 do druhé hry.",
+      "Zadejte citlivost z menu nastavení hry a myš DPI.",
+      "Kopírujte příkaz citlivosti, vložte ho do konzole vývojáře CS2 a potvrďte, že číslo cm/360 vypadá správně pro vaši myš."
+    ]
+  },
+  "/edpi-calculator": {
+    "name": "Kalkulačka eDPI",
+    "title": "Kalkulačka eDPI",
+    "description": "Vypočítejte svůj CS2 eDPI z myší DPI a v hře citlivost, podívejte se na odpovídající cm/360, a dozvíte se, co nízký, střední a vysoký eDPI znamená v reálné vzdálenosti.",
+    "h1": "Kalkulačka eDPI",
+    "blurb": "Množte DPI podle citlivosti a uvidíte, co číslo znamená v centimetrech.",
+    "summary": "eDPI (účinný DPI) je vaše myš DPI množenou vaší v hře citlivost. Je to jediné číslo, které vám umožní porovnat nastavení CS2 používající různé hodnoty DPI: 400 DPI na citlivosti 2 a 800 DPI na citlivosti 1 jsou oba 800 eDPI a otočit přesně stejnou vzdálenost.",
+    "howTo": [
+      "Zadejte DPI nastavený ve vašem myš softwaru.",
+      "Zadejte svou CS2 citlivost.",
+      "Přečtěte si eDPI, vzdálenost na 360° a rychlostní pásmo v rovném jazyce.",
+      "Použijte tabulku k kopii rovnocenného citlivosti pro další DPI, pokud chcete změnit DPI bez změny cíle."
+    ]
+  },
+  "/cs2-crosshair-generator": {
+    "name": "Generátor zaměřovače pro CS2",
+    "title": "Generátor zaměřovače pro CS2",
+    "description": "Vytvořte crosshair CS2 s živým předpovědí, pak kopírujte kód akcie a příkazy konzole. Používá se systém crosshair založený na pixelů zavedený v září 2026.",
+    "h1": "Generátor zaměřovače pro CS2",
+    "blurb": "Design křížové stolice, předvídat ji na pěti pozadí, kopírovat kód nebo příkazy.",
+    "summary": "Vyberte styl, nastavte délku, tloušťku a mezeru v pixlech, vyberte barvu a výstupní řád a sledujte aktualizace předpovědi. Generátor vyjde kód podílu ve formátu CS2 byl použit od 30. září 2026 plus odpovídající cl_crosshair Konzorové příkazy. starší CSGO- křižovatkové kódy nejsou již přijaty hrou, a generátor může převést září 2026 pro vás.",
+    "howTo": [
+      "Styly 4 a 5 jsou statické kříže; 0, 1, 2 a 7 reagují na pohyb a střelbu.",
+      "Nastavení délky, tloušťky a šířky. Každá jednotka je jeden obrazovkový pixel na výšce obrazovky zobrazované vedle stylu.",
+      "Vyberte předvolbu barvy nebo přizpůsobenou barvu, pak se rozhodnete o výstupní linii a bodu centra.",
+      "Podívejte se na předpověď na tmavé, světlé, písečné, trávní a nebeské pozadí, aby křížová křesla zůstala viditelná všude.",
+      "Kopírujte kód sdílení do Nastavení > Křižovatka / Skryty v CS2 nebo vložte příkazy konzole do konzole vývojáře."
+    ]
+  },
+  "/steamid-converter": {
+    "name": "Převodník SteamID",
+    "title": "Převodník SteamID",
+    "description": "Konvertujte mezi SteamID64, SteamID3, SteamID2 a ID účtu okamžitě ve vašem prohlížeči.",
+    "h1": "Převodník SteamID",
+    "blurb": "Konvertovat SteamID64  ⁇  SteamID3  ⁇  SteamID2 okamžitě, offline.",
+    "summary": "Vložte SteamID v jakémkoli formátu – 17-digitní SteamID64, [U:1:N] SteamID3 nebo STEAM_X:Y:Z SteamID2 – a získejte každý další formát ihned.",
+    "howTo": [
+      "Připojte nebo zadáte SteamID v jakémkoli běžném formátu nebo /profily/ odkaz.",
+      "Přečtěte si konvertibilní hodnoty a použijte tlačítko kopírování.",
+      "Pro určité URL (steamcommunity.com/id/name) použijte náhledník SteamID, protože pouze Steam je může vyřešit."
+    ]
+  },
+  "/steamid-finder": {
+    "name": "Vyhledání SteamID",
+    "title": "Vyhledání SteamID",
+    "description": "Najděte SteamID64, SteamID3 a SteamID2 pro jakékoli Steam profilové odkazy nebo určité URL.",
+    "h1": "Vyhledání SteamID",
+    "blurb": "Převodit jakýkoli profilový odkaz nebo určité URL do SteamID64/3/2.",
+    "summary": "Uložte si profilový odkaz Steam nebo přizpůsobený URL a získejte trvalý účet SteamID64, plus SteamID3, SteamID2, ID účtu a trvalý profilový odkaz, který bude fungovat i v případě, že uživatel změní svůj přizpůsobený URL.",
+    "howTo": [
+      "Uložte odkaz na webové stránky.com/id/... nebo /profily/... nebo jen přizpůsobené URL jméno.",
+      "Vyberte možnost Zobrazit SteamID.",
+      "Shrnutí profilu níže potvrzuje, že jste našli správný účet."
+    ]
+  },
+  "/cs2-console-commands": {
+    "name": "Konzolové příkazy pro CS2",
+    "title": "Konzolové příkazy pro CS2",
+    "description": "Hledat 150 ověřených příkazů konzole podle jména nebo podle toho, co dělají, zjistit výchozí hodnotu a kopírovat příkaz jedním kliknutím.",
+    "h1": "Konzolové příkazy pro CS2",
+    "blurb": "Vyhledejte ověřené příkazy CS2 podle jména nebo účelu a kopírujte je.",
+    "summary": "Typy části jména příkazu, nebo jen to, co chcete změnit, a vyhledávání se vrací odpovídající CS2 konzole příkazy s jednorázovým vysvětlením, předvolené hodnoty a tlačítko kopie. index pokrývá 150 příkazů a nastavení kontrolované proti živé herní stavby, takže výsledky nejsou nikdy opuštěny příkazy CS:GO, které již nefungují.",
+    "howTo": [
+      "V polích vyhledávání zadejte název příkazu nebo plochý popis, například rozdíl mezi čelními díly, radarový zoom, fps nebo noclip.",
+      "Výsledky je možné zúžit pomocí menu kategorie, jako jsou Crosshair, Binds & config nebo Practice.",
+      "Přečtěte si jednoznačný souhrn a předvolnou hodnotu, abyste ji potvrdili, je to příkaz, který chcete. sv_cheats 1 značka označuje praxi-pouze příkazy.",
+      "Vyberte možnost Kopírovat, abyste položili název příkazu na klávesnici, vložte ho do konzole CS2 a přidejte hodnotu.",
+      "Vyberte název příkazu, abyste otevřeli celou stránku s přijatými hodnotami, příklady, související příkazy a zdroje."
+    ]
+  },
+  "/tools": {
+    "title": "Free CS2 Tools Online: Kalkulačky, kontroly a konfigurátory",
+    "description": "Prohlédněte si každý zdarma nástroj CS2Police: Steam a VAC kontroly, citlivost konvertory, křižovatky a konfigurace generátorů, ekonomické kalkulátory a praktické nástroje.",
+    "eyebrow": "nástrojový katalog",
+    "h1": "Bezplatné nástroje CS2",
+    "intro": "{n} Pracovní nástroje pro hráče Counter-Strike 2, organizované do osmi oddělení. Žádný účet potřebuje, žádné reklamy, které se předstírají tlačítky. Každý nástroj uvádí svůj vzorec nebo zdroj dat a datum, kdy byl naposledy přezkoumán."
+  },
+  "/tools/player-steam": {
+    "name": "Hráči a Steam Tools",
+    "tagline": "Zkontrolujte Steam profily, zákazy a SteamIDs, udržujte svůj účet v bezpečí a připravte přesnou zprávu.",
+    "title": "CS2 Player & Steam Tools: Profily, zákazy, SteamIDs",
+    "description": "Free CS2 player and Steam tools: zkontrolujte profily a VAC nebo hry zakázané, konvertujte SteamIDs, zkontrolujte podezřelé odkazy, zabezpečte svůj účet a připravte zprávu.",
+    "h1": "Nástroje pro přehrávače a Steam pro CS2",
+    "intro": "Vše, co potřebujete k identifikaci účtu Counter-Strike 2 a přečtěte si jeho veřejný záznam. Uložte profilový odkaz, přizpůsobený URL nebo jakýkoli formát SteamID, a tyto nástroje potvrzují účet prostřednictvím oficiálního API Steam Web, zobrazí jeho veřejnou historii zakázek a pomůže vám zašifrovat přesnou zprávu, pokud to budete potřebovat."
+  },
+  "/tools/aim-academy": {
+    "name": "Aim Akademie",
+    "tagline": "Reakce, cíle, recyl, sprej a protitrestní cvičení v prohlížeči, plus denní plán cvičení.",
+    "title": "CS2 Aim Academy: Trénér Aim, Recoil & Reaction",
+    "description": "Bezplatné CS2 cílové nástroje: reakční test času, cílový trenér, recyklace, sprej vzor a protistrahové tréninky, a cvičení rutinní generátor pro vytápění.",
+    "h1": "Aim Academy: bezplatné CS2 cílové a reakční nástroje",
+    "intro": "Aim Academy shromažďuje nástroje, které měří a trénují mechanickou stranu Counter-Strike 2: jak rychle reagujete a jak rychle a čistě kladete křížovou čelníku na cíl. Jsou spuštěny v prohlížeči bez stažení, takže fungují jako oteplování před zápasem nebo jako rychlá kontrola toho, jak se cítíte v daném dni."
+  },
+  "/tools/skin-intelligence": {
+    "name": "Kožní inteligence",
+    "tagline": "Inventarní hodnota, plovoucí a odklonné, obchodní operace, tržní poplatky, štíhlé a dopplerové fáze.",
+    "title": "CS2 Skin Tools: Inventory Value, Float, Trade-Ups & Fees",
+    "description": "Bezplatné nástroje pro kožní CS2: hodnotit veřejný inventář, vypočítat plavbu a ztrátu, obchodní náklady a Steam Market poplatky, a vyhledávače a doppler fáze.",
+    "h1": "Kožní inteligence: inventář CS2 a kožní nástroje",
+    "intro": "Skin Intelligence pokrývá kosmetickou ekonomiku Counter-Strike 2: co je v veřejném inventáři, přibližně co je to stojí na otevřeném trhu a jak položka plovoucí hodnoty mapy k jejímu stavu nošení. Ceny pocházejí z jmenovaného zdroje trhu s časem, kdy byly zachyceny, a nic není vynalezeno, když data chybí."
+  },
+  "/tools/performance-lab": {
+    "name": "Výkonová laboratoř",
+    "tagline": "Soupeř statistiky a hodnocení, demo recenze, zbraně data a ekonomické plánování pro stabilní zlepšení.",
+    "title": "CS2 Performance Lab: Státy, ratingy, demonstrace a ekonomika",
+    "description": "Bezplatné nástroje ke zlepšení CS2: K/D, ADR, KAST a hodnocení kalkulačky, demo recenze, zbraň poškození a data pronikání, a ekonomie a okruhové časovače nástroje.",
+    "h1": "Performance Lab: nástroje pro přezkoumání a zlepšení vašeho CS2 hry",
+    "intro": "Performance Lab je pro práci, která se děje kolem zápasů: přezkoumání toho, co se stalo špatně, měření vlastních statistik a hodnocení, udržování poznámek, které se stávají zvyky, a dělat lepší rozhodnutí o penězích, zbraních a čase v rámci kola. Žádné z těchto nástrojů hraje hru pro vás; dělají to rychleji najít okamžiky stojí za studium a snadno si vzpomenout na to, co jste se naučili."
+  },
+  "/tools/config-studio": {
+    "name": "Zkontrolujte studio",
+    "tagline": "Citlivost, křížová křesla, klíčové pásky, vizuální model a autoexec nástroje, které vydání připravené na pastu příkazy.",
+    "title": "CS2 Config Studio: Citlivost, Crosshair & Config Tools",
+    "description": "Free CS2 konfigurace nástroje: převést citlivost z jiných her, vypočítat eDPI a cm/360, stavět křížové pruhy, svazky, model zobrazení, možnosti spuštění a kompletní autoexec.",
+    "h1": "Config Studio: vytvořit a tónovat váš CS2 konfigurace",
+    "intro": "Config Studio je místo, kde nainstalujete Counter-Strike 2 tak, jak chcete, a udržujte ho tak. Konvertujte svou citlivost z jiné hry, navrhněte křížovou křeslo, generujte svazky a zobrazení, pak shromažďujte vše do autoexeku, který můžete přenést mezi počítači. Každý nástroj zobrazuje přesné příkazy konzole, které produkuje, takže vždy víte, co se mění."
+  },
+  "/tools/map-academy": {
+    "name": "Mapa akademie",
+    "tagline": "Naučte se výstupy, najít a drát skutečné kouře a flash lineupy a nastavit praxe server.",
+    "title": "CS2 Map Academy: Callouts, Lineups & Practice Tools (Callouty, Lineupy a praktické nástroje)",
+    "description": "Bezplatné nástroje pro mapy CS2: vyhledávání výstupů, zkoušky na každé mapě, najít a naučit se kouř, flash, molotov a HE lineupy a generovat konfiguru praxe.",
+    "h1": "Map Academy: CS2 callouts a nástroje pro praxi map",
+    "intro": "Map Academy vám pomáhá naučit se Counter-Strike 2 mapy, jak týmy mluví o nich. Podívejte se na jakýkoli výzvu, kterou slyšíte, drží jména, dokud nejsou automatické, a vytvoří praktický konfigurace pro práci na kouře, blesky a molotovů v prázdném serveru. Každý nástroj odkazuje zpět na naše mapové průvodce, které mají originální označenou schématu pro každou mapu."
+  },
+  "/tools/hardware-lab": {
+    "name": "Hardware Lab",
+    "tagline": "FPS, čas rámu, rozlišení, vstupní a zobrazená zkouška, síťové kontroly a opravy chyb CS2.",
+    "title": "CS2 Hardware Lab: FPS, vstupní testy, síťové a fixní",
+    "description": "Bezplatné hardwarové nástroje CS2: FPS a časový kalkulačka rámu, myš, testy klávesnice a rychlosti obnovy, síťové kontroly, zvukové nastavení a detektor chyb.",
+    "h1": "Hardware Lab: výkon CS2 a hardwarové nástroje",
+    "intro": "Hardware Lab pokrývá vazbu mezi vašim PC a hrou: kolik rámů dostanete a jak rovnoměrně se dostanou, jaké rozlišení a poměry aspektů hrajete, co vaše myš a sluchátka dělají a co zkusit, když CS2 hodí chybu."
+  },
+  "/tools/pro-zone": {
+    "name": "Pro zónu",
+    "tagline": "Patch poznámky, status serveru, hráčské počty a pro turnajový kalendář pro CS2.",
+    "title": "CS2 Pro Zone: Patches, servery, hráči a turnaje",
+    "description": "Bezplatné CS2 nástroje pro sledování hry: patch tracker, živý server status, aktuální hráč počítání, pro turnaj kalendář, plus pro nastavení.",
+    "h1": "Pro Zone: sledujte stav konkurenceschopného CS2",
+    "intro": "Pro Zone shromažďuje nástroje pro udržení Counter-Strike 2 jako konkurenceschopné hry: co se v poslední aktualizaci změnilo, zda jsou servery Valve v současné době zdravé a kolik lidí hraje."
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Jak zveřejnit podvodníka v CS2: Steam & In-Game Reporting",
+    "description": "CS2 podvodní reporting guide: report cílen hacking, wall hacking a griefing přes oficiální v-game scoreboard nebo Steam profil, a vidět, co se stane následně.",
+    "summary": "Nejlepší zprávou je, kterou vítězství odešlete z skóre, zatímco zápas je stále běží, protože je to souvislé s tímto zápasem.Můžete později přidat písemnou zprávu ze Steamového profilu hráče.Valve vám výsledek neříká a Steam Support uvádí, že nikdo není zakázán VAC na zprávách.",
+    "sections": [
+      {
+        "heading": "CS2 reporting: krátká verze",
+        "body": "1.Zveřejnit **v hře, jednou**, z skóre, s kategorií, která odpovídá tomu, co jste viděli.\nPokud máte užitečné podrobnosti (map, datum, kola), přidejte písemnou zprávu z profilu Steam hráče**.\nNeopouštět zápas, neotvírat hlasovací válku a veřejně neprotočit hráče.\n\nVše ostatní na této stránce vysvětluje tyto tři kroky a je upřímné o tom, co se stane následně."
+      },
+      {
+        "heading": "Metoda 1: Zpráva v hře z skóre",
+        "body": "To je zpráva, která je důležitější, protože je připojena k zápase, ve kterém jste oba.\n\n1. držte klíč skóre (** Tab** dle výchozího nastavení).\nStiskněte sekundární ohnivý klíč (** pravé tlačítko myši** dle předvolby) a získejte kurzor myši na skóre.\nKlikněte na jméno hráče a vyberte **Zpráva**.\n4.Vyberte kategorii, která se hodí a předloží.\n\nSteam Support dokumentuje tento tok a jmenuje podvodné kategorie jako wall hacking, cílové hacking a jiné hacking. Jeho článek stále nese CS:GO název, ale tok skóre je stejný v Counter-Strike 2. Dialog také nabízí ne-podvodné kategorie pro zneužívající komunikaci a žalování; přesné štítky se mohou měnit mezi aktualizacemi, takže vyberte nejbližší zápas místo toho, aby se všemu klikli.\n\n## Vyberte si správnou kategorii\n\nCo jste viděli na Zlíně citlivá kategorie\n| --- | --- |\nSledování hráčů přes zdi, předem neviditelné pozice každý okruh Sledování zdi\nInstant snaps, nemožné sprej kontroly, údery střílející při pohledu na dálku Aim hacking\nCo se zdá jako software asistence Co se zdá jako software asistence\nTýmové poškození, blokování, hodování kola na účel Týmové poškození Týmové poškození\nZneužívání, zneužívání, spam ve hlasu nebo textu Zneužívající komunikační možnost\n\nZpráva o žalování proti někomu, kdo si myslíte, že je podvod (nebo naopak) nikomu nepomůže. Buďte přesní a buďte upřímní se sebou: dobří hráči a šťastné kola vypadá v okamžiku podezřelý. Pokud jste nejistý, sledujte demo nejdříve. Náš průvodce k [pozorovat a stáhnout CS2 demo](/guides/how-to-watch-and-download-cs2-demos) Ukázalo se jak."
+      },
+      {
+        "heading": "Metoda 2: Zpráva z profilu Steam",
+        "body": "Zpráva o profilu vám umožňuje přidat písemný kontext. Steam Support popisuje kroky:\n\nV zápase stiskněte **Shift+Tab** pro Steam Overlay, klikněte na **View Players** v panelu Přátelé a vyberte hráče.\nKlikněte na tlačítko **...** v pravém horním okně profilu.\nVyberte * Report Player *.\nVyberte **Jsou podvodní v hře**, pak **Podívejte se na tento účet pro recenzi**.\n5. jméno hry, popište to, co se stalo, a předložit.\n\nUdržujte popis krátký a faktický: mapa, datum a přibližný čas, výsledek zápasu a kola stojí za to zkontrolovat. „Round 7, 11 a 14, stopy přes kouř na B“ je užitečné. „Oznámý podvodník, zakázal mu“ není.(/report-now) pomáhá vám zkontrolovat, že máte správný profil a uchovává soukromou poznámku o těchto detailech, a nástroj [demo bookmark](/cs2-demo-bookmarks) Udržuje okrúhlé a vytiskne odkazy spolu. ani nic za vás neprošle."
+      },
+      {
+        "heading": "Co se stane po tom, co jste hlásili",
+        "body": "Zde je to, co Valve veřejně řekl a nic víc:\n\n**Vyše uvedené zprávy nikomu nezakazují VAC.** Steam Support to přímo uvádí a dodává, že se berou v úvahu další faktory.\n**VAC je automatická detekce.** Hledá podvodní software na stroji připojeném k zabezpečenému serveru VAC.\n**Demo recenze existuje.** V dubnu 2024 Valve vydal poznámky přidali systém Overwatch \"aby umožnil demo recenzi zápasů důvěryhodnými partnery\".\n- **Live zápasy mohou být zrušeny.** Článek v chladném zápase Steam Support říká, že hráči, jejichž hrací systém VAC rozhoduje, že je nepravidelná, jsou odděleny a dostávají chladný zápase, a tak hráči ve své straně.\n**Partování s podvodníky má náklady.** Zaznamenávání CS2 uvádí, že když jsou členové strany odsouzeny za podvody a trvale zakázány, jejich partneři ztrácejí profilový ranking a CS rating.\n**Zprávy o hře mohou vést k úpadku.** Steam Support říká, že hráči, kteří dostávají příliš mnoho zpráv o hře, mohou získat konkurenční úpadek, s ochranou proti zneužití."
+      },
+      {
+        "heading": "Co nedělat",
+        "body": "**Nepublikujte SteamIDy nebo obvinění na Steam.** Podpora Steam žádá uživatele, aby neupisovali SteamIDy, podvody nebo odkazy na podvodné stránky v rozhovorech Steam.\n*Nepouštějte zápas. *Pouštějící vám dává chlad; nic jinému hráči neudělá.\n**Nedokáže koordinovat ani opakovat zprávy, aby se zabránilo.** Viz [CS2 reporting bots a masové reporting vysvětlené](/cs2-report-bot) Proč je objem zprávy důkazem podvodu nebo zaručeného zákazu.\n**Nepoznámte se s frustrovaním.** Zpráva proti legitimnímu hráči je hluk v systému, který chcete pracovat."
+      },
+      {
+        "heading": "Servery komunity a třetích stran",
+        "body": "Tyto kroky se vztahují na oficiální servery společnosti Valve.Na serveru komunity nebo na platformě pro vyrovnávání sdílení třetích stran, informujte správce tohoto serveru nebo použijte vlastní nástroje této platformy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je to fakt, že hrající hráč v CS2 dělá něco?",
+        "a": "Zpráva je signál, že systémy Valve mohou používat, ne verdikt. Steam Support říká, že uživatelé nejsou zakázáni VAC na základě zpráv samotných a že ostatní faktory jsou zohledněny."
+      },
+      {
+        "q": "Budu se ptát, jestli bude hráč, kterého jsem si jistě zakazoval?",
+        "a": "Společnost Valve neprokázala žádné zaručené oznámení a žádná třetí strana nevidí, co se stalo s vaším zprávou.Můžete si později prohlédnout záznam veřejné zakázky na profilu Steam hráče, ale pozdější zákaz nezakazuje, že váš zpráva způsobila."
+      },
+      {
+        "q": "Měl bych o tom informovat více než jednou nebo požádat přátele, aby o tom informovali?",
+        "a": "No. Valve nikdy neřekl, že zprávy o objemu problémů zakazují a koordinované nebo automatické hlášení je zneužívání systému."
+      },
+      {
+        "q": "Jak hlásit podvodník na serveru komunity?",
+        "a": "Steam Support říká, že podvody na nezajištěných nebo servery komunity musí být oznámen správci tohoto serveru."
+      }
+    ]
+  },
+  "/guides/vac-ban-vs-game-ban": {
+    "title": "VAC Hra proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře proti hře Steam Můžete se proti němu stěžovat?",
+    "description": "Porovnejte, kdo vystupuje VAC Zákazy a zákazy hry, jak dlouho trvají CS2Jaké detaily můžete skutečně zkontrolovat na veřejnosti Steam a profilů .",
+    "summary": "A VAC Zákaz je automaticky vydán Valve Anti-Cheat, když detekuje podvodní software na stroji připojené k VACZákaz hry je vydán na pokyn vývojáře hry; v CS2 Tento vývojář je ValveObě jsou trvalé v Counter-Strike 2Ani se neodstraňuje Steam SupportVeřejný profil ukazuje, že zákaz existuje, ale ne proč.",
+    "sections": [
+      {
+        "heading": "Srovnání stran od stran",
+        "body": "| | VAC zakázání | Zákaz hry (CS2) |\n| --- | --- | --- |\n| Kdo rozhoduje | ValveAutomatizovaný systém proti podvodům | Vývojář hry; pro CS2 To je Valve |\n| Typický trigger | Podvodný software zjištěný na stroji připojené k VAC- zabezpečený server | Podvod, manipulace s hodnocením, botování nebo automatizace, narušování serverů nebo jiných hráčů |\n| Doba trvání | trvalý | Trvalá v CS2 (jiní vývojáři si mohou vybrat dočasné zákazy) |\n| Odvolání | Není; nesprávné zákazy jsou automaticky odstraněny po vyšetřování | Není pro CS2 |\n| Odstraněno z Steam Support | Ne | Ne |\n| Zobrazit na Steam Profil | Ano | Ano, když je trvalá |\n| Důvod odhalený | Ne | Ne |\n\nVše na tomto stole pochází z Steam SupportSvé články, které jsou uvedeny na konci."
+      },
+      {
+        "heading": "Co je to A VAC Zákaz je",
+        "body": "VAC Stále stojí za Valve A to proti šachu. Steam Support popisuje jako automatický systém, který detekuje podvody nainstalované na počítači uživatele. VAC-zajištěný server z počítače s identifikovatelným podvodem, systém zakázá účet od VAC- zabezpečené servery pro tuto hru.\n\nTo body Steam Support Vyjadřuje se výslovně:\n\n- **trvalé a nekonákladné.** Steam Support Není možné odstranit A VAC a ban.\n- **Žádný apel.** Pokud je zákaz zjištěn jako nesprávný, automaticky se odstraní.\n- **Žádný důvod dávaný.** Valve neřekne, který software byl detekován, protože tyto informace by pomohlo podvádět vývojáře.\n- **Účet je zodpovědný.** Zákaz zůstává i v případě, že někdo jiný používá účet v té době.\n- **Server Admins nemůže VAC a ban.** Zákaz serveru komunity je zákaz serveru, který je oddělený a mnohem méně vážný.\n- **Hardware a řidiči nevyvolávají VAC.** Systémové hardwarové konfigurace a aktualizované ovladače jsou uvedeny jako věci, které nezpůsobí zákaz.\n- **Telefonní čísla mohou odkazovat na účty.** Pro hry, které používají funkci, a VAC Zákaz se vztahuje na všechny účty, které v době porušení předloží telefonní číslo.\n\nA VAC-Zakazovaný účet udržuje své hry a může stále hrát na jednorázových, LAN a nezajištěných serverech, kde je hra nabízí. pro zakázané hry nemůže účet obchodovat nebo přemístit své položky na jiný účet, nemůže darovat tuto hru a ztrácí některé funkce komunity, jako je stahování obsahu do herného centra."
+      },
+      {
+        "heading": "Jaká je hra zakázaná",
+        "body": "Hry byly zavedeny tak, aby vývojáři mohli používat ValveZabránit infrastrukturu s vlastní detekce. vývojář říká Valve že by měl být účet zakázán, a Valve V případě třetích stran, v případě třetích stran, Steam Support Říká se, že vývojář je odpovědný pouze za rozhodnutí a že žaloby jdou k tomuto vývojáři.\n\nCounter-Strike 2 Je to ValveVlastní hra, tak CS2 Pravidla jsou přísnější a jasnější. Steam Support's CS2 Článek říká, že hry jsou zakázány, když se hráč snaží obklopit nebo zasahovat do herních systémů na úkor ostatních, a dává tyto příklady:\n\nA podvádí se.\n- manipulovat s hodnocením, narušováním nebo falešným zvýšením skupiny Skill nebo CS Rating.\n- automatizace nebo automatizace\n- Úmyslně narušovat normální fungování herních serverů nebo jiných hráčů.\n\nStejný článek říká CS2 Zákazy hry jsou trvalé, nelze být odvolány, nejsou odstraněny bez ohledu na to, kdo používá účet, a že důvod není zveřejněn.\n\nV praxi je zákaz hry, jak může zákaz vyplývat z něčeho jiného než detekce softwaru na vašem PC, například přezkum zápasů demo. Valve Není zveřejněno žádné podrobnosti o tom, jak se tyto rozhodnutí provádějí."
+      },
+      {
+        "heading": "Co veřejný rekord ukazuje",
+        "body": "Každý může vidět stav zákazu na Steam Společenský profil a nástroje jako je naše [VAC Zrušení kontroly)(/vac-ban-checker) a [Hra pro zákaz kontroly](/steam-game-ban-checker) Přečtěte si stejné veřejné údaje prostřednictvím SteamWeb API. Tyto údaje obsahují:\n\nAť už je účet VAC Zakázané a **Počet z VAC zákaz**;\n- a to **Počet her zakázaných**;\n- a to **Dny od poslední zakázky**;\n- zda účet má komunitní zákaz nebo ekonomický (trade) zákaz.\n\nSteam Support Zahraniční informace byly přidány do profilů z dvou důvodů: takže zakázané uživatelé pochopí, proč se nemohou připojit k chráněným serverům, a tak ostatní hráči mohou vidět, zda účet, který podezřelý byl ve skutečnosti odstraněn z matchmaking."
+      },
+      {
+        "heading": "Co veřejný záznam nezobrazuje",
+        "body": "To je důležité, protože lidé nadměrně číst záznamy neustále.\n\n- **Ne důvod** Nikdo venku Valve Víte, proč byl konkrétní účet zakázán.\n- **Ne vždy hra.** Veřejné údaje jsou počtem a datem. a VAC Zákaz na rekord může být pro úplně jinou hru, od před mnoha lety.\n- **Ne dočasné tresty.** Steam Support Zobrazuje se pouze trvalé zákazy hry. Konkurenční zátoky a dočasné pozastavení jsou neviditelné.\n- **Ne jediný termín na zákaz.** \"Dny od poslední zakázky\" se vztahuje pouze na nejnovější.\n- **Ne v nevinnosti** Zákaz může přijít dlouho po události, takže čistý rekord dnes říká málo o včerejší zápase.\n\nTakže zákaz na záznamu vám říká jednu skutečnost: tento účet dostal trvalý zákaz tohoto typu v určitém okamžiku. To není důkaz toho, co se stalo ve vaší zápase, a čistý záznam není důkaz jakýmkoliv způsobem.(/steam-profile-checker) Z toho důvodu se tato nejistota vyznačuje."
+      },
+      {
+        "heading": "Může být zákaz špatný?",
+        "body": "Je to vzácné, ale ano a Valve Říká se, že je CS2 Zprávy o vydání zahrnují několik případů, kdy chyba způsobila malý počet uživatelů, aby dostali chyby VAC zakázky a kde byly tyto zakázky pak obráceny, včetně v říjnu 2023 (podle neslučitelných grafických ovladačů AMD), prosince 2025 a ledna 2026. Steam SupportPolitika: neexistuje žádný formulář odvolání, ale zákazy vydané v omylem jsou vráceny zpět Valve.\n\nJestliže věříte, že se vám to stalo, přečtěte si [co dělat, pokud jste falešně zakázáni nebo oznámení](/guides/what-to-do-if-you-are-falsely-banned-or-reported) Předtím než uděláte cokoliv jiného."
+      },
+      {
+        "heading": "Další omezení, které nejsou zakázány",
+        "body": "- **Konkurenční koloběžky** V případě, že se jedná o přechodné trestné činy s pevnými úrovněmi. (vizCS2 Závody a konkurenceschopné zakázky)(/guides/cs2-cooldowns-and-competitive-bans).\n- **Zákazy a obchodní zákazy** Jsou Steam omezení účtu pro chování Steam A to samo o sobě, ne o podvádění v hře.\n- **serverové zákazy** Přichází z provozovatele serveru komunity a aplikuje se pouze tam.\n\nPokud chcete vědět, kdy se veřejný záznam o zakázce mění, [změna zákazu sledovače](/cs2-ban-tracker) Můžete si prohlédnout profil soukromě. změna vám ještě neříká důvod."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je to hra, která je méně závažná než VAC Zákaz v CS2?",
+        "a": "Ne v praxi. Steam Support Popisuje CS2 Hra je zakázána jako trvalá, nekonáhlá a nevyloučena Steam SupportTo je stejný text, který používá pro VAC Oba přestávají hrát na oficiálních zabezpečených serverech."
+      },
+      {
+        "q": "Může se VAC zakázané nebo CS2 Je zakázáno hrát?",
+        "a": "Steam Support Není to nic, co by se dalo říci. - Také je to VAC zákaz, který je zjištěn jako nesprávně vydaný, se po vyšetřování automaticky odstraní a Valve V minulosti se objevily nesprávné zákazy."
+      },
+      {
+        "q": "A dělá Steam Profil ukazuje, pro kterou hru je zakázáno?",
+        "a": "Není to spolehlivé. veřejný záznam ukazuje počet VAC zákaz, počet her zakázaných a dny od posledního zákazu. neoznačuje důvod, a hra není vždy identifikována."
+      },
+      {
+        "q": "Zobrazují se dočasné zákazy nebo chladné úryvy na profilu?",
+        "a": "No ne Steam Support Zobrazuje se pouze trvalé zákazy her na profilu. dočasné zákazy her a konkurenční zátěže nejsou veřejně zobrazeny."
+      }
+    ]
+  },
+  "/guides/cs2-ranks-explained": {
+    "title": "CS2 Srdce v pořádku - stříbrná Global Elite & Premier",
+    "description": "Zjistěte, proč se vaše značka může lišit podle mapy, kde Wingman je to vhodné a jak Premier CS Rating Je to odlišné od profilu.",
+    "summary": "CS2 má tři oddělené věci, které hráči nazývají hodnocení. Wingman Použijte 18 klasických skupin dovedností, od Silver I až po The Global Elite, a v Konkurenční máte samostatný jeden pro každou mapu. Premier Používá se numerika CS Rating Profile Rank, číslo od 1 do 40, měří pouze zkušenostní body a neříká nic o dovednostech.",
+    "sections": [
+      {
+        "heading": "Tři systémy, tři významy",
+        "body": "Když se někdo ptá: „Jaký jste vy?“ CS2Odpověď je „v jakém režimu?“\n\n| Systém | Kde se vztahuje | Jak to vypadá | Co měří |\n|---|---|---|---|\n| Skillová skupina | konkurenceschopnost (na mapě) a Wingman | A badge, stříbrná I to the Global Elite | Výsledky zápasu v tomto režimu |\n| CS Rating | Premier | Číslo s barevou | Výsledky zápasu v Premier |\n| Profilový Rank | Celý účet | Číslo od 1 do 40 | Zkušenosti z hraní |\n\nSteam Support je jasné, že tyto jsou kalibrovány odděleně: skupina dovedností prostřednictvím konkurenceschopného srovnávání pouze, CS Rating Prostřednictvím Premier Jenom to."
+      },
+      {
+        "heading": "18 Skvělé skupiny",
+        "body": "Jména, podle nejnižší až nejvyšší, jak se objevují v herních souborech:\n\n| Zvířata | Skill skupiny |\n|---|---|\n| stříbrné | Silver I, Silver II, Silver III, Silver IV, Silver Elite, Silver Elite Master |\n| Zlatá Nova | Gold Nova I, Gold Nova II, Gold Nova III, Gold Nova Master, Zlato Nova II, Zlato Nova III, Zlato Nova III, Zlato Nova III, Zlato Nova III, Zlato Nova III, Zlato Nova III, Zlato Nova III, Zl |\n| Mistr Guardian | Master Guardian I, Master Guardian II, Master Guardian Elite, Rozlišované Master Guardian |\n| Eagle a nahoře | Legendární Eagle, Legendární Eagle Master, Supreme Master první třída, The Global Elite |\n\nSteam Support porovnáme dovednostní skupiny s skóre Elo v šachu: předpovídají, jak dobře se hráči budou jednat proti sobě, takže dvě rovnoměrně vyrovnané týmy vyhrávají asi polovinu svých her. Valve neuděluje výpočet nebo způsob, jakým jsou hráči rozloženi po skupinách. grafy, které ukazují procento hráčů podle hodnocení pocházejí z webových stránek třetích stran, které vzorkují své vlastní uživatele, takže je čtěte jako tvrdé indikace."
+      },
+      {
+        "heading": "Konkurenční: jedna skupina dovedností na mapu",
+        "body": "V soutěži si vyberete, které mapy se budou uchýlit a vaše dovednostní skupina bude sledována odděleně na každém.Hráč může být Master Guardian na mapě, kterou hrají každý den a není zařazen na mapě, kterou nikdy nedotýkají.\n\nJak to funguje, podle Steam Support A uvolnění poznámek:\n\n1. **Získat skupinu dovedností.** Od 25. června 2024 jsou po dvou vítězstvích na této mapě zveřejněny skupiny dovedností na mapě.\n2. **Kde se to ukazuje.** V hlavním menu, v party lobby a na skóre vedle vašeho jména.\n3. **a neaktivity .** Po prodlouženém porážce je skupina dovedností skryta, protože systém je méně jistý, kde se hodíte.\n4. **Zpět na recenze.** 21. ledna 2026 Valve upravil základní hodnoty hodnocení a vypršel všechny existující skupiny dovedností na mapě, aby se znovu ukázalo, jakmile byly získány požadované výhry.\n\nVýhodou systému per-map je, že se můžete naučit novou mapu bez toho, aby se snížila hodnota, kterou jste získali jinde, a bez toho, aby byla vyrovnána, jako kdyby jste ji již věděli.\n\n## Hrajte s nižšími přáteli\n\nSteam Support Matchmaking bere při hledání zápasu v úvahu nižšího přítele a systém předpovídá, jak bude každý člen týmu fungovat, takže ztráta s nižšími kvalifikacemi nemůže významně ovlivnit vaši dovednostní skupinu."
+      },
+      {
+        "heading": "Wingman",
+        "body": "Wingman je režim dvou-pro-dva na menších mapových rozvrhů. Používá stejných 18 jmen, ale je to samostatná skupina dovedností: hra označuje ji jako Wingman Skill Group a sleduje to nezávisle na Konkurenční. Jako v Konkurenční, hra vám říká, kolik výher budete stále potřebovat k tomu, aby ji vytvořit."
+      },
+      {
+        "heading": "Premier: CS Rating",
+        "body": "Premier Změníte štítky číslem, zjistíte to tím, že vyhráváte deset Premier Hraje se, pohybuje se nahoru a dolů s každým výsledkem a její barva se mění každých 5000 bodů. Premier Používá se také aktivní mapový bazén a fáze výběru map, místo toho, abyste si vybrali mapy.\n\nNeexistuje žádná oficiální konverze mezi CS Rating a dovednosti skupiny. tabulky, které rovná, řekněte, určitý rating s Gold Nova jsou odhady provedené hráči.Premier móda a CS Rating vysvětlená)(/guides/cs2-premier-mode-and-cs-rating-explained)."
+      },
+      {
+        "heading": "Profilový Rank",
+        "body": "Profile Rank je číslo, které se zobrazuje na vašem profilu, nad skupinou dovedností. Steam Support Popisuje to následovně:\n\n- Zvyšuje se prostřednictvím zápasu XP, který je získán v náhodném a konkurenčním zápasu a udělen při zápase.\nMaximální je 40 Kč.\n- V maximálním rozsahu se můžete rozhodnout, že obdržíte servisní medaili, která přestavuje váš profilový ranking na 1.\n\nJeden hráč se hodnocuje 40 a jeden hráč se hodnocuje 5 mohou mít stejnou schopnost."
+      },
+      {
+        "heading": "Proč se může hodnota poklesnout nebo zmizet",
+        "body": "| Co vidíte | Možná důvod |\n|---|---|\n| Žádná skupina dovedností na mapě | Zatím jste nezískali požadovaný počet zápasů. |\n| „Zmizel“ nebo skrytý záznam | Závodní zápas: Vyhrát jeden zápas |\n| Skill skupina nižší po přestávce | Systém vás při návratu znovu posuzuje |\n| Náhlá ztráta vítězství nebo hodnocení | Steam SupportPokud byl člen vašeho nedávného zápasu trvale zakázán k podvodu, vaše výhry a dovednosti mohou být upraveny |\n| CS Rating skryté | Vyprší v neaktivitě; vyhrává jeden Premier zápas |\n\nZpůsoby úpravy jsou v zájmu vážnosti.Posouzení CS2 uvádí, že když je člen strany odsouzen k podvodu a trvale zakázán, jejich přidružené jsou potrestány ztrátou Profile Rank a CS RatingHrajte s lidmi, kterým důvěřujete."
+      },
+      {
+        "heading": "Co vlastně zvyšuje hodnocení",
+        "body": "Steam SupportPoradenství je krátké: dovednosti skupiny jsou vypočítány automaticky a nemůže být modifikována, a pokud vždy hrát své nejlepší vaše dovednosti skupina vám dá dobře porazené týmové kolegyně a soupeři. Jinými slovy, hodnocení sleduje vaše výsledky; to nemůže být tlačen přímo. Nejsme pokryty boosting, smurfing nebo jiné způsoby kolem systému, které dělají zápasy horší pro každého a může stát vám účet stálosti.\n\nCo vám spolehlivě pomůže:\n\n1. **Méně map je lepší.** V soutěži vyberte dvě nebo tři mapy a dozvíte se jejich [callouts](/guides/cs2-map-callouts-how-to-learn-them) a společné granáty.\n2. **Praxe s cílem.** Pětadvacet minut zaměřených před tím, než se křičí hodinu neúmyslného smrtelného zápasu. CS2](/guides/how-to-practice-in-cs2).\n3. **Ztráty zkontrolovat.** Jedna hodnocená demo učí více než pět dalších zápasů hrát stejným způsobem.(/guides/how-to-review-your-own-cs2-demos)."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolik řad je v CS2?",
+        "a": "Konkurenceschopné a Wingman 18 skupin dovedností, od Silver I až po The Global Elite. Premier Není to nic, ukazuje se na číselné CS Rating Barva se mění každých 5 000 bodů."
+      },
+      {
+        "q": "Proč mám na každé mapě jiný pořad?",
+        "a": "Od té doby CS2 Začátek, Konkurenční dovednosti skupiny jsou přiděleny na mapu. Steam Support říká, že musíte vyhrát počet zápasů zobrazených na mapě, abyste získali dovednostní skupinu tam; od června 2024 je to číslo dva."
+      },
+      {
+        "q": "Proč jsem se mnou CS2 Zmizí se zrovna Range?",
+        "a": "Steam Support dává dva důvody: neaktivita, v případě, že vyhrál jeden zápas, zobrazí to znovu, nebo úprava, protože někdo, s kým jste se spojili byl trvale zakázán pro podvod. Valve Všechny skupiny dovedností na mapu také skončily v lednu 2026, když upravila základní hodnoty."
+      },
+      {
+        "q": "Ovlivňuje profilový ranking matchmaking?",
+        "a": "Profile Rank je získán prostřednictvím zápasu XP a odráží čas hraní, nikoli dovednosti. Steam Support je oddělen od skupin dovedností a CS RatingMaximální je 40, po kterém můžete požadovat servisní medaili a začít znovu z 1."
+      }
+    ]
+  },
+  "/guides/cs2-sub-tick-explained": {
+    "title": "Jak CS2 Podtisk pracuje na 64-tickových serverech",
+    "description": "Co se stane mezi serverovými tyky, když se pohybujete, zapálíte nebo hodíte granát? CS2 časové štíhliny vstupují a které nastavení ovlivňují to, co cítíte v zápase.",
+    "summary": "CS2 servery stále simulovat hru 64krát za sekundu, ale každý z vašich vstupů je zaslán s přesným časovým štítkem, takže server ví přesný okamžik v rámci tiku, že jste se pohyboval, střílel nebo hodil granát. Valve\"s uvedeným cílem je, že tick rate už nezáleží na pohybu, střílení nebo hodit. neexistuje žádný sub-tick nastavení k aktivování a žádná 128-tick možnost na oficiálních serverech; co můžete ovládat je vaše rámová sazba a kvalita připojení.",
+    "sections": [
+      {
+        "heading": "TIKS, krátce",
+        "body": "Server rozšiřuje hru v pevných krocích nazývaných ticks: přečtěte si každý vstup, přemístěte hráče, vyřešte střety, posílejte výsledek. Steam Support Uvedl, že Counter-Strike 2 Používá 64 ticks za sekundu, takže jeden krok je asi 15,6 milisekund.\n\nV čistě tick-based hře, vše, co děláte mezi dvěma tick je zacházen jako kdyby se to stalo na další tick. Dva hráči, kteří tlačí oheň 10 milisekund odděleně může přistát v stejném tick, a skok stisknutý v \"zlomeném\" okamžiku v rámci tick by mohl produkovat trochu jiný úder. CS:GOKrátké kroky znamenají menší chyby v obvodu."
+      },
+      {
+        "heading": "Co přidává sub-tick",
+        "body": "ValvePopis na téma CS2 Stránka je krátká: dříve server hodnotil svět pouze v diskrétních intervalech a s sub-tickovou architekturou servery vědí přesný okamžik, kdy se pohybuje, střílí se střelba nebo vrhá se granát.\n\nV jasných termínech:\n\nVáš klient zaznamenává přesný čas každého vstupu, mezi tick.\nTento časový štítek se pohybuje na serveru s vstupem.\nKdyž server zpracovává tick, používá časový štítek k vyřešení toho, co svět v tu přesnou chvíli vypadal, a řeší akci tam.\n\nTakže server stále krokuje 64krát za sekundu, ale výsledek střelu se vypočítá pro okamžik, který kliknete, ne pro hranice bodu po ní."
+      },
+      {
+        "heading": "Co to neudělá",
+        "body": "Sub-tick je o přesnosti vstupů. Několik běžných stížností je o něčem jiném.\n\n| zkušenosti | Aktuální příčina |\n|---|---|\n| Zemřít hned po dosažení krytu | Strelec vás v minulosti trochu viděl a server přijímá údery, které byly platné na jejich obrazovce |\n| Zobrazí se a zabíjí vás \"přímě\" | Stejná zpoždění, v kombinaci s výhodou, že pohybový hráč má přes stacionární jeden online |\n| Zranění, které se podívají na cílovou ztrátu | Často nepřesnost zbraní při pohybu, nebo recyklace; někdy ztráta balení |\n| Stutter nebo rubber-banding | Chybí tiki z úbytek nebo jitteru, viditelné v telemetrickém displeji |\n\nŽádný z nich není fixován nastavením označeným podtickem, protože takový nastavení neexistuje."
+      },
+      {
+        "heading": "Jak Valve Od začátku se to upravuje",
+        "body": "Sub-tick byl opakovaně tunován. záznam zveřejnění, mimo jiné:\n\n| Datum | změna |\n|---|---|\n| 17. října 2023 | Získali přesnost sub-tick |\n| 8. listopadu 2023 | Vizuální a audio zpětná vazba z sub-tickových vstupů, jako je akcelerace pohybu a blesky na míchání, nyní vždy přichází na další rám |\n| 6. února 2024 | Většina úprav na sub-tick střelbu, a `cl_ticktiming` Příkaz k tiskovému časování statistiky |\n| 7. února 2024 | `cl_interp` Už se hráči nemůžou měnit. |\n| 19. srpna 2024 | Jump hromady učinil spolehlivé bez spojení; spojení kombinující několik pohybů nebo útočných vstupů ignorovány v předvolném nastavení |\n| 10. září 2024 | Pracovní zápasy probíhají v režimu motorového spouštění, odstranění místa zpoždění pro hostitele |\n| 16. září 2025 | Zlepšení konzistence sub-tick střelby |\n| 21. ledna 2026 | Jump landing zpracováváno s sub-tick přesností |\n| 18. května 2026 | Další zlepšení k konsistenci skok-hodit |\n\nTyto údaje jsou uvedeny, aby ukázaly směr, ne aby vysvětlovaly internaly. ValveJeho poznámky jsou krátké a cokoliv podrobnějšího než to, co říkají, by bylo z naší strany odhadem."
+      },
+      {
+        "heading": "Proč je vaše rámová sazba důležitější než dříve",
+        "body": "Protože vstupy jsou časově ztraceny vaším klientem, klient má vlastní časové záležitosti. Vstup se čte, když je rám zpracován, takže stabilnější, vyšší rámová míra dává hře častější příležitosti k registraci přesně když kliknete.\n\nValve neoznačil podrobnosti, takže se o to postará jako o obecné principy spíše než o specifikace.\n\n1.Vybrat rámu kapky váš PC může držet konzistentně. CS2 Nastavení pro FPS)(/guides/best-cs2-settings-for-fps).\n2.Vyplňte režim latence pro grafickou kartu, jak je popsáno v [Reflex a Anti-Lag průvodce](/guides/nvidia-reflex-and-amd-anti-lag-in-cs2).\n3. sledovat nejpomalejší rámový čas v telemetrickém displeji, a to nejen průměr."
+      },
+      {
+        "heading": "Co můžete ovládat na síti",
+        "body": "- **Tick Miss Rate - Zpět na téma** Přejděte na síťový přehled popsaný v [Jak zobrazit FPS a síťové statistiky](/guides/how-to-show-fps-and-network-stats-in-cs2)Zobrazuje, kolik tyků bylo ztraceno nebo pozdě v každém směru.\n- **a bufferingu** Sestavba **Ztráta balení / jitter** (None, 1 tick, 2 ticks) obchoduje trochu extra zpoždění pro méně chybějících ticks.\n- **a spojení .** Kabelové připojení odstraňuje většinu jitteru.Žádné nastavení hry nemůže kompenzovat nestabilní Wi-Fi.\n\nStaré interpolace a rychlostní příkazy jsou pryč. `cl_updaterate` a `cl_cmdrate` v současné stavbě není, a `cl_interp` pouze uvádí hodnotu. konfiguje, že je nastaví nic."
+      },
+      {
+        "heading": "Grenády a hnutí",
+        "body": "Valve's tvrzení o sub-tick zahrnuje, že granáty \"vždy půjdou stejným způsobem\" bez ohledu na rychlost tick. V praxi, který vzal nějakou iterace. Od srpna 2024 aktualizace skok úder je konzistentní, když jste prostě skok a uvolnit, s žádnou vazbu požadované, a kamera předpovědi granáty může zobrazit výsledek skok úder, zatímco skok klíč je držena. [útel základních průvodce](/guides/cs2-utility-basics) Větší detaily se rozebírá.\n\nAktualizace je tam, kde Valve Binds obsahující více než jeden pohyb nebo útok příkaz jsou ignorovány v předvolebním nastavení, a hardwarové funkce, které automatické protitržení může vést k úderu z zápasu na ValveZde je to. - Rozumy, které jsou v ValveJeho úkolem je, že tyto akce jsou určeny k tomu, aby byly dovedností provedenou hráčem."
+      },
+      {
+        "heading": "Společenské servery a 128 tick",
+        "body": "Platformy třetích stran a servery komunity provozují své vlastní servery se svými vlastními konfiguracemi.Nevěřili jsme z primárního zdroje, jaká míra tick aktuálně probíhá na jakékoli konkrétní platformě nebo jak s ní sub-tick interakce, takže neuděláváme žádnou nárok. ValveOficiální shodování, dokumentovaná čísla je 64 ticks za sekundu s sub-tick vstup."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je to CS2 64 tick nebo 128 tick?",
+        "a": "Steam Support Uvedl, že Counter-Strike 2 Používá 64 ticks za sekundu. sub-tick časové štampy jsou přidány na vrcholu toho, takže server může umístit vstup v přesném okamžiku, kdy se to stalo mezi dvěma ticks."
+      },
+      {
+        "q": "Můžu se podtickem odtáhnout nebo přepínat na 128 tick?",
+        "a": "No. Sub-tick je součástí toho, jak hra odesílá vstup a nemá žádné nastavení. stará -tickrate spuštění možnost a cl_updaterate a cl_cmdrate V současné stavbě neexistují žádné variability."
+      },
+      {
+        "q": "Proč jsem zemřel za krytem, když je sub-tick přesný?",
+        "a": "Sub-tick dělá časování vstupů přesné; to neodstraňuje síťové zpoždění. Váš soupeř viděl vás mírně v minulosti, a server čestuje to, co viděli. vyšší ping na obou stranách činí to více viditelné v jakémkoli online střelec."
+      },
+      {
+        "q": "Je jiskrový kopec stále důležitý?",
+        "a": "No ne Valve V srpnu 2024 se koncipoval skok, který byl konzistentně bez spojení a v květnu 2026 se konsistence opět zvýšila."
+      }
+    ]
+  },
+  "/news": {
+    "title": "Novinky a rozbory ze světa CS2",
+    "description": "Přečtěte si zprávy z turnajů a rozbory aktualizací hry Counter-Strike 2. U každého článku najdete odkaz na původní zdroj.",
+    "source": "Původní zdroj",
+    "explainer": "Rozbor",
+    "published": "Zveřejněno",
+    "empty": "V tomto jazyce zatím nebyly zveřejněny žádné články."
+  },
+  "/skins": {
+    "title": "CS2 skiny: konce, nošení a ceny",
+    "description": "Vyhledejte podle názvu trhu Steam, abyste našli dokončení, zjistíte jeho rozsah plavby a porovnejte ceny na seznamu Skinport v rámci úrovní ztráty."
+  },
+  "/stickers": {
+    "title": "CS2 stickers: týmy, kapsle a ceny",
+    "description": "Vyhledejte podle názvu trhu Steam, vzácnosti nebo turnaje, abyste našli nálepku, její kapsli a dostupné ceny Skinport."
+  },
+  "/news/singapore-major-playoffs-schedule": {
+    "title": "Hlavní playoffs v Singapuru: úder v UTC",
+    "description": "Najděte všechny čtyři čtvrtfinále, jejich plánované počáteční doby v Singapuru a UTC a data Valve seznamů pro semifinále a mistrovské kola.",
+    "body": "Osm týmů se kvalifikovalo na Singapurský Indoor Stadium. Dva přicházeli, aniž by ztratili sérii ve fázi III, a poslední tři kvalifikátoři každý potřeboval pět zápasů. Valveho prosinecového oznámení se v otevřeném playoffovém kole setkává s týmy z těchto různých tras.\n\n## Čtvrtfinálový plán\n\n| Datum | Zápas | Singapur | UTC |\n| --- | --- | --- | --- |\n| 2026-12-10 | G2 Esports – Ninjas in Pyjamas | 17:00 | 09:00 |\n| 2026-12-10 | FUT – Natus Vincere | 20:00 | 12:00 |\n| 2026-12-11 | Vitality – The One | 17:00 | 09:00 |\n| 2026-12-11 | FURIA – Team Spirit | 20:00 | 12:00 |\n\nTo jsou oznámené počáteční doby. Pro přehrávání vyhledejte jak jména týmu, tak místní datum zápasu. Valve plánoval semifinále na 12. prosince a velký finál na 13. prosince.\n\n## Jak se nám pole dostalo sem\n\n3–0 · FUT, FURIA\n\n3–1 · G2 Esports, Vitality, The One\n\n3–2 · Ninjas in Pyjamas, Natus Vincere, Team Spirit"
+  },
+  "/news/singapore-major-stickers-and-souvenirs": {
+    "title": "Singapur Hlavní položky: výběr nálepky nebo souvenir",
+    "description": "Oznámení společnosti Valve v Singapuru vysvětluje, které finále si kupující mohou přímo vybrat, jak souvenirová volba funguje a kam se dostanou příjmy z turnajových položek.",
+    "body": "Singapore Major Shop se ptá na dvě různé otázky. Kupující nálepky si vybere týmový nebo hráčský design a jeho dokončení. Souvenirový kupující začíná zbraní a jeho vzácností. Valve popsal volby ve svém listopadovém představení do turnajových položek v Singapuru.\n\n## Koupit konkrétní finále\n\nOznámení se jmenuje Paper, Foil, Holo a Gold. Bod přímého výběru spočívá v tom, že fanoušek, který hledá konkrétní design, ho může vybrat za uvedenou cenu. Zkontrolujte tým nebo hráč, finále a zobrazenou cenu spolu před potvrzením. Oblíbený design se může objevit více než jednou v obchodě, protože dokončení je samostatnou volbou.\n\n## Výběr soubojů\n\nValve říká, že suvenýr lze vytvořit za pevnou cenu na základě vzácnosti zbraní, které si vyberete. Přečtěte si podrobnosti o vybraném zbraní v samotném obchodě před rozhodnutím. V oznámení se rovněž uvádí, že polovina příjmů z turnajových položek jde hráčům, týmům a organizátorovi turnaje. To popisuje, jak nákupy podporují účastníky. Neustanovuje žádnou budoucí prodejní cenu pro položku."
+  },
+  "/news/where-to-queue-cobblestone": {
+    "title": "Kde hrát zpět Cobblestone v CS2",
+    "description": "Hledáte Cobblestone v herném menu? Zde jsou kousky Valve uvedené pro jeho návrat a způsob, jak se dozvědět revidovanou mapu před soutěží.",
+    "body": "Návrat Cobblestone vyvolal jednoduchou otázku pro hráče, aby znovu otevřeli menu. Která koule ji vlastně obsahuje? Novembrové vydání zaznamenává seznam Casual, Competitive, Wingman, Retakes a Deathmatch. Společnost Valve oznámila, že mapa má vlastní skupinu v Casual, Deathmatch a Retakes.\n\n## Vybírejte koberec pro úkol\n\nPokud chcete mapu znovu rozpoznat, začněte najít její jmenovanou skupinu. V Deathmatch sezení použijte opakované šrouby pro připojení míst, které vypadají v izolaci. V Retakes, věnujte pozornost tomu, kde cesta vyjde ve vztahu k cíli. Konkurenceschopnost má větší smysl, když vy a vaši spoluhráči můžete popsat stejné pozice bez přestání konzultovat přehled.\n\n## Staré callouty potřebují druhý pohled\n\nValve vyzývá k poklesu, kuřecí kofu a stable jako známé místa a říká, že existují nové cesty. Návratný hráč může znát starý callout, ale přichází z směru, který jeho týmový kolega nečeká. Projděte spojení v obou směrech, než se spolehnete na tento volání v zápase. Výše uvedený seznam se vztahuje na vydání, které mapu znovu zadalo. Live play menu je místo, kde lze potvrdit pozdější rotace.\n\n[Závislá Valve oznámení]https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289)."
+  },
+  "/news/swiss-x-ray-scanner-inventory": {
+    "title": "Jak funguje švýcarský inventář CS2 skener",
+    "description": "Valve přidala kartu X-Ray Scanner pro hráče ve Švýcarsku. Její zpráva o vydání vysvětluje počáteční tvrzení P250 a jak začíná nový průtok otevření kontejnerů.",
+    "body": "Hráč ve Švýcarsku, který hledá známou sekvenci otevírání kontejnerů, může najít jinou tabulku inventury. Novembrová aktualizace společnosti Valve popisuje švýcarský X-Ray Scanner. Pro hráče pokryté změnou je skener cestou, přes kterou se kontejnery mohou otevřít.\n\n## Co se objeví na první návštěvě\n\nValve říká, že skener přichází s jednorázovým autentickým P250 | X záření . Je nekomerční a musí být vyžadována před tím, než může skener odhalit položky v jiných kontejnerech. Tato objednávka je důležitá, pokud někdo otevře kartu a očekává, že okamžitě vybere jiný kontejner. Předložené položky jsou předpokladem v publikovaných pokynech.\n\n## Přečtěte si oznámení přesně\n\nV poznámce k uvolnění se identifikuje země, tabulka skeneru a počáteční tvrzení. Neuděluje hodnocení položky nebo říká, že předložené pistole může být převedeno na jiný účet. Každý, kdo porovnává inventory v různých regionech, by měl mít na paměti rozsah jednotlivých zemí. Pro skutečné nároky si přečtěte název položky a omezení uvnitř herního klienta. Neexistuje žádný krok v oznámení společnosti Valve, které vyžaduje inventář třetích stran."
+  },
+  "/news/retesting-cobblestone-practice-notes": {
+    "title": "Které Cobblestone praxe poznámky potřebují jiný vzhled?",
+    "description": "Novembrové úpravy Cobblestone změnily několik míst, které by starší praktické poznámky mohly popsat. Použijte tento seznam, abyste se rozhodli, které trasy a utility kliky k recyklu.",
+    "body": "Starý praktický klip může zobrazit skutečný výsledek z verze mapy, která už neexistuje. Novembrové poznámky společnosti Valve Cobblestone činí tuto rozlišení zvláště důležitou kolem princezní věže a místa B. Místo, kde se zlomená bomba mohla stát nedostupnou, bylo opravováno ve věži. Na B, aktualizace se zaměřila na místo, kde by granáty mohly padnout po celém světě.\n\n## Srovnání poznámek podle toho, co se změnilo\n\nRozdělejte poznámky vašeho týmu do pohybových tras, granátových demonstrací a vizuálních referencí. Valve také zmínil korekce na boosty, chodivé ledže, pohyb a mezery ve světě. Screenshot, který pomáhá identifikovat dveře, může být stále užitečný i v případě, že je nutné nahradit pohybový klip zaznamenaný na stejné dveře.\n\n## Přihláška reprodukovatelné kontroly\n\nOtevřete aktuální mapu v praxi, začněte na poloze zobrazeném ve starém klipu a zachyťte přístup i výsledek. Udržujte původní datum vedle náhražky, aby týmový člen mohl říct, jakou demonstraci použít. Patch note identifikuje kategorie fixů. Neříkají, že se každá trasa, granát nebo povrch na Cobblestone změnila."
+  },
+  "/news/retakes-instant-defuse-conditions": {
+    "title": "Kdy se okamžitě končí únik úniků?",
+    "description": "Valve popisuje dva podmínky pro okamžité dokončení v Retakes. Zde je, jak rozlišit tento konec-of-kruh krátko od obyčejné kontroverzní defuze.",
+    "body": "Klip Retakes se může zdát skákat od začátku defuzí přímo do konce kola. Valve výslovně přidal toto chování do režimu v listopadu. Jeho popis má dvě podmínky. Musí existovat dostatek času, aby se zůstalo na defuzí, a nemusí být žádné aktivní užitečné zařízení, které by to mohlo zabránit.\n\n## Přečtěte si recenzi\n\nZačněte režimem a okrúhlým hodinkem. Pak se podívejte na utilitu, která je stále v provozu, když obránce začne interakci. Klíč, který začíná v okamžiku defuzí, může ukrýt informace potřebné k vysvětlení dokončení. Podívat se o pár vteřin dříve je informativnější než posuzovat pokrok animace sama.\n\nStejné uvolnění zkrátilo dobu mrazu a odložení restartování v Retakes. Jedná se o oddělené změny, které ovlivňují mezery mezi kola. Společně vysvětlují, proč se může sezení cítit rychleji, i když sporná část každého výstupu probíhá normálně. Společnost Valve tuto zkratku popsala konkrétně pro Retakes, takže samotná poznámka nepodporuje žádnou tvrzení o konkurenceschopnosti nebo Premier."
+  },
+  "/news/silent-reload-hold-or-toggle": {
+    "title": "Tichý nahrávka v CS2: držet nebo přejít?",
+    "description": "Porovnejte dva tiché přihlašovací vstupy, co se stane, když uvolníte klíč a jak se vrátit k rychlému přihlašování v nastavení vlákna Valve.",
+    "body": "Silent reload má časový obchod a preferenci vstupu. Valve představil tichší, pomalejší nahrávání ve svém aktualizacím Rush, pak přidal v říjnu nastavení, které umožňuje hráčům vybrat mezi držet klíč a odkládat akci. Zmatení těchto změn může způsobit, že dva hráči popisují různé kontroly pro stejnou mechaniku.\n\n## Co se změnilo v Togo\n\nS přihlášením zapněte tichý reboot a uvolněte tlačítko reboot. Pomalý přenos pokračuje. Valve říká, že další tlačítko ji zruší a vrací se k rychlému načítání. Pokud jste se naučili původní držení interakce, ten druhý tap je důležitý rozdíl, který si pamatujete.\n\n## Porovnejte vstupy v praxi\n\nZkuste každé nastavení stejným zbraním a sledujte, co se děje ihned po uvolnění tlačítka. Poté opakujte test a zkuste procházet druhým krokem. Udržování zbraní a situace konstantní usnadňuje oddělení vašeho výběru vstupu od samotné nahrávané animace. V říjnu se také zmínil o opravě pro počáteční nahrávací zvuk, který by mohl hrát bez ohledu na požadovaný režim. Starší nahrávka se tedy může lišit od zamýšleného chování.\n\n[Závislá Valve oznámení]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/review-paused-demo-camera": {
+    "title": "Přezkoumání kola CS2 s přerušenou demo kamerou",
+    "description": "Použijte přerušené bezplatné a sledované kamery, aby se poloha otázka oddělovala od otázky časování. Demo aktualizace Valve také přidala pokrok s stažením a hledání oprav.",
+    "body": "Užitečná demo recenze začíná otázkou dostatečně úzkou, aby mohla odpovědět z jednoho kola. Pro umístění, přestávka těsně před okamžikem zájmu a zkontrolovat, kde jsou hráči. Valve's říjnová demo aktualizace učinila bezplatné a lov kamery použitelné při přestávce a změnila kontroly fotoaparátu na režim kliknutí a vlečení.\n\n## Dvě cesty procházejí ve stejnou chvíli\n\nNa prvním procházce, zůstaňte blízko hráče, jehož rozhodnutí jste přezkoumává. Upozorňujeme na poslední informaci viditelnou před rozhodnutím. Na druhém kroku, přestávka na stejném místě a posun fotoaparátu, aby pochopil prostor kolem nich. Pozorovatel může vidět pozice, které hráč nemohl. Udržování těchto dvou názorů odlišné pomáhá vyhnout se vysvětlení rozhodnutí s informacemi, které jsou zveřejněny pouze replay.\n\nValve také přidala progresní řádek pro demo a replay stahování a vyřešila některé problémy při hledání. Pokud se váš přezkumní partner nachází v jiném okamžiku, souhlasíte s okruhem a viditelnou událostí před porovnáním koutů fotoaparátu. Tyto dvě odkazy jsou jednodušší komunikovat než vaha instrukce, aby se trochu odvrátil."
+  },
+  "/news/premier-map-selection-four-picks": {
+    "title": "První výběr mapy: jak čtyři piky fungují",
+    "description": "Aktualizace Valve Premier odhaluje pořadí mapových vrcholů a konečný náhodný výběr. Zde je, jak si přečíst bazén před zahájením zápasu.",
+    "body": "Tým si může vybrat mapu v Premier a stále končí hrát někde jinde. V září vydané zprávy vysvětlují, proč. Vybrané položky tvoří čtyřmapový bazén. Hra dělá poslední volbu z tohoto bazénu poté, co obě týmy přispěly.\n\n## Sledujte výběrový řád\n\nPrvní tým vybral jednu mapu. Druhý tým se skládá ze dvou. První tým pak přidá konečnou mapu. Každá strana přispěla k dvěma volbám, když výběr skončí, i když týmy dělají své volby na různých místech. Valve říká, že jedna ze čtyř map je pak vybrána náhodně a zápas začíná.\n\n## Připravte se na více než jeden výsledek\n\nPokud chce tým cvičit svou Premier přípravu, napsat plán zahájení pro každý z jeho vrcholů před vyhrazením. Když se objeví bazén, identifikujte mapy vybrané na druhé straně. Tím se vyhýbáme prvnímu výběru týmu jako zárukě. Zdroj specifikuje náhodný výběr, ale v návodu k výběru neposkytuje žádnou další váhací vzorec. Řád, ve kterém se jména objevily, není důkazem, že jeden byl slíben."
+  },
+  "/news/rush-mode-towers-and-timeouts": {
+    "title": "CS2 Rush vysvětluje: věže, arény a časové výstupy",
+    "description": "Valve's Rush oznámení popisuje, jak se tým tří hráčů vyvíjí přes arény a proč je věž důležitá, když kolo dosáhne časového limitu.",
+    "body": "Rush umístí tým ze tří do sekvence bojových arén na cestě k opačnému hradu. Arény jsou vybrány pro zápas, takže trasa, která se dozvěděla v jedné sérii, není kompletní plán pro další. Zavedení Valve umožňuje ovládání věže centrálně na to, jak se kola dokončí.\n\n## Přečtěte si cíl před bitvou\n\nUmístěte věž, když se objeví nová aréna. Tímový přítel, který jen vyzývá k tomu, kde byl oponent naposledy viděn, opouští druhou část kola. Skupina také potřebuje vědět, kdo může dosáhnout cíle a v jakém směru. To se stává obzvláště důležité, jak čas běží.\n\nSpolečné výpisy Valve uvádějí hráče, aby ovládli věž, když je nepřátelský tým eliminován nebo čas uplyne, aby vyhrál kolo. Tento text vysvětluje, proč by objektivně zaměřený přehled měl zahrnovat konec kola po posledním duelu. Pro cvičení porovnejte dva kola v různých arénách a zaznamenejte, jak se směrem zpět k věži mění. Cílem je společný referenční bod.\n\n[Závislá Valve oznámení]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/cs2-bomb-damage-preview-timing": {
+    "title": "Když se objeví předpověď poškození bomby CS2",
+    "description": "Slyšitelný rozsah bomby a zdravotní předpověď jsou propojeny. Valve's červenční poznámky také popisují, co výbuch může udělat pro nedaleký kouř a oheň.",
+    "body": "Hráč, který se pohybuje od vysazené bomby, může během úniku vidět předpověď poškození. Valveho červencová aktualizace spojuje zjevení zdravotního předpisu s bodem, kdy se bomba stává slyšet. V poznámce o vydání je popsán vyvolávač pro zobrazení informací. Neodkazuje univerzální bezpečnou polohu nebo tabulku poškození pro každou mapu.\n\n## Použijte stejný okamžik pro srovnání\n\nPokud se dva klipy zdá, že nesouhlasí, porovnejte okamžik, kdy se v každém z nich objeví předpověď. Klip, který začíná poté, co se displej již objevil, nemůže zobrazit, co ho vyvolalo. Upozorňujeme na pozici hráče, slyšitelnou čepici a displej v tomto pořadí před tím, než vyvodíte závěry o rozhraní.\n\nStejné zveřejnění uvádí, že výbuch interaguje s kouřovými granátovými mraky a Molotovem nebo požárním ohněm. To je změna scény kolem výbuchu, odlišná od zdravotního zobrazení hráče. V přehrávání sledujte zdravotní informace před detonací a prostředí po ní. Oddělení těchto pozorování činí klip mnohem jednodušší vysvětlit někomu, kdo nebyl v okruhu."
+  },
+  "/news/workshop-call-to-arms-theme-check": {
+    "title": "Workshopy: umělecké dílo se shoduje s Valve's brief",
+    "description": "Kreativní červenec Valve přidělil Fairy Tales, Cryptids a Pop Art konkrétním typům položek. Zde je, jak si přečíst krátkou zprávu před přípravou předložení.",
+    "body": "Téma může dokonale přizpůsobit uměleckému dílu a stále patří do jiné kategorie předložení. Ve svém červencovém oznámení Call to Arms požádala Valve o zbraní Fairy Tales a dvě sbírky nálepek, Cryptids a Pop Art. Rozdíl je důležitý při přípravě položky v nástroji Counter-Strike 2 Workshop Tool.\n\n## Nejprve zkontrolujte typ položky\n\nZačněte s plánovaným výstupem. Zbrojový závěr patří s zbraní shromažďování krátké. Kabelka patří s jedním z dvou kabelkových listů uvedených v tomto oznámení. Napište typ položky a zamýšlenou sbírku do svých pracovních poznámek tak, aby sdružení následovalo umění od prvního skitu až po předložení.\n\nSpolečnost Valve umělce vyzývá, aby si v nástroji Workshop vybrala vhodnou možnost a říká, že začlenění vyžaduje souhlas s dodatečnými podmínkami. Tyto podmínky si přečtěte prostřednictvím oficiálního rozhraní předložení před potvrzením. V červencové zprávě dokládají, co Valve požádal v té době. Každý, kdo se připravuje na novou předložení dnes by měl zkontrolovat aktuální možnosti v nástroji před tím, než se bude věnovat další práci staršímu krátkosti."
+  },
+  "/news/workshop-maps-play-menu": {
+    "title": "Nalezení stažených map workshopu v menu CS2",
+    "description": "Valve přidala ovladače play-menu ke staženým mapám workshopu. Použijte je k oddělení najít mapu ve vaší knihovně od výběru oficiálního shromažďování.",
+    "body": "Když vás člen týmu požádá, abyste otevřeli konkrétní mapu workshopu, první otázkou je, zda je tato mapa již stažena. Valve přidala tlačítka do nabídky hry konkrétně pro správu stažených map Workshop v říjnovém aktualizacím. To je užitečné místo k zahájení, když je položka na vašem stroji, ale nemůžete ji najít mezi oficiálními kousky.\n\n## Souhlas na mapě před spuštěním\n\nPožádejte skupinu, aby sdílela stránku položky workshopu a název zobrazení. Podobné jména a staré praxe pokyny mohou jinak vést různé lidi k různým položkám. Podívejte se na název proti staženému mapu, který je zobrazen v menu hry, a pak postupujte podle vlastních pokynů této mapy pro cvičení.\n\nV poznámce o vydání jsou popsány kontroly řízení pro stažené mapy. Není oznámeno, že se každá mapa workshopu připojila k oficiálnímu zápasu. Pokud je vaším cílem oficiální soutěžní nebo náhodná hra, použijte příslušný oficiální pásk. Pokud je váš cíl konkrétním tvůrcím praktickým prostředím, je položka workshopu a její popis užitečnějšími odkazy."
+  },
+  "/news/workshop-hostage-events": {
+    "title": "Pracovní mapa logika: následovat interakci rukojmí",
+    "description": "Aktualizace skenování mapy CS2 společnosti Valve poskytuje tvůrcům oddělené události pro pickup, potrat, pátrání a záchranu. Tento rozdíl pomáhá diagnostikovat scénář, který končí příliš brzy.",
+    "body": "Scénář vlastního zajatce musí vědět, zda interakce začala, selhala nebo skončila. Léčba každého pokusu o pickup jako úspěšného záchrany může skončit kolo, než hráč dokonce opustí místnost. Aktualizace mapy na říjnu společnosti Valve vystavuje pro tyto okamžiky odlišné události.\n\n## Zobrazit jednu interakci najednou\n\nVyslání poznámky seznam pickup start, pickup potrat, drop, záchrana a zabíjení události. Pro soukromý test workshopu zaznamenáte jména událostí, jak se vyskytují, a porovnejte sekvenci s akcí, kterou testér skutečně provedl. Provedněte jeden nepřerušený pickup, pak úmyslně zrušit další. Pokud se scénář na obou pokusech vyvíjí, dvě sekvence ukazují, kde jeho sledování stavu potřebuje pozornost.\n\nValve rovněž uvádí dotazování o samotném zajatci, včetně toho, zda je odvezen, přepravován nebo zachráněn. Tyto dotazy jsou užitečné při kontrole aktuálního stavu, zatímco sekvence událostí zaznamenává, jak se scénář k němu dostal. Rozlišování dvou dává autor mapy přesnější zprávu o chybách než screenshot kruhu, který skončil nečekaně."
+  },
+  "/news/cologne-ranked-stickers-retrospective": {
+    "title": "Co je Cologne Ranked Series sticker rekordy",
+    "description": "Zpětná zpráva o Cologne Ranked Series vysvětluje, co design záznamy, jak Valve popsal ceny, a proč červenec obchodní oznámení je historické informace.",
+    "body": "Dva stickers mohou mít stejný tým a stále představují různé momenty v Major. V červenci Valve oznámil, že představil Cologne Ranked Series, jehož design ukazuje konečné postavení týmu. Pro někoho, kdo identifikuje předmět po turnaji, je dokončovací pozice užitečnou rozlišení od designu série událostí.\n\n## Přečtěte si původní cenovou poznámku v kontextu\n\nValve uvedla, že dřívější dynamický cenový systém prokázal relativní zájem hráčů a týmů, ale že ceny, které produkovala, byly nepřiměřené. Popsal Ranked Series jako levnější a zároveň zachoval vztahy mezi hráči a týmy z Event Series v době této aktualizace. Tato zpráva se týká původních cen obchodu. Nejedná se o aktuální cenový seznam pro jednotlivé položky.\n\nOznámení dal 29. září jako lhůtu pro nákup obchodu a řekl, že polovina royalties podporovala účastníky a organizátora. Při dokumentaci kolekce nyní, udržujte název série, turnaj a nahrávky stojí spolu. Původní poznámka je užitečným důkazem návrhu i po uplynutí popsaného nákupního okna."
+  },
+  "/giveaway": {
+    "title": "ČT2 Giveaway",
+    "description": "Vložte si zdarma CS2Police cenu s účtem Steam. Zkontrolujte ceny, způsobilost a dobu uzavření před vstupem."
+  }
+}

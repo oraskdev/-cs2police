@@ -41,7 +41,7 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <SiteSearch />
-          <HeaderAuth />
+          <div className="hidden min-h-9 w-[168px] items-center justify-end lg:flex"><HeaderAuth /></div>
           <MobileMenu nav={nav} />
         </div>
       </div>

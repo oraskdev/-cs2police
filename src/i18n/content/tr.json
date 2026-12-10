@@ -15,7 +15,12 @@
       "profile": "Steam profil denetleyici",
       "guide": "CS2'de hileci nasıl raporlanır"
     },
-    "bullets": ["Toplu raporda vaka kaydedilir", "90 günlük yasak takibi", "Asla Steam şifresi istemeyiz", "Arkadaşlarınızı şaka olsun diye raporlamayın"],
+    "bullets": [
+      "Toplu raporda vaka kaydedilir",
+      "90 günlük yasak takibi",
+      "Asla Steam şifresi istemeyiz",
+      "Arkadaşlarınızı şaka olsun diye raporlamayın"
+    ],
     "figures": {
       "label": "Canlı rakamlar",
       "players": "Şu anda çevrim içi CS2 oyuncusu",
@@ -29,40 +34,93 @@
       "maps": "Bölge adları olan harita",
       "mapsSub": "Özgün şemalar"
     },
-    "popular": { "eyebrow": "Popüler araçlar", "title": "Oyuncuların her gün kullandığı araçlar", "lead": "Her araç ücretsizdir, hesap gerektirmez ve formülünü veya veri kaynağını belirtir.", "all": "{n} aracın tümü" },
+    "popular": {
+      "eyebrow": "Popüler araçlar",
+      "title": "Oyuncuların her gün kullandığı araçlar",
+      "lead": "Her araç ücretsizdir, hesap gerektirmez ve formülünü veya veri kaynağını belirtir.",
+      "all": "{n} aracın tümü"
+    },
     "how": {
       "eyebrow": "Nasıl çalışır",
       "title": "Şüpheden düzgün bir rapora üç adımda",
       "step": "Adım {n}",
       "steps": [
-        { "t": "Hesabı doğrulayın", "d": "Bir profil bağlantısı veya SteamID yapıştırın. Hesabı resmi Steam Web API üzerinden doğrular ve herkese açık yasak kaydını gösteririz." },
-        { "t": "Raporu gönderin", "d": "Şimdi Raporla tek bir rapor gönderir. Toplu Rapor daha güçlü seçenektir: aynı oyuncu için beşer beşer yirmi rapor, 2,99 $ karşılığında." },
-        { "t": "Yasağı takip ederiz", "d": "Ücretli bir toplu rapor vakayı hesabınıza kaydeder. Herkese açık yasak kaydını 90 gün boyunca izler ve bir yasak görünürse sizi bilgilendiririz." }
+        {
+          "t": "Hesabı doğrulayın",
+          "d": "Bir profil bağlantısı veya SteamID yapıştırın. Hesabı resmi Steam Web API üzerinden doğrular ve herkese açık yasak kaydını gösteririz."
+        },
+        {
+          "t": "3. Raporu kendiniz gönderin",
+          "d": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+        },
+        {
+          "t": "Yasağı takip ederiz",
+          "d": "Ücretli bir toplu rapor vakayı hesabınıza kaydeder. Herkese açık yasak kaydını 90 gün boyunca izler ve bir yasak görünürse sizi bilgilendiririz."
+        }
       ],
       "note": "Vakanın kaydedilmesini ve 90 günlük yasak takibini istediğinizde kullanmanız gereken seçenek Toplu Rapor'dur.",
       "noteLink": "Rapor sayfasını açın"
     },
     "mass": {
       "eyebrow": "Toplu Rapor",
-      "title": "Bir hilecinin cezalandırılması gerektiğinde en iyi seçenek",
-      "lead": "Tek bir rapor tek bir nottur. Toplu rapor bunu tekrarlar, vakayı kaydeder ve bir yasak görünene ya da 90 gün geçene kadar hesabı izler.",
+      "title": "Toplu Rapor ve vaka takibi",
+      "lead": "Ücretli Toplu Rapor, kayıtlı vakalar ve 90 günlük yasak takibi şu anda İngilizce rapor sayfasında sunulmaktadır.",
       "cards": [
-        { "t": "Bir değil, yirmi rapor", "d": "Toplu Rapor aynı oyuncuyu beşer beşer yirmi kez raporlar, böylece vaka tek seferlik kalmaz." },
-        { "t": "Vaka hesabınızda kalır", "d": "Toplu raporu başlattığınızda oyuncu, SteamID ve sebep kaydedilir. Daha sonra geri dönebilirsiniz." },
-        { "t": "90 günlük yasak takibi", "d": "Ödemeden sonra herkese açık Steam yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC, oyun veya topluluk yasağı görünürse sizi bilgilendiririz." }
+        {
+          "t": "3. Raporu kendiniz gönderin",
+          "d": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+        },
+        {
+          "t": "Vaka hesabınızda kalır",
+          "d": "Toplu raporu başlattığınızda oyuncu, SteamID ve sebep kaydedilir. Daha sonra geri dönebilirsiniz."
+        },
+        {
+          "t": "90 günlük yasak takibi",
+          "d": "Ödemeden sonra herkese açık Steam yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC, oyun veya topluluk yasağı görünürse sizi bilgilendiririz."
+        }
       ],
-      "cta": "Bir oyuncuyu toplu raporla"
+      "cta": "Rapor"
     },
-    "guides": { "eyebrow": "Rehberler", "title": "Düzelt, ayarla, anla", "all": "Tüm rehberler", "englishNote": "Rehberler İngilizcedir." },
-    "faqHead": { "eyebrow": "SSS", "title": "Net yanıtlar", "lead": "Tek bir rapor gördüğünüzü kayda geçirir. Toplu rapor ise bir hileciye daha fazla baskı yapmanın ve bir yasak gelirse haberdar olmanın yoludur." },
+    "guides": {
+      "eyebrow": "Rehberler",
+      "title": "Düzelt, ayarla, anla",
+      "all": "Tüm rehberler",
+      "englishNote": "Rehberler İngilizcedir."
+    },
+    "faqHead": {
+      "eyebrow": "SSS",
+      "title": "Net yanıtlar",
+      "lead": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+    },
     "faq": [
-      { "q": "CS2Police bir rapor botu mu?", "a": "Şimdi Raporla tek bir rapor gönderir. Toplu Rapor (2,99 $) daha güçlü seçenektir: aynı oyuncu için yirmi rapor, hesabınızda kayıtlı bir vaka ve 90 günlük takip. Bu süre içinde herkese açık bir Steam yasağı görünürse sizi bilgilendiririz. Birinin kuralları çiğnediğine inanmıyorsanız onu raporlamayın ve arkadaşlarınızı şaka olsun diye toplu raporlamayın." },
-      { "q": "Bir hileciyi cezalandırmanın en iyi yolu neden toplu rapor?", "a": "Tek bir rapor tek bir nottur. Toplu rapor aynı vakayı beşer beşer yirmi kez tekrarlar, böylece rapor daha zor göz ardı edilir. Ayrıca vakayı kaydeder ve hesabı 90 gün boyunca izler. Herkese açık Steam kaydında bir yasak görünürse bildirim alırsınız. Yasağı yalnızca Valve verir." },
-      { "q": "Yasaklanırlarsa bana haber verilecek mi?", "a": "Evet, ücretli bir toplu raporda. Herkese açık yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC yasağı, oyun yasağı veya topluluk yasağı görünürse sizi bilgilendiririz. Tek bir ücretsiz rapor bu takibi içermez." },
-      { "q": "CS2Police'in Valve, Steam veya polisle bir bağlantısı var mı?", "a": "Hayır. Bağımsız bir topluluk hizmetidir. Ad, adil oyuna bir göndermedir; bir yetki iddiası değildir." },
-      { "q": "Giriş yapmam gerekiyor mu?", "a": "Hayır. Profil kontrolleri, rapor hazırlama ve tüm hesaplayıcılar hesap olmadan çalışır. Steam ile giriş yalnızca özel vakaları kaydetmek, yasak değişikliği izleme listesini kullanmak veya isteğe bağlı Gelişmiş Rapor'u satın almak için gerekir." },
-      { "q": "Steam ile giriş yaptığımda ne alıyorsunuz?", "a": "Yalnızca Steam'in resmi girişiyle doğrulanan herkese açık SteamID'nizi. Şifrenizi, Steam Guard kodlarınızı veya oturum çerezlerinizi asla görmeyiz ve istemeyiz." },
-      { "q": "Veriler nereden geliyor?", "a": "Profil ve yasak bilgileri resmi Steam Web API'sinden gelir ve alındığı zamanla birlikte gösterilir. Steam yanıt vermezse tahmin etmek yerine verinin mevcut olmadığını söyleriz." }
+      {
+        "q": "CS2Police bir rapor botu mu?",
+        "a": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+      },
+      {
+        "q": "CS2 rapor aracı ücretsiz mi?",
+        "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz."
+      },
+      {
+        "q": "Yasaklanırlarsa bana haber verilecek mi?",
+        "a": "Evet, ücretli bir toplu raporda. Herkese açık yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC yasağı, oyun yasağı veya topluluk yasağı görünürse sizi bilgilendiririz. Tek bir ücretsiz rapor bu takibi içermez."
+      },
+      {
+        "q": "CS2Police'in Valve, Steam veya polisle bir bağlantısı var mı?",
+        "a": "Hayır. Bağımsız bir topluluk hizmetidir. Ad, adil oyuna bir göndermedir; bir yetki iddiası değildir."
+      },
+      {
+        "q": "Giriş yapmam gerekiyor mu?",
+        "a": "Hayır. Profil kontrolleri, rapor hazırlama ve tüm hesaplayıcılar hesap olmadan çalışır. Steam ile giriş yalnızca özel vakaları kaydetmek, yasak değişikliği izleme listesini kullanmak veya isteğe bağlı Gelişmiş Rapor'u satın almak için gerekir."
+      },
+      {
+        "q": "Steam ile giriş yaptığımda ne alıyorsunuz?",
+        "a": "Yalnızca Steam'in resmi girişiyle doğrulanan herkese açık SteamID'nizi. Şifrenizi, Steam Guard kodlarınızı veya oturum çerezlerinizi asla görmeyiz ve istemeyiz."
+      },
+      {
+        "q": "Veriler nereden geliyor?",
+        "a": "Profil ve yasak bilgileri resmi Steam Web API'sinden gelir ve alındığı zamanla birlikte gösterilir. Steam yanıt vermezse tahmin etmek yerine verinin mevcut olmadığını söyleriz."
+      }
     ]
   },
   "/report-now": {
@@ -76,11 +134,26 @@
     "step1Lead": "Steam profil bağlantısını veya SteamID'yi yapıştırın ve avatar ile adın gördüğünüz oyuncuyla eşleştiğini kontrol edin.",
     "step2": "2. Ne gördüğünüzü seçin",
     "categories": [
-      { "t": "Nişan hilesi (aimbot)", "d": "Yazılım destekli görünen nişangâh kilitlenmeleri, ani dönüşler veya flick'ler." },
-      { "t": "Duvar hilesi (wallhack)", "d": "Hiçbir bilgi olmadan oyuncuları katı engellerin arkasından takip etmek veya önceden nişan almak." },
-      { "t": "Diğer hileler", "d": "Nişan veya duvar dışında hız, hareket ya da başka hile yazılımları." },
-      { "t": "Trollük (griefing)", "d": "Kendi takımını kasıtlı olarak sabote etmek: takım hasarı, yol kesme veya maçı satmak." },
-      { "t": "Taciz edici iletişim", "d": "Taciz edici ses, yazılı sohbet, ad veya avatar." }
+      {
+        "t": "Nişan hilesi (aimbot)",
+        "d": "Yazılım destekli görünen nişangâh kilitlenmeleri, ani dönüşler veya flick'ler."
+      },
+      {
+        "t": "Duvar hilesi (wallhack)",
+        "d": "Hiçbir bilgi olmadan oyuncuları katı engellerin arkasından takip etmek veya önceden nişan almak."
+      },
+      {
+        "t": "Diğer hileler",
+        "d": "Nişan veya duvar dışında hız, hareket ya da başka hile yazılımları."
+      },
+      {
+        "t": "Trollük (griefing)",
+        "d": "Kendi takımını kasıtlı olarak sabote etmek: takım hasarı, yol kesme veya maçı satmak."
+      },
+      {
+        "t": "Taciz edici iletişim",
+        "d": "Taciz edici ses, yazılı sohbet, ad veya avatar."
+      }
     ],
     "step3": "3. Raporu kendiniz gönderin",
     "inGameTitle": "Maç sırasında (en faydalısı)",
@@ -107,12 +180,30 @@
     "faqGuideLink": "CS2 hileci raporlama rehberini",
     "faqBotsLink": "CS2 rapor botları ile toplu raporların farkını",
     "faq": [
-      { "q": "CS2 rapor aracı ücretsiz mi?", "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz." },
-      { "q": "Bir CS2 oyuncusunu nasıl raporlarım?", "a": "CS2 rapor aracıyla Steam profilini kontrol edin ve bizzat gözlemlediğiniz şeye uyan kategoriyi seçin. Doğru bir raporu oyun içi skor tablosundan veya resmi Steam profilinden gönderin." },
-      { "q": "Birini yalnızca SteamID ile raporlayabilir miyim?", "a": "Profil denetleyici bir SteamID64, steamcommunity.com/profiles bağlantısı veya özel bir Steam profil URL'si kabul eder. Doğru hesabı bulduğunuzdan emin olmak için dönen herkese açık profili kontrol edin." },
-      { "q": "Bir CS2 raporlama sitesi yasak garanti edebilir mi?", "a": "Hayır. Yasağı yalnızca Valve ya da ilgili oyun veya sunucu işletmecisi verebilir. Üçüncü taraf bir sitede gösterilen bir referans, Steam'in raporu aldığının veya incelediğinin kanıtı değildir." },
-      { "q": "Hangi CS2 hile raporu kategorisini kullanmalıyım?", "a": "Gördüğünüzü en iyi anlatan kategoriyi seçin: nişan hilesi, duvar hilesi, diğer hileler, trollük veya taciz edici iletişim. Oyuncuları yalnızca hesap yaşı, profil gizliliği veya geçmiş yasaklar nedeniyle raporlamayın." },
-      { "q": "CS2 rapor aracı ile rapor botu arasındaki fark nedir?", "a": "Rapor hazırlama aracı, doğru herkese açık profili bulmanıza ve gerçeklere dayalı bir rapor düzenlemenize yardımcı olur. Otomatik rapor botları tekrarlanan veya koordineli raporlar gönderir. Rapor sayısı hile kanıtı ya da garantili bir yasak yolu değildir." }
+      {
+        "q": "CS2 rapor aracı ücretsiz mi?",
+        "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz."
+      },
+      {
+        "q": "Bir CS2 oyuncusunu nasıl raporlarım?",
+        "a": "CS2 rapor aracıyla Steam profilini kontrol edin ve bizzat gözlemlediğiniz şeye uyan kategoriyi seçin. Doğru bir raporu oyun içi skor tablosundan veya resmi Steam profilinden gönderin."
+      },
+      {
+        "q": "Birini yalnızca SteamID ile raporlayabilir miyim?",
+        "a": "Profil denetleyici bir SteamID64, steamcommunity.com/profiles bağlantısı veya özel bir Steam profil URL'si kabul eder. Doğru hesabı bulduğunuzdan emin olmak için dönen herkese açık profili kontrol edin."
+      },
+      {
+        "q": "Bir CS2 raporlama sitesi yasak garanti edebilir mi?",
+        "a": "Hayır. Yasağı yalnızca Valve ya da ilgili oyun veya sunucu işletmecisi verebilir. Üçüncü taraf bir sitede gösterilen bir referans, Steam'in raporu aldığının veya incelediğinin kanıtı değildir."
+      },
+      {
+        "q": "Hangi CS2 hile raporu kategorisini kullanmalıyım?",
+        "a": "Gördüğünüzü en iyi anlatan kategoriyi seçin: nişan hilesi, duvar hilesi, diğer hileler, trollük veya taciz edici iletişim. Oyuncuları yalnızca hesap yaşı, profil gizliliği veya geçmiş yasaklar nedeniyle raporlamayın."
+      },
+      {
+        "q": "CS2 rapor aracı ile rapor botu arasındaki fark nedir?",
+        "a": "Rapor hazırlama aracı, doğru herkese açık profili bulmanıza ve gerçeklere dayalı bir rapor düzenlemenize yardımcı olur. Otomatik rapor botları tekrarlanan veya koordineli raporlar gönderir. Rapor sayısı hile kanıtı ya da garantili bir yasak yolu değildir."
+      }
     ]
   },
   "/steam-profile-checker": {
@@ -303,18 +394,310 @@
     "description": "CS2 hileci raporlama rehberi: nişan hilesi, duvar hilesi ve trollüğü resmi oyun içi skor tablosundan veya Steam profilinden raporlayın ve sonrasında ne olduğunu görün.",
     "summary": "En faydalı rapor, maç hâlâ sürerken skor tablosundan oyun içinde verdiğiniz rapordur, çünkü o maça bağlıdır. Daha sonra oyuncunun Steam profilinden yazılı bir rapor ekleyebilirsiniz. Valve size sonucu söylemez ve Steam Destek, kimsenin yalnızca raporlar yüzünden VAC yasağı almadığını belirtir.",
     "sections": [
-      { "heading": "CS2 raporlama: kısa özet", "body": "1. Gördüğünüze uyan kategoriyle, skor tablosundan **oyun içinde, bir kez** raporlayın.\n2. Faydalı ayrıntılarınız varsa (harita, tarih, raundlar), **oyuncunun Steam profilinden yazılı bir rapor** ekleyin.\n3. Oynamaya devam edin. Maçtan çıkmayın, oylama savaşı başlatmayın ve oyuncuyu herkesin önünde suçlamayın.\n\nBu sayfadaki diğer her şey bu üç adımı açıklar ve sonrasında ne olacağı konusunda dürüsttür." },
-      { "heading": "Yöntem 1: skor tablosundan oyun içinde raporlama", "body": "En önemli rapor budur, çünkü ikinizin de bulunduğu maça bağlıdır.\n\n1. Skor tablosu tuşunu basılı tutun (varsayılan olarak **Tab**).\n2. Skor tablosunda fare imleci almak için ikincil ateş tuşunuza basın (varsayılan olarak **farenin sağ tuşu**).\n3. Oyuncunun adına tıklayın ve **Raporla**'yı seçin.\n4. Uygun kategoriyi işaretleyip gönderin.\n\nSteam Destek bu akışı belgeler ve hile kategorilerini duvar hilesi, nişan hilesi ve diğer hileler olarak adlandırır. Makalesinde hâlâ CS:GO başlığı bulunsa da skor tablosu akışı Counter-Strike 2'de aynıdır. Pencere, taciz edici iletişim ve trollük için hile dışı kategoriler de sunar; tam etiketler güncellemeler arasında değişebilir, bu yüzden her şeyi işaretlemek yerine en yakın eşleşmeyi seçin.\n\n### Doğru kategoriyi seçmek\n\n| Ne gördünüz | Uygun kategori |\n| --- | --- |\n| Oyuncuları duvarların arkasından takip etmek, her raund görünmeyen pozisyonlara önceden nişan almak | Duvar hilesi |\n| Anlık kilitlenmeler, imkânsız sprey kontrolü, başka yöne bakarken isabet ettirmek | Nişan hilesi |\n| Yazılım desteğine benzeyen diğer her şey | Diğer hileler |\n| Takım hasarı, yol kesme, raundları kasıtlı olarak satmak | Trollük |\n| Hakaret, taciz, seste veya yazıda spam | Taciz edici iletişim seçeneği |\n\nHile yaptığına inandığınız birine trollük raporu vermek (ya da tersi) kimseye yardımcı olmaz. Doğru olun ve kendinize karşı dürüst olun: iyi oyuncular ve şanslı raundlar o an şüpheli görünebilir. Emin değilseniz önce demoyu izleyin. [CS2 demolarını izleme ve indirme](/guides/how-to-watch-and-download-cs2-demos) rehberimiz nasıl yapılacağını gösterir (İngilizce)." },
-      { "heading": "Yöntem 2: Steam profilinden raporlama", "body": "Profil raporu yazılı bağlam eklemenizi sağlar. Steam Destek adımları şöyle açıklar:\n\n1. Oyuncunun Steam Topluluğu profilini açın. Maç sırasında Steam Arayüzü için **Shift+Tab**'a basın, Arkadaşlar panelinde **Oyuncuları Görüntüle**'ye tıklayın ve oyuncuyu seçin.\n2. Profilin sağ üstündeki **...** düğmesine tıklayın.\n3. **Oyuncuyu Bildir**'i seçin.\n4. **Bir oyunda hile yapıyor**'u, ardından **Bu hesabı incelemeye gönder**'i seçin.\n5. Oyunun adını yazın, ne olduğunu anlatın ve gönderin.\n\nAçıklamayı kısa ve gerçeklere dayalı tutun: harita, tarih ve yaklaşık saat, maç sonucunuz ve incelenmeye değer raundlar. \"7., 11. ve 14. raund, B'de smoke'un içinden takip ediyor\" faydalıdır. \"Belli ki hileci, banlayın\" değildir. [Rapor asistanı](/report-now) doğru profili bulduğunuzu kontrol etmenize yardımcı olur ve bu ayrıntıların özel bir notunu tutar; [demo yer imi aracı](/cs2-demo-bookmarks) da raund ve tick referanslarını bir arada tutar. Hiçbiri sizin yerinize bir şey göndermez. Raporu kendiniz gönderirsiniz." },
-      { "heading": "Raporladıktan sonra ne olur", "body": "Valve'ın herkese açık olarak söyledikleri şunlardır, fazlası değil:\n\n- **Raporlar tek başına kimseye VAC yasağı getirmez.** Steam Destek bunu doğrudan belirtir ve başka etkenlerin de dikkate alındığını ekler.\n- **VAC otomatik bir tespit sistemidir.** VAC korumalı bir sunucuya bağlı bilgisayarda hile yazılımı arar. Bir rapor tek başına VAC yasağını tetiklemez.\n- **Demo incelemesi vardır.** Nisan 2024'te Valve'ın sürüm notları \"güvenilir ortaklar tarafından maç demosu incelemesini sağlamak için\" bir Overwatch sistemi ekledi. Valve, inceleyenlerin kim olduğunu veya vakaların nasıl seçildiğini yayımlamadı.\n- **Canlı maçlar iptal edilebilir.** Steam Destek'in bekleme süresi makalesine göre, VAC'ın oynanışını düzensiz bulduğu oyuncuların bağlantısı kesilir ve bekleme süresi alırlar; partilerindeki oyuncular da öyle.\n- **Hilecilerle parti kurmanın bir bedeli vardır.** CS2 çıkış notlarına göre parti üyeleri hile yapmaktan suçlu bulunup kalıcı olarak yasaklandığında, onlarla oynayanlar Profil Rütbesi ve CS Rating kaybeder.\n- **Trollük raporları bekleme süresine yol açabilir.** Steam Destek'e göre aşırı sayıda oyun içi trollük raporu alan oyunculara, kötüye kullanıma karşı önlemlerle birlikte rekabetçi bekleme süresi verilebilir." },
-      { "heading": "Yapılmaması gerekenler", "body": "- **Steam'de SteamID veya suçlama paylaşmayın.** Steam Destek, kullanıcılardan Steam tartışmalarında SteamID, hile veya hile sitelerine bağlantı paylaşmamalarını ister. Herkesin önünde suçlamalar, yanıldığınızda da çok hızlı bir şekilde tacize dönüşür.\n- **Maçı terk etmeyin.** Çıkmak size bekleme süresi verir; diğer oyuncuya hiçbir şey yapmaz.\n- **Yasak için baskı yapmak amacıyla raporları koordine etmeyin veya tekrarlamayın.** Rapor sayısının neden hile kanıtı ya da garantili yasak olmadığını öğrenmek için [CS2 rapor botları ve toplu raporlama açıklaması](/cs2-report-bot) sayfasına bakın (İngilizce).\n- **Hırsla raporlamayın.** Kuralları çiğnemeyen bir oyuncuya karşı verilen rapor, çalışmasını istediğiniz bir sistemde gürültüdür." },
-      { "heading": "Topluluk ve üçüncü taraf sunucular", "body": "Yukarıdaki adımlar Valve'ın resmi sunucuları için geçerlidir. Bir topluluk sunucusunda veya üçüncü taraf bir eşleştirme platformunda, o sunucunun yöneticilerine raporlayın ya da o platformun kendi araçlarını kullanın. Steam Destek orada olanlar hakkında işlem yapamaz." }
+      {
+        "heading": "CS2 raporlama: kısa özet",
+        "body": "1. Gördüğünüze uyan kategoriyle, skor tablosundan **oyun içinde, bir kez** raporlayın.\n2. Faydalı ayrıntılarınız varsa (harita, tarih, raundlar), **oyuncunun Steam profilinden yazılı bir rapor** ekleyin.\n3. Oynamaya devam edin. Maçtan çıkmayın, oylama savaşı başlatmayın ve oyuncuyu herkesin önünde suçlamayın.\n\nBu sayfadaki diğer her şey bu üç adımı açıklar ve sonrasında ne olacağı konusunda dürüsttür."
+      },
+      {
+        "heading": "Yöntem 1: skor tablosundan oyun içinde raporlama",
+        "body": "En önemli rapor budur, çünkü ikinizin de bulunduğu maça bağlıdır.\n\n1. Skor tablosu tuşunu basılı tutun (varsayılan olarak **Tab**).\n2. Skor tablosunda fare imleci almak için ikincil ateş tuşunuza basın (varsayılan olarak **farenin sağ tuşu**).\n3. Oyuncunun adına tıklayın ve **Raporla**'yı seçin.\n4. Uygun kategoriyi işaretleyip gönderin.\n\nSteam Destek bu akışı belgeler ve hile kategorilerini duvar hilesi, nişan hilesi ve diğer hileler olarak adlandırır. Makalesinde hâlâ CS:GO başlığı bulunsa da skor tablosu akışı Counter-Strike 2'de aynıdır. Pencere, taciz edici iletişim ve trollük için hile dışı kategoriler de sunar; tam etiketler güncellemeler arasında değişebilir, bu yüzden her şeyi işaretlemek yerine en yakın eşleşmeyi seçin.\n\n### Doğru kategoriyi seçmek\n\n| Ne gördünüz | Uygun kategori |\n| --- | --- |\n| Oyuncuları duvarların arkasından takip etmek, her raund görünmeyen pozisyonlara önceden nişan almak | Duvar hilesi |\n| Anlık kilitlenmeler, imkânsız sprey kontrolü, başka yöne bakarken isabet ettirmek | Nişan hilesi |\n| Yazılım desteğine benzeyen diğer her şey | Diğer hileler |\n| Takım hasarı, yol kesme, raundları kasıtlı olarak satmak | Trollük |\n| Hakaret, taciz, seste veya yazıda spam | Taciz edici iletişim seçeneği |\n\nHile yaptığına inandığınız birine trollük raporu vermek (ya da tersi) kimseye yardımcı olmaz. Doğru olun ve kendinize karşı dürüst olun: iyi oyuncular ve şanslı raundlar o an şüpheli görünebilir. Emin değilseniz önce demoyu izleyin. [CS2 demolarını izleme ve indirme](/guides/how-to-watch-and-download-cs2-demos) rehberimiz nasıl yapılacağını gösterir (İngilizce)."
+      },
+      {
+        "heading": "Yöntem 2: Steam profilinden raporlama",
+        "body": "Profil raporu yazılı bağlam eklemenizi sağlar. Steam Destek adımları şöyle açıklar:\n\n1. Oyuncunun Steam Topluluğu profilini açın. Maç sırasında Steam Arayüzü için **Shift+Tab**'a basın, Arkadaşlar panelinde **Oyuncuları Görüntüle**'ye tıklayın ve oyuncuyu seçin.\n2. Profilin sağ üstündeki **...** düğmesine tıklayın.\n3. **Oyuncuyu Bildir**'i seçin.\n4. **Bir oyunda hile yapıyor**'u, ardından **Bu hesabı incelemeye gönder**'i seçin.\n5. Oyunun adını yazın, ne olduğunu anlatın ve gönderin.\n\nAçıklamayı kısa ve gerçeklere dayalı tutun: harita, tarih ve yaklaşık saat, maç sonucunuz ve incelenmeye değer raundlar. \"7., 11. ve 14. raund, B'de smoke'un içinden takip ediyor\" faydalıdır. \"Belli ki hileci, banlayın\" değildir. [Rapor asistanı](/report-now) doğru profili bulduğunuzu kontrol etmenize yardımcı olur ve bu ayrıntıların özel bir notunu tutar; [demo yer imi aracı](/cs2-demo-bookmarks) da raund ve tick referanslarını bir arada tutar. Hiçbiri sizin yerinize bir şey göndermez. Raporu kendiniz gönderirsiniz."
+      },
+      {
+        "heading": "Raporladıktan sonra ne olur",
+        "body": "Valve'ın herkese açık olarak söyledikleri şunlardır, fazlası değil:\n\n- **Raporlar tek başına kimseye VAC yasağı getirmez.** Steam Destek bunu doğrudan belirtir ve başka etkenlerin de dikkate alındığını ekler.\n- **VAC otomatik bir tespit sistemidir.** VAC korumalı bir sunucuya bağlı bilgisayarda hile yazılımı arar. Bir rapor tek başına VAC yasağını tetiklemez.\n- **Demo incelemesi vardır.** Nisan 2024'te Valve'ın sürüm notları \"güvenilir ortaklar tarafından maç demosu incelemesini sağlamak için\" bir Overwatch sistemi ekledi. Valve, inceleyenlerin kim olduğunu veya vakaların nasıl seçildiğini yayımlamadı.\n- **Canlı maçlar iptal edilebilir.** Steam Destek'in bekleme süresi makalesine göre, VAC'ın oynanışını düzensiz bulduğu oyuncuların bağlantısı kesilir ve bekleme süresi alırlar; partilerindeki oyuncular da öyle.\n- **Hilecilerle parti kurmanın bir bedeli vardır.** CS2 çıkış notlarına göre parti üyeleri hile yapmaktan suçlu bulunup kalıcı olarak yasaklandığında, onlarla oynayanlar Profil Rütbesi ve CS Rating kaybeder.\n- **Trollük raporları bekleme süresine yol açabilir.** Steam Destek'e göre aşırı sayıda oyun içi trollük raporu alan oyunculara, kötüye kullanıma karşı önlemlerle birlikte rekabetçi bekleme süresi verilebilir."
+      },
+      {
+        "heading": "Yapılmaması gerekenler",
+        "body": "- **Steam'de SteamID veya suçlama paylaşmayın.** Steam Destek, kullanıcılardan Steam tartışmalarında SteamID, hile veya hile sitelerine bağlantı paylaşmamalarını ister. Herkesin önünde suçlamalar, yanıldığınızda da çok hızlı bir şekilde tacize dönüşür.\n- **Maçı terk etmeyin.** Çıkmak size bekleme süresi verir; diğer oyuncuya hiçbir şey yapmaz.\n- **Yasak için baskı yapmak amacıyla raporları koordine etmeyin veya tekrarlamayın.** Rapor sayısının neden hile kanıtı ya da garantili yasak olmadığını öğrenmek için [CS2 rapor botları ve toplu raporlama açıklaması](/cs2-report-bot) sayfasına bakın (İngilizce).\n- **Hırsla raporlamayın.** Kuralları çiğnemeyen bir oyuncuya karşı verilen rapor, çalışmasını istediğiniz bir sistemde gürültüdür."
+      },
+      {
+        "heading": "Topluluk ve üçüncü taraf sunucular",
+        "body": "Yukarıdaki adımlar Valve'ın resmi sunucuları için geçerlidir. Bir topluluk sunucusunda veya üçüncü taraf bir eşleştirme platformunda, o sunucunun yöneticilerine raporlayın ya da o platformun kendi araçlarını kullanın. Steam Destek orada olanlar hakkında işlem yapamaz."
+      }
     ],
     "faq": [
-      { "q": "CS2'de bir oyuncuyu raporlamak gerçekten bir işe yarıyor mu?", "a": "Rapor, Valve'ın sistemlerinin kullanabileceği bir sinyaldir, bir hüküm değildir. Steam Destek, kullanıcıların yalnızca raporlara dayanarak VAC yasağı almadığını ve başka etkenlerin de dikkate alındığını söyler. Valve raporların nasıl ağırlıklandırıldığını yayımlamaz." },
-      { "q": "Raporladığım oyuncu yasaklanırsa bana haber verilecek mi?", "a": "Valve garantili bir bildirim belgelemez ve hiçbir üçüncü taraf raporunuza ne olduğunu göremez. Oyuncunun Steam profilindeki herkese açık yasak kaydını daha sonra kontrol edebilirsiniz, ancak sonradan gelen bir yasak bunun raporunuz yüzünden olduğunu kanıtlamaz." },
-      { "q": "Birden fazla kez raporlamalı mıyım ya da arkadaşlarımdan da raporlamalarını mı istemeliyim?", "a": "Hayır. Valve rapor sayısının yasak getirdiğini hiçbir zaman söylemedi; koordineli veya otomatik raporlama sistemin kötüye kullanılmasıdır. Doğru kategoriyle verilmiş tek ve doğru bir oyun içi rapor meşru yoldur." },
-      { "q": "Bir topluluk sunucusundaki hileciyi nasıl raporlarım?", "a": "Steam Destek'e göre korumasız veya topluluk sunucularındaki hileler o sunucunun yöneticisine raporlanmalıdır. Steam Destek o sunuculardaki etkinlikler nedeniyle oyuncuları yasaklayamaz." }
+      {
+        "q": "CS2'de bir oyuncuyu raporlamak gerçekten bir işe yarıyor mu?",
+        "a": "Rapor, Valve'ın sistemlerinin kullanabileceği bir sinyaldir, bir hüküm değildir. Steam Destek, kullanıcıların yalnızca raporlara dayanarak VAC yasağı almadığını ve başka etkenlerin de dikkate alındığını söyler. Valve raporların nasıl ağırlıklandırıldığını yayımlamaz."
+      },
+      {
+        "q": "Raporladığım oyuncu yasaklanırsa bana haber verilecek mi?",
+        "a": "Valve garantili bir bildirim belgelemez ve hiçbir üçüncü taraf raporunuza ne olduğunu göremez. Oyuncunun Steam profilindeki herkese açık yasak kaydını daha sonra kontrol edebilirsiniz, ancak sonradan gelen bir yasak bunun raporunuz yüzünden olduğunu kanıtlamaz."
+      },
+      {
+        "q": "Birden fazla kez raporlamalı mıyım ya da arkadaşlarımdan da raporlamalarını mı istemeliyim?",
+        "a": "Hayır. Valve rapor sayısının yasak getirdiğini hiçbir zaman söylemedi; koordineli veya otomatik raporlama sistemin kötüye kullanılmasıdır. Doğru kategoriyle verilmiş tek ve doğru bir oyun içi rapor meşru yoldur."
+      },
+      {
+        "q": "Bir topluluk sunucusundaki hileciyi nasıl raporlarım?",
+        "a": "Steam Destek'e göre korumasız veya topluluk sunucularındaki hileler o sunucunun yöneticisine raporlanmalıdır. Steam Destek o sunuculardaki etkinlikler nedeniyle oyuncuları yasaklayamaz."
+      }
     ]
+  },
+  "/guides/vac-ban-vs-game-ban": {
+    "title": "VAC Game Ban vs Oyunun Yasaklanması Steam - Sen şikayet edebilir misin?",
+    "description": "Kimler tarafından karşılaştırıldığında VAC Oyunlar ve oyun yasakları, ne kadar sürede devam eder CS2Hangi detayları bir kamuoyunda kontrol edebilirsiniz? Steam Profil için",
+    "summary": "A VAC Yasa otomatik olarak yapılır Valve Anti-Cheat, bir makine üzerinde bir aldatmaca yazılımı tespit ederken VAC-Güvenli sunucular. bir oyun yasakları bir oyunun geliştiricisinin talimatlarına göre verilir; CS2 Bu geliştiriciler ValveHer ikisi de sürekli olarak Counter-Strike 2Ayrıca, kaldırılmamıştır Steam SupportVe kamu profili bir yasak var olduğunu gösterir ama neden değil.",
+    "sections": [
+      {
+        "heading": "Side-by-side karşılaştırma",
+        "body": "| | VAC yasak | Oyun Açıklaması (CS2) |\n| --- | --- | --- |\n| Kim karar verir | ValveAntikorlama Sisteminin Otomatik | Oyun geliştiricisi; için CS2 Bu da Valve |\n| Tipik trigger | Dolandırıcılık yazılımı bir makine ile bağlantılı bir VACGüvenli Sunucu | Dolandırıcılık, sıralama manipülasyonu, botlama veya otomatikleştirme, sunucular veya diğer oyuncularla müdahale |\n| Uzunluk | kalıcı | Sürekli içinde CS2 (Diğer geliştiriciler geçici yasakları seçebilir) |\n| İtiraz | Hiçbir; yanlış yasaklar soruşturma sonrasında otomatik olarak kaldırılır | Hiçbir için CS2 |\n| kaldırılmış tarafından Steam Support | Hayır | Hayır |\n| gösterime Steam Profil | Evet | Evet, kalıcı olarak |\n| Açıklanan nedenler | Hayır | Hayır |\n\nBu tabloya giren her şey Steam SupportSonunda listelenen kendi makaleleri."
+      },
+      {
+        "heading": "ne a VAC yasaklanıyor",
+        "body": "VAC Standı için Valve Anti-Cheat için Steam Support bir kullanıcıın bilgisayara yüklü dolandırıcılığı tespit eden otomatik bir sistem olarak tanımlar. VAC-Kaynakları tespit edilebilir bir aldatmaca ile bir makinenin güvenli sunucusu, sistem hesabı yasaklar VACBu oyun için güvenli sunucular.\n\nBu nokta Steam Support açıkça belirtmek üzere:\n\n- **Kalıcı ve müzakere edilemez.** Steam Support A'yı kaldıramaz VAC yasaklanmıştır\n- **Hiçbir itiraz yok.** Bir yasak yanlış olarak verildiğini tespit ederse, otomatik olarak kaldırılır.\n- **Hiçbir sebep verilmedi.** Valve hangi yazılımı tespit ettiğini söylemiyor, çünkü bu bilgi geliştiricileri aldatmaya yardımcı olurdu.\n- **Hesap sorumlu.** Bir yasak, o zamanlar hesabı kullanan başka birisi bile kalır.\n- **Server Admins’in yapamayacağı VAC yasaklanmıştır** Bir topluluk sunucusundan bir yasa, ayrı ve çok daha az ciddi olan bir sunucu yasağıdır.\n- **Hardware ve sürücüler başlatmaz VAC.** Sistem donanım yapılandırmaları ve güncellenmiş sürücüler bir yasak neden olmayacak şeyler olarak listelenir.\n- **Telefon numaraları hesapları bağlayabilir.** Oyunlar için, özellikleri kullanan oyunlar için, a VAC Yasa, ihlalin zamanında bir telefon numarasını paylaşan tüm hesaplar için geçerlidir.\n\nA VAC-Yakılan hesap oyunlarını tutar ve hala tek oyuncu, LAN ve güvenli olmayan sunucularda oynayabilir. yasaklanan oyunun için hesabı satamaz veya öğelerini başka bir hesabına aktaramaz, o oyunu hediye edemez ve oyunun merkezine içeriği yüklemek gibi bazı topluluk özelliklerini kaybeder."
+      },
+      {
+        "heading": "Oyunun yasaklanması nedir",
+        "body": "Oyun yasakları geliştiricilerin kullanabileceği şekilde tanıtıldı Valvekendi tespit ile yasak altyapısı. geliştiricinin diyor Valve Hesabın yasaklanması ve Valve Üçüncü taraf oyunları için, Steam Support Bu kararın sorumluluğundaki geliştiricinin kendisi olduğunu ve bu itirazların geliştiriciye gittiğini söylüyor.\n\nCounter-Strike 2 O kadar Valvekendi oyunları, bu yüzden CS2 Kurallar daha sıkı ve açık. Steam Support's CS2 Makale, bir oyuncu diğerlerinin zararına oyun sistemlerini çevirmeye veya müdahale etmeye çalışırken oyunun yasakları verilir ve bu örnekleri verir:\n\nDolandırıcılık\n- Bir Yetenek Grubu'nu rahatsız ederek veya yanlışlıkla yükselterek, eşleşme sıralamalarını manipüle etmek veya CS Rating.\n- Botting veya otomatik\n- Oyun sunucularının veya diğer oyuncuların normal işleyişine kasıtlı olarak müdahale etmek.\n\nAynı makale diyor CS2 Oyun yasakları kalıcıdır, itiraz edilemez, kim hesabı kullanıyor ne olursa olsun kaldırılmaz ve neden açıklanmamıştır.\n\nPratikte, bir oyun yasaklaması, bir yasaklama PC'nizde yazılım tespiti dışında başka bir şeyin nasıl sonuçlanabileceğidir, örneğin bir maç demo incelemesi. Valve Bu kararların nasıl yapıldığına dair detaylar açıklanmadı."
+      },
+      {
+        "heading": "Kayıtlar ne gösteriyor",
+        "body": "Herkesin görebileceği bir yasa dışı durum Steam Topluluk profili ve bizim gibi araçlar [VAC Yasa kontrolü(/vac-ban-checker) [Game Ban Checker için tıklayınız](/steam-game-ban-checker) Aynı kamu verilerini okuyun SteamWeb API’si: Bu veriler şunları içerir:\n\nHesabın ne olursa olsun VAC yasaklanmış ve **sayısı VAC yasak**;\n- O **Oyunun sayısı yasak**;\n- O **Son yasaktan bu yana**;\n- Hesabın bir topluluk yasası veya bir ekonomik (trade) yasası olup olmadığı.\n\nSteam Support yasak bilgilerin profillere iki sebepten eklendiğini söylüyor: böylece yasak kullanıcılar neden korunan sunuculara katılamıyorlarını anlamış ve diğer oyuncular şüpheli bir hesap aslında eşleşme'den kaldırılmış olup olmadığını görebilir."
+      },
+      {
+        "heading": "Kayıtların göstermediği şeyler",
+        "body": "Bu önemli, çünkü insanlar sürekli olarak aşırı okuma yasakları kaydediyor.\n\n- **Ama sebep değil.** dışarıda kimse Valve Belirli bir hesap neden yasaklanmış olduğunu biliyor.\n- **Her zaman oyun değil.** Toplumsal veriler bir sayım ve bir tarihtir. a VAC Rekor yasakları, yıllar önce tamamen farklı bir oyun için olabilir.\n- **Geçici cezalar değil.** Steam Support Ancak, sadece kalıcı oyun yasakları gösteriliyor. rekabetçi soğuk algınlığı ve geçici askıya alınması görünmez.\n- **Bir gün yasaklanmıyor.** “Son yasaklardan bu yana” sadece en son olanı ifade eder.\n- **Ama masum değil.** Bir yasak olaydan çok sonra gelebilir, bu yüzden temiz bir kayıt bugün dün gece maç hakkında az şey söylüyor.\n\nBu yüzden kayıt yasakları size bir gerçek anlatıyor: bu hesap bir noktada bu tür kalıcı bir yasak aldı. maçınızda neler olup bittiğinin kanıtı değildir ve temiz bir kayıt hiçbir şekilde kanıtı değildir.(/steam-profile-checker) Aynı sebepten dolayı bu belirsizlikleri işaret eder."
+      },
+      {
+        "heading": "Yasaklar yanlış olabilir mi?",
+        "body": "Çok nadir ama evet ve Valve dedi ki, o CS2 yayın notları, bir hata küçük sayıda kullanıcı yanlış almasına neden olan birkaç durum içerir. VAC yasaklar ve o zaman bu yasaklar, Ekim 2023'te (AMD uyumsuz grafik sürücüleri için geçerli), Aralık 2025 ve Ocak 2026'da da dahil olmak üzere tersine çevirildi. Steam Support's politikası: hiçbir itiraz formu yoktur, ancak yanlışlıkla verilen yasaklar geri döndürülür Valve.\n\nEğer bu durumun size gerçekleştiğine inanıyorsanız, okuyun [sizin yanlış yasaklandığınızda veya bildirildiğinde ne yapmalısınız](/guides/what-to-do-if-you-are-falsely-banned-or-reported) Başka bir şey yapmadan önce."
+      },
+      {
+        "heading": "yasak olmayan diğer kısıtlamalar",
+        "body": "- **Rekabetçi Soğutma** Sınırlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlı tutarlıCS2 Soğutma ve rekabet yasakları)(/guides/cs2-cooldowns-and-competitive-bans).\n- **Topluluk yasaları ve ticaret yasaları** Olarak Steam Konu Sınırlamaları Hakkında Steam Oyunda bir aldatmaca değil, bir oyun için.\n- **Server Yasağı** Bir topluluk sunucusunun operatöründen gelir ve yalnızca orada uygulanır.\n\nBir kamu yasak kaydı değişiklikleri ne zaman bilmek istiyorsanız, [ban değişim izleyicisi](/cs2-ban-tracker) Profilini özel olarak izleyebilirsiniz. bir değişiklik hala nedenini anlatmayacaktır."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Oyunun yasaklanması daha az ciddi bir VAC yasak içinde CS2?",
+        "a": "Pratikte değil. Steam Support Açıklama CS2 Oyunun kalıcı, müzakere edilemez ve kaldırılmaması yasaklanmıştır. Steam SupportAynı sözcüğü kullanan bir VAC Her ikisi de resmi güvenli sunucularda oynamayı durdurur."
+      },
+      {
+        "q": "A olabilir VAC yasak veya CS2 Oyunun yasaklanması mı yapılıyor?",
+        "a": "Steam Support İtiraf edilemez, aynı zamanda bir VAC yanlış olarak verilen yasak, soruşturma sonrasında otomatik olarak kaldırılır ve Valve Geçmişte yanlış yasaklar çarpıştı."
+      },
+      {
+        "q": "A yapar Steam Hangi oyun için bir yasak olduğunu gösteriyor musunuz?",
+        "a": "İnanılmaz.İnsanların sayısını gösteriyor VAC yasaklar, oyun yasakları sayısı ve son yasak günden bu yana günler. nedenini belirtmez, ve oyun her zaman tanımlanmaz."
+      },
+      {
+        "q": "Geçici yasaklar veya soğutma bir profilde görünür mü?",
+        "a": "Hayır Steam Support Ancak, sadece kalıcı oyun yasakları bir profilde görüntülenir. geçici oyun yasakları ve rekabetçi cooldowns kamuya açık olarak gösterilmez."
+      }
+    ]
+  },
+  "/guides/cs2-ranks-explained": {
+    "title": "CS2 Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sıradaki Sır Global Elite & Premier",
+    "description": "Tüm 18 Rekabetçi sıraları göster. neden işaretiniz haritaya göre farklı olabilir öğrenin, nerede Wingman Yorumlar ve nasıl Premier CS Rating Profile Rank ile farklıdır.",
+    "summary": "CS2 Oyuncuların bir sıralamaya adlandırdığı üç ayrı şey vardır. rekabetçi ve Wingman 18 klasik beceri gruplarını kullanın, Silver I'den The Global Elite, ve Competitive'de her haritaya ayrı bir tane tutuyorsunuz. Premier Bir numara kullanın CS Rating Profile Rank, 1 ile 40 arasındaki sayı, sadece deneyim puanlarını ölçer ve beceri hakkında hiçbir şey söylemez.",
+    "sections": [
+      {
+        "heading": "3 sistem, 3 anlam",
+        "body": "Birisi “Ne sırada olduğunuzu” sorduğunda, CS2“Dürüst bir cevap, hangi modda?”\n\n| Sistem | Nerede uygulanır | nasıl görünüyor | Ne ölçüyor |\n|---|---|---|---|\n| Yetenek Grubu | Teknoloji (Kartta) ve Wingman | Bir çerçeve, gümüş ben Global Elite | Bu modda maç sonuçları |\n| CS Rating | Premier | Bir renk ile bir sayı | Maç sonuçları Premier |\n| Profil Rank | Tüm Hesabınız | 1 ile 40 arasındaki bir sayı | Oyun alanında deneyim noktaları |\n\nSteam Support Bu türlerin ayrı ayrı kalibrasyonu açıkça ortaya çıkmaktadır: yetenek grubu, rekabetçi eşleşme yoluyla, CS Rating yoluyla Premier Sadece"
+      },
+      {
+        "heading": "18 Yetenekler",
+        "body": "En düşük en yüksek, oyun dosyalarında görünürler gibi isimleri sırasıyla:\n\n| Tiyatro | Yetenek Grupları |\n|---|---|\n| gümüş | Gümüş I, Gümüş II, Gümüş III, Gümüş IV, Gümüş Elite Silver Elite Master |\n| Altın Yeni | Altın Nova I, Altın Nova II, Altın Nova III, Altın Nova Master |\n| MİLLET GARANTİ | Master Guardian I, Master Guardian II, Master Guardian Elite, Önemli Master Guardian |\n| Eagle ve yukarıda | Efsane Eagle, Efsane Eagle Master, Yüksek Lisans, Birinci Sınıf Global Elite |\n\nSteam Support beceri grupları bir Elo şampiyonluk derecelendirmesi ile karşılaştırır: oyuncuların birbirlerine karşı ne kadar iyi performans göstereceğini tahmin ederler, böylece iki eşit eşleşen takım her maçının yarısını kazanırlar. Valve hesaplamayı yayınlamaz veya oyuncuların gruplar boyunca nasıl dağıtıldığını. sıralama başına oyuncuların yüzde gösterdiği grafikler, kendi kullanıcılarını örnekleyen üçüncü taraf sitelerden gelir, bu yüzden onları sert göstergeler olarak okuyun."
+      },
+      {
+        "heading": "Rekabetçi: Haritaya göre bir beceri grubu",
+        "body": "Yarışma'da hangi haritaları takip etmeniz gerektiğini seçersiniz ve beceri grubunuz her birine ayrı olarak izlenir. bir oyuncu, her gün oynadıkları bir haritada Master Guardian olabilir ve hiç dokunmadıkları bir haritada sıralanamaz.\n\nNasıl çalışıyor, nasıl çalışıyor Steam Support ve serbest bırakma notları:\n\n1. **Bir beceri grubu oluşturmak.** 25 Haziran 2024 tarihinden itibaren, bu haritada iki kazanma sonrasında harita başına beceri grupları ortaya çıkar.\n2. **gösterildiği yerde.** Ana menüde, parti lobilerinde ve adınızın yanında puan tablosunda.\n3. **Aktif olmayanlık** Uzun bir kırılma sonrasında, beceri grubu gizlenir, çünkü sistem nerede uyuduğunuz konusunda daha az güvenilir.\n4. **Yeniden kurtarma** 21 Ocak 2026 Valve temel sıralama değerlerini ayarladı ve mevcut tüm per-map beceri grupları sona erdi, gerekli kazançlar elde edildiğinde tekrar gösterilecek.\n\nPer-map sisteminin avantajı, başka bir yerde kazandığınız bir sıralamayı düşürmeden yeni bir harita öğrenebileceğiniz ve zaten bildiğiniz gibi eşleşmeden.\n\n##Düşük sıradaki arkadaşlarla oynamak\n\nSteam Support Matchmaking, bir maç bulduğunda düşük yetenekli bir arkadaşı göz önünde bulundurur ve sistem her takım üyesi nasıl performans göstereceğini tahmin eder, bu nedenle düşük yetenekli bir takım arkadaşı ile kayıplar beceri grubunuza önemli ölçüde etkileyemeyecektir."
+      },
+      {
+        "heading": "Wingman",
+        "body": "Wingman daha küçük haritalar üzerinde iki-geri-iki modudur. aynı 18 isim kullanır, ancak ayrı bir beceri grubu: oyun onu etiketli bir Wingman Yetenek Grubu ve rekabetçi bağımsız olarak izler. rekabetçi gibi, oyun size ne kadar kazanmak hala kurmak için gerekli olduğunu anlatır."
+      },
+      {
+        "heading": "Premier: CS Rating",
+        "body": "Premier Bir sayı ile çubukları değiştirir. on kazanarak ayarlayın Premier Her sonuçla yukarı ve aşağı hareket eder ve renk 5000 puan başına değişir. Premier Ayrıca, Active Duty haritalar havuzu ve haritayı seçme aşaması kullanır, haritaları seçmenize izin vermez.\n\narasında resmi bir dönüşüm yoktur. CS Rating Tablolar, Gold Nova ile bir belirli derecelendirmeyi eşdeğerleştirir, oyuncular tarafından yapılan tahminlerdir.Premier Mod ve CS Rating Açıklandı )(/guides/cs2-premier-mode-and-cs-rating-explained)."
+      },
+      {
+        "heading": "Profil Rank",
+        "body": "Profil sıralaması, profilinizde, beceri grubunun üstünde gösterilen sayıdır. Steam Support Bunu şu şekilde anlatıyor:\n\n- Maç XP ile artar, bu da tesadüfi ve rekabetçi maçlarda kazanılır ve bir maç bittiğinde ödüllendirilir.\nMaksimum 40'tır.\n- En fazla bir Hizmet Medali almayı seçebilirsiniz, bu da Profile Rank'inizi 1. olarak yeniden ayarlar.\n\nBir sıralama 40 oyuncu ve bir sıralama 5 oyuncu aynı beceri olabilir."
+      },
+      {
+        "heading": "Neden bir sıralama düşebilir veya kaybolabilir",
+        "body": "| Ne görüyorsun | Belki de sebep |\n|---|---|\n| Haritada bir beceri grubu yok | İhtiyacınız olan maç sayısını henüz kazanamadınız. |\n| “Kıbrıs” ya da gizli bir çerçeve | Anahtar Kelimeler: 1 maç kazandı |\n| Bir mola sonrası yetenek grubu düşük | Sistem geri döndüğünüzde sizi yeniden değerlendirir |\n| Kazanç veya sıralamayı kaybetmek | Steam Support: son partilerinizden bir üye dolandırıcılık için kalıcı olarak yasaklanmışsa, kazançlarınız ve beceri grubunuz ayarlanabilir |\n| CS Rating gizli | İnançsızlık ile sona erdi; 1 kazandı Premier Maç |\n\nBu uygulama ciddiye alınmaya değer.Giriş notları CS2 Bir parti üyesi aldatmaca suçlaması ve kalıcı olarak yasaklandığında, ortakları Profile Rank kaybı ile cezalandırılır. CS RatingGüvenebileceğiniz insanlarla oynayın."
+      },
+      {
+        "heading": "Gerçekten bir sırada ne yükseliyor",
+        "body": "Steam Support's tavsiye kısa: beceri grupları otomatik olarak hesaplanır ve değiştirilemez, ve eğer her zaman en iyi oynarsanız beceri grubu size iyi eşleşen takım arkadaşları ve rakipler verecektir. başka bir deyişle, bir sıralama sonuçlarınızı takip eder; doğrudan basılamaz. biz sistem etrafında boosting, smurfing veya diğer yolları kapsamaz, bu maçları herkes için kötü hale getirmek ve hesabın duruşu size maliyeti olabilir.\n\nGüvenilir bir şekilde yardımcı olan şeyler:\n\n1. **Daha az haritayı daha iyi oynayın.** Yarışma alanında, iki veya üç harita seçin ve bunları öğrenin [sohbetler](/guides/cs2-map-callouts-how-to-learn-them) Ortak bir granat.\n2. **Bir amaçla uygulayın.** 15 dakika odaklanmadan önce, kuyruk bir saat amaçsız ölümcül maçın vurur. CS2](/guides/how-to-practice-in-cs2).\n3. **Kayıpları incelemek.** Bir incelenen demo, aynı şekilde oynanan beş maçtan daha fazlasını öğretir.(/guides/how-to-review-your-own-cs2-demos)."
+      }
+    ],
+    "faq": [
+      {
+        "q": "kaç tane var orada CS2?",
+        "a": "Rekabetçi ve Wingman 18 Yetenek Grubu Kullanın, Silver I'den The Global Elite. Premier bunları kullanmıyor; bir sayı gösteriyor CS Rating Her 5000 puan başına değişen bir renk."
+      },
+      {
+        "q": "Neden her haritada farklı bir sıralamaya sahip oluyorum?",
+        "a": "Çünkü CS2 Başlatılan, Rekabetçi beceri grupları haritaya göre atanan. Steam Support Bir haritada gösterilen maç sayısını kazanmanız gerektiğini söylüyor, orada bir beceri grubu kazanmak için; Haziran 2024'ten bu yana bu sayı iki."
+      },
+      {
+        "q": "Neden benim CS2 Rango kaybolur mu?",
+        "a": "Steam Support İki sebepten dolayı verir: inaktivite, bu durumda bir maç kazanmak tekrar gösterir, ya da bir ayar çünkü birisi ile kavvediniz kalıcı olarak aldatmaca için yasaklanmıştır. Valve Ayrıca, tüm per-map beceri grupları Ocak 2026'da alt değerleri ayarladığında sona erdi."
+      },
+      {
+        "q": "Profile Rank Matchmaking’i etkiliyor mu?",
+        "a": "Profil sıralaması, XP maçları aracılığıyla kazanılır ve oyun süresini yansıtır, beceri değil. Steam Support Bu konuda ayrı ayrı bilgi ve CS RatingMaksimum 40'tır, ardından bir Servis Madalyası talep edebilir ve 1. sırada yeniden başlayabilirsiniz."
+      }
+    ]
+  },
+  "/guides/cs2-sub-tick-explained": {
+    "title": "Nasıl CS2 64-Tick Server'da Sub-Tick Çalışıyor",
+    "description": "Bir granata atarken, ateş ederken veya hareket ederken sunucu çubukları arasında neler olur? CS2 zaman çubuğu girer ve hangi ayarlar bir maçta ne hissettiğinizi etkiler.",
+    "summary": "CS2 Sunucu hala saniyede 64 kez oyunu simüle eder, ancak her girişiniz doğru bir zaman çizgisi ile gönderilir, böylece sunucu hareket ettiğiniz, vurduğunuz veya bir granata atdığınız bir çubuk içinde tam anı bilir. Valve's belirtilen hedef, tick oranı artık hareket, atış veya atış için önemli değil. hiçbir sub-tick ayarları etkinleştirmek ve hiçbir 128-tick seçeneği resmi sunucular; kontrol edebilirsiniz çerçeve oranı ve bağlantı kalitesi.",
+    "sections": [
+      {
+        "heading": "Tick, kısa bir süre",
+        "body": "Bir online oyun sürekli dünyayı simüle edemez. sunucusu, oyunun sabit adımlarda ticks olarak adlandırılan adımları ilerletir: herkesin girişini okuyun, oyuncuları hareket ettirin, çekimleri çözün, sonucu gönderin. Steam Support Bu belirtileri Counter-Strike 2 Saniyede 64 tick kullanır, bu yüzden bir adım yaklaşık 15.6 milisekonda.\n\nBir saf tick tabanlı bir oyunda, iki tick arasındaki her şey bir sonraki tick'te gerçekleşmiş gibi davranılır. ateş 10 milisekonda ayrı basan iki oyuncu aynı tick'e inebilir ve bir tick içinde \"kırılgan\" anında basılan bir atış biraz farklı bir atış yapabilir. CS:GODaha kısa adımlar daha küçük döndürme hataları anlamına gelir."
+      },
+      {
+        "heading": "Sub-tick ne ekledi",
+        "body": "ValveAçıklama: The CS2 sayfa kısa: daha önce sunucular sadece diskret aralıklarla dünyayı değerlendirdi ve alt-tick mimarisiyle, sunucular hareketin başladığı, bir atış atıldığı veya bir granat atıldığı tam anı biliyor. bölüm \"Tick Rate'den geçmek\" başlıklıdır ve tick Rate'nin artık hareket, atış veya atış için önemli olmadığını belirtmektedir.\n\nAçık bir biçimde :\n\n1. Müşteriniz her girişin doğru zamanını, tickler arasında kaydeder.\n2. Bu zaman çubuğu, giriş ile sunucuda seyahat eder.\n3. Sunucu çubuk işlerken, zaman çubuğunu kullanır ve o anda dünyanın nasıl göründüğünü çalıştırır ve orada eylemi çözür.\n\nBu yüzden sunucu hala saniyede 64 kez adım atıyor, ancak bir çekim sonucu tıkladığınız an için hesaplanır, ardından tick sınırı için değil."
+      },
+      {
+        "heading": "Ne yapmıyor",
+        "body": "Sub-tick, girişlerin doğruluğundan bahsediyor.Birçok yaygın şikayet başka bir şey hakkında.\n\n| deneyim | Gerçek neden |\n|---|---|\n| Kapaklara ulaştıktan sonra ölmek | Ağ gecikmesi. atıcı sizi geçmişte biraz gördü ve sunucular ekranda geçerli olan hitleri kabul eder |\n| Bir rakibin ortaya çıkması ve sizi “anında” öldürmesi | Aynı gecikme, hareketli bir oyuncunun online olarak birden fazla avantajı ile birlikte |\n| Hedefini izleyen atışlar kayboldu | Çoğu zaman silah hareket ederken veya geri çekilme sırasında yanlışlık; bazen paket kaybı |\n| Süt veya kauçuk bandlama | Kaybolan veya kaybolan tickler, telemetrik ekranda görülebilir |\n\nBunlardan hiçbiri, bu tür bir ayar olmadığı için, bir ayar etiketli alt-tick ile sabitlenmez."
+      },
+      {
+        "heading": "Nasıl Valve başlatıldıktan sonra değiştirilmiştir.",
+        "body": "Sub-tick tekrar tekrar tünel edilmiştir. yayın notları kaydedildi, diğerleri arasında:\n\n| Tarih | Değişim |\n|---|---|\n| 17 Ekim 2023 | Alyazalar, Sub-Tick Doğruluğunu Kazandı |\n| 8 Kasım 2023 | Sub-tick girişlerinden görsel ve sesli geri bildirimler, hareket hızlandırma ve muzzle flaşlar gibi, şimdi her zaman bir sonraki çerçevede render |\n| 6 Şubat 2024 | Çeşitli ayarlar alt-tick atış için, ve bir `cl_ticktiming` Baskı zamanlama istatistikleri için komut |\n| 7 Şubat 2024 | `cl_interp` Oyuncular artık değişmez |\n| 19 Ağustos 2024 | Bir bağ olmadan güvenilir hale getirilmiş atışlar; birden fazla hareket veya saldırı girişleri varsayılan olarak göz ardı edilen birleştiren bağlar |\n| 10 Eylül 2024 | Pratik maçlar motor loopback modunda çalışır, ev sahibi için bir gecikme kaynağı çıkarır |\n| 16 Eylül 2025 | Sub-tick atış tutarlılığı için iyileştirmeler |\n| 21 Ocak 2026 | Sub-tick ile işlenmiş atlama |\n| 18 Mayıs 2026 | Atlama-Düşme tutarlılığı için daha fazla iyileştirme |\n\nBunları yönünü göstermek için listeliyoruz, içeriği açıklamak için değil. ValveNotları kısa ve söylediklerinden daha ayrıntılı olan her şey bizim tarafımızdan tahmin işidir."
+      },
+      {
+        "heading": "Neden çerçeve hızı öncekinden daha önemlidir",
+        "body": "Çünkü girişler müşteriniz tarafından zamanlama yapılır, müşterinin kendi zamanlama meselesi. bir giriş bir çerçeve işlenirken okunur, bu yüzden daha sabit, daha yüksek çerçeve oranı oyuna tıklandığınızda tam olarak kaydolma fırsatları daha sık verir.\n\nValve ayrıntıları yayınlamadı, bu yüzden genel bir ilke olarak değil bir spesifikasyon olarak ele alın.\n\n1. Bir çerçeve kapak seçin PC tutmak mümkün tutar. görüntüle [en iyi] CS2 FPS için ayarlar](/guides/best-cs2-settings-for-fps).\n2. Görüntüleme kartınız için [Reflex ve Anti-Lag kılavuzunda açıklandığı gibi] geçiş modu etkinleştirin(/guides/nvidia-reflex-and-amd-anti-lag-in-cs2).\n3. Telemetri ekranında en yavaş çerçeve zamanını, sadece ortalama değil, izleyin."
+      },
+      {
+        "heading": "Ağ tarafında kontrol edebileceğiniz şeyler",
+        "body": "- **Tick Miss oranları** [FPS ve ağ istatistiklerini nasıl göstereceğimi] bölümünde açıklanan ağ yeniden başlatma'yı açın(/guides/how-to-show-fps-and-network-stats-in-cs2)Her yönde kaç tane çubuk kaybolduğunu veya gecikmediğini gösterir.\n- **Buffer için.** Settings için **Paket kaybı / jitter üzerinden yumuşaklık** (Hiçbir, 1 tick, 2 tick) daha az eksik tick için biraz ekstra gecikme işlemleri.\n- **Bağlantı için.** Kablosuz bir bağlantı çoğu jitter kaldırır. hiçbir oyun ayarları istikrarsız Wi-Fi'yi telafi edemez.\n\nEski interpolasyon ve hız komutları kayboldu. `cl_updaterate` ve `cl_cmdrate` Mevcut yapılarda değil ve `cl_interp` Sadece bir değer bildirir. ayarları hiçbir şey yapmaz."
+      },
+      {
+        "heading": "Grenada ve Hareket",
+        "body": "Valve's sub-tick için iddiası, grenade \"her zaman aynı şekilde yerleşecek\" tick hızı ne olursa olsun. pratikte bazı iterasyon aldı. Ağustos 2024 güncellemesi bir atlama atış sadece atlamak ve serbest bırakmak, hiçbir bağ gerektirmez, ve grenade önizleme kamera atlama atış sonucu gösterebilir, atlama anahtarı tutuluyor. [kullanım temel rehber](/guides/cs2-utility-basics) Kapaklar daha ayrıntılı olarak atılır.\n\nGüncelleştirme nerede Valve Birden fazla hareket veya saldırı komutu içeren bağlantılar varsayılan olarak göz ardı edilir ve otomatik karşı-sıkıntı ile donanım özellikleri bir maçtan bir darbeye yol açabilir ValveSoruşturma: Yorumlar verilen ValveBu eylemlerin oyuncu tarafından gerçekleştirilen bir beceri olması gerektiği belirtiliyor."
+      },
+      {
+        "heading": "Topluluk sunucuları ve 128 tick",
+        "body": "Üçüncü taraf platformları ve topluluk sunucuları kendi yapılandırmalarlarıyla kendi sunucularını işletiyor. bir ana kaynaktan hangi tick oranının şu anda çalıştığını veya sub-tick'in bununla nasıl etkileşime girdiğini doğrulamadık, bu yüzden talep etmiyoruz. ValveResmi eşleşme, belgelendirilmiş rakam saniyede 64 tick ile sub-tick giriş."
+      }
+    ],
+    "faq": [
+      {
+        "q": "İŞE CS2 64 tick mi 128 tick mi?",
+        "a": "Steam Support Bu belirtileri Counter-Strike 2 Saniyede 64 tick kullanır. alt tick zaman çubuğu bunun üstüne eklenir, böylece sunucu iki tick arasında gerçekleşen tam an bir giriş yerleştirebilir."
+      },
+      {
+        "q": "Sub-tick'i devre dışı bırakabilir miyim veya 128 tick'e geçebilir miyim?",
+        "a": "No. Sub-tick, oyunun giriş gönderme biçiminin bir parçasıdır ve ayarları yoktur. eski -tickrate başlatma seçeneği ve cl_updaterate ve cl_cmdrate Mevcut yapılarda değişkenler yoktur."
+      },
+      {
+        "q": "Neden alt bileti doğru ise kapak arkasında ölmüştüm?",
+        "a": "Sub-tick girişlerin zamanlaması doğru yapar; ağ gecikmesini kaldırmaz. rakibiniz geçmişte sizi hafifçe gördü ve sunucular gördükleri şeyi onurlandırır. her iki tarafta daha yüksek ping bunu herhangi bir online atıcıda daha belirgin hale getirir."
+      },
+      {
+        "q": "Atış-düşme bağlantıları hala önemli mi?",
+        "a": "Hayır Valve 2024 Ağustos ayında bir bağ olmadan tutarlı atış yapıldı ve daha iyi tutarlılık Mayıs 2026'da yeniden geliştirildi."
+      }
+    ]
+  },
+  "/news": {
+    "title": "CS2 haberleri ve incelemeleri",
+    "description": "Turnuva haberlerini ve Counter-Strike 2 güncellemelerinin oyuna etkilerini okuyun. Her yazıda asıl kaynağın bağlantısı yer alır.",
+    "source": "Asıl kaynak",
+    "explainer": "İnceleme",
+    "published": "Yayımlanma tarihi",
+    "empty": "Bu dilde henüz yayımlanmış bir yazı yok."
+  },
+  "/news/singapore-major-playoffs-schedule": {
+    "title": "Singapur Büyük Playoffs: UTC'de çarpışma",
+    "description": "Tüm dört çeyrek final çiftleri, Singapur ve UTC'de planlanan başlangıç saatleri ve yarı final ve şampiyonluk turları için Valve listelerinin tarihlerini bulun.",
+    "body": "8 takım Singapur Indoor Stadyumu'na katıldı. İki kişi 3. aşamada bir seriyi kaybetmeden geldi ve son üç adayın her biri beş maçı gerektirdi. Valve'nin Aralık duyurusu, açılış playoff turunda bu farklı yollardan takımları çiftleştirir.\n\n## Çeyrek final programı\n\n| Tarih | Maç | Singapur | UTC için |\n| --- | --- | --- | --- |\n| 2026-12-10 | G2 Esports – Ninjas in Pyjamas | 17:00 | 09:00 |\n| 2026-12-10 | FUT – Natus Vincere | 20:00 | 12:00 |\n| 2026-12-11 | Vitality – The One | 17:00 | 09:00 |\n| 2026-12-11 | FURIA – Team Spirit | 20:00 | 12:00 |\n\nİşte ilan edilen başlangıç saatleri. Bir yeniden oynamak için, hem takım isimleri hem de yerel maç tarihi ile arama yapın. Valve, 12 Aralık için yarı final ve 13 Aralık için büyük final düzenledi.\n\n## Nasıl alan geldi buraya\n\n3–0 · FUT, FURIA\n\n3–1 · G2 Esports, Vitality, The One\n\n3–2 · Ninjas in Pyjamas, Natus Vincere, Team Spirit"
+  },
+  "/news/singapore-major-stickers-and-souvenirs": {
+    "title": "Singapur Önemli Ürünler: bir etiket veya hatıra seçmek",
+    "description": "Valve'nin Singapur duyurusu, hangi sonuçları satın alıcıların doğrudan seçebileceğini, anı seçiminin nasıl çalıştığını ve turnuva öğelerinden elde edilen gelirlerin nereye gittiğini açıklıyor.",
+    "body": "Singapur Büyük Mağazası iki farklı soru soruyor. Bir yapıştırıcı alıcısı bir takım veya oyuncu tasarımı ve sonunu seçer. Bir hediye alıcısı silah ve nadirliği ile başlar. Valve, Kasım ayında Singapur'un turnuva öğelerine tanıtımında seçenekleri anlattı.\n\n## Belirli bir bitirme satın almak\n\nİletişim Adı: Paper, Foil, Holo ve Gold Doğrudan seçim noktası, belirli bir tasarım arayan bir hayranın listelenen fiyata seçebileceği anlamına gelir. Takım veya oyuncu, sonuç ve gösterilen fiyatı bir araya getirmeden önce kontrol edin. En sevdiğiniz tasarım mağazada birden fazla kez görünebilir çünkü bitirme ayrı bir seçimdir.\n\n## Bir Hatırlatma Seçimi\n\nValve, hatıra anılarının seçtiğiniz silahın nadirliğine göre sabit bir fiyata üretilebileceğini söylüyor. Seçilen silahın ayrıntılarını, karar vermeden önce Büyük Mağazada okuyun. Açıklamada, turnuvanın gelirlerinin yarısının oyuncular, takımlar ve turnuvanın organizatörüne gittiği belirtildi. Bu, alışverişlerin katılımcıları nasıl desteklediğini açıklıyor. Bir öğenin gelecekteki yeniden satış fiyatını belirlemez."
+  },
+  "/news/where-to-queue-cobblestone": {
+    "title": "CS2'de geri dönen Cobblestone'u nerede oynayacağım",
+    "description": "Oyunun menüsünde Cobblestone'u arıyorsunuz? İşte geri dönüş için listelenen Valve çubukları ve bir Yarışma maçı öncesinde revize edilmiş haritayı öğrenmenin bir yolu.",
+    "body": "Cobblestone'un dönüşü, oyuncuların menüyü yeniden açmak için basit bir soru yarattı. Hangi çerçeveyi içeriyor? Kasım ayı yayın not listesi Casual, Competitive, Wingman, Retakes ve Deathmatch. Valve'nin ortak duyurusu, haritanın Casual, Deathmatch ve Retakes'te kendi grubuna sahip olduğunu ekledi.\n\n## Görev için çubuk seçin\n\nEğer hedefiniz haritayı yeniden tanımak ise, adlandırılan grubunu bularak başlayın. Bir Deathmatch oturumunda, izolasyonda tanıdık göründüğü yerleri bağlamak için tekrarlanan çubukları kullanın. Retakes'te, bir yolun hedefe göre nereden çıktığına dikkat edin. Rekabet, siz ve takım arkadaşlarınızın aynı pozisyonları incelemekten vazgeçmeden anlatabildiğinizde daha anlamlı olur.\n\n## Eski Callout'lar İkinci Bir Bakışa İhtiyacı Var\n\nValve, düşüş, tavuk coop ve istikrarı tanıdık yerler olarak çağırır ve yeni yollar olduğunu söyler. Geri dönen bir oyuncu eski bir çağrı çıkışını bilebilir, ancak takım arkadaşı beklemediği bir yönden gelir. Bir maçta bu çağrıya güvenmeden önce her iki yönde bağlantıyı yürüyün. Yukarıdaki çerçeve listesi, haritayı yeniden giren yayın için geçerlidir. Canlı oyun menüsü, daha sonraki dönüşleri doğrulamak için bir yerdir.\n\n[Devamı için tıklayınız ] (https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289)."
+  },
+  "/news/swiss-x-ray-scanner-inventory": {
+    "title": "İsviçre CS2 kayıt tarayıcısı nasıl çalışır",
+    "description": "Valve, İsviçre'deki oyuncular için bir X-Ray Scanner sekmesini ekledi. Yayın notları, başlangıç P250 taleplerini ve yeni konteyner-açık akışının nasıl başladığını açıklıyor.",
+    "body": "İsviçre'deki bir oyuncu, tanıdık konteyner-açık seansını arıyorsa farklı bir kayıt defteri bulabilir. Valve'nin Kasım güncellemesi, İsviçre'ye özgü bir X-Ray tarayıcısı tanımlıyor. Değişimle kaplı oyuncular için, tarayıcı, konteynerlerin açılabileceği yoldur.\n\n## İlk ziyaretinizde neler görünüyor\n\nValve, tarayıcının tek seferde Gerçek P250 ile geldiğini söylüyor | X ışınları Satışa sunulamaz ve tarayıcı diğer konteynerlerde öğeleri ortaya çıkarmadan önce talep edilmelidir. Bu sipariş, birinin hemen farklı bir konteyner seçmesini bekleyen sekmeyi açtığı önemli. Ön yüklenen öğe, yayınlanan talimatlarda bir ön koşuldır.\n\n## İlanı doğru bir şekilde okuyun\n\nSerbest bırakma notu bir ülkeyi, tarayıcı sekmesini ve başlangıç taleplerini belirler. Bir öğe değerlendirmesi vermez veya önceden yüklenen silahın başka bir hesaba aktarılabileceğini söyler. Bölgeler arasındaki varlıkları karşılaştırmak isteyen herkes ülkeye özgü kapsamı göz önünde bulundurmalıdır. Gerçek talep için, oyun istemcisi içindeki öğenin adını ve kısıtlamaları okuyun. Valve'nin bir üçüncü taraf bir depolama sitesi gerektiren duyurularında hiçbir adım yoktur."
+  },
+  "/news/retesting-cobblestone-practice-notes": {
+    "title": "Hangi Cobblestone uygulama notları başka bir görünüm gerektirir?",
+    "description": "Kasım Cobblestone düzeltmeleri, eski uygulama notlarının tarif edebileceği birkaç yer değiştirdi. Bu listeyi kullanarak hangi yolları ve yararlılık kliplerini geri çekeceğine karar verin.",
+    "body": "Eski bir uygulama klibi, artık mevcut olmayan bir haritanın bir versiyonundan gerçek bir sonuç gösterebilir. Valve'nin Kasım Cobblestone notları, bu ayrımcılığın Prenses Kulesi ve B sitesi etrafında özellikle önemli olduğunu göstermektedir. Düşen bir bomba ulaşılmaz hale gelebilecek bir yer, kulede düzeltildi. B'de, güncelleştirme, granatların dünyayı dolaşabileceği bir yerle ilgilidir.\n\n## Notları değiştiriyenlere göre düzenleyin\n\nEkibinizin notlarını hareket yollarına, granat gösterilerine ve görsel referanslara ayırın. Valve aynı zamanda dünyanın yükselişlerine, yürüme kaybına, hareketine ve boşluklarına yönelik düzeltmeleri de belirtmektedir. Bir kapı yolu tanımlamaya yardımcı olan bir ekran görüntüsü, aynı kapı yolu üzerinde kaydedilen bir hareket klibi değiştirilmesi gerektiğinde bile yararlı olabilir.\n\n## Tekrarlanabilir kontrolü kaydedin\n\nPratik olarak mevcut haritayı açın, eski klipte gösterilen konumda başlayın ve yaklaşım ve sonuçları yakalayın. Orijinal tarih değiştirmenin yanında tutun, böylece bir takım arkadaşı hangi gösteriyi kullanabileceğini söyleyebilir. Patch notları, düzeltme kategorilerini tanımlar. Cobblestone'daki her rota, granat veya yüzey değiştiğini söylemiyorlar."
+  },
+  "/news/retakes-instant-defuse-conditions": {
+    "title": "Bir kurtarma anında ne zaman sona erer?",
+    "description": "Valve, Retakes'te anlık bir bitirme için iki koşul tanımlar. İşte bu kısaltmayı sıradan tartışılan bir boşluktan nasıl ayırt edebiliriz.",
+    "body": "Bir Retakes klibi, bir defuzun başlangıcından tek başına döngünün sonuna doğru atlamak gibi görünebilir. Valve, bu davranışın Kasım ayında moduna açıkça eklendi. Açıklama iki şartı vardır. Düzeltme için yeterli zaman kalmalı ve bunu önleyebilecek hiçbir aktif araç kalmamalıdır.\n\n## bir replay okumak\n\nMod ve yuvarlak saat ile başlayın. Ardından, savunucunun etkileşimi başlattığı zaman hala oynadığı bir utility'ye bakın. Çöküşün anında başlayan bir klip, bitmeyi açıklamak için gerekli bilgileri gizleyebilir. Birkaç saniye önceden izlemek, ilerleme animasyonunu kendiliğinden yargılamaktan daha bilgilendirici.\n\nAynı serbest bırakma dondurma süresini ve Retakes'te yeniden başlatma gecikmesini kısaltmıştır. Bunlar, turlar arasındaki boşlukları etkileyen ayrı değişikliklerdir. Birlikte, bir seansın her geri dönüşün tartışılan kısmı normalde oynandığında bile neden daha hızlı hissedebileceğini açıklıyorlar. Valve bu kısaltmayı özellikle Retakes için tanımladı, bu yüzden not yalnızca Rekabetçi veya Premier hakkında bir iddiayı desteklemiyor."
+  },
+  "/news/silent-reload-hold-or-toggle": {
+    "title": "CS2'de sessiz yeniden yükleme: tutmak ya da çekmek?",
+    "description": "İki sessiz yeniden yükleme girişini karşılaştırın, anahtarı serbest bıraktığınızda ne olur ve Valve'in çekiş ayarları altında hızlı bir yeniden yüklemeye nasıl dönersiniz.",
+    "body": "Sessiz yeniden yükleme zamanlama ticaret ve bir giriş tercihine sahiptir. Valve, Rush güncellemesi içinde daha sessiz ve daha yavaş bir yeniden yüklemeyi tanıttı ve Ekim ayında oyuncuların anahtarı tutmak ve eylemi durdurmak arasında seçim yapmalarını sağlayan bir ayar ekledi. Bu değişiklikleri karıştırmak, iki oyuncunun aynı mekanik için farklı kontrolleri tanımlamasına neden olabilir.\n\n## TOGGEL’in ne değiştiği\n\nToggle ile sessiz yeniden yüklemeyi başlatın ve yeniden yükleme düğmesini serbest bırakın. Yavaş yeniden yükleme devam ediyor. Valve, bir sonraki dokunuşun kaldırıldığını ve hızlı bir yeniden yüklemeye geri döndüğünü söylüyor. Eğer orijinal tutma etkileşimini öğrendiyseniz, o ikinci dokunuş hatırlamak için önemli bir fark.\n\n## Uygulamalarda girişlerin karşılaştırılması\n\nAynı silahla her ayarı deneyin ve düğmeyi serbest bıraktıktan hemen sonra neler olup bittiğini izleyin. Sonra tekrarlayın ve ikinci kez orta yolda geçin. Silahı ve durumu sabit tutmak, giriş seçiminizi yeniden yükleme animasyonunun kendisinden ayırmayı kolaylaştırır. Ekim notları ayrıca istenen moduna bakılmaksızın oynayabilen bir başlangıç yeniden yükleme sesinin düzeltilmesini de belirtmektedir. Bu nedenle, daha eski bir kayıt, istenen davranışlardan farklı görünebilir.\n\n[Devamı için tıklayınız ] (https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/review-paused-demo-camera": {
+    "title": "Demo kamerası ile CS2 döngüsünü gözden geçirin",
+    "description": "Bir pozisyon sorusunu bir zamanlama sorusundan ayırmak için boş ve arama kameraları kullanın. Valve'nin demo güncellemesi ayrıca indirme ilerlemesini ve düzeltmeleri aramak için ekledi.",
+    "body": "Faydalı bir demo incelemesi, tek bir turdan cevap vermek için yeterince dar bir soru ile başlar. Konumlandırma için, ilgi anından hemen önce bir mola verin ve oyuncuların nerede olduğunu kontrol edin. Valve'nin Ekim demo güncellemesi, kamerayı durdururken ücretsiz hale getirdi ve kamera kontrollerini bir tıklama ve çekme şemasına değiştirdi.\n\n## Aynı anda iki yol geçiyor\n\nİlk geçişte, kararını inceleyeceğiniz oyuncuya yakın kalın. Karar vermeden önce görülebilen son bilgi parçasını not edin. İkinci geçişte, aynı noktada durun ve etrafındaki alanı anlamak için kamera hareket edin. Bir gözlemci, oyuncunun yapamayacağı pozisyonları görebilir. Bu iki bakış açısı ayrı tutmak, bir kararın yalnızca yeniden oynatma tarafından ortaya çıkan bilgilerle açıklanmasını önlemeye yardımcı olur.\n\nValve ayrıca demo ve yeniden oynatma indirme için bir ilerleme çubuğu ekledi ve arama sırasında bazı sorunları düzeltti. Eğer inceleme ortağınız farklı bir zamanda yer alırsa, kameranın açılarını karşılaştırmadan önce yuvarlak ve görünür bir olayla anlaşın. Bu iki referans, biraz geri dönmek için boş bir talimatdan daha kolay iletişim kurar."
+  },
+  "/news/premier-map-selection-four-picks": {
+    "title": "Başlangıç haritası seçimi: dört picks nasıl çalışır",
+    "description": "Valve'in Premier güncellemesi, haritalardaki zirvelerin sırasını ve nihai rastgele seçimini gösterir. İşte bir maç başlamadan önce havuzu nasıl okuyacağınız.",
+    "body": "Bir takım Premier'de bir harita seçebilir ve başka bir yerde oynamaya devam edebilir. Eylül ayının yazısı nedenini anlatıyor. Seçenekler dört haritalı bir havuz oluşturur. Maç, bu havuzdan son seçimi yaptıktan sonra her iki takım da katkıda bulundu.\n\n## Seçim emrine uymak\n\nBirinci takım bir haritayı hazırlar. İkinci takım 2 puan aldı. İlk takım son haritayı ekledi. Seçim bittiğinde her taraf iki seçeneğe katkıda bulunmuştur, ancak takımlar farklı noktalarda seçimlerini yaparlar. Valve, dört haritadan birinin ardından rastgele seçildiğini ve maçı başlatıldığını söylüyor.\n\n## Birden fazla sonuç için hazırlanın\n\nBir takım Premier hazırlıklarını uygulamak istiyorsa, atlamadan önce her birinin açılış planını yazın. Havuz görüntülendiğinde, diğer taraf tarafından seçilen haritaları da belirleyin. Bu, takımın ilk seçimini bir garanti olarak görmekten kaçınır. Kaynak rastgele bir seçim belirler, ancak seçim talimatlarında ek ağırlık formülü vermez. İsimlerin ortaya çıktığı sırada, birinin söz verildiğini kanıtlamıyor."
+  },
+  "/news/rush-mode-towers-and-timeouts": {
+    "title": "CS2 Rush açıklandı: kuleler, arenalar ve zaman çıkışları",
+    "description": "Valve'nin Rush duyurusu, üç oyuncu bir takımın arenalar aracılığıyla nasıl ilerlediğini ve turun bir tur zaman sınırına ulaştığında neden önemli olduğunu anlatıyor.",
+    "body": "Rush, karşı taraftaki kalesine giden yolda savaş arenalarının bir dizi üçlü bir takımını yerleştirir. Maç için arenalar seçilir, bu yüzden bir oturumda öğrendiğiniz bir rota bir sonraki için tam bir plan değildir. Valve'nin tanıtımı, turun nasıl bittiğine odaklanmasını sağlar.\n\n## Savaştan Önce Hedefini Okun\n\nYeni bir arena ortaya çıktığında kulenin yerleştirilmesi. Bir takım arkadaşı, bir rakibin son gördüğü yerden sadece aradığı takıma, turun diğer kısmını bırakır. Grup ayrıca kimin hedefe ulaşabileceğini ve hangi yöne gidebileceğini bilmelidir. Zaman düştüğünde bu durum özellikle önemlidir.\n\nValve'nin eşlik eden serbest bırakma notları, düşman ekibinin ortadan kaldırıldığında veya turu kazanmak için zaman sona erdiğinde kulenin kontrolünü yapmasını söylüyor. Bu yazı, neden objektif odaklı bir inceleme son maçın sonunu içermelidir açıklıyor. Bir uygulama seansı için, farklı arenalarda iki tur karşılaştırın ve kuleye dönüş yolu nasıl değişiyor kaydedin. Amacımız ortak referans noktasıdır.\n\n[Devamı için tıklayınız ] (https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/cs2-bomb-damage-preview-timing": {
+    "title": "CS2 bombası hasar önizlemesi görüntülendiğinde",
+    "description": "Bombanın duyulan aralığı ve sağlık tahmini bağlantılıdır. Valve'nin Temmuz notları da patlamanın yakındaki duman ve yangına ne yapabileceğini anlatıyor.",
+    "body": "Bir oyuncu, yerleştirilmiş bir bombadan uzaklaşırken, kaçış sırasında bir hasar önizlemesi görünür. Valve'nin Temmuz güncellemesi, sağlık tahmininin açıklanmasını bomba duyulabileceği noktaya bağlar. Yayın notu, bilgi görüntüleme için tetikleyiciyi tanımlar. Her harita için evrensel bir güvenli konum veya hasar tablosu vermez.\n\n## Karşılaştırmalar için aynı anı kullanın\n\nEğer iki klip anlaşmazlık gibi görünüyorsa, her birinde önizlemenin ilk görüntülendiği anı karşılaştırın. Ekranın zaten ortaya çıktığından sonra başlayan bir klip, neyi tetiklediğini gösteremez. Oyuncunun konumunu, duyulabilir çekişini ve bu sırada görüntülemeyi belirtin, arayüzü hakkında sonuçlar çıkarmadan önce.\n\nAynı yayın, patlamanın duman granat bulutları ve Molotov ya da yangın ile etkileşime girdiğini söylüyor. Bu, patlamanın etrafındaki sahneye, oyuncunun sağlık ekranından farklı bir değişikliktir. Bir yeniden oynatma sırasında, patlamadan önce sağlık bilgileri ve sonrasında çevreyi izleyin. Bu gözlemleri ayırmak, klibin yuvarlak olmayan birine açıklamasını çok kolaylaştırır."
+  },
+  "/news/workshop-call-to-arms-theme-check": {
+    "title": "Atölye sunumları: Valve'nin kısa yazıya eşleşen sanat eserleri",
+    "description": "Valve'nin Temmuz yaratıcı kısa, Fairy Tales, Cryptids ve Pop Art'ı belirli öğeler türlerine atadı. İşte bir başvuru hazırlamadan önce kısaca nasıl okunur.",
+    "body": "Bir tema mükemmel bir şekilde sanat eserine uyum sağlayabilir ve yine de farklı bir sunum kategorisine aittir. Temmuz’da Call to Arms duyurusu sırasında Valve, Fairy Tales silah koleksiyonu ve iki etiket koleksiyonu, Cryptids ve Pop Art’ı istedi. Counter-Strike 2 Workshop Tool'da öğeyi hazırlarken ayrım önemlidir.\n\n## Öncelikle öğe türünü kontrol edin.\n\nAmaçlı çıkıştan başlayalım. Bir silah bitirmesi, silah koleksiyonu kısa ile aittir. Bir etiket, bu duyuru içinde listelenen iki etiket mektubundan birine aittir. İş notlarınızda öğenin türünü ve planlanan koleksiyonu bir araya getirin, böylece kuruluş ilk çerçeveden sunulmaya kadar sanatını takip eder.\n\nValve, sanatçıları atölyede uygun seçeneği seçmeye yönlendirir ve katılmanın ek koşullar için anlaşma gerektirdiğini söyler. Bu koşulları doğrulamadan önce resmi başvuru arayüzü üzerinden okuyun. Temmuz postu, Valve'nin o zamanlar istediği şeyleri belgeliyor. Bugün yeni bir başvuru hazırlayan herkes, daha eski bir kısa sürede daha fazla çalışma yapmadan önce araçta mevcut seçenekleri kontrol etmelidir."
+  },
+  "/news/workshop-maps-play-menu": {
+    "title": "CS2 oynatma menüsünde indirilmiş atölye haritaları bulun",
+    "description": "Valve, indirilmiş Workshop haritaları için play-menu kontrollerini ekledi. Kütüphanenizdeki bir harita bulmak için bunları kullanın ve resmi bir eşleşme çubuğu seçmekten ayırın.",
+    "body": "Bir takım arkadaşı size belirli bir Atölye haritasını açmanızı istediğinde, ilk soru o harita zaten indirilmiş olup olmadığıdır. Valve, Ekim güncellemesi içinde indirilmiş Workshop haritaları yönetmek için özel olarak oyun menüsüne düğmeler ekledi. Bu, öğenin makinenizde olduğunda başlamak için yararlı bir yerdir, ancak resmi kuyruklar arasında bulamazsınız.\n\n## Başlatmadan önce haritaya katılın\n\nGrup, atölye öğesinin sayfasını ve görüntü adını paylaşmasını isteyin. Benzer isimler ve eski uygulama talimatları aksi takdirde farklı insanları farklı öğelere yönlendirebilir. Oyunun menüsünde gösterilen indirilmiş haritaya karşı başlığı kontrol edin, ardından uygulama oturumu için haritaların kendi talimatlarını izleyin.\n\nYayın notu, indirilmiş haritalar için yönetim kontrollerini açıklıyor. Her atölye haritasının resmi bir karşılaştırma yapıldığı bildirilmemiştir. Hedefiniz resmi bir Rekabet veya Casual oyunu ise, ilgili resmi çubuk kullanın. Hedefiniz belirli bir yaratıcının pratik ortamı ise, atölye öğesi ve açıklaması en yararlı referanslardır."
+  },
+  "/news/workshop-hostage-events": {
+    "title": "Atölye haritası mantığı: bir rehine etkileşimini takip etmek",
+    "description": "Valve'nin CS2 haritayı yazdırma güncellemesi, yaratıcıların çekim, kürtaj, düşme ve kurtarma için ayrı etkinlikler veriyor. Bu ayrım, çok erken sona eren bir senaryoyu teşhis etmeye yardımcı olur.",
+    "body": "Özel bir hırsızlık senaryosu, bir etkileşimin başladığı, başarısız olup olmadığını veya bittiğini bilmelidir. Başarılı bir kurtarma olarak her çekim girişimini ele almak, oyuncunun odadan ayrılmadan önce bir tur sona erebilir. Valve'nin Ekim haritası senaryo güncellemesi, bu anlar için farklı olayları ortaya çıkarır.\n\n## Bir zamanlar bir etkileşimi takip edin\n\nYayın notları listesi pickup başlangıç, pickup kürtaj, düşüş, kurtarma ve öldürme olayları. Özel bir atölye testi için, olayların gerçekleştiği zaman isimlerini kaydedin ve testçinin aslında gerçekleştirdiği eylemle sırasını karşılaştırın. Birini kesintisiz bir pickup çalıştırın, sonra kasıtlı olarak bir sonrakiyi iptal edin. Eğer senaryo her iki girişimde de ilerliyorsa, iki seans, durumu izlemesinin dikkat edilmesi gereken yerleri gösterir.\n\nValve ayrıca, tutuklunun kendisiyle ilgili soruları da listeler, bunların alınıp taşındığı veya kurtarıldığı da dahil olmak üzere. Bu sorular mevcut durumun incelenmesi için yararlıdır, olay sırası ise senaryo nasıl ulaştığını kaydeder. İki tanesini ayırt etmek, bir harita yazarına beklenmedik bir şekilde sona eren bir turun ekran görüntüsünden daha doğru bir hata raporu verir."
+  },
+  "/news/cologne-ranked-stickers-retrospective": {
+    "title": "Cologne Ranked Serisi'nin kayıtları nelerdir",
+    "description": "Köln'in Sıralamalı Serisi'ndeki bir geri dönüş, tasarım kayıtlarının ne olduğunu, Valve'nin fiyatları nasıl tanımladığını ve neden bir Temmuz mağazası bildiriminin tarihi bilgileri olduğunu açıkladı.",
+    "body": "İki stickers aynı ekibine sahip olabilir ve yine de bir Major'da farklı anları temsil edebilir. Valve'nin Temmuz duyurusu, takımın son duruşunu gösteren bir Cologne Ranked Serisi'ni tanıttı. Turnuvanın ardından bir öğeyi tanımlayan bir kişi için, bitirme pozisyonu bir etkinlik serisi tasarımından yararlı bir ayrımdır.\n\n## Orijinal fiyat notunu bağlamda okuyun\n\nValve, daha önceki dinamik fiyatlandırma sisteminin oyuncular ve takımlarda nispeten ilgi gösterdiğini, ancak ürettiği fiyatların makul olmadığını söyledi. Bu güncelleştirme sırasında Event Series oyuncuları ve takımları arasındaki ilişkileri korurken, sıralanmış seriyi daha ucuz olarak tanımladı. Bu açıklama mağazanın orijinal fiyatları ile ilgilidir. Bu, bireysel ürünler için güncel bir fiyat listesi değildir.\n\nAçıklamada 29 Eylül mağazanın satın alma tarihini verdi ve royalties yarısı katılımcıları ve organizatörü desteklediğini söyledi. Şimdi bir koleksiyonu belgelendirirken, serinin adı, turnuva ve kaydedilen bir arada tutun. Orijinal bildirim, tasarımın, açıklandığı satın alma penceresinin geçmesinden sonra bile yararlı bir kanıt."
+  },
+  "/skins": {
+    "title": "CS2 deri: bitirmeler, giyim ve fiyatlar",
+    "description": "Bir bit bulmak için Steam pazar adı ile arama yapın, plaj aralığını görün ve Skinport listelenen fiyatları bozulma seviyeleri üzerinden karşılaştırın."
+  },
+  "/stickers": {
+    "title": "CS2 stickers: ekipler, kapsüller ve fiyatlar",
+    "description": "Steam pazar adı, nadirlik veya turnuva ile bir etiket, kapsül ve mevcut Skinport fiyatları bulmak için arama yapın."
+  },
+  "/giveaway": {
+    "title": "C2 Giveaway için",
+    "description": "Ücretsiz CS2Police ödül çizimini Steam hesabınızla girin. Giriş öncesi ödül, uygunluk ve kapanma saatlerini kontrol edin."
   }
 }

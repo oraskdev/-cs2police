@@ -61,8 +61,8 @@ export function SteamLookup({ mode }: { mode: Mode }) {
       <form onSubmit={(e) => { e.preventDefault(); void run(input); }} noValidate>
         <label htmlFor={id} className="label">{c.label}</label>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input id={id} className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder={c.placeholder} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!error} aria-describedby={`${id}-msg`} maxLength={200} />
-          <button className="btn btn-primary" type="submit" disabled={busy || !input.trim()}>{busy ? t("lookup.checking", "Checking…") : c.cta}</button>
+          <input id={id} className="input mono flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder={c.placeholder} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!error} aria-describedby={`${id}-msg`} required pattern=".*\S.*" maxLength={200} />
+          <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? t("lookup.checking", "Checking…") : c.cta}</button>
         </div>
         <p id={`${id}-msg`} className={`mt-2 text-sm ${error ? "text-danger" : "text-dim"}`} role={error ? "alert" : undefined}>
           {error ?? t("lookup.note", "We read public data from the official Steam Web API. Only steamcommunity.com links are accepted; nothing is posted to Steam.")}

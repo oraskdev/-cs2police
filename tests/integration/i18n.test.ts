@@ -1,10 +1,12 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { HttpError } from "@/lib/session";
 import { clearReviewCache, manifestStatus, reviewStatus, reviewedLocales, setReviewStatus } from "@/lib/i18n-review";
 import { localizedMeta, withAlternates } from "@/lib/i18n-seo";
 import { markTranslation, translationOverview } from "@/lib/admin/translations";
 import { sitemapUrls } from "@/lib/sitemap";
+import * as catalog from "@/i18n/content";
+import { LOCALIZED_PATHS } from "@/i18n/pages";
 import { pageMeta } from "@/lib/seo";
 
 const O = "http://localhost:3000";
@@ -19,6 +21,13 @@ async function code(p: Promise<unknown>): Promise<string | undefined> {
   try { await p; return "no-error"; } catch (e) { if (e instanceof HttpError) return e.code; throw e; }
 }
 
+function simulateMissingSpanishPage(path: string) {
+  const hasPage = catalog.hasPage;
+  vi.spyOn(catalog, "hasPage").mockImplementation((locale, route) =>
+    (locale !== "es" || route !== path) && hasPage(locale, route));
+}
+
+afterEach(() => vi.restoreAllMocks());
 beforeAll(clean);
 beforeEach(clean);
 afterAll(async () => { await clean(); await db.$disconnect(); });
@@ -37,6 +46,7 @@ describe("review status", () => {
   });
 
   it("a reviewed row for a page that has no translation is ignored", async () => {
+    simulateMissingSpanishPage("/guides/how-to-report-a-cheater-in-cs2");
     await db.translationReview.create({ data: { locale: "es", path: "/guides/how-to-report-a-cheater-in-cs2", status: "reviewed" } });
     clearReviewCache();
     expect(await reviewedLocales("/guides/how-to-report-a-cheater-in-cs2")).toEqual([]);
@@ -82,10 +92,11 @@ describe("admin: mark translation", () => {
   it("validates locale and path", async () => {
     expect(await code(markTranslation({ locale: "xx", path: "/", status: "reviewed" }, actor))).toBe("bad_locale");
     expect(await code(markTranslation({ locale: "en", path: "/", status: "reviewed" }, actor))).toBe("bad_locale");
-    expect(await code(markTranslation({ locale: "tr", path: "/news", status: "reviewed" }, actor))).toBe("bad_path");
+    expect(await code(markTranslation({ locale: "tr", path: "/admin", status: "reviewed" }, actor))).toBe("bad_path");
   });
 
   it("refuses to mark a page reviewed when no translation exists", async () => {
+    simulateMissingSpanishPage("/edpi-calculator");
     expect(await code(markTranslation({ locale: "es", path: "/edpi-calculator", status: "reviewed" }, actor))).toBe("missing_translation");
     expect(await db.translationReview.count()).toBe(0);
   });
@@ -103,9 +114,9 @@ describe("admin: mark translation", () => {
   it("the overview reports coverage per locale", async () => {
     const o = await translationOverview();
     const tr = o.locales.find((l) => l.locale === "tr");
-    expect(tr).toMatchObject({ pages: 20, reviewed: 0 });
+    expect(tr).toMatchObject({ pages: LOCALIZED_PATHS.length, reviewed: 0 });
     const es = o.locales.find((l) => l.locale === "es");
     expect(es?.pages).toBeGreaterThan(0);
-    expect(o.rows.find((r) => r.locale === "es" && r.path === "/edpi-calculator")).toMatchObject({ exists: false, status: "machine" });
+    expect(o.rows.find((r) => r.locale === "es" && r.path === "/edpi-calculator")).toMatchObject({ exists: true, status: "machine" });
   });
 });

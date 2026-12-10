@@ -2,7 +2,7 @@
  * Locale configuration (spec section 30). Client-safe: no server imports.
  * English is the default and keeps its unprefixed URLs; every other locale lives under /{locale}/….
  */
-export const LOCALES = ["en", "es", "pt", "ru", "de", "fr", "tr", "pl", "uk", "zh", "he", "ar"] as const;
+export const LOCALES = ["en", "es", "pt", "ru", "de", "fr", "tr", "pl", "uk", "zh", "he", "ar", "bg", "fi", "el", "sv", "it", "nl", "cs", "ro"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export type PrefixedLocale = Exclude<Locale, "en">;
@@ -29,6 +29,14 @@ type Info = {
 };
 
 export const LOCALE_INFO: Record<Locale, Info> = {
+  bg: { native: "Български", english: "Bulgarian", htmlLang: "bg", hreflang: "bg", og: "bg_BG", dir: "ltr", skip: "Към съдържанието" },
+  fi: { native: "Suomi", english: "Finnish", htmlLang: "fi", hreflang: "fi", og: "fi_FI", dir: "ltr", skip: "Siirry sisältöön" },
+  el: { native: "Ελληνικά", english: "Greek", htmlLang: "el", hreflang: "el", og: "el_GR", dir: "ltr", skip: "Μετάβαση στο περιεχόμενο" },
+  sv: { native: "Svenska", english: "Swedish", htmlLang: "sv", hreflang: "sv", og: "sv_SE", dir: "ltr", skip: "Hoppa till innehållet" },
+  it: { native: "Italiano", english: "Italian", htmlLang: "it", hreflang: "it", og: "it_IT", dir: "ltr", skip: "Vai al contenuto" },
+  nl: { native: "Nederlands", english: "Dutch", htmlLang: "nl", hreflang: "nl", og: "nl_NL", dir: "ltr", skip: "Ga naar de inhoud" },
+  cs: { native: "Čeština", english: "Czech", htmlLang: "cs", hreflang: "cs", og: "cs_CZ", dir: "ltr", skip: "Přejít na obsah" },
+  ro: { native: "Română", english: "Romanian", htmlLang: "ro", hreflang: "ro", og: "ro_RO", dir: "ltr", skip: "Sari la conținut" },
   en: { native: "English", english: "English", htmlLang: "en", hreflang: "en", og: "en_US", dir: "ltr", skip: "Skip to content" },
   es: { native: "Español", english: "Spanish", htmlLang: "es", hreflang: "es", og: "es_ES", dir: "ltr", skip: "Saltar al contenido" },
   pt: { native: "Português (Brasil)", english: "Portuguese (Brazil)", htmlLang: "pt-BR", hreflang: "pt", og: "pt_BR", dir: "ltr", skip: "Pular para o conteúdo" },

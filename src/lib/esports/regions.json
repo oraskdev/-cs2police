@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "united-states",
+    "locale": "en",
+    "name": "United States",
+    "zones": [
+      "America/New_York",
+      "America/Chicago",
+      "America/Denver",
+      "America/Los_Angeles"
+    ],
+    "title": "CS2 match schedule for the United States",
+    "intro": "Compare upcoming Counter-Strike 2 match times across New York, Chicago, Denver and Los Angeles. Each column follows its local daylight saving rules.",
+    "empty": "No upcoming matches are listed."
+  },
+  {
+    "slug": "united-kingdom",
+    "locale": "en",
+    "name": "United Kingdom",
+    "zones": [
+      "Europe/London"
+    ],
+    "title": "CS2 match schedule in UK time",
+    "intro": "See upcoming Counter-Strike 2 matches in London time. The schedule automatically uses GMT or British Summer Time on the match date.",
+    "empty": "No upcoming matches are listed."
+  },
+  {
+    "slug": "bulgaria",
+    "locale": "bg",
+    "name": "България",
+    "zones": [
+      "Europe/Sofia"
+    ],
+    "title": "График на мачовете по CS2 за България",
+    "intro": "Началните часове на предстоящите мачове по Counter-Strike 2 са показани според местното време в София към датата на срещата.",
+    "empty": "Все още няма обявени предстоящи мачове."
+  },
+  {
+    "slug": "russia",
+    "locale": "ru",
+    "name": "Россия",
+    "zones": [
+      "Europe/Moscow",
+      "Asia/Yekaterinburg",
+      "Asia/Novosibirsk"
+    ],
+    "title": "Расписание матчей CS2 в России",
+    "intro": "Сравните время начала ближайших матчей Counter-Strike 2 в Москве, Екатеринбурге и Новосибирске. В таблице указана местная дата для каждого города.",
+    "empty": "В расписании пока нет предстоящих матчей."
+  },
+  {
+    "slug": "finland",
+    "locale": "fi",
+    "name": "Suomi",
+    "zones": [
+      "Europe/Helsinki"
+    ],
+    "title": "CS2-ottelut Suomen ajassa",
+    "intro": "Katso tulevien Counter-Strike 2 -otteluiden alkamisajat Helsingissä. Ottelupäivän kesä- tai talviaika huomioidaan automaattisesti.",
+    "empty": "Tulevia otteluita ei ole vielä ilmoitettu."
+  },
+  {
+    "slug": "greece",
+    "locale": "el",
+    "name": "Ελλάδα",
+    "zones": [
+      "Europe/Athens"
+    ],
+    "title": "Πρόγραμμα αγώνων CS2 για την Ελλάδα",
+    "intro": "Δείτε πότε αρχίζουν οι επόμενοι αγώνες Counter-Strike 2 σε ώρα Αθήνας. Οι ώρες υπολογίζονται με βάση την ημερομηνία κάθε αγώνα.",
+    "empty": "Δεν έχουν ανακοινωθεί επόμενοι αγώνες."
+  },
+  {
+    "slug": "israel",
+    "locale": "he",
+    "name": "ישראל",
+    "zones": [
+      "Asia/Jerusalem"
+    ],
+    "title": "לוח משחקי CS2 לפי שעון ישראל",
+    "intro": "בדקו מתי מתחילים משחקי Counter-Strike 2 הקרובים לפי השעה המקומית בירושלים. הלוח מתחשב במעבר בין שעון קיץ לשעון חורף.",
+    "empty": "טרם פורסמו משחקים קרובים."
+  },
+  {
+    "slug": "sweden",
+    "locale": "sv",
+    "name": "Sverige",
+    "zones": [
+      "Europe/Stockholm"
+    ],
+    "title": "CS2-matcher i svensk tid",
+    "intro": "Se när kommande Counter-Strike 2-matcher börjar i Stockholm. Tabellen tar hänsyn till sommar- och vintertid på matchdagen.",
+    "empty": "Det finns inga kommande matcher i schemat ännu."
+  },
+  {
+    "slug": "brazil",
+    "locale": "pt",
+    "name": "Brasil",
+    "zones": [
+      "America/Sao_Paulo",
+      "America/Manaus",
+      "America/Rio_Branco"
+    ],
+    "title": "Calendário de partidas de CS2 no Brasil",
+    "intro": "Compare os horários das próximas partidas de Counter-Strike 2 em São Paulo, Manaus e Rio Branco. Cada coluna mostra a data e a hora local.",
+    "empty": "Ainda não há partidas agendadas."
+  },
+  {
+    "slug": "germany",
+    "locale": "de",
+    "name": "Deutschland",
+    "zones": [
+      "Europe/Berlin"
+    ],
+    "title": "CS2-Spielplan in deutscher Zeit",
+    "intro": "Die Startzeiten der nächsten Counter-Strike-2-Partien erscheinen in Berliner Ortszeit. Sommer- und Winterzeit richten sich nach dem jeweiligen Spieltag.",
+    "empty": "Derzeit sind keine kommenden Spiele eingetragen."
+  }
+]

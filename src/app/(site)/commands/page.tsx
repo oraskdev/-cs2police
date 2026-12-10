@@ -6,8 +6,8 @@ import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { CommandSearchUI } from "@/tools/data/CommandSearch";
 
-const TITLE = `CS2 Console Commands: ${COMMANDS.length} Verified Commands & Cvars`;
-const DESCRIPTION = `Searchable list of ${COMMANDS.length} CS2 console commands that work in the current build, with defaults, accepted values, examples and what changed since CS:GO.`;
+const TITLE = `CS2 Console Commands List – Crosshair, FPS & Practice`;
+const DESCRIPTION = `Search ${COMMANDS.length} verified CS2 commands by name or category. Copy crosshair, FPS, radar and practice commands, check their defaults and see which require sv_cheats.`;
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/commands" });
 

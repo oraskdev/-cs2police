@@ -1,3 +1,5 @@
+import regions from "@/lib/esports/regions.json";
+import { regionPath } from "@/components/esports/RegionalSchedule";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
@@ -33,6 +35,7 @@ export default async function EsportsHub() {
         <p className="mt-4 text-lg text-[#cdd8ea]">Professional Counter-Strike 2 matches in one place: live now, the next three weeks and the last seven days of results. Times are shown in your own time zone. Official broadcast links appear only where the data provider marks a stream as official.</p>
         <p className="mt-3 flex flex-wrap gap-3 text-sm"><Link href="/esports/tournaments" className="text-blue-2 underline underline-offset-4">Tournament calendar</Link><Link href="/dashboard?tab=notifications" className="text-blue-2 underline underline-offset-4">Match reminders for teams you follow</Link></p>
       </header>
+      <nav className="mt-4 flex flex-wrap gap-3 text-sm" aria-label="Match times by country">{regions.map((r) => <Link key={r.slug} href={regionPath(r)} lang={r.locale} hrefLang={r.locale} className="text-blue-2 underline">{r.name}</Link>)}</nav>
 
       {!d || !d.hasAnyData ? (
         <p role="status" data-testid="esports-empty" className="panel mt-8 p-6 text-mute">{EMPTY_SCHEDULE}</p>

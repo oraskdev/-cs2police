@@ -1,0 +1,703 @@
+{
+  "/": {
+    "title": "CS2Police | Verifica profilo Steam · Strumenti per CS2",
+    "ogTitle": "Verifica profilo Steam",
+    "description": "Incolla il link a un profilo Steam o uno SteamID per consultare i dati pubblici e i ban associati all’account. Controlla i dati e invia personalmente la segnalazione su Steam o nel gioco.",
+    "eyebrow": "Strumenti per CS2",
+    "h1a": "Controlla il profilo",
+    "h1b": "di un giocatore di CS2",
+    "lead": "Incolla il link a un profilo Steam o uno SteamID per consultare i dati pubblici e i ban associati all’account.",
+    "popularSearches": "La ricerca popolare",
+    "links": {
+      "reportTool": "Prepara una segnalazione",
+      "reportBots": "Il rapporto CS2 bot spiegato",
+      "vac": "Verifica ban VAC",
+      "profile": "Verifica profilo Steam",
+      "guide": "Come segnalare un truffatore in CS2"
+    },
+    "bullets": [
+      "Il caso è stato salvato in relazione a massa",
+      "90 giorni di divieto di follow-up",
+      "Nessuna password di Steam - mai",
+      "Non segnalare amici per una brutta scherza"
+    ],
+    "figures": {
+      "label": "Numeri vivi",
+      "players": "Giocatori CS2 online ora",
+      "playersSource": "Steam Web API, aggiornato ogni 5 minuti",
+      "playersMissing": "Steam non ha restituito un numero",
+      "unavailable": "Inadeguato",
+      "tools": "Lavorare con strumenti liberi",
+      "toolsSub": "Ognuno con prove e fonti",
+      "commands": "Console di comando documentate",
+      "commandsSub": "Verificato per CS2",
+      "maps": "Mappe con callout",
+      "mapsSub": "Schema originale"
+    },
+    "popular": {
+      "eyebrow": "Utilità popolari",
+      "title": "I giocatori usano strumenti ogni giorno",
+      "lead": "Ogni strumento è gratuito, funziona senza un account e indica la sua formula o fonte di dati.",
+      "all": "Tutti {n} strumento"
+    },
+    "how": {
+      "eyebrow": "Come funziona",
+      "title": "Da sospetto a un rapporto corretto in tre passaggi",
+      "step": "passo {n}",
+      "steps": [
+        {
+          "t": "Verifica il conto",
+          "d": "Passare un link di profilo o SteamID. Confirmamo l'account attraverso l'API ufficiale di Steam Web e mostriamo il suo registro pubblico di divieto."
+        },
+        {
+          "t": "3 – Invia il rapporto da te stesso",
+          "d": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+        },
+        {
+          "t": "Seguiremo il divieto",
+          "d": "Un rapporto di massa pagato salva il caso sul tuo account.Vediamo il registro pubblico di divieto per 90 giorni e ti avvertiamo se un divieto appare."
+        }
+      ],
+      "note": "Controlla i dati e invia personalmente la segnalazione su Steam o nel gioco.",
+      "noteLink": "Prepara una segnalazione"
+    },
+    "mass": {
+      "eyebrow": "Rapporto di massa",
+      "title": "Rapporto di massa e caso di follow-up",
+      "lead": "Il rapporto di massa pagato, i casi salvati e il seguimento della proibizione di 90 giorni sono attualmente disponibili sulla pagina di rapporto inglese.",
+      "cards": [
+        {
+          "t": "3 – Invia il rapporto da te stesso",
+          "d": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+        },
+        {
+          "t": "Il caso rimane sul tuo account",
+          "d": "Il giocatore, SteamID e ragione sono salvate quando si inizia il rapporto di massa."
+        },
+        {
+          "t": "90 giorni di divieto di follow-up",
+          "d": "Dopo il pagamento, controlleremo nuovamente l'annuncio pubblico di divieto di Steam per 90 giorni e vi avvertiremo se appare un divieto VAC, gioco o comunità."
+        }
+      ],
+      "cta": "Agente di Rapporto"
+    },
+    "guides": {
+      "eyebrow": "Guida",
+      "title": "Fissalo, toniarlo, capisci",
+      "all": "Tutti i Guidi",
+      "englishNote": "Le guide sono in inglese."
+    },
+    "faqHead": {
+      "eyebrow": "FAQ",
+      "title": "Risposte rigide",
+      "lead": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+    },
+    "faq": [
+      {
+        "q": "CS2Police è un bot di report?",
+        "a": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+      },
+      {
+        "q": "Il CS2 è gratuito?",
+        "a": "I controlli di profilo pubblico e l'interfaccia di preparazione del rapporto sono gratuiti. Puoi inviare un rapporto da te stesso gratuitamente attraverso l'interfaccia ufficiale di Steam o in-game reporting. Servizi opzionali pagati sono separati, e una riferimento generata localmente non verifica la presentazione di Steam."
+      },
+      {
+        "q": "Mi verrà detto se sono vietati?",
+        "a": "Siamo in grado di controllare il registro pubblico per 90 giorni e vi avvertiamo se si verifica un divieto VAC, un divieto di gioco o un divieto comunitario."
+      },
+      {
+        "q": "CS2Police è affiliato a Valve, Steam o la polizia?",
+        "a": "No. Si tratta di un servizio comunitario indipendente.Il nome è un nodo per giocare in modo equo, non una rivendicazione di autorità."
+      },
+      {
+        "q": "Ho bisogno di iscriversi?",
+        "a": "Non verifica profili, preparazione di rapporti e ogni calcolatore funziona senza un account. iscriversi con Steam è necessario solo per salvare casi privati, utilizzare la lista di orologi interrotti o acquistare il rapporto potenziato opzionale."
+      },
+      {
+        "q": "Cosa ottieni quando mi iscrivono con Steam?",
+        "a": "Solo il tuo pubblico SteamID, confermato tramite la registrazione ufficiale di Steam. non vediamo mai o chiediamo il tuo password, i codici di Steam Guard o i cookie di sessione."
+      },
+      {
+        "q": "Da dove provengono i dati?",
+        "a": "Le informazioni di profilo e divieto provengono dall'official Steam Web API e vengono visualizzate con il tempo in cui è stato catturato.Se Steam non risponde, diciamo che i dati sono inutili invece di stimare."
+      }
+    ]
+  },
+  "/report-now": {
+    "title": "Prepara una segnalazione | CS2",
+    "description": "Fino a quando, il mio lavoro è stato fatto per un po’ di tempo e non è stato fatto per un po’ di tempo.",
+    "crumb": "Agente di Rapporto",
+    "eyebrow": "Trattamento di CS2 gratuito",
+    "h1": "Il gioco di CS2",
+    "lead": "Selezionare il giocatore, scegliere quello che hai visto e file il rapporto. Mass Report è l'opzione più forte quando si vuole il caso salvo e un 90 giorni di divieto di follow-up.",
+    "step1": "1 - Trova il giocatore",
+    "step1Lead": "Passare il link di profilo Steam o SteamID e verificare che l'avatar e il nome corrispondano al giocatore che hai visto.",
+    "step2": "2 – Scegli quello che hai visto",
+    "categories": [
+      {
+        "t": "Il hacking",
+        "d": "Sconti, blocchi o flicchi che sembrano software-assisti."
+      },
+      {
+        "t": "Il muro di hacking",
+        "d": "Il monitoraggio o il pre-amino dei giocatori attraverso una copertura solida, senza informazioni."
+      },
+      {
+        "t": "Altri hacking",
+        "d": "velocità, movimento o altro software di frode che non è mirato o pareti."
+      },
+      {
+        "t": "Peccato",
+        "d": "Sabotare deliberatamente la propria squadra: danni alla squadra, blocco o lancio."
+      },
+      {
+        "t": "Comunicazione abusiva",
+        "d": "Il nome, il testo, il nome o l’avatar."
+      }
+    ],
+    "step3": "3 – Invia il rapporto da te stesso",
+    "inGameTitle": "In questo gioco (più utile)",
+    "inGame": [
+      "Mantenere la chiave del scoreboard (Tab per default).",
+      "Premere il pulsante del mouse destro per ottenere un cursore sul scoreboard.",
+      "Clicca sul nome del giocatore e selezionare Rapporto.",
+      "Scegli la categoria che corrisponde e sottoponi."
+    ],
+    "profileTitle": "Dal profilo Steam (addi dettagli scritti)",
+    "profile": [
+      "Apri il profilo di Steam Community del giocatore.",
+      "Clicca sul ... pulsante nella parte superiore destra del profilo.",
+      "Scegli il giocatore di report.",
+      "Selezionare Si tratta di un gioco che si sta ingannando, quindi inviare questo account per la recensione.",
+      "Nome del gioco, descrive quello che è successo (mappa, data, giri) e inviare."
+    ],
+    "honesty": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato.",
+    "massTitle": "Rapporto di massa e caso di follow-up",
+    "massBody": "Il rapporto di massa pagato, i casi salvati e il seguimento della proibizione di 90 giorni sono attualmente disponibili sulla pagina di rapporto inglese.",
+    "massCta": "Apri la pagina del rapporto inglese",
+    "faqTitle": "CS2 reporting: domande frequenti",
+    "faqIntro": "Per Counter-Strike 2 e ex giocatori CS:GO, la segnalazione accurata inizia con il giusto account Steam e una descrizione facoltativa di ciò che è successo. {guide} per le fasi di presentazione ufficiale, o leggere {bots}.",
+    "faqGuideLink": "CS2 Cheater Guida per la comunicazione",
+    "faqBotsLink": "Come si differenzia il rapporto CS2 e i bots di report",
+    "faq": [
+      {
+        "q": "Il CS2 è gratuito?",
+        "a": "I controlli di profilo pubblico e l'interfaccia di preparazione del rapporto sono gratuiti. Puoi inviare un rapporto da te stesso gratuitamente attraverso l'interfaccia ufficiale di Steam o in-game reporting. Servizi opzionali pagati sono separati, e una riferimento generata localmente non verifica la presentazione di Steam."
+      },
+      {
+        "q": "Come faccio a segnalare un giocatore CS2?",
+        "a": "Utilizzare l'outil di report CS2 per controllare il profilo Steam e scegliere la categoria che corrisponde a quello che hai osservato personalmente."
+      },
+      {
+        "q": "Posso segnalare qualcuno con solo un SteamID?",
+        "a": "Il profilo checker accetta un SteamID64, un link a steamcommunity.com/profile o un URL personalizzato del profilo Steam."
+      },
+      {
+        "q": "Un sito web di reporting CS2 può garantire un divieto?",
+        "a": "Solo Valve o l'operatore di gioco o server pertinente può emettere un divieto. Una riferimento mostrata su un sito di terze parti non è una prova che Steam abbia ricevuto o rivisto un rapporto."
+      },
+      {
+        "q": "Quale categoria di reporting CS2 che devo utilizzare?",
+        "a": "Scegli la categoria che descrive meglio quello che hai visto: targeting, wall hacking, altri inganni, lamentele o comunicazione abusiva. Non segnalare i giocatori solo a causa dell'età del conto, privacy del profilo o delle banche passate."
+      },
+      {
+        "q": "Qual è la differenza tra un strumento di report CS2 e un bot di report?",
+        "a": "Un strumento di preparazione del rapporto ti aiuta a identificare il profilo pubblico corretto e organizzare un rapporto di fatto. i robot di report automatizzati inviano rapporti ripetuti o coordinati. il volume del rapporto non è la prova di frode o una strada garantita verso un divieto."
+      }
+    ]
+  },
+  "/steam-profile-checker": {
+    "name": "Verifica profilo Steam",
+    "title": "Verifica profilo Steam",
+    "description": "Verifica un profilo Steam: VAC e divieti di gioco, età del conto, livello, CS2 ore e statistiche di vita, oltre al nostro proprio trasparente punteggio di fiducia.",
+    "h1": "Verifica profilo Steam",
+    "blurb": "Banche, età del conto, livello, CS2 ore e il nostro punteggio di fiducia per qualsiasi account Steam.",
+    "summary": "Inserisci un link di profilo Steam, URL personalizzato o SteamID per vedere cosa Steam pubblicamente riferisce sul conto: nome, avatar, SteamID64, data di creazione del conto, livello Steam, CS2 ore, giochi di proprietà, contare amici e CS2 statistiche di vita dove il proprietario li condivide, e il suo VAC, gioco, comunità e registrazione di divieto commerciale. Dove il giocatore ha un profilo pubblico Leetify, i dati di match di Leetify sono mostrati anche. Sulla cima si trova il CS2Police Trust Score: la nostra propria stima 0-100 con ogni fattore elencato. Non è Valve's Trust Factor e non è la prova di frode o di gioco giusto. Ogni risultato mostra quando i dati sono stati catturati.",
+    "howTo": [
+      "Inserisci un link di profilo su Steamcommunity.com, un nome URL personalizzato o un 17 digitale SteamID64.",
+      "Selezionare il profilo di controllo.",
+      "Leggi il sintesi dell'interdizione e le note accanto a ciascun numero - in particolare la differenza tra le interdizioni VAC e le interdizioni di gioco.",
+      "Apri “Che cosa ha spinto il punteggio” per vedere ogni fattore dietro il CS2Police Trust Score, e “Come viene calcolato questo punteggio” per la formula completa.",
+      "Utilizzare Preparare un rapporto se si desidera organizzare un rapporto per questo giocatore."
+    ]
+  },
+  "/vac-ban-checker": {
+    "name": "Verifica ban VAC",
+    "title": "Verifica ban VAC",
+    "description": "Inserisci un profilo Steam o SteamID per vedere il numero di divieti VAC su registri e giorni dal ultimo divieto, direttamente dalla Steam Web API.",
+    "h1": "Verifica ban VAC",
+    "blurb": "Vedi il divieto VAC su registrazione per qualsiasi account Steam, con il tempo di fissaggio.",
+    "summary": "Passare un link di profilo Steam o SteamID per vedere se Steam riferisce qualsiasi divieto VAC per quel account, quanti, e quanti giorni sono passati dal più recente divieto.",
+    "howTo": [
+      "Inserisci un profilo di Steam, URL personalizzato o SteamID64.",
+      "Selezionare Verifica dello stato VAC.",
+      "Leggi la rivista “VAC proibisce il record”, poi l’altra rivista proibisce il contesto."
+    ]
+  },
+  "/cs2-sensitivity-converter": {
+    "name": "Convertitore di sensibilità per CS2",
+    "title": "Convertitore di sensibilità per CS2",
+    "description": "Convertire la sensibilità del mouse a CS2 da Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends o CS:GO e indietro, con cm/360 e eDPI mostrato per ogni risultato.",
+    "h1": "Convertitore di sensibilità per CS2",
+    "blurb": "Convertire la sensibilità tra CS2 e altri sei tiratori, con cm/360 e eDPI.",
+    "summary": "Scegli il gioco da cui sei venuto, inserisci la sua sensibilità e il tuo DPI del mouse, e il convertitore restituisce la sensibilità CS2 che richiede esattamente la stessa distanza del mouse per un giro completo a 360°. funziona in entrambe le direzioni e mostra anche cm/360 e eDPI.",
+    "howTo": [
+      "Scegli l'altro gioco: Valorant, Fortnite, PUBG, Overwatch 2, Apex Legends o CS:GO.",
+      "Scegli la direzione, sia in CS2 o da CS2 all'altro gioco.",
+      "Inserisci la sensibilità dal menu delle impostazioni di quel gioco e il tuo mouse DPI.",
+      "Copia il comando di sensibilità, inserirlo nella console CS2 e conferma che la figura cm/360 sembra giusta per il tuo mousepad."
+    ]
+  },
+  "/edpi-calculator": {
+    "name": "Calcolatore eDPI",
+    "title": "Calcolatore eDPI",
+    "description": "Calcolare il tuo eDPI CS2 dal mouse DPI e la sensibilità in gioco, vedere il matching cm/360, e scoprire cosa significa basso, medio e alto eDPI in distanza reale.",
+    "h1": "Calcolatore eDPI",
+    "blurb": "Multiplicare il DPI per sensibilità e vedere cosa significa il numero in centimetri.",
+    "summary": "EDPI (effettivo DPI) è il vostro mouse DPI moltiplicato dalla vostra sensibilità in gioco. È un numero unico che ti permette di confrontare le impostazioni CS2 che utilizzano valori DPI diversi: 400 DPI a sensibilità 2 e 800 DPI a sensibilità 1 sono sia 800 eDPI e girare esattamente la stessa distanza.",
+    "howTo": [
+      "Inserisci il DPI impostato nel tuo software del mouse.",
+      "Introduzione della tua sensibilità CS2.",
+      "Leggi l'eDPI, la distanza per 360° e la banda di velocità di lingua piana.",
+      "Utilizzare la tabella per copiare la sensibilità equivalente per un altro DPI se si desidera cambiare il DPI senza cambiare il vostro obiettivo."
+    ]
+  },
+  "/cs2-crosshair-generator": {
+    "name": "Generatore di mirini per CS2",
+    "title": "Generatore di mirini per CS2",
+    "description": "Costruisci una CS2 crosshair con una preview dal vivo, quindi copia il codice azionario e le comandi della console. Utilizza il sistema crosshair basato su pixel introdotto nel settembre 2026.",
+    "h1": "Generatore di mirini per CS2",
+    "blurb": "Progetta una sedia, prevedela su cinque sfondo, copia il codice o comandi.",
+    "summary": "Selezionare uno stile, impostare lunghezza, spessore e gap in pixel, scegliere un colore e una linea di partenza, e guardare l'aggiornamento di preview. Il generatore esce un codice azionario nel formato CS2 è stato utilizzato dal 30 settembre 2026 più la corrispondenza cl_crosshair I codici crosshair CSGO più vecchi non sono più accettati dal gioco, e il generatore può convertire i codici settembre 2026 per voi.",
+    "howTo": [
+      "Stili 4 e 5 sono croci statiche; 0, 1, 2 e 7 reagiscono al movimento e al tiro.",
+      "Set lunghezza, spessore e gap. Ogni unità è un pixel dello schermo all'altezza dello schermo mostrato accanto allo stile.",
+      "Scegli un pre-settura di colore o un colore personalizzato, quindi decidere su una linea di partenza e un punto centrale.",
+      "Verifica la preview su sfondo buio, luce, sabbia, erba e cielo in modo che la crociera rimanga visibile ovunque.",
+      "Copia il codice condiviso in Settings > Crosshair/Scopes in CS2, oppure inserisci i comandi della console nella console dello sviluppatore."
+    ]
+  },
+  "/steamid-converter": {
+    "name": "Convertitore SteamID",
+    "title": "Convertitore SteamID",
+    "description": "Convertire tra SteamID64, SteamID3, SteamID2 e ID account immediatamente nel tuo browser. Include la formula di conversione esatta e esempi lavorati.",
+    "h1": "Convertitore SteamID",
+    "blurb": "Convertire SteamID64  ⁇  SteamID3  ⁇  SteamID2 istantaneamente, offline.",
+    "summary": "Inserisci un SteamID in qualsiasi formato – 17 digitali SteamID64, [U:1:N] SteamID3 o STEAM_X:Y:Z SteamID2 – e ottieni tutti gli altri formati immediatamente.",
+    "howTo": [
+      "Inserisci o inserisci un SteamID in qualsiasi formato comune, o un /profile/ link.",
+      "Leggi i valori convertiti e utilizza i pulsanti di copia.",
+      "Per URL personalizzati (steamcommunity.com/id/name) utilizzare il Finder SteamID, perché solo Steam può risolvere questi."
+    ]
+  },
+  "/steamid-finder": {
+    "name": "Trova SteamID",
+    "title": "Trova SteamID",
+    "description": "Trova SteamID64, SteamID3 e SteamID2 per qualsiasi link di profilo di Steam o URL personalizzato.",
+    "h1": "Trova SteamID",
+    "blurb": "Trasformare qualsiasi link di profilo o URL personalizzato in SteamID64/3/2.",
+    "summary": "Passare un link di profilo Steam o URL personalizzato e ottenere il conto permanente SteamID64, più SteamID3, SteamID2, ID account e un link di profilo permanente che continua a funzionare anche se l'utente cambia la loro URL personalizzata.",
+    "howTo": [
+      "Passare un link a steamcommunity.com/id/... o /profile/... o semplicemente il nome URL personalizzato.",
+      "Selezionare la ricerca di SteamID.",
+      "Copia il formato di cui hai bisogno.Il profilo sottostante conferma che hai trovato il giusto account."
+    ]
+  },
+  "/cs2-console-commands": {
+    "name": "Comandi della console di CS2",
+    "title": "Comandi della console di CS2",
+    "description": "Cerca 150 comandi di console verificati per nome o per quello che fanno, vedere il valore predefinito e copiare il comando con un clic.",
+    "h1": "Comandi della console di CS2",
+    "blurb": "Cerca i comandi CS2 verificati per nome o scopo e copiare.",
+    "summary": "Tipi parte di un nome di comando, o semplicemente quello che si desidera cambiare, e la ricerca ritorna corrispondente comandi CS2 console con una spiegazione a una linea, il valore predefinito e un pulsante di copia. L'indice copre 150 comandi e impostazioni controllate contro la costruzione del gioco dal vivo, quindi i risultati non sono mai lasciati oltre comandi CS:GO che non funzionano più.",
+    "howTo": [
+      "Inserisci un nome di comando o una descrizione piatta nella casella di ricerca, ad esempio la crossing, lo zoom del radar, fps o noclip.",
+      "Opzionale, si estende i risultati con il menu categoria, come Crosshair, Binds & config o Practice.",
+      "Leggi il sintesi di una linea e il valore predefinito per confermarlo è il comando che vuoi. sv_cheats 1 segno di marchio pratica-solo comandi.",
+      "Selezionare Copia per inserire il nome del comando sul tuo clipboard, quindi inserirlo nella console CS2 e aggiungere un valore.",
+      "Selezionare il nome del comando per aprire la sua pagina completa con valori accettati, esempi, comandi correlati e fonti."
+    ]
+  },
+  "/tools": {
+    "title": "Free CS2 Tools Online: Calcolatori, Checkers & Config Builders",
+    "description": "Visualizza ogni strumento CS2Police gratuito: controller Steam e VAC, convertitori di sensibilità, generatori di crosshair e config, calcolatori di economia e strumenti di pratica.",
+    "eyebrow": "Direttore strumento",
+    "h1": "Tutte le strutture CS2 gratuite",
+    "intro": "{n} strumenti di lavoro per i giocatori Counter-Strike 2, organizzati in otto dipartimenti. nessun account richiesto, nessun annuncio che pretendono essere pulsanti. Ogni strumento elenca la sua formula o fonte di dati e la data è stata l'ultima volta rivista."
+  },
+  "/tools/player-steam": {
+    "name": "Giocatore e Steam Tools",
+    "tagline": "Verificare i profili Steam, gli interdetti e gli ID Steam, mantenere il tuo account sicuro e preparare un rapporto accurato.",
+    "title": "CS2 Player & Steam Tools: Profili, Ban, SteamID",
+    "description": "Free CS2 player e Steam tools: controllare i profili e le banche VAC o giochi, convertire SteamID, controllare i link sospettati, assicurare il tuo account e preparare un rapporto.",
+    "h1": "Strumenti di Player & Steam per CS2",
+    "intro": "Tutto ciò che è necessario per identificare un account Counter-Strike 2 e leggere il suo registro pubblico.Costruisci un link di profilo, URL personalizzato o qualsiasi formato SteamID, e queste strutture confermano l'account attraverso l'official Steam Web API, mostrano la sua storia pubblica di divieto e ti aiutano a registrare un rapporto accurato se hai bisogno di."
+  },
+  "/tools/aim-academy": {
+    "name": "Accademia di Aim",
+    "tagline": "Reazione, target, ricollocamento, spray e contro-traffico di allenamenti nel browser, oltre a un piano di pratica giornaliero.",
+    "title": "CS2 Aim Academy: allenatori di Aim, Recoil & Reaction",
+    "description": "Free CS2 target tools: test del tempo di reazione, target trainer, recoll, spray pattern e contro-train, e un generatore di routine per il riscaldamento.",
+    "h1": "Aim Academy: strumenti di target e reazione CS2 gratuiti",
+    "intro": "Aim Academy raccoglie gli strumenti che misurano e addestrano il lato meccanico di Counter-Strike 2: quanto velocemente reagisci, e quanto rapidamente e pulito metti la croce su un obiettivo. Essi eseguono nel tuo browser senza download, quindi funzionano come un riscaldamento prima di una partita o come un veloce controllo su come ti senti in un dato giorno."
+  },
+  "/tools/skin-intelligence": {
+    "name": "Intelligenza della pelle",
+    "tagline": "Valore inventario, flotta e scarico, trade-up, tasse di mercato, stickers e fasi Doppler.",
+    "title": "CS2 Skin Tools: Valore di inventario, flotta, trading-up & tasse",
+    "description": "Free CS2 skin tools: valutare un inventario pubblico, calcolare il flusso e il disagio, i costi di trading e le tasse di mercato Steam, e gli stickers di ricerca e le fasi Doppler.",
+    "h1": "Intelligenza della pelle: CS2 inventario e strumenti per la pelle",
+    "intro": "Skin Intelligence copre l'economia cosmetica di Counter-Strike 2: cosa c'è in un inventario pubblico, circa quello che vale sul mercato aperto, e come un articolo mappa del valore fluttuoso alla sua condizione di indossazione."
+  },
+  "/tools/performance-lab": {
+    "name": "Il laboratorio di performance",
+    "tagline": "Statische e valutazioni di match, revisione demo, dati di armi e pianificazione economica per miglioramenti costanti.",
+    "title": "CS2 Performance Lab: Stati, rating, demo e economia",
+    "description": "Tutte le strutture di miglioramento CS2 gratuite: K/D, ADR, KAST e calcolatori di rating, revisione demo, danni alle armi e dati di penetrazione, e strumenti di economia e timer rotondi.",
+    "h1": "Performance Lab: strumenti per rivedere e migliorare il tuo gioco CS2",
+    "intro": "Performance Lab è per il lavoro che accade intorno ai partiti: rivedere ciò che è andato male, misurare le proprie statistiche e punteggi, mantenere note che si trasformano in abitudini, e prendere decisioni migliori sul denaro, le armi e il tempo all'interno di un giro. Nessuna di queste strutture gioca il gioco per te; fanno più veloce trovare i momenti validi per studiare e rendono più facile ricordare quello che hai imparato."
+  },
+  "/tools/config-studio": {
+    "name": "Studio di Config",
+    "tagline": "Sensibilità, crosshair, keyboards, viewmodel e autoexec strumenti che la produzione pronta a passare comanda.",
+    "title": "CS2 Config Studio: Sensitività, Crosshair & Config Tools",
+    "description": "Free CS2 config tools: convertire la sensibilità da altri giochi, calcolare eDPI e cm/360, costruire crosshairs, bandi, modelli di visualizzazione, opzioni di lancio e un autoexec completo.",
+    "h1": "Config Studio: costruire e tune il tuo CS2 config",
+    "intro": "Config Studio è dove si impone Counter-Strike 2 come si desidera e mantenere così. Convertire la tua sensibilità da un altro gioco, progettare una crociera, generare legami e un modello di visualizzazione, poi raccogliere tutto in un autoexec che puoi portare tra PC. Ogni strumento mostra le esatte comandi della console che produce, quindi sai sempre cosa sta cambiando."
+  },
+  "/tools/map-academy": {
+    "name": "Mappa accademia",
+    "tagline": "Imparare le chiamate, trovare e grattare la vera fuma e flash lineup, e creare un server di pratica.",
+    "title": "CS2 Map Academy: Callouts, Lineup & Strumenti di pratica",
+    "description": "Tutte le strutture di mappa CS2 gratuite: cercare chiamate, quiz su ogni mappa, trovare e imparare la fumo, flash, molotov e HE lineup e generare una configurazione pratica.",
+    "h1": "Map Academy: CS2 callout e strumenti di pratica mappa",
+    "intro": "Map Academy ti aiuta a imparare Counter-Strike 2 mappe come le squadre parlano su di loro. Guardate ogni callout che ascoltate, scorrete i nomi finché non sono automaticamente, e costruite una configurazione pratica per lavorare su fumi, flash e molotov in un server vuoto. Ogni strumento collega indietro ai nostri guide mappe, che hanno un schema etichettato originale per ogni mappa."
+  },
+  "/tools/hardware-lab": {
+    "name": "Laboratorio di hardware",
+    "tagline": "FPS, tempo di frame, risoluzione, test di input e display, controlli di rete e riparazioni per errori CS2.",
+    "title": "CS2 Hardware Lab: FPS, Test di ingresso, Rete e Fix",
+    "description": "Free CS2 hardware tools: calcolatori FPS e tempo frame, mouse, tastiera e test di velocità di ristrutturazione, controlli di rete, impostazioni audio e un errore detector.",
+    "h1": "Hardware Lab: CS2 performance e strumenti hardware",
+    "intro": "Hardware Lab copre il collegamento tra il tuo PC e il gioco: quanti frame si ottiene e come ugualmente arrivano, quale risoluzione e rapporto di aspetto si gioca su, cosa fa il mouse e gli auricolari, e cosa provare quando CS2 lancia un errore."
+  },
+  "/tools/pro-zone": {
+    "name": "Pro Zone",
+    "tagline": "Note di patch, status server, numeri di giocatori e calendario del torneo pro per CS2.",
+    "title": "CS2 Pro Zone: patch, server, giocatori e tornei",
+    "description": "Gli strumenti CS2 gratuiti per seguire il gioco: un patch tracker, lo stato del server dal vivo, il numero attuale dei giocatori, un calendario di torneo pro, e le impostazioni pro.",
+    "h1": "Pro Zone: seguire lo stato di CS2 competitivo",
+    "intro": "Pro Zone raccoglie gli strumenti per mantenere il Counter-Strike 2 come un gioco competitivo: ciò che è cambiato nell'ultima aggiornamento, se i server di Valve sono sani ora e quante persone stanno giocando. Ogni figura proviene da una fonte ufficiale o nominata con il tempo che è stato catturato, e tutto ciò che non possiamo sorgere correttamente è chiaramente segnato come inutilizzabile."
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Come segnalare un truffatore in CS2: Steam & In-Game Reporting",
+    "description": "CS2 cheater reporting guide: report target hacking, wall hacking e scamando attraverso il scoreboard ufficiale in-game o profilo Steam, e vedere cosa succede dopo.",
+    "summary": "Il rapporto più utile è quello che si fa in gioco dal scoreboard mentre la partita è ancora in corso, perché è legato a quella partita. Puoi aggiungere un rapporto scritto dal profilo Steam del giocatore dopo. Valve non ti dice il risultato, e Steam Support afferma che nessuno è vietato VAC sui rapporti da solo.",
+    "sections": [
+      {
+        "heading": "CS2 reporting: la versione corta",
+        "body": "Rapporto **in-game, una volta**, dal scoreboard, con la categoria che corrisponde a quello che hai visto.\nSe hai dettagli utili (mappa, data, ruote), aggiungi un **rapporto scritto dal profilo Steam del giocatore**.\nNon lasciare il match, non iniziare una guerra di voto e non accusare pubblicamente il giocatore.\n\nTutto il resto di questa pagina spiega questi tre passi e è onesto su cosa succede dopo."
+      },
+      {
+        "heading": "Metodo 1: Rapporto in-game dal scoreboard",
+        "body": "Questo è il rapporto che importa di più, perché è collegato al match in cui siete entrambi.\n\n1.Mantenere la chiave del scoreboard (**Tab** per default).\nPremere la chiave di fuoco secondaria (**sotto il pulsante del mouse a destra** per default) per ottenere un cursore del mouse sul scoreboard.\nClicca sul nome del giocatore e selezionare **Rapporto**.\n4 – Scegli la categoria che corrisponde e presenta.\n\nSteam Support documenta questo flusso e chiama le categorie di frode come hacking, target hacking e altro hacking. Il suo articolo porta ancora un titolo CS:GO, ma il flusso del scoreboard è lo stesso in Counter-Strike 2. Il dialogo offre anche categorie non frode per la comunicazione abusiva e il dolore; gli etichette esatte possono cambiare tra le aggiornamenti, quindi scegliere il match più vicino piuttosto che ticking tutto.\n\n## Scegliere la categoria giusta\n\nCosa hai visto a Nato Sensibile categoria Nato\n| --- | --- |\nI giocatori che tracciano i muri, pre-amando posizioni invisibili ogni ronda di muri\nSnack Instant, impossibile controllo dello spray, colpisce le sparatorie mentre guarda lontano Snack Aim hacker Snack\nTutto quello che sembra software di assistenza Tutto quello che sembra altro\nIl team di Gioiello danneggia, blocca, lancia ruote per scopi Gioiello\nIl messaggio di un'altra persona è stato pubblicato in una pagina di testo, o in un'altra, o in un'altra.\n\nUn rapporto di lutto contro qualcuno che credi è ingannare (o l'inverso) aiuta nessuno. Essere accurati, e essere onesti con te stesso: buoni giocatori e le gare fortunate sembrano sospetti nel momento. Se non sei sicuro, guarda la demo prima. Il nostro guida a [vedi e scaricare CS2 demo](/guides/how-to-watch-and-download-cs2-demos) Mostra come"
+      },
+      {
+        "heading": "Metodo 2: Rapporto dal profilo Steam",
+        "body": "Un rapporto di profilo ti consente di aggiungere un contesto scritto.Stiamo a descriverlo:\n\nIn una partita, premere **Shift+Tab** per il Steam Overlay, fare clic **View Players** nel pannello Friends e selezionare il giocatore.\nClicca sul pulsante **...** nella parte superiore destra del profilo.\nSelezionare il programma *Rapporto giocatore*\nSelezionare **Si tratta di un gioco**, quindi **Servita questo account per la recensione**.\nNome del gioco, descrivi quello che è successo e sottoponi.\n\nMantenere la descrizione breve e facoltativa: mappa, data e tempo approfondito, il risultato della partita e le gare che valono la pena di rivedere. \"Round 7, 11 e 14, traccia attraverso il fumo su B\" è utile. \"Ovvento truffatore, proibirlo\" non è.(/report-now) aiuta a verificare che hai il profilo giusto e mantiene una nota privata di quei dettagli, e l'output [demo bookmark](/cs2-demo-bookmarks) Mantenere round e tick le riferimenti insieme. né sottopone nulla per te. inviare il rapporto da soli."
+      },
+      {
+        "heading": "Cosa succede dopo aver segnalato",
+        "body": "Ecco cosa Valve ha detto pubblicamente, e niente di più:\n\n**Solo i rapporti non vietano VAC nessuno.** Steam Support lo afferma direttamente e aggiunge che altri fattori sono tenuti in considerazione.\n**VAC è la rilevazione automatica.** Cerca software di frode sulla macchina connesso a un server VAC-sicuro.\n**Rispettiva demo esiste.** Nel mese di aprile 2024 i note di rilascio di Valve hanno aggiunto un sistema Overwatch \"per consentire la revisione demo delle partite da parte di partner affidati\".\n- **Le partite dal vivo possono essere cancellate.** L'articolo di cooldown di Steam Support dice che i giocatori il cui gioco VAC determina di essere irregolare sono disconnessi e ricevono un cooldown, e così fanno i giocatori nella loro festa.\n**Partire con i truffatori ha un costo.** Le note di lancio CS2 dicono che quando i membri del partito sono condannati per frode e vietati in modo permanente, i loro associati perdono il Profile Rank e CS Rating.\n**Rapport di scarto può portare a scosse.** Steam Support dice che i giocatori che ricevono un numero eccessivo di rapporti di scarto in gioco possono ricevere una scosse competitiva, con garanzie contro gli abusi."
+      },
+      {
+        "heading": "cose da non fare",
+        "body": "**Non pubblicare SteamID o accuse su Steam.** Il supporto di Steam chiede agli utenti di non pubblicare SteamID, frodi o link per scandalizzare siti nelle discussioni di Steam.\n* Non abbandonare il match. * Lasciare ti dà un freddo; non fa nulla all'altro giocatore.\n- **Non coordinare o ripetere i rapporti per esprimere un divieto.** Vedi [Boti di report CS2 e reporting di massa spiegato](/cs2-report-bot) Perché il volume di segnalazione non è la prova di frode o una proibizione garantita.\n**Non segnalare frustrazione.** Un rapporto contro un legittimo giocatore è rumore in un sistema che si desidera lavorare."
+      },
+      {
+        "heading": "Servitori di Comunità e terzi",
+        "body": "I passaggi di cui sopra si applicano ai server ufficiali di Valve. su un server della comunità, o su una piattaforma di matchmaking di terze parti, segnalare agli amministratori di quel server o utilizzare gli strumenti propri della piattaforma."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Il reporting di un giocatore in CS2 fa davvero qualcosa?",
+        "a": "Un rapporto è un segnale che i sistemi di Valve possono usare, non un verdetto.Support Steam dice che gli utenti non sono vietati VAC sulla base dei rapporti da soli e che altri fattori sono tenuti in considerazione."
+      },
+      {
+        "q": "Mi verrà detto se il giocatore che ho sicuramente sarà vietato?",
+        "a": "Valve non documenta alcuna notifica garantita, e nessun terzo può vedere cosa è successo al tuo rapporto. Puoi controllare il registro di interdizione pubblica sul profilo Steam del giocatore in seguito, ma un successivo divieto non dimostra che il tuo rapporto lo ha causato."
+      },
+      {
+        "q": "Dovrei segnalare più di una volta o chiedere ai miei amici di segnalare anche?",
+        "a": "No. Valve non ha mai detto che il volume di report è proibito e che la comunicazione coordinata o automatizzata è un abuso del sistema."
+      },
+      {
+        "q": "Come posso segnalare un truffatore su un server della comunità?",
+        "a": "Steam Support dice che la frode su server non sicuri o comunità deve essere segnalata all'amministratore di quel server."
+      }
+    ]
+  },
+  "/guides/vac-ban-vs-game-ban": {
+    "title": "VAC Il gioco è proibito Steam Puoi fare appello?",
+    "description": "Confronta chi fa VAC I giochi e le banche, quanto durano CS2, e quali dettagli puoi effettivamente controllare su un pubblico Steam Il profilo.",
+    "summary": "A VAC Il divieto viene rilasciato automaticamente Valve Anti-Cheat quando rileva software di frode su una macchina collegata a un VAC- server sicuro. un divieto di gioco viene emesso su istruzioni del sviluppatore di un gioco; in CS2 Questo sviluppatore è ValveEntrambi sono permanenti in Counter-Strike 2Non viene nemmeno rimosso da Steam SupportIl profilo pubblico mostra che esiste un divieto ma non perché.",
+    "sections": [
+      {
+        "heading": "La comparsa laterale",
+        "body": "| | VAC Ban | Il gioco (CS2) |\n| --- | --- | --- |\n| Chi decide | ValveSistema automatico anti-cheat | Il giocatore del gioco; per CS2 Questo è Valve |\n| Tipico trigger | Il software di frode rilevato su una macchina collegata a un VACServizio sicuro | Scandalizzazione, manipolazione di classificazione, boting o automazione, interferenza con server o altri giocatori |\n| Durata | Permanente | Permanente in CS2 (Altre sviluppatori possono scegliere interdizioni temporanee) |\n| Appello | Nessun; le banche errate vengono rimosse automaticamente dopo l'indagine | Nessuno per CS2 |\n| Rimuovere da Steam Support | No | No |\n| Sconosciuta su Steam Profilo | Sì | Se si è permanenti |\n| La ragione rivelata | No | No |\n\nTutto ciò che è presente in questa tabella viene da Steam SupportI suoi articoli, che sono elencati alla fine."
+      },
+      {
+        "heading": "Che cosa a VAC Il divieto è",
+        "body": "VAC Si è per Valve Il contratto di Cheat. Steam Support descrive come un sistema automatizzato che rileva le frodi installate sul computer dell'utente. VAC- server sicuro da una macchina con un inganno identificabile, il sistema proibisce l'account da VACServitori sicuri per questo gioco.\n\npunti che Steam Support E dice esplicitamente:\n\n- **Permanente e non negoziabile.** Steam Support Non si può rimuovere un VAC Il divieto.\n- **Nessun appello** Se si ritiene che un divieto sia stato emesso in modo errato, viene automaticamente rimosso.\n- **Nessuna ragione data.** Valve non dice quale software è stato rilevato, perché queste informazioni aiuterebbero a ingannare gli sviluppatori.\n- **Il conto è responsabile.** Un divieto rimane anche se qualcuno utilizzava il conto in quel momento.\n- **Server ad admin non può essere VAC Il divieto.** Un divieto da un server della comunità è un divieto di server, che è separato e molto meno serio.\n- **Hardware e driver non si spostano VAC.** Le configurazioni hardware del sistema e i driver aggiornati sono elencati come cose che non causeranno un divieto.\n- **I numeri di telefono possono collegare i conti.** Per i giochi che utilizzano la funzione, a VAC Il divieto si applica a tutti gli account che condividono un numero di telefono al momento dell’infrazione.\n\nA VAC-L'account proibito conserva i suoi giochi e può ancora giocare a singoli giocatori, LAN e server non assicurati dove un gioco li offre. per il gioco proibito, l'account non può negoziare o spostare i suoi oggetti ad un altro account, non può donare quel gioco, e perde alcune caratteristiche della comunità come l'aggiunta di contenuti al hub del gioco."
+      },
+      {
+        "heading": "Che cosa è una proibizione di gioco",
+        "body": "I giochi sono stati introdotti in modo che gli sviluppatori possano usare ValveLa struttura è proibita con la propria rilevazione. il sviluppatore dice Valve che un conto dovrebbe essere vietato, e Valve per i giochi di terze parti, Steam Support dice che il sviluppatore è esclusivamente responsabile della decisione e che gli appelli vanno a quel sviluppatore.\n\nCounter-Strike 2 è ValveIl suo gioco, così CS2 Le regole sono più rigorose e chiare. Steam Support's CS2 Gli articoli dicono che le proibizioni di gioco vengono emesse quando un giocatore cerca di circondare o interferire con i sistemi di gioco a danno di altri, e dà questi esempi:\n\nLa truffa .\n- Manipolare il ranking di matchmaking, disturbiando o falsamente alzando un gruppo di competenze o CS Rating.\n- Botting o automazione\n- Interferisce intenzionalmente con il normale funzionamento dei server di gioco o di altri giocatori.\n\nLo stesso articolo dice CS2 Le banche di gioco sono permanenti, non possono essere rivendicate, non vengono rimosse indipendentemente da chi ha utilizzato il conto, e che la ragione non è rivelata.\n\nIn pratica, un divieto di gioco è come un divieto può risultare da qualcosa di diverso dalla rilevazione del software sul tuo PC, ad esempio una recensione dei demo di match. Valve Non è stato pubblicato il dettaglio della modalità in cui sono state prese queste decisioni."
+      },
+      {
+        "heading": "Cosa mostra il record pubblico",
+        "body": "Chiunque può vedere lo stato di divieto su un Steam Il nostro profilo e gli strumenti come il nostro [...]VAC Il controllo di Ban Checker(/vac-ban-checker) e [Game Ban Checker](/steam-game-ban-checker) Leggi gli stessi dati pubblici attraverso SteamIl Web API. che i dati contengono:\n\nSe il conto è VAC Proibito e il **Numero di VAC Il divieto**;\n- il **Numero di giochi proibiti**;\n- il **giorni dall'ultimo divieto**;\n- se il conto ha un divieto comunitario o un divieto economico (trading).\n\nSteam Support dice che le informazioni di divieto sono state aggiunte ai profili per due ragioni: così gli utenti vietati capiscono perché non possono accedere a server protetti, e così altri giocatori possono vedere se un account che sospetti è stato effettivamente rimosso dalla matchmaking."
+      },
+      {
+        "heading": "Cosa non mostra il registro pubblico",
+        "body": "Questo è importante, perché le persone che si leggono in eccesso proibiscono registrare costantemente.\n\n- **Non la ragione.** Nessuno fuori Valve Sappiamo perché è stato vietato un conto specifico.\n- **Non sempre il gioco.** I dati pubblici sono un numero e una data. a VAC Il divieto di registrazione può essere per un gioco completamente diverso, da molti anni fa.\n- **Non sanzioni temporanee.** Steam Support Si mostrano solo interdizioni permanenti di gioco. concorrenti cooldowns e sospensioni temporanee sono invisibili.\n- **Non un solo appuntamento per divieto.** \"Dati dal ultimo divieto\" si riferisce solo al più recente.\n- **Non innocenza** Un divieto può arrivare molto dopo l'evento, quindi un record pulito oggi dice poco sul match di ieri sera.\n\nQuindi un divieto di registrazione ti dice un fatto: questo account ha ricevuto una proibizione permanente di questo tipo in un certo punto. non è prova di ciò che è successo nel tuo match, e un registro pulito non è prova in alcun modo.(/steam-profile-checker) E’ una questione di incertezza per lo stesso motivo."
+      },
+      {
+        "heading": "Le banche possono essere sbagliate?",
+        "body": "Raramente, ma sì, e Valve Lo ha detto, il suo CS2 Note di rilascio includono diversi casi in cui un bug ha causato un piccolo numero di utenti a ricevere errori VAC b) le interdizioni e dove tali interdizioni sono state poi inversate, inclusi nel mese di ottobre 2023 (a causa dei driver grafico AMD incompatibili), dicembre 2025 e gennaio 2026. Steam SupportLa politica: non c'è alcun modulo di appello, ma le proibizioni rilasciate in errore vengono girate indietro da Valve.\n\nSe credi che ti è successo, leggi [quello che devi fare se sei falso vietato o noti](/guides/what-to-do-if-you-are-falsely-banned-or-reported) Prima di fare qualunque altro."
+      },
+      {
+        "heading": "Altre restrizioni che non sono proibite",
+        "body": "- **Cooldowns competitivi** Sono temporanee le penalità di matching con livelli fissati.Vedi [CS2 Coldowns e divieti competitivi(/guides/cs2-cooldowns-and-competitive-bans).\n- **Interdizioni comunitarie e divieti commerciali** sono Steam Restrizioni per la condotta di Steam Non per l’incertezza, ma per il gioco.\n- **Il server è vietato** viene dall'operatore di un server della comunità e si applica solo lì.\n\nSe vuoi sapere quando un registro di divieto pubblico cambia, il [tracker di cambiamento di divieto](/cs2-ban-tracker) può guardare un profilo in modo privato. un cambiamento non ti dirà ancora la ragione."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Un gioco è meno serio di un VAC Il divieto in CS2?",
+        "a": "Non in pratica. Steam Support descrive CS2 Il gioco è vietato come permanente, non negoziabile e non rimosso da Steam Supportche è la stessa frase che usa per VAC B. Smettere di giocare su server ufficiali garantiti."
+      },
+      {
+        "q": "può a VAC Il divieto o CS2 Il gioco è vietato?",
+        "a": "Steam Support Non si può fare alcun appello, dice anche un VAC la proibizione che si ritiene sia stata emessa in modo errato viene automaticamente rimossa dopo l'indagine, e Valve Ha fatto un giro di battaglie di proibizioni errate nel passato."
+      },
+      {
+        "q": "che a Steam Il profilo mostra per quale gioco è vietato?",
+        "a": "Non è affidabile. il registro pubblico mostra il numero di VAC bans, il numero di giochi vietati e i giorni dal ultimo divieto. non indica la ragione, e il gioco non è sempre identificato."
+      },
+      {
+        "q": "Le banche temporanee o i congelamenti si presentano su un profilo?",
+        "a": "No di No. Steam Support dice che solo le proibizioni di gioco permanenti sono visualizzate su un profilo. proibizioni temporanee e cooldowns competitive non vengono visualizzate pubblicamente."
+      }
+    ]
+  },
+  "/guides/cs2-ranks-explained": {
+    "title": "CS2 Rango in ordine - Silver to Global Elite & Premier",
+    "description": "Visualizza tutte le 18 classi competitive in ordine. scopri perché il tuo segno può differire per mappa, dove Wingman E’ un’idea, e come Premier CS Rating Differenza da Profile Rank.",
+    "summary": "CS2 ha tre cose separate che i giocatori chiamano una classifica. competitivo e Wingman utilizza i 18 classici gruppi di competenze, da Silver I a The Global Elite, e in Competitive si tiene una separata per ogni mappa. Premier Utilizzare un numero CS Rating Il Profile Rank, il numero da 1 a 40, misura solo punti di esperienza e non dice nulla sulla capacità.",
+    "sections": [
+      {
+        "heading": "Tre sistemi, tre significati",
+        "body": "Quando qualcuno chiede \"quale rango sei?\" in CS2La risposta è “in quale modo?”.\n\n| Il sistema | Dove si applica | Come sembra | Cosa misura |\n|---|---|---|---|\n| Gruppo di competenze | Competitivo (per mappa) e Wingman | Un segno, argento io al Global Elite | Il gioco si gioca in questo modo |\n| CS Rating | Premier | Un numero con un colore | I risultati del match in Premier |\n| Il profilo Rank | Il tuo conto intero | Un numero da 1 a 40 | I punti di esperienza dal gioco |\n\nSteam Support è esplicito che questi sono calibrati separatamente: il gruppo di competenze attraverso la concorrenza solo, il CS Rating attraverso Premier Solo di"
+      },
+      {
+        "heading": "18 Gruppi di competenze",
+        "body": "I nomi, in ordine dal più basso al più alto, come essi si presentano nei file di gioco:\n\n| di Tier | Gruppi di competenze |\n|---|---|\n| argento | Silver I, Silver II, Silver III, Silver IV, Silver Elite, Silver Elite Master |\n| L’oro di Nova | Gold Nova I, Gold Nova II, Gold Nova III, Gold Nova Master |\n| Il Maestro Guardiano | Master Guardian I, Master Guardian II, Master Guardian Elite, Distinguito Master Guardian |\n| Il Corano e sopra | Leggendario Eagle, Leggendario Master Eagle, Supreme Master First Class, Il Global Elite |\n\nSteam Support paragona i gruppi di competenza a una classifica Elo in sesso: predicano quanto bene i giocatori si esibiranno l'uno contro l'altro, in modo che due squadre ugualmente matchate vinceranno circa la metà dei loro giochi ciascuna. Valve non pubblicano il calcolo o come i giocatori sono distribuiti in gruppi. i grafici che mostrano un percentuale di giocatori per classifica provengono da siti di terze parti che mostrano i propri utenti, quindi leggete come indicazioni rigide."
+      },
+      {
+        "heading": "Competitivo: un gruppo di competenze per mappa",
+        "body": "In Competitive scegliete quali mappe per cercare, e il vostro gruppo di abilità è tracciato separatamente su ciascuno. Un giocatore può essere Master Guardian su una mappa che giocano ogni giorno e non classificato su una che non toccano mai.\n\nCome funziona, secondo Steam Support e la pubblicazione delle note:\n\n1. **E’ possibile creare un gruppo di competenze.** Dal 25 giugno 2024 i gruppi di competenze per mappe sono rivelati dopo due vittorie su quella mappa.\n2. **Dove è mostrato.** Nel menu principale, nei lobby di festa e sul scoreboard accanto al tuo nome.\n3. **di inattività.** Dopo una prolungata rottura, il gruppo di competenze è nascosto, perché il sistema è meno sicuro di dove si adatta.\n4. **di ripresa.** Il 21 gennaio 2026 Valve adattato i valori di classifica sottostante e esaurito tutti i gruppi di competenze per map esistenti, da mostrare nuovamente una volta che le vittorie richieste sono state guadagnate.\n\nIl vantaggio del sistema per-map è che puoi imparare una nuova mappa senza che si ritraggi un ranking che hai guadagnato altrove, e senza essere corrispondente come se tu lo sapessi già.\n\n## Gioca con amici di basso livello\n\nSteam Support Il matchmaking prende in considerazione un amico di qualità inferiore quando si trova una partita, e il sistema predica come ciascun membro della squadra svolgerà, quindi una perdita con un collega di qualità inferiore non è probabile che influenzerà significativamente il tuo gruppo di abilità."
+      },
+      {
+        "heading": "Wingman",
+        "body": "Wingman è il modo due-di fronte-due su layout mappa più piccoli. utilizza gli stessi 18 nomi, ma è un gruppo di competenze separato: il gioco lo etichetta un Wingman Il gruppo di competenze e traccia indipendentemente da Competitive. Come in Competitive, il gioco ti dice quante vittorie hai ancora bisogno per stabilirlo."
+      },
+      {
+        "heading": "Premier: CS Rating",
+        "body": "Premier sostituisce i segni con un numero; lo stabilisci vincendo dieci Premier Si muove in alto e in basso con ogni risultato, e il suo colore cambia ogni 5.000 punti. Premier Inoltre, utilizza la piscina di mappe Active Duty e una fase di selezione della mappa invece di permettere di scegliere le mappe.\n\nNon c’è alcuna conversione ufficiale tra CS Rating I tabelle che corrispondono, diciamo, a una certa valutazione con Gold Nova sono stime fatte dai giocatori.Premier Modalità e CS Rating spiegato )(/guides/cs2-premier-mode-and-cs-rating-explained)."
+      },
+      {
+        "heading": "Il profilo Rank",
+        "body": "Il Profile Rank è il numero mostrato sul tuo profilo, sopra il gruppo di competenze. Steam Support descrive come segue:\n\n- Si aumenta attraverso il match XP, che viene guadagnato sia in caso che competitivo e premiato quando un match si conclude.\nIl massimo è 40.\n- Al massimo puoi scegliere di ricevere una Medaglia del Servizio, che ristrutturerà il tuo Profile Rank a 1. Fare questo non influisce sul tuo gruppo di competenze o sulla tua eligibilità Prime.\n\nUn giocatore di 40 punti e un giocatore di 5 punti possono avere la stessa abilità."
+      },
+      {
+        "heading": "Perché un rango può cadere o scomparso",
+        "body": "| Cosa vedi | Forse la ragione |\n|---|---|\n| Nessun gruppo di competenze su un mapa | Non hai ancora vinto il numero di partite richieste |\n| “Sperato” o un segno nascosto | Inattività: vincere una partita |\n| Gruppo di abilità inferiore dopo una pausa | Il sistema ti riesamina quando torni |\n| La perdita improvvisa di vittorie o di rango | Steam SupportSe un membro delle tue recenti partite è stato vietato per sempre per ingannare, i tuoi guadagni e il tuo gruppo di competenze possono essere adattati |\n| CS Rating nascosto | Scomparso attraverso inattività; vincere uno Premier Il match |\n\nIl corretto legato alla frode vale la pena prendere sul serio. CS2 dichiara che quando un membro del partito è condannato per frode e proibito in modo permanente, i loro associati sono puniti con una perdita di Profile Rank e CS RatingGioca con le persone in cui ti fidi."
+      },
+      {
+        "heading": "Cosa in realtà aumenta un rango",
+        "body": "Steam SupportIl consiglio è breve: i gruppi di competenza sono calcolati automaticamente e non possono essere modificati, e se si gioca sempre il vostro meglio il vostro gruppo di competenza ti darà compagni e avversari ben corrispondenti. In altre parole, un ranking segue i tuoi risultati; non può essere spinto direttamente. Non copriamo boosting, smurfing o altri modi intorno al sistema, che rendono le partite peggiori per tutti e può costare la posizione del conto.\n\nI punti che aiutano in modo affidabile:\n\n1. **Gioca meno mappe meglio.** In Competitive, scegli due o tre mappe e imparare [callouts](/guides/cs2-map-callouts-how-to-learn-them) e delle grenade comuni.\n2. **Pratica con un scopo.** Quindici minuti focalizzati prima che il quoing batte un'ora di morte senza scopo. CS2](/guides/how-to-practice-in-cs2).\n3. **Revisione delle perdite.** Una demo riveduta insegna più di cinque altre partite giocate allo stesso modo.(/guides/how-to-review-your-own-cs2-demos)."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quanti rami ci sono in CS2?",
+        "a": "Competitive e Wingman 18 gruppi di competenze, da Silver I a The Global Elite. Premier non li usa; mostra un numero CS Rating Un colore che cambia ogni 5000 punti."
+      },
+      {
+        "q": "Perché ho un ranking diverso su ogni mappa?",
+        "a": "Dal momento che CS2 I gruppi competitivi di competenze sono assegnati per mappa. Steam Support dice che devi vincere il numero di partite mostrate su una mappa per guadagnare un gruppo di abilità lì; dal giugno 2024 quel numero è due."
+      },
+      {
+        "q": "Perché il mio CS2 Il rango scompare?",
+        "a": "Steam Support Il gioco offre due ragioni: inattività, nel quale caso vincendo una partita lo mostra di nuovo, o un adeguamento perché qualcuno che hai contattato con è stato costantemente vietato per ingannare. Valve Inoltre, tutti i gruppi di competenze per map sono scaduti nel gennaio 2026, quando ha adeguato i valori sottostante."
+      },
+      {
+        "q": "Il Profile Rank influisce sul matchmaking?",
+        "a": "Il Profile Rank viene guadagnato attraverso la partita XP e riflette il tempo di gioco, non la competenza. Steam Support lo descrive separatamente dai gruppi di competenze e CS RatingIl massimo è 40, dopo di che puoi richiedere una Medaglia di Servizio e ricominciare dal ranking 1."
+      }
+    ]
+  },
+  "/guides/cs2-sub-tick-explained": {
+    "title": "Come CS2 Il sub-tick funziona su 64-tick server",
+    "description": "Cosa succede tra i tick del server quando si muove, brucia o lancia una grenata? CS2 I timestamps entrano e quali impostazioni influenzano ciò che si sente in una partita.",
+    "summary": "CS2 I server ancora simulano il gioco 64 volte al secondo, ma ogni delle tue entrate viene inviata con un timestamp preciso, quindi il server sa l'esatto momento all'interno di un tick che si muove, sparano o lanciano una grenata. ValveIl suo obiettivo è che la velocità di tick non è più importante per spostare, sparare o gettare. non c'è alcuna impostazione di sub-tick per attivare e nessuna opzione di 128-tick sui server ufficiali; ciò che puoi controllare è la velocità del frame e la qualità della connessione.",
+    "sections": [
+      {
+        "heading": "Ticco, brevemente",
+        "body": "Il server avanza il gioco in fasi fisse chiamate ticks: leggere le entrate di tutti, spostare i giocatori, risolvere le sparatorie, inviare il risultato. Steam Support Lo afferma che Counter-Strike 2 utilizza 64 ticks al secondo, quindi un passo è di circa 15,6 millisecondi.\n\nIn un gioco basato puramente su tick, tutto ciò che fai tra due tick è trattato come se avesse avuto luogo sul prossimo tick. Due giocatori che pressano il fuoco per 10 millisecondi possono atterrare nello stesso tick, e un salto pressato al momento \"sconosciuto\" all'interno di un tick potrebbe produrre un lancio leggermente diverso. CS:GOPassaggi più brevi significano errori di rotazione più piccoli."
+      },
+      {
+        "heading": "Cosa aggiunge il sub-tick",
+        "body": "ValveLa descrizione della CS2 pagina è breve: in precedenza il server ha valutato il mondo solo in intervalli discreti, e con l'architettura sub-tick, i server sanno l'esatto momento in cui il movimento inizia, un colpo viene lanciato o una grenata viene lanciata.\n\nIn termini chiari:\n\nIl tuo cliente registra il tempo preciso di ogni input, tra i tick.\nQuesto timestamp si dirige al server con l'ingresso.\nQuando il server procede al tick, utilizza il timestamp per lavorare su ciò che il mondo sembra in quel momento esatto e risolve l’azione lì.\n\nQuindi il server continua a fare passi 64 volte al secondo, ma il risultato di un colpo è calcolato per il momento che hai cliccato, non per il limite di punta dopo."
+      },
+      {
+        "heading": "Cosa non fa",
+        "body": "Il sottotitolo è sulla precisione delle entrate. Diverse denunce comuni sono su qualcosa di diverso.\n\n| esperienza | Causa attuale |\n|---|---|\n| Morte subito dopo aver raggiunto la copertina | Il shooter ti ha visto un po 'in passato, e il server accetta i hit che erano validi sul loro schermo |\n| Un avversario appare e ti uccide \"immediatamente\" | Lo stesso ritardo, combinato con l'avanguardia che un giocatore in movimento ha su uno stazionario online |\n| I colpi che guardano il target mancano | Spesso inaccurato di armi durante il movimento, o ricollare; a volte perdita di pacchetto |\n| Riflessioni o rubinetti | Ticce scomparse da perdita o goccia, visibili nella telemetria |\n\nNessuno di questi è fisso da un sottotitolo di impostazione, perché non c'è tale impostazione. Sono ridotti da una connessione stabile e da una velocità di quadro stabile."
+      },
+      {
+        "heading": "Come Valve è stato modificato dal lancio",
+        "body": "Il sottotitolo è stato ripetutamente tonificato. il rilascio nota registrato, tra gli altri:\n\n| Date | Cambiamento |\n|---|---|\n| 17 ottobre 2023 | L’Alibaba ha ottenuto l’accuratezza del sottotitolo |\n| 8 novembre 2023 | Il feedback visivo e audio da input sub-tick, come accelerazione del movimento e flash di muzzle, ora sempre ritorna sul prossimo quadro |\n| 6 febbraio 2024 | Diverse adattamenti per la sparatoria sub-tick, e un `cl_ticktiming` Commando per la stampa di statistiche temporali |\n| 7 febbraio 2024 | `cl_interp` Non si possono più cambiare giocatori |\n| 19 agosto 2024 | Jump lancia rendendo affidabile senza un legame; legame che combinano diversi movimenti o input di attacco ignorati per default |\n| 10 settembre 2024 | Le partite di pratica si svolgono in modalità loopback del motore, rimuovendo un tick di ritardo per l'host |\n| 16 settembre 2025 | Miglioramento della coerenza del tiro sub-tick |\n| 21 gennaio 2026 | L'atterraggio di Jump è stato gestito con precisione sub-tick |\n| 18 maggio 2026 | Miglioramento della consistenza jump-throw |\n\nLe elenchiamo per mostrare la direzione, non per spiegare gli interni. ValveLe note sono brevi, e qualsiasi cosa più dettagliata di quello che dicono sarebbe un'idea da parte nostra."
+      },
+      {
+        "heading": "Perché il tuo tasso di frame è più importante di prima",
+        "body": "Poiché le input sono timestampate dal cliente, il cliente ha la sua stessa questione di tempo. Una input viene letta quando un frame è elaborato, quindi una rate più stabile e superiore del frame dà al gioco più frequenti opportunità di registrarsi esattamente quando hai cliccato. Un po 'di tempo frame aggiunge un piccolo, variabile ritardo prima che un input sia anche visto.\n\nValve non ha pubblicato i dettagli, quindi trattare che come principio generale piuttosto che una specificazione.\n\nScegli un capo quadro il tuo PC può tenere costantemente. vedere [migliore CS2 Impostazioni per FPS](/guides/best-cs2-settings-for-fps).\n2. abilitare il modo latente per la carta grafica, come descritto nella guida [Reflex e Anti-Lag](/guides/nvidia-reflex-and-amd-anti-lag-in-cs2).\nVisualizza il tempo di frame più lento nella telemetria, non solo la media."
+      },
+      {
+        "heading": "Cosa puoi controllare sul lato della rete",
+        "body": "- **Il tasso di miss.** Aprire il readout della rete descritto in [come visualizzare FPS e statistiche della rete](/guides/how-to-show-fps-and-network-stats-in-cs2)Mostra quanti tick sono stati persi o ritardati in ogni direzione.\n- **Il buffo.** Il setup **Sconosciuta per sciogliere sulla perdita di pacchetto / jitter** (None, 1 tick, 2 ticks) si tratta di un po 'di ritardo aggiuntivo per meno tick mancati. Lascia a None su una connessione pulita.\n- **di connessione.** Una connessione a filo rimuove la maggior parte dei jitter. nessuna impostazione di gioco può compensare per Wi-Fi instabile.\n\nLe vecchie interpolazioni e i comandi di tasso sono andati via. `cl_updaterate` e `cl_cmdrate` non sono presenti nell’attuale struttura, e `cl_interp` solo riferisce un valore. Config che gli impone non fa nulla."
+      },
+      {
+        "heading": "Granate e movimento",
+        "body": "ValveLa richiesta di sub-tick include che i grenadi \"verrà sempre atterrare allo stesso modo\" indipendentemente dalla velocità di tick. In pratica, che ha preso qualche iterazione. Dal agosto 2024 aggiornamento un salto è costante quando si semplicemente salta e rilascia, con nessun legame richiesto, e la fotocamera preview del granato può mostrare il risultato di un salto mentre la chiave salto è tenuto.(/guides/cs2-utility-basics) Il coperchio si lancia in dettaglio.\n\nL’aggiornamento è quello in cui Valve I vincoli che contengono più di un comando di movimento o attacco vengono ignorati per default, e le caratteristiche hardware che automaticamente contraddisting possono portare a un colpo da una partita su ValveIl server. la ragionamento fornito in ValveIl post è che queste azioni sono destinate a essere una abilità eseguita dal giocatore."
+      },
+      {
+        "heading": "Servitori di comunità e 128 tick",
+        "body": "Piattaforme di terze parti e server della comunità gestiscono i propri server con le proprie configurazioni. Non abbiamo verificato da una fonte primaria quale tick rate qualsiasi particolare piattaforma attualmente funziona o come sub-tick interagisce con esso, quindi non facciamo alcuna rivendicazione. ValveLa cifra documentata è di 64 ticks al secondo con input sub-tick."
+      }
+    ],
+    "faq": [
+      {
+        "q": "è CS2 64 o 128 punti?",
+        "a": "Steam Support Lo afferma che Counter-Strike 2 I timestamps di sub-tick vengono aggiunti sopra di esso, in modo che il server possa mettere un input nel momento esatto che si è verificato tra due ticks."
+      },
+      {
+        "q": "Posso spostare il sub-tick o passare a 128 tick?",
+        "a": "No. Sub-tick fa parte della modalità in cui il gioco invia input e non ha alcuna impostazione. cl_updaterate e cl_cmdrate Non esistono variabili nell’attuale struttura."
+      },
+      {
+        "q": "Perché sono morto dietro la copertina se il sottotitolo è esatto?",
+        "a": "Sub-tick rende la tempistica delle entrate accurata; non rimuove il ritardo di rete. Il tuo avversario ti ha visto leggermente nel passato, e il server onora quello che hanno visto."
+      },
+      {
+        "q": "I legami di jump-throw sono ancora importanti?",
+        "a": "No di No. Valve fatto salto lancia costantemente senza un legame in agosto 2024 e migliorata la coerenza di nuovo nel maggio 2026."
+      }
+    ]
+  },
+  "/news": {
+    "title": "Notizie e approfondimenti su CS2",
+    "description": "Segui i tornei e scopri cosa cambia con gli aggiornamenti di Counter-Strike 2. Ogni articolo include la fonte originale.",
+    "source": "Fonte originale",
+    "explainer": "Approfondimento",
+    "published": "Pubblicato",
+    "empty": "Non ci sono ancora articoli pubblicati in questa lingua."
+  },
+  "/news/singapore-major-playoffs-schedule": {
+    "title": "Singapore Major Playoffs: il bracket in UTC",
+    "description": "Trova tutte le quattro coppie di quarti di finale, i loro orari di partenza in Singapore e UTC e le date delle liste Valve per le semifinali e le gare del campionato.",
+    "body": "Otto squadre si sono qualificate per il Singapore Indoor Stadium. Due arrivano senza perdere una serie in fase III, e gli ultimi tre qualificatori ciascuno ha bisogno di cinque partite. L'annuncio di dicembre di Valve si unisce alle squadre da quelle diverse piste nella ronda di apertura del playoff.\n\n## Il calendario del quarto finale\n\n| date | Il match | Singapore | Il tempo UTC |\n| --- | --- | --- | --- |\n| 2026-12-10 | G2 Esports – Ninjas in Pyjamas | 17:00 | 09:00 |\n| 2026-12-10 | FUT – Natus Vincere | 20:00 | 12:00 |\n| 2026-12-11 | Vitality – The One | 17:00 | 09:00 |\n| 2026-12-11 | FURIA – Team Spirit | 20:00 | 12:00 |\n\nEcco i tempi di inizio annunciati. Per una riproduzione, cercare con entrambi i nomi della squadra e la data del match locale. Valve ha programmato le semifinali per il 12 dicembre e la grande finale per il 13 dicembre.\n\n## Come il campo è arrivato qui\n\n3–0 · FUT, FURIA\n\n3–1 · G2 Esports, Vitality, The One\n\n3–2 · Ninjas in Pyjamas, Natus Vincere, Team Spirit"
+  },
+  "/news/singapore-major-stickers-and-souvenirs": {
+    "title": "Articoli principali di Singapore: scegliere uno sticker o un souvenir",
+    "description": "L'annuncio di Valve Singapore spiega quale finale gli acquirenti possono selezionare direttamente, come funziona la scelta del souvenir e dove vanno i profitti degli articoli del torneo.",
+    "body": "Il Singapore Major Shop pone due domande diverse. Un acquirente di sticker sceglie un design di squadra o giocatore e la sua conclusione. Un acquirente di souvenir inizia con l'arma e la sua rara. Valve ha descritto le scelte nella sua introduzione di novembre agli articoli del torneo di Singapore.\n\n## Acquistare una finitura specifica\n\nL’annuncio si chiama Paper, Foil, Holo e Gold. Il punto di selezione diretta è che un fan che cerca un design specifico può selezionarlo al suo prezzo elencato. Verificare l'equipaggio o il giocatore, la fine e il prezzo visualizzato insieme prima di confermare. Un design preferito può apparire più di una volta nel negozio perché la fine è una scelta separata.\n\n## Scegliere un souvenir\n\nValve dice che i souvenir possono essere realizzati a un prezzo fisso sulla base della rarità dell'arma che scegli. Leggi i dettagli dell'arma selezionata nel Big Store stesso prima di decidere. L'annuncio afferma inoltre che la metà dei redditi degli articoli del torneo va ai giocatori, alle squadre e all'organizzatore del torneo. Questo descrive come gli acquisti supportano i partecipanti. Non stabilisce alcun futuro prezzo di ricarica per un articolo."
+  },
+  "/news/where-to-queue-cobblestone": {
+    "title": "Dove giocare il ritorno Cobblestone in CS2",
+    "description": "Cerca il COBBLESTONE nel menu di gioco? Ecco le corde Valve elencate per il suo ritorno e un modo per imparare la mappa riveduta prima di una partita competitiva.",
+    "body": "Il ritorno di Cobblestone provocò una semplice domanda per i giocatori aprire nuovamente il menu. Quale coda lo contiene davvero? La pubblicazione di novembre nota elenco Casual, Competitive, Wingman, Retakes e Deathmatch. L'annuncio della compagnia di Valve aggiunge che la mappa ha il proprio gruppo in Casual, Deathmatch e Retakes.\n\n## Selezionare la corda per il compito\n\nSe il tuo obiettivo è quello di riconoscere nuovamente la mappa, inizia cercando il suo gruppo chiamato. In una sessione di Deathmatch, utilizza le sponde ripetute per collegare i luoghi che sembrano familiari nell'isolamento. In Retakes, prestare attenzione a dove un percorso uscirà relativamente all'obiettivo. Il concorrenziale fa più senso una volta che tu e i tuoi colleghi di squadra possono descrivere le stesse posizioni senza smettere di consultare l'indagine.\n\n## I vecchi callout hanno bisogno di un secondo sguardo\n\nValve chiama la caduta, il coffo di pollo e stabili come luoghi familiari e dice che ci sono nuovi percorsi. Un giocatore di ritorno può conoscere un vecchio callout ma arriva da una direzione che il loro compagno di squadra non aspetta. Passare la connessione in entrambe le direzioni prima di fare affidamento su quell'appello in una partita. L'elenco di coppia sopra si applica al rilascio che ha reintrodotto la mappa. Il menu di gioco dal vivo è il luogo per confermare le successive rotazioni.\n\n[Relato Valve annuncio]https://steamcommunity.com/games/CSGO/announcements/detail/687522235410285289)."
+  },
+  "/news/swiss-x-ray-scanner-inventory": {
+    "title": "Come funziona lo scanner di inventario CS2 svizzero",
+    "description": "Valve ha aggiunto una scheda X-Ray Scanner per i giocatori in Svizzera. Le sue note di rilascio spiegano l'indagine iniziale P250 e come inizia il nuovo flusso di apertura del contenitore.",
+    "body": "Un giocatore in Svizzera che cerca la sequenza di apertura del contenitore familiare può trovare una scheda di inventario diversa. L'aggiornamento di novembre di Valve descrive un scanner X-Ray specifico svizzero. Per i giocatori coperti dal cambiamento, lo scanner è il percorso attraverso il quale i contenitori possono essere aperti.\n\n## Cosa appare durante la prima visita\n\nValve dice che lo scanner viene con un P250 autentico di una volta | Il raggi X. È non commercializzabile e deve essere rivendicato prima che lo scanner possa rivelare gli articoli in altri contenitori. Questo ordine è importante se qualcuno apre la scheda in attesa di selezionare un altro contenitore immediatamente. L'articolo precaricato è un requisito nelle istruzioni pubblicate.\n\n## Leggi l'annuncio con attenzione\n\nLa nota di rilascio identifica un paese, la scheda dello scanner e la domanda iniziale. Non fornisce una valutazione dell'articolo o dice che la pistola precaricata può essere trasferita ad un altro account. Qualsiasi persona che confronta gli inventari in diverse regioni dovrebbe tenere a mente l'ambito specifico del paese. Per la domanda effettiva, leggere il nome dell'oggetto e le restrizioni all'interno del client di gioco. Non c'è nessun passo nell'annuncio di Valve che richieda un sito di inventario di terze parti."
+  },
+  "/news/retesting-cobblestone-practice-notes": {
+    "title": "Quali note di pratica di Cobblestone hanno bisogno di un altro aspetto?",
+    "description": "Le riparazioni di novembre di Cobblestone hanno cambiato diversi luoghi che le note di pratica più vecchie potrebbero descrivere. Utilizzare questo elenco per decidere quali rotte e clip di utilità per recedere.",
+    "body": "Un vecchio clip di pratica può mostrare un risultato reale da una versione del mappo che non esiste più. Le note di novembre di Valve Cobblestone rendono questa distinzione particolarmente importante intorno alla torre della principessa e al sito B. Un punto in cui una bomba caduta potrebbe diventare inaccessibile è stato correttato nella torre. A B, l'aggiornamento si rivolse a un luogo in cui le grenade potrebbero cadere nel mondo.\n\n## Ristrutturare le note con ciò che è cambiato\n\nSepara le note del tuo team in rotte di movimento, manifestazioni di granate e riferimenti visivi. Valve menziona anche correzioni per i boost, le laddhe da camminare, il movimento e le lacune nel mondo. Una screenshot che aiuta a identificare una porta può ancora essere utile anche se un clip di movimento registrato nella stessa porta ha bisogno di sostituire.\n\n## Scrivere un controllo riproduttivo\n\nAprire la mappa corrente in pratica, iniziare dalla posizione mostrata nel vecchio clip e catturare l'approccio così come il risultato. Mantenere la data originale accanto alla sostituzione in modo che un collega di squadra possa dire quale dimostrazione utilizzare. Le note di patch identificano le categorie di fissazioni. Non dicono che ogni rotta, granata o superficie su Cobblestone sia cambiata."
+  },
+  "/news/retakes-instant-defuse-conditions": {
+    "title": "Quando un Retakes defusa finisce immediatamente?",
+    "description": "Valve descrive due condizioni per una fine immediata in Retakes. Ecco come distinguere questo shortcut fin-of-round da un normale difuso contestato.",
+    "body": "Un clip Retakes può sembrare saltare dall'inizio di un defuso direttamente alla fine del giro. Valve ha esplicitamente aggiunto questo comportamento alla modalità nel mese di novembre. La sua descrizione ha due condizioni. Dovrebbe esserci abbastanza tempo per il defuso, e non dovrà esserci alcuna utilità attiva lasciata che possa impedire.\n\n## Leggi una riproduzione\n\nInizia con il modulo e l’orologio rotondo. Poi guardate l'utilità ancora in gioco quando il difensore inizia l'interazione. Un clip che inizia al momento del defuso può nascondere le informazioni necessarie per spiegare la fine. Guardare un paio di secondi in anticipo è più informativo che giudicare il progresso animato da solo.\n\nLo stesso rilascio ha ridotto il tempo di congelamento e il ritardo del ritorno in Retakes. Questi sono cambiamenti separati che influenzano le lacune tra le ruote. Insieme spiegano perché una sessione può sentirsi più veloce anche quando la parte controversa di ciascuna recidiva si svolge normalmente. Valve ha descritto questo breve termine specificamente per Retakes, quindi la nota sola non sostiene una rivendicazione sulla Competitive o Premier."
+  },
+  "/news/silent-reload-hold-or-toggle": {
+    "title": "Ricarica silenziosa in CS2: tenere o toggle?",
+    "description": "Confronta i due input di ricarica silenziosa, cosa succede quando rilasci la chiave e come tornare a un ricarico veloce sotto il settore di ricarica di Valve.",
+    "body": "Il ricarico silenzioso ha un timing trade-off e una preferenza di input. Valve ha introdotto un ricarico più silenzioso e più lento nella sua aggiornamento Rush, poi ha aggiunto un impostazione nell'ottobre che consente ai giocatori di scegliere tra tenere la chiave e togliere l'azione. Confondere questi cambiamenti può far due giocatori descrivere diversi controlli per la stessa meccanica.\n\n## Che cosa cambia il taglio\n\nCon toggle abilitato, inizia il ricarico silenzioso e rilascia il pulsante ricarico. Il ricarico lento continua. Valve dice che un ulteriore pulsante lo cancella e ritorna a un ricarico rapido. Se hai imparato l'interazione di mantenimento originale, quella seconda tappa è la differenza importante da ricordare.\n\n## Confronta i dati in pratica\n\nProva ogni impostazione con la stessa arma e guarda cosa succede immediatamente dopo aver rilasciato il pulsante. Ripetere poi il test di toggle e toccare per la seconda volta a metà strada. Mantenere l'arma e la situazione costante rende più facile separare la vostra scelta di input dalla ricarica animazione stessa. L'ottobre nota anche menzionare un fisso per un suono ricarico iniziale che potrebbe giocare indipendentemente dal modo richiesto. Una registrazione più antica può quindi suonare diversa dal comportamento inteso.\n\n[Relato Valve annuncio]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/review-paused-demo-camera": {
+    "title": "Scopri una ronda CS2 con la fotocamera demo interrotta",
+    "description": "Utilizzare le telecamere libere e di caccia riposate per separare una domanda di posizione da una domanda di tempo. L'aggiornamento demo di Valve ha anche aggiunto il progresso del download e la ricerca di riparazioni.",
+    "body": "Una utile recensione demo inizia con una domanda abbastanza stretta per rispondere da un round. Per posizionare, pausa appena prima del momento di interesse e verificare dove si trovano i giocatori. L'aggiornamento demo di ottobre di Valve ha reso libero e caccia le telecamere utilizzabili mentre si è fermato e ha cambiato i controlli della fotocamera in un schema clic-and-drag.\n\n## Due passano nello stesso momento\n\nAl primo pass, stare vicino al giocatore la decisione che stai esaminando. Nota l'ultimo pezzo di informazioni visibili prima della decisione. In un secondo pass, riposa nello stesso punto e sposta la fotocamera per capire lo spazio intorno a loro. Un osservatore può vedere posizioni che il giocatore non poteva. Mantenere questi due punti di vista separati aiuta a evitare di spiegare una decisione con informazioni rivelate solo dalla riproduzione.\n\nValve ha anche aggiunto una barra di progresso per i download demo e riproduzione e ha risolto alcuni problemi quando si sta cercando. Se il tuo partner di recensione si affaccia in un altro momento, acconsenti al round e ad un evento visibile prima di confrontare gli angoli della fotocamera. Queste due riferimenti sono più facili da comunicare che un'istruzione vaga per riprendere un po '."
+  },
+  "/news/premier-map-selection-four-picks": {
+    "title": "Selezione di mappe: come funzionano i quattro picchi",
+    "description": "L'aggiornamento di Valve Premier mostra l'ordine dei picchi di mappa e la selezione casuale finale. Ecco come leggere la piscina prima di iniziare un match.",
+    "body": "Un team può selezionare una mappa in Premier e ancora finire a giocare altrove. I rapporti di settembre spiegano il motivo. Le selezioni costruiscono una piscina a quattro mappe. Il gioco fa la scelta finale da quella piscina dopo che entrambe le squadre hanno contribuito.\n\n## Seguire l’ordine di selezione\n\nLa prima squadra sceglie una mappa. La seconda squadra sceglie due. La prima squadra aggiunge la mappa finale. Ogni parte ha contribuito due scelte quando la selezione finisce, anche se le squadre fanno le loro scelte in punti diversi. Valve dice che una delle quattro mappe viene quindi selezionata casualmente e la partita inizia.\n\n## Preparazione per più di un risultato\n\nSe un team vuole praticare la preparazione del Premier, scrivere un piano di apertura per ciascun dei suoi picchi prima di fare il quo. Quando la piscina appare, identificare anche le mappe selezionate dall'altra parte. Ciò evita di trattare la prima scelta del team come garanzia. La fonte specifica una scelta casuale ma non fornisce una formula di peso aggiuntiva nelle istruzioni di selezione. L'ordine in cui i nomi sono apparsi non è la prova che uno è stato promesso."
+  },
+  "/news/rush-mode-towers-and-timeouts": {
+    "title": "CS2 Rush spiegato: torri, arene e temporali",
+    "description": "L'annuncio Rush di Valve descrive come un team di tre giocatori avanza attraverso le arenate e perché la torre è importante quando una ronda raggiunge il suo limite di tempo.",
+    "body": "Rush mette una squadra di tre in una sequenza di arene di battaglia sulla strada verso il castello opposto. Le aree sono selezionate per il match, quindi un percorso imparato in una sessione non è un piano completo per il prossimo. L'introduzione di Valve rende il controllo della torre centrale su come finiscono le ruote.\n\n## Leggi l'obiettivo prima della battaglia\n\nPosizionare la torre quando appare una nuova arena. Un compagno di squadra che chiama solo dove un avversario è stato visto per l'ultima volta lascia fuori l'altra parte del round. Il gruppo deve anche sapere chi può raggiungere l'obiettivo e da quale direzione. Questo diventa particolarmente importante con il tempo che scende.\n\nLe note di rilascio accompagnate da Valve dicono ai giocatori di controllare la torre quando la squadra nemica è eliminata o il tempo scade per vincere la ronda. Questo testo spiega perché una revisione focalizzata su obiettivi dovrebbe includere la fine del round dopo l'ultimo duello. Per una sessione di pratica, confrontare due giri in diverse arene e registrare come il percorso di ritorno alla torre cambia. L’obiettivo è il punto di riferimento comune.\n\n[Relato Valve annuncio]https://steamcommunity.com/games/CSGO/announcements/detail/674006995886407686)."
+  },
+  "/news/cs2-bomb-damage-preview-timing": {
+    "title": "Quando viene visualizzata la preview del danno alla bomba CS2",
+    "description": "La gamma audibile della bomba e la previsione sanitaria sono collegati. Le note di luglio di Valve descrivono anche ciò che l'esplosione può fare con il fumo e il fuoco nelle vicinanze.",
+    "body": "Un giocatore che si allontana da una bomba piantata può vedere una preview di danni appare durante la fuga. L'aggiornamento di luglio di Valve collega la rivelazione della previsione sanitaria al punto in cui la bomba diventa audibile. La nota di rilascio descrive il trigger per visualizzare le informazioni. Non fornisce una posizione sicura universale o una tabella di danni per ogni mappa.\n\n## Utilizzare lo stesso momento per le confronti\n\nSe due clip sembrano non concordare, confrontate il momento in cui la preview appare per la prima volta in ciascuno. Un clip iniziato dopo che l'esposizione è già apparsa non può mostrare cosa lo ha spinto. Notare la posizione del giocatore, il suono audibile e l'esposizione in quel ordine prima di fare conclusioni sull'interfaccia.\n\nLo stesso rilascio afferma che l'esplosione interagisce con le nuvole di granate di fumo e Molotov o fuoco incendiario. Si tratta di un cambiamento nella scena intorno all'esplosione, distinto dal display sanitario del giocatore. In una riproduzione, guardare le informazioni sulla salute prima dell'esplosione e l'ambiente dopo. Separare queste osservazioni rende il clip molto più facile da spiegare a qualcuno che non era in giro."
+  },
+  "/news/workshop-call-to-arms-theme-check": {
+    "title": "Presentazioni di workshop: corrispondere l'opera d'arte al breve di Valve",
+    "description": "Il brief creativo di luglio di Valve ha assegnato Fairy Tales, Cryptids e Pop Art a specifici tipi di oggetti. Ecco come leggere la breve prima di preparare una presentazione.",
+    "body": "Un tema può adattare perfettamente l'opera d'arte e ancora appartiene a una categoria di presentazione diversa. Nel suo annuncio di luglio Call to Arms, Valve ha chiesto una collezione di armi Fairy Tales e due collezioni di sticker, Cryptids e Pop Art. La distinzione è importante quando si prepara l'articolo nel Counter-Strike 2 Workshop Tool.\n\n## Verificare il tipo di elemento prima\n\nInizia con la produzione prevista. Una fine delle armi appartiene con la raccolta delle armi breve. Un sticker appartiene ad uno dei due letti di sticker elencati in quel annuncio. Scrivi il tipo di oggetto e la raccolta prevista insieme nelle tue note di lavoro in modo che l'associazione segui l'arte dal primo sketch alla presentazione.\n\nValve dirige gli artisti a selezionare l'opzione appropriata nell'Uso Workshop e dice che l'inclusione richiede il consenso ai termini aggiuntivi. Leggi questi termini attraverso l'interfaccia ufficiale della presentazione prima di confermare. Il post di luglio documenta ciò che Valve ha chiesto al momento. Chiunque sta preparando una nuova presentazione oggi dovrebbe controllare le opzioni attuali nell'utente prima di compiere ulteriori lavori per un breve periodo più vecchio."
+  },
+  "/news/workshop-maps-play-menu": {
+    "title": "Trova mappe di Workshop scaricate nel menu di gioco CS2",
+    "description": "Valve aggiunge i controlli del menu di gioco per le mappe di Workshop scaricate. Utilizzare loro per separare la ricerca di una mappa nella tua biblioteca dalla selezione di un matchmaking cheue ufficiale.",
+    "body": "Quando un collega ti chiede di aprire una mappa specifica del Workshop, la prima domanda è se quella mappa è già stata scaricata. Valve ha aggiunto i pulsanti al menu di gioco specificamente per gestire le mappe di Workshop scaricate nel suo aggiornamento di ottobre. Questo è un luogo utile per iniziare quando l'articolo è sulla tua macchina ma non puoi trovarlo tra le cinghie ufficiali.\n\n## Accordo sulla mappa prima di lanciare\n\nChiedi al gruppo di condividere la pagina dell'articolo Workshop nonché il nome della visualizzazione. Nomi simili e vecchie istruzioni di pratica possono altrimenti portare persone diverse a diversi articoli. Controlla il titolo contro la mappa scaricata mostrata nel menu di gioco, quindi segui le istruzioni proprie di quella mappa per la sessione di pratica.\n\nLa nota di rilascio descrive i controlli di gestione per le mappe scaricate. Non annuncia che ogni mappa del Workshop sia stata aggiunta alla matchmaking ufficiale. Se il tuo obiettivo è un gioco competitivo o casuale ufficiale, utilizzare la corda ufficiale pertinente. Se il tuo obiettivo è un particolare ambiente di pratica del creatore, l'oggetto Workshop e la sua descrizione sono i riferimenti più utili."
+  },
+  "/news/workshop-hostage-events": {
+    "title": "Workshop map logica: seguendo un'interazione di ostaggio",
+    "description": "Valve's CS2 map scripting update fornisce ai creatori eventi separati per il pickup, l'aborto, la caduta e il salvataggio. Questa distinzione aiuta a diagnosticare uno scenario che finisce troppo presto.",
+    "body": "Un scenario di ostaggio personalizzato ha bisogno di sapere se una interazione è iniziata, fallita o terminata. Trattare ogni tentativo di pickup come un salvataggio di successo può finire una ronda prima che il giocatore abbia persino lasciato la stanza. Valve’s October map scripting update mostra eventi distinti per questi momenti.\n\n## Un’interazione in un momento\n\nIl rilascio nota elenco di pickup start, pickup aborto, drop, salvataggio e uccidere eventi. Per un test di workshop privato, registrare i nomi degli eventi come si verificano e confrontare la sequenza con l'azione che il tester effettivamente ha eseguito. Eseguire uno pickup non interrotto, quindi annullare deliberatamente il prossimo. Se lo scenario avanza su entrambi gli sforzi, le due sequenze mostrano dove il suo stato di tracciamento ha bisogno di attenzione.\n\nValve elenca anche le domande sull’invasore stesso, tra cui se è stato raccolto, portato o salvato. Queste domande sono utili quando si verifica lo stato attuale, mentre la sequenza degli eventi registra come lo scenario lo ha raggiunto. La distinzione tra i due dà all'autore di mappa un rapporto di bug più preciso che una screenshot di una ronda che si è conclusa inaspettatamente."
+  },
+  "/news/cologne-ranked-stickers-retrospective": {
+    "title": "Quali sono i record della serie classificata di Colonia",
+    "description": "Una retrospettiva sulla Serie Ranked di Cologne spiega cosa sono i record del design, come Valve ha descritto il prezzo e perché un avviso di negozio di luglio è informazioni storiche.",
+    "body": "Due stickers possono avere lo stesso team e rappresentare ancora momenti diversi in un Major. L'annuncio di luglio di Valve ha introdotto una serie Cologne Ranked, il cui design indica la posizione finale della squadra. Per qualcuno che identifica un elemento dopo il torneo, la posizione di conclusione è una differenza utile da un design Serie Eventi.\n\n## Leggi la nota di prezzo originale in contesto\n\nValve ha detto che il precedente sistema dinamico di prezzo ha mostrato interesse relativo nei giocatori e nelle squadre, ma che i prezzi che ha prodotto erano irragionevoli. Ha descritto la Serie Ranked come più economica, mantenendo al tempo stesso le relazioni tra giocatori e squadre della Serie Eventi al momento di quella aggiornamento. Questa dichiarazione riguarda i prezzi originali del negozio. Non è una lista dei prezzi di oggi per gli articoli individuali.\n\nL'annuncio ha dato il 29 settembre come scadenza per l'acquisto del negozio e ha detto che la metà delle royalties ha sostenuto i partecipanti e l'organizzatore. Quando si documenta una collezione ora, mantenere insieme il nome della serie, il torneo e la registrazione. L'avviso originale è una prova utile del design anche dopo che la finestra di acquisto descritta è passata."
+  },
+  "/skins": {
+    "title": "CS2 Skin: finiture, indossazione e prezzi",
+    "description": "Cerca il nome del mercato di Steam per trovare una finitura, vedere la sua gamma di flotta e confrontare i prezzi di Skinport listing su livelli di perdita."
+  },
+  "/stickers": {
+    "title": "Stickers CS2: squadre, capsule e prezzi",
+    "description": "Cerca per nome di mercato, rarità o torneo di Steam per trovare uno sticker, la sua capsula e i suoi prezzi disponibili Skinport."
+  },
+  "/giveaway": {
+    "title": "C2 Giveaway",
+    "description": "Inserisci il disegno gratuito CS2Police con il tuo account Steam. Verificare i premi, l'elezione e il tempo di chiusura prima dell'ingresso."
+  }
+}

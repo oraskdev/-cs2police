@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { memo, useDeferredValue, useEffect, useId, useMemo, useCallback, useRef, useState } from "react";
 import { track } from "@/components/client-ui";
 import type { CommandSearchItem } from "@/content/commands/search";
 import type { CommandCategory } from "@/content/commands/types";
@@ -39,7 +39,7 @@ function CopyName({ name, onCopy }: { name: string; onCopy?: () => void }) {
   );
 }
 
-function Row({ c, onCopy }: { c: CommandSearchItem; onCopy?: () => void }) {
+const Row = memo(function Row({ c, onCopy }: { c: CommandSearchItem; onCopy?: () => void }) {
   const t = useT();
   const en = useLocale() === "en";
   return (
@@ -62,7 +62,7 @@ function Row({ c, onCopy }: { c: CommandSearchItem; onCopy?: () => void }) {
       <CopyName name={c.name} onCopy={onCopy} />
     </li>
   );
-}
+});
 
 /** Client-side search and category filter over a fully server-rendered list of commands. */
 export function CommandSearchUI({ items, categories, grouped = false, trackSlug }: Props) {
@@ -73,21 +73,21 @@ export function CommandSearchUI({ items, categories, grouped = false, trackSlug 
   const [cat, setCat] = useState<CommandCategory | "all">("all");
   const tracked = useRef(false);
 
-  const { results, groups } = useMemo(() => buildView(items, categories, q, cat, grouped), [items, categories, q, cat, grouped]);
+  const deferredQuery = useDeferredValue(q);
+  const { results, groups } = useMemo(() => buildView(items, categories, deferredQuery, cat, grouped), [items, categories, deferredQuery, cat, grouped]);
 
-  const fire = () => {
+  const fire = useCallback(() => {
     if (!trackSlug || tracked.current) return;
     tracked.current = true;
     track("tool_complete", trackSlug);
-  };
+  }, [trackSlug]);
 
   // Count a search as a completed use once the visitor has paused on a query that returned results.
   useEffect(() => {
-    if (!trackSlug || tracked.current || q.trim().length < 2 || results.length === 0) return;
+    if (!trackSlug || tracked.current || q !== deferredQuery || q.trim().length < 2 || results.length === 0) return;
     const t = setTimeout(fire, 900);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, results.length, trackSlug]);
+  }, [q, deferredQuery, results.length, trackSlug, fire]);
 
   return (
     <div className="min-w-0">

@@ -1,0 +1,23 @@
+import type { Locale } from "./config";
+import en from "./catalog/en.json";
+import es from "./catalog/es.json";
+import pt from "./catalog/pt.json";
+import ru from "./catalog/ru.json";
+import de from "./catalog/de.json";
+import fr from "./catalog/fr.json";
+import tr from "./catalog/tr.json";
+import pl from "./catalog/pl.json";
+import uk from "./catalog/uk.json";
+import zh from "./catalog/zh.json";
+import he from "./catalog/he.json";
+import ar from "./catalog/ar.json";
+import bg from "./catalog/bg.json";
+import fi from "./catalog/fi.json";
+import el from "./catalog/el.json";
+import sv from "./catalog/sv.json";
+import it from "./catalog/it.json";
+import nl from "./catalog/nl.json";
+import cs from "./catalog/cs.json";
+import ro from "./catalog/ro.json";
+
+export const CATALOG_COPY: Record<Locale, typeof en> = { en, es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro };

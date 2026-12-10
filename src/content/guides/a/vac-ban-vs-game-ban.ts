@@ -2,8 +2,8 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "vac-ban-vs-game-ban",
-  title: "VAC Ban vs Game Ban: Differences, Visibility, Permanence",
-  description: "VAC bans and game bans compared: who issues each, what triggers them, whether they can be appealed, and what a public Steam profile does and does not show.",
+  title: "VAC Ban vs Game Ban on Steam – Can You Appeal?",
+  description: "Compare who issues VAC bans and game bans, how long they last in CS2, and which details you can actually check on a public Steam profile.",
   category: "account",
   summary: "A VAC ban is issued automatically by Valve Anti-Cheat when it detects cheat software on a machine connected to a VAC-secured server. A game ban is issued on the instruction of a game's developer; in CS2 that developer is Valve. Both are permanent in Counter-Strike 2, neither is removed by Steam Support, and the public profile shows that a ban exists but not why.",
   body: [

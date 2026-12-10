@@ -3,14 +3,13 @@ import { useId, useMemo, useRef, useState } from "react";
 
 export type ChartPoint = { t: string; v: number; note?: string };
 
-const fmt = (c: number) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c >= 100_000 ? 0 : 2 });
-const fmtT = (t: string) => (t.length <= 10 ? new Date(`${t}T00:00:00Z`) : new Date(t)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-
 /**
  * One-series line chart in USD cents (2px line, recessive grid, crosshair + tooltip on hover/focus) with a table view.
  * Plots only the points it is given; with fewer than two points it shows the value instead of a line.
  */
-export function ValueChart({ points, label, height = 180, compact = false }: { points: ChartPoint[]; label: string; height?: number; compact?: boolean }) {
+export function ValueChart({ points, label, height = 180, compact = false, locale = "en", labels }: { points: ChartPoint[]; label: string; height?: number; compact?: boolean; locale?: string; labels?: { table: string; date: string; value: string } }) {
+  const fmt = (c: number) => (c / 100).toLocaleString(locale, { style: "currency", currency: "USD", maximumFractionDigits: c >= 100_000 ? 0 : 2 });
+  const fmtT = (t: string) => (t.length <= 10 ? new Date(`${t}T00:00:00Z`) : new Date(t)).toLocaleDateString(locale === "en" ? "en-GB" : locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const id = useId();
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -46,7 +45,7 @@ export function ValueChart({ points, label, height = 180, compact = false }: { p
         <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full touch-none select-none" role="img" aria-labelledby={`${id}-t`}
           tabIndex={0} onPointerMove={(e) => onMove(e.clientX)} onPointerLeave={() => setHover(null)}
           onKeyDown={(e) => { if (e.key === "ArrowRight") setHover((v) => Math.min(points.length - 1, (v ?? -1) + 1)); if (e.key === "ArrowLeft") setHover((v) => Math.max(0, (v ?? points.length) - 1)); }}>
-          <title id={`${id}-t`}>{`${label}: ${points.length} points from ${fmtT(points[0].t)} (${fmt(points[0].v)}) to ${fmtT(points[points.length - 1].t)} (${fmt(points[points.length - 1].v)})`}</title>
+          <title id={`${id}-t`}>{locale !== "en" ? label : `${label}: ${points.length} points from ${fmtT(points[0].t)} (${fmt(points[0].v)}) to ${fmtT(points[points.length - 1].t)} (${fmt(points[points.length - 1].v)})`}</title>
           {!compact && ticks.map((v, i) => (
             <g key={i}>
               <line x1={L} x2={W - R} y1={geo.y(v)} y2={geo.y(v)} stroke="rgba(230,237,247,.08)" strokeWidth={1} />
@@ -73,11 +72,11 @@ export function ValueChart({ points, label, height = 180, compact = false }: { p
         )}
       </div>
       <details className="mt-1 text-xs text-mute">
-        <summary className="cursor-pointer">Show as table</summary>
+        <summary className="cursor-pointer">{labels?.table ?? "Show as table"}</summary>
         <div className="table-wrap relative mt-2 max-h-60 overflow-y-auto">
           <table className="table">
             <caption className="sr-only">{label}</caption>
-            <thead><tr><th scope="col">Date</th><th scope="col" className="text-right">Value</th>{points.some((p) => p.note) && <th scope="col">Note</th>}</tr></thead>
+            <thead><tr><th scope="col">{labels?.date ?? "Date"}</th><th scope="col" className="text-right">{labels?.value ?? "Value"}</th>{points.some((p) => p.note) && <th scope="col">Note</th>}</tr></thead>
             <tbody>{[...points].reverse().map((p, i) => <tr key={i}><td>{fmtT(p.t)}</td><td className="mono text-right">{fmt(p.v)}</td>{points.some((q) => q.note) && <td>{p.note ?? ""}</td>}</tr>)}</tbody>
           </table>
         </div>

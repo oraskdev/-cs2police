@@ -2,8 +2,8 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "cs2-ranks-explained",
-  title: "CS2 Ranks Explained: Skill Groups, CS Rating, Profile Rank",
-  description: "CS2 ranks explained: the 18 Competitive skill groups from Silver I to Global Elite, per-map ranking, Wingman, CS Rating and what Profile Rank means.",
+  title: "CS2 Ranks in Order – Silver to Global Elite & Premier",
+  description: "See all 18 Competitive ranks in order. Learn why your badge can differ by map, where Wingman fits, and how Premier CS Rating differs from Profile Rank.",
   category: "gameplay",
   summary: "CS2 has three separate things that players call a rank. Competitive and Wingman use the 18 classic skill groups, from Silver I to The Global Elite, and in Competitive you hold a separate one for every map. Premier uses a numeric CS Rating instead. Profile Rank, the number from 1 to 40, only measures experience points and says nothing about skill.",
   body: `## Three systems, three meanings

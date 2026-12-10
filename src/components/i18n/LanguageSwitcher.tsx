@@ -94,6 +94,14 @@ export function LanguageSuggestion({ available }: { available: Available }) {
 
 /** "This page is available in your language" in each language (the banner speaks the suggested language). */
 const SUGGEST: Record<Locale, string> = {
+  bg: "Тази страница е достъпна и на български.",
+  fi: "Tämä sivu on saatavilla myös suomeksi.",
+  el: "Αυτή η σελίδα διατίθεται και στα ελληνικά.",
+  sv: "Den här sidan finns också på svenska.",
+  it: "Questa pagina è disponibile anche in italiano.",
+  nl: "Deze pagina is ook beschikbaar in het Nederlands.",
+  cs: "Tato stránka je k dispozici také v češtině.",
+  ro: "Această pagină este disponibilă și în română.",
   en: "This page is also available in English.",
   es: "Esta página también está disponible en español.",
   pt: "Esta página também está disponível em português.",
@@ -109,5 +117,13 @@ const SUGGEST: Record<Locale, string> = {
 };
 
 const DISMISS: Record<Locale, string> = {
+  bg: "Затвори",
+  fi: "Sulje",
+  el: "Κλείσιμο",
+  sv: "Stäng",
+  it: "Chiudi",
+  nl: "Sluiten",
+  cs: "Zavřít",
+  ro: "Închide",
   en: "Dismiss", es: "Cerrar", pt: "Fechar", ru: "Закрыть", de: "Schließen", fr: "Fermer", tr: "Kapat", pl: "Zamknij", uk: "Закрити", zh: "关闭", he: "סגירה", ar: "إغلاق",
 };
