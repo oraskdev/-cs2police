@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Entfernen Sie Ihren E-Mail und Ihren Handelslink?",
   "gw.reenter": "Sie können erneut eingeben, wenn die Eingänge geöffnet sind.",
   "gw.foundTag": "Ihr Steam Name qualifiziert. Du hast {tickets} Die Tickets.",
-  "gw.missingTag": "Wir konnten nicht finden {tag} in Ihrem Steam Name. Steam kann eine Minute dauern, um zu aktualisieren."
+  "gw.missingTag": "Wir konnten nicht finden {tag} in Ihrem Steam Name. Steam kann eine Minute dauern, um zu aktualisieren.",
+  "save.site": "CS2Police als Lesezeichen speichern",
+  "save.tip": "Speichere diese Seite mit Strg+D oder ⌘D. Nutze auf dem iPhone in Safari „Teilen“ und „Lesezeichen hinzufügen“. Tippe in Chrome für Android auf den Stern im Menü.",
+  "supporter.nav": "Vorteile für den Steam-Namen"
 }

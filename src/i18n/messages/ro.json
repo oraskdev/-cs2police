@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Îndepărtați intrarea și ștergeți e-mailul și link-ul de tranzacționare?",
   "gw.reenter": "Puteți intra din nou în timp ce intrările sunt deschise.",
   "gw.foundTag": "Numele dvs. Steam se califică. Tu ai {tickets} Bilete de avion.",
-  "gw.missingTag": "Nu am putut găsi {tag} în numele tău Steam. Steam poate avea nevoie de un minut pentru a actualiza."
+  "gw.missingTag": "Nu am putut găsi {tag} în numele tău Steam. Steam poate avea nevoie de un minut pentru a actualiza.",
+  "save.site": "Salvează CS2Police",
+  "save.tip": "Adaugă pagina la marcaje cu Ctrl+D sau ⌘D. În Safari pe iPhone, deschide meniul de partajare și adaugă un marcaj. În Chrome pe Android, apasă pe steaua din meniu.",
+  "supporter.nav": "Avantaje pentru eticheta din numele Steam"
 }

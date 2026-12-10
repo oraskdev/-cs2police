@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Ta bort din inmatning och radera din e-post och handel länk?",
   "gw.reenter": "Du kan komma in igen när entréerna är öppna.",
   "gw.foundTag": "Din Steam namn kvalificerar. Du har {tickets} Biljetter är.",
-  "gw.missingTag": "Vi kunde inte hitta {tag} i ditt Steam namn. Steam kan ta en minut att uppdatera."
+  "gw.missingTag": "Vi kunde inte hitta {tag} i ditt Steam namn. Steam kan ta en minut att uppdatera.",
+  "save.site": "Spara CS2Police",
+  "save.tip": "Bokmärk sidan med Ctrl+D eller ⌘D. I Safari på iPhone väljer du Dela och Lägg till bokmärke. I Chrome på Android trycker du på stjärnan i menyn.",
+  "supporter.nav": "Förmåner för taggen i Steam-namnet"
 }

@@ -48,6 +48,10 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           <p>© {new Date().getFullYear()} CS2Police.com. {t("footer.data", "Public Steam data is shown as provided by the Steam Web API with a timestamp.")}</p>
           <p className="flex gap-4"><Link href="/sitemap.xml" prefetch={false} className="hover:text-blue-2">{t("footer.sitemap", "Sitemap")}</Link><Link href="/llms.txt" prefetch={false} className="hover:text-blue-2">llms.txt</Link></p>
         </div>
+        <div className="mt-4 flex flex-wrap items-start gap-x-5 gap-y-3 text-sm text-mute">
+          <details className="max-w-md"><summary className="cursor-pointer text-blue-2">{t("save.site", "Save CS2Police")}</summary><p className="mt-2">{t("save.tip", "Bookmark this page with Ctrl+D or ⌘D. On iPhone, use Safari’s Share menu and Add Bookmark. In Chrome on Android, tap the bookmark star in the menu.")}</p></details>
+          <Link href="/supporter" hrefLang="en" prefetch={false} className="text-blue-2 underline">{t("supporter.nav", "Steam name perks")}{locale !== "en" ? " (EN)" : ""}</Link>
+        </div>
         <div className="mt-4 text-xs text-mute"><LanguageSwitcher available={available} /></div>
       </div>
       <LanguageSuggestion available={available} />

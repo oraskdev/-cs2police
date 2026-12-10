@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "¿Descubrir su entrada y borrar su correo electrónico y enlace comercial?",
   "gw.reenter": "Puedes volver a entrar mientras las entradas están abiertas.",
   "gw.foundTag": "Su nombre de Steam se califica. Usted tiene {tickets} Los boletos.",
-  "gw.missingTag": "No podíamos encontrar {tag} En su nombre de Steam. Steam puede tomar un minuto para actualizar."
+  "gw.missingTag": "No podíamos encontrar {tag} En su nombre de Steam. Steam puede tomar un minuto para actualizar.",
+  "save.site": "Guardar CS2Police",
+  "save.tip": "Guarda esta página con Ctrl+D o ⌘D. En Safari para iPhone, toca Compartir y Añadir marcador. En Chrome para Android, toca la estrella del menú.",
+  "supporter.nav": "Ventajas por usar la etiqueta en Steam"
 }

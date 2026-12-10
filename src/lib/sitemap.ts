@@ -61,6 +61,7 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
   switch (name) {
     case "pages":
       return [
+        { loc: `${o}/supporter` },
         ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d })),
         // Tool department landing pages (/tools/{department}).
         ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: DEPARTMENTS_UPDATED })),

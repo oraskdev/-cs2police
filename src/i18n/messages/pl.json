@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Wycofać swój wpis i usunąć swój e-mail i link handlowy?",
   "gw.reenter": "Możesz ponownie wejść, gdy wpisy są otwarte.",
   "gw.foundTag": "Twoje imię Steam kwalifikuje się. Ty masz {tickets} biletów .",
-  "gw.missingTag": "Nie mogliśmy znaleźć {tag} w Twoim imieniu Steam. Steam może zająć minutę na aktualizację."
+  "gw.missingTag": "Nie mogliśmy znaleźć {tag} w Twoim imieniu Steam. Steam może zająć minutę na aktualizację.",
+  "save.site": "Zapisz CS2Police",
+  "save.tip": "Dodaj stronę do zakładek skrótem Ctrl+D lub ⌘D. W Safari na iPhonie otwórz menu udostępniania i dodaj zakładkę. W Chrome na Androidzie dotknij gwiazdki w menu.",
+  "supporter.nav": "Korzyści za tag w nazwie Steam"
 }

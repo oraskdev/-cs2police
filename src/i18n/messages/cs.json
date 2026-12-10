@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Odstranit váš záznam a odstranit e-mail a obchodní odkaz?",
   "gw.reenter": "Můžete se znovu přihlásit, když jsou vstupy otevřené.",
   "gw.foundTag": "Vaše jméno Steam se kvalifikuje. Ty máš {tickets} Vstupenky .",
-  "gw.missingTag": "Nemohli jsme najít {tag} Ve vašem Steam jménu. Steam může trvat minutu na aktualizaci."
+  "gw.missingTag": "Nemohli jsme najít {tag} Ve vašem Steam jménu. Steam může trvat minutu na aktualizaci.",
+  "save.site": "Uložit CS2Police",
+  "save.tip": "Přidejte stránku do záložek pomocí Ctrl+D nebo ⌘D. V Safari na iPhonu otevřete Sdílet a přidejte záložku. V Chromu na Androidu klepněte na hvězdičku v nabídce.",
+  "supporter.nav": "Výhody za značku ve jméně na Steamu"
 }

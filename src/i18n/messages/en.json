@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Withdraw your entry and delete your email and trade link?",
   "gw.reenter": "You can enter again while entries are open.",
   "gw.foundTag": "Your Steam name qualifies. You have {tickets} tickets.",
-  "gw.missingTag": "We could not find {tag} in your Steam name. Steam may take a minute to update."
+  "gw.missingTag": "We could not find {tag} in your Steam name. Steam may take a minute to update.",
+  "save.site": "Save CS2Police",
+  "save.tip": "Bookmark this page with Ctrl+D or ⌘D. On iPhone, use Safari’s Share menu and Add Bookmark. In Chrome on Android, tap the bookmark star in the menu.",
+  "supporter.nav": "Steam name perks"
 }

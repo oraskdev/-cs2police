@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Girişinizi çıkarın ve e-posta ve ticaret bağlantınızı silin mi?",
   "gw.reenter": "Giriş açıldığında tekrar giriş yapabilirsiniz.",
   "gw.foundTag": "Steam adınız haklıdır. Sen varsın {tickets} Biletler için.",
-  "gw.missingTag": "bulamadık {tag} Steam adınızda. Steam güncelleştirmek için bir dakika sürebilir."
+  "gw.missingTag": "bulamadık {tag} Steam adınızda. Steam güncelleştirmek için bir dakika sürebilir.",
+  "save.site": "CS2Police’i kaydet",
+  "save.tip": "Ctrl+D veya ⌘D ile sayfayı yer işaretlerine ekle. iPhone’da Safari’nin paylaşım menüsünden yer imi ekle. Android’de Chrome menüsündeki yıldıza dokun.",
+  "supporter.nav": "Steam adında etiket kullanmanın avantajları"
 }

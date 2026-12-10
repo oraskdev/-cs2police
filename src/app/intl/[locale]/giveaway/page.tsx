@@ -38,6 +38,7 @@ export default async function Giveaway({ params }: Props) {
       </div>
       <EntryPanel open={g.open} endsAt={g.endsAt} status={g.status} notStarted={g.status === "LIVE" && Date.parse(g.startsAt) > Date.now()} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
     </div> : <p className="mt-4">{t("gw.noDraw", "There is no giveaway open right now.")}</p>}
+    <p className="mt-4"><Link href="/supporter" hrefLang="en" className="text-blue-2 underline">{t("supporter.nav", "Steam name perks")} (EN)</Link></p>
     <TranslationNotice locale={locale} path={path} />
   </div>;
 }

@@ -24,6 +24,7 @@ export async function GiveawayHomeSection() {
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/giveaway#enter" className="btn btn-primary">Enter the giveaway</Link>
+            <Link href="/supporter" className="btn btn-ghost">See Steam name perks</Link>
             <Link href="/giveaway/rules" className="btn btn-ghost">Official rules</Link>
           </div>
         </div>

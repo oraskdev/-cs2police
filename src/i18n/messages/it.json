@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Rimuovere il tuo ingresso e cancellare il tuo e-mail e link commerciali?",
   "gw.reenter": "Puoi entrare di nuovo mentre le iscrizioni sono aperte.",
   "gw.foundTag": "Il tuo nome di Steam è qualificato. Tu hai {tickets} I biglietti.",
-  "gw.missingTag": "Non riusciamo a trovare {tag} In nome di Steam. Steam potrebbe richiedere un minuto per aggiornare."
+  "gw.missingTag": "Non riusciamo a trovare {tag} In nome di Steam. Steam potrebbe richiedere un minuto per aggiornare.",
+  "save.site": "Salva CS2Police",
+  "save.tip": "Aggiungi la pagina ai preferiti con Ctrl+D o ⌘D. In Safari su iPhone apri Condividi e aggiungi un segnalibro. In Chrome per Android tocca la stella nel menu.",
+  "supporter.nav": "Vantaggi del tag nel nome Steam"
 }

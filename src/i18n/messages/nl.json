@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Verwijder uw ingang en verwijder uw e-mail en handelslink?",
   "gw.reenter": "U kunt opnieuw invoeren als de ingang geopend is.",
   "gw.foundTag": "Uw Steam naam kwalificeren. Jij hebt {tickets} De tickets.",
-  "gw.missingTag": "We konden niet vinden {tag} In uw Steam naam. Steam kan een minuut duren om te updaten."
+  "gw.missingTag": "We konden niet vinden {tag} In uw Steam naam. Steam kan een minuut duren om te updaten.",
+  "save.site": "CS2Police opslaan",
+  "save.tip": "Maak een bladwijzer met Ctrl+D of ⌘D. Gebruik in Safari op iPhone het deelmenu om een bladwijzer toe te voegen. Tik in Chrome op Android op de ster in het menu.",
+  "supporter.nav": "Voordelen van de tag in je Steam-naam"
 }

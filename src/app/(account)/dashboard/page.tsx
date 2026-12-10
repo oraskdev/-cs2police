@@ -124,7 +124,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {tab === "notifications" && <NotificationsTab userId={user.id} />}
         {tab === "payments" && <PaymentsTab userId={user.id} />}
         {tab === "saved" && <SavedTab userId={user.id} />}
-        {tab === "training" && <TrainingTab userId={user.id} />}
+        {tab === "training" && <><TrainingTab userId={user.id} /><Link href="/supporter" className="text-blue-2 underline">Download your supporter training log</Link></>}
         {tab === "widgets" && <WidgetsTab userId={user.id} />}
         {tab === "api" && <ApiKeysTab userId={user.id} />}
         {tab === "settings" && <SettingsTab user={user} emailParam={sp.email} />}

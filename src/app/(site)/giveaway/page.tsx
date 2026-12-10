@@ -1,3 +1,4 @@
+import { SaveSite } from "@/components/favorites/SaveSite";
 import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -113,6 +114,7 @@ export default async function GiveawayPage() {
               <figcaption className="border-t border-line-2 px-4 py-2.5 text-sm text-mute"><strong className="text-silver">Image for illustration only.</strong> The knives and gloves pictured are examples, not the actual prizes. The exact items are chosen by CS2Police and announced with the winners.</figcaption>
             </figure>
           )}
+          <div className="mt-5 space-y-3"><SaveSite /><Link className="text-blue-2 underline" href="/supporter">Unlock a practice preset and training log with your Steam name tag</Link></div>
           <section className="pt-4" aria-labelledby="gw-how-h">
             <p className="eyebrow">How it works</p>
             <h2 id="gw-how-h" className="mt-2 text-2xl font-bold md:text-3xl">Three steps, no purchase</h2>

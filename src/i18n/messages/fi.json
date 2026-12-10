@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "Poista sisäänpääsy ja poista sähköposti ja kaupankäynnin linkki?",
   "gw.reenter": "Voit kirjautua uudelleen, kun kirjaimet ovat auki.",
   "gw.foundTag": "Steam-nimesi pätee siihen. Sinulla on {tickets} Ja lippuja.",
-  "gw.missingTag": "Emme voineet löytää {tag} Steamin nimen mukaan. Steam voi viedä minuutin ajan tasalle."
+  "gw.missingTag": "Emme voineet löytää {tag} Steamin nimen mukaan. Steam voi viedä minuutin ajan tasalle.",
+  "save.site": "Tallenna CS2Police",
+  "save.tip": "Lisää sivu kirjanmerkkeihin painamalla Ctrl+D tai ⌘D. Valitse iPhonen Safarissa Jaa ja Lisää kirjanmerkki. Napauta Androidin Chromessa valikon tähteä.",
+  "supporter.nav": "Steam-nimen tunnuksen edut"
 }

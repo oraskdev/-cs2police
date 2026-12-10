@@ -404,5 +404,8 @@
   "gw.withdrawPrompt": "取消您的登录并删除您的电子邮件和交易链接?",
   "gw.reenter": "您可以重新登录,当输入开放时。",
   "gw.foundTag": "您的 Steam 名称合格。 你有 {tickets} 门票",
-  "gw.missingTag": "我们找不到 {tag} 在您的Steam名称。 Steam 可能需要一分钟才能更新。"
+  "gw.missingTag": "我们找不到 {tag} 在您的Steam名称。 Steam 可能需要一分钟才能更新。",
+  "save.site": "收藏 CS2Police",
+  "save.tip": "按 Ctrl+D 或 ⌘D 收藏本页。在 iPhone 的 Safari 中，打开共享菜单并添加书签。在安卓版 Chrome 中，点按菜单里的星标。",
+  "supporter.nav": "Steam 昵称标签福利"
 }
