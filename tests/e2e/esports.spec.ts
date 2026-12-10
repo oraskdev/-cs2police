@@ -87,7 +87,7 @@ test.describe.serial("esports center", () => {
     expect(await robots(page)).toMatch(/noindex/);
 
     await page.goto("/cs2-tournament-calendar");
-    await expect(page.locator("main").getByRole("link", { name: /E2E Fixture League · Season 1 · Playoffs/ })).toBeVisible();
+    await expect(page.locator("main").getByRole("link", { name: "E2E Fixture League · Season 1 · Playoffs", exact: true })).toBeVisible();
     expect(errors, errors.join("\n")).toEqual([]);
   });
 });
