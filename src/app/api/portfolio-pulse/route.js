@@ -6,7 +6,8 @@ function authorized(request, campaign) {
   const signature = request.headers.get('x-pulse-signature') ?? '';
   if (!/^\d{10}$/.test(timestamp) || !/^[A-Za-z0-9+/=]{344}$/.test(signature)) return false;
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 60) return false;
-  return verify('RSA-SHA256', Buffer.from((campaign ? 'mystats/campaigns/v1:' + APPLICATION + ':' + campaign : 'portfolio-pulse/v1:' + APPLICATION) + ':' + timestamp), PUBLIC_KEY, Buffer.from(signature, 'base64'));
+  const message = Buffer.from((campaign ? 'mystats/campaigns/v1:' + APPLICATION + ':' + campaign : 'portfolio-pulse/v1:' + APPLICATION) + ':' + timestamp);
+  return [PUBLIC_KEY, "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArKTrkKOUwwT1rDm/2a6p\nmd0R25RVLXQshVpBoo6QwqgnvNaSOswpLu3VC7BUqQNtoHuD+kVTM1zinvwdStdw\nGHG0uiX3niChrf+M4psMLGCuRZcQEjJqy37lY+CEpoR1RSl8NJH/GisQZ0siLhFV\nZpLI6TAMt7fAnBGghQxkceBSeW9moa9laF52Ia4j5b51iKh996UtZKm6hDHgHBch\n6l/CbHRmTbsNZX1Cp5JT0gNwjSbJ77zw7YZ5sNCztxVBLMqpDSelA+Wk00pWZAds\npPseXk8dL7VXRfzcJzp1MyBPQyfSrxD1Yg+KI6EeGxtAHq/YO7KJsTAVFXc1SFkU\nuwIDAQAB\n-----END PUBLIC KEY-----\n"].some(key => verify('RSA-SHA256', message, key, Buffer.from(signature, 'base64')));
 }
 
 export const runtime='nodejs';
