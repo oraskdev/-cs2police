@@ -3,7 +3,9 @@ import { CopyButton } from "@/components/client-ui";
 import { SaveSite } from "@/components/favorites/SaveSite";
 import { getAuth } from "@/lib/session";
 import { SUPPORTER_TAG } from "@/lib/supporter";
-import { pageMeta } from "@/lib/seo";
+import { Crumbs } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { Claim } from "./Claim";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +14,7 @@ export const metadata = pageMeta({ path: "/supporter", title: "CS2Police Steam N
 export default async function SupporterPage() {
   const auth = await getAuth();
   return <div className="container-x max-w-3xl space-y-6 py-10">
+    <Crumbs items={[{ name: "Home", href: "/" }, { name: "Steam name perks" }]} />
     <h1 className="text-4xl font-bold">Steam name perks</h1>
     <p>Keep your usual name and add <strong>{SUPPORTER_TAG}</strong> to unlock two downloads. You can claim them without entering a giveaway.</p>
     <ul className="list-disc space-y-2 ps-5">
@@ -27,5 +30,6 @@ export default async function SupporterPage() {
     </section>
     <SaveSite />
     <Link className="inline-block text-blue-2 underline" href="/giveaway">See the current giveaway and its entry rules</Link>
+    <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Steam name perks", path: "/supporter" }])} />
   </div>;
 }
