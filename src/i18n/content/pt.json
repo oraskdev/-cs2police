@@ -1584,5 +1584,21 @@
       "Troque os valores do exemplo pelos seus dados.",
       "Divida a duração de áudio pela duração do vídeo. Aplique esse percentual de velocidade para a faixa de áudio após sincronizar os inicios. Os offset fixos requerem uma alinhamento separada."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Quanto vale meu antigo inventário de CS:GO?",
+    "description": "Seus itens de CS:GO passaram para o CS2 na mesma conta Steam. Confira a estimativa em dólares pelo link do perfil ou abra seu painel no CS2Police.",
+    "summary": "Seus itens de CS:GO passaram para o CS2 na mesma conta Steam. Confira a estimativa em dólares pelo link do perfil ou abra seu painel no CS2Police.",
+    "sections": [
+      {
+        "heading": "Encontre seus itens",
+        "body": "No perfil Steam, abra o inventário e selecione Counter-Strike 2. Cole o link do perfil na ferramenta. Se jogou em várias contas, consulte cada uma separadamente. O inventário precisa ser público."
+      },
+      {
+        "heading": "Entenda a estimativa",
+        "body": "O preço da Skinport é multiplicado pela quantidade de cada item. Três caixas de US$ 2 somam US$ 6. Confira quantos itens têm preço. O conteúdo das unidades de armazenamento fica de fora. Padrões raros e adesivos aplicados podem alterar o valor de venda."
+      }
+    ],
+    "faq": []
   }
 }

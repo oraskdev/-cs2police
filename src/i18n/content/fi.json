@@ -1544,5 +1544,21 @@
       "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaat äänen kesto videon kestoa kohden. Soveltaa tämä nopeusprosentti äänitiedostoon synkronoinnin jälkeen käynnistysten. Kiinteät ohjat vaativat erillistä yhdenmukaistamista."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Minkä arvoinen vanha CS:GO-tavaraluetteloni on?",
+    "description": "CS:GO-esineesi siirtyivät CS2:een samalla Steam-tilillä. Tarkista arvio dollareina profiililinkillä tai CS2Policen hallintapaneelista.",
+    "summary": "CS:GO-esineesi siirtyivät CS2:een samalla Steam-tilillä. Tarkista arvio dollareina profiililinkillä tai CS2Policen hallintapaneelista.",
+    "sections": [
+      {
+        "heading": "Etsi oikea tavaraluettelo",
+        "body": "Avaa Steam-profiilisi tavaraluettelo ja valitse Counter-Strike 2. Liitä profiilisi linkki laskuriin. Tarkista jokainen tili erikseen. Tavaraluettelon pitää olla julkinen."
+      },
+      {
+        "heading": "Näin luet arviota",
+        "body": "Skinportin yksikköhinta kerrotaan kappalemäärällä. Kolme kahden dollarin laatikkoa tekee yhteensä kuusi dollaria. Tarkista, kuinka monelle esineelle löytyi hinta. Säilytysyksiköiden sisältö jää pois. Harvinaiset kuviot ja kiinnitetyt tarrat voivat vaikuttaa myyntihintaan."
+      }
+    ],
+    "faq": []
   }
 }

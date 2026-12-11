@@ -1544,5 +1544,21 @@
       "Înlocuiește valorile din exemplu cu datele tale.",
       "Diviziunea duratei audio prin durata video. Aplicați această procentă de viteză pe traseul audio după sinteza inițialelor. Ofițetele fixe necesită o aliniere separată."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Cât valorează vechiul meu inventar din CS:GO?",
+    "description": "Obiectele din CS:GO au trecut în CS2 pe același cont Steam. Află valoarea estimată în dolari cu linkul profilului sau din panoul CS2Police.",
+    "summary": "Obiectele din CS:GO au trecut în CS2 pe același cont Steam. Află valoarea estimată în dolari cu linkul profilului sau din panoul CS2Police.",
+    "sections": [
+      {
+        "heading": "Găsește obiectele",
+        "body": "În profilul Steam, deschide inventarul și selectează Counter-Strike 2. Lipește linkul profilului în calculator. Verifică fiecare cont separat. Inventarul trebuie să fie public."
+      },
+      {
+        "heading": "Cum citești estimarea",
+        "body": "Prețul de pe Skinport se înmulțește cu numărul de exemplare. Trei cutii de câte 2 dolari valorează în total 6 dolari. Verifică pentru câte obiecte există un preț. Conținutul unităților de depozitare este exclus. Modelele rare și abțibildurile aplicate pot influența prețul de vânzare."
+      }
+    ],
+    "faq": []
   }
 }

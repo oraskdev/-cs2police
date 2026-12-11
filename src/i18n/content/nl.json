@@ -1544,5 +1544,21 @@
       "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De audio-duur verdeelt door de video-duur. Geef deze snelheidpercentage toe aan de audio track na het synchroniseren van de starts. Fixed offset vereist een afzonderlijke aanpassing."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Hoeveel is mijn oude CS:GO-inventaris waard?",
+    "description": "Je CS:GO-voorwerpen zijn op hetzelfde Steam-account overgegaan naar CS2. Bekijk de geschatte waarde in dollars via je profiellink of in je CS2Police-dashboard.",
+    "summary": "Je CS:GO-voorwerpen zijn op hetzelfde Steam-account overgegaan naar CS2. Bekijk de geschatte waarde in dollars via je profiellink of in je CS2Police-dashboard.",
+    "sections": [
+      {
+        "heading": "Vind de juiste inventaris",
+        "body": "Open de inventaris in je Steam-profiel en kies Counter-Strike 2. Plak je profiellink in de checker. Controleer elk account apart. De inventaris moet openbaar zijn."
+      },
+      {
+        "heading": "Lees de schatting",
+        "body": "De Skinport-prijs wordt vermenigvuldigd met het aantal exemplaren. Drie kisten van 2 dollar leveren een schatting van 6 dollar op. Bekijk hoeveel voorwerpen een prijs hebben. De inhoud van opslageenheden telt niet mee. Zeldzame patronen en aangebrachte stickers kunnen de verkoopprijs beïnvloeden."
+      }
+    ],
+    "faq": []
   }
 }

@@ -439,8 +439,8 @@ export const steamTools: ToolMeta[] = [
   {
     slug: "cs2-inventory-value",
     name: "CS2 Inventory Value Checker",
-    title: "CS2 Inventory Value Checker: Estimate Your Skins in USD",
-    description: "Estimate the value of any public CS2 inventory in USD from Skinport listing prices. See the total, the most valuable items and what could not be priced.",
+    title: "CS2 Inventory Value Checker – How Much Are My Skins Worth?",
+    description: "Check what your CS2 or CS:GO inventory is worth. Enter a Steam profile to see a USD estimate, your highest-value skins and how many items have prices.",
     h1: "CS2 inventory value checker",
     category: "economy",
     department: "skin-intelligence",
@@ -476,6 +476,7 @@ export const steamTools: ToolMeta[] = [
       ] },
     ],
     faq: [
+      { q: "How do I check what my CS:GO inventory is worth today?", a: "Use the Steam account that held the items in CS:GO. Its Counter-Strike inventory is now listed under CS2. Paste the profile link here to see the current estimate, or sign in and open your dashboard to check your own account automatically." },
       { q: "Is this the same as my Steam Market value?", a: "No. The estimate uses Skinport listing prices in USD. Steam Community Market prices are set separately, in Steam Wallet funds, and are usually different." },
       { q: "Why does it say my inventory is private?", a: "Steam returned nothing for the account. Set both “My profile” and “Inventory” to Public in Steam’s privacy settings and try again after a few minutes. The same message appears when Steam temporarily refuses to return an inventory, because the two cases cannot be told apart from outside." },
       { q: "Why are some items not priced?", a: "Either the item cannot be sold on any market, or Skinport does not currently list it. Both groups are counted and shown, and neither adds to the total." },
@@ -494,8 +495,8 @@ export const steamTools: ToolMeta[] = [
   {
     slug: "cs2-inventory-lookup",
     name: "CS2 Inventory Lookup",
-    title: "CS2 Inventory Lookup: Every Item With Prices",
-    description: "Look up any public CS2 inventory: every item with type, count, Skinport price each and line total. Sort, filter by type and search by name.",
+    title: "CS2 Inventory Checker – Browse Steam Items and Skin Prices",
+    description: "Look up a public Counter-Strike inventory by Steam ID or profile link. Search skins by name, sort items by price and see what each stack contributes in USD.",
     h1: "CS2 inventory lookup",
     category: "economy",
     department: "skin-intelligence",

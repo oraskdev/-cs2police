@@ -1,6 +1,7 @@
 import { Pilot } from "@/components/name-rewards/Pilot";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { ConnectedInventory } from "@/components/account/ConnectedInventory";
 import { pageUser } from "@/lib/guard";
 import { db } from "@/lib/db";
 import { STATUS_LABEL } from "@/lib/cases";
@@ -157,6 +158,10 @@ async function ProfileTab({ user, sessionId }: { user: U; sessionId: string }) {
           {user.role !== "USER" && <Link href="/admin" className="btn btn-ghost" rel="nofollow">Admin control center</Link>}
         </div>
       </Section>
+
+      <Suspense fallback={<p role="status" className="panel p-4 text-sm text-mute">Checking your CS2 inventory value…</p>}>
+        <ConnectedInventory steamId={user.steamId} />
+      </Suspense>
 
       <Section id="ss-h" title="Signed-in sessions" lead="Every browser currently signed in to your account. We keep a shortened browser description and timestamps — never your IP address in readable form."
         action={others > 0 ? <ApiButton url="/api/account/sessions" method="DELETE" label="Sign out everywhere else" confirm={`Sign out of ${others} other ${others === 1 ? "session" : "sessions"}? This browser stays signed in.`} confirmLabel="Sign out the others" /> : undefined}>

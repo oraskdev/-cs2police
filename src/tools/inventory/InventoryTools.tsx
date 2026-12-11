@@ -251,6 +251,7 @@ export function InventoryValue() {
   return (
     <div>
       <Form s={s} cta="Check inventory value" />
+      <p className="mt-3 text-sm text-mute"><Link className="text-blue-2 underline" href="/dashboard">Check my connected account</Link> · <Link className="text-blue-2 underline" href="/guides/csgo-inventory-worth">How to value an old CS:GO inventory</Link></p>
       {p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (

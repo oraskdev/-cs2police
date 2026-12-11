@@ -1002,5 +1002,21 @@
       "Erstat eksempelværdierne med dine egne data.",
       "Inddelt lydtid ved videovarigheden. Anvend denne hastighedsprocent til lydsporet efter synkronisering af startene. Fiksede offset kræver en separat tilpasning."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Hvad er min gamle CS:GO-beholdning værd?",
+    "description": "Dine CS:GO-genstande fulgte med over i CS2 på den samme Steam-konto. Se den anslåede værdi i dollar med dit profillink eller på dit CS2Police-kontrolpanel.",
+    "summary": "Dine CS:GO-genstande fulgte med over i CS2 på den samme Steam-konto. Se den anslåede værdi i dollar med dit profillink eller på dit CS2Police-kontrolpanel.",
+    "sections": [
+      {
+        "heading": "Find den rigtige beholdning",
+        "body": "Åbn din beholdning på Steam-profilen, og vælg Counter-Strike 2. Indsæt profillinket i værktøjet. Tjek hver konto for sig. Beholdningen skal være offentlig."
+      },
+      {
+        "heading": "Sådan læser du vurderingen",
+        "body": "Skinport-prisen ganges med antallet af eksemplarer. Tre kasser til 2 dollar stykket giver 6 dollar. Se, hvor mange genstande der har en pris. Indholdet af opbevaringsenheder tæller ikke med. Sjældne mønstre og påsatte klistermærker kan påvirke salgsprisen."
+      }
+    ],
+    "faq": []
   }
 }

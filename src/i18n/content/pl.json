@@ -1544,5 +1544,21 @@
       "Zastąp przykładowe wartości własnymi danymi.",
       "Podziel czas trwania audio na długość wideo. Wprowadź ten odsetek prędkości do ścieżki audio po synchronizacji startu. Stałe opony wymagają oddzielnej alignacji."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Ile jest wart mój stary ekwipunek CS:GO?",
+    "description": "Przedmioty z CS:GO trafiły do CS2 na tym samym koncie Steam. Sprawdź szacunkową wartość w dolarach za pomocą linku do profilu lub w panelu CS2Police.",
+    "summary": "Przedmioty z CS:GO trafiły do CS2 na tym samym koncie Steam. Sprawdź szacunkową wartość w dolarach za pomocą linku do profilu lub w panelu CS2Police.",
+    "sections": [
+      {
+        "heading": "Jak znaleźć przedmioty",
+        "body": "W profilu Steam otwórz ekwipunek i wybierz Counter-Strike 2. Wklej link do profilu w kalkulatorze. Sprawdzaj każde konto osobno. Ekwipunek musi być publiczny."
+      },
+      {
+        "heading": "Jak odczytać wycenę",
+        "body": "Cena na Skinport jest mnożona przez liczbę sztuk. Trzy skrzynki po 2 USD dają 6 USD. Sprawdź, ile przedmiotów udało się wycenić. Zawartość schowków jest pomijana. Rzadkie wzory i naklejki mogą wpłynąć na cenę sprzedaży."
+      }
+    ],
+    "faq": []
   }
 }

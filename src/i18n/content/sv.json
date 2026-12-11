@@ -1544,5 +1544,21 @@
       "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela ljudtiden med video-tiden. Applicera denna hastighetsprocent på ljudspåret efter synkronisering av startarna. Fasta offset kräver en separat anpassning."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Vad är mitt gamla CS:GO-förråd värt?",
+    "description": "Dina föremål från CS:GO följde med till CS2 på samma Steam-konto. Se det uppskattade värdet i dollar med din profillänk eller på din kontrollpanel hos CS2Police.",
+    "summary": "Dina föremål från CS:GO följde med till CS2 på samma Steam-konto. Se det uppskattade värdet i dollar med din profillänk eller på din kontrollpanel hos CS2Police.",
+    "sections": [
+      {
+        "heading": "Hitta rätt förråd",
+        "body": "Öppna förrådet i din Steam-profil och välj Counter-Strike 2. Klistra in profillänken i verktyget. Kontrollera varje konto för sig. Förrådet måste vara offentligt."
+      },
+      {
+        "heading": "Så läser du värderingen",
+        "body": "Skinport-priset multipliceras med antalet exemplar. Tre lådor för 2 dollar styck ger 6 dollar. Kontrollera hur många föremål som har ett pris. Innehållet i förvaringsenheter räknas inte med. Sällsynta mönster och applicerade klistermärken kan påverka försäljningspriset."
+      }
+    ],
+    "faq": []
   }
 }

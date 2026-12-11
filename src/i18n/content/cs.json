@@ -1544,5 +1544,21 @@
       "Nahraďte příklady vlastními hodnotami.",
       "Rozdělíte zvukovou dobu podle videa. Tento procentní podíl rychlosti aplikujte na zvukovou stopu po synchronizaci startů. Fixní offsety vyžadují samostatnou alignovanost."
     ]
+  },
+  "/guides/csgo-inventory-worth": {
+    "title": "Jakou hodnotu má můj starý inventář v CS:GO?",
+    "description": "Předměty z CS:GO přešly do CS2 na stejném účtu služby Steam. Odhad v dolarech zjistíte pomocí odkazu na profil nebo na přehledu účtu CS2Police.",
+    "summary": "Předměty z CS:GO přešly do CS2 na stejném účtu služby Steam. Odhad v dolarech zjistíte pomocí odkazu na profil nebo na přehledu účtu CS2Police.",
+    "sections": [
+      {
+        "heading": "Jak najít předměty",
+        "body": "V profilu služby Steam otevřete inventář a zvolte Counter-Strike 2. Vložte odkaz na profil do kalkulačky. Každý účet zkontrolujte zvlášť. Inventář musí být veřejný."
+      },
+      {
+        "heading": "Jak číst odhad",
+        "body": "Cena na Skinportu se násobí počtem kusů. Tři bedny po 2 dolarech mají odhadovanou hodnotu 6 dolarů. Zkontrolujte, kolik předmětů má cenu. Obsah skladovacích jednotek se nezapočítává. Vzácné vzory a nalepené samolepky mohou ovlivnit prodejní cenu."
+      }
+    ],
+    "faq": []
   }
 }

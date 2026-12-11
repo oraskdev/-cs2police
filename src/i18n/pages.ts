@@ -11,7 +11,7 @@ import { DEFAULT_LOCALE, PREFIXED_LOCALES, localeFromPath, stripLocale, type Loc
 export const LOCALIZED_TOOLS = ["steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands", ...workshopSlugs] as const;
 export type LocalizedTool = (typeof LOCALIZED_TOOLS)[number];
 
-export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2", "vac-ban-vs-game-ban", "cs2-ranks-explained", "cs2-sub-tick-explained", "change-mouse-dpi-keep-cs2-sensitivity", "steam-profile-url-vs-trade-link"] as const;
+export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2", "vac-ban-vs-game-ban", "cs2-ranks-explained", "cs2-sub-tick-explained", "change-mouse-dpi-keep-cs2-sensitivity", "steam-profile-url-vs-trade-link", "csgo-inventory-worth"] as const;
 
 /** English paths of every localized page, in admin display order. */
 export const LOCALIZED_PATHS: string[] = [
