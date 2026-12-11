@@ -33,3 +33,19 @@ it("marks visible assets below Steam's reported total as partial", async () => {
   expect((await submit(key, raw)).status).toBe(200);
   expect(savePublicInventory).toHaveBeenCalledWith(steamId, expect.objectContaining({ source: "community", truncated: true }), expect.any(Date), expect.any(Date));
 });
+
+it("limits a temporary reader to its account, credential and expiry", async () => {
+  const { createHash } = await import("node:crypto");
+  const token = "b3".repeat(32);
+  const digest = createHash("sha256").update("Bearer " + token).digest("hex");
+  const future = Date.now() + 10 * 60_000;
+  const raw = JSON.stringify(COMMUNITY_FULL);
+  for (const grant of [`76561198000096982:${future}:${digest}`, `${steamId}:0:${digest}`, `${steamId}:${future}:invalid`]) {
+    vi.stubEnv("INVENTORY_SNAPSHOT_GRANT", grant);
+    expect((await submit(token, raw)).status).toBe(404);
+  }
+  vi.stubEnv("INVENTORY_SNAPSHOT_GRANT", `${steamId}:${future}:${digest}`);
+  expect((await submit("a1".repeat(32), raw)).status).toBe(404);
+  expect((await submit(token, raw, new Date(0))).status).toBe(400);
+  expect(savePublicInventory).not.toHaveBeenCalled();
+});

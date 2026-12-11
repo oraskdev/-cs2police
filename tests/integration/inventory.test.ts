@@ -10,7 +10,7 @@ import { NextRequest } from "next/server";
 import type { User } from "@prisma/client";
 import { db } from "@/lib/db";
 import { invalidateSettings, setSetting, type SettingKey } from "@/lib/settings";
-import { breakerReport } from "@/lib/usage";
+import { breakerReport, resetProviderBreaker } from "@/lib/usage";
 import { HttpError } from "@/lib/session";
 import { priceStatus, pricesFor, refreshPrices, upsertPrices } from "@/lib/prices";
 import {
@@ -79,7 +79,7 @@ async function resetState() {
   await db.ticket.deleteMany({ where: { subject: { startsWith: `${REMOVAL_SUBJECT_PREFIX}${PREFIX}` } } });
   await db.steamProfileCache.deleteMany({ where: { steamId: { startsWith: PREFIX } } });
   world.inv.clear(); world.community.clear(); world.profiles.clear(); world.friends.clear(); world.skinport = SKINPORT_ITEMS;
-  for (const p of ["steam", "steam_inventory", "steam_community", "steam_friends", "skinport"]) breakerReport(p, true);
+  for (const p of ["steam", "steam_inventory", "steam_community", "steam_friends", "skinport"]) resetProviderBreaker(p);
   calls = [];
 }
 

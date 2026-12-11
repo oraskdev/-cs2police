@@ -273,3 +273,16 @@ describe("asset inspection", () => {
     expect(p.assets[0].copy).toMatchObject({ wear: 0, nameTag: "Test" });
   });
 });
+
+it("honors Steam's retry delay across different Community inventory URLs", async () => {
+  const { providerFetch } = await import("@/lib/usage");
+  const { vi } = await import("vitest");
+  const fetcher = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(null, { status: 429, headers: { "Retry-After": "120" } }));
+  try {
+    const options = { retries: 0, respectRetryAfter: true };
+    const source = "inventory-cooldown-test";
+    expect((await providerFetch(source, "https://example.test/1", {}, options)).status).toBe(429);
+    await expect(providerFetch(source, "https://example.test/2", {}, options)).rejects.toMatchObject({ cause: { message: "HTTP 429" } });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  } finally { fetcher.mockRestore(); }
+});

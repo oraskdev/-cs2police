@@ -189,14 +189,14 @@ async function fetchPages(source: Source, steamId: string, opts: FetchOpts): Pro
     let res: Response;
     opts.onRequest?.();
     try {
-      res = await providerFetch(provider, pageUrl(source, steamId, start), { headers: { Accept: "application/json", ...(source === "community" && env.inventoryRelayUrl && env.inventoryRelayKey ? { "X-Relay-Key": env.inventoryRelayKey } : {}) } }, { timeoutMs: 15_000, retries: source === "steam_api" ? opts.retries ?? 1 : 0 });
+      res = await providerFetch(provider, pageUrl(source, steamId, start), { headers: { Accept: "application/json", ...(source === "community" && env.inventoryRelayUrl && env.inventoryRelayKey ? { "X-Relay-Key": env.inventoryRelayKey } : {}) } }, { timeoutMs: 15_000, respectRetryAfter: source === "community", retries: source === "steam_api" ? opts.retries ?? 1 : 0 });
     } catch (e) {
       console.warn(`inventory.fetch ${source} failed: ${String(((e as Error)?.cause as Error | undefined)?.message ?? (e as Error)?.message).slice(0, 160)}`);
       return { kind: "error", rateLimited: was429(e) };
     }
     if (!res.ok) console.warn(`inventory.fetch ${source} HTTP ${res.status} page ${page}`);
     if (res.status === 401 || res.status === 403) return page === 0 ? { kind: "denied" } : { kind: "error", rateLimited: false };
-    if (!res.ok) return { kind: "error", rateLimited: false };
+    if (!res.ok) return { kind: "error", rateLimited: res.status === 429 };
     let parsed: InventoryPage | null;
     try { parsed = parseInventoryPage(await res.json()); } catch { parsed = null; }
     if (!parsed) return page === 0 ? { kind: "blank" } : { kind: "error", rateLimited: false };

@@ -79,7 +79,7 @@ function Attribution() {
 
 const ERROR_TITLE: Record<InventoryErr["state"], string> = {
   private: "Inventory not available",
-  steam_error: "Steam is not responding",
+  steam_error: "Read this inventory from Steam",
   empty: "No CS2 items",
   no_prices: "Prices unavailable",
 };
@@ -89,7 +89,10 @@ function ErrorState({ p }: { p: Payload & { inventory: InventoryErr } }) {
   return (
     <div role="status" className="rounded-xl border border-dashed border-line-2 p-5">
       <p className="display text-lg font-semibold">{ERROR_TITLE[i.state]}</p>
-      <p className="mt-1 text-sm text-mute">{i.message} No value is shown{i.state === "empty" ? "" : ", because an inventory we cannot read is not the same as an inventory worth nothing"}.</p>
+      <p className="mt-1 text-sm text-mute">{i.state === "steam_error"
+        ? (i.rateLimited ? "Steam is limiting automatic requests from CS2Police." : "CS2Police could not fetch this inventory from Steam.")
+        : i.message}</p>
+      {i.state === "steam_error" && <button type="button" className="btn btn-primary mt-3" onClick={openImportPanel}>Value through my browser</button>}
       {i.state === "private" && <p className="mt-2 text-sm text-mute">If this is your account: on Steam open Edit Profile, then Privacy Settings, and set both “My profile” and “Inventory” to Public. Changes can take a few minutes to reach Steam’s API.</p>}
       <p className="mt-2 text-xs text-dim">SteamID: <span className="mono break-all">{p.steamId}</span></p>
     </div>

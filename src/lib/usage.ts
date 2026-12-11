@@ -20,6 +20,12 @@ export async function logError(kind: string, message: string, path?: string, met
 
 type Breaker = { fails: number; openUntil: number };
 const breakers = new Map<string, Breaker>();
+const retryAfterUntil = new Map<string, number>();
+export function resetProviderBreaker(provider: string) {
+  breakers.delete(provider);
+  retryAfterUntil.delete(provider);
+}
+
 
 /** Minimal circuit breaker: after 5 consecutive failures, short-circuit for 60s. */
 export function breakerOpen(name: string): boolean {
@@ -66,7 +72,10 @@ export function isProviderSuccess(status: number): boolean {
 }
 
 /** fetch with timeout + bounded retries with exponential backoff, for fixed provider hosts only. */
-export async function providerFetch(provider: string, url: string, init: RequestInit = {}, opts: { timeoutMs?: number; retries?: number } = {}): Promise<Response> {
+export async function providerFetch(provider: string, url: string, init: RequestInit = {}, opts: { timeoutMs?: number; retries?: number; respectRetryAfter?: boolean } = {}): Promise<Response> {
+  if (opts.respectRetryAfter && (retryAfterUntil.get(provider) ?? 0) > Date.now()) {
+    throw new Error(`${provider} temporarily rate limited`, { cause: new Error("HTTP 429") });
+  }
   if (breakerOpen(provider)) throw new Error(`${provider} temporarily unavailable (circuit open)`);
   const retries = opts.retries ?? 2;
   let lastErr: unknown;
@@ -75,6 +84,15 @@ export async function providerFetch(provider: string, url: string, init: Request
     try {
       const res = await fetch(url, { ...init, signal: AbortSignal.timeout(opts.timeoutMs ?? 8000), cache: "no-store" });
       lastStatus = res.status;
+      if (res.status === 429 && opts.respectRetryAfter) {
+        const header = res.headers.get("retry-after")?.trim() ?? "";
+        const now = Date.now();
+        const until = /^\d+$/.test(header) ? now + Number(header) * 1000 : Date.parse(header);
+        retryAfterUntil.set(provider, Math.max(retryAfterUntil.get(provider) ?? 0, Number.isFinite(until) && until > now ? until : now + 60_000));
+        void countApi(provider, true);
+        void recordProviderOutcome(provider, false, 429, "HTTP 429");
+        return res;
+      }
       if (res.status >= 500 || res.status === 429) throw new Error(`${provider} HTTP ${res.status}`);
       void countApi(provider, false);
       breakerReport(provider, true);

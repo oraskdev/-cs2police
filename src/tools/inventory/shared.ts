@@ -62,7 +62,7 @@ export type InventoryResult = InventoryOk | InventoryErr;
 
 export const INVENTORY_MESSAGES: Record<InventoryErrorState, string> = {
   private: "This inventory is private or Steam is not returning it right now.",
-  steam_error: "Steam is not answering inventory requests right now (it may be rate-limiting us). Nothing was valued; please try again in a few minutes.",
+  steam_error: "CS2Police could not read this inventory from Steam. You can value the public Steam inventory using the browser import.",
   empty: "Steam returned no CS2 items for this account.",
   no_prices: "Price data has not been loaded yet, so no value can be shown. Please try again later.",
 };
