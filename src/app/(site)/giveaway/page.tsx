@@ -14,11 +14,10 @@ import { fmtEnd } from "@/components/giveaway/HomeSection";
 import { Snowflakes, isSeasonal } from "@/components/giveaway/Seasonal";
 
 const PATH = "/giveaway";
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
-/** Never throws: without database access (for example during a build) the page renders its "no giveaway" state. */
 async function load(): Promise<PublicGiveaway | null> {
-  try { return await publicGiveaway(); } catch { return null; }
+  return publicGiveaway();
 }
 
 export async function generateMetadata(): Promise<Metadata> {

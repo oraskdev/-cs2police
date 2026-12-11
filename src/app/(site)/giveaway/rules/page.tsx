@@ -12,6 +12,7 @@ import { CONTACT_RETENTION_DAYS, WINNER_RESPONSE_DAYS, publicGiveaway, type Publ
 import { fmtEnd } from "@/components/giveaway/HomeSection";
 import { DocPage } from "../../privacy/doc";
 
+export const dynamic = "force-dynamic";
 const PATH = "/giveaway/rules";
 export const revalidate = 300;
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 async function load(): Promise<PublicGiveaway | null> {
-  try { return await publicGiveaway(); } catch { return null; }
+  return publicGiveaway();
 }
 
 export default async function RulesPage() {
