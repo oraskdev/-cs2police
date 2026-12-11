@@ -1,7 +1,8 @@
 import { env } from "@/lib/env";
 import { publishedNews } from "@/lib/content";
 
-export const revalidate = 600;
+// Editions are inserted at startup, after the build. Generate the feed from the live database.
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const items = await publishedNews(30);
@@ -9,5 +10,5 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>CS2Police news</title>\n<link>${env.origin}/news</link>\n<atom:link href="${env.origin}/news/rss.xml" rel="self" type="application/rss+xml"/>\n<description>Counter-Strike 2 updates summarised from official sources.</description>\n<language>en</language>\n${items
     .map((n) => `<item><title>${esc(n.title)}</title><link>${env.origin}/news/${n.slug}?utm_source=rss&amp;utm_medium=feed</link><guid isPermaLink="false">${n.id}</guid><pubDate>${(n.publishedAt ?? n.createdAt).toUTCString()}</pubDate><description>${esc(n.description)}</description></item>`)
     .join("\n")}\n</channel></rss>\n`;
-  return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+  return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=60, s-maxage=60" } });
 }
