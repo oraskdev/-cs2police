@@ -5,19 +5,18 @@ import { TOOL_COMPONENTS } from "@/tools/components";
 import { ToolPage } from "@/components/ToolPage";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { getSetting } from "@/lib/settings";
-import { PREFIXED_LOCALES } from "@/i18n/config";
 import { LOCALIZED_TOOLS } from "@/i18n/pages";
-import { hasPage, pageContent } from "@/i18n/content";
+import { pageContent } from "@/i18n/content";
 import { toolSource } from "@/i18n/sources";
 import { pageLocale, requirePage } from "@/i18n/route";
 import { localizedMeta } from "@/lib/i18n-seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 export const revalidate = 300;
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  const locale = PREFIXED_LOCALES.find((l) => l === params.locale);
-  return locale ? LOCALIZED_TOOLS.filter((slug) => hasPage(locale, `/${slug}`)).map((slug) => ({ slug })) : [];
+// Locales can launch with guides before tools. Cache each available tool on first request.
+export function generateStaticParams() {
+  return [];
 }
 
 async function load(localeParam: string, slug: string, strict: boolean) {
