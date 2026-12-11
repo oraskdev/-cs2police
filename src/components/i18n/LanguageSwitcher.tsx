@@ -19,7 +19,12 @@ function readCookie(): string | null {
  * Plain list of links (crawlable, works without JavaScript). Each link keeps the current page when it is
  * translated, otherwise it opens that language's home page. Choosing a language is remembered in a cookie.
  */
-export type Available = Partial<Record<Locale, readonly string[]>>;
+type Available = { common: readonly string[]; extra: Partial<Record<Locale, readonly string[]>> };
+
+function targetHref(path: string, locale: Locale, available: Available) {
+  // The explicit per-locale list also handles catalogue detail pages via switchHref.
+  return switchHref(path, locale, { [locale]: available.common.concat(available.extra[locale] ?? []) });
+}
 
 export function LanguageSwitcher({ available }: { available: Available }) {
   const path = usePathname() || "/";
@@ -38,7 +43,7 @@ export function LanguageSwitcher({ available }: { available: Available }) {
           return (
             <li key={l}>
               <a
-                href={switchHref(path, l, available)}
+                href={targetHref(path, l, available)}
                 hrefLang={info.hreflang}
                 lang={info.htmlLang}
                 aria-current={on ? "true" : undefined}
@@ -70,7 +75,7 @@ export function LanguageSuggestion({ available }: { available: Available }) {
       if (!wanted || wanted === current || !isLocale(wanted)) return;
       // Only suggest where a translation of this page exists (or from the English home page).
       const en = stripLocale(path);
-      if (wanted !== "en" && !(available[wanted] ?? []).includes(en)) return;
+      if (wanted !== "en" && !available.common.includes(en) && !available.extra[wanted]?.includes(en)) return;
       setTarget(wanted);
     } catch {
       // Storage or cookies blocked: no suggestion.

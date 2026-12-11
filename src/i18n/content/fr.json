@@ -704,5 +704,845 @@
     "title": "NAVI élimine FUT 2–0 et rejoint les demi-finales à Singapour",
     "description": "FUT avait remporté ses six rencontres des deux phases précédentes. NAVI affrontera G2 le 12 décembre pour une place en finale.",
     "body": "NAVI a battu FUT 2–0 le 10 décembre en quart de finale du PGL Major Singapore 2026. FUT avait remporté ses six rencontres des deux phases précédentes. Sa première défaite dans une série a mis fin à son parcours. [Résultat du quart de finale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrois anciens de NAVI Junior ont affronté leur ancienne organisation : dem0n, Krabeni et dziugss. SunPayus et xfl0ud complétaient le cinq de FUT. NAVI alignait Aleksib, b1t, iM, w0nderful et Makazze.\n\n## Le parcours de FUT jusqu’aux quarts\n\nLors de la deuxième phase, FUT a battu FlyQuest 13–10 puis 100 Thieves 13–8, avant de valider sa qualification avec un succès 2–0 face à Astralis. En troisième phase, FUT a dominé MOUZ et G2 sur le même score de 2–0. Spirit a pris une carte, mais FUT a remporté la série 2–1. L’équipe avait donc déjà perdu une carte avant les playoffs, tout en restant invaincue en rencontres.\n\nNAVI avait remporté un précédent duel 2–1 en mars. Depuis, SunPayus et xfl0ud avaient remplacé cmtry et lauNX chez FUT. Dans son avant-match, NAVI précisait que les deux équipes ne s’étaient pas encore rencontrées depuis ces changements.\n\nLa demi-finale face à G2 est prévue le 12 décembre. Le système suisse avait permis à G2 de poursuivre son tournoi malgré sa défaite contre FUT en troisième phase. Pour FUT, la défaite contre NAVI est survenue dans le tableau à élimination directe. [Fiche de la demi-finale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
+  },
+  "/passive-income-with-cs2police": {
+    "name": "Calcul du crédit pour un skin avec CS2Police",
+    "title": "Calcul du crédit pour un skin avec CS2Police",
+    "h1": "Calcul du crédit pour un skin avec CS2Police",
+    "blurb": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
+    "description": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
+    "summary": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Si vous retirez le tag avant la fin des sept jours, le compteur repart à zéro. Consultez les heures vérifiées dans votre tableau de bord."
+    ]
+  },
+  "/cs2-reward-skin-value-matcher": {
+    "name": "Comparer les prix des skins à la récompense",
+    "title": "Comparer les prix des skins à la récompense · CS2",
+    "h1": "Comparer les prix des skins à la récompense",
+    "blurb": "Comparaissez les prix de la peau Steam deux jours en même temps avec le prix de nom de 1,68 $. Voyez quel prix cité est le plus proche et à quelle distance il est de l'objectif.",
+    "description": "Comparaissez les prix de la peau Steam deux jours en même temps avec le prix de nom de 1,68 $. Voyez quel prix cité est le plus proche et à quelle distance il est de l'objectif.",
+    "summary": "Comparaissez les prix de la peau Steam deux jours en même temps avec le prix de nom de 1,68 $. Voyez quel prix cité est le plus proche et à quelle distance il est de l'objectif.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez les prix en dollars américains à partir du même jour. Un tire sélectionne la première citation. Cette comparaison utilise vos citations et ne réserve pas d'inventaire."
+    ]
+  },
+  "/cs2-reward-streak-planner": {
+    "name": "Heures restantes avant la récompense",
+    "title": "Heures restantes avant la récompense · CS2",
+    "h1": "Heures restantes avant la récompense",
+    "blurb": "Découvrez combien d'heures supplémentaires vérifiées votre nom Steam a besoin pour une peau CS2Police. Utilisez le dernier total vérifié affiché dans votre panneau de récompense.",
+    "description": "Découvrez combien d'heures supplémentaires vérifiées votre nom Steam a besoin pour une peau CS2Police. Utilisez le dernier total vérifié affiché dans votre panneau de récompense.",
+    "summary": "Découvrez combien d'heures supplémentaires vérifiées votre nom Steam a besoin pour une peau CS2Police. Utilisez le dernier total vérifié affiché dans votre panneau de récompense.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Commencez par le compte de la boîte à feuilles après la récente réinstallation. Un délai complet est de sept jours consécutifs et est capté à une récompense par compte."
+    ]
+  },
+  "/cs2-skin-order-depth": {
+    "name": "Coût d’achat sur deux niveaux de prix",
+    "title": "Coût d’achat sur deux niveaux de prix · CS2",
+    "h1": "Coût d’achat sur deux niveaux de prix",
+    "blurb": "Évaluez le total nécessaire pour acheter à travers deux niveaux de prix sur une liste de peau. Vérifiez les quantités disponibles avant de prévoir plusieurs copies.",
+    "description": "Évaluez le total nécessaire pour acheter à travers deux niveaux de prix sur une liste de peau. Vérifiez les quantités disponibles avant de prévoir plusieurs copies.",
+    "summary": "Évaluez le total nécessaire pour acheter à travers deux niveaux de prix sur une liste de peau. Vérifiez les quantités disponibles avant de prévoir plusieurs copies.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Le prix le plus bas est rempli d’abord. L'estimation n'est valide que lorsque les deux niveaux couvrent votre quantité demandée et utilisent la même monnaie."
+    ]
+  },
+  "/cs2-skin-cost-basis": {
+    "name": "Prix d’achat moyen d’un skin",
+    "title": "Prix d’achat moyen d’un skin · CS2",
+    "h1": "Prix d’achat moyen d’un skin",
+    "blurb": "Combiner deux achats de la même peau pour trouver le coût moyen par article. Comparaissez vos coûts d'acquisition avec les listes actuelles en une seule monnaie.",
+    "description": "Combiner deux achats de la même peau pour trouver le coût moyen par article. Comparaissez vos coûts d'acquisition avec les listes actuelles en une seule monnaie.",
+    "summary": "Combiner deux achats de la même peau pour trouver le coût moyen par article. Comparaissez vos coûts d'acquisition avec les listes actuelles en une seule monnaie.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Chaque prix d’achat est pesé par sa quantité. Incluez toutes les frais d'achat dans les prix que vous entrez et gardez différents degrés de déchets séparés."
+    ]
+  },
+  "/cs2-skin-wear-headroom": {
+    "name": "Écart de float avant le seuil d’usure",
+    "title": "Écart de float avant le seuil d’usure · CS2",
+    "h1": "Écart de float avant le seuil d’usure",
+    "blurb": "Mesure la distance entre un flou de peau CS2 et une limite d'utilisation. Voyez à quel point un établissement de liste spécifique est proche du seuil numérique choisi.",
+    "description": "Mesure la distance entre un flou de peau CS2 et une limite d'utilisation. Voyez à quel point un établissement de liste spécifique est proche du seuil numérique choisi.",
+    "summary": "Mesure la distance entre un flou de peau CS2 et une limite d'utilisation. Voyez à quel point un établissement de liste spécifique est proche du seuil numérique choisi.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Retirez la flotte inspectée de la frontière. Une distance négative signifie que l’élément dépasse déjà ce seuil. Les valeurs de maintien restent fixes au cours du jeu."
+    ]
+  },
+  "/cs2-skin-price-alert": {
+    "name": "Remise nécessaire pour atteindre le prix cible",
+    "title": "Remise nécessaire pour atteindre le prix cible · CS2",
+    "h1": "Remise nécessaire pour atteindre le prix cible",
+    "blurb": "Voir le pourcentage de chute d'une liste de peau Steam devrait atteindre votre prix d'achat cible. Utilisez la variante de monnaie, de port et d'élément correspondant pour les deux prix.",
+    "description": "Voir le pourcentage de chute d'une liste de peau Steam devrait atteindre votre prix d'achat cible. Utilisez la variante de monnaie, de port et d'élément correspondant pour les deux prix.",
+    "summary": "Voir le pourcentage de chute d'une liste de peau Steam devrait atteindre votre prix d'achat cible. Utilisez la variante de monnaie, de port et d'élément correspondant pour les deux prix.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Diviser la différence par le prix de liste actuel. Un objectif au-dessus ou à l'écart de la liste ne nécessite aucun rabais. Les prix sont fournis par vous."
+    ]
+  },
+  "/cs2-loadout-concentration": {
+    "name": "Part d’un skin dans la valeur de l’inventaire",
+    "title": "Part d’un skin dans la valeur de l’inventaire · CS2",
+    "h1": "Part d’un skin dans la valeur de l’inventaire",
+    "blurb": "Vérifiez combien de vos valeurs d'inventaire CS2 se situent dans un élément. Évaluez l'effet de ce produit changeant le prix tandis que le reste du stock reste plat.",
+    "description": "Vérifiez combien de vos valeurs d'inventaire CS2 se situent dans un élément. Évaluez l'effet de ce produit changeant le prix tandis que le reste du stock reste plat.",
+    "summary": "Vérifiez combien de vos valeurs d'inventaire CS2 se situent dans un élément. Évaluez l'effet de ce produit changeant le prix tandis que le reste du stock reste plat.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Diviser la valeur de l'article par toute la valeur d'inventaire, y compris l'article. Utilisez des valeurs du même marché et de la même monnaie."
+    ]
+  },
+  "/cs2-skin-savings-timeline": {
+    "name": "Durée d’épargne pour un skin",
+    "title": "Durée d’épargne pour un skin · CS2",
+    "h1": "Durée d’épargne pour un skin",
+    "blurb": "Évaluez combien de dépôts hebdomadaires vous avez besoin pour une peau cible de votre équilibre actuel. Ajuster le prix ou la somme hebdomadaire pour tester un budget différent.",
+    "description": "Évaluez combien de dépôts hebdomadaires vous avez besoin pour une peau cible de votre équilibre actuel. Ajuster le prix ou la somme hebdomadaire pour tester un budget différent.",
+    "summary": "Évaluez combien de dépôts hebdomadaires vous avez besoin pour une peau cible de votre équilibre actuel. Ajuster le prix ou la somme hebdomadaire pour tester un budget différent.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Retirez le bilan de l'objectif et rondez jusqu'à un dépôt complet. Le résultat assume un prix fixe et ne comprend aucun revenu du trading."
+    ]
+  },
+  "/cs2-crosshair-rgb-commands": {
+    "name": "Commandes RVB du viseur",
+    "title": "Commandes RVB du viseur · CS2",
+    "h1": "Commandes RVB du viseur",
+    "blurb": "Convertez trois canaux de couleurs dans les commandes de console de couleur personnalisées pour un crosshair CS2. Copiez la sortie dans un config ou la console de développeur.",
+    "description": "Convertez trois canaux de couleurs dans les commandes de console de couleur personnalisées pour un crosshair CS2. Copiez la sortie dans un config ou la console de développeur.",
+    "summary": "Convertez trois canaux de couleurs dans les commandes de console de couleur personnalisées pour un crosshair CS2. Copiez la sortie dans un config ou la console de développeur.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Choisissez un nombre complet de 0 à 255 pour chaque canal. Le premier commandement sélectionne le mode de couleur personnalisé avant de définir les valeurs rouge, vert et bleu."
+    ]
+  },
+  "/cs2-crosshair-opacity-commands": {
+    "name": "Commandes d’opacité du viseur",
+    "title": "Commandes d’opacité du viseur · CS2",
+    "h1": "Commandes d’opacité du viseur",
+    "blurb": "Convertez un pourcentage d'opacité familier en la valeur alpha utilisée par CS2. Gérer les deux commandes de console nécessaires pour appliquer la configuration ensemble.",
+    "description": "Convertez un pourcentage d'opacité familier en la valeur alpha utilisée par CS2. Gérer les deux commandes de console nécessaires pour appliquer la configuration ensemble.",
+    "summary": "Convertez un pourcentage d'opacité familier en la valeur alpha utilisée par CS2. Gérer les deux commandes de console nécessaires pour appliquer la configuration ensemble.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplier le pourcentage de 255 et tourner vers l'intégralité la plus proche. Il permet de faire passer l’alpha afin que le paramètre alpha prend effet."
+    ]
+  },
+  "/cs2-radar-zoom-toggle": {
+    "name": "Touche de bascule du zoom radar",
+    "title": "Touche de bascule du zoom radar · CS2",
+    "h1": "Touche de bascule du zoom radar",
+    "blurb": "Créez un zoom de radar CS2 pour passer entre une vue proche et une vue de carte plus large. Le lien généré utilise la clé F6.",
+    "description": "Créez un zoom de radar CS2 pour passer entre une vue proche et une vue de carte plus large. Le lien généré utilise la clé F6.",
+    "summary": "Créez un zoom de radar CS2 pour passer entre une vue proche et une vue de carte plus large. Le lien généré utilise la clé F6.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Choisissez deux valeurs d'échelle radar distinctes. Vérifiez votre bandage F6 actuel avant d'utiliser le commandement car le nouveau bandage le remplacera."
+    ]
+  },
+  "/cs2-volume-toggle-bind": {
+    "name": "Touche de bascule du volume",
+    "title": "Touche de bascule du volume · CS2",
+    "h1": "Touche de bascule du volume",
+    "blurb": "Construisez un interrupteur à clé unique entre deux niveaux de volume CS2. Convertir les pourcentages en valeurs décimales attendues par le commandement de volume.",
+    "description": "Construisez un interrupteur à clé unique entre deux niveaux de volume CS2. Convertir les pourcentages en valeurs décimales attendues par le commandement de volume.",
+    "summary": "Construisez un interrupteur à clé unique entre deux niveaux de volume CS2. Convertir les pourcentages en valeurs décimales attendues par le commandement de volume.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "La sortie est liée à F7. Vérifiez si F7 est déjà attribué avant de l'utiliser. Dépêtez le réglage plus lourd si la transition se sent inconfortable."
+    ]
+  },
+  "/cs2-hud-safezone": {
+    "name": "Commandes de marges du HUD",
+    "title": "Commandes de marges du HUD · CS2",
+    "h1": "Commandes de marges du HUD",
+    "blurb": "Mettez les marges horizontales et verticales HUD indépendamment avec deux commandes consoles. Gardez des informations importantes sur l’écran dans un espace de vue confortable.",
+    "description": "Mettez les marges horizontales et verticales HUD indépendamment avec deux commandes consoles. Gardez des informations importantes sur l’écran dans un espace de vue confortable.",
+    "summary": "Mettez les marges horizontales et verticales HUD indépendamment avec deux commandes consoles. Gardez des informations importantes sur l’écran dans un espace de vue confortable.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Entrez des échelles de zone sûre de 0.85 à 1. Une petite échelle déplace l'extrémité HUD pertinente vers l'intérieur. Sauvez vos valeurs d'origine avant de comparer les paramètres."
+    ]
+  },
+  "/cs2-practice-round-duration": {
+    "name": "Durée des manches d’entraînement",
+    "title": "Durée des manches d’entraînement · CS2",
+    "h1": "Durée des manches d’entraînement",
+    "blurb": "Gérer les paramètres de longueur rondes pour un serveur de pratique CS2 privé. Appliquer les longs correspondants aux types de roues standard, défuse et d'hostage.",
+    "description": "Gérer les paramètres de longueur rondes pour un serveur de pratique CS2 privé. Appliquer les longs correspondants aux types de roues standard, défuse et d'hostage.",
+    "summary": "Gérer les paramètres de longueur rondes pour un serveur de pratique CS2 privé. Appliquer les longs correspondants aux types de roues standard, défuse et d'hostage.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez des minutes pour la durée souhaitée. Appliquez les commandes sur un serveur de pratique que vous contrôlez avant de commencer la prochaine ronde."
+    ]
+  },
+  "/cs2-practice-buy-window": {
+    "name": "Temps d’achat en entraînement",
+    "title": "Temps d’achat en entraînement · CS2",
+    "h1": "Temps d’achat en entraînement",
+    "blurb": "Gérer une fenêtre de vente sur un serveur privé à partir de minutes et secondes. Copiez un temps d'achat correctement évolué pour votre prochain tour de pratique.",
+    "description": "Gérer une fenêtre de vente sur un serveur privé à partir de minutes et secondes. Copiez un temps d'achat correctement évolué pour votre prochain tour de pratique.",
+    "summary": "Gérer une fenêtre de vente sur un serveur privé à partir de minutes et secondes. Copiez un temps d'achat correctement évolué pour votre prochain tour de pratique.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Le temps d'achat du commandement prend des secondes. Combiner les deux entrées et appliquer le résultat sur votre propre serveur d'entraînement avant une nouvelle ronde."
+    ]
+  },
+  "/cs2-demo-time-to-tick": {
+    "name": "Convertir le temps d’une démo en tick",
+    "title": "Convertir le temps d’une démo en tick · CS2",
+    "h1": "Convertir le temps d’une démo en tick",
+    "blurb": "Convertez un temps de démo élevé en un tick de récupération en utilisant la taux de tick d'enregistrement. Utilisez le résultat pour localiser un moment de révision dans une démo CS2.",
+    "description": "Convertez un temps de démo élevé en un tick de récupération en utilisant la taux de tick d'enregistrement. Utilisez le résultat pour localiser un moment de révision dans une démo CS2.",
+    "summary": "Convertez un temps de démo élevé en un tick de récupération en utilisant la taux de tick d'enregistrement. Utilisez le résultat pour localiser un moment de révision dans une démo CS2.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Mesurer depuis le début de la démo et entrer la tick rate pour cette enregistrement. Les pauses et les éditions dans un vidéo exporté peuvent compenser ses timestamps."
+    ]
+  },
+  "/cs2-mousepad-turn-coverage": {
+    "name": "Angle de rotation disponible sur le tapis",
+    "title": "Angle de rotation disponible sur le tapis · CS2",
+    "h1": "Angle de rotation disponible sur le tapis",
+    "blurb": "Calculez l'angle de tour disponible à partir d'une seule souris sur votre largeur de la boîte utilisable. Position de planification et sensibilité pour les grands tours.",
+    "description": "Calculez l'angle de tour disponible à partir d'une seule souris sur votre largeur de la boîte utilisable. Position de planification et sensibilité pour les grands tours.",
+    "summary": "Calculez l'angle de tour disponible à partir d'une seule souris sur votre largeur de la boîte utilisable. Position de planification et sensibilité pour les grands tours.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Divisez les voyages utilisables par votre distance mesurée par tour complet et multipliez-les par 360. Éliminez l’espace de bureau occupé par le clavier."
+    ]
+  },
+  "/cs2-dpi-deviation": {
+    "name": "Écart de DPI de la souris",
+    "title": "Écart de DPI de la souris · CS2",
+    "h1": "Écart de DPI de la souris",
+    "blurb": "Comparaison des comptes de souris mesurés avec le DPI annoncé sur une distance de voyage connue. Évaluer à quel point la calibration du capteur diffère de la configuration.",
+    "description": "Comparaison des comptes de souris mesurés avec le DPI annoncé sur une distance de voyage connue. Évaluer à quel point la calibration du capteur diffère de la configuration.",
+    "summary": "Comparaison des comptes de souris mesurés avec le DPI annoncé sur une distance de voyage connue. Évaluer à quel point la calibration du capteur diffère de la configuration.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Mouvez-vous dans une ligne droite et utilisez les comptes crus d'un outil de mesure. Convertir des centimètres en pouces avant de compter les comptes par pouce."
+    ]
+  },
+  "/cs2-flick-correction": {
+    "name": "Corriger la sensibilité après un flick",
+    "title": "Corriger la sensibilité après un flick · CS2",
+    "h1": "Corriger la sensibilité après un flick",
+    "blurb": "Évaluez la sensibilité du test après un overshoot ou un sous-hoot cohérent. Utilisez des mesures répétées des angles de tour prévus et réels.",
+    "description": "Évaluez la sensibilité du test après un overshoot ou un sous-hoot cohérent. Utilisez des mesures répétées des angles de tour prévus et réels.",
+    "summary": "Évaluez la sensibilité du test après un overshoot ou un sous-hoot cohérent. Utilisez des mesures répétées des angles de tour prévus et réels.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Écalaissez votre sensibilité actuelle par l'angle cible divisé par l'angle mesuré. Essayez la valeur ajustée en pratique avant de l'adopter."
+    ]
+  },
+  "/cs2-aim-speed": {
+    "name": "Cibles touchées par minute",
+    "title": "Cibles touchées par minute · CS2",
+    "h1": "Cibles touchées par minute",
+    "blurb": "Les cibles de mesure touchent par minute à partir d'un timing de la cible. Comparaissez les tentatives répétées en utilisant la même taille cible, les règles de mouvement et la longueur de session.",
+    "description": "Les cibles de mesure touchent par minute à partir d'un timing de la cible. Comparaissez les tentatives répétées en utilisant la même taille cible, les règles de mouvement et la longueur de session.",
+    "summary": "Les cibles de mesure touchent par minute à partir d'un timing de la cible. Comparaissez les tentatives répétées en utilisant la même taille cible, les règles de mouvement et la longueur de session.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez seulement des hits confirmés et du temps de déchirement actif. La suppression des pauses maintient le taux comparable sur chaque session."
+    ]
+  },
+  "/cs2-aim-drill-efficiency": {
+    "name": "Score de visée pondéré par la précision",
+    "title": "Score de visée pondéré par la précision · CS2",
+    "h1": "Score de visée pondéré par la précision",
+    "blurb": "Score un timing de la cible en utilisant la vitesse et l'exactitude du coup ensemble. Comparez les séances où le tir plus rapide change également le nombre de manques.",
+    "description": "Score un timing de la cible en utilisant la vitesse et l'exactitude du coup ensemble. Comparez les séances où le tir plus rapide change également le nombre de manques.",
+    "summary": "Score un timing de la cible en utilisant la vitesse et l'exactitude du coup ensemble. Comparez les séances où le tir plus rapide change également le nombre de manques.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplier les coupes par minute par la part des coups qui ont frappé. Ce score pratique n’a de sens que lorsque les conditions de la boîte sont comparables."
+    ]
+  },
+  "/cs2-reaction-distance": {
+    "name": "Distance parcourue pendant la réaction",
+    "title": "Distance parcourue pendant la réaction · CS2",
+    "h1": "Distance parcourue pendant la réaction",
+    "blurb": "Évaluez à quel point un objectif mobile se rend pendant votre temps de réaction mesuré. Utilisez la vitesse et la latence de mouvement démo dans le même scénario.",
+    "description": "Évaluez à quel point un objectif mobile se rend pendant votre temps de réaction mesuré. Utilisez la vitesse et la latence de mouvement démo dans le même scénario.",
+    "summary": "Évaluez à quel point un objectif mobile se rend pendant votre temps de réaction mesuré. Utilisez la vitesse et la latence de mouvement démo dans le même scénario.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplier les mouvements dans les unités de jeu par seconde par temps de réaction en secondes. Les changements de direction et l’accélération affectent le déplacement réel."
+    ]
+  },
+  "/cs2-target-angular-size": {
+    "name": "Taille angulaire de la cible",
+    "title": "Taille angulaire de la cible · CS2",
+    "h1": "Taille angulaire de la cible",
+    "blurb": "Évaluez l'angle visuel couvert par un objectif de sa largeur et de sa distance. Comparaison des tailles cibles entre deux paramètres de pratique cible.",
+    "description": "Évaluez l'angle visuel couvert par un objectif de sa largeur et de sa distance. Comparaison des tailles cibles entre deux paramètres de pratique cible.",
+    "summary": "Évaluez l'angle visuel couvert par un objectif de sa largeur et de sa distance. Comparaison des tailles cibles entre deux paramètres de pratique cible.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez la même unité de longueur pour la largeur et la distance. La formule prend la cible qui vous rejoint et se trouve au centre de votre vision."
+    ]
+  },
+  "/cs2-practice-intervals": {
+    "name": "Planifier les intervalles de visée",
+    "title": "Planifier les intervalles de visée · CS2",
+    "h1": "Planifier les intervalles de visée",
+    "blurb": "Faire des intervalles d’exercice complets dans une session fixe, y compris les pauses. Voyez combien d'essai complet s'adapte avant que votre session ne se termine.",
+    "description": "Faire des intervalles d’exercice complets dans une session fixe, y compris les pauses. Voyez combien d'essai complet s'adapte avant que votre session ne se termine.",
+    "summary": "Faire des intervalles d’exercice complets dans une session fixe, y compris les pauses. Voyez combien d'essai complet s'adapte avant que votre session ne se termine.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Il ne reste plus que entre tentatives. L'essai final peut se terminer exactement à la limite de session sans une pause de trail."
+    ]
+  },
+  "/cs2-monitor-pixel-density": {
+    "name": "Densité de pixels de l’écran",
+    "title": "Densité de pixels de l’écran · CS2",
+    "h1": "Densité de pixels de l’écran",
+    "blurb": "Comparaissez l'aiguille de l'écran à la résolution native en utilisant les dimensions diagonales et pixels. Utile lors de la déplacement CS2 entre différents moniteurs.",
+    "description": "Comparaissez l'aiguille de l'écran à la résolution native en utilisant les dimensions diagonales et pixels. Utile lors de la déplacement CS2 entre différents moniteurs.",
+    "summary": "Comparaissez l'aiguille de l'écran à la résolution native en utilisant les dimensions diagonales et pixels. Utile lors de la déplacement CS2 entre différents moniteurs.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Mesurer la diagonale visible en pouces. Diviser le diagonale des pixels par diagonale physique pour obtenir des pixels natifs par pouce."
+    ]
+  },
+  "/cs2-monitor-view-angle": {
+    "name": "Angle de vision de l’écran",
+    "title": "Angle de vision de l’écran · CS2",
+    "h1": "Angle de vision de l’écran",
+    "blurb": "Évaluez l'angle horizontal que votre moniteur occupe à votre siège. Comparaison de la distance de bureau et de l'ampleur d'affichage lors de l'organisation d'une configuration CS2.",
+    "description": "Évaluez l'angle horizontal que votre moniteur occupe à votre siège. Comparaison de la distance de bureau et de l'ampleur d'affichage lors de l'organisation d'une configuration CS2.",
+    "summary": "Évaluez l'angle horizontal que votre moniteur occupe à votre siège. Comparaison de la distance de bureau et de l'ampleur d'affichage lors de l'organisation d'une configuration CS2.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Mesurer la largeur du moniteur visible et la distance de l'œil en centimètres. Le calcul prend en compte un écran plat vu de son centre."
+    ]
+  },
+  "/cs2-black-bar-width": {
+    "name": "Largeur des bandes noires",
+    "title": "Largeur des bandes noires · CS2",
+    "h1": "Largeur des bandes noires",
+    "blurb": "Calculez la largeur de chaque barre latérale lorsque un rapport aspect de jeu plus étroit est ajusté à une affichage plus large. Utilisez les dimensions d’affichage native.",
+    "description": "Calculez la largeur de chaque barre latérale lorsque un rapport aspect de jeu plus étroit est ajusté à une affichage plus large. Utilisez les dimensions d’affichage native.",
+    "summary": "Calculez la largeur de chaque barre latérale lorsque un rapport aspect de jeu plus étroit est ajusté à une affichage plus large. Utilisez les dimensions d’affichage native.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Gardez la hauteur de l'écran complète fixe et concentrez l'image. Cela donne des largeurs de pillarbox avec une échelle conservante d'aspect activée."
+    ]
+  },
+  "/cs2-render-scale-load": {
+    "name": "Pixels par image selon l’échelle de rendu",
+    "title": "Pixels par image selon l’échelle de rendu · CS2",
+    "h1": "Pixels par image selon l’échelle de rendu",
+    "blurb": "Voir comment une échelle de rendement linéaire change les pixels total tirés par cadre. Évaluer le changement de charge avant de tester la performance dans le jeu.",
+    "description": "Voir comment une échelle de rendement linéaire change les pixels total tirés par cadre. Évaluer le changement de charge avant de tester la performance dans le jeu.",
+    "summary": "Voir comment une échelle de rendement linéaire change les pixels total tirés par cadre. Évaluer le changement de charge avant de tester la performance dans le jeu.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "La largeur et la hauteur sont deux, donc le nombre de pixels change avec le square de l'échelle. Ceci mesure les pixels plutôt que de prédire FPS."
+    ]
+  },
+  "/cs2-mouse-polling-interval": {
+    "name": "Comparer les fréquences de scrutation de la souris",
+    "title": "Comparer les fréquences de scrutation de la souris · CS2",
+    "h1": "Comparer les fréquences de scrutation de la souris",
+    "blurb": "Comparaison de la moyenne d'échantillonnage attend pour deux taux de sondage de souris. Évaluez la différence de l'échantillon d'entrée idéale lors de la modification des paramètres du dispositif.",
+    "description": "Comparaison de la moyenne d'échantillonnage attend pour deux taux de sondage de souris. Évaluez la différence de l'échantillon d'entrée idéale lors de la modification des paramètres du dispositif.",
+    "summary": "Comparaison de la moyenne d'échantillonnage attend pour deux taux de sondage de souris. Évaluez la différence de l'échantillon d'entrée idéale lors de la modification des paramètres du dispositif.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Pour les événements à temps uniforme, l’attente moyen est la moitié d’un intervalle de sondage. Le système d'exploitation et le traitement des jeux ajoutent des retards séparés."
+    ]
+  },
+  "/cs2-scanout-delay": {
+    "name": "Temps de balayage de l’écran",
+    "title": "Temps de balayage de l’écran · CS2",
+    "h1": "Temps de balayage de l’écran",
+    "blurb": "Évaluer quand un scanner d'écran de haut à bas atteint une position d'écran donnée. Comparaissez la position cible et réparez les paramètres dans un modèle simple.",
+    "description": "Évaluer quand un scanner d'écran de haut à bas atteint une position d'écran donnée. Comparaissez la position cible et réparez les paramètres dans un modèle simple.",
+    "summary": "Évaluer quand un scanner d'écran de haut à bas atteint une position d'écran donnée. Comparaissez la position cible et réparez les paramètres dans un modèle simple.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplier l’intervalle de refroidissement par la fraction verticale de l’écran. Le blanchiment, le traitement des panneaux et la réponse au pixel ajoutent une incertitude."
+    ]
+  },
+  "/cs2-video-storage": {
+    "name": "Espace disque pour une capture",
+    "title": "Espace disque pour une capture · CS2",
+    "h1": "Espace disque pour une capture",
+    "blurb": "Évaluation de l'enregistrement nécessaire pour une enregistrement match à partir de la vitesse vidéo, de la vitesse audio et de la durée. Planifier l’espace disque disponible avant la capture.",
+    "description": "Évaluation de l'enregistrement nécessaire pour une enregistrement match à partir de la vitesse vidéo, de la vitesse audio et de la durée. Planifier l’espace disque disponible avant la capture.",
+    "summary": "Évaluation de l'enregistrement nécessaire pour une enregistrement match à partir de la vitesse vidéo, de la vitesse audio et de la durée. Planifier l’espace disque disponible avant la capture.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Combine les bitrates vidéo et audio, multiplier par durée et convertir les bits en bytes. Les gigabytes décimales excluent la surface du conteneur."
+    ]
+  },
+  "/cs2-clip-bitrate-budget": {
+    "name": "Débit vidéo pour une taille de clip donnée",
+    "title": "Débit vidéo pour une taille de clip donnée · CS2",
+    "h1": "Débit vidéo pour une taille de clip donnée",
+    "blurb": "Trouvez la bitrate de vidéo disponible pour un clip CS2 sous une limite de taille du fichier. Réservez un espace pour l'audio et une petite permission de conteneur.",
+    "description": "Trouvez la bitrate de vidéo disponible pour un clip CS2 sous une limite de taille du fichier. Réservez un espace pour l'audio et une petite permission de conteneur.",
+    "summary": "Trouvez la bitrate de vidéo disponible pour un clip CS2 sous une limite de taille du fichier. Réservez un espace pour l'audio et une petite permission de conteneur.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez des megabytes décimales. Réservez 3% pour l'emballage, sous-traitez la bitrate audio et claptez le budget vidéo restant à zéro."
+    ]
+  },
+  "/cs2-frame-budget-headroom": {
+    "name": "Marge de temps par image",
+    "title": "Marge de temps par image · CS2",
+    "h1": "Marge de temps par image",
+    "blurb": "Comparaissez un temps de cadre mesuré avec le délai de réfrigération de votre moniteur. Voir combien de milliseconds restent avant la prochaine refroidissement.",
+    "description": "Comparaissez un temps de cadre mesuré avec le délai de réfrigération de votre moniteur. Voir combien de milliseconds restent avant la prochaine refroidissement.",
+    "summary": "Comparaissez un temps de cadre mesuré avec le délai de réfrigération de votre moniteur. Voir combien de milliseconds restent avant la prochaine refroidissement.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Retirez la durée de la boîte mesurée du intervalle de refroidissement. Un résultat négatif indique un délai manqué dans ce simple comparaison de timing."
+    ]
+  },
+  "/cs2-frame-spike-cost": {
+    "name": "Cycles de rafraîchissement perdus lors d’une saccade",
+    "title": "Cycles de rafraîchissement perdus lors d’une saccade · CS2",
+    "h1": "Cycles de rafraîchissement perdus lors d’une saccade",
+    "blurb": "Évaluez combien d'intervalles de refroidissement une seule longue bande-forme. Diagnosticez les coups isolés même lorsque le FPS moyen semble sain.",
+    "description": "Évaluez combien d'intervalles de refroidissement une seule longue bande-forme. Diagnosticez les coups isolés même lorsque le FPS moyen semble sain.",
+    "summary": "Évaluez combien d'intervalles de refroidissement une seule longue bande-forme. Diagnosticez les coups isolés même lorsque le FPS moyen semble sain.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Divisez la durée de la spike par l'intervalle de refroidissement et rond-en-tête. L'estimation assume un refroidissement fixe et ignore le comportement de la présentation."
+    ]
+  },
+  "/cs2-benchmark-repeatability": {
+    "name": "Variation entre essais de performance",
+    "title": "Variation entre essais de performance · CS2",
+    "h1": "Variation entre essais de performance",
+    "blurb": "Comparaison de la gamme de trois courses de référence en relation avec leur moyen. Vérifiez si la variation pourrait cacher l'effet d'une modification de paramètres.",
+    "description": "Comparaison de la gamme de trois courses de référence en relation avec leur moyen. Vérifiez si la variation pourrait cacher l'effet d'une modification de paramètres.",
+    "summary": "Comparaison de la gamme de trois courses de référence en relation avec leur moyen. Vérifiez si la variation pourrait cacher l'effet d'une modification de paramètres.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez la même scène, les paramètres et la fenêtre de mesure pour toutes les trois lectures FPS. Une petite gamme relative indique un accord plus étroit."
+    ]
+  },
+  "/cs2-fps-per-watt": {
+    "name": "Performance par watt",
+    "title": "Performance par watt · CS2",
+    "h1": "Performance par watt",
+    "blurb": "Comparaissez les configurations PC en utilisant la moyenne de FPS par watt pendant le même référencement CS2. Gardez la position de mesure de puissance cohérente sur les courses.",
+    "description": "Comparaissez les configurations PC en utilisant la moyenne de FPS par watt pendant le même référencement CS2. Gardez la position de mesure de puissance cohérente sur les courses.",
+    "summary": "Comparaissez les configurations PC en utilisant la moyenne de FPS par watt pendant le même référencement CS2. Gardez la position de mesure de puissance cohérente sur les courses.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Divide signifie FPS en mesurant la puissance sur le même intervalle. La puissance de la paroi et la télémétrie des composants mesurent les différentes parties du système."
+    ]
+  },
+  "/cs2-stream-upload-headroom": {
+    "name": "Débit montant disponible en streaming",
+    "title": "Débit montant disponible en streaming · CS2",
+    "h1": "Débit montant disponible en streaming",
+    "blurb": "Vérifiez combien de capacités d'envoi restent pendant la diffusion d'un match CS2. Il comprend audio, vidéo et une permission de surface sélectionnée par l'utilisateur.",
+    "description": "Vérifiez combien de capacités d'envoi restent pendant la diffusion d'un match CS2. Il comprend audio, vidéo et une permission de surface sélectionnée par l'utilisateur.",
+    "summary": "Vérifiez combien de capacités d'envoi restent pendant la diffusion d'un match CS2. Il comprend audio, vidéo et une permission de surface sélectionnée par l'utilisateur.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Ajouter des bitrates de courant et des surchauffements avant de se retirer de la vitesse d'envoi mesurée. Le point de vue négatif signifie que le flux prévu dépasse le lien mesuré."
+    ]
+  },
+  "/cs2-ping-jitter-sample": {
+    "name": "Gigue entre mesures de ping",
+    "title": "Gigue entre mesures de ping · CS2",
+    "h1": "Gigue entre mesures de ping",
+    "blurb": "Évaluez la variation de ping à court terme de quatre lectures consécutives. Trouvez un timing instable que seul un ping moyen peut cacher.",
+    "description": "Évaluez la variation de ping à court terme de quatre lectures consécutives. Trouvez un timing instable que seul un ping moyen peut cacher.",
+    "summary": "Évaluez la variation de ping à court terme de quatre lectures consécutives. Trouvez un timing instable que seul un ping moyen peut cacher.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Différences absolues entre les lectures adjacentes. Gardez l'ordre et mesurez les quatre contre le même point de fin."
+    ]
+  },
+  "/cs2-packet-loss-upper-bound": {
+    "name": "Borne de perte de paquets sans perte observée",
+    "title": "Borne de perte de paquets sans perte observée · CS2",
+    "h1": "Borne de perte de paquets sans perte observée",
+    "blurb": "Évaluez un seul côté 95 pour cent de la limite supérieure sur la perte du paquet après une test avec des paquets perdus zéro. Voyez comment la taille de l'échantillon affecte la confiance.",
+    "description": "Évaluez un seul côté 95 pour cent de la limite supérieure sur la perte du paquet après une test avec des paquets perdus zéro. Voyez comment la taille de l'échantillon affecte la confiance.",
+    "summary": "Évaluez un seul côté 95 pour cent de la limite supérieure sur la perte du paquet après une test avec des paquets perdus zéro. Voyez comment la taille de l'échantillon affecte la confiance.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Prenez des paquets indépendants avec une probabilité de perte constante. Les conditions de réseau brute violent cette hypothèse et nécessitent des observations plus longues."
+    ]
+  },
+  "/cs2-demo-download-time": {
+    "name": "Temps de téléchargement d’une démo",
+    "title": "Temps de téléchargement d’une démo · CS2",
+    "h1": "Temps de téléchargement d’une démo",
+    "blurb": "Évaluez combien de temps une téléchargement démo prendra en utilisant la taille du fichier et la vitesse de connexion mesurée. Utiles lors de la préparation de plusieurs enregistrements pour l'examen.",
+    "description": "Évaluez combien de temps une téléchargement démo prendra en utilisant la taille du fichier et la vitesse de connexion mesurée. Utiles lors de la préparation de plusieurs enregistrements pour l'examen.",
+    "summary": "Évaluez combien de temps une téléchargement démo prendra en utilisant la taille du fichier et la vitesse de connexion mesurée. Utiles lors de la préparation de plusieurs enregistrements pour l'examen.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez des megabytes décimales et des megabytes par seconde. Diviser la taille du fichier en bits par traversée. Les limites du serveur et la surface peuvent prolonger l'attente."
+    ]
+  },
+  "/cs2-opening-duel-impact": {
+    "name": "Bilan des duels d’ouverture",
+    "title": "Bilan des duels d’ouverture · CS2",
+    "h1": "Bilan des duels d’ouverture",
+    "blurb": "Comparaison entre les premiers morts et les premiers morts par cent ronde. Mesurer la fréquence à laquelle un joueur crée ou accorde l’avantage d’ouverture.",
+    "description": "Comparaison entre les premiers morts et les premiers morts par cent ronde. Mesurer la fréquence à laquelle un joueur crée ou accorde l’avantage d’ouverture.",
+    "summary": "Comparaison entre les premiers morts et les premiers morts par cent ronde. Mesurer la fréquence à laquelle un joueur crée ou accorde l’avantage d’ouverture.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Subtractez les décès d'ouverture des morts d'ouverture et scalez par roues. Comptez un maximum d'un événement d'ouverture par tour pour le joueur."
+    ]
+  },
+  "/cs2-trade-coverage": {
+    "name": "Part des morts échangées",
+    "title": "Part des morts échangées · CS2",
+    "h1": "Part des morts échangées",
+    "blurb": "Mesurer la part des décès du joueur suivis par un commerce d'équipe. Comparaissez les équipes en utilisant la même fenêtre de trading et les règles d'examen de démo.",
+    "description": "Mesurer la part des décès du joueur suivis par un commerce d'équipe. Comparaissez les équipes en utilisant la même fenêtre de trading et les règles d'examen de démo.",
+    "summary": "Mesurer la part des décès du joueur suivis par un commerce d'équipe. Comparaissez les équipes en utilisant la même fenêtre de trading et les règles d'examen de démo.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Diviser les morts traitées par toutes les morts. Comptez une mort seulement une fois et appliquez une fenêtre de temps conséquente sur votre échantillon."
+    ]
+  },
+  "/cs2-clutch-expectation": {
+    "name": "Clutches gagnés face au résultat attendu",
+    "title": "Clutches gagnés face au résultat attendu · CS2",
+    "h1": "Clutches gagnés face au résultat attendu",
+    "blurb": "Comparaison des victoires de clutch réels avec le nombre attendu à une taux de référence choisi. Évaluer une situation de clou à la fois.",
+    "description": "Comparaison des victoires de clutch réels avec le nombre attendu à une taux de référence choisi. Évaluer une situation de clou à la fois.",
+    "summary": "Comparaison des victoires de clutch réels avec le nombre attendu à une taux de référence choisi. Évaluer une situation de clou à la fois.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplier les tentatives par le taux de victoire de référence, puis sous-traiter les gains attendus des gains observés. Gardez un vers un et des clots plus grands séparés."
+    ]
+  },
+  "/cs2-side-win-gap": {
+    "name": "Écart de victoires entre CT et T",
+    "title": "Écart de victoires entre CT et T · CS2",
+    "h1": "Écart de victoires entre CT et T",
+    "blurb": "Comparaison des pourcentages de victoires CT et T autour par rapport aux différentes tailles d'échantillons. Identifier quelle page mérite une révision démo plus approfondie.",
+    "description": "Comparaison des pourcentages de victoires CT et T autour par rapport aux différentes tailles d'échantillons. Identifier quelle page mérite une révision démo plus approfondie.",
+    "summary": "Comparaison des pourcentages de victoires CT et T autour par rapport aux différentes tailles d'échantillons. Identifier quelle page mérite une révision démo plus approfondie.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Calculez chaque taux de côté séparément, puis retirez le taux T du taux CT. Un écart positif signifie que le échantillon CT gagne plus souvent."
+    ]
+  },
+  "/cs2-pistol-conversion": {
+    "name": "Conversion après un pistol gagné",
+    "title": "Conversion après un pistol gagné · CS2",
+    "h1": "Conversion après un pistol gagné",
+    "blurb": "Mesurer la fréquence à laquelle une victoire en rond devient un début de deux ronde. Track perd les ronde de suivi séparément des résultats du pistolet.",
+    "description": "Mesurer la fréquence à laquelle une victoire en rond devient un début de deux ronde. Track perd les ronde de suivi séparément des résultats du pistolet.",
+    "summary": "Mesurer la fréquence à laquelle une victoire en rond devient un début de deux ronde. Track perd les ronde de suivi séparément des résultats du pistolet.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Comptez seulement les demi-sites où votre équipe a gagné la pistole et joué le prochain tour. Diviser les victoires de suivi par des pistoles éligibles."
+    ]
+  },
+  "/cs2-bomb-plant-round-rate": {
+    "name": "Victoires avec et sans pose de bombe",
+    "title": "Victoires avec et sans pose de bombe · CS2",
+    "h1": "Victoires avec et sans pose de bombe",
+    "blurb": "Comparaison des résultats de la T-side avec et sans une centrale de bombes. Utilisez les tags de démo pour quantifier la différence entre les deux situations.",
+    "description": "Comparaison des résultats de la T-side avec et sans une centrale de bombes. Utilisez les tags de démo pour quantifier la différence entre les deux situations.",
+    "summary": "Comparaison des résultats de la T-side avec et sans une centrale de bombes. Utilisez les tags de démo pour quantifier la différence entre les deux situations.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Calculez les deux taux de victoire et sous-traitez le taux non planté. Cette lacune décrivante reflète également les roues suffisamment fortes pour atteindre une plante."
+    ]
+  },
+  "/cs2-support-damage-share": {
+    "name": "Part des dégâts infligés aux grenades",
+    "title": "Part des dégâts infligés aux grenades · CS2",
+    "h1": "Part des dégâts infligés aux grenades",
+    "blurb": "Calculez la fraction du dommage CS2 d'un joueur provenant des grenades. Comparaison des rôles et des cartes par le biais d'échantillons de match équivalents.",
+    "description": "Calculez la fraction du dommage CS2 d'un joueur provenant des grenades. Comparaison des rôles et des cartes par le biais d'échantillons de match équivalents.",
+    "summary": "Calculez la fraction du dommage CS2 d'un joueur provenant des grenades. Comparaison des rôles et des cartes par le biais d'échantillons de match équivalents.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Introduire les dommages ennemis total, y compris l'utilité. Éliminez les dommages de l'équipe des deux comptes et utilisez la même source de score pour chaque match."
+    ]
+  },
+  "/cs2-flash-assist-yield": {
+    "name": "Assistances par grenade flash",
+    "title": "Assistances par grenade flash · CS2",
+    "h1": "Assistances par grenade flash",
+    "blurb": "Comparaison de flash assists par dix flashes jetés. Utilisez le même parser démo et la définition de score lors de l'examen de l'utilité de support.",
+    "description": "Comparaison de flash assists par dix flashes jetés. Utilisez le même parser démo et la définition de score lors de l'examen de l'utilité de support.",
+    "summary": "Comparaison de flash assists par dix flashes jetés. Utilisez le même parser démo et la définition de score lors de l'examen de l'utilité de support.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Comptez tous les jetons, y compris les flèches sans aide. Cette note peut dépasser dix lorsque un flash unique permet plusieurs assistes."
+    ]
+  },
+  "/cs2-match-kill-share": {
+    "name": "Part des éliminations de l’équipe",
+    "title": "Part des éliminations de l’équipe · CS2",
+    "h1": "Part des éliminations de l’équipe",
+    "blurb": "Mesurez le nombre total de victimes d'une équipe venant d'un joueur et comparez-le à une même division de cinq joueurs. Utilisez une carte ou une série.",
+    "description": "Mesurez le nombre total de victimes d'une équipe venant d'un joueur et comparez-le à une même division de cinq joueurs. Utilisez une carte ou une série.",
+    "summary": "Mesurez le nombre total de victimes d'une équipe venant d'un joueur et comparez-le à une même division de cinq joueurs. Utilisez une carte ou une série.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "- Subtraire une part égale à 20 % de la part observée du joueur. Les rôles et les possibilités influencent la façon dont on interprète la différence."
+    ]
+  },
+  "/cs2-series-win-probability": {
+    "name": "Probabilité de gagner un BO3",
+    "title": "Probabilité de gagner un BO3 · CS2",
+    "h1": "Probabilité de gagner un BO3",
+    "blurb": "Évaluez la meilleure probabilité de gagner par trois chances spécifiques à la carte. Découvrez comment une carte décisive plus faible affecte la série globale.",
+    "description": "Évaluez la meilleure probabilité de gagner par trois chances spécifiques à la carte. Découvrez comment une carte décisive plus faible affecte la série globale.",
+    "summary": "Évaluez la meilleure probabilité de gagner par trois chances spécifiques à la carte. Découvrez comment une carte décisive plus faible affecte la série globale.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Assumer les résultats de la carte indépendante. Ajoutez la chance de gagner les deux premières cartes à la chance de les diviser et de gagner le décideur."
+    ]
+  },
+  "/cs2-league-points-target": {
+    "name": "Victoires nécessaires pour l’objectif de ligue",
+    "title": "Victoires nécessaires pour l’objectif de ligue · CS2",
+    "h1": "Victoires nécessaires pour l’objectif de ligue",
+    "blurb": "Calculez les gains supplémentaires minimaux nécessaires pour atteindre un objectif de ligue. Utilisez les points de l'organisateur par victoire et le nombre de fixations restant.",
+    "description": "Calculez les gains supplémentaires minimaux nécessaires pour atteindre un objectif de ligue. Utilisez les points de l'organisateur par victoire et le nombre de fixations restant.",
+    "summary": "Calculez les gains supplémentaires minimaux nécessaires pour atteindre un objectif de ligue. Utilisez les points de l'organisateur par victoire et le nombre de fixations restant.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Assurez chaque prix restant du jeu soit des points de victoire complets ou zéro. Une marge négative dans le compte fixé signifie que l'objectif est hors de portée."
+    ]
+  },
+  "/cs2-team-buy-shortfall": {
+    "name": "Budget de drop pour un coéquipier",
+    "title": "Budget de drop pour un coéquipier · CS2",
+    "h1": "Budget de drop pour un coéquipier",
+    "blurb": "Calculez l'argent disponible pour une baisse d'équipe après avoir réservé votre propre achat prévu. Comparaison avec le coût cité de l'article demandé.",
+    "description": "Calculez l'argent disponible pour une baisse d'équipe après avoir réservé votre propre achat prévu. Comparaison avec le coût cité de l'article demandé.",
+    "summary": "Calculez l'argent disponible pour une baisse d'équipe après avoir réservé votre propre achat prévu. Comparaison avec le coût cité de l'article demandé.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Entrez les prix du menu de vente réel. Un bilan négatif montre le déficit après avoir tenté les deux achats. L’estimation exclu les pickups et les remboursements."
+    ]
+  },
+  "/cs2-round-loss-budget": {
+    "name": "Économie pour la prochaine manche",
+    "title": "Économie pour la prochaine manche · CS2",
+    "h1": "Économie pour la prochaine manche",
+    "blurb": "Évaluez combien d’argent vous pouvez dépenser maintenant tout en conservant un équilibre cible pour la prochaine ronde. Entrez le revenu que vous attendez de recevoir.",
+    "description": "Évaluez combien d’argent vous pouvez dépenser maintenant tout en conservant un équilibre cible pour la prochaine ronde. Entrez le revenu que vous attendez de recevoir.",
+    "summary": "Évaluez combien d’argent vous pouvez dépenser maintenant tout en conservant un équilibre cible pour la prochaine ronde. Entrez le revenu que vous attendez de recevoir.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez le paiement prévu pour votre situation réelle. Les futurs meurtres, les récompenses d'équipe ou les règles de survie peuvent changer le montant final."
+    ]
+  },
+  "/cs2-rotation-time": {
+    "name": "Temps de rotation sur la carte",
+    "title": "Temps de rotation sur la carte · CS2",
+    "h1": "Temps de rotation sur la carte",
+    "blurb": "Évaluez le temps de voyage pour une route mesurée en utilisant la vitesse de mouvement et le temps de pause. Comparaison de deux rotations pendant la pratique de cartes privées.",
+    "description": "Évaluez le temps de voyage pour une route mesurée en utilisant la vitesse de mouvement et le temps de pause. Comparaison de deux rotations pendant la pratique de cartes privées.",
+    "summary": "Évaluez le temps de voyage pour une route mesurée en utilisant la vitesse de mouvement et le temps de pause. Comparaison de deux rotations pendant la pratique de cartes privées.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Diviser la longueur de route dans les unités de jeu par la vitesse moyenne. Ajoutez le temps passé stationnaire pour approcher la route complète."
+    ]
+  },
+  "/cs2-retake-arrival-margin": {
+    "name": "Temps disponible pour un retake",
+    "title": "Temps disponible pour un retake · CS2",
+    "h1": "Temps disponible pour un retake",
+    "blurb": "Mesurez le temps restant pour un retrait après le mouvement et le temps de défaut. Comparaison des différentes routes de pratique en utilisant la même lecture horaire.",
+    "description": "Mesurez le temps restant pour un retrait après le mouvement et le temps de défaut. Comparaison des différentes routes de pratique en utilisant la même lecture horaire.",
+    "summary": "Mesurez le temps restant pour un retrait après le mouvement et le temps de défaut. Comparaison des différentes routes de pratique en utilisant la même lecture horaire.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Retrait des voyages et durée de défaut requise du reste du temps. Une marge positive est le temps resté pour tout ce qui reste dans la rétractation."
+    ]
+  },
+  "/cs2-site-execute-spacing": {
+    "name": "Décalage des entrées sur site",
+    "title": "Décalage des entrées sur site · CS2",
+    "h1": "Décalage des entrées sur site",
+    "blurb": "Planifier quand le prochain joueur devrait laisser la couverture pour atteindre un site après le joueur d'entrée. Compte pour différents heures de voyage à la même destination.",
+    "description": "Planifier quand le prochain joueur devrait laisser la couverture pour atteindre un site après le joueur d'entrée. Compte pour différents heures de voyage à la même destination.",
+    "summary": "Planifier quand le prochain joueur devrait laisser la couverture pour atteindre un site après le joueur d'entrée. Compte pour différents heures de voyage à la même destination.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Ajouter la distance d'arrivée souhaitée à l'heure de voyage et sous-traiter l'heure de voyage. Un retard négatif signifie que le second joueur doit partir plus tôt."
+    ]
+  },
+  "/cs2-utility-overlap": {
+    "name": "Chevauchement temporel des utilitaires",
+    "title": "Chevauchement temporel des utilitaires · CS2",
+    "h1": "Chevauchement temporel des utilitaires",
+    "blurb": "Évaluez combien de secondes deux intervalles d'utilité pratiques surlapent à un point de choc. Comparaison des lignes avec différents temps de départ et durées mesurées.",
+    "description": "Évaluez combien de secondes deux intervalles d'utilité pratiques surlapent à un point de choc. Comparaison des lignes avec différents temps de départ et durées mesurées.",
+    "summary": "Évaluez combien de secondes deux intervalles d'utilité pratiques surlapent à un point de choc. Comparaison des lignes avec différents temps de départ et durées mesurées.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Pour les intervalles mesurés à partir de la même heure rond, retirez le début ultérieur du début précédent. Les intermédiaires de dégoût ont un surlap zéro."
+    ]
+  },
+  "/cs2-lineup-success-sample": {
+    "name": "Fiabilité d’un lancer préparé",
+    "title": "Fiabilité d’un lancer préparé · CS2",
+    "h1": "Fiabilité d’un lancer préparé",
+    "blurb": "Évaluez une teneur de succès conservative pour un CS2 pratiqué en ligne des frappes et tentatives. Les petites échantillons produisent une marge d'incertitude plus large.",
+    "description": "Évaluez une teneur de succès conservative pour un CS2 pratiqué en ligne des frappes et tentatives. Les petites échantillons produisent une marge d'incertitude plus large.",
+    "summary": "Évaluez une teneur de succès conservative pour un CS2 pratiqué en ligne des frappes et tentatives. Les petites échantillons produisent une marge d'incertitude plus large.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez le point de fin inférieur du double-site 95 % Wilson score intervalle. Répétez dans les mêmes conditions et comptez chaque tentative."
+    ]
+  },
+  "/cs2-map-veto-combinations": {
+    "name": "Combinaisons de cartes après veto",
+    "title": "Combinaisons de cartes après veto · CS2",
+    "h1": "Combinaisons de cartes après veto",
+    "blurb": "Comptez combien de séquences distinctes de cartes peuvent rester après le rétrécissement d'une piscine. Utilisez-le pour mesurer la préparation à un tournoi de carte veto.",
+    "description": "Comptez combien de séquences distinctes de cartes peuvent rester après le rétrécissement d'une piscine. Utilisez-le pour mesurer la préparation à un tournoi de carte veto.",
+    "summary": "Comptez combien de séquences distinctes de cartes peuvent rester après le rétrécissement d'une piscine. Utilisez-le pour mesurer la préparation à un tournoi de carte veto.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Choisissez la taille de la piscine et le nombre de cartes conservées. Chaque ensemble distincte est compté une fois, quel que soit l'ordre de veto ou le choix du côté."
+    ]
+  },
+  "/cs2-demo-review-workload": {
+    "name": "Temps de révision d’une démo",
+    "title": "Temps de révision d’une démo · CS2",
+    "h1": "Temps de révision d’une démo",
+    "blurb": "Le temps de révision budgétaire pour les rounds sélectionnés à une vitesse de reprise choisie. Il faut ajouter le temps de l’écriture des notes après chaque tour révisé.",
+    "description": "Le temps de révision budgétaire pour les rounds sélectionnés à une vitesse de reprise choisie. Il faut ajouter le temps de l’écriture des notes après chaque tour révisé.",
+    "summary": "Le temps de révision budgétaire pour les rounds sélectionnés à une vitesse de reprise choisie. Il faut ajouter le temps de l’écriture des notes après chaque tour révisé.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Durée de la réception d'échelle par vitesse de reprise, puis ajouter le temps de note pour chaque tour. Les pause de révision au-delà de l'attribution de notes étendent la session."
+    ]
+  },
+  "/steam-ban-snapshot-difference": {
+    "name": "Comparer deux relevés de bannissements Steam",
+    "title": "Comparer deux relevés de bannissements Steam",
+    "h1": "Comparer deux relevés de bannissements Steam",
+    "blurb": "Comparaison des comptes d'interdiction publique à partir de deux vérifications de profil Steam. Voir combien d'autres interdictions étaient visibles entre les observations sauvées.",
+    "description": "Comparaison des comptes d'interdiction publique à partir de deux vérifications de profil Steam. Voir combien d'autres interdictions étaient visibles entre les observations sauvées.",
+    "summary": "Comparaison des comptes d'interdiction publique à partir de deux vérifications de profil Steam. Voir combien d'autres interdictions étaient visibles entre les observations sauvées.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Comparaison du même compte sur le même compte. Une seule différence ne peut pas identifier le jeu, la raison d'une interdiction ou la date d'un incident particulier."
+    ]
+  },
+  "/steam-profile-playtime-gap": {
+    "name": "Temps de jeu entre deux relevés Steam",
+    "title": "Temps de jeu entre deux relevés Steam",
+    "h1": "Temps de jeu entre deux relevés Steam",
+    "blurb": "Comparaissez le temps total de jeu Steam sur deux observations et estimez les heures ajoutées par jour. Utilisez le même jeu et la portée de l'information pour les deux vérifications.",
+    "description": "Comparaissez le temps total de jeu Steam sur deux observations et estimez les heures ajoutées par jour. Utilisez le même jeu et la portée de l'information pour les deux vérifications.",
+    "summary": "Comparaissez le temps total de jeu Steam sur deux observations et estimez les heures ajoutées par jour. Utilisez le même jeu et la portée de l'information pour les deux vérifications.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Réservez la lecture précédente et divisez-la par des jours éloignés. Le temps de jeu Steam peut inclure le temps idle et ne mesure pas les heures de match compétitives."
+    ]
+  },
+  "/steam-recent-playtime-share": {
+    "name": "Part du temps joué sur deux semaines",
+    "title": "Part du temps joué sur deux semaines · CS2",
+    "h1": "Part du temps joué sur deux semaines",
+    "blurb": "Évaluez combien d'une période de deux semaines a été enregistrée comme temps de jeu Steam pour un jeu. Transformer le compte d'heure récent en une part de temps épuisé.",
+    "description": "Évaluez combien d'une période de deux semaines a été enregistrée comme temps de jeu Steam pour un jeu. Transformer le compte d'heure récent en une part de temps épuisé.",
+    "summary": "Évaluez combien d'une période de deux semaines a été enregistrée comme temps de jeu Steam pour un jeu. Transformer le compte d'heure récent en une part de temps épuisé.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Un intervalle de 14 jours est de 336 heures. Utilisez le temps de jeu récent d'un jeu pour éviter l'ajout de séances surchargées dans différents jeux."
+    ]
+  },
+  "/cs2-evidence-clip-window": {
+    "name": "Début de clip pour un signalement",
+    "title": "Début de clip pour un signalement · CS2",
+    "h1": "Début de clip pour un signalement",
+    "blurb": "Choisissez un timestamp démo et un lead-in pour trouver le meilleur début de clip pour un rapport. Laissez un espace pour le contexte immédiatement avant l’événement.",
+    "description": "Choisissez un timestamp démo et un lead-in pour trouver le meilleur début de clip pour un rapport. Laissez un espace pour le contexte immédiatement avant l’événement.",
+    "summary": "Choisissez un timestamp démo et un lead-in pour trouver le meilleur début de clip pour un rapport. Laissez un espace pour le contexte immédiatement avant l’événement.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Il y a quelques secondes à partir du début de l’enregistrement. Si le lead-in demandé commence avant l'enregistrement, le clip commence à zéro."
+    ]
+  },
+  "/cs2-evidence-video-frame": {
+    "name": "Retrouver l’image exacte d’un incident",
+    "title": "Retrouver l’image exacte d’un incident · CS2",
+    "h1": "Retrouver l’image exacte d’un incident",
+    "blurb": "Localisez le cadre correspondant à l'heure d'un événement dans un enregistrement de taux de frame-constant CS2. Partagez une référence précise avec un révisateur.",
+    "description": "Localisez le cadre correspondant à l'heure d'un événement dans un enregistrement de taux de frame-constant CS2. Partagez une référence précise avec un révisateur.",
+    "summary": "Localisez le cadre correspondant à l'heure d'un événement dans un enregistrement de taux de frame-constant CS2. Partagez une référence précise avec un révisateur.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Multiplié élapché par les secondes par la vitesse de frame de capture exacte et en rond vers le bas. Les formations commencent à zéro. La vidéo à taux de cadre variable nécessite une vue sur le temps."
+    ]
+  },
+  "/steam-game-value-per-hour": {
+    "name": "Coût par heure de jeu sur Steam",
+    "title": "Coût par heure de jeu sur Steam",
+    "h1": "Coût par heure de jeu sur Steam",
+    "blurb": "Comparaissez votre prix d'achat réel avec le temps de jeu Steam pour un jeu. Évaluation du coût historique de l'entretien par heure enregistrée.",
+    "description": "Comparaissez votre prix d'achat réel avec le temps de jeu Steam pour un jeu. Évaluation du coût historique de l'entretien par heure enregistrée.",
+    "summary": "Comparaissez votre prix d'achat réel avec le temps de jeu Steam pour un jeu. Évaluation du coût historique de l'entretien par heure enregistrée.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez votre prix payé, y compris les achats facultatifs que vous voulez compter. Divisez par des heures enregistrées. Les achats gratuits peuvent être envoyés à zéro."
+    ]
+  },
+  "/cs2-match-session-planner": {
+    "name": "Nombre de matchs dans une session",
+    "title": "Nombre de matchs dans une session · CS2",
+    "h1": "Nombre de matchs dans une session",
+    "blurb": "Voir combien de matchs complets s'adapte avant un temps d'arrêt fixe après le réchauffement et le temps de coupe. Planifier les séances avec des estimations réalistes de la durée du match.",
+    "description": "Voir combien de matchs complets s'adapte avant un temps d'arrêt fixe après le réchauffement et le temps de coupe. Planifier les séances avec des estimations réalistes de la durée du match.",
+    "summary": "Voir combien de matchs complets s'adapte avant un temps d'arrêt fixe après le réchauffement et le temps de coupe. Planifier les séances avec des estimations réalistes de la durée du match.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Sous-traînez le chauffage une fois. Comptez le temps de la coupe avant chaque match. Le temps de survie et les longues coudes sont différentes, donc laissez un buffer pour des délais difficiles."
+    ]
+  },
+  "/cs2-demo-camera-fov": {
+    "name": "Convertir le FOV horizontal en FOV vertical",
+    "title": "Convertir le FOV horizontal en FOV vertical · CS2",
+    "h1": "Convertir le FOV horizontal en FOV vertical",
+    "blurb": "Convertez un champ de vue horizontal en champ vertical de vue à une proportion d'aspect choisie. Perspective de match lors de l'édition des vidéos demo CS2.",
+    "description": "Convertez un champ de vue horizontal en champ vertical de vue à une proportion d'aspect choisie. Perspective de match lors de l'édition des vidéos demo CS2.",
+    "summary": "Convertez un champ de vue horizontal en champ vertical de vue à une proportion d'aspect choisie. Perspective de match lors de l'édition des vidéos demo CS2.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Utilisez l'angle de la caméra horizontale réelle pour le cadre. Le calcul prend une lentille rectiline et une image centrée sans croûte."
+    ]
+  },
+  "/cs2-demo-recording-drift": {
+    "name": "Corriger la dérive audio d’une démo",
+    "title": "Corriger la dérive audio d’une démo · CS2",
+    "h1": "Corriger la dérive audio d’une démo",
+    "blurb": "Calculez la vitesse de lecture nécessaire pour aligner les enregistrements audio et vidéo séparés qui commencent ensemble mais finissent à des moments différents.",
+    "description": "Calculez la vitesse de lecture nécessaire pour aligner les enregistrements audio et vidéo séparés qui commencent ensemble mais finissent à des moments différents.",
+    "summary": "Calculez la vitesse de lecture nécessaire pour aligner les enregistrements audio et vidéo séparés qui commencent ensemble mais finissent à des moments différents.",
+    "howTo": [
+      "Changez les valeurs d'exemple pour utiliser vos propres mesures.",
+      "Diviser la durée audio par la durée vidéo. Appliquez ce pourcentage de vitesse sur la piste audio après synchronisation des démarreurs. Les offset fixes nécessitent une alignation séparée."
+    ]
   }
 }

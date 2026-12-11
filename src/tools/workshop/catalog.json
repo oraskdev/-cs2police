@@ -1,0 +1,1693 @@
+[
+  {
+    "slug": "passive-income-with-cs2police",
+    "name": "Passive income with CS2Police: skin credit estimator",
+    "description": "Estimate skin credit for keeping CS2Police.com in your Steam name. A completed 168-hour streak unlocks one skin reward worth $1.68 per Steam account.",
+    "method": "Only whole verified hours count. Removing the tag before qualification resets the streak. The dashboard records eligibility and the owner selects the skin.",
+    "fields": [
+      {
+        "label": "Verified hours",
+        "initial": 84.0,
+        "min": 0.0,
+        "max": 168.0,
+        "integer": true
+      }
+    ],
+    "result": "Estimated skin credit (USD)",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-reward-skin-value-matcher",
+    "name": "CS2 reward skin value comparison",
+    "description": "Compare two same-day Steam skin prices with the $1.68 name reward. See which quoted price is closest and how far it is from the target.",
+    "method": "Use prices in US dollars from the same day. A tie selects the first quote. This comparison uses your quotes and does not reserve inventory.",
+    "fields": [
+      {
+        "label": "First price (USD)",
+        "initial": 1.62,
+        "min": 0.0
+      },
+      {
+        "label": "Second price (USD)",
+        "initial": 1.77,
+        "min": 0.0
+      }
+    ],
+    "result": "Closest price (USD)",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-reward-streak-planner",
+    "name": "CS2Police seven-day streak planner",
+    "description": "Work out how many additional verified hours your Steam name needs for a CS2Police skin. Use the last verified total shown in your reward dashboard.",
+    "method": "Start from the dashboard count after the most recent reset. A full streak is seven consecutive days and is capped at one reward per account.",
+    "fields": [
+      {
+        "label": "Completed days",
+        "initial": 3.0,
+        "min": 0.0,
+        "max": 7.0,
+        "integer": true
+      },
+      {
+        "label": "Extra verified hours",
+        "initial": 6.0,
+        "min": 0.0,
+        "max": 23.0,
+        "integer": true
+      }
+    ],
+    "result": "Hours remaining",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-skin-order-depth",
+    "name": "CS2 skin buy order depth calculator",
+    "description": "Estimate the total needed to buy through two price levels on a skin listing. Check available quantities before budgeting for multiple copies.",
+    "method": "The cheapest price level is filled first. The estimate is valid only when the two levels cover your requested quantity and use the same currency.",
+    "fields": [
+      {
+        "label": "Lower price",
+        "initial": 2.0,
+        "min": 0.0
+      },
+      {
+        "label": "Units at lower price",
+        "initial": 3.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Higher price",
+        "initial": 3.0,
+        "min": 0.0
+      },
+      {
+        "label": "Units at higher price",
+        "initial": 5.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Units needed",
+        "initial": 5.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Purchase cost",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-skin-cost-basis",
+    "name": "CS2 skin average purchase price",
+    "description": "Combine two purchases of the same skin to find the average cost per item. Compare your acquisition cost with current listings in one currency.",
+    "method": "Weight each purchase price by its quantity. Include any purchase charges in the prices you enter and keep different wear grades separate.",
+    "fields": [
+      {
+        "label": "First price",
+        "initial": 5.0,
+        "min": 0.0
+      },
+      {
+        "label": "First quantity",
+        "initial": 2.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Second price",
+        "initial": 8.0,
+        "min": 0.0
+      },
+      {
+        "label": "Second quantity",
+        "initial": 4.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Average cost per skin",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-skin-wear-headroom",
+    "name": "CS2 skin float headroom calculator",
+    "description": "Measure the distance between a CS2 skin float and a wear boundary. See how close a specific listing sits to your chosen numerical threshold.",
+    "method": "Subtract the inspected float from the boundary. A negative distance means the item already exceeds that boundary. Wear values stay fixed through play.",
+    "fields": [
+      {
+        "label": "Inspected float",
+        "initial": 0.063,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "label": "Wear boundary",
+        "initial": 0.07,
+        "min": 0.0,
+        "max": 1.0
+      }
+    ],
+    "result": "Distance to boundary",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-skin-price-alert",
+    "name": "CS2 skin target price discount",
+    "description": "See the percentage drop a Steam skin listing would need to reach your target buy price. Use matching currency, wear and item variant for both prices.",
+    "method": "Divide the gap by the current listing price. A target at or above the listing requires no discount. Prices are supplied by you.",
+    "fields": [
+      {
+        "label": "Listing price",
+        "initial": 25.0,
+        "min": 0.0001
+      },
+      {
+        "label": "Target price",
+        "initial": 20.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Required discount (%)",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-loadout-concentration",
+    "name": "CS2 loadout value concentration",
+    "description": "Check how much of your CS2 inventory value sits in one item. Estimate the effect of that item changing price while the rest of the inventory stays flat.",
+    "method": "Divide the item value by the entire inventory value including the item. Use values from the same market and currency.",
+    "fields": [
+      {
+        "label": "Item value",
+        "initial": 75.0,
+        "min": 0.0
+      },
+      {
+        "label": "Inventory value",
+        "initial": 300.0,
+        "min": 0.0001
+      }
+    ],
+    "result": "Share of inventory (%)",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-skin-savings-timeline",
+    "name": "CS2 skin savings timeline",
+    "description": "Estimate how many weekly deposits you need for a target skin from your current balance. Adjust the price or weekly amount to test a different budget.",
+    "method": "Subtract the balance from the target and round up to a whole deposit. The result assumes a fixed price and includes no income from trading.",
+    "fields": [
+      {
+        "label": "Target price",
+        "initial": 38.0,
+        "min": 0.0
+      },
+      {
+        "label": "Current balance",
+        "initial": 10.0,
+        "min": 0.0
+      },
+      {
+        "label": "Weekly deposit",
+        "initial": 5.0,
+        "min": 0.0001
+      }
+    ],
+    "result": "Weekly deposits needed",
+    "department": "skin-intelligence"
+  },
+  {
+    "slug": "cs2-crosshair-rgb-commands",
+    "name": "CS2 crosshair RGB command builder",
+    "description": "Turn three color channels into the custom color console commands for a CS2 crosshair. Copy the output into a config or the developer console.",
+    "method": "Choose one whole number from 0 to 255 for each channel. The first command selects custom color mode before setting the red, green and blue values.",
+    "fields": [
+      {
+        "label": "Red",
+        "initial": 0.0,
+        "min": 0.0,
+        "max": 255.0,
+        "integer": true
+      },
+      {
+        "label": "Green",
+        "initial": 255.0,
+        "min": 0.0,
+        "max": 255.0,
+        "integer": true
+      },
+      {
+        "label": "Blue",
+        "initial": 64.0,
+        "min": 0.0,
+        "max": 255.0,
+        "integer": true
+      }
+    ],
+    "result": "Console commands",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-crosshair-opacity-commands",
+    "name": "CS2 crosshair opacity command builder",
+    "description": "Convert a familiar opacity percentage into the alpha value used by CS2. Generate the two console commands needed to apply the setting together.",
+    "method": "Multiply the percentage by 255 and round to the nearest integer. Enable crosshair alpha so the alpha setting takes effect.",
+    "fields": [
+      {
+        "label": "Opacity (%)",
+        "initial": 80.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Console commands",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-radar-zoom-toggle",
+    "name": "CS2 radar zoom toggle bind",
+    "description": "Create a CS2 radar zoom toggle for switching between a close view and a wider map view. The generated bind uses the F6 key.",
+    "method": "Choose two distinct radar scale values. Check your current F6 binding before using the command because the new bind replaces it.",
+    "fields": [
+      {
+        "label": "Close scale",
+        "initial": 0.75,
+        "min": 0.25,
+        "max": 1.0
+      },
+      {
+        "label": "Wide scale",
+        "initial": 0.35,
+        "min": 0.25,
+        "max": 1.0
+      }
+    ],
+    "result": "Console command",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-volume-toggle-bind",
+    "name": "CS2 volume toggle bind",
+    "description": "Build a single-key switch between two CS2 master volume levels. Convert percentages into the decimal values expected by the volume command.",
+    "method": "The output binds F7. Check whether F7 is already assigned before using it. Lower the louder setting if the transition feels uncomfortable.",
+    "fields": [
+      {
+        "label": "Quiet volume (%)",
+        "initial": 15.0,
+        "min": 0.0,
+        "max": 100.0
+      },
+      {
+        "label": "Loud volume (%)",
+        "initial": 60.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Console command",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-hud-safezone",
+    "name": "CS2 HUD safe zone command builder",
+    "description": "Set horizontal and vertical HUD margins independently with two console commands. Keep important on-screen information within a comfortable viewing area.",
+    "method": "Enter safe zone scales from 0.85 to 1. A smaller scale moves the relevant HUD edge inward. Save your original values before comparing settings.",
+    "fields": [
+      {
+        "label": "Horizontal scale",
+        "initial": 0.9,
+        "min": 0.85,
+        "max": 1.0
+      },
+      {
+        "label": "Vertical scale",
+        "initial": 0.95,
+        "min": 0.85,
+        "max": 1.0
+      }
+    ],
+    "result": "Console commands",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-practice-round-duration",
+    "name": "CS2 practice round duration commands",
+    "description": "Generate round length settings for a private CS2 practice server. Apply matching lengths to standard, defuse and hostage round types.",
+    "method": "Use minutes for the desired duration. Apply the commands on a practice server you control before starting the next round.",
+    "fields": [
+      {
+        "label": "Round minutes",
+        "initial": 8.0,
+        "min": 1.0,
+        "max": 60.0,
+        "integer": true
+      }
+    ],
+    "result": "Server commands",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-practice-buy-window",
+    "name": "CS2 practice buy window command",
+    "description": "Generate a private server buy window from minutes and seconds. Copy a correctly scaled buy time setting for your next practice round.",
+    "method": "The buy time command takes seconds. Combine the two inputs and apply the result on your own practice server before a new round.",
+    "fields": [
+      {
+        "label": "Minutes",
+        "initial": 2.0,
+        "min": 0.0,
+        "max": 60.0,
+        "integer": true
+      },
+      {
+        "label": "Seconds",
+        "initial": 30.0,
+        "min": 0.0,
+        "max": 59.0,
+        "integer": true
+      }
+    ],
+    "result": "Server command",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-demo-time-to-tick",
+    "name": "CS2 demo timestamp to tick",
+    "description": "Convert an elapsed demo time to a playback tick using the recording tick rate. Use the result to locate a moment for review in a CS2 demo.",
+    "method": "Measure from the demo start and enter the tick rate for that recording. Pauses and edits in an exported video can offset its timestamps.",
+    "fields": [
+      {
+        "label": "Minutes",
+        "initial": 3.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Seconds",
+        "initial": 15.0,
+        "min": 0.0,
+        "max": 59.999
+      },
+      {
+        "label": "Ticks per second",
+        "initial": 64.0,
+        "min": 1.0,
+        "max": 1024.0
+      }
+    ],
+    "result": "Playback tick",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-mousepad-turn-coverage",
+    "name": "CS2 mousepad turn coverage",
+    "description": "Calculate the turn angle available from one mouse swipe across your usable pad width. Plan position and sensitivity for large turns.",
+    "method": "Divide usable travel by your measured distance per full turn and multiply by 360. Exclude desk space occupied by the keyboard.",
+    "fields": [
+      {
+        "label": "Usable travel (cm)",
+        "initial": 32.0,
+        "min": 0.0
+      },
+      {
+        "label": "Distance per turn (cm)",
+        "initial": 40.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Available turn (degrees)",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-dpi-deviation",
+    "name": "CS2 mouse DPI deviation test",
+    "description": "Compare measured mouse counts with advertised DPI over a known travel distance. Estimate how far the sensor calibration differs from the setting.",
+    "method": "Move in a straight line and use raw counts from a measurement tool. Convert centimetres to inches before comparing counts per inch.",
+    "fields": [
+      {
+        "label": "Raw counts",
+        "initial": 3200.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Travel (cm)",
+        "initial": 10.16,
+        "min": 0.001
+      },
+      {
+        "label": "Configured DPI",
+        "initial": 800.0,
+        "min": 1.0
+      }
+    ],
+    "result": "Deviation (%)",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-flick-correction",
+    "name": "CS2 flick overshoot sensitivity adjustment",
+    "description": "Estimate a test sensitivity after consistent flick overshoot or undershoot. Use repeated measurements of intended and actual turn angles.",
+    "method": "Scale your current sensitivity by the target angle divided by the measured angle. Try the adjusted value in practice before adopting it.",
+    "fields": [
+      {
+        "label": "Current sensitivity",
+        "initial": 1.8,
+        "min": 0.001
+      },
+      {
+        "label": "Target angle",
+        "initial": 90.0,
+        "min": 0.001
+      },
+      {
+        "label": "Measured angle",
+        "initial": 100.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Trial sensitivity",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-aim-speed",
+    "name": "CS2 aim drill target speed",
+    "description": "Measure targets hit per minute from a timed aim drill. Compare repeat attempts using the same target size, movement rules and session length.",
+    "method": "Use confirmed hits and active drill time only. Removing pauses keeps the rate comparable across sessions.",
+    "fields": [
+      {
+        "label": "Targets hit",
+        "initial": 45.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Active seconds",
+        "initial": 90.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Targets per minute",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-aim-drill-efficiency",
+    "name": "CS2 aim drill accuracy-adjusted score",
+    "description": "Score a timed aim drill using hit speed and accuracy together. Compare sessions where firing faster also changes the number of misses.",
+    "method": "Multiply hits per minute by the share of shots that hit. This practice score has meaning only when the drill conditions are comparable.",
+    "fields": [
+      {
+        "label": "Hits",
+        "initial": 40.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Shots fired",
+        "initial": 50.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Active seconds",
+        "initial": 60.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Adjusted hits per minute",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-reaction-distance",
+    "name": "CS2 reaction travel distance",
+    "description": "Estimate how far a moving target travels during your measured reaction time. Use demo movement speed and latency in the same scenario.",
+    "method": "Multiply movement in game units per second by reaction time in seconds. Direction changes and acceleration affect actual displacement.",
+    "fields": [
+      {
+        "label": "Speed (units/s)",
+        "initial": 250.0,
+        "min": 0.0
+      },
+      {
+        "label": "Reaction time (ms)",
+        "initial": 200.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Travel (game units)",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-target-angular-size",
+    "name": "CS2 target angular size calculator",
+    "description": "Estimate the visual angle covered by a target from its width and distance. Compare target sizes between two aim practice setups.",
+    "method": "Use the same length unit for width and distance. The formula assumes the target faces you and lies at the centre of your view.",
+    "fields": [
+      {
+        "label": "Target width",
+        "initial": 20.0,
+        "min": 0.001
+      },
+      {
+        "label": "Viewing distance",
+        "initial": 1000.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Angular size (degrees)",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-practice-intervals",
+    "name": "CS2 aim practice interval planner",
+    "description": "Fit complete practice intervals into a fixed session including breaks. See how many full attempts fit before your session ends.",
+    "method": "Count rest only between attempts. The final attempt can end exactly at the session limit without a trailing break.",
+    "fields": [
+      {
+        "label": "Session minutes",
+        "initial": 20.0,
+        "min": 0.0
+      },
+      {
+        "label": "Drill seconds",
+        "initial": 90.0,
+        "min": 1.0
+      },
+      {
+        "label": "Break seconds",
+        "initial": 30.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Complete attempts",
+    "department": "aim-academy"
+  },
+  {
+    "slug": "cs2-monitor-pixel-density",
+    "name": "CS2 monitor pixel density calculator",
+    "description": "Compare display sharpness at native resolution using diagonal size and pixel dimensions. Useful when moving CS2 between different monitors.",
+    "method": "Measure the visible diagonal in inches. Divide the pixel diagonal by physical diagonal to obtain native pixels per inch.",
+    "fields": [
+      {
+        "label": "Pixel width",
+        "initial": 1920.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Pixel height",
+        "initial": 1080.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Diagonal (inches)",
+        "initial": 24.0,
+        "min": 0.1
+      }
+    ],
+    "result": "Pixels per inch",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-monitor-view-angle",
+    "name": "CS2 monitor viewing angle",
+    "description": "Estimate the horizontal angle your monitor occupies at your seat. Compare desk distance and display width when arranging a CS2 setup.",
+    "method": "Measure visible monitor width and eye distance in centimetres. The calculation assumes a flat screen viewed from its centre.",
+    "fields": [
+      {
+        "label": "Screen width (cm)",
+        "initial": 53.0,
+        "min": 0.001
+      },
+      {
+        "label": "Eye distance (cm)",
+        "initial": 65.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Horizontal angle (degrees)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-black-bar-width",
+    "name": "CS2 black bar width calculator",
+    "description": "Calculate the width of each side bar when a narrower game aspect ratio is fitted to a wider display. Use native display dimensions.",
+    "method": "Hold the full screen height fixed and centre the image. This gives pillarbox widths with aspect-preserving scaling enabled.",
+    "fields": [
+      {
+        "label": "Monitor width",
+        "initial": 1920.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Monitor height",
+        "initial": 1080.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Game ratio width",
+        "initial": 4.0,
+        "min": 1.0
+      },
+      {
+        "label": "Game ratio height",
+        "initial": 3.0,
+        "min": 1.0
+      }
+    ],
+    "result": "Side bar width (pixels)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-render-scale-load",
+    "name": "CS2 resolution scale pixel workload",
+    "description": "See how a linear render scale changes the total pixels drawn per frame. Estimate the workload change before testing performance in game.",
+    "method": "Both width and height scale together, so pixel count changes with the square of the scale. This measures pixels rather than predicting FPS.",
+    "fields": [
+      {
+        "label": "Pixel width",
+        "initial": 1920.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Pixel height",
+        "initial": 1080.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Render scale (%)",
+        "initial": 75.0,
+        "min": 1.0,
+        "max": 200.0
+      }
+    ],
+    "result": "Pixels rendered per frame",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-mouse-polling-interval",
+    "name": "CS2 mouse polling interval comparison",
+    "description": "Compare average sampling wait for two mouse polling rates. Estimate the ideal input sampling difference when changing device settings.",
+    "method": "For uniformly timed events the average wait is half a polling interval. Operating system and game processing add separate delays.",
+    "fields": [
+      {
+        "label": "Original rate (Hz)",
+        "initial": 125.0,
+        "min": 1.0
+      },
+      {
+        "label": "New rate (Hz)",
+        "initial": 1000.0,
+        "min": 1.0
+      }
+    ],
+    "result": "Average wait saved (ms)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-scanout-delay",
+    "name": "CS2 screen scanout timing estimate",
+    "description": "Estimate when a display scanning top to bottom reaches a given screen position. Compare target position and refresh settings in a simple model.",
+    "method": "Multiply the refresh interval by the vertical fraction of the display. Blanking, panel processing and pixel response add uncertainty.",
+    "fields": [
+      {
+        "label": "Refresh rate (Hz)",
+        "initial": 240.0,
+        "min": 1.0
+      },
+      {
+        "label": "Position from top (%)",
+        "initial": 50.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Scanout delay (ms)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-video-storage",
+    "name": "CS2 recording storage calculator",
+    "description": "Estimate storage required for a match recording from video bitrate, audio bitrate and duration. Plan available disk space before capture.",
+    "method": "Combine video and audio bitrates, multiply by duration and convert bits to bytes. Decimal gigabytes exclude container overhead.",
+    "fields": [
+      {
+        "label": "Video rate (Mbps)",
+        "initial": 20.0,
+        "min": 0.0
+      },
+      {
+        "label": "Audio rate (kbps)",
+        "initial": 192.0,
+        "min": 0.0
+      },
+      {
+        "label": "Recording minutes",
+        "initial": 45.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Storage (GB)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-clip-bitrate-budget",
+    "name": "CS2 clip upload size bitrate budget",
+    "description": "Find the video bitrate available for a CS2 clip under a file size limit. Reserve space for audio and a small container allowance.",
+    "method": "Use decimal megabytes. Reserve three percent for packaging, subtract audio bitrate and clamp the remaining video budget at zero.",
+    "fields": [
+      {
+        "label": "File limit (MB)",
+        "initial": 25.0,
+        "min": 0.001
+      },
+      {
+        "label": "Clip seconds",
+        "initial": 30.0,
+        "min": 0.001
+      },
+      {
+        "label": "Audio rate (kbps)",
+        "initial": 128.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Video budget (Mbps)",
+    "department": "hardware-lab"
+  },
+  {
+    "slug": "cs2-frame-budget-headroom",
+    "name": "CS2 frame budget headroom",
+    "description": "Compare a measured frame time with the refresh deadline of your monitor. See how many milliseconds remain before the next refresh.",
+    "method": "Subtract the measured frame duration from the refresh interval. A negative result indicates a missed deadline in this simple timing comparison.",
+    "fields": [
+      {
+        "label": "Refresh rate (Hz)",
+        "initial": 144.0,
+        "min": 1.0
+      },
+      {
+        "label": "Measured frame time (ms)",
+        "initial": 6.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Headroom (ms)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-frame-spike-cost",
+    "name": "CS2 frame spike refresh cost",
+    "description": "Estimate how many refresh intervals a single long frame spans. Diagnose isolated hitches even when average FPS looks healthy.",
+    "method": "Divide the spike duration by the refresh interval and round up. The estimate assumes fixed refresh and ignores presentation queue behavior.",
+    "fields": [
+      {
+        "label": "Refresh rate (Hz)",
+        "initial": 144.0,
+        "min": 1.0
+      },
+      {
+        "label": "Spike length (ms)",
+        "initial": 28.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Refresh intervals spanned",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-benchmark-repeatability",
+    "name": "CS2 benchmark repeatability",
+    "description": "Compare the range of three benchmark runs relative to their mean. Check whether variation could hide the effect of a settings change.",
+    "method": "Use the same scene, settings and measurement window for all three FPS readings. A smaller relative range indicates closer agreement.",
+    "fields": [
+      {
+        "label": "First run (FPS)",
+        "initial": 200.0,
+        "min": 0.001
+      },
+      {
+        "label": "Second run (FPS)",
+        "initial": 205.0,
+        "min": 0.001
+      },
+      {
+        "label": "Third run (FPS)",
+        "initial": 195.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Relative range (%)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-fps-per-watt",
+    "name": "CS2 performance per watt",
+    "description": "Compare PC configurations using average FPS per watt during the same CS2 benchmark. Keep power measurement location consistent across runs.",
+    "method": "Divide mean FPS by mean power over the same interval. Wall power and component telemetry measure different parts of the system.",
+    "fields": [
+      {
+        "label": "Average FPS",
+        "initial": 240.0,
+        "min": 0.001
+      },
+      {
+        "label": "Average power (W)",
+        "initial": 300.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Frames per joule",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-stream-upload-headroom",
+    "name": "CS2 stream upload headroom",
+    "description": "Check how much upload capacity remains while streaming a CS2 match. Include audio, video and a user-selected overhead allowance.",
+    "method": "Add stream bitrates and overhead before subtracting from measured upload speed. Negative headroom means the planned stream exceeds the measured link.",
+    "fields": [
+      {
+        "label": "Upload speed (Mbps)",
+        "initial": 10.0,
+        "min": 0.0
+      },
+      {
+        "label": "Stream bitrate (Mbps)",
+        "initial": 6.0,
+        "min": 0.0
+      },
+      {
+        "label": "Overhead (%)",
+        "initial": 10.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Available headroom (Mbps)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-ping-jitter-sample",
+    "name": "CS2 ping jitter sample calculator",
+    "description": "Estimate short-term ping variation from four consecutive readings. Find unstable timing that an average ping alone can hide.",
+    "method": "Average the absolute differences between adjacent readings. Keep the order and measure all four against the same endpoint.",
+    "fields": [
+      {
+        "label": "First ping (ms)",
+        "initial": 20.0,
+        "min": 0.0
+      },
+      {
+        "label": "Second ping (ms)",
+        "initial": 24.0,
+        "min": 0.0
+      },
+      {
+        "label": "Third ping (ms)",
+        "initial": 21.0,
+        "min": 0.0
+      },
+      {
+        "label": "Fourth ping (ms)",
+        "initial": 26.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Mean adjacent change (ms)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-packet-loss-upper-bound",
+    "name": "CS2 zero-loss sample confidence bound",
+    "description": "Estimate a one-sided 95 percent upper bound on packet loss after a test with zero lost packets. See how sample size affects confidence.",
+    "method": "Assume independent packets with a constant loss probability. Bursty network conditions violate this assumption and need longer observations.",
+    "fields": [
+      {
+        "label": "Packets sent without loss",
+        "initial": 300.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Upper loss bound (%)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-demo-download-time",
+    "name": "CS2 demo download time estimator",
+    "description": "Estimate how long a demo download will take using file size and measured connection speed. Useful when preparing several recordings for review.",
+    "method": "Use decimal megabytes and megabits per second. Divide the file size in bits by throughput. Server limits and overhead can extend the wait.",
+    "fields": [
+      {
+        "label": "Demo size (MB)",
+        "initial": 450.0,
+        "min": 0.0
+      },
+      {
+        "label": "Throughput (Mbps)",
+        "initial": 30.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Download time (minutes)",
+    "department": "performance-lab"
+  },
+  {
+    "slug": "cs2-opening-duel-impact",
+    "name": "CS2 opening duel differential",
+    "description": "Compare first kills and first deaths per hundred rounds. Measure how often a player creates or concedes the opening advantage.",
+    "method": "Subtract opening deaths from opening kills and scale by rounds. Count a maximum of one opening event per round for the player.",
+    "fields": [
+      {
+        "label": "Opening kills",
+        "initial": 12.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Opening deaths",
+        "initial": 8.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Rounds played",
+        "initial": 40.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Net openings per 100 rounds",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-trade-coverage",
+    "name": "CS2 traded deaths coverage",
+    "description": "Measure the share of player deaths followed by a teammate trade. Compare teams using the same trade window and demo review rules.",
+    "method": "Divide traded deaths by all deaths. Count a death only once and apply one consistent time window across your sample.",
+    "fields": [
+      {
+        "label": "Traded deaths",
+        "initial": 9.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Total deaths",
+        "initial": 15.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Deaths traded (%)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-clutch-expectation",
+    "name": "CS2 clutch performance versus baseline",
+    "description": "Compare actual clutch wins with the number expected at a chosen reference rate. Evaluate one clutch situation at a time.",
+    "method": "Multiply attempts by the reference win rate, then subtract expected wins from observed wins. Keep one-versus-one and larger clutches separate.",
+    "fields": [
+      {
+        "label": "Attempts",
+        "initial": 20.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Wins",
+        "initial": 7.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Reference win rate (%)",
+        "initial": 25.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Wins above baseline",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-side-win-gap",
+    "name": "CS2 CT versus T side win gap",
+    "description": "Compare CT and T round win percentages across different sample sizes. Identify which side deserves closer demo review.",
+    "method": "Calculate each side rate separately, then subtract the T rate from the CT rate. A positive gap means the CT sample won more often.",
+    "fields": [
+      {
+        "label": "CT wins",
+        "initial": 8.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "CT rounds",
+        "initial": 12.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "T wins",
+        "initial": 5.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "T rounds",
+        "initial": 10.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "CT advantage (percentage points)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-pistol-conversion",
+    "name": "CS2 pistol follow-up conversion",
+    "description": "Measure how often a pistol-round win becomes a two-round start. Track lost follow-up rounds separately from pistol results.",
+    "method": "Count only halves where your team won the pistol and played the next round. Divide follow-up wins by eligible pistol wins.",
+    "fields": [
+      {
+        "label": "Follow-up wins",
+        "initial": 7.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Eligible pistol wins",
+        "initial": 10.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Follow-up conversion (%)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-bomb-plant-round-rate",
+    "name": "CS2 post-plant versus no-plant round gap",
+    "description": "Compare T-side round outcomes with and without a bomb plant. Use demo tags to quantify the difference between the two situations.",
+    "method": "Calculate both win rates and subtract the no-plant rate. This descriptive gap also reflects which rounds were strong enough to reach a plant.",
+    "fields": [
+      {
+        "label": "Post-plant wins",
+        "initial": 6.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Plant rounds",
+        "initial": 8.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "No-plant wins",
+        "initial": 1.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "No-plant rounds",
+        "initial": 4.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Win rate gap (percentage points)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-support-damage-share",
+    "name": "CS2 utility damage contribution",
+    "description": "Calculate the fraction of a player's CS2 damage coming from grenades. Compare roles and maps across equivalent match samples.",
+    "method": "Enter total enemy damage including utility. Exclude team damage from both counts and use the same scoring source for each match.",
+    "fields": [
+      {
+        "label": "Utility damage",
+        "initial": 240.0,
+        "min": 0.0
+      },
+      {
+        "label": "Total enemy damage",
+        "initial": 1600.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Utility share (%)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-flash-assist-yield",
+    "name": "CS2 flash assist yield",
+    "description": "Compare flash assists per ten flashes thrown. Use the same demo parser and scoring definition when reviewing support utility.",
+    "method": "Count all throws, including flashes with no assist. This rate can exceed ten when a single flash enables multiple assists.",
+    "fields": [
+      {
+        "label": "Flash assists",
+        "initial": 9.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Flashes thrown",
+        "initial": 30.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Assists per ten flashes",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-match-kill-share",
+    "name": "CS2 team kill distribution",
+    "description": "Measure how much of a team's kill total came from one player and compare with an even five-player split. Use one map or series.",
+    "method": "Subtract an equal twenty percent share from the player's observed share. Roles and opportunities affect how to interpret the difference.",
+    "fields": [
+      {
+        "label": "Player kills",
+        "initial": 24.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Team kills",
+        "initial": 80.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Points above even share",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-series-win-probability",
+    "name": "CS2 best-of-three series probability",
+    "description": "Estimate best-of-three win probability from three map-specific chances. Explore how a weaker deciding map affects the overall series.",
+    "method": "Assume independent map outcomes. Add the chance of winning the first two maps to the chance of splitting them and winning the decider.",
+    "fields": [
+      {
+        "label": "Map one chance (%)",
+        "initial": 60.0,
+        "min": 0.0,
+        "max": 100.0
+      },
+      {
+        "label": "Map two chance (%)",
+        "initial": 50.0,
+        "min": 0.0,
+        "max": 100.0
+      },
+      {
+        "label": "Decider chance (%)",
+        "initial": 40.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    ],
+    "result": "Series win chance (%)",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-league-points-target",
+    "name": "CS2 league points target planner",
+    "description": "Calculate the minimum additional wins needed to reach a league points target. Use the organizer's points per win and remaining fixture count.",
+    "method": "Assume each remaining game awards either full win points or zero. A negative margin in the fixture count means the target is out of reach.",
+    "fields": [
+      {
+        "label": "Current points",
+        "initial": 9.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Target points",
+        "initial": 16.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Points per win",
+        "initial": 3.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Fixtures remaining",
+        "initial": 4.0,
+        "min": 0.0,
+        "integer": true
+      }
+    ],
+    "result": "Fixtures spare after required wins",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-team-buy-shortfall",
+    "name": "CS2 team equipment drop budget",
+    "description": "Calculate available money for a teammate drop after reserving your own planned buy. Compare it with the quoted cost of the requested item.",
+    "method": "Enter actual buy-menu prices. A negative balance shows the shortfall after attempting both purchases. The estimate excludes pickups and refunds.",
+    "fields": [
+      {
+        "label": "Current money",
+        "initial": 6000.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Personal buy",
+        "initial": 3200.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Requested drop",
+        "initial": 2700.0,
+        "min": 0.0,
+        "integer": true
+      }
+    ],
+    "result": "Balance after drop",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-round-loss-budget",
+    "name": "CS2 next-round savings target",
+    "description": "Estimate how much money you can spend now while preserving a target balance for the next round. Enter the income you expect to receive.",
+    "method": "Use the projected payout for your actual situation. Future kills, team rewards or survival rules can change the final amount.",
+    "fields": [
+      {
+        "label": "Current money",
+        "initial": 2400.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Expected income",
+        "initial": 1900.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Next-round target",
+        "initial": 4000.0,
+        "min": 0.0,
+        "integer": true
+      }
+    ],
+    "result": "Maximum spend now",
+    "department": "pro-zone"
+  },
+  {
+    "slug": "cs2-rotation-time",
+    "name": "CS2 map rotation time estimator",
+    "description": "Estimate travel time for a measured route using movement speed and paused time. Compare two rotations during private map practice.",
+    "method": "Divide route length in game units by average moving speed. Add time spent stationary to approximate the complete route.",
+    "fields": [
+      {
+        "label": "Route length (units)",
+        "initial": 2400.0,
+        "min": 0.0
+      },
+      {
+        "label": "Moving speed (units/s)",
+        "initial": 240.0,
+        "min": 0.001
+      },
+      {
+        "label": "Stopped time (s)",
+        "initial": 1.5,
+        "min": 0.0
+      }
+    ],
+    "result": "Rotation time (s)",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-retake-arrival-margin",
+    "name": "CS2 retake arrival time budget",
+    "description": "Measure the time remaining for a retake after movement and defuse time. Compare different practice routes using the same clock reading.",
+    "method": "Subtract travel and required defuse duration from remaining time. A positive margin is the time left for everything else in the retake.",
+    "fields": [
+      {
+        "label": "Time remaining (s)",
+        "initial": 19.0,
+        "min": 0.0
+      },
+      {
+        "label": "Travel time (s)",
+        "initial": 8.0,
+        "min": 0.0
+      },
+      {
+        "label": "Defuse duration (s)",
+        "initial": 5.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Remaining margin (s)",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-site-execute-spacing",
+    "name": "CS2 site execute timing stagger",
+    "description": "Plan when the next player should leave cover to reach a site after the entry player. Account for different travel times to the same point.",
+    "method": "Add the desired arrival gap to the first travel time and subtract the second travel time. A negative delay means the second player must leave earlier.",
+    "fields": [
+      {
+        "label": "Entry travel (s)",
+        "initial": 5.0,
+        "min": 0.0
+      },
+      {
+        "label": "Second travel (s)",
+        "initial": 4.0,
+        "min": 0.0
+      },
+      {
+        "label": "Desired arrival gap (s)",
+        "initial": 0.8,
+        "min": 0.0
+      }
+    ],
+    "result": "Second departure offset (s)",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-utility-overlap",
+    "name": "CS2 utility coverage overlap",
+    "description": "Estimate how many seconds two practice utility intervals overlap at a choke point. Compare lineups with different start times and measured durations.",
+    "method": "For intervals measured from the same round clock, subtract the later start from the earlier end. Disjoint intervals have zero overlap.",
+    "fields": [
+      {
+        "label": "First start (s)",
+        "initial": 5.0,
+        "min": 0.0
+      },
+      {
+        "label": "First duration (s)",
+        "initial": 15.0,
+        "min": 0.0
+      },
+      {
+        "label": "Second start (s)",
+        "initial": 17.0,
+        "min": 0.0
+      },
+      {
+        "label": "Second duration (s)",
+        "initial": 12.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Overlap (s)",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-lineup-success-sample",
+    "name": "CS2 lineup reliability lower bound",
+    "description": "Estimate a conservative success rate for a practiced CS2 lineup from hits and attempts. Small samples produce a wider uncertainty margin.",
+    "method": "Use the lower endpoint of the two-sided 95 percent Wilson score interval. Repeat under the same conditions and count every attempt.",
+    "fields": [
+      {
+        "label": "Successful attempts",
+        "initial": 18.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Attempts",
+        "initial": 20.0,
+        "min": 1.0,
+        "integer": true
+      }
+    ],
+    "result": "Lower success bound (%)",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-map-veto-combinations",
+    "name": "CS2 map pool combination counter",
+    "description": "Count how many distinct unordered map sets can remain after narrowing a pool. Use it to size preparation for a tournament map veto.",
+    "method": "Choose the pool size and number of maps kept. Each distinct set is counted once regardless of veto order or side choice.",
+    "fields": [
+      {
+        "label": "Pool size",
+        "initial": 7.0,
+        "min": 1.0,
+        "max": 20.0,
+        "integer": true
+      },
+      {
+        "label": "Maps kept",
+        "initial": 3.0,
+        "min": 1.0,
+        "max": 20.0,
+        "integer": true
+      }
+    ],
+    "result": "Possible map sets",
+    "department": "map-academy"
+  },
+  {
+    "slug": "cs2-demo-review-workload",
+    "name": "CS2 demo review time budget",
+    "description": "Budget review time for selected rounds at a chosen playback speed. Include time for writing notes after each reviewed round.",
+    "method": "Scale footage duration by playback speed, then add note time for every round. Review pauses beyond the note allowance extend the session.",
+    "fields": [
+      {
+        "label": "Rounds to review",
+        "initial": 8.0,
+        "min": 1.0,
+        "integer": true
+      },
+      {
+        "label": "Footage per round (s)",
+        "initial": 75.0,
+        "min": 0.0
+      },
+      {
+        "label": "Playback speed",
+        "initial": 1.5,
+        "min": 0.1,
+        "max": 16.0
+      },
+      {
+        "label": "Notes per round (s)",
+        "initial": 10.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Review minutes",
+    "department": "map-academy"
+  },
+  {
+    "slug": "steam-ban-snapshot-difference",
+    "name": "Steam ban snapshot comparison",
+    "description": "Compare the public ban counts from two Steam profile checks. See how many additional bans were visible between the saved observations.",
+    "method": "Compare the same counter on the same account. A difference alone cannot identify the game, the reason for a ban or the date of a specific incident.",
+    "fields": [
+      {
+        "label": "Earlier count",
+        "initial": 1.0,
+        "min": 0.0,
+        "integer": true
+      },
+      {
+        "label": "Later count",
+        "initial": 2.0,
+        "min": 0.0,
+        "integer": true
+      }
+    ],
+    "result": "Change in visible count",
+    "department": "player-steam"
+  },
+  {
+    "slug": "steam-profile-playtime-gap",
+    "name": "Steam playtime snapshot difference",
+    "description": "Compare total Steam playtime across two observations and estimate hours added per day. Use the same game and reporting scope for both checks.",
+    "method": "Subtract the earlier reading and divide by elapsed days. Steam playtime may include idle time and does not measure competitive match hours.",
+    "fields": [
+      {
+        "label": "Earlier hours",
+        "initial": 360.0,
+        "min": 0.0
+      },
+      {
+        "label": "Later hours",
+        "initial": 378.0,
+        "min": 0.0
+      },
+      {
+        "label": "Days elapsed",
+        "initial": 6.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Added hours per day",
+    "department": "player-steam"
+  },
+  {
+    "slug": "steam-recent-playtime-share",
+    "name": "Steam recent playtime share",
+    "description": "Estimate how much of a two-week period was recorded as Steam playtime for one game. Turn the recent hours counter into a share of elapsed time.",
+    "method": "A fourteen-day interval has 336 hours. Use one game's recent playtime to avoid adding overlapping sessions across different games.",
+    "fields": [
+      {
+        "label": "Recent hours",
+        "initial": 42.0,
+        "min": 0.0,
+        "max": 336.0
+      }
+    ],
+    "result": "Share of fortnight (%)",
+    "department": "player-steam"
+  },
+  {
+    "slug": "cs2-evidence-clip-window",
+    "name": "CS2 report evidence clip window",
+    "description": "Choose a demo timestamp and a lead-in to find the best clip start for a report. Leave room for context immediately before the event.",
+    "method": "Enter elapsed seconds from the beginning of the recording. If the requested lead-in starts before the recording, the clip begins at zero.",
+    "fields": [
+      {
+        "label": "Event timestamp (s)",
+        "initial": 72.0,
+        "min": 0.0
+      },
+      {
+        "label": "Lead-in (s)",
+        "initial": 15.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Clip start (s)",
+    "department": "player-steam"
+  },
+  {
+    "slug": "cs2-evidence-video-frame",
+    "name": "CS2 evidence video frame locator",
+    "description": "Locate the frame corresponding to an event time in a constant-frame-rate CS2 recording. Share a precise reference with a reviewer.",
+    "method": "Multiply elapsed seconds by the exact capture frame rate and round down. Frames start at zero. Variable-frame-rate video requires a timestamp lookup.",
+    "fields": [
+      {
+        "label": "Elapsed seconds",
+        "initial": 12.5,
+        "min": 0.0
+      },
+      {
+        "label": "Capture frame rate",
+        "initial": 60.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Frame index",
+    "department": "player-steam"
+  },
+  {
+    "slug": "steam-game-value-per-hour",
+    "name": "Steam game cost per hour",
+    "description": "Compare your actual purchase price with Steam playtime for a game. Estimate historical entertainment cost per recorded hour.",
+    "method": "Use your paid price including optional purchases you want counted. Divide by recorded hours. Free purchases can be entered as zero.",
+    "fields": [
+      {
+        "label": "Amount paid",
+        "initial": 15.0,
+        "min": 0.0
+      },
+      {
+        "label": "Recorded hours",
+        "initial": 120.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Cost per hour",
+    "department": "player-steam"
+  },
+  {
+    "slug": "cs2-match-session-planner",
+    "name": "CS2 match session planner",
+    "description": "See how many complete matches fit before a fixed stop time after warmup and queue time. Plan sessions with realistic match duration estimates.",
+    "method": "Subtract warmup once. Count queue time before every match. Actual overtime and queue lengths vary, so leave a buffer for hard deadlines.",
+    "fields": [
+      {
+        "label": "Available minutes",
+        "initial": 150.0,
+        "min": 0.0
+      },
+      {
+        "label": "Warmup minutes",
+        "initial": 10.0,
+        "min": 0.0
+      },
+      {
+        "label": "Match minutes",
+        "initial": 40.0,
+        "min": 0.001
+      },
+      {
+        "label": "Queue minutes",
+        "initial": 5.0,
+        "min": 0.0
+      }
+    ],
+    "result": "Complete matches",
+    "department": "player-steam"
+  },
+  {
+    "slug": "cs2-demo-camera-fov",
+    "name": "CS2 horizontal to vertical FOV calculator",
+    "description": "Convert a horizontal camera field of view to vertical field of view at a chosen aspect ratio. Match perspective when editing CS2 demo footage.",
+    "method": "Use the actual horizontal camera angle for the frame. The calculation assumes a rectilinear lens and a centred image without cropping.",
+    "fields": [
+      {
+        "label": "Horizontal FOV (degrees)",
+        "initial": 90.0,
+        "min": 1.0,
+        "max": 179.0
+      },
+      {
+        "label": "Aspect width",
+        "initial": 16.0,
+        "min": 0.01
+      },
+      {
+        "label": "Aspect height",
+        "initial": 9.0,
+        "min": 0.01
+      }
+    ],
+    "result": "Vertical FOV (degrees)",
+    "department": "config-studio"
+  },
+  {
+    "slug": "cs2-demo-recording-drift",
+    "name": "CS2 demo audio drift correction",
+    "description": "Calculate the playback speed adjustment needed to align separate audio and video recordings that start together but end at different times.",
+    "method": "Divide the audio duration by the video duration. Apply this speed percentage to the audio track after syncing the starts. Fixed offsets require a separate alignment.",
+    "fields": [
+      {
+        "label": "Audio duration (s)",
+        "initial": 601.0,
+        "min": 0.001
+      },
+      {
+        "label": "Video duration (s)",
+        "initial": 600.0,
+        "min": 0.001
+      }
+    ],
+    "result": "Audio playback speed (%)",
+    "department": "performance-lab"
+  }
+]

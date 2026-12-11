@@ -51,8 +51,21 @@ export function availablePaths(locale: PrefixedLocale): string[] {
   return paths;
 }
 
-export function availability(): Record<PrefixedLocale, string[]> {
-  return Object.fromEntries(PREFIXED_LOCALES.map((l) => [l, availablePaths(l)])) as Record<PrefixedLocale, string[]>;
+type Availability = { common: string[]; extra: Record<PrefixedLocale, string[]> };
+let cachedAvailability: Availability | undefined;
+
+export function availability(): Availability {
+  if (cachedAvailability) return cachedAvailability;
+  const counts = new Map<string, number>();
+  for (const locale of PREFIXED_LOCALES) {
+    for (const path of availablePaths(locale)) counts.set(path, (counts.get(path) ?? 0) + 1);
+  }
+  const common = LOCALIZED_PATHS.filter((path) => counts.get(path) === PREFIXED_LOCALES.length);
+  const shared = new Set(common);
+  const extra = Object.fromEntries(PREFIXED_LOCALES.map((locale) =>
+    [locale, availablePaths(locale).filter((path) => !shared.has(path))])) as Record<PrefixedLocale, string[]>;
+  cachedAvailability = { common, extra };
+  return cachedAvailability;
 }
 
 /** The page's text in a locale, English where a unit is not translated. */

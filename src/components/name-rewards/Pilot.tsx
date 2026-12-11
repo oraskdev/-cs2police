@@ -8,10 +8,15 @@ export async function Pilot({ userId }: { userId?: string }) {
   const store = chromeStoreUrl();
   const { open, place } = await rewardStatus(userId);
   const hours = place ? Math.floor(place.progressMs / HOUR) : 0;
-  return <section id="skin-credit" className="panel scroll-mt-24 space-y-4 p-5">
+  return <section id="skin-credit" className="panel skin-reward-panel scroll-mt-24 space-y-4 p-5">
     <h2 className="text-2xl font-bold">Seven-day skin reward</h2>
     <p>Keep <strong>{place?.requiredTag ?? SUPPORTER_TAG}</strong> in your Steam display name to earn one cent in skin credit per verified hour. After 168 verified hours, redeem $1.68 in skin credit. Each Steam account can complete one seven-day reward.</p>
     <p className="text-sm text-mute">You can close the site and the game after enrolling. We check your public Steam name about once an hour, even while you are offline. A confirmed missing tag resets unfinished progress. A missed check pauses the timer until verification resumes. Earned credit stays yours. We send a skin from our inventory with the Steam Community Market price closest to $1.68 USD on the day we send the offer. The exact skin and price can vary. You receive the item through Steam. You never need to send an item or pay a fee.</p>
+    <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-amber-200 underline underline-offset-4">
+      <Link href="/passive-income-with-cs2police">Estimate your skin credit</Link>
+      <Link href="/cs2-reward-streak-planner">Calculate remaining hours</Link>
+      <Link href="/cs2-reward-skin-value-matcher">Compare skin prices</Link>
+    </div>
     {place ? <>
       {!open && <p role="status">New enrollments are paused. Your membership, progress and redemption stay active.</p>}
       <dl className="flex flex-wrap gap-6"><div><dt>Verified hours</dt><dd>{hours} / 168</dd></div><div><dt>Pending credit</dt><dd>${place.earnedAt ? "0.00" : (hours / 100).toFixed(2)}</dd></div><div><dt>Redeemable credit</dt><dd>${place.earnedAt && !place.requestedAt ? "1.68" : "0.00"}</dd></div></dl>

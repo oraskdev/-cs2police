@@ -162,5 +162,845 @@
       }
     ],
     "faq": []
+  },
+  "/passive-income-with-cs2police": {
+    "name": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
+    "title": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
+    "h1": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
+    "blurb": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
+    "description": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
+    "summary": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Ha a sorozat vége előtt eltávolítod a címkét, a számláló újraindul. Az igazolt órákat a fiókod vezérlőpultján találod."
+    ]
+  },
+  "/cs2-reward-skin-value-matcher": {
+    "name": "Skinárak összevetése a jutalommal",
+    "title": "Skinárak összevetése a jutalommal · CS2",
+    "h1": "Skinárak összevetése a jutalommal",
+    "blurb": "Összehasonlítsa a két naponta Steam bőr árat az $ 1,68 nevét jutalommal. Nézd meg, melyik árat a legközelebb és milyen messze van a céltól.",
+    "description": "Összehasonlítsa a két naponta Steam bőr árat az $ 1,68 nevét jutalommal. Nézd meg, melyik árat a legközelebb és milyen messze van a céltól.",
+    "summary": "Összehasonlítsa a két naponta Steam bőr árat az $ 1,68 nevét jutalommal. Nézd meg, melyik árat a legközelebb és milyen messze van a céltól.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Az árakat ugyanazon a napon használja az amerikai dollárban. A tét az első idézetet választja ki. Ez a összehasonlítás használja az idézeteket, és nem tartalék készletet."
+    ]
+  },
+  "/cs2-reward-streak-planner": {
+    "name": "A hétnapos jutalomig hátralévő órák",
+    "title": "A hétnapos jutalomig hátralévő órák · CS2",
+    "h1": "A hétnapos jutalomig hátralévő órák",
+    "blurb": "Ismerje meg, hogy mennyi további ellenőrzött órát igényel a Steam nevének egy CS2Police bőrre. Használja a legutóbbi ellenőrzött összeget, amelyet a jutalom táblázatában mutatnak be.",
+    "description": "Ismerje meg, hogy mennyi további ellenőrzött órát igényel a Steam nevének egy CS2Police bőrre. Használja a legutóbbi ellenőrzött összeget, amelyet a jutalom táblázatában mutatnak be.",
+    "summary": "Ismerje meg, hogy mennyi további ellenőrzött órát igényel a Steam nevének egy CS2Police bőrre. Használja a legutóbbi ellenőrzött összeget, amelyet a jutalom táblázatában mutatnak be.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Kezdje a dashboard számlálását a legújabb újraállítást követően. A teljes nyaralás hét egymást követő nap, és egy jutalomra kapható számlájára."
+    ]
+  },
+  "/cs2-skin-order-depth": {
+    "name": "Vételi költség két árszinten",
+    "title": "Vételi költség két árszinten · CS2",
+    "h1": "Vételi költség két árszinten",
+    "blurb": "A teljes összeget becsüljük meg, hogy két árszintet vásároljunk egy bőrlistán. Ellenőrizze a rendelkezésre álló mennyiségeket, mielőtt több példányra tervezne.",
+    "description": "A teljes összeget becsüljük meg, hogy két árszintet vásároljunk egy bőrlistán. Ellenőrizze a rendelkezésre álló mennyiségeket, mielőtt több példányra tervezne.",
+    "summary": "A teljes összeget becsüljük meg, hogy két árszintet vásároljunk egy bőrlistán. Ellenőrizze a rendelkezésre álló mennyiségeket, mielőtt több példányra tervezne.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A legolcsóbb árszintet először kitöltjük. Az becslés csak akkor érvényes, ha a két szint fedezi a kért mennyiséget és ugyanazt a pénznemet használja."
+    ]
+  },
+  "/cs2-skin-cost-basis": {
+    "name": "Skin átlagos vételára",
+    "title": "Skin átlagos vételára · CS2",
+    "h1": "Skin átlagos vételára",
+    "blurb": "A két vásárlás ugyanazon a bőrön, hogy megtalálja az átlagos költséget egy elem. Összehasonlítsa a beszerzési költségeket az aktuális listákkal egy valuta.",
+    "description": "A két vásárlás ugyanazon a bőrön, hogy megtalálja az átlagos költséget egy elem. Összehasonlítsa a beszerzési költségeket az aktuális listákkal egy valuta.",
+    "summary": "A két vásárlás ugyanazon a bőrön, hogy megtalálja az átlagos költséget egy elem. Összehasonlítsa a beszerzési költségeket az aktuális listákkal egy valuta.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Minden vásárlási ár súlyát a mennyiségével. Tartsa be a vásárlási díjakat az Ön által megadott árakba, és külön tartsa a különböző eltávolításokat."
+    ]
+  },
+  "/cs2-skin-wear-headroom": {
+    "name": "A float távolsága a kopási határtól",
+    "title": "A float távolsága a kopási határtól · CS2",
+    "h1": "A float távolsága a kopási határtól",
+    "blurb": "Mérje meg a CS2 bőrflotta és a viselési határ közötti távolságot. Nézd meg, hogy egy adott listázási ülés milyen közel van a kiválasztott számhatárhoz.",
+    "description": "Mérje meg a CS2 bőrflotta és a viselési határ közötti távolságot. Nézd meg, hogy egy adott listázási ülés milyen közel van a kiválasztott számhatárhoz.",
+    "summary": "Mérje meg a CS2 bőrflotta és a viselési határ közötti távolságot. Nézd meg, hogy egy adott listázási ülés milyen közel van a kiválasztott számhatárhoz.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A vizsgált hajót a határon kívül helyezzük. A negatív távolság azt jelenti, hogy az elem már túllépte ezt a határt. A játék során a tartalék értékeket rögzítjük."
+    ]
+  },
+  "/cs2-skin-price-alert": {
+    "name": "A célárhoz szükséges kedvezmény",
+    "title": "A célárhoz szükséges kedvezmény · CS2",
+    "h1": "A célárhoz szükséges kedvezmény",
+    "blurb": "Lásd a százalékos csökkenés egy Steam bőr listája kell elérni a cél vásárlási ár. Használja a valutát, az árfolyamot és az elem változatát mindkét áron.",
+    "description": "Lásd a százalékos csökkenés egy Steam bőr listája kell elérni a cél vásárlási ár. Használja a valutát, az árfolyamot és az elem változatát mindkét áron.",
+    "summary": "Lásd a százalékos csökkenés egy Steam bőr listája kell elérni a cél vásárlási ár. Használja a valutát, az árfolyamot és az elem változatát mindkét áron.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A különbség megosztása a jelenlegi listázási ár szerint. A listán lévő vagy azon magasabb cél nem igényel kedvezményt. Az árak Ön által nyújtott árakat."
+    ]
+  },
+  "/cs2-loadout-concentration": {
+    "name": "Egy skin részesedése a raktár értékéből",
+    "title": "Egy skin részesedése a raktár értékéből · CS2",
+    "h1": "Egy skin részesedése a raktár értékéből",
+    "blurb": "Ellenőrizze, hogy a CS2 készlet értékének mennyisége egy elemben van. Értékelje az elem árak változásának hatását, míg a többi készlet egyenletes marad.",
+    "description": "Ellenőrizze, hogy a CS2 készlet értékének mennyisége egy elemben van. Értékelje az elem árak változásának hatását, míg a többi készlet egyenletes marad.",
+    "summary": "Ellenőrizze, hogy a CS2 készlet értékének mennyisége egy elemben van. Értékelje az elem árak változásának hatását, míg a többi készlet egyenletes marad.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Az elem értéke az összes készletértéket, beleértve az elemet osztja meg. Az értékeket ugyanazon piacról és valutáról használjuk."
+    ]
+  },
+  "/cs2-skin-savings-timeline": {
+    "name": "Skinvásárláshoz szükséges megtakarítási idő",
+    "title": "Skinvásárláshoz szükséges megtakarítási idő · CS2",
+    "h1": "Skinvásárláshoz szükséges megtakarítási idő",
+    "blurb": "Értékelje, hogy mennyi hetente kell a cél bőr a jelenlegi egyensúly. Ajánlása az ár vagy a heti összeg, hogy tesztelni egy másik költségvetés.",
+    "description": "Értékelje, hogy mennyi hetente kell a cél bőr a jelenlegi egyensúly. Ajánlása az ár vagy a heti összeg, hogy tesztelni egy másik költségvetés.",
+    "summary": "Értékelje, hogy mennyi hetente kell a cél bőr a jelenlegi egyensúly. Ajánlása az ár vagy a heti összeg, hogy tesztelni egy másik költségvetés.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Távolítsa el a mérleget a célból és kerekedjen egy teljes betétekig. Az eredmény rögzített árat vállal, és nem tartalmazza a kereskedelemből származó jövedelmeket."
+    ]
+  },
+  "/cs2-crosshair-rgb-commands": {
+    "name": "A célkereszt RGB-parancsai",
+    "title": "A célkereszt RGB-parancsai · CS2",
+    "h1": "A célkereszt RGB-parancsai",
+    "blurb": "Három színes csatornát fordítsa be a CS2 kereszteződésre vonatkozó személyre szabott színes konzol parancsokba. Másolja a kimenetet egy konfigurációra vagy a fejlesztő konzolra.",
+    "description": "Három színes csatornát fordítsa be a CS2 kereszteződésre vonatkozó személyre szabott színes konzol parancsokba. Másolja a kimenetet egy konfigurációra vagy a fejlesztő konzolra.",
+    "summary": "Három színes csatornát fordítsa be a CS2 kereszteződésre vonatkozó személyre szabott színes konzol parancsokba. Másolja a kimenetet egy konfigurációra vagy a fejlesztő konzolra.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Válasszon egy teljes számot 0 és 255 között minden csatornán. Az első parancs a színtérbeállítás beállítása előtt válassza ki a vörös, zöld és kék értékeket."
+    ]
+  },
+  "/cs2-crosshair-opacity-commands": {
+    "name": "A célkereszt átlátszóságának parancsai",
+    "title": "A célkereszt átlátszóságának parancsai · CS2",
+    "h1": "A célkereszt átlátszóságának parancsai",
+    "blurb": "Egy ismerős opacitási százalékot átalakít a CS2 által használt alfa értékre. A két konzol parancsok létrehozása a beállítások együttes alkalmazásához szükséges.",
+    "description": "Egy ismerős opacitási százalékot átalakít a CS2 által használt alfa értékre. A két konzol parancsok létrehozása a beállítások együttes alkalmazásához szükséges.",
+    "summary": "Egy ismerős opacitási százalékot átalakít a CS2 által használt alfa értékre. A két konzol parancsok létrehozása a beállítások együttes alkalmazásához szükséges.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A százalékot 255 százalékkal és a legközelebbi teljes körűre fordítjuk. A crosshair alfa lehetővé teszi, hogy az alfa beállítás hatást gyakoroljon."
+    ]
+  },
+  "/cs2-radar-zoom-toggle": {
+    "name": "Gomb a radar nagyításának váltásához",
+    "title": "Gomb a radar nagyításának váltásához · CS2",
+    "h1": "Gomb a radar nagyításának váltásához",
+    "blurb": "Hozzon létre egy CS2 radar zoom-távolítót a közelnézet és a szélesebb térképnézet között. A generált kötés az F6 kulcsot használja.",
+    "description": "Hozzon létre egy CS2 radar zoom-távolítót a közelnézet és a szélesebb térképnézet között. A generált kötés az F6 kulcsot használja.",
+    "summary": "Hozzon létre egy CS2 radar zoom-távolítót a közelnézet és a szélesebb térképnézet között. A generált kötés az F6 kulcsot használja.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Válasszon két különböző radar-méret értéket. Ellenőrizze a jelenlegi F6 kötődését, mielőtt használná a parancsot, mert az új kötődés helyettesíti azt."
+    ]
+  },
+  "/cs2-volume-toggle-bind": {
+    "name": "Gomb a hangerő váltásához",
+    "title": "Gomb a hangerő váltásához · CS2",
+    "h1": "Gomb a hangerő váltásához",
+    "blurb": "Építsen egy kulcsú váltót két CS2 fő térfogatszint között. A százalékokat a volumenparancs által várt tízéves értékekbe alakítjuk.",
+    "description": "Építsen egy kulcsú váltót két CS2 fő térfogatszint között. A százalékokat a volumenparancs által várt tízéves értékekbe alakítjuk.",
+    "summary": "Építsen egy kulcsú váltót két CS2 fő térfogatszint között. A százalékokat a volumenparancs által várt tízéves értékekbe alakítjuk.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A kiadás kötődik az F7. Ellenőrizze, hogy az F7 már meg van-e osztva használat előtt. A hangosabb beállítás alul, ha az átmenet kényelmetlen."
+    ]
+  },
+  "/cs2-hud-safezone": {
+    "name": "A HUD margóinak beállítása",
+    "title": "A HUD margóinak beállítása · CS2",
+    "h1": "A HUD margóinak beállítása",
+    "blurb": "HUD horizontális és függőleges margók önállóan állítsa be két konzol parancsokkal. Fontos információkat tartson a képernyőn egy kényelmes látóterületen belül.",
+    "description": "HUD horizontális és függőleges margók önállóan állítsa be két konzol parancsokkal. Fontos információkat tartson a képernyőn egy kényelmes látóterületen belül.",
+    "summary": "HUD horizontális és függőleges margók önállóan állítsa be két konzol parancsokkal. Fontos információkat tartson a képernyőn egy kényelmes látóterületen belül.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A biztonságos zónák mérete 0,85 és 1 között van. Egy kisebb skála a vonatkozó HUD-szélt belülről mozgatja. Az eredeti értékek megőrzése a beállítások összehasonlítását megelőzően."
+    ]
+  },
+  "/cs2-practice-round-duration": {
+    "name": "Gyakorlókör hossza",
+    "title": "Gyakorlókör hossza · CS2",
+    "h1": "Gyakorlókör hossza",
+    "blurb": "Kerek hosszúság beállításokat hoz létre egy magán CS2 gyakorlat szerverhez. Alkalmazza a megfelelõ hosszakat a szabványos, defuz és fogság kör típusok.",
+    "description": "Kerek hosszúság beállításokat hoz létre egy magán CS2 gyakorlat szerverhez. Alkalmazza a megfelelõ hosszakat a szabványos, defuz és fogság kör típusok.",
+    "summary": "Kerek hosszúság beállításokat hoz létre egy magán CS2 gyakorlat szerverhez. Alkalmazza a megfelelõ hosszakat a szabványos, defuz és fogság kör típusok.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használjon perceket a kívánt időtartamra. A parancsokat alkalmazza a gyakorlati szerverre, amelyet irányít, mielőtt elkezdené a következő fordulót."
+    ]
+  },
+  "/cs2-practice-buy-window": {
+    "name": "Vásárlási idő edzésen",
+    "title": "Vásárlási idő edzésen · CS2",
+    "h1": "Vásárlási idő edzésen",
+    "blurb": "Egy privát szerver létrehozása vásárló ablak percek és másodpercek között. Másolja a helyesen skálázott vásárlási időbeállításot a következő gyakorlati fordulóhoz.",
+    "description": "Egy privát szerver létrehozása vásárló ablak percek és másodpercek között. Másolja a helyesen skálázott vásárlási időbeállításot a következő gyakorlati fordulóhoz.",
+    "summary": "Egy privát szerver létrehozása vásárló ablak percek és másodpercek között. Másolja a helyesen skálázott vásárlási időbeállításot a következő gyakorlati fordulóhoz.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A vásárlási idő parancs másodperceket vesz igénybe. A két bevitelt kombinálva alkalmazza az eredményt a saját gyakorlat szerverére, mielőtt egy új forduló lesz."
+    ]
+  },
+  "/cs2-demo-time-to-tick": {
+    "name": "Demó időpontjának átváltása tickre",
+    "title": "Demó időpontjának átváltása tickre · CS2",
+    "h1": "Demó időpontjának átváltása tickre",
+    "blurb": "A leírt demo időt a rögzítési tick-szint használatával egy playback tick-re alakítjuk át. Használja az eredményt, hogy egy pillanatot találjon a CS2 demo-ban.",
+    "description": "A leírt demo időt a rögzítési tick-szint használatával egy playback tick-re alakítjuk át. Használja az eredményt, hogy egy pillanatot találjon a CS2 demo-ban.",
+    "summary": "A leírt demo időt a rögzítési tick-szint használatával egy playback tick-re alakítjuk át. Használja az eredményt, hogy egy pillanatot találjon a CS2 demo-ban.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Mérje a demo kezdődik, és adja meg a tick arányt az említett felvétel. A kivitelezett videó szünetei és szerkesztései kompenzálhatják az időtartamát."
+    ]
+  },
+  "/cs2-mousepad-turn-coverage": {
+    "name": "Fordulási szög az egérpadon",
+    "title": "Fordulási szög az egérpadon · CS2",
+    "h1": "Fordulási szög az egérpadon",
+    "blurb": "Számolja ki az egér egy csúszójából érkező fordulat sarkát a használható pad szélességén keresztül. Tervezze a pozíciót és az érzékenységet a nagy fordulatokhoz.",
+    "description": "Számolja ki az egér egy csúszójából érkező fordulat sarkát a használható pad szélességén keresztül. Tervezze a pozíciót és az érzékenységet a nagy fordulatokhoz.",
+    "summary": "Számolja ki az egér egy csúszójából érkező fordulat sarkát a használható pad szélességén keresztül. Tervezze a pozíciót és az érzékenységet a nagy fordulatokhoz.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A használható utazásokat a mérett távolságot teljes fordulatonként osztja meg, és 360-kal szorítsa meg. A billentyűzet által elfoglalt asztali hely kizárása."
+    ]
+  },
+  "/cs2-dpi-deviation": {
+    "name": "Az egér DPI-eltérése",
+    "title": "Az egér DPI-eltérése · CS2",
+    "h1": "Az egér DPI-eltérése",
+    "blurb": "Összehasonlítsa a mérett egér számokat a hirdetett DPI-vel egy ismert utazási távolságon túl. Értékelje, hogy a szenzor kalibrációja mennyire különbözik a beállítástól.",
+    "description": "Összehasonlítsa a mérett egér számokat a hirdetett DPI-vel egy ismert utazási távolságon túl. Értékelje, hogy a szenzor kalibrációja mennyire különbözik a beállítástól.",
+    "summary": "Összehasonlítsa a mérett egér számokat a hirdetett DPI-vel egy ismert utazási távolságon túl. Értékelje, hogy a szenzor kalibrációja mennyire különbözik a beállítástól.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Mozgjon egyenes vonalban, és használja a nyers számokat egy mérési eszközből. Átalakítsa centimétereket inci-ra, mielőtt összehasonlítaná az percenként számolt."
+    ]
+  },
+  "/cs2-flick-correction": {
+    "name": "Érzékenység korrigálása túlhúzott flick után",
+    "title": "Érzékenység korrigálása túlhúzott flick után · CS2",
+    "h1": "Érzékenység korrigálása túlhúzott flick után",
+    "blurb": "Értékelje a teszt érzékenységét a következetes flik túlfegyver vagy alulfegyver után. Használjon ismételt méréseket a tervezett és tényleges fordulat sarkok.",
+    "description": "Értékelje a teszt érzékenységét a következetes flik túlfegyver vagy alulfegyver után. Használjon ismételt méréseket a tervezett és tényleges fordulat sarkok.",
+    "summary": "Értékelje a teszt érzékenységét a következetes flik túlfegyver vagy alulfegyver után. Használjon ismételt méréseket a tervezett és tényleges fordulat sarkok.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Mérje meg a jelenlegi érzékenységét a célszög által osztott célszögben. Próbáld ki a módosított értéket a gyakorlatban, mielőtt elfogadod."
+    ]
+  },
+  "/cs2-aim-speed": {
+    "name": "Eltalált célok percenként",
+    "title": "Eltalált célok percenként · CS2",
+    "h1": "Eltalált célok percenként",
+    "blurb": "A mérési célpontok percenként ütnek egy időben meghatározott céltérítésről. A megismétlődő kísérletek azonos célméretű, mozgási szabályok és üléshosszú felhasználásával történő összehasonlítása.",
+    "description": "A mérési célpontok percenként ütnek egy időben meghatározott céltérítésről. A megismétlődő kísérletek azonos célméretű, mozgási szabályok és üléshosszú felhasználásával történő összehasonlítása.",
+    "summary": "A mérési célpontok percenként ütnek egy időben meghatározott céltérítésről. A megismétlődő kísérletek azonos célméretű, mozgási szabályok és üléshosszú felhasználásával történő összehasonlítása.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Csak a megerősített ütések és az aktív borotválási idő használata. A szünetek eltávolítása a szünetek során összehasonlítható mértékben tartja."
+    ]
+  },
+  "/cs2-aim-drill-efficiency": {
+    "name": "Pontossággal súlyozott edzéspontszám",
+    "title": "Pontossággal súlyozott edzéspontszám · CS2",
+    "h1": "Pontossággal súlyozott edzéspontszám",
+    "blurb": "A céltérképet a hit sebesség és pontosság segítségével kell időben megmérni. Összehasonlítsa az üléseket, ahol a gyorsabb lövés is megváltoztatja a hiányzó számot.",
+    "description": "A céltérképet a hit sebesség és pontosság segítségével kell időben megmérni. Összehasonlítsa az üléseket, ahol a gyorsabb lövés is megváltoztatja a hiányzó számot.",
+    "summary": "A céltérképet a hit sebesség és pontosság segítségével kell időben megmérni. Összehasonlítsa az üléseket, ahol a gyorsabb lövés is megváltoztatja a hiányzó számot.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Többszörös ütés percenként az érintett lövések arányával. Ez a gyakorlat pontszám csak akkor jelent, ha a borítási feltételek összehasonlíthatók."
+    ]
+  },
+  "/cs2-reaction-distance": {
+    "name": "A reakcióidő alatt megtett távolság",
+    "title": "A reakcióidő alatt megtett távolság · CS2",
+    "h1": "A reakcióidő alatt megtett távolság",
+    "blurb": "Értékelje, hogy egy mozgó cél menti távolságot a mérett reakcióidő alatt. Használja a demo mozgás sebességét és latenciáját ugyanazon forgatókönyvben.",
+    "description": "Értékelje, hogy egy mozgó cél menti távolságot a mérett reakcióidő alatt. Használja a demo mozgás sebességét és latenciáját ugyanazon forgatókönyvben.",
+    "summary": "Értékelje, hogy egy mozgó cél menti távolságot a mérett reakcióidő alatt. Használja a demo mozgás sebességét és latenciáját ugyanazon forgatókönyvben.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A játék egységek mozgását másodpercenként a reakcióidő szerint többször is meg kell változtatni. Az irányváltozás és a gyorsulás befolyásolja a tényleges elmozdulást."
+    ]
+  },
+  "/cs2-target-angular-size": {
+    "name": "A cél látószöge",
+    "title": "A cél látószöge · CS2",
+    "h1": "A cél látószöge",
+    "blurb": "A cél által fedezett vizuális szög becsülése szélességéből és távolságából. A célméretek összehasonlítása két cél gyakorlat beállítások között.",
+    "description": "A cél által fedezett vizuális szög becsülése szélességéből és távolságából. A célméretek összehasonlítása két cél gyakorlat beállítások között.",
+    "summary": "A cél által fedezett vizuális szög becsülése szélességéből és távolságából. A célméretek összehasonlítása két cél gyakorlat beállítások között.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja ugyanazt a hosszúságú egységet szélesség és távolság. A képlet elfogadja, hogy a cél az Ön előtt áll és a látás központjában van."
+    ]
+  },
+  "/cs2-practice-intervals": {
+    "name": "Célzásgyakorlatok időbeosztása",
+    "title": "Célzásgyakorlatok időbeosztása · CS2",
+    "h1": "Célzásgyakorlatok időbeosztása",
+    "blurb": "A teljes gyakorlat intervaljait egy fix ülésre, beleértve a szakadékokat is. Nézd meg, hány teljes kísérlet illik a szezon befejezése előtt.",
+    "description": "A teljes gyakorlat intervaljait egy fix ülésre, beleértve a szakadékokat is. Nézd meg, hány teljes kísérlet illik a szezon befejezése előtt.",
+    "summary": "A teljes gyakorlat intervaljait egy fix ülésre, beleértve a szakadékokat is. Nézd meg, hány teljes kísérlet illik a szezon befejezése előtt.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Csak a kísérletek között pihen. A végső kísérlet pontosan a szezon határán érhető el, anélkül, hogy egy nyomkövető szakadék lenne."
+    ]
+  },
+  "/cs2-monitor-pixel-density": {
+    "name": "Monitor pixelsűrűsége",
+    "title": "Monitor pixelsűrűsége · CS2",
+    "h1": "Monitor pixelsűrűsége",
+    "blurb": "Összehasonlítsa a megjelenítési élességet a hazai felbontásban diagonális méret és pixel dimenziók használatával. Hasznos, ha a CS2 különböző monitorok között mozog.",
+    "description": "Összehasonlítsa a megjelenítési élességet a hazai felbontásban diagonális méret és pixel dimenziók használatával. Hasznos, ha a CS2 különböző monitorok között mozog.",
+    "summary": "Összehasonlítsa a megjelenítési élességet a hazai felbontásban diagonális méret és pixel dimenziók használatával. Hasznos, ha a CS2 különböző monitorok között mozog.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A látható diagonális mérés injekcióban történik. A pixel diagonális fizikai diagonális részét osztja, hogy az incionként származó pixelt kapjon."
+    ]
+  },
+  "/cs2-monitor-view-angle": {
+    "name": "A monitor vízszintes látószöge",
+    "title": "A monitor vízszintes látószöge · CS2",
+    "h1": "A monitor vízszintes látószöge",
+    "blurb": "Értékelje a monitor horizontális sarkát az ülésén. Összehasonlítsa az asztali távolságot és a kijelző szélességét, amikor egy CS2 beállításokat rendeznek.",
+    "description": "Értékelje a monitor horizontális sarkát az ülésén. Összehasonlítsa az asztali távolságot és a kijelző szélességét, amikor egy CS2 beállításokat rendeznek.",
+    "summary": "Értékelje a monitor horizontális sarkát az ülésén. Összehasonlítsa az asztali távolságot és a kijelző szélességét, amikor egy CS2 beállításokat rendeznek.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A látható monitor szélességét és a szemtől való távolságot centiméterben mérjük. A számítás egy központtól látható sík képernyőt tartalmaz."
+    ]
+  },
+  "/cs2-black-bar-width": {
+    "name": "A fekete sávok szélessége",
+    "title": "A fekete sávok szélessége · CS2",
+    "h1": "A fekete sávok szélessége",
+    "blurb": "Számolja ki az egyes oldalbarna szélességét, amikor a szűkebb játék aspektus arányt szélesebb kijelzővel kell beállítani. A hazai megjelenítési dimenziók használata.",
+    "description": "Számolja ki az egyes oldalbarna szélességét, amikor a szűkebb játék aspektus arányt szélesebb kijelzővel kell beállítani. A hazai megjelenítési dimenziók használata.",
+    "summary": "Számolja ki az egyes oldalbarna szélességét, amikor a szűkebb játék aspektus arányt szélesebb kijelzővel kell beállítani. A hazai megjelenítési dimenziók használata.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Tartsa a teljes képernyő magasságát rögzített és középpontjában a kép. Ez a pillarbox szélességeket biztosít, amelyek megjelenés-megőrző skálázást engedélyeznek."
+    ]
+  },
+  "/cs2-render-scale-load": {
+    "name": "Képpontok száma felbontásskálázás után",
+    "title": "Képpontok száma felbontásskálázás után · CS2",
+    "h1": "Képpontok száma felbontásskálázás után",
+    "blurb": "Lásd, hogyan változik egy lineáris render skála a keretenként húzott teljes pixeleket. A munka terhelés változásának becslése a játék teljesítményének tesztelését megelőzően.",
+    "description": "Lásd, hogyan változik egy lineáris render skála a keretenként húzott teljes pixeleket. A munka terhelés változásának becslése a játék teljesítményének tesztelését megelőzően.",
+    "summary": "Lásd, hogyan változik egy lineáris render skála a keretenként húzott teljes pixeleket. A munka terhelés változásának becslése a játék teljesítményének tesztelését megelőzően.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Mind a szélesség és a magasság skála együtt, így a pixel szám változik a négyzet a skálán. Ez a pixeleket mér, nem pedig az FPS előrejelzését."
+    ]
+  },
+  "/cs2-mouse-polling-interval": {
+    "name": "Egérlekérdezési időközök összevetése",
+    "title": "Egérlekérdezési időközök összevetése · CS2",
+    "h1": "Egérlekérdezési időközök összevetése",
+    "blurb": "Összehasonlítsa az átlagos minta vár két egér kérdőív arány. Értékelje az ideális beviteli mintakülönbséget a készülék beállításai megváltoztatása során.",
+    "description": "Összehasonlítsa az átlagos minta vár két egér kérdőív arány. Értékelje az ideális beviteli mintakülönbséget a készülék beállításai megváltoztatása során.",
+    "summary": "Összehasonlítsa az átlagos minta vár két egér kérdőív arány. Értékelje az ideális beviteli mintakülönbséget a készülék beállításai megváltoztatása során.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Egyenletes időben elrendezett események esetében az átlagos várakozás fél kérdőívintervallum. Az operációs rendszer és a játék feldolgozása külön késéseket ad."
+    ]
+  },
+  "/cs2-scanout-delay": {
+    "name": "A képernyő pásztázási ideje",
+    "title": "A képernyő pásztázási ideje · CS2",
+    "h1": "A képernyő pásztázási ideje",
+    "blurb": "Értékelje, amikor egy kijelző felfelé alulról felfelé vizsgálja a kijelző adott pozícióját. Összehasonlítsa a célpontot és frissíti a beállításokat egy egyszerű modellt.",
+    "description": "Értékelje, amikor egy kijelző felfelé alulról felfelé vizsgálja a kijelző adott pozícióját. Összehasonlítsa a célpontot és frissíti a beállításokat egy egyszerű modellt.",
+    "summary": "Értékelje, amikor egy kijelző felfelé alulról felfelé vizsgálja a kijelző adott pozícióját. Összehasonlítsa a célpontot és frissíti a beállításokat egy egyszerű modellt.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A frissítési intervallumot a kijelző függőleges részével többszöröse. A fehérítés, a panelfeldolgozás és a pixel válasz bizonytalanságot ad."
+    ]
+  },
+  "/cs2-video-storage": {
+    "name": "A felvétel tárhelyigénye",
+    "title": "A felvétel tárhelyigénye · CS2",
+    "h1": "A felvétel tárhelyigénye",
+    "blurb": "A mérkőzés rögzítéséhez szükséges becsült tárolási idő a videó bitrate, audio bitrate és időtartam alapján. Tervezze meg a rendelkezésre álló lemezterületet a rögzítés előtt.",
+    "description": "A mérkőzés rögzítéséhez szükséges becsült tárolási idő a videó bitrate, audio bitrate és időtartam alapján. Tervezze meg a rendelkezésre álló lemezterületet a rögzítés előtt.",
+    "summary": "A mérkőzés rögzítéséhez szükséges becsült tárolási idő a videó bitrate, audio bitrate és időtartam alapján. Tervezze meg a rendelkezésre álló lemezterületet a rögzítés előtt.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A videó és az audio bitráteket kombináljuk, hosszúság szerint szorítjuk meg, és a biteket bytevé alakítsuk át. A 10 gigabajt kizárja a konténer felületét."
+    ]
+  },
+  "/cs2-clip-bitrate-budget": {
+    "name": "Klip bitrátája fájlméretkorlát mellett",
+    "title": "Klip bitrátája fájlméretkorlát mellett · CS2",
+    "h1": "Klip bitrátája fájlméretkorlát mellett",
+    "blurb": "Keresse meg a videó bitrate elérhető CS2 klip alatt egy fájl méret korlátozás. Tartalékos helyet foglal el a hang és egy kis tartály engedélyezésére.",
+    "description": "Keresse meg a videó bitrate elérhető CS2 klip alatt egy fájl méret korlátozás. Tartalékos helyet foglal el a hang és egy kis tartály engedélyezésére.",
+    "summary": "Keresse meg a videó bitrate elérhető CS2 klip alatt egy fájl méret korlátozás. Tartalékos helyet foglal el a hang és egy kis tartály engedélyezésére.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja a megabajtokat. Tartsa be a csomagoláshoz 3 százalékot, szubtraktson audio bitrate-t és csavarja le a fennmaradó videobizgyt nullára."
+    ]
+  },
+  "/cs2-frame-budget-headroom": {
+    "name": "Képkockánkénti időtartalék",
+    "title": "Képkockánkénti időtartalék · CS2",
+    "h1": "Képkockánkénti időtartalék",
+    "blurb": "Összehasonlítsa a mérett keretidőket a monitor frissítési határidőkkel. Nézd meg, hány millisekund marad a következő frissítés előtt.",
+    "description": "Összehasonlítsa a mérett keretidőket a monitor frissítési határidőkkel. Nézd meg, hány millisekund marad a következő frissítés előtt.",
+    "summary": "Összehasonlítsa a mérett keretidőket a monitor frissítési határidőkkel. Nézd meg, hány millisekund marad a következő frissítés előtt.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A mérett keret időtartamát a frissítési intervallumból távolítsa el. A negatív eredmény egy hiányzó határidőt jelez ebben az egyszerű időzítési összehasonlításban."
+    ]
+  },
+  "/cs2-frame-spike-cost": {
+    "name": "Frissítési ciklusok akadás alatt",
+    "title": "Frissítési ciklusok akadás alatt · CS2",
+    "h1": "Frissítési ciklusok akadás alatt",
+    "blurb": "Értékelje, hogy hány frissítési intervallum van egy hosszú keretben. Isolált csapások diagnosztizálása még akkor is, ha az átlagos FPS egészségesnek tűnik.",
+    "description": "Értékelje, hogy hány frissítési intervallum van egy hosszú keretben. Isolált csapások diagnosztizálása még akkor is, ha az átlagos FPS egészségesnek tűnik.",
+    "summary": "Értékelje, hogy hány frissítési intervallum van egy hosszú keretben. Isolált csapások diagnosztizálása még akkor is, ha az átlagos FPS egészségesnek tűnik.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A spike időtartamát a frissítési intervallummal és körbefelé osztja. Az becslés rögzített frissítést vállal, és figyelmen kívül hagyja a prezentációs csík viselkedését."
+    ]
+  },
+  "/cs2-benchmark-repeatability": {
+    "name": "Teljesítménytesztek eredményeinek szóródása",
+    "title": "Teljesítménytesztek eredményeinek szóródása · CS2",
+    "h1": "Teljesítménytesztek eredményeinek szóródása",
+    "blurb": "Összehasonlítsa a három referencia-kerek közötti tartományt az átlagukhoz viszonyítottan. Ellenőrizze, hogy a változás elrejti-e a beállítások változása hatását.",
+    "description": "Összehasonlítsa a három referencia-kerek közötti tartományt az átlagukhoz viszonyítottan. Ellenőrizze, hogy a változás elrejti-e a beállítások változása hatását.",
+    "summary": "Összehasonlítsa a három referencia-kerek közötti tartományt az átlagukhoz viszonyítottan. Ellenőrizze, hogy a változás elrejti-e a beállítások változása hatását.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja ugyanazt a jelenetet, beállításokat és mérési ablakot mindhárom FPS olvasás esetén. A kisebb relatív tartomány a közelebb álló megállapodást jelzi."
+    ]
+  },
+  "/cs2-fps-per-watt": {
+    "name": "Wattonkénti teljesítmény",
+    "title": "Wattonkénti teljesítmény · CS2",
+    "h1": "Wattonkénti teljesítmény",
+    "blurb": "A PC-konfigurációk összehasonlítása az átlagos FPS/watt használatával ugyanazon CS2 referenciaérték alatt. Tartsa a teljesítménymérési helyét következetesen az áramkörökön keresztül.",
+    "description": "A PC-konfigurációk összehasonlítása az átlagos FPS/watt használatával ugyanazon CS2 referenciaérték alatt. Tartsa a teljesítménymérési helyét következetesen az áramkörökön keresztül.",
+    "summary": "A PC-konfigurációk összehasonlítása az átlagos FPS/watt használatával ugyanazon CS2 referenciaérték alatt. Tartsa a teljesítménymérési helyét következetesen az áramkörökön keresztül.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A FPS-t az azonos intervallumon keresztül osztja meg, és a teljesítményt az azonos intervallumon keresztül. A fal teljesítménye és a telemetrija a rendszer különböző részeit mérik."
+    ]
+  },
+  "/cs2-stream-upload-headroom": {
+    "name": "Szabad feltöltési kapacitás közvetítéskor",
+    "title": "Szabad feltöltési kapacitás közvetítéskor · CS2",
+    "h1": "Szabad feltöltési kapacitás közvetítéskor",
+    "blurb": "Ellenőrizze, hogy mennyi felvételi kapacitás marad a CS2 mérkőzés streaming közben. Tartalmazza a hangot, a videót és a felhasználó által kiválasztott felső felületek támogatását.",
+    "description": "Ellenőrizze, hogy mennyi felvételi kapacitás marad a CS2 mérkőzés streaming közben. Tartalmazza a hangot, a videót és a felhasználó által kiválasztott felső felületek támogatását.",
+    "summary": "Ellenőrizze, hogy mennyi felvételi kapacitás marad a CS2 mérkőzés streaming közben. Tartalmazza a hangot, a videót és a felhasználó által kiválasztott felső felületek támogatását.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Hozzáadjuk a stream bitratokat és az áramlatot, mielőtt a mérett töltési sebességből szubtrakálnánk. Negatív fejszoba azt jelenti, hogy a tervezett áramlás meghaladja az mérett kapcsolatot."
+    ]
+  },
+  "/cs2-ping-jitter-sample": {
+    "name": "Egymást követő pingmérések ingadozása",
+    "title": "Egymást követő pingmérések ingadozása · CS2",
+    "h1": "Egymást követő pingmérések ingadozása",
+    "blurb": "A rövid távú ping-visszatérés kiszámítása négy egymást követő olvasásból. Keresse meg az instabil időzítést, amelyet csak egy átlagos ping képes elrejteni.",
+    "description": "A rövid távú ping-visszatérés kiszámítása négy egymást követő olvasásból. Keresse meg az instabil időzítést, amelyet csak egy átlagos ping képes elrejteni.",
+    "summary": "A rövid távú ping-visszatérés kiszámítása négy egymást követő olvasásból. Keresse meg az instabil időzítést, amelyet csak egy átlagos ping képes elrejteni.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Az abszolút különbségek a közeli olvasások között. Tartsa a rendet, és mérje mind a négy ugyanazon végponton."
+    ]
+  },
+  "/cs2-packet-loss-upper-bound": {
+    "name": "Csomagvesztés felső határa veszteségmentes mintánál",
+    "title": "Csomagvesztés felső határa veszteségmentes mintánál · CS2",
+    "h1": "Csomagvesztés felső határa veszteségmentes mintánál",
+    "blurb": "Értékelje az egyoldalú 95 százalékos felső vonal a csomagvesztés után teszt zero elveszett csomagok. Nézd meg, hogyan befolyásolja a minták mérete a bizalmat.",
+    "description": "Értékelje az egyoldalú 95 százalékos felső vonal a csomagvesztés után teszt zero elveszett csomagok. Nézd meg, hogyan befolyásolja a minták mérete a bizalmat.",
+    "summary": "Értékelje az egyoldalú 95 százalékos felső vonal a csomagvesztés után teszt zero elveszett csomagok. Nézd meg, hogyan befolyásolja a minták mérete a bizalmat.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Független csomagokat veszítünk, állandó veszteség valószínűséggel. A szűk hálózati feltételek megsértik ezt az állításot, és hosszabb megfigyelésekre van szükség."
+    ]
+  },
+  "/cs2-demo-download-time": {
+    "name": "Demó letöltési ideje",
+    "title": "Demó letöltési ideje · CS2",
+    "h1": "Demó letöltési ideje",
+    "blurb": "A demo letöltés időtartamának kiszámítása a fájlméret és a megadott kapcsolat sebességének használatával. Hasznos, ha több felvételt készítünk felülvizsgálathoz.",
+    "description": "A demo letöltés időtartamának kiszámítása a fájlméret és a megadott kapcsolat sebességének használatával. Hasznos, ha több felvételt készítünk felülvizsgálathoz.",
+    "summary": "A demo letöltés időtartamának kiszámítása a fájlméret és a megadott kapcsolat sebességének használatával. Hasznos, ha több felvételt készítünk felülvizsgálathoz.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használjon megabajtokat és megabajtokat másodpercenként. A fájl méretét bitsekbe osztja át a beállításon keresztül. A szerver határai és a felső felület meghosszabbíthatja az elvárást."
+    ]
+  },
+  "/cs2-opening-duel-impact": {
+    "name": "Nyitópárharcok mérlege",
+    "title": "Nyitópárharcok mérlege · CS2",
+    "h1": "Nyitópárharcok mérlege",
+    "blurb": "Az első halált és az első halált száz fordulóban összehasonlítjuk. Mérje meg, hogy a játékos hányszor hoz létre vagy adja át az nyitó előnyöket.",
+    "description": "Az első halált és az első halált száz fordulóban összehasonlítjuk. Mérje meg, hogy a játékos hányszor hoz létre vagy adja át az nyitó előnyöket.",
+    "summary": "Az első halált és az első halált száz fordulóban összehasonlítjuk. Mérje meg, hogy a játékos hányszor hoz létre vagy adja át az nyitó előnyöket.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A nyílt halálozások szubtraktálása a nyílt halálozásoktól és kerekes skálázásból. Számolja ki a játékos számára egy fordulóonként megrendezett megnyitási esemény maximumát."
+    ]
+  },
+  "/cs2-trade-coverage": {
+    "name": "Visszacserélt halálok aránya",
+    "title": "Visszacserélt halálok aránya · CS2",
+    "h1": "Visszacserélt halálok aránya",
+    "blurb": "Mérje meg a játékos halálának arányát, amelyet egy csapatkereskedelem követ. Összehasonlítsa a csapatokat ugyanazon kereskedelmi ablak és demo felülvizsgálati szabályok használatával.",
+    "description": "Mérje meg a játékos halálának arányát, amelyet egy csapatkereskedelem követ. Összehasonlítsa a csapatokat ugyanazon kereskedelmi ablak és demo felülvizsgálati szabályok használatával.",
+    "summary": "Mérje meg a játékos halálának arányát, amelyet egy csapatkereskedelem követ. Összehasonlítsa a csapatokat ugyanazon kereskedelmi ablak és demo felülvizsgálati szabályok használatával.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A kereskedelmi halálokat minden halállal megosztjuk. Számolja ki a halált csak egyszer, és alkalmazza az egyensúlyos időnyomtatványt a mintáján."
+    ]
+  },
+  "/cs2-clutch-expectation": {
+    "name": "Megnyert clutchok a várakozáshoz képest",
+    "title": "Megnyert clutchok a várakozáshoz képest · CS2",
+    "h1": "Megnyert clutchok a várakozáshoz képest",
+    "blurb": "Összehasonlítsa a tényleges nyereményeket a várt számmal a kiválasztott referenciamutatón. Értékelje az egyik csapadék helyzetét egy időben.",
+    "description": "Összehasonlítsa a tényleges nyereményeket a várt számmal a kiválasztott referenciamutatón. Értékelje az egyik csapadék helyzetét egy időben.",
+    "summary": "Összehasonlítsa a tényleges nyereményeket a várt számmal a kiválasztott referenciamutatón. Értékelje az egyik csapadék helyzetét egy időben.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Többszörös kísérleteket a referenciamutató nyerési arány, majd szubtrakció várt nyereségek megfigyelhető nyereség. Egy-egy és nagyobb csomópontokat tartson elválasztva."
+    ]
+  },
+  "/cs2-side-win-gap": {
+    "name": "A CT- és T-oldal győzelmi arányának eltérése",
+    "title": "A CT- és T-oldal győzelmi arányának eltérése · CS2",
+    "h1": "A CT- és T-oldal győzelmi arányának eltérése",
+    "blurb": "A CT és a T körös nyerési százalékos arányok összehasonlítása különböző mintaméreteken keresztül. Ismerje meg, hogy melyik oldal érdemli a közelebbi demo felülvizsgálatot.",
+    "description": "A CT és a T körös nyerési százalékos arányok összehasonlítása különböző mintaméreteken keresztül. Ismerje meg, hogy melyik oldal érdemli a közelebbi demo felülvizsgálatot.",
+    "summary": "A CT és a T körös nyerési százalékos arányok összehasonlítása különböző mintaméreteken keresztül. Ismerje meg, hogy melyik oldal érdemli a közelebbi demo felülvizsgálatot.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Számolja ki az egyes oldalak sebességét külön, majd távolítsa el a T-számot a CT-számtól. A pozitív szakadék azt jelenti, hogy a CT mintát gyakrabban nyerjük."
+    ]
+  },
+  "/cs2-pistol-conversion": {
+    "name": "Pisztolykör utáni körök megnyerése",
+    "title": "Pisztolykör utáni körök megnyerése · CS2",
+    "h1": "Pisztolykör utáni körök megnyerése",
+    "blurb": "Mérje meg, hogy hányszor egy lövedék-körös győzelem kétkerekes kezdődik. Track elveszett nyomon követési fordulatok külön a fegyver eredményeit.",
+    "description": "Mérje meg, hogy hányszor egy lövedék-körös győzelem kétkerekes kezdődik. Track elveszett nyomon követési fordulatok külön a fegyver eredményeit.",
+    "summary": "Mérje meg, hogy hányszor egy lövedék-körös győzelem kétkerekes kezdődik. Track elveszett nyomon követési fordulatok külön a fegyver eredményeit.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Csak számolja fel, ahol a csapat nyerte a lövedéket és játszott a következő fordulóban. A nyertesek osztása a jogosított fegyverek által."
+    ]
+  },
+  "/cs2-bomb-plant-round-rate": {
+    "name": "Győzelmek bombalerakással és anélkül",
+    "title": "Győzelmek bombalerakással és anélkül · CS2",
+    "h1": "Győzelmek bombalerakással és anélkül",
+    "blurb": "A T-soldai kör eredmények összehasonlítása egy bombázattal és anélkül. A demo címkék használata a két helyzet közötti különbség mennyiségi meghatározásához.",
+    "description": "A T-soldai kör eredmények összehasonlítása egy bombázattal és anélkül. A demo címkék használata a két helyzet közötti különbség mennyiségi meghatározásához.",
+    "summary": "A T-soldai kör eredmények összehasonlítása egy bombázattal és anélkül. A demo címkék használata a két helyzet közötti különbség mennyiségi meghatározásához.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Számolja ki mind a nyerési arányokat, és szubtraktálja a nem növényi arányt. Ez a leíró szakadék azt is tükrözi, hogy mely körök elég erősek voltak ahhoz, hogy elérjék a növényt."
+    ]
+  },
+  "/cs2-support-damage-share": {
+    "name": "Gránátsebzés részaránya",
+    "title": "Gránátsebzés részaránya · CS2",
+    "h1": "Gránátsebzés részaránya",
+    "blurb": "Számolja ki a játékos CS2 károsodásának frakcióját, amely gránátokból származik. Összehasonlítsa a szerepek és térképek egyenértékű mérkőzés minták.",
+    "description": "Számolja ki a játékos CS2 károsodásának frakcióját, amely gránátokból származik. Összehasonlítsa a szerepek és térképek egyenértékű mérkőzés minták.",
+    "summary": "Számolja ki a játékos CS2 károsodásának frakcióját, amely gránátokból származik. Összehasonlítsa a szerepek és térképek egyenértékű mérkőzés minták.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Adja meg az ellenség teljes károsodását, beleértve a hasznosságot is. A csapat károsodását mindkét számból kizárja, és ugyanazt a pontszámforrásot használja minden mérkőzésre."
+    ]
+  },
+  "/cs2-flash-assist-yield": {
+    "name": "Flashenkénti asszisztok",
+    "title": "Flashenkénti asszisztok · CS2",
+    "h1": "Flashenkénti asszisztok",
+    "blurb": "Összehasonlítjuk a flash asszisztenseket tíz lángra. Használja ugyanazt a demo parser és a pontszám definíciót, amikor felülvizsgálja a támogatási szolgáltatás.",
+    "description": "Összehasonlítjuk a flash asszisztenseket tíz lángra. Használja ugyanazt a demo parser és a pontszám definíciót, amikor felülvizsgálja a támogatási szolgáltatás.",
+    "summary": "Összehasonlítjuk a flash asszisztenseket tíz lángra. Használja ugyanazt a demo parser és a pontszám definíciót, amikor felülvizsgálja a támogatási szolgáltatás.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Számolja ki az összes lövést, beleértve a flasheket semmilyen segítséggel. Ez a ráta tíznél nagyobb lehet, ha egy flash több asszisztenset engedélyez."
+    ]
+  },
+  "/cs2-match-kill-share": {
+    "name": "Részesedés a csapat fragjeiből",
+    "title": "Részesedés a csapat fragjeiből · CS2",
+    "h1": "Részesedés a csapat fragjeiből",
+    "blurb": "Mérje meg, hogy egy csapat halálának mennyisége egy játékosból származik, és hasonlítsa össze egy öt-játékos osztással. Használjon egy térképet vagy sorozatot.",
+    "description": "Mérje meg, hogy egy csapat halálának mennyisége egy játékosból származik, és hasonlítsa össze egy öt-játékos osztással. Használjon egy térképet vagy sorozatot.",
+    "summary": "Mérje meg, hogy egy csapat halálának mennyisége egy játékosból származik, és hasonlítsa össze egy öt-játékos osztással. Használjon egy térképet vagy sorozatot.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A játékos megfigyelhető részesedésének egyenlő 20 százalékát visszavonja. A szerepek és a lehetőségek befolyásolják, hogyan értelmezzük a különbséget."
+    ]
+  },
+  "/cs2-series-win-probability": {
+    "name": "Győzelmi esély BO3-as sorozatban",
+    "title": "Győzelmi esély BO3-as sorozatban · CS2",
+    "h1": "Győzelmi esély BO3-as sorozatban",
+    "blurb": "A legjobb három nyerési esély becslése a térképen meghatározott három esélyből. Fedezze fel, hogy egy gyengébb döntéshozatali térkép hogyan befolyásolja az egész sorozatot.",
+    "description": "A legjobb három nyerési esély becslése a térképen meghatározott három esélyből. Fedezze fel, hogy egy gyengébb döntéshozatali térkép hogyan befolyásolja az egész sorozatot.",
+    "summary": "A legjobb három nyerési esély becslése a térképen meghatározott három esélyből. Fedezze fel, hogy egy gyengébb döntéshozatali térkép hogyan befolyásolja az egész sorozatot.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Független térkép eredmények. Adja hozzá az esélyt, hogy megnyerje az első két térképet a lehetőséget, hogy megosztja őket és nyerni a döntő."
+    ]
+  },
+  "/cs2-league-points-target": {
+    "name": "A liga pontcéljához szükséges győzelmek",
+    "title": "A liga pontcéljához szükséges győzelmek · CS2",
+    "h1": "A liga pontcéljához szükséges győzelmek",
+    "blurb": "Számolja ki a minimális extra nyereményeket, amelyekre szükség van egy liga pontok eléréséhez. Használja a szervező pontjait nyerőnként és a fennmaradó rögzítés számát.",
+    "description": "Számolja ki a minimális extra nyereményeket, amelyekre szükség van egy liga pontok eléréséhez. Használja a szervező pontjait nyerőnként és a fennmaradó rögzítés számát.",
+    "summary": "Számolja ki a minimális extra nyereményeket, amelyekre szükség van egy liga pontok eléréséhez. Használja a szervező pontjait nyerőnként és a fennmaradó rögzítés számát.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Minden játékban a fennmaradó nyeremények teljes nyertes pontot vagy nulla. A negatív margin a rögzített számban azt jelenti, hogy a cél elérhetetlenné vált."
+    ]
+  },
+  "/cs2-team-buy-shortfall": {
+    "name": "Fegyvervásárlási keret csapattársnak",
+    "title": "Fegyvervásárlási keret csapattársnak · CS2",
+    "h1": "Fegyvervásárlási keret csapattársnak",
+    "blurb": "Számolja ki a rendelkezésre álló pénzt egy csapatcsökkenés után foglalja meg saját tervezett vásárlás. Összehasonlítsa a megadott költséggel a kért elem.",
+    "description": "Számolja ki a rendelkezésre álló pénzt egy csapatcsökkenés után foglalja meg saját tervezett vásárlás. Összehasonlítsa a megadott költséggel a kért elem.",
+    "summary": "Számolja ki a rendelkezésre álló pénzt egy csapatcsökkenés után foglalja meg saját tervezett vásárlás. Összehasonlítsa a megadott költséggel a kért elem.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Írja be a valós vásárlómenü árakat. A negatív egyensúly azt mutatja, hogy a hiányt mindkét vásárlás megpróbálása után. A becslés kizárja a pickupokat és a visszatérítést."
+    ]
+  },
+  "/cs2-round-loss-budget": {
+    "name": "Megtakarítás a következő körre",
+    "title": "Megtakarítás a következő körre · CS2",
+    "h1": "Megtakarítás a következő körre",
+    "blurb": "Értékelje, hogy mennyi pénzt tud költeni most, miközben megőrzi a cél egyensúlyát a következő forduló. Adja meg a jövedelem, amit vár.",
+    "description": "Értékelje, hogy mennyi pénzt tud költeni most, miközben megőrzi a cél egyensúlyát a következő forduló. Adja meg a jövedelem, amit vár.",
+    "summary": "Értékelje, hogy mennyi pénzt tud költeni most, miközben megőrzi a cél egyensúlyát a következő forduló. Adja meg a jövedelem, amit vár.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja a tervezett kifizetést a valós helyzetére. A jövőbeli halottak, a csapat jutalmak vagy a túlélési szabályok megváltoztathatják az utolsó összeget."
+    ]
+  },
+  "/cs2-rotation-time": {
+    "name": "Rotációs idő a pályán",
+    "title": "Rotációs idő a pályán · CS2",
+    "h1": "Rotációs idő a pályán",
+    "blurb": "A mérett útvonalon való utazási idő kiszámítása a mozgás sebességével és a pihentető idővel. Összehasonlítsa a két fordulatot a magán térkép gyakorlat során.",
+    "description": "A mérett útvonalon való utazási idő kiszámítása a mozgás sebességével és a pihentető idővel. Összehasonlítsa a két fordulatot a magán térkép gyakorlat során.",
+    "summary": "A mérett útvonalon való utazási idő kiszámítása a mozgás sebességével és a pihentető idővel. Összehasonlítsa a két fordulatot a magán térkép gyakorlat során.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A játék egységekben az út hosszát átlagos mozgási sebességgel osztja meg. Hozzáadjuk az állandó időt a teljes útvonal közelítéséhez."
+    ]
+  },
+  "/cs2-retake-arrival-margin": {
+    "name": "A visszafoglalás időtartaléka",
+    "title": "A visszafoglalás időtartaléka · CS2",
+    "h1": "A visszafoglalás időtartaléka",
+    "blurb": "Mérje meg a mozgás után fennmaradó visszaszorítás és a hulladékidő időtartamát. Összehasonlítsa a különböző gyakorlat útvonalait ugyanazon óra olvasással.",
+    "description": "Mérje meg a mozgás után fennmaradó visszaszorítás és a hulladékidő időtartamát. Összehasonlítsa a különböző gyakorlat útvonalait ugyanazon óra olvasással.",
+    "summary": "Mérje meg a mozgás után fennmaradó visszaszorítás és a hulladékidő időtartamát. Összehasonlítsa a különböző gyakorlat útvonalait ugyanazon óra olvasással.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A maradék időből a szükséges eltávolítási időt és az utazást szüntesse meg. A pozitív margin az idő, ami minden másra marad a visszavonulásban."
+    ]
+  },
+  "/cs2-site-execute-spacing": {
+    "name": "Belépések időzítése a lerakón",
+    "title": "Belépések időzítése a lerakón · CS2",
+    "h1": "Belépések időzítése a lerakón",
+    "blurb": "Tervezze meg, mikor a következő játékos elhagyja a fedélzetet, hogy elérje a helyszínt a bejárati játékos után. Különböző utazási időszámítás ugyanazon a ponton.",
+    "description": "Tervezze meg, mikor a következő játékos elhagyja a fedélzetet, hogy elérje a helyszínt a bejárati játékos után. Különböző utazási időszámítás ugyanazon a ponton.",
+    "summary": "Tervezze meg, mikor a következő játékos elhagyja a fedélzetet, hogy elérje a helyszínt a bejárati játékos után. Különböző utazási időszámítás ugyanazon a ponton.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Adja meg a kívánt érkezési távolságot az első utazási időre, és szubtraktálja a második utazási időt. A negatív késés azt jelenti, hogy a második játékosnak korábban kell elhagynia."
+    ]
+  },
+  "/cs2-utility-overlap": {
+    "name": "Gránáthatások időbeli átfedése",
+    "title": "Gránáthatások időbeli átfedése · CS2",
+    "h1": "Gránáthatások időbeli átfedése",
+    "blurb": "Értékelje, hogy hány másodperc két gyakorlat hasznosság intervallumok túlhaladnak egy csokor ponton. Összehasonlítsa a lineupokat a különböző indítási idővel és a mérett időtartamokkal.",
+    "description": "Értékelje, hogy hány másodperc két gyakorlat hasznosság intervallumok túlhaladnak egy csokor ponton. Összehasonlítsa a lineupokat a különböző indítási idővel és a mérett időtartamokkal.",
+    "summary": "Értékelje, hogy hány másodperc két gyakorlat hasznosság intervallumok túlhaladnak egy csokor ponton. Összehasonlítsa a lineupokat a különböző indítási idővel és a mérett időtartamokkal.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Az azonos körú órából mérett intervallumok esetén a későbbi indítást az előző végből távolítsa el. A szétválasztó intervallumok nullát kapnak."
+    ]
+  },
+  "/cs2-lineup-success-sample": {
+    "name": "Begyakorolt dobás megbízhatósága",
+    "title": "Begyakorolt dobás megbízhatósága · CS2",
+    "h1": "Begyakorolt dobás megbízhatósága",
+    "blurb": "A CS2 gyakorlatban végzett eredmények konszervatív arányának becslése a sikerekből és kísérletekből. A kis minták szélesebb bizonytalanságot eredményeznek.",
+    "description": "A CS2 gyakorlatban végzett eredmények konszervatív arányának becslése a sikerekből és kísérletekből. A kis minták szélesebb bizonytalanságot eredményeznek.",
+    "summary": "A CS2 gyakorlatban végzett eredmények konszervatív arányának becslése a sikerekből és kísérletekből. A kis minták szélesebb bizonytalanságot eredményeznek.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja a kétoldalú 95 százalékos Wilson pontszámintervallum alsó végpontját. Ismételje meg ugyanazon körülmények között, és számolja ki minden kísérletet."
+    ]
+  },
+  "/cs2-map-veto-combinations": {
+    "name": "Pályakombinációk vétó után",
+    "title": "Pályakombinációk vétó után · CS2",
+    "h1": "Pályakombinációk vétó után",
+    "blurb": "Számolja ki, hogy hány különálló, megosztott térképkészlet maradhat egy medence szűkítése után. Használja azt a mérés előkészítése egy verseny térkép veto.",
+    "description": "Számolja ki, hogy hány különálló, megosztott térképkészlet maradhat egy medence szűkítése után. Használja azt a mérés előkészítése egy verseny térkép veto.",
+    "summary": "Számolja ki, hogy hány különálló, megosztott térképkészlet maradhat egy medence szűkítése után. Használja azt a mérés előkészítése egy verseny térkép veto.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Válassza ki a medence méretét és a megőrzött térképek számát. Minden egyes különálló készletet egyszer számolnak, függetlenül a veto rendtől vagy az oldalválasztástól."
+    ]
+  },
+  "/cs2-demo-review-workload": {
+    "name": "Demóelemzés időigénye",
+    "title": "Demóelemzés időigénye · CS2",
+    "h1": "Demóelemzés időigénye",
+    "blurb": "A választott fordulók költségvetési felülvizsgálati ideje a kiválasztott lejátszás sebességével. Tartalmazza az időt, hogy írjon jegyzeteket minden felülvizsgált forduló után.",
+    "description": "A választott fordulók költségvetési felülvizsgálati ideje a kiválasztott lejátszás sebességével. Tartalmazza az időt, hogy írjon jegyzeteket minden felülvizsgált forduló után.",
+    "summary": "A választott fordulók költségvetési felülvizsgálati ideje a kiválasztott lejátszás sebességével. Tartalmazza az időt, hogy írjon jegyzeteket minden felülvizsgált forduló után.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A képregény időtartama a lejátszás sebességével történik, majd minden körre jegyzetidőket adjunk hozzá. A jegyzetfelvétel feletti szünetek a ülés meghosszabbítását eredményezik."
+    ]
+  },
+  "/steam-ban-snapshot-difference": {
+    "name": "Steam-tiltások számának összehasonlítása",
+    "title": "Steam-tiltások számának összehasonlítása",
+    "h1": "Steam-tiltások számának összehasonlítása",
+    "blurb": "Összehasonlítsa a nyilvános tilalom számát két Steam profilellenőrzésből. Nézd meg, hány további tilalom látható volt a mentett megfigyelések között.",
+    "description": "Összehasonlítsa a nyilvános tilalom számát két Steam profilellenőrzésből. Nézd meg, hány további tilalom látható volt a mentett megfigyelések között.",
+    "summary": "Összehasonlítsa a nyilvános tilalom számát két Steam profilellenőrzésből. Nézd meg, hány további tilalom látható volt a mentett megfigyelések között.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Ugyanazokat a számlákat azonos számlára hasonlítjuk össze. Egy különbség nem azonosítja a játékot, az tilalom okát vagy egy adott esemény dátumát."
+    ]
+  },
+  "/steam-profile-playtime-gap": {
+    "name": "Játékidő növekedése két Steam-lekérés között",
+    "title": "Játékidő növekedése két Steam-lekérés között",
+    "h1": "Játékidő növekedése két Steam-lekérés között",
+    "blurb": "Összehasonlítsa a teljes Steam-lejátszás időt két megfigyelésen keresztül, és becsülje az hozzáadott órákat naponta. Használja ugyanazt a játékot és jelentési területen mindkét ellenőrzés.",
+    "description": "Összehasonlítsa a teljes Steam-lejátszás időt két megfigyelésen keresztül, és becsülje az hozzáadott órákat naponta. Használja ugyanazt a játékot és jelentési területen mindkét ellenőrzés.",
+    "summary": "Összehasonlítsa a teljes Steam-lejátszás időt két megfigyelésen keresztül, és becsülje az hozzáadott órákat naponta. Használja ugyanazt a játékot és jelentési területen mindkét ellenőrzés.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Távolítsa el a korábbi olvasást, és osztja meg az elapasztott napok között. A Steam játékidő idle időt is tartalmazhat, és nem mér versenyképes mérkőzés órákat."
+    ]
+  },
+  "/steam-recent-playtime-share": {
+    "name": "Játékidő részaránya két hét alatt",
+    "title": "Játékidő részaránya két hét alatt · CS2",
+    "h1": "Játékidő részaránya két hét alatt",
+    "blurb": "becsülje meg, hogy egy kéthetes időszak mennyit rögzített Steam játékidőként egy játékban. A legutóbbi órák számlázása a kihagyott idő egy részévé válik.",
+    "description": "becsülje meg, hogy egy kéthetes időszak mennyit rögzített Steam játékidőként egy játékban. A legutóbbi órák számlázása a kihagyott idő egy részévé válik.",
+    "summary": "becsülje meg, hogy egy kéthetes időszak mennyit rögzített Steam játékidőként egy játékban. A legutóbbi órák számlázása a kihagyott idő egy részévé válik.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A 14 napos időtartam 336 óra. Használja az egyik játék legutóbbi lejátszásának időtartamát, hogy elkerülje a különböző játékok átlépő ülések hozzáadását."
+    ]
+  },
+  "/cs2-evidence-clip-window": {
+    "name": "Jelentéshez használt klip kezdete",
+    "title": "Jelentéshez használt klip kezdete · CS2",
+    "h1": "Jelentéshez használt klip kezdete",
+    "blurb": "Válasszon egy demo időzítőt és lead-in, hogy megtalálja a legjobb klip kezdete egy jelentés. A kontextusra közvetlenül az esemény előtt hagyjuk a helyet.",
+    "description": "Válasszon egy demo időzítőt és lead-in, hogy megtalálja a legjobb klip kezdete egy jelentés. A kontextusra közvetlenül az esemény előtt hagyjuk a helyet.",
+    "summary": "Válasszon egy demo időzítőt és lead-in, hogy megtalálja a legjobb klip kezdete egy jelentés. A kontextusra közvetlenül az esemény előtt hagyjuk a helyet.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A felvétel kezdete után elhalasztott másodperceket kell bejutni. Ha a megkeresett lead-in a felvétel előtt kezdődik, a klip nulla."
+    ]
+  },
+  "/cs2-evidence-video-frame": {
+    "name": "Esemény képkockájának megkeresése",
+    "title": "Esemény képkockájának megkeresése · CS2",
+    "h1": "Esemény képkockájának megkeresése",
+    "blurb": "A folyamatos keret-rövid CS2 rögzítésben helyezze el az esemény időjének megfelelő keretet. Egy pontos referenciát oszt meg egy felülvizsgálóval.",
+    "description": "A folyamatos keret-rövid CS2 rögzítésben helyezze el az esemény időjének megfelelő keretet. Egy pontos referenciát oszt meg egy felülvizsgálóval.",
+    "summary": "A folyamatos keret-rövid CS2 rögzítésben helyezze el az esemény időjének megfelelő keretet. Egy pontos referenciát oszt meg egy felülvizsgálóval.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Többször elapszolt másodperc a pontos rögzítési keret sebességével és az alulforgalom. A keret a nulláról kezdődik. A változó keretrendszer-szintű videó időtöltő nézetet igényel."
+    ]
+  },
+  "/steam-game-value-per-hour": {
+    "name": "Egy játékóra költsége a Steamen",
+    "title": "Egy játékóra költsége a Steamen",
+    "h1": "Egy játékóra költsége a Steamen",
+    "blurb": "Összehasonlítsa a tényleges vásárlási árát egy játék Steam lejátszásával. A történelmi szórakozási költségek becslése a rögzített óránként.",
+    "description": "Összehasonlítsa a tényleges vásárlási árát egy játék Steam lejátszásával. A történelmi szórakozási költségek becslése a rögzített óránként.",
+    "summary": "Összehasonlítsa a tényleges vásárlási árát egy játék Steam lejátszásával. A történelmi szórakozási költségek becslése a rögzített óránként.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Használja kifizetett árát, beleértve az Ön által számolni kívánt opcionális vásárlást is. A felvételt a rögzített órákkal osztjuk meg. A szabad vásárlás nullára kerülhet."
+    ]
+  },
+  "/cs2-match-session-planner": {
+    "name": "Egy alkalomba beleférő meccsek",
+    "title": "Egy alkalomba beleférő meccsek · CS2",
+    "h1": "Egy alkalomba beleférő meccsek",
+    "blurb": "Lásd, hány teljes mérkőzésre van szükség a rögzített megállóidő előtt a felmelegedés és a szeletelés után. A mérkőzés időtartamának reális becsléseivel tervezik a szezonokat.",
+    "description": "Lásd, hány teljes mérkőzésre van szükség a rögzített megállóidő előtt a felmelegedés és a szeletelés után. A mérkőzés időtartamának reális becsléseivel tervezik a szezonokat.",
+    "summary": "Lásd, hány teljes mérkőzésre van szükség a rögzített megállóidő előtt a felmelegedés és a szeletelés után. A mérkőzés időtartamának reális becsléseivel tervezik a szezonokat.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "Hűtés egyszerre. Számolja ki az időt minden mérkőzés előtt. A tényleges időtartam és a szál hosszúsága eltér, így hagyja a bufferet a kemény határidőkre."
+    ]
+  },
+  "/cs2-demo-camera-fov": {
+    "name": "Vízszintes FOV átváltása függőlegesre",
+    "title": "Vízszintes FOV átváltása függőlegesre · CS2",
+    "h1": "Vízszintes FOV átváltása függőlegesre",
+    "blurb": "A horizontális kamera látóterületet a kiválasztott szempont arányban függőleges látóterületre alakítsa át. A CS2 demo képek szerkesztésével összeférhetők a perspektívák.",
+    "description": "A horizontális kamera látóterületet a kiválasztott szempont arányban függőleges látóterületre alakítsa át. A CS2 demo képek szerkesztésével összeférhetők a perspektívák.",
+    "summary": "A horizontális kamera látóterületet a kiválasztott szempont arányban függőleges látóterületre alakítsa át. A CS2 demo képek szerkesztésével összeférhetők a perspektívák.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A kerethez használja a tényleges horizontális kamera szögét. A számítás egy rektil-lencse és központosított képet vesz igénybe, anélkül, hogy a szeletelés."
+    ]
+  },
+  "/cs2-demo-recording-drift": {
+    "name": "Demóhang elcsúszásának javítása",
+    "title": "Demóhang elcsúszásának javítása · CS2",
+    "h1": "Demóhang elcsúszásának javítása",
+    "blurb": "Számolja ki a lejátszás sebességének beállítása szükséges, hogy összhangba hozzon külön hang- és videófelvételt, amely együtt kezdődik, de más időpontokban végződik.",
+    "description": "Számolja ki a lejátszás sebességének beállítása szükséges, hogy összhangba hozzon külön hang- és videófelvételt, amely együtt kezdődik, de más időpontokban végződik.",
+    "summary": "Számolja ki a lejátszás sebességének beállítása szükséges, hogy összhangba hozzon külön hang- és videófelvételt, amely együtt kezdődik, de más időpontokban végződik.",
+    "howTo": [
+      "Változtassa meg a példaméreteket, hogy saját méréseit használja.",
+      "A hangidő a videó időtartamával oszlik meg. A sebesség százalékát a szinkronizálás után alkalmazza az audio-trackra. A rögzített offsetek külön illeszkedést igényelnek."
+    ]
   }
 }

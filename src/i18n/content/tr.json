@@ -744,5 +744,845 @@
       }
     ],
     "faq": []
+  },
+  "/passive-income-with-cs2police": {
+    "name": "CS2Police Steam adı ödülü hesaplayıcısı",
+    "title": "CS2Police Steam adı ödülü hesaplayıcısı",
+    "h1": "CS2Police Steam adı ödülü hesaplayıcısı",
+    "blurb": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
+    "description": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
+    "summary": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Süreyi tamamlamadan etiketi kaldırırsanız sayaç sıfırlanır. Doğrulanan saatleri panelinizden kontrol edin."
+    ]
+  },
+  "/cs2-reward-skin-value-matcher": {
+    "name": "Ödül için kaplama fiyatlarını karşılaştır",
+    "title": "Ödül için kaplama fiyatlarını karşılaştır · CS2",
+    "h1": "Ödül için kaplama fiyatlarını karşılaştır",
+    "blurb": "İki gün Steam cilt fiyatlarını 1.68 dolarlık isim ödülü ile karşılaştırın. Hangi fiyatın en yakın olduğunu ve hedefinden ne kadar uzakta olduğunu görmek.",
+    "description": "İki gün Steam cilt fiyatlarını 1.68 dolarlık isim ödülü ile karşılaştırın. Hangi fiyatın en yakın olduğunu ve hedefinden ne kadar uzakta olduğunu görmek.",
+    "summary": "İki gün Steam cilt fiyatlarını 1.68 dolarlık isim ödülü ile karşılaştırın. Hangi fiyatın en yakın olduğunu ve hedefinden ne kadar uzakta olduğunu görmek.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aynı günde ABD doları fiyatlarını kullanın. Bir teklif ilk alıntıyı seçer. Bu karşılaştırma, alıntılarınızı kullanır ve bir kayıt rezervasyonu yapmaz."
+    ]
+  },
+  "/cs2-reward-streak-planner": {
+    "name": "Yedi günlük ödüle kalan saat",
+    "title": "Yedi günlük ödüle kalan saat · CS2",
+    "h1": "Yedi günlük ödüle kalan saat",
+    "blurb": "Steam adınızın bir CS2Police cildine ne kadar ekstra doğrulanmış saat gerektiğini öğrenin. Ödül panosunda gösterilen son doğrulanmış toplamı kullanın.",
+    "description": "Steam adınızın bir CS2Police cildine ne kadar ekstra doğrulanmış saat gerektiğini öğrenin. Ödül panosunda gösterilen son doğrulanmış toplamı kullanın.",
+    "summary": "Steam adınızın bir CS2Police cildine ne kadar ekstra doğrulanmış saat gerektiğini öğrenin. Ödül panosunda gösterilen son doğrulanmış toplamı kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "En son yeniden ayarlandıktan sonra sayımdan başlayın. Tam bir çerçeve yedi gün sürer ve hesap başına bir ödül ile kaplanır."
+    ]
+  },
+  "/cs2-skin-order-depth": {
+    "name": "İki fiyat kademesinde alım maliyeti",
+    "title": "İki fiyat kademesinde alım maliyeti · CS2",
+    "h1": "İki fiyat kademesinde alım maliyeti",
+    "blurb": "Bir cilt listesinde iki fiyat seviyesinden satın almak için gerekli toplam miktarı tahmin edin. Çeşitli kopyalar için bütçeye çıkmadan önce mevcut miktarları kontrol edin.",
+    "description": "Bir cilt listesinde iki fiyat seviyesinden satın almak için gerekli toplam miktarı tahmin edin. Çeşitli kopyalar için bütçeye çıkmadan önce mevcut miktarları kontrol edin.",
+    "summary": "Bir cilt listesinde iki fiyat seviyesinden satın almak için gerekli toplam miktarı tahmin edin. Çeşitli kopyalar için bütçeye çıkmadan önce mevcut miktarları kontrol edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "En ucuz fiyat seviyesi ilk olarak doldurulur. Tahmin sadece iki seviyede talep edilen miktarı kapsaydı ve aynı para birimini kullanırken geçerlidir."
+    ]
+  },
+  "/cs2-skin-cost-basis": {
+    "name": "Kaplamanın ortalama alış fiyatı",
+    "title": "Kaplamanın ortalama alış fiyatı · CS2",
+    "h1": "Kaplamanın ortalama alış fiyatı",
+    "blurb": "Aynı cilt için iki satın alma birleştirin, öğe başına ortalama maliyeti bulmak. Satın alma maliyetinizi tek bir para biriminde mevcut listelerle karşılaştırın.",
+    "description": "Aynı cilt için iki satın alma birleştirin, öğe başına ortalama maliyeti bulmak. Satın alma maliyetinizi tek bir para biriminde mevcut listelerle karşılaştırın.",
+    "summary": "Aynı cilt için iki satın alma birleştirin, öğe başına ortalama maliyeti bulmak. Satın alma maliyetinizi tek bir para biriminde mevcut listelerle karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Her satın alma fiyatının miktarına göre ağırlığı. Giriş ücretlerini girdiğiniz fiyatlara dahil edin ve farklı kullanım derecelerini ayrı tutun."
+    ]
+  },
+  "/cs2-skin-wear-headroom": {
+    "name": "Float değeri ile aşınma sınırı arasındaki fark",
+    "title": "Float değeri ile aşınma sınırı arasındaki fark · CS2",
+    "h1": "Float değeri ile aşınma sınırı arasındaki fark",
+    "blurb": "CS2 cilt plakası ile bir giyim sınırı arasındaki mesafeyi ölçün. Belirli bir listeleme koltuğunun seçtiğiniz sayı sınırına ne kadar yakın olduğunu görün.",
+    "description": "CS2 cilt plakası ile bir giyim sınırı arasındaki mesafeyi ölçün. Belirli bir listeleme koltuğunun seçtiğiniz sayı sınırına ne kadar yakın olduğunu görün.",
+    "summary": "CS2 cilt plakası ile bir giyim sınırı arasındaki mesafeyi ölçün. Belirli bir listeleme koltuğunun seçtiğiniz sayı sınırına ne kadar yakın olduğunu görün.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Kontrol edilen havuzu sınırdan çıkarın. Olumsuz bir mesafe, öğenin zaten bu sınırı aştığı anlamına gelir. Oyunun değerleri ile sabit kalın."
+    ]
+  },
+  "/cs2-skin-price-alert": {
+    "name": "Hedef fiyat için gereken indirim",
+    "title": "Hedef fiyat için gereken indirim · CS2",
+    "h1": "Hedef fiyat için gereken indirim",
+    "blurb": "Bir Steam cilt listesi hedef satın alma fiyatına ulaşmak için düşen yüzde görmek gerekir. Her iki fiyat için eşleşen para birimi, giyim ve öğe varyantı kullanın.",
+    "description": "Bir Steam cilt listesi hedef satın alma fiyatına ulaşmak için düşen yüzde görmek gerekir. Her iki fiyat için eşleşen para birimi, giyim ve öğe varyantı kullanın.",
+    "summary": "Bir Steam cilt listesi hedef satın alma fiyatına ulaşmak için düşen yüzde görmek gerekir. Her iki fiyat için eşleşen para birimi, giyim ve öğe varyantı kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bu aralığı mevcut listeleme fiyatına göre ayırın. Bir hedef listede veya üstünde indirim gerektirmez. Fiyatlar sizden sağlanmaktadır."
+    ]
+  },
+  "/cs2-loadout-concentration": {
+    "name": "Kaplamanın envanter değerindeki payı",
+    "title": "Kaplamanın envanter değerindeki payı · CS2",
+    "h1": "Kaplamanın envanter değerindeki payı",
+    "blurb": "CS2 inventori değerinizin bir öğeye ne kadar koyması kontrol edin. Bu öğenin fiyat değişimi etkisi tahmin ederken, kalan stok düz kalır.",
+    "description": "CS2 inventori değerinizin bir öğeye ne kadar koyması kontrol edin. Bu öğenin fiyat değişimi etkisi tahmin ederken, kalan stok düz kalır.",
+    "summary": "CS2 inventori değerinizin bir öğeye ne kadar koyması kontrol edin. Bu öğenin fiyat değişimi etkisi tahmin ederken, kalan stok düz kalır.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bir öğenin değerini, öğe dahil tüm inventori değeri ile bölün. Aynı piyasadan ve para biriminden değerler kullanın."
+    ]
+  },
+  "/cs2-skin-savings-timeline": {
+    "name": "Kaplama almak için birikim süresi",
+    "title": "Kaplama almak için birikim süresi · CS2",
+    "h1": "Kaplama almak için birikim süresi",
+    "blurb": "Hedef cildiniz için haftalık kaç depolama ihtiyacınız olduğunu tahmin edin. Fiyatı veya haftalık miktarı farklı bir bütçeyi test etmek için ayarlayın.",
+    "description": "Hedef cildiniz için haftalık kaç depolama ihtiyacınız olduğunu tahmin edin. Fiyatı veya haftalık miktarı farklı bir bütçeyi test etmek için ayarlayın.",
+    "summary": "Hedef cildiniz için haftalık kaç depolama ihtiyacınız olduğunu tahmin edin. Fiyatı veya haftalık miktarı farklı bir bütçeyi test etmek için ayarlayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bilanço hedefinden çıkarın ve tüm bir para yatırma kadar döndürün. Sonuç sabit bir fiyat alır ve ticaretten elde edilen gelirleri içermez."
+    ]
+  },
+  "/cs2-crosshair-rgb-commands": {
+    "name": "Nişangâh RGB komutları",
+    "title": "Nişangâh RGB komutları · CS2",
+    "h1": "Nişangâh RGB komutları",
+    "blurb": "CS2 çapraz koltuk için özelleştirilmiş renk konsol komutlarına üç renk kanalını dönüştürün. Çıkışını bir konfig veya geliştiricinin konsoluna kopyalayın.",
+    "description": "CS2 çapraz koltuk için özelleştirilmiş renk konsol komutlarına üç renk kanalını dönüştürün. Çıkışını bir konfig veya geliştiricinin konsoluna kopyalayın.",
+    "summary": "CS2 çapraz koltuk için özelleştirilmiş renk konsol komutlarına üç renk kanalını dönüştürün. Çıkışını bir konfig veya geliştiricinin konsoluna kopyalayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Her kanal için 0 ile 255 arasında bir tam sayı seçin. İlk komut, kırmızı, yeşil ve mavi değerleri ayarlamadan önce özelleştirilmiş renk modunu seçer."
+    ]
+  },
+  "/cs2-crosshair-opacity-commands": {
+    "name": "Nişangâh opaklık komutları",
+    "title": "Nişangâh opaklık komutları · CS2",
+    "h1": "Nişangâh opaklık komutları",
+    "blurb": "Tanıdık bir opacity oranı CS2 tarafından kullanılan alfa değerine dönüştürün. Birleştirmeyi birlikte uygulamak için gerekli olan iki konsol komutunu oluşturun.",
+    "description": "Tanıdık bir opacity oranı CS2 tarafından kullanılan alfa değerine dönüştürün. Birleştirmeyi birlikte uygulamak için gerekli olan iki konsol komutunu oluşturun.",
+    "summary": "Tanıdık bir opacity oranı CS2 tarafından kullanılan alfa değerine dönüştürün. Birleştirmeyi birlikte uygulamak için gerekli olan iki konsol komutunu oluşturun.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Yüzdeyi 255 ile çoğaltın ve en yakın bütününe döndürün. Çapraz alfa etkinleştirin, böylece alfa ayarları etkili olur."
+    ]
+  },
+  "/cs2-radar-zoom-toggle": {
+    "name": "Radar yakınlaştırma değiştirme tuşu",
+    "title": "Radar yakınlaştırma değiştirme tuşu · CS2",
+    "h1": "Radar yakınlaştırma değiştirme tuşu",
+    "blurb": "Bir yakın görünüm ve daha geniş bir harita görünümü arasında geçiş için CS2 radar zoom çubuğu oluşturun. Üretilen bağ F6 anahtarını kullanır.",
+    "description": "Bir yakın görünüm ve daha geniş bir harita görünümü arasında geçiş için CS2 radar zoom çubuğu oluşturun. Üretilen bağ F6 anahtarını kullanır.",
+    "summary": "Bir yakın görünüm ve daha geniş bir harita görünümü arasında geçiş için CS2 radar zoom çubuğu oluşturun. Üretilen bağ F6 anahtarını kullanır.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "İki farklı radar ölçeği değerini seçin. Komut kullanmadan önce mevcut F6 bağlantınızı kontrol edin çünkü yeni bağlantı onu değiştirir."
+    ]
+  },
+  "/cs2-volume-toggle-bind": {
+    "name": "Ses düzeyi değiştirme tuşu",
+    "title": "Ses düzeyi değiştirme tuşu · CS2",
+    "h1": "Ses düzeyi değiştirme tuşu",
+    "blurb": "İki CS2 ana hacim seviyeleri arasında tek anahtarlı bir geçiş oluşturun. Yüzde oranları, hacim komutunun beklediği ondalık değerlere dönüştürür.",
+    "description": "İki CS2 ana hacim seviyeleri arasında tek anahtarlı bir geçiş oluşturun. Yüzde oranları, hacim komutunun beklediği ondalık değerlere dönüştürür.",
+    "summary": "İki CS2 ana hacim seviyeleri arasında tek anahtarlı bir geçiş oluşturun. Yüzde oranları, hacim komutunun beklediği ondalık değerlere dönüştürür.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "F7'yi bağlayan çıkışlar. F7'nin kullanmadan önce zaten atandığını kontrol edin. Geçişin rahatsız edici hissettiği takdirde daha yüksek sesli ayarları düşürün."
+    ]
+  },
+  "/cs2-hud-safezone": {
+    "name": "HUD kenar boşluğu komutları",
+    "title": "HUD kenar boşluğu komutları · CS2",
+    "h1": "HUD kenar boşluğu komutları",
+    "blurb": "İki konsol komutları ile horizontal ve dikey HUD marjlarını bağımsız olarak ayarlayın. Ekran üzerinde önemli bilgileri rahat bir görünüm alanında tutun.",
+    "description": "İki konsol komutları ile horizontal ve dikey HUD marjlarını bağımsız olarak ayarlayın. Ekran üzerinde önemli bilgileri rahat bir görünüm alanında tutun.",
+    "summary": "İki konsol komutları ile horizontal ve dikey HUD marjlarını bağımsız olarak ayarlayın. Ekran üzerinde önemli bilgileri rahat bir görünüm alanında tutun.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Güvenli bölge ölçeğini 0.85 ile 1 arasında girin. Daha küçük bir ölçek, ilgili HUD kenarını içeriye taşıyor. Ayarları karşılaştırmadan önce orijinal değerlerinizi kaydedin."
+    ]
+  },
+  "/cs2-practice-round-duration": {
+    "name": "Antrenman raundu süresi",
+    "title": "Antrenman raundu süresi · CS2",
+    "h1": "Antrenman raundu süresi",
+    "blurb": "Özel bir CS2 uygulama sunucusu için yuvarlak uzunluk ayarları oluşturun. Standart, defuz ve rehin yuvarlak tiplerine eşleşen uzunlukları uygulayın.",
+    "description": "Özel bir CS2 uygulama sunucusu için yuvarlak uzunluk ayarları oluşturun. Standart, defuz ve rehin yuvarlak tiplerine eşleşen uzunlukları uygulayın.",
+    "summary": "Özel bir CS2 uygulama sunucusu için yuvarlak uzunluk ayarları oluşturun. Standart, defuz ve rehin yuvarlak tiplerine eşleşen uzunlukları uygulayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "İstediğiniz süre için dakika kullanın. Bir sonraki tur başlamadan önce kontrol ettiğiniz bir uygulama sunucusuna komutları uygulayın."
+    ]
+  },
+  "/cs2-practice-buy-window": {
+    "name": "Antrenmanda satın alma süresi",
+    "title": "Antrenmanda satın alma süresi · CS2",
+    "h1": "Antrenmanda satın alma süresi",
+    "blurb": "Özel bir sunucu satın alma penceresini dakikalar ve saniye içinde oluşturun. Bir sonraki uygulama turunuz için doğru bir şekilde ölçeklenmiş bir satın alma zaman ayarını kopyalayın.",
+    "description": "Özel bir sunucu satın alma penceresini dakikalar ve saniye içinde oluşturun. Bir sonraki uygulama turunuz için doğru bir şekilde ölçeklenmiş bir satın alma zaman ayarını kopyalayın.",
+    "summary": "Özel bir sunucu satın alma penceresini dakikalar ve saniye içinde oluşturun. Bir sonraki uygulama turunuz için doğru bir şekilde ölçeklenmiş bir satın alma zaman ayarını kopyalayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Satın alma süresi komutu saniye alır. İki girişleri birleştirin ve yeni bir tur öncesinde sonuçları kendi uygulama sunucunuzda uygulayın."
+    ]
+  },
+  "/cs2-demo-time-to-tick": {
+    "name": "Demo zamanını tick değerine çevirme",
+    "title": "Demo zamanını tick değerine çevirme · CS2",
+    "h1": "Demo zamanını tick değerine çevirme",
+    "blurb": "Bir demo zamanını kaydetme tick oranını kullanarak bir playback tick'e dönüştürün. Sonuçları bir CS2 demo'da inceleme için bir an bulmak için kullanın.",
+    "description": "Bir demo zamanını kaydetme tick oranını kullanarak bir playback tick'e dönüştürün. Sonuçları bir CS2 demo'da inceleme için bir an bulmak için kullanın.",
+    "summary": "Bir demo zamanını kaydetme tick oranını kullanarak bir playback tick'e dönüştürün. Sonuçları bir CS2 demo'da inceleme için bir an bulmak için kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Demon başlangıçtan ölçün ve bu kayıt için tick oranını girin. Bir video'da yapılan duraklar ve düzenlemeler zamanlamalarını telafi edebilir."
+    ]
+  },
+  "/cs2-mousepad-turn-coverage": {
+    "name": "Mousepad üzerinde dönüş açısı",
+    "title": "Mousepad üzerinde dönüş açısı · CS2",
+    "h1": "Mousepad üzerinde dönüş açısı",
+    "blurb": "Kullanılabilir pad genişliği üzerinden tek bir fare kaydırma açısı mevcut dönüş açısı hesaplayın. Büyük dönüşler için plan pozisyonu ve hassasiyet.",
+    "description": "Kullanılabilir pad genişliği üzerinden tek bir fare kaydırma açısı mevcut dönüş açısı hesaplayın. Büyük dönüşler için plan pozisyonu ve hassasiyet.",
+    "summary": "Kullanılabilir pad genişliği üzerinden tek bir fare kaydırma açısı mevcut dönüş açısı hesaplayın. Büyük dönüşler için plan pozisyonu ve hassasiyet.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Kullanılabilir seyahatleri tam dönüşte ölçülen mesafeye göre bölün ve 360 ile çoğaltın. Tablo tarafından işgal edilen masa alanı hariç tutun."
+    ]
+  },
+  "/cs2-dpi-deviation": {
+    "name": "Fare DPI sapması",
+    "title": "Fare DPI sapması · CS2",
+    "h1": "Fare DPI sapması",
+    "blurb": "Ölçülen fare sayısını bilinen bir seyahat mesafesinde reklamlanan DPI ile karşılaştırın. Sensör kalibrasyonunun ayarlardan ne kadar farklı olduğunu tahmin edin.",
+    "description": "Ölçülen fare sayısını bilinen bir seyahat mesafesinde reklamlanan DPI ile karşılaştırın. Sensör kalibrasyonunun ayarlardan ne kadar farklı olduğunu tahmin edin.",
+    "summary": "Ölçülen fare sayısını bilinen bir seyahat mesafesinde reklamlanan DPI ile karşılaştırın. Sensör kalibrasyonunun ayarlardan ne kadar farklı olduğunu tahmin edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bir düz çizgide hareket edin ve bir ölçüm aracından kaynak sayılar kullanın. Sentimetreyi inçlere dönüştürmek, karşılaştırmadan önce inç başına sayılar."
+    ]
+  },
+  "/cs2-flick-correction": {
+    "name": "Flick sonrası hassasiyet düzeltme",
+    "title": "Flick sonrası hassasiyet düzeltme · CS2",
+    "h1": "Flick sonrası hassasiyet düzeltme",
+    "blurb": "Sınav hassasiyetini tutarlı bir flick overshoot veya undershoot sonra tahmin edin. Tekrarlanan ölçümler kullanın, amaçlı ve gerçek dönüş açıları.",
+    "description": "Sınav hassasiyetini tutarlı bir flick overshoot veya undershoot sonra tahmin edin. Tekrarlanan ölçümler kullanın, amaçlı ve gerçek dönüş açıları.",
+    "summary": "Sınav hassasiyetini tutarlı bir flick overshoot veya undershoot sonra tahmin edin. Tekrarlanan ölçümler kullanın, amaçlı ve gerçek dönüş açıları.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aksiyon hassasiyetinizi ölçün, ölçülen açıdan bölünmüş hedef açıdan. Uygulamadan önce pratikte ayarlanmış değerleri deneyin."
+    ]
+  },
+  "/cs2-aim-speed": {
+    "name": "Dakikada vurulan hedef sayısı",
+    "title": "Dakikada vurulan hedef sayısı · CS2",
+    "h1": "Dakikada vurulan hedef sayısı",
+    "blurb": "Ölçüm hedefleri, zamanlı bir hedef çarpmasından dakikada vurulur. Tekrarlayan denemeleri aynı hedef boyutu, hareket kuralları ve oturum uzunluğu kullanarak karşılaştırın.",
+    "description": "Ölçüm hedefleri, zamanlı bir hedef çarpmasından dakikada vurulur. Tekrarlayan denemeleri aynı hedef boyutu, hareket kuralları ve oturum uzunluğu kullanarak karşılaştırın.",
+    "summary": "Ölçüm hedefleri, zamanlı bir hedef çarpmasından dakikada vurulur. Tekrarlayan denemeleri aynı hedef boyutu, hareket kuralları ve oturum uzunluğu kullanarak karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Sadece doğrulanmış hitler ve aktif tahıl süresi kullanın. Durumları kaldırmak, oturumlar boyunca oran karşılaştırılabilir tutar."
+    ]
+  },
+  "/cs2-aim-drill-efficiency": {
+    "name": "İsabet oranına göre antrenman puanı",
+    "title": "İsabet oranına göre antrenman puanı · CS2",
+    "h1": "İsabet oranına göre antrenman puanı",
+    "blurb": "Bir zamanlı hedef çarpışmayı, hit hızını ve doğruluğunu bir araya getirerek puanlayın. Daha hızlı ateş ettiğiniz oturumları karşılaştırın, kayıp sayısını da değiştirin.",
+    "description": "Bir zamanlı hedef çarpışmayı, hit hızını ve doğruluğunu bir araya getirerek puanlayın. Daha hızlı ateş ettiğiniz oturumları karşılaştırın, kayıp sayısını da değiştirin.",
+    "summary": "Bir zamanlı hedef çarpışmayı, hit hızını ve doğruluğunu bir araya getirerek puanlayın. Daha hızlı ateş ettiğiniz oturumları karşılaştırın, kayıp sayısını da değiştirin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Dakikada çok sayıda vurulan atışların payı ile karşılaştırıldığında. Bu uygulama puanları sadece tahıl koşulları karşılaştırılabilir olduğunda anlamına gelir."
+    ]
+  },
+  "/cs2-reaction-distance": {
+    "name": "Tepki süresinde alınan yol",
+    "title": "Tepki süresinde alınan yol · CS2",
+    "h1": "Tepki süresinde alınan yol",
+    "blurb": "Bir hareketli hedef ölçülen tepki süresi boyunca ne kadar uzakta seyahat ettiğini tahmin edin. Aynı senaryoda demo hareket hızı ve geçici kullanın.",
+    "description": "Bir hareketli hedef ölçülen tepki süresi boyunca ne kadar uzakta seyahat ettiğini tahmin edin. Aynı senaryoda demo hareket hızı ve geçici kullanın.",
+    "summary": "Bir hareketli hedef ölçülen tepki süresi boyunca ne kadar uzakta seyahat ettiğini tahmin edin. Aynı senaryoda demo hareket hızı ve geçici kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Oyunun birimlerinde hareketleri saniyede tepki süresi ile çoğaltın. Yön değişiklikleri ve hızlanma gerçek taşınmayı etkiler."
+    ]
+  },
+  "/cs2-target-angular-size": {
+    "name": "Hedefin açısal boyutu",
+    "title": "Hedefin açısal boyutu · CS2",
+    "h1": "Hedefin açısal boyutu",
+    "blurb": "Bir hedefe kaplı görsel açıyı genişliğinden ve mesafesinden tahmin edin. İki hedef uygulama ayarları arasındaki hedef boyutlarını karşılaştırın.",
+    "description": "Bir hedefe kaplı görsel açıyı genişliğinden ve mesafesinden tahmin edin. İki hedef uygulama ayarları arasındaki hedef boyutlarını karşılaştırın.",
+    "summary": "Bir hedefe kaplı görsel açıyı genişliğinden ve mesafesinden tahmin edin. İki hedef uygulama ayarları arasındaki hedef boyutlarını karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aynı uzunluk birimi genişlik ve mesafe için kullanın. Formül, hedef yüzünüze ve görüşünüzün merkezinde yer alır."
+    ]
+  },
+  "/cs2-practice-intervals": {
+    "name": "Nişan antrenmanı aralık planı",
+    "title": "Nişan antrenmanı aralık planı · CS2",
+    "h1": "Nişan antrenmanı aralık planı",
+    "blurb": "Tam uygulama aralıklarını sabit bir oturumda, boşluklar da dahil olmak üzere ayarlayın. Sessizliğinizin bitmeden önce ne kadar tam denemeler yapılacağını görün.",
+    "description": "Tam uygulama aralıklarını sabit bir oturumda, boşluklar da dahil olmak üzere ayarlayın. Sessizliğinizin bitmeden önce ne kadar tam denemeler yapılacağını görün.",
+    "summary": "Tam uygulama aralıklarını sabit bir oturumda, boşluklar da dahil olmak üzere ayarlayın. Sessizliğinizin bitmeden önce ne kadar tam denemeler yapılacağını görün.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Sadece denemeler arasında dinlenir. Son denemeler, bir sürüş kesintisi olmadan oturum sınırında tam olarak sona erebilir."
+    ]
+  },
+  "/cs2-monitor-pixel-density": {
+    "name": "Monitör piksel yoğunluğu",
+    "title": "Monitör piksel yoğunluğu · CS2",
+    "h1": "Monitör piksel yoğunluğu",
+    "blurb": "Görüntü keskinliğini, diagonal boyut ve piksel boyutları kullanarak yerli çözünürlüğünde karşılaştırın. CS2'yi farklı monitörler arasında hareket ederken yararlıdır.",
+    "description": "Görüntü keskinliğini, diagonal boyut ve piksel boyutları kullanarak yerli çözünürlüğünde karşılaştırın. CS2'yi farklı monitörler arasında hareket ederken yararlıdır.",
+    "summary": "Görüntü keskinliğini, diagonal boyut ve piksel boyutları kullanarak yerli çözünürlüğünde karşılaştırın. CS2'yi farklı monitörler arasında hareket ederken yararlıdır.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Görünür diagonal inçlerde ölçülür. Diagonal pikselleri inç başına yerli pikseller elde etmek için fiziksel diagonal ile bölün."
+    ]
+  },
+  "/cs2-monitor-view-angle": {
+    "name": "Monitörün yatay görüş açısı",
+    "title": "Monitörün yatay görüş açısı · CS2",
+    "h1": "Monitörün yatay görüş açısı",
+    "blurb": "Monitörün koltuğunda yer aldığı yatay açıyı tahmin edin. Bir CS2 ayarını düzenlerken masa mesafesini ve genişliğini karşılaştırın.",
+    "description": "Monitörün koltuğunda yer aldığı yatay açıyı tahmin edin. Bir CS2 ayarını düzenlerken masa mesafesini ve genişliğini karşılaştırın.",
+    "summary": "Monitörün koltuğunda yer aldığı yatay açıyı tahmin edin. Bir CS2 ayarını düzenlerken masa mesafesini ve genişliğini karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Görünür monitör genişliği ve göz mesafesini cm'de ölçmek. Hesaplama, merkezinden görülebilen düz bir ekranı kabul eder."
+    ]
+  },
+  "/cs2-black-bar-width": {
+    "name": "Siyah kenar çubuklarının genişliği",
+    "title": "Siyah kenar çubuklarının genişliği · CS2",
+    "h1": "Siyah kenar çubuklarının genişliği",
+    "blurb": "Her bir yan çubuğun genişliğini, daha dar bir oyun yönü oranı daha geniş bir ekran için ayarlandığında hesaplayın. Yerli ekran boyutlarını kullanın.",
+    "description": "Her bir yan çubuğun genişliğini, daha dar bir oyun yönü oranı daha geniş bir ekran için ayarlandığında hesaplayın. Yerli ekran boyutlarını kullanın.",
+    "summary": "Her bir yan çubuğun genişliğini, daha dar bir oyun yönü oranı daha geniş bir ekran için ayarlandığında hesaplayın. Yerli ekran boyutlarını kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Tam ekran yüksekliğini sabit tutun ve görüntüyi merkeze koyun. Bu, görünüm koruyucu ölçekleme ile pillarbox genişlikleri sağlar."
+    ]
+  },
+  "/cs2-render-scale-load": {
+    "name": "Çözünürlük ölçeğine göre piksel sayısı",
+    "title": "Çözünürlük ölçeğine göre piksel sayısı · CS2",
+    "h1": "Çözünürlük ölçeğine göre piksel sayısı",
+    "blurb": "Bir lineer render ölçeğinin çerçevede çekilen toplam pikselleri nasıl değiştiğini görün. Oyun performansını test etmeden önce çalışma yükü değişikliğini tahmin edin.",
+    "description": "Bir lineer render ölçeğinin çerçevede çekilen toplam pikselleri nasıl değiştiğini görün. Oyun performansını test etmeden önce çalışma yükü değişikliğini tahmin edin.",
+    "summary": "Bir lineer render ölçeğinin çerçevede çekilen toplam pikselleri nasıl değiştiğini görün. Oyun performansını test etmeden önce çalışma yükü değişikliğini tahmin edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Hem genişlik hem de yükseklik ölçeği bir araya gelir, bu nedenle piksel sayımı ölçeğin çeyreğiyle değişir. Bu, FPS tahmin etmek yerine piksel ölçer."
+    ]
+  },
+  "/cs2-mouse-polling-interval": {
+    "name": "Fare yoklama aralıklarını karşılaştır",
+    "title": "Fare yoklama aralıklarını karşılaştır · CS2",
+    "h1": "Fare yoklama aralıklarını karşılaştır",
+    "blurb": "İki fare sorgulama oranları için ortalama örnekleme bekleyin karşılaştırın. Cihaz ayarlarını değiştirirken ideal giriş örnekleme farkı tahmin edin.",
+    "description": "İki fare sorgulama oranları için ortalama örnekleme bekleyin karşılaştırın. Cihaz ayarlarını değiştirirken ideal giriş örnekleme farkı tahmin edin.",
+    "summary": "İki fare sorgulama oranları için ortalama örnekleme bekleyin karşılaştırın. Cihaz ayarlarını değiştirirken ideal giriş örnekleme farkı tahmin edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Eşit zamanlı olaylar için, ortalama bekleme yarı bir anket aralığıdır. İşletim sistemi ve oyun işleme ayrı gecikmeler eklemek."
+    ]
+  },
+  "/cs2-scanout-delay": {
+    "name": "Ekran tarama süresi",
+    "title": "Ekran tarama süresi · CS2",
+    "h1": "Ekran tarama süresi",
+    "blurb": "Bir ekran tarama üst-alt bir ekran pozisyonuna ulaştığında tahmin edin. Hedef pozisyonunu karşılaştırın ve ayarları basit bir modelde yenilemek.",
+    "description": "Bir ekran tarama üst-alt bir ekran pozisyonuna ulaştığında tahmin edin. Hedef pozisyonunu karşılaştırın ve ayarları basit bir modelde yenilemek.",
+    "summary": "Bir ekran tarama üst-alt bir ekran pozisyonuna ulaştığında tahmin edin. Hedef pozisyonunu karşılaştırın ve ayarları basit bir modelde yenilemek.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Ekranın vertikal parçası ile yenileme aralığını çoğaltın. Çözüm, panel işleme ve piksel yanıt belirsizlik katar."
+    ]
+  },
+  "/cs2-video-storage": {
+    "name": "Maç kaydı için depolama alanı",
+    "title": "Maç kaydı için depolama alanı · CS2",
+    "h1": "Maç kaydı için depolama alanı",
+    "blurb": "Video bitrate, ses bitrate ve süresi ile bir maç kaydı için gerekli tahmini depolama. Kaplamadan önce mevcut disk alanını planlayın.",
+    "description": "Video bitrate, ses bitrate ve süresi ile bir maç kaydı için gerekli tahmini depolama. Kaplamadan önce mevcut disk alanını planlayın.",
+    "summary": "Video bitrate, ses bitrate ve süresi ile bir maç kaydı için gerekli tahmini depolama. Kaplamadan önce mevcut disk alanını planlayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Video ve ses bitratları birleştirin, uzunlukla çoğaltın ve bitleri byte dönüştürün. 10 gigabit konteyner üstü dışlanır."
+    ]
+  },
+  "/cs2-clip-bitrate-budget": {
+    "name": "Klip boyutu sınırına göre bit hızı",
+    "title": "Klip boyutu sınırına göre bit hızı · CS2",
+    "h1": "Klip boyutu sınırına göre bit hızı",
+    "blurb": "Bir CS2 klibi için mevcut video bitrateyi bir dosya boyutu sınırı altında bul. Ses ve küçük bir konteyner için rezervasyon alanı.",
+    "description": "Bir CS2 klibi için mevcut video bitrateyi bir dosya boyutu sınırı altında bul. Ses ve küçük bir konteyner için rezervasyon alanı.",
+    "summary": "Bir CS2 klibi için mevcut video bitrateyi bir dosya boyutu sınırı altında bul. Ses ve küçük bir konteyner için rezervasyon alanı.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "10 megabit kullanın. Paketleme için yüzde 3 rezervasyon yapın, ses bitrateyi altlayın ve kalan video bütçesini sıfırda tutun."
+    ]
+  },
+  "/cs2-frame-budget-headroom": {
+    "name": "Kare başına zaman payı",
+    "title": "Kare başına zaman payı · CS2",
+    "h1": "Kare başına zaman payı",
+    "blurb": "Bir ölçülen çerçeve zamanını monitörünüzün yenileme süresi ile karşılaştırın. Bir sonraki yenilemeye kadar kaç milisekonda kalacak.",
+    "description": "Bir ölçülen çerçeve zamanını monitörünüzün yenileme süresi ile karşılaştırın. Bir sonraki yenilemeye kadar kaç milisekonda kalacak.",
+    "summary": "Bir ölçülen çerçeve zamanını monitörünüzün yenileme süresi ile karşılaştırın. Bir sonraki yenilemeye kadar kaç milisekonda kalacak.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Ölçülen çerçeve süresini yenileme aralığından çıkarın. Olumsuz bir sonuç, bu basit zamanlama karşılaştırmasında kaybolan bir tarih gösterir."
+    ]
+  },
+  "/cs2-frame-spike-cost": {
+    "name": "Takılan karenin kapladığı yenileme sayısı",
+    "title": "Takılan karenin kapladığı yenileme sayısı · CS2",
+    "h1": "Takılan karenin kapladığı yenileme sayısı",
+    "blurb": "Bir tek uzun çerçeve aralığının ne kadarını tahmin edin. Ortalama FPS sağlıklı görünürse bile izole edilmiş hitler teşhis edin.",
+    "description": "Bir tek uzun çerçeve aralığının ne kadarını tahmin edin. Ortalama FPS sağlıklı görünürse bile izole edilmiş hitler teşhis edin.",
+    "summary": "Bir tek uzun çerçeve aralığının ne kadarını tahmin edin. Ortalama FPS sağlıklı görünürse bile izole edilmiş hitler teşhis edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Sıcaklık süresini yenileme aralığı ile bölün ve yuvarlayın. Tahmin sabit bir yenilemeyi kabul eder ve sunum kuve davranışını görmezden gelir."
+    ]
+  },
+  "/cs2-benchmark-repeatability": {
+    "name": "Performans testleri arasındaki sapma",
+    "title": "Performans testleri arasındaki sapma · CS2",
+    "h1": "Performans testleri arasındaki sapma",
+    "blurb": "Üç referans yönünün aralığını ortalarına göre karşılaştırın. Bir ayar değişikliğinin etkisini gizleyebileceğini kontrol edin.",
+    "description": "Üç referans yönünün aralığını ortalarına göre karşılaştırın. Bir ayar değişikliğinin etkisini gizleyebileceğini kontrol edin.",
+    "summary": "Üç referans yönünün aralığını ortalarına göre karşılaştırın. Bir ayar değişikliğinin etkisini gizleyebileceğini kontrol edin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aynı sahne, ayarlar ve ölçüm penceresi kullanın tüm üç FPS okuma için. Daha küçük bir ilişki aralığı daha yakın anlaşma gösterir."
+    ]
+  },
+  "/cs2-fps-per-watt": {
+    "name": "Watt başına performans",
+    "title": "Watt başına performans · CS2",
+    "h1": "Watt başına performans",
+    "blurb": "PC yapılandırmalarını aynı CS2 referans sırasında Watt başına ortalama FPS kullanarak karşılaştırın. Güç ölçüm konumunu koşullar boyunca tutar.",
+    "description": "PC yapılandırmalarını aynı CS2 referans sırasında Watt başına ortalama FPS kullanarak karşılaştırın. Güç ölçüm konumunu koşullar boyunca tutar.",
+    "summary": "PC yapılandırmalarını aynı CS2 referans sırasında Watt başına ortalama FPS kullanarak karşılaştırın. Güç ölçüm konumunu koşullar boyunca tutar.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "FPS, aynı aralıkta güç anlamına gelir. Duvar güç ve bileşen telemeti, sistemin farklı bölümlerini ölçer."
+    ]
+  },
+  "/cs2-stream-upload-headroom": {
+    "name": "Yayında kalan yükleme kapasitesi",
+    "title": "Yayında kalan yükleme kapasitesi · CS2",
+    "h1": "Yayında kalan yükleme kapasitesi",
+    "blurb": "CS2 maçını aktarırken ne kadar yükleme kapasitesi kalır kontrol edin. Ses, video ve kullanıcı tarafından seçilen bir üst başlık ücreti içerir.",
+    "description": "CS2 maçını aktarırken ne kadar yükleme kapasitesi kalır kontrol edin. Ses, video ve kullanıcı tarafından seçilen bir üst başlık ücreti içerir.",
+    "summary": "CS2 maçını aktarırken ne kadar yükleme kapasitesi kalır kontrol edin. Ses, video ve kullanıcı tarafından seçilen bir üst başlık ücreti içerir.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Akış bitratları ve alt çekim ölçülen yükleme hızı öncesinde ekleyin. Negatif ana odası, planlanan akımın ölçülen bağlantıyı aştığı anlamına gelir."
+    ]
+  },
+  "/cs2-ping-jitter-sample": {
+    "name": "Ping ölçümleri arasındaki dalgalanma",
+    "title": "Ping ölçümleri arasındaki dalgalanma · CS2",
+    "h1": "Ping ölçümleri arasındaki dalgalanma",
+    "blurb": "Kısa süreli ping değişimi dört aralıklı okuma tahmin. Sadece ortalama bir ping'in gizleyebileceği istikrarsız zamanlamayı bul.",
+    "description": "Kısa süreli ping değişimi dört aralıklı okuma tahmin. Sadece ortalama bir ping'in gizleyebileceği istikrarsız zamanlamayı bul.",
+    "summary": "Kısa süreli ping değişimi dört aralıklı okuma tahmin. Sadece ortalama bir ping'in gizleyebileceği istikrarsız zamanlamayı bul.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Orta okuma ile ilgili bölümler arasındaki mutlak farklılıklar. Düzenli tutun ve aynı son noktaya karşı dörtü ölçün."
+    ]
+  },
+  "/cs2-packet-loss-upper-bound": {
+    "name": "Kayıpsız örneklemde paket kaybı üst sınırı",
+    "title": "Kayıpsız örneklemde paket kaybı üst sınırı · CS2",
+    "h1": "Kayıpsız örneklemde paket kaybı üst sınırı",
+    "blurb": "Tek taraflı bir paket kaybı için yüzde 95 üst bağlantıyı, sıfır kayıp paketlerle yapılan bir testten sonra tahmin edin. Örnek boyutunun güvenini nasıl etkilediğini görmek.",
+    "description": "Tek taraflı bir paket kaybı için yüzde 95 üst bağlantıyı, sıfır kayıp paketlerle yapılan bir testten sonra tahmin edin. Örnek boyutunun güvenini nasıl etkilediğini görmek.",
+    "summary": "Tek taraflı bir paket kaybı için yüzde 95 üst bağlantıyı, sıfır kayıp paketlerle yapılan bir testten sonra tahmin edin. Örnek boyutunun güvenini nasıl etkilediğini görmek.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bağımsız paketler, sürekli kayıp olasılığı ile alın. Bursty ağ koşulları bu varsayımı ihlal eder ve daha uzun gözlemlere ihtiyaç duyar."
+    ]
+  },
+  "/cs2-demo-download-time": {
+    "name": "Demo indirme süresi",
+    "title": "Demo indirme süresi · CS2",
+    "h1": "Demo indirme süresi",
+    "blurb": "Bir demo indirme süresinin dosya boyutunu ve ölçülen bağlantı hızı kullanarak ne kadar sürdüğünü tahmin edin. Birden fazla kayıt hazırlanırken yararlıdır.",
+    "description": "Bir demo indirme süresinin dosya boyutunu ve ölçülen bağlantı hızı kullanarak ne kadar sürdüğünü tahmin edin. Birden fazla kayıt hazırlanırken yararlıdır.",
+    "summary": "Bir demo indirme süresinin dosya boyutunu ve ölçülen bağlantı hızı kullanarak ne kadar sürdüğünü tahmin edin. Birden fazla kayıt hazırlanırken yararlıdır.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Saniyede 10 megabit ve 1 megabit kullanın. Dosya boyutunu bitler halinde bölün. Sunucu sınırları ve üst başlık beklemeyi uzatabilir."
+    ]
+  },
+  "/cs2-opening-duel-impact": {
+    "name": "Açılış düellosu farkı",
+    "title": "Açılış düellosu farkı · CS2",
+    "h1": "Açılış düellosu farkı",
+    "blurb": "İlk ölümleri ve ilk ölümleri 100 turda karşılaştırın. Bir oyuncunun açma avantajını ne sıklıkta oluşturduğunu veya vereceğini ölçmek.",
+    "description": "İlk ölümleri ve ilk ölümleri 100 turda karşılaştırın. Bir oyuncunun açma avantajını ne sıklıkta oluşturduğunu veya vereceğini ölçmek.",
+    "summary": "İlk ölümleri ve ilk ölümleri 100 turda karşılaştırın. Bir oyuncunun açma avantajını ne sıklıkta oluşturduğunu veya vereceğini ölçmek.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Açılış ölümleri açılım ölümlerinden ve döngülerle ölçeklenir. Oyuncu için tek turda bir açılış etkinliği sayın."
+    ]
+  },
+  "/cs2-trade-coverage": {
+    "name": "Takası alınan ölümlerin oranı",
+    "title": "Takası alınan ölümlerin oranı · CS2",
+    "h1": "Takası alınan ölümlerin oranı",
+    "blurb": "Bir takım ticareti ile takip edilen oyuncu ölümlerinin payını ölçmek. Aynı ticaret penceresi ve demo inceleme kurallarını kullanarak takımları karşılaştırın.",
+    "description": "Bir takım ticareti ile takip edilen oyuncu ölümlerinin payını ölçmek. Aynı ticaret penceresi ve demo inceleme kurallarını kullanarak takımları karşılaştırın.",
+    "summary": "Bir takım ticareti ile takip edilen oyuncu ölümlerinin payını ölçmek. Aynı ticaret penceresi ve demo inceleme kurallarını kullanarak takımları karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Tüm ölümler ile ticaret ölümü bölünür. Bir ölüm sayın ve örneklerinizin üzerinde tutarlı bir zaman penceresi uygulayın."
+    ]
+  },
+  "/cs2-clutch-expectation": {
+    "name": "Beklentiye göre clutch galibiyetleri",
+    "title": "Beklentiye göre clutch galibiyetleri · CS2",
+    "h1": "Beklentiye göre clutch galibiyetleri",
+    "blurb": "Gerçek kazançları seçilen referans oranında beklenen sayı ile karşılaştırın. Bir zamanlar bir çarpışma durumunu değerlendirin.",
+    "description": "Gerçek kazançları seçilen referans oranında beklenen sayı ile karşılaştırın. Bir zamanlar bir çarpışma durumunu değerlendirin.",
+    "summary": "Gerçek kazançları seçilen referans oranında beklenen sayı ile karşılaştırın. Bir zamanlar bir çarpışma durumunu değerlendirin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Referans kazanç oranı ile çoğaltma denemeleri, sonra gözlemlenen kazançlardan beklenen kazançları altlayın. Bir-birine ve daha büyük çubukları ayrı tutun."
+    ]
+  },
+  "/cs2-side-win-gap": {
+    "name": "CT ve T kazanma oranı farkı",
+    "title": "CT ve T kazanma oranı farkı · CS2",
+    "h1": "CT ve T kazanma oranı farkı",
+    "blurb": "CT ve T yuvarlak kazanma oranlarını farklı örnek boyutları üzerinden karşılaştırın. Hangi sayfayı daha yakından demo incelemesine layık bulabilirsiniz.",
+    "description": "CT ve T yuvarlak kazanma oranlarını farklı örnek boyutları üzerinden karşılaştırın. Hangi sayfayı daha yakından demo incelemesine layık bulabilirsiniz.",
+    "summary": "CT ve T yuvarlak kazanma oranlarını farklı örnek boyutları üzerinden karşılaştırın. Hangi sayfayı daha yakından demo incelemesine layık bulabilirsiniz.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Her yan hızı ayrı olarak hesaplayın, ardından T hızı CT hızından çıkarın. Pozitif bir boşluk, CT örneğinin daha sık kazanması anlamına gelir."
+    ]
+  },
+  "/cs2-pistol-conversion": {
+    "name": "Tabanca raundu sonrası kazanma oranı",
+    "title": "Tabanca raundu sonrası kazanma oranı · CS2",
+    "h1": "Tabanca raundu sonrası kazanma oranı",
+    "blurb": "Bir silah döngüsü kazananın iki döngü başlangıç olarak ne sıklıkta olduğunu ölçmek. Track, pist sonuçlarından ayrı takip döngüleri kaybetti.",
+    "description": "Bir silah döngüsü kazananın iki döngü başlangıç olarak ne sıklıkta olduğunu ölçmek. Track, pist sonuçlarından ayrı takip döngüleri kaybetti.",
+    "summary": "Bir silah döngüsü kazananın iki döngü başlangıç olarak ne sıklıkta olduğunu ölçmek. Track, pist sonuçlarından ayrı takip döngüleri kaybetti.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Ekibinizin silahını kazandığı ve bir sonraki turda oynadığı sadece yarı sayın. Kazanma sayısı, kazanan silah ile bölünür."
+    ]
+  },
+  "/cs2-bomb-plant-round-rate": {
+    "name": "Bomba kurulan ve kurulmayan raundlarda galibiyet",
+    "title": "Bomba kurulan ve kurulmayan raundlarda galibiyet · CS2",
+    "h1": "Bomba kurulan ve kurulmayan raundlarda galibiyet",
+    "blurb": "T-Side yuvarlak sonuçları bir bomba tesisi ile ve olmadan karşılaştırın. İki durum arasındaki farkı ölçmek için demo etiketleri kullanın.",
+    "description": "T-Side yuvarlak sonuçları bir bomba tesisi ile ve olmadan karşılaştırın. İki durum arasındaki farkı ölçmek için demo etiketleri kullanın.",
+    "summary": "T-Side yuvarlak sonuçları bir bomba tesisi ile ve olmadan karşılaştırın. İki durum arasındaki farkı ölçmek için demo etiketleri kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Her iki kazanç oranını da hesaplayın ve bitki olmayan oranını düşürün. Bu açıklayıcı boşluk ayrıca hangi döngüleri bir bitkiye ulaşmak için yeterince güçlü olanı yansıtıyor."
+    ]
+  },
+  "/cs2-support-damage-share": {
+    "name": "Bomba hasarının payı",
+    "title": "Bomba hasarının payı · CS2",
+    "h1": "Bomba hasarının payı",
+    "blurb": "Bir oyuncunun CS2 hasarının granağlardan kaynaklanan parçası hesaplayın. Role ve haritaları eşdeğer maç örnekleri üzerinden karşılaştırın.",
+    "description": "Bir oyuncunun CS2 hasarının granağlardan kaynaklanan parçası hesaplayın. Role ve haritaları eşdeğer maç örnekleri üzerinden karşılaştırın.",
+    "summary": "Bir oyuncunun CS2 hasarının granağlardan kaynaklanan parçası hesaplayın. Role ve haritaları eşdeğer maç örnekleri üzerinden karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Tüm düşman hasarları, yararlılık da dahil olmak üzere girin. Her iki maçta da takım hasarını ortadan kaldırın ve her maç için aynı puan kaynağını kullanın."
+    ]
+  },
+  "/cs2-flash-assist-yield": {
+    "name": "Flaş bombası başına asist",
+    "title": "Flaş bombası başına asist · CS2",
+    "h1": "Flaş bombası başına asist",
+    "blurb": "10 flash atılan her 10 flash asistanı karşılaştırın. Demo parser ve destek utility incelemek sırasında aynı puanlama tanımını kullanın.",
+    "description": "10 flash atılan her 10 flash asistanı karşılaştırın. Demo parser ve destek utility incelemek sırasında aynı puanlama tanımını kullanın.",
+    "summary": "10 flash atılan her 10 flash asistanı karşılaştırın. Demo parser ve destek utility incelemek sırasında aynı puanlama tanımını kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Tüm atışları sayın, asistan olmadan flaşlar da dahil. Bu oran, tek bir flash'in birçok asistanı sağladığı zaman 10'u aşabilir."
+    ]
+  },
+  "/cs2-match-kill-share": {
+    "name": "Takım skorunda oyuncunun payı",
+    "title": "Takım skorunda oyuncunun payı · CS2",
+    "h1": "Takım skorunda oyuncunun payı",
+    "blurb": "Bir takımın toplam katliamı bir oyuncudan ne kadar geldiğini ölçün ve beş oyuncu bölünmesi ile karşılaştırın. Bir harita veya seriyi kullanın.",
+    "description": "Bir takımın toplam katliamı bir oyuncudan ne kadar geldiğini ölçün ve beş oyuncu bölünmesi ile karşılaştırın. Bir harita veya seriyi kullanın.",
+    "summary": "Bir takımın toplam katliamı bir oyuncudan ne kadar geldiğini ölçün ve beş oyuncu bölünmesi ile karşılaştırın. Bir harita veya seriyi kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Oyuncu tarafından gözlemlenen payın yüzde 20'sini çıkarın. Roller ve fırsatlar farkı nasıl yorumlayacağınızı etkiler."
+    ]
+  },
+  "/cs2-series-win-probability": {
+    "name": "Üç haritalık seriyi kazanma olasılığı",
+    "title": "Üç haritalık seriyi kazanma olasılığı · CS2",
+    "h1": "Üç haritalık seriyi kazanma olasılığı",
+    "blurb": "En iyi üç kazanma olasılığını, üç harita özel fırsatlardan tahmin edin. Daha zayıf bir karar haritasının genel seriyi nasıl etkilediğini keşfedin.",
+    "description": "En iyi üç kazanma olasılığını, üç harita özel fırsatlardan tahmin edin. Daha zayıf bir karar haritasının genel seriyi nasıl etkilediğini keşfedin.",
+    "summary": "En iyi üç kazanma olasılığını, üç harita özel fırsatlardan tahmin edin. Daha zayıf bir karar haritasının genel seriyi nasıl etkilediğini keşfedin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bağımsız harita sonuçlarını kabul edin. İlk iki haritayı kazanma şansını, bunları bölme ve karar vericinin kazandığı şansına ekleyin."
+    ]
+  },
+  "/cs2-league-points-target": {
+    "name": "Lig puanı için gereken galibiyetler",
+    "title": "Lig puanı için gereken galibiyetler · CS2",
+    "h1": "Lig puanı için gereken galibiyetler",
+    "blurb": "Bir lig puan hedefi elde etmek için gerekli minimum ek kazançları hesaplayın. Organizatörün puanlarını kazanma ve kalan sabit sayımına göre kullanın.",
+    "description": "Bir lig puan hedefi elde etmek için gerekli minimum ek kazançları hesaplayın. Organizatörün puanlarını kazanma ve kalan sabit sayımına göre kullanın.",
+    "summary": "Bir lig puan hedefi elde etmek için gerekli minimum ek kazançları hesaplayın. Organizatörün puanlarını kazanma ve kalan sabit sayımına göre kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Her kalan oyun ödülünü ya tam kazanç noktaları ya da sıfır alın. Fiksasyon sayısında olumsuz bir marj, hedefin ulaşımdan çıkması anlamına gelir."
+    ]
+  },
+  "/cs2-team-buy-shortfall": {
+    "name": "Takım arkadaşına silah alma bütçesi",
+    "title": "Takım arkadaşına silah alma bütçesi · CS2",
+    "h1": "Takım arkadaşına silah alma bütçesi",
+    "blurb": "Ekip düşüş için mevcut parayı hesaplayın, planlanan satın almayı rezervasyon yaptıktan sonra. Bu, talep edilen öğenin alınan maliyetiyle karşılaştırılır.",
+    "description": "Ekip düşüş için mevcut parayı hesaplayın, planlanan satın almayı rezervasyon yaptıktan sonra. Bu, talep edilen öğenin alınan maliyetiyle karşılaştırılır.",
+    "summary": "Ekip düşüş için mevcut parayı hesaplayın, planlanan satın almayı rezervasyon yaptıktan sonra. Bu, talep edilen öğenin alınan maliyetiyle karşılaştırılır.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Gerçek satın alma menüsü fiyatlarını girin. Olumsuz bir denge, her iki satın alma denemesi sonrasında eksikliği gösterir. Bu tahmin, pickup ve iadeyi dışlamaktadır."
+    ]
+  },
+  "/cs2-round-loss-budget": {
+    "name": "Sonraki raund için birikim hedefi",
+    "title": "Sonraki raund için birikim hedefi · CS2",
+    "h1": "Sonraki raund için birikim hedefi",
+    "blurb": "Bir sonraki tur için hedef dengesini korurken şimdi ne kadar para harcayabileceğinizi tahmin edin. Almayı beklediğiniz gelirleri girin.",
+    "description": "Bir sonraki tur için hedef dengesini korurken şimdi ne kadar para harcayabileceğinizi tahmin edin. Almayı beklediğiniz gelirleri girin.",
+    "summary": "Bir sonraki tur için hedef dengesini korurken şimdi ne kadar para harcayabileceğinizi tahmin edin. Almayı beklediğiniz gelirleri girin.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Gerçek durumunuz için planlanan ödemeyi kullanın. Gelecekteki ölümler, takım ödülleri veya hayatta kalma kuralları nihai miktarı değiştirebilir."
+    ]
+  },
+  "/cs2-rotation-time": {
+    "name": "Haritada rotasyon süresi",
+    "title": "Haritada rotasyon süresi · CS2",
+    "h1": "Haritada rotasyon süresi",
+    "blurb": "Bir hareket hızı ve duraklama zamanını kullanarak ölçülen bir rota için seyahat süresini tahmin edin. Özel haritalar uygulamasında iki dönüşü karşılaştırın.",
+    "description": "Bir hareket hızı ve duraklama zamanını kullanarak ölçülen bir rota için seyahat süresini tahmin edin. Özel haritalar uygulamasında iki dönüşü karşılaştırın.",
+    "summary": "Bir hareket hızı ve duraklama zamanını kullanarak ölçülen bir rota için seyahat süresini tahmin edin. Özel haritalar uygulamasında iki dönüşü karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Oyun birimlerinde yol uzunluğunu ortalama hareket hızı ile bölün. Tam yolun yaklaşımı için zaman harcanan yerleşik eklemek."
+    ]
+  },
+  "/cs2-retake-arrival-margin": {
+    "name": "Retake için kalan süre",
+    "title": "Retake için kalan süre · CS2",
+    "h1": "Retake için kalan süre",
+    "blurb": "Hareket sonrası bir geri dönüş için kalan zaman ve defuz süresi ölçülür. Aynı saat okuma ile farklı uygulama yollarını karşılaştırın.",
+    "description": "Hareket sonrası bir geri dönüş için kalan zaman ve defuz süresi ölçülür. Aynı saat okuma ile farklı uygulama yollarını karşılaştırın.",
+    "summary": "Hareket sonrası bir geri dönüş için kalan zaman ve defuz süresi ölçülür. Aynı saat okuma ile farklı uygulama yollarını karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Yolculukları ve geriye kalan zamanın gerekli boşaltma süresini kesinleştirin. Olumlu bir marj, geri dönüşte kalan her şey için geriye kalan zaman."
+    ]
+  },
+  "/cs2-site-execute-spacing": {
+    "name": "Bomba alanına giriş aralığı",
+    "title": "Bomba alanına giriş aralığı · CS2",
+    "h1": "Bomba alanına giriş aralığı",
+    "blurb": "Bir sonraki oyuncu, giriş oyuncusu sonrası bir siteye ulaşmak için kapıyı bırakması gerektiğini planlayın. Aynı noktaya farklı seyahat saatleri için hesap.",
+    "description": "Bir sonraki oyuncu, giriş oyuncusu sonrası bir siteye ulaşmak için kapıyı bırakması gerektiğini planlayın. Aynı noktaya farklı seyahat saatleri için hesap.",
+    "summary": "Bir sonraki oyuncu, giriş oyuncusu sonrası bir siteye ulaşmak için kapıyı bırakması gerektiğini planlayın. Aynı noktaya farklı seyahat saatleri için hesap.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "İstediğiniz varış mesafesini ilk seyahat saati eklemek ve ikinci seyahat saati altlandırmak. Olumsuz bir gecikme, ikinci oyuncunun daha erken ayrılması gerektiği anlamına gelir."
+    ]
+  },
+  "/cs2-utility-overlap": {
+    "name": "Bombaların etki sürelerinin örtüşmesi",
+    "title": "Bombaların etki sürelerinin örtüşmesi · CS2",
+    "h1": "Bombaların etki sürelerinin örtüşmesi",
+    "blurb": "İki uygulama kullanım aralıklarının bir şok noktasında kaç saniye aştığını tahmin edin. Lineups farklı başlangıç saatleri ve ölçülen süresi ile karşılaştırın.",
+    "description": "İki uygulama kullanım aralıklarının bir şok noktasında kaç saniye aştığını tahmin edin. Lineups farklı başlangıç saatleri ve ölçülen süresi ile karşılaştırın.",
+    "summary": "İki uygulama kullanım aralıklarının bir şok noktasında kaç saniye aştığını tahmin edin. Lineups farklı başlangıç saatleri ve ölçülen süresi ile karşılaştırın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aynı yuvarlak saatten ölçülen aralıklar için, sonraki başlangıçtan önceki sonuna kadar çıkarın. Sıfırlar sıfır üstü vardır."
+    ]
+  },
+  "/cs2-lineup-success-sample": {
+    "name": "Çalışılan atışın güvenilirliği",
+    "title": "Çalışılan atışın güvenilirliği · CS2",
+    "h1": "Çalışılan atışın güvenilirliği",
+    "blurb": "CS2'nin başarılı bir şekilde gerçekleştirilen bir başarı oranı, hit ve denemelerden hesaplanır. Küçük örnekler daha geniş bir belirsizlik marjı üretir.",
+    "description": "CS2'nin başarılı bir şekilde gerçekleştirilen bir başarı oranı, hit ve denemelerden hesaplanır. Küçük örnekler daha geniş bir belirsizlik marjı üretir.",
+    "summary": "CS2'nin başarılı bir şekilde gerçekleştirilen bir başarı oranı, hit ve denemelerden hesaplanır. Küçük örnekler daha geniş bir belirsizlik marjı üretir.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "İki taraflı yüzde 95 Wilson puan aralığının alt son noktası kullanın. Aynı koşullarda tekrarlayın ve her denemeyi sayın."
+    ]
+  },
+  "/cs2-map-veto-combinations": {
+    "name": "Veto sonrası harita kombinasyonları",
+    "title": "Veto sonrası harita kombinasyonları · CS2",
+    "h1": "Veto sonrası harita kombinasyonları",
+    "blurb": "Bir havuzu sıkıştırdıktan sonra kaç ayrı bir harita setinin kalabileceği hesaplayın. Bir turnuva haritası için hazırlık boyutunu ölçmek için kullanın.",
+    "description": "Bir havuzu sıkıştırdıktan sonra kaç ayrı bir harita setinin kalabileceği hesaplayın. Bir turnuva haritası için hazırlık boyutunu ölçmek için kullanın.",
+    "summary": "Bir havuzu sıkıştırdıktan sonra kaç ayrı bir harita setinin kalabileceği hesaplayın. Bir turnuva haritası için hazırlık boyutunu ölçmek için kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Havuz boyutunu ve tutulan haritaların sayısını seçin. Her ayrı set veto sipariş veya yan seçim ne olursa olsun bir kez sayılır."
+    ]
+  },
+  "/cs2-demo-review-workload": {
+    "name": "Demo inceleme süresi",
+    "title": "Demo inceleme süresi · CS2",
+    "h1": "Demo inceleme süresi",
+    "blurb": "Seçilen turlar için bütçe inceleme süresi seçilen playback hızında. Her incelenen turdan sonra not yazma süresini içerir.",
+    "description": "Seçilen turlar için bütçe inceleme süresi seçilen playback hızında. Her incelenen turdan sonra not yazma süresini içerir.",
+    "summary": "Seçilen turlar için bütçe inceleme süresi seçilen playback hızında. Her incelenen turdan sonra not yazma süresini içerir.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Scale film süresi oynatma hızına göre, sonra her tur için not süresi ekleyin. Not ücretinin ötesinde yapılan inceleme durakları, oturumun uzatılmasıdır."
+    ]
+  },
+  "/steam-ban-snapshot-difference": {
+    "name": "Steam yasak sayısı karşılaştırması",
+    "title": "Steam yasak sayısı karşılaştırması",
+    "h1": "Steam yasak sayısı karşılaştırması",
+    "blurb": "İki Steam profil kontrolünden kamu yasakları hesaplayın. Kurtarılan gözlemler arasında kaç ek yasak görülebilir.",
+    "description": "İki Steam profil kontrolünden kamu yasakları hesaplayın. Kurtarılan gözlemler arasında kaç ek yasak görülebilir.",
+    "summary": "İki Steam profil kontrolünden kamu yasakları hesaplayın. Kurtarılan gözlemler arasında kaç ek yasak görülebilir.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Aynı hesapta aynı sayıyı karşılaştırın. Tek başına bir fark oyunun, yasak nedenini veya belirli bir olayın tarihini tanımlayamaz."
+    ]
+  },
+  "/steam-profile-playtime-gap": {
+    "name": "İki Steam ölçümü arasındaki oyun süresi",
+    "title": "İki Steam ölçümü arasındaki oyun süresi",
+    "h1": "İki Steam ölçümü arasındaki oyun süresi",
+    "blurb": "Toplam Steam oynatma süresini iki gözlem üzerinden karşılaştırın ve günde eklenen saatlerin tahmini yapın. Aynı oyun ve raporlama aralığı her iki kontrol için kullanın.",
+    "description": "Toplam Steam oynatma süresini iki gözlem üzerinden karşılaştırın ve günde eklenen saatlerin tahmini yapın. Aynı oyun ve raporlama aralığı her iki kontrol için kullanın.",
+    "summary": "Toplam Steam oynatma süresini iki gözlem üzerinden karşılaştırın ve günde eklenen saatlerin tahmini yapın. Aynı oyun ve raporlama aralığı her iki kontrol için kullanın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Önceki okuma'yı kaldırın ve günlerinizle bölün. Steam oynatma saatleri idle zaman içerebilir ve rekabetçi maç saatlerini ölçmez."
+    ]
+  },
+  "/steam-recent-playtime-share": {
+    "name": "İki haftada oyuna ayrılan zamanın payı",
+    "title": "İki haftada oyuna ayrılan zamanın payı · CS2",
+    "h1": "İki haftada oyuna ayrılan zamanın payı",
+    "blurb": "Bir oyun için Steam oynatma süresi olarak kaydedilen iki haftalık bir süreyi tahmin edin. Son saatlerin hesaplarını, geçmiş zamanın bir kısmına dönüştürün.",
+    "description": "Bir oyun için Steam oynatma süresi olarak kaydedilen iki haftalık bir süreyi tahmin edin. Son saatlerin hesaplarını, geçmiş zamanın bir kısmına dönüştürün.",
+    "summary": "Bir oyun için Steam oynatma süresi olarak kaydedilen iki haftalık bir süreyi tahmin edin. Son saatlerin hesaplarını, geçmiş zamanın bir kısmına dönüştürün.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "14 günlük bir aralık 336 saattir. Bir oyunun son oynatma süresini kullanarak, farklı oyunlarda aşırı yükleme oturumları eklemekten kaçının."
+    ]
+  },
+  "/cs2-evidence-clip-window": {
+    "name": "Şikâyet klibinin başlangıç zamanı",
+    "title": "Şikâyet klibinin başlangıç zamanı · CS2",
+    "h1": "Şikâyet klibinin başlangıç zamanı",
+    "blurb": "Bir rapor için en iyi klip başlangıcı bulmak için bir demo zaman çubuğu ve bir lead-in seçin. Konsept için bir yer bırakın, olaydan hemen önce.",
+    "description": "Bir rapor için en iyi klip başlangıcı bulmak için bir demo zaman çubuğu ve bir lead-in seçin. Konsept için bir yer bırakın, olaydan hemen önce.",
+    "summary": "Bir rapor için en iyi klip başlangıcı bulmak için bir demo zaman çubuğu ve bir lead-in seçin. Konsept için bir yer bırakın, olaydan hemen önce.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Kayıt başlangıcından itibaren birkaç saniye geç. Başvuru yapılırsa, kayıt öncesi başlarsa, klip sıfırdan başlıyor."
+    ]
+  },
+  "/cs2-evidence-video-frame": {
+    "name": "Videoda olayın karesini bulma",
+    "title": "Videoda olayın karesini bulma · CS2",
+    "h1": "Videoda olayın karesini bulma",
+    "blurb": "Bir etkinlik saatine uygun çerçeveyi sabit bir çerçeve oranında CS2 kaydında yerleştirin. Bir revizörle doğru bir referans paylaşın.",
+    "description": "Bir etkinlik saatine uygun çerçeveyi sabit bir çerçeve oranında CS2 kaydında yerleştirin. Bir revizörle doğru bir referans paylaşın.",
+    "summary": "Bir etkinlik saatine uygun çerçeveyi sabit bir çerçeve oranında CS2 kaydında yerleştirin. Bir revizörle doğru bir referans paylaşın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Çoğaltılmış elapsed saniye doğru yakalama çerçeve hızı ve yuvarlak aşağı. Çerçeve sıfırdan başlıyor. Değişken çerçeve hızı videosu bir zamanlama bakış açısı gerektirir."
+    ]
+  },
+  "/steam-game-value-per-hour": {
+    "name": "Steam oyununda saat başına maliyet",
+    "title": "Steam oyununda saat başına maliyet",
+    "h1": "Steam oyununda saat başına maliyet",
+    "blurb": "Gerçek satın alma fiyatınızı bir oyun için Steam oynatma süresi ile karşılaştırın. Tarihi eğlence ücreti kaydedilen saatte tahmin edilir.",
+    "description": "Gerçek satın alma fiyatınızı bir oyun için Steam oynatma süresi ile karşılaştırın. Tarihi eğlence ücreti kaydedilen saatte tahmin edilir.",
+    "summary": "Gerçek satın alma fiyatınızı bir oyun için Steam oynatma süresi ile karşılaştırın. Tarihi eğlence ücreti kaydedilen saatte tahmin edilir.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Ödeme fiyatınızı, hesaplamak istediğiniz seçmeli satın alma dahil kullanın. Kayıtlı saatler ile bölünür. Ücretsiz alışverişler sıfır olarak alınabilir."
+    ]
+  },
+  "/cs2-match-session-planner": {
+    "name": "Oturuma sığan maç sayısı",
+    "title": "Oturuma sığan maç sayısı · CS2",
+    "h1": "Oturuma sığan maç sayısı",
+    "blurb": "Sıcaklık ve çubuk zamanından sonra sabit bir duraklama süresinden önce ne kadar tam maçlar uygun olduğunu görün. Realist maç süresi tahminleri ile planlama oturumları.",
+    "description": "Sıcaklık ve çubuk zamanından sonra sabit bir duraklama süresinden önce ne kadar tam maçlar uygun olduğunu görün. Realist maç süresi tahminleri ile planlama oturumları.",
+    "summary": "Sıcaklık ve çubuk zamanından sonra sabit bir duraklama süresinden önce ne kadar tam maçlar uygun olduğunu görün. Realist maç süresi tahminleri ile planlama oturumları.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Bir kere ısıtma yapın. Her maçtan önce zamanını hesaplayın. Gerçek aşırı zaman ve çubuk uzunlukları değişir, bu yüzden zor zamanlar için bir buffer bırakın."
+    ]
+  },
+  "/cs2-demo-camera-fov": {
+    "name": "Yatay FOV değerini dikeye çevirme",
+    "title": "Yatay FOV değerini dikeye çevirme · CS2",
+    "h1": "Yatay FOV değerini dikeye çevirme",
+    "blurb": "Bir horizontal kamera alanı görme oranında vertikal bir görünüm alanına dönüştürün. CS2 demo görüntüleri düzenlerken karşılaştırma perspektif.",
+    "description": "Bir horizontal kamera alanı görme oranında vertikal bir görünüm alanına dönüştürün. CS2 demo görüntüleri düzenlerken karşılaştırma perspektif.",
+    "summary": "Bir horizontal kamera alanı görme oranında vertikal bir görünüm alanına dönüştürün. CS2 demo görüntüleri düzenlerken karşılaştırma perspektif.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Çerçeve için gerçek horizontal kamera açısı kullanın. Hesaplama, bir rektilinear lens ve bir çarpışma olmadan merkezli bir görüntü alır."
+    ]
+  },
+  "/cs2-demo-recording-drift": {
+    "name": "Demo kaydında ses kaymasını düzeltme",
+    "title": "Demo kaydında ses kaymasını düzeltme · CS2",
+    "h1": "Demo kaydında ses kaymasını düzeltme",
+    "blurb": "Birlikte başlayan ama farklı zamanlarda sona eren ayrı ses ve video kayıtlarını birleştirmek için gerekli oynatma hızı ayarlaması hesaplayın.",
+    "description": "Birlikte başlayan ama farklı zamanlarda sona eren ayrı ses ve video kayıtlarını birleştirmek için gerekli oynatma hızı ayarlaması hesaplayın.",
+    "summary": "Birlikte başlayan ama farklı zamanlarda sona eren ayrı ses ve video kayıtlarını birleştirmek için gerekli oynatma hızı ayarlaması hesaplayın.",
+    "howTo": [
+      "Örnek değerlerini kendi ölçümlerinizle kullanmak için değiştirin.",
+      "Ses süresini video süresi ile bölün. Başlatları senkronize ettikten sonra bu hız yüzdesini ses çizgisine uygulayın. Sabit offsetler ayrı bir uyum gerektirir."
+    ]
   }
 }

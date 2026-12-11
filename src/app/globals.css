@@ -182,3 +182,20 @@ body { overflow-wrap: break-word; }
    monospace inputs stay LTR inside an RTL page; Arabic is cursive, so letter-spacing would break its joins. */
 [dir="rtl"] input.mono { direction: ltr; }
 :root:lang(ar) * { letter-spacing: normal !important; }
+
+/* A persistent gold edge distinguishes the Steam name reward at rest and on touch screens. */
+.skin-reward-panel {
+  background: radial-gradient(ellipse at top right, #553b20 0, transparent 65%), #151d2a;
+  border-color: #bd9253;
+  box-shadow: 0 0 24px #f4b34f24, inset 0 1px #ffdba54a;
+}
+.skin-reward-button {
+  color: #ffe6b6;
+  background: #34291c;
+  border: 1px solid #d4a557;
+  box-shadow: 0 0 13px #edb6553b;
+}
+.skin-reward-button:focus-visible, .skin-reward-panel a:focus-visible {
+  outline: 3px solid #ffe2a8;
+  outline-offset: 3px;
+}

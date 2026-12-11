@@ -2,12 +2,13 @@
  * Which pages exist in other languages. Client-safe (used by the language switcher and header links).
  * A page is identified by its English path; the localized URL is /{locale}{path} (home: /{locale}).
  */
+import workshopSlugs from "@/tools/workshop/slugs.json";
 import newsSlugs from "./news-paths.json";
 import { DEPARTMENT_SLUGS } from "@/tools/types";
 import { DEFAULT_LOCALE, PREFIXED_LOCALES, localeFromPath, stripLocale, type Locale } from "./config";
 
 /** Tool pages with a localized UI (their interface is mostly labels, so a translation is complete and useful). */
-export const LOCALIZED_TOOLS = ["steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands"] as const;
+export const LOCALIZED_TOOLS = ["steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands", ...workshopSlugs] as const;
 export type LocalizedTool = (typeof LOCALIZED_TOOLS)[number];
 
 export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2", "vac-ban-vs-game-ban", "cs2-ranks-explained", "cs2-sub-tick-explained", "change-mouse-dpi-keep-cs2-sensitivity", "steam-profile-url-vs-trade-link"] as const;

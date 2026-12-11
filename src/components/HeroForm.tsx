@@ -68,7 +68,7 @@ export function HeroForm({ showRewardLink = false }: { showRewardLink?: boolean 
           <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base" disabled={loading}>
             {loading ? t("hero.loading", "Looking up…") : t("hero.prepare", "Prepare report")}
           </button>
-          {showRewardLink && <Link className="btn btn-ghost !min-h-[52px] lg:hidden" href="/supporter#skin-credit" hrefLang="en">{t("homeReward.short", "Skin reward")}</Link>}
+          {showRewardLink && <Link className="btn skin-reward-button !min-h-[52px] lg:hidden" href="/supporter#skin-credit" hrefLang="en">{t("homeReward.short", "Skin reward")}</Link>}
           <button type="button" className="btn btn-ghost col-span-2 !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
             {t("hero.check", "Check player")}
           </button>

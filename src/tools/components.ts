@@ -1,3 +1,4 @@
+import { workshopComponents } from "./workshop/components";
 import type { ToolComponent } from "./types";
 import { steamComponents } from "./groups/steam.components";
 import { sensComponents } from "./groups/sens.components";
@@ -12,5 +13,5 @@ import { trainingComponents } from "./groups/training.components";
 
 /** slug → lazily loaded interactive component (each tool ships as its own chunk). */
 export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
-  ...steamComponents, ...sensComponents, ...configComponents, ...gameplayComponents, ...practiceComponents, ...dataComponents, ...faceitComponents, ...expansionComponents, ...researchComponents, ...trainingComponents,
+  ...steamComponents, ...sensComponents, ...configComponents, ...gameplayComponents, ...practiceComponents, ...dataComponents, ...faceitComponents, ...expansionComponents, ...researchComponents, ...trainingComponents, ...workshopComponents,
 };

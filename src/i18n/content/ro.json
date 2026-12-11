@@ -704,5 +704,845 @@
     "title": "NAVI învinge FUT cu 2–0 și ajunge în semifinalele de la Singapore",
     "description": "FUT câștigase toate cele șase meciuri din cele două faze precedente. NAVI va întâlni G2 pe 12 decembrie pentru un loc în finală.",
     "body": "NAVI a învins FUT cu 2–0 pe 10 decembrie în sferturile de finală ale PGL Major Singapore 2026. FUT câștigase toate cele șase meciuri din cele două faze precedente. Prima serie pierdută a însemnat și eliminarea din turneu. [Rezultatul sfertului de finală](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrei foști jucători de la NAVI Junior s-au întâlnit cu fosta lor organizație: dem0n, Krabeni și dziugss. SunPayus și xfl0ud au completat echipa FUT. Pentru NAVI au jucat Aleksib, b1t, iM, w0nderful și Makazze.\n\n## Drumul lui FUT până în sferturi\n\nÎn faza a doua, FUT a trecut de FlyQuest cu 13–10 și de 100 Thieves cu 13–8, apoi și-a asigurat calificarea cu 2–0 împotriva Astralis. În faza a treia a învins MOUZ și G2, de fiecare dată cu 2–0. Spirit a câștigat o hartă, dar FUT a luat seria cu 2–1. Așadar, înaintea fazei eliminatorii FUT pierduse deja o hartă, deși câștigase toate meciurile.\n\nÎn martie, NAVI câștigase o întâlnire anterioară cu 2–1. Între timp, SunPayus și xfl0ud i-au înlocuit pe cmtry și lauNX în lotul FUT. În prezentarea partidei, NAVI a precizat că echipele nu se mai întâlniseră după aceste schimbări.\n\nÎn semifinala din 12 decembrie, NAVI va juca împotriva G2. Sistemul elvețian i-a permis echipei G2 să continue după înfrângerea cu FUT din faza a treia. Pentru FUT, înfrângerea cu NAVI a venit în faza eliminatorie. [Pagina semifinalei](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
+  },
+  "/passive-income-with-cs2police": {
+    "name": "Calculator de recompense pentru numele CS2Police pe Steam",
+    "title": "Calculator de recompense pentru numele CS2Police pe Steam",
+    "h1": "Calculator de recompense pentru numele CS2Police pe Steam",
+    "blurb": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
+    "description": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
+    "summary": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Dacă scoți eticheta înainte de a termina seria, contorul revine la zero. Poți verifica numărul de ore în panoul contului."
+    ]
+  },
+  "/cs2-reward-skin-value-matcher": {
+    "name": "Compararea prețurilor skinurilor cu recompensa",
+    "title": "Compararea prețurilor skinurilor cu recompensa · CS2",
+    "h1": "Compararea prețurilor skinurilor cu recompensa",
+    "blurb": "Comparați prețurile de piele Steam de două zile cu premiul de nume de 1,68 dolari. Vezi care este cel mai apropiat și cât de departe este de țintă.",
+    "description": "Comparați prețurile de piele Steam de două zile cu premiul de nume de 1,68 dolari. Vezi care este cel mai apropiat și cât de departe este de țintă.",
+    "summary": "Comparați prețurile de piele Steam de două zile cu premiul de nume de 1,68 dolari. Vezi care este cel mai apropiat și cât de departe este de țintă.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosiți prețurile în dolari americani de la aceeași zi. Un tip selectează prima citată. Această comparație utilizează citatele dvs. și nu rezervă inventariul."
+    ]
+  },
+  "/cs2-reward-streak-planner": {
+    "name": "Ore rămase până la recompensa de șapte zile",
+    "title": "Ore rămase până la recompensa de șapte zile · CS2",
+    "h1": "Ore rămase până la recompensa de șapte zile",
+    "blurb": "Aflați cât de multe ore suplimentare verificate are nevoie numele dvs. Steam pentru o piele CS2Police. Utilizați ultimul total verificat afișat în dashboard-ul dvs. de recompense.",
+    "description": "Aflați cât de multe ore suplimentare verificate are nevoie numele dvs. Steam pentru o piele CS2Police. Utilizați ultimul total verificat afișat în dashboard-ul dvs. de recompense.",
+    "summary": "Aflați cât de multe ore suplimentare verificate are nevoie numele dvs. Steam pentru o piele CS2Police. Utilizați ultimul total verificat afișat în dashboard-ul dvs. de recompense.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Începeți de la numărul de bord după cea mai recentă reînnoire. O plată completă este de șapte zile consecutive și este capturat la o recompensă pe cont."
+    ]
+  },
+  "/cs2-skin-order-depth": {
+    "name": "Costul de cumpărare la două niveluri de preț",
+    "title": "Costul de cumpărare la două niveluri de preț · CS2",
+    "h1": "Costul de cumpărare la două niveluri de preț",
+    "blurb": "Estimă totalul necesar pentru a cumpăra prin două niveluri de preț pe o listă de piele. Verificați cantitățile disponibile înainte de a face bugetul pentru mai multe copii.",
+    "description": "Estimă totalul necesar pentru a cumpăra prin două niveluri de preț pe o listă de piele. Verificați cantitățile disponibile înainte de a face bugetul pentru mai multe copii.",
+    "summary": "Estimă totalul necesar pentru a cumpăra prin două niveluri de preț pe o listă de piele. Verificați cantitățile disponibile înainte de a face bugetul pentru mai multe copii.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Cel mai ieftin nivel de preț este completat în primul rând. Estimarea este valabilă numai atunci când cele două niveluri acoperă cantitatea solicitată și folosesc aceeași monedă."
+    ]
+  },
+  "/cs2-skin-cost-basis": {
+    "name": "Prețul mediu de cumpărare al unui skin",
+    "title": "Prețul mediu de cumpărare al unui skin · CS2",
+    "h1": "Prețul mediu de cumpărare al unui skin",
+    "blurb": "Combinați două achiziții de aceeași piele pentru a găsi costul mediu pe articol. Comparați costul de achiziție cu listele actuale într-o singură monedă.",
+    "description": "Combinați două achiziții de aceeași piele pentru a găsi costul mediu pe articol. Comparați costul de achiziție cu listele actuale într-o singură monedă.",
+    "summary": "Combinați două achiziții de aceeași piele pentru a găsi costul mediu pe articol. Comparați costul de achiziție cu listele actuale într-o singură monedă.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Întreaga valoare de cumpărare este valabilă prin cantitatea sa. Includeți orice taxă de cumpărare în prețurile pe care le introduceți și păstrați diferite grade de utilizare separate."
+    ]
+  },
+  "/cs2-skin-wear-headroom": {
+    "name": "Distanța valorii float până la limita de uzură",
+    "title": "Distanța valorii float până la limita de uzură · CS2",
+    "h1": "Distanța valorii float până la limita de uzură",
+    "blurb": "Măsură distanța dintre o ploaie de piele CS2 și un prag de aplicare. Vezi cât de aproape este un anumit set de listare la pragul numerar ales.",
+    "description": "Măsură distanța dintre o ploaie de piele CS2 și un prag de aplicare. Vezi cât de aproape este un anumit set de listare la pragul numerar ales.",
+    "summary": "Măsură distanța dintre o ploaie de piele CS2 și un prag de aplicare. Vezi cât de aproape este un anumit set de listare la pragul numerar ales.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Îndepărtează floatul inspectat de la frontieră. O distanță negativă înseamnă că elementul depășește deja această limită. Valoarea rămâne fixă prin joc."
+    ]
+  },
+  "/cs2-skin-price-alert": {
+    "name": "Reducerea necesară pentru prețul țintă",
+    "title": "Reducerea necesară pentru prețul țintă · CS2",
+    "h1": "Reducerea necesară pentru prețul țintă",
+    "blurb": "Vezi procentul de scădere o listă de piele Steam ar trebui să ajungă la prețul dvs. de cumpărare țintă. Utilizați varianta de valută, cost și element pentru ambele prețuri.",
+    "description": "Vezi procentul de scădere o listă de piele Steam ar trebui să ajungă la prețul dvs. de cumpărare țintă. Utilizați varianta de valută, cost și element pentru ambele prețuri.",
+    "summary": "Vezi procentul de scădere o listă de piele Steam ar trebui să ajungă la prețul dvs. de cumpărare țintă. Utilizați varianta de valută, cost și element pentru ambele prețuri.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziunea diferenței prin prețul de listare actual. Un obiectiv la sau deasupra listării nu necesită niciun dezavantaj. Prețurile sunt furnizate de dumneavoastră."
+    ]
+  },
+  "/cs2-loadout-concentration": {
+    "name": "Ponderea skinului în valoarea inventarului",
+    "title": "Ponderea skinului în valoarea inventarului · CS2",
+    "h1": "Ponderea skinului în valoarea inventarului",
+    "blurb": "Verificați cât de mult din valoarea inventarii CS2 se află într-un singur element. Estimă efectul acestui element schimbând prețul, în timp ce restul inventariului rămâne flat.",
+    "description": "Verificați cât de mult din valoarea inventarii CS2 se află într-un singur element. Estimă efectul acestui element schimbând prețul, în timp ce restul inventariului rămâne flat.",
+    "summary": "Verificați cât de mult din valoarea inventarii CS2 se află într-un singur element. Estimă efectul acestui element schimbând prețul, în timp ce restul inventariului rămâne flat.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziunea valorii elementului prin valoarea întregului inventariu, inclusiv a elementului. Folosește valori din aceeași piață și monedă."
+    ]
+  },
+  "/cs2-skin-savings-timeline": {
+    "name": "Săptămâni de economisire pentru un skin",
+    "title": "Săptămâni de economisire pentru un skin · CS2",
+    "h1": "Săptămâni de economisire pentru un skin",
+    "blurb": "Estimați cât de multe depozite pe săptămână aveți nevoie pentru o piele țintă din echilibrul dvs. curent. Ajustarea prețului sau a sumei săptămânale pentru a testa un buget diferit.",
+    "description": "Estimați cât de multe depozite pe săptămână aveți nevoie pentru o piele țintă din echilibrul dvs. curent. Ajustarea prețului sau a sumei săptămânale pentru a testa un buget diferit.",
+    "summary": "Estimați cât de multe depozite pe săptămână aveți nevoie pentru o piele țintă din echilibrul dvs. curent. Ajustarea prețului sau a sumei săptămânale pentru a testa un buget diferit.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Îndepărtați balanța de la țintă și întoarceți până la un depozit întreg. Rezultatul presupune un preț fix și nu include venituri din tranzacționare."
+    ]
+  },
+  "/cs2-crosshair-rgb-commands": {
+    "name": "Comenzi RGB pentru țintă",
+    "title": "Comenzi RGB pentru țintă · CS2",
+    "h1": "Comenzi RGB pentru țintă",
+    "blurb": "Conversați trei canale de culoare în comenzi de console de culoare personalizate pentru o scaună CS2. Copiați rezultatul într-o config sau consola de dezvoltare.",
+    "description": "Conversați trei canale de culoare în comenzi de console de culoare personalizate pentru o scaună CS2. Copiați rezultatul într-o config sau consola de dezvoltare.",
+    "summary": "Conversați trei canale de culoare în comenzi de console de culoare personalizate pentru o scaună CS2. Copiați rezultatul într-o config sau consola de dezvoltare.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Alegeți un număr întreg de la 0 la 255 pentru fiecare canal. Primul comandă selectează modul de culoare personalizat înainte de a stabili valorile roșu, verde și albastru."
+    ]
+  },
+  "/cs2-crosshair-opacity-commands": {
+    "name": "Comenzi de opacitate pentru țintă",
+    "title": "Comenzi de opacitate pentru țintă · CS2",
+    "h1": "Comenzi de opacitate pentru țintă",
+    "blurb": "Convertați un procent de opacitate familiar în valoarea alfa utilizată de CS2. Generarea celor două comenzi de console necesare pentru a aplica setarea împreună.",
+    "description": "Convertați un procent de opacitate familiar în valoarea alfa utilizată de CS2. Generarea celor două comenzi de console necesare pentru a aplica setarea împreună.",
+    "summary": "Convertați un procent de opacitate familiar în valoarea alfa utilizată de CS2. Generarea celor două comenzi de console necesare pentru a aplica setarea împreună.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Multiplicati procentul cu 255 si in jurul celui mai apropiat intreg. Permiteți alfa crosshair, astfel încât setarea alfa să aibă efect."
+    ]
+  },
+  "/cs2-radar-zoom-toggle": {
+    "name": "Tastă pentru schimbarea zoomului radarului",
+    "title": "Tastă pentru schimbarea zoomului radarului · CS2",
+    "h1": "Tastă pentru schimbarea zoomului radarului",
+    "blurb": "Creați un cod de zoom CS2 pentru a schimba între o vizualizare apropiată și o vizualizare mai largă a hărții. Bindul generat utilizează cheia F6.",
+    "description": "Creați un cod de zoom CS2 pentru a schimba între o vizualizare apropiată și o vizualizare mai largă a hărții. Bindul generat utilizează cheia F6.",
+    "summary": "Creați un cod de zoom CS2 pentru a schimba între o vizualizare apropiată și o vizualizare mai largă a hărții. Bindul generat utilizează cheia F6.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Alegeți două valori de scară radar distincte. Verificați legătura F6 curentă înainte de a utiliza comanda, deoarece noua legătură o înlocuiește."
+    ]
+  },
+  "/cs2-volume-toggle-bind": {
+    "name": "Tastă pentru alternarea volumului",
+    "title": "Tastă pentru alternarea volumului · CS2",
+    "h1": "Tastă pentru alternarea volumului",
+    "blurb": "Construiți un singur cheie de schimb între două niveluri de volum CS2. Convertați procente în valorile decimale așteptate de comanda volumului.",
+    "description": "Construiți un singur cheie de schimb între două niveluri de volum CS2. Convertați procente în valorile decimale așteptate de comanda volumului.",
+    "summary": "Construiți un singur cheie de schimb între două niveluri de volum CS2. Convertați procente în valorile decimale așteptate de comanda volumului.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Rezultatele sunt legate de F7. Verificați dacă F7 este deja atribuit înainte de a-l utiliza. Reduceți setarea mai tare dacă tranziția se simte neplăcută."
+    ]
+  },
+  "/cs2-hud-safezone": {
+    "name": "Comenzi pentru marginile HUD",
+    "title": "Comenzi pentru marginile HUD · CS2",
+    "h1": "Comenzi pentru marginile HUD",
+    "blurb": "Setarea marginilor HUD orizontale și verticale independent cu două comenzi console. Păstrați informații importante pe ecran într-o zonă confortabilă de vizualizare.",
+    "description": "Setarea marginilor HUD orizontale și verticale independent cu două comenzi console. Păstrați informații importante pe ecran într-o zonă confortabilă de vizualizare.",
+    "summary": "Setarea marginilor HUD orizontale și verticale independent cu două comenzi console. Păstrați informații importante pe ecran într-o zonă confortabilă de vizualizare.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Introduceți scările zonei sigure de la 0,85 la 1. O scară mai mică mișcă marginea HUD relevantă în interior. Salvați valorile originale înainte de a compara setările."
+    ]
+  },
+  "/cs2-practice-round-duration": {
+    "name": "Durata rundei de antrenament",
+    "title": "Durata rundei de antrenament · CS2",
+    "h1": "Durata rundei de antrenament",
+    "blurb": "Generarea setărilor de lungime rotundă pentru un server privat CS2 practică. Aplicați lungimi de corespondență la tipurile standard, defuz și de răpire.",
+    "description": "Generarea setărilor de lungime rotundă pentru un server privat CS2 practică. Aplicați lungimi de corespondență la tipurile standard, defuz și de răpire.",
+    "summary": "Generarea setărilor de lungime rotundă pentru un server privat CS2 practică. Aplicați lungimi de corespondență la tipurile standard, defuz și de răpire.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește minute pentru durata dorită. Aplicați comenzi pe un server de practică pe care îl controlați înainte de a începe următorul tur."
+    ]
+  },
+  "/cs2-practice-buy-window": {
+    "name": "Timpul de cumpărare la antrenament",
+    "title": "Timpul de cumpărare la antrenament · CS2",
+    "h1": "Timpul de cumpărare la antrenament",
+    "blurb": "Generarea unui server privat de la minute și secunde. Copiați o setare de timp scalată corect pentru următoarea rundă de practică.",
+    "description": "Generarea unui server privat de la minute și secunde. Copiați o setare de timp scalată corect pentru următoarea rundă de practică.",
+    "summary": "Generarea unui server privat de la minute și secunde. Copiați o setare de timp scalată corect pentru următoarea rundă de practică.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Comanda de timp de cumpărare durează câteva secunde. Combinați cele două intrări și aplicați rezultatul pe serverul dvs. de practică înainte de o nouă rundă."
+    ]
+  },
+  "/cs2-demo-time-to-tick": {
+    "name": "Conversia timpului din demo în tick",
+    "title": "Conversia timpului din demo în tick · CS2",
+    "h1": "Conversia timpului din demo în tick",
+    "blurb": "Convertați un timp de demo înregistrat într-un tick de reproducere folosind rata de tick de înregistrare. Folosiți rezultatul pentru a găsi un moment de revizuire într-o demo CS2.",
+    "description": "Convertați un timp de demo înregistrat într-un tick de reproducere folosind rata de tick de înregistrare. Folosiți rezultatul pentru a găsi un moment de revizuire într-o demo CS2.",
+    "summary": "Convertați un timp de demo înregistrat într-un tick de reproducere folosind rata de tick de înregistrare. Folosiți rezultatul pentru a găsi un moment de revizuire într-o demo CS2.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Măsură de la demo începe și introduceți rata de picătură pentru înregistrarea respectivă. Pauze și edite într-un videoclip exportat pot compensa timestampurile sale."
+    ]
+  },
+  "/cs2-mousepad-turn-coverage": {
+    "name": "Unghiul de rotire pe mousepad",
+    "title": "Unghiul de rotire pe mousepad · CS2",
+    "h1": "Unghiul de rotire pe mousepad",
+    "blurb": "Calculați unghiul de rotație disponibil din un singur șir de mouse pe largimea de pat utilizabil. Poziția de planificare și sensibilitatea pentru turnee mari.",
+    "description": "Calculați unghiul de rotație disponibil din un singur șir de mouse pe largimea de pat utilizabil. Poziția de planificare și sensibilitatea pentru turnee mari.",
+    "summary": "Calculați unghiul de rotație disponibil din un singur șir de mouse pe largimea de pat utilizabil. Poziția de planificare și sensibilitatea pentru turnee mari.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Dividează călătoriile utilizabile prin distanța măsurată pe rotație completă și se multiplă cu 360. Excludeți spațiul de masă ocupat de tastatură."
+    ]
+  },
+  "/cs2-dpi-deviation": {
+    "name": "Abaterea DPI a mouse-ului",
+    "title": "Abaterea DPI a mouse-ului · CS2",
+    "h1": "Abaterea DPI a mouse-ului",
+    "blurb": "Comparați numărul de mouse măsurate cu DPI anunțat peste o distanță de călătorie cunoscută. Estimă cât de departe se diferă calibrarea senzorului de la setare.",
+    "description": "Comparați numărul de mouse măsurate cu DPI anunțat peste o distanță de călătorie cunoscută. Estimă cât de departe se diferă calibrarea senzorului de la setare.",
+    "summary": "Comparați numărul de mouse măsurate cu DPI anunțat peste o distanță de călătorie cunoscută. Estimă cât de departe se diferă calibrarea senzorului de la setare.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Mutați-vă într-o linie dreaptă și utilizați numere crude dintr-un instrument de măsurare. Convertați centimetri în centimetri înainte de a compara numărul pe inch."
+    ]
+  },
+  "/cs2-flick-correction": {
+    "name": "Corecția sensibilității după un flick",
+    "title": "Corecția sensibilității după un flick · CS2",
+    "h1": "Corecția sensibilității după un flick",
+    "blurb": "Estimă sensibilitatea testului după o suprapunere sau subpunere constantă a flict-ului. Folosește măsurători repetate ale unghiilor de rotație intenționate și reale.",
+    "description": "Estimă sensibilitatea testului după o suprapunere sau subpunere constantă a flict-ului. Folosește măsurători repetate ale unghiilor de rotație intenționate și reale.",
+    "summary": "Estimă sensibilitatea testului după o suprapunere sau subpunere constantă a flict-ului. Folosește măsurători repetate ale unghiilor de rotație intenționate și reale.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Scalati sensibilitatea curenta prin unghiul țintit divizat prin unghiul măsurat. Încercați valoarea ajustată în practică înainte de a o adopta."
+    ]
+  },
+  "/cs2-aim-speed": {
+    "name": "Ținte lovite pe minut",
+    "title": "Ținte lovite pe minut · CS2",
+    "h1": "Ținte lovite pe minut",
+    "blurb": "Obiectivele de măsurare sunt lovite pe minut dintr-o curățare țintă temporară. Comparați încercările repetate folosind aceeași dimensiune țintă, reguli de mișcare și lungimea sesiunii.",
+    "description": "Obiectivele de măsurare sunt lovite pe minut dintr-o curățare țintă temporară. Comparați încercările repetate folosind aceeași dimensiune țintă, reguli de mișcare și lungimea sesiunii.",
+    "summary": "Obiectivele de măsurare sunt lovite pe minut dintr-o curățare țintă temporară. Comparați încercările repetate folosind aceeași dimensiune țintă, reguli de mișcare și lungimea sesiunii.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește doar hit-uri confirmate și timp de curățare activ. Îndepărtarea pauzelor menține rata comparabilă pe sesiuni."
+    ]
+  },
+  "/cs2-aim-drill-efficiency": {
+    "name": "Scor de antrenament ponderat după precizie",
+    "title": "Scor de antrenament ponderat după precizie · CS2",
+    "h1": "Scor de antrenament ponderat după precizie",
+    "blurb": "Scorează un gol în timp util folosind viteza de lovitură și precizia împreună. Compară sesiunile în care aruncarea mai rapidă schimbă, de asemenea, numărul de pierderi.",
+    "description": "Scorează un gol în timp util folosind viteza de lovitură și precizia împreună. Compară sesiunile în care aruncarea mai rapidă schimbă, de asemenea, numărul de pierderi.",
+    "summary": "Scorează un gol în timp util folosind viteza de lovitură și precizia împreună. Compară sesiunile în care aruncarea mai rapidă schimbă, de asemenea, numărul de pierderi.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Multiplică lovituri pe minut, prin proporția de lovituri care au lovit. Acest scor practic are sens numai atunci când condițiile de curățare sunt comparabile."
+    ]
+  },
+  "/cs2-reaction-distance": {
+    "name": "Distanța parcursă în timpul reacției",
+    "title": "Distanța parcursă în timpul reacției · CS2",
+    "h1": "Distanța parcursă în timpul reacției",
+    "blurb": "Estimă cât de departe se deplasează un țintă în mișcare în timpul timpului de reacție măsurat. Folosește viteza și latența de mișcare demo în același scenariu.",
+    "description": "Estimă cât de departe se deplasează un țintă în mișcare în timpul timpului de reacție măsurat. Folosește viteza și latența de mișcare demo în același scenariu.",
+    "summary": "Estimă cât de departe se deplasează un țintă în mișcare în timpul timpului de reacție măsurat. Folosește viteza și latența de mișcare demo în același scenariu.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Multiplică mișcările în unitățile de joc pe secundă prin timpul de reacție în secunde. Schimbările de direcție și accelerarea afectează deplasația reală."
+    ]
+  },
+  "/cs2-target-angular-size": {
+    "name": "Dimensiunea unghiulară a țintei",
+    "title": "Dimensiunea unghiulară a țintei · CS2",
+    "h1": "Dimensiunea unghiulară a țintei",
+    "blurb": "Estimă unghiul vizual acoperit de un obiectiv din lățimea și distanța sa. Comparați dimensiunile țintă între două setări de practică țintă.",
+    "description": "Estimă unghiul vizual acoperit de un obiectiv din lățimea și distanța sa. Comparați dimensiunile țintă între două setări de practică țintă.",
+    "summary": "Estimă unghiul vizual acoperit de un obiectiv din lățimea și distanța sa. Comparați dimensiunile țintă între două setări de practică țintă.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Utilizați aceeași unitate de lungime pentru lățime și distanță. Formula presupune că ținta vă face față și se află în centrul vederii voastre."
+    ]
+  },
+  "/cs2-practice-intervals": {
+    "name": "Intervale de antrenament pentru țintire",
+    "title": "Intervale de antrenament pentru țintire · CS2",
+    "h1": "Intervale de antrenament pentru țintire",
+    "blurb": "Se potrivește intervalele complete de practică într-o sesiune fixă, inclusiv pauze. Vezi câte încercări complete se potrivesc înainte de sfârșitul sesiunii.",
+    "description": "Se potrivește intervalele complete de practică într-o sesiune fixă, inclusiv pauze. Vezi câte încercări complete se potrivesc înainte de sfârșitul sesiunii.",
+    "summary": "Se potrivește intervalele complete de practică într-o sesiune fixă, inclusiv pauze. Vezi câte încercări complete se potrivesc înainte de sfârșitul sesiunii.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Se calculează doar între încercări. Încercarea finală poate să se termineze exact la limita sesiunii fără o pauză de urmărire."
+    ]
+  },
+  "/cs2-monitor-pixel-density": {
+    "name": "Densitatea pixelilor monitorului",
+    "title": "Densitatea pixelilor monitorului · CS2",
+    "h1": "Densitatea pixelilor monitorului",
+    "blurb": "Comparați acuratețea afișării la rezoluție nativă folosind dimensiunile diagonale și pixel. Util atunci când se mișcă CS2 între monite diferite.",
+    "description": "Comparați acuratețea afișării la rezoluție nativă folosind dimensiunile diagonale și pixel. Util atunci când se mișcă CS2 între monite diferite.",
+    "summary": "Comparați acuratețea afișării la rezoluție nativă folosind dimensiunile diagonale și pixel. Util atunci când se mișcă CS2 între monite diferite.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Măsura diagonalei vizibile în inci. Diviziunea pixelului diagonal prin diagonal fizic pentru a obține pixeli nativi pe inch."
+    ]
+  },
+  "/cs2-monitor-view-angle": {
+    "name": "Unghiul de vizualizare al monitorului",
+    "title": "Unghiul de vizualizare al monitorului · CS2",
+    "h1": "Unghiul de vizualizare al monitorului",
+    "blurb": "Estimă unghiul orizontal al monitorului ocupat la locul tău. Comparați distanța de desktop și lățimea afișării atunci când organizați o setare CS2.",
+    "description": "Estimă unghiul orizontal al monitorului ocupat la locul tău. Comparați distanța de desktop și lățimea afișării atunci când organizați o setare CS2.",
+    "summary": "Estimă unghiul orizontal al monitorului ocupat la locul tău. Comparați distanța de desktop și lățimea afișării atunci când organizați o setare CS2.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Măsură lățimea și distanța ochiului monitorului vizibil în centimetri. Calculul presupune o ecrană plată vizionată de la centrul ei."
+    ]
+  },
+  "/cs2-black-bar-width": {
+    "name": "Lățimea benzilor negre",
+    "title": "Lățimea benzilor negre · CS2",
+    "h1": "Lățimea benzilor negre",
+    "blurb": "Calculați lățimea fiecărei baruri laterale atunci când o proporție mai strânsă a aspectului jocului este ajustată la un afișaj mai larg. Folosește dimensiunile de afișare native.",
+    "description": "Calculați lățimea fiecărei baruri laterale atunci când o proporție mai strânsă a aspectului jocului este ajustată la un afișaj mai larg. Folosește dimensiunile de afișare native.",
+    "summary": "Calculați lățimea fiecărei baruri laterale atunci când o proporție mai strânsă a aspectului jocului este ajustată la un afișaj mai larg. Folosește dimensiunile de afișare native.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Păstrați înălțimea ecranului complet fix și concentrați imaginea. Acest lucru oferă lățime pillarbox cu scalare păstrând aspectul activat."
+    ]
+  },
+  "/cs2-render-scale-load": {
+    "name": "Numărul de pixeli după scalare",
+    "title": "Numărul de pixeli după scalare · CS2",
+    "h1": "Numărul de pixeli după scalare",
+    "blurb": "Vezi cum o scară de render linear schimbă pixele totale desenate pe cadru. Estimă schimbarea sarcinii de lucru înainte de a testa performanța în joc.",
+    "description": "Vezi cum o scară de render linear schimbă pixele totale desenate pe cadru. Estimă schimbarea sarcinii de lucru înainte de a testa performanța în joc.",
+    "summary": "Vezi cum o scară de render linear schimbă pixele totale desenate pe cadru. Estimă schimbarea sarcinii de lucru înainte de a testa performanța în joc.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Ambele scale de lățime și înălțime împreună, astfel încât numărul de pixel se schimbă cu cartea scalei. Aceasta măsoară pixele în loc de a preveni FPS."
+    ]
+  },
+  "/cs2-mouse-polling-interval": {
+    "name": "Compararea intervalelor de interogare ale mouse-ului",
+    "title": "Compararea intervalelor de interogare ale mouse-ului · CS2",
+    "h1": "Compararea intervalelor de interogare ale mouse-ului",
+    "blurb": "Comparați rata medie de eșantionare așteaptă pentru două rate de sondaj de mouse. Estimă diferența de eșantionare ideală atunci când schimbați setările dispozitivului.",
+    "description": "Comparați rata medie de eșantionare așteaptă pentru două rate de sondaj de mouse. Estimă diferența de eșantionare ideală atunci când schimbați setările dispozitivului.",
+    "summary": "Comparați rata medie de eșantionare așteaptă pentru două rate de sondaj de mouse. Estimă diferența de eșantionare ideală atunci când schimbați setările dispozitivului.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Pentru evenimente orare uniform, rata medie de așteptare este jumătate din intervalul de sondaj. Sistemul de operare și procesarea jocurilor adaugă întârzieri separate."
+    ]
+  },
+  "/cs2-scanout-delay": {
+    "name": "Timpul de scanare al ecranului",
+    "title": "Timpul de scanare al ecranului · CS2",
+    "h1": "Timpul de scanare al ecranului",
+    "blurb": "Estimă când un scan de afișare în sus până la fund ajunge la o anumită poziție a ecranului. Comparați poziția țintă și refresh setările într-un model simplu.",
+    "description": "Estimă când un scan de afișare în sus până la fund ajunge la o anumită poziție a ecranului. Comparați poziția țintă și refresh setările într-un model simplu.",
+    "summary": "Estimă când un scan de afișare în sus până la fund ajunge la o anumită poziție a ecranului. Comparați poziția țintă și refresh setările într-un model simplu.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Multiplică intervalul de refresh prin fracția verticală a afișării. Blanking, procesarea panourilor și răspunsul la pixel adăugă incertitudine."
+    ]
+  },
+  "/cs2-video-storage": {
+    "name": "Spațiul ocupat de o înregistrare",
+    "title": "Spațiul ocupat de o înregistrare · CS2",
+    "h1": "Spațiul ocupat de o înregistrare",
+    "blurb": "Depozitarea estimată necesară pentru înregistrarea unui meci de la viteza video, viteza audio și durata. Planul spațiului disponibil de disc înainte de capturare.",
+    "description": "Depozitarea estimată necesară pentru înregistrarea unui meci de la viteza video, viteza audio și durata. Planul spațiului disponibil de disc înainte de capturare.",
+    "summary": "Depozitarea estimată necesară pentru înregistrarea unui meci de la viteza video, viteza audio și durata. Planul spațiului disponibil de disc înainte de capturare.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Combina biturile video și audio, multiplicați prin durată și convertiți bits în byte. Gigabyte decimal exclude suprafața containerului."
+    ]
+  },
+  "/cs2-clip-bitrate-budget": {
+    "name": "Rata video pentru o limită de mărime a clipului",
+    "title": "Rata video pentru o limită de mărime a clipului · CS2",
+    "h1": "Rata video pentru o limită de mărime a clipului",
+    "blurb": "Găsiți rata de bitare a videoclipului disponibil pentru un clip CS2 sub o limită de dimensiune a fișierului. Rezervați spațiul pentru audio și o mică capacitate de container.",
+    "description": "Găsiți rata de bitare a videoclipului disponibil pentru un clip CS2 sub o limită de dimensiune a fișierului. Rezervați spațiul pentru audio și o mică capacitate de container.",
+    "summary": "Găsiți rata de bitare a videoclipului disponibil pentru un clip CS2 sub o limită de dimensiune a fișierului. Rezervați spațiul pentru audio și o mică capacitate de container.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Utilizarea de megabite decimală. Rezervați 3% pentru ambalaj, subtrageți bitrate audio și clamați bugetul video restant la zero."
+    ]
+  },
+  "/cs2-frame-budget-headroom": {
+    "name": "Marja de timp pe cadru",
+    "title": "Marja de timp pe cadru · CS2",
+    "h1": "Marja de timp pe cadru",
+    "blurb": "Comparați un timp de cadru măsurat cu termenul de refacere al monitorului. Vezi câte milisecunde rămân înainte de următoarea refrescă.",
+    "description": "Comparați un timp de cadru măsurat cu termenul de refacere al monitorului. Vezi câte milisecunde rămân înainte de următoarea refrescă.",
+    "summary": "Comparați un timp de cadru măsurat cu termenul de refacere al monitorului. Vezi câte milisecunde rămân înainte de următoarea refrescă.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Îndepărtați durata cadrului măsurată de la intervalul de refresh. Un rezultat negativ indică o perioadă de timp lipsită în această comparație simplă a timpului."
+    ]
+  },
+  "/cs2-frame-spike-cost": {
+    "name": "Cicluri de reîmprospătare în timpul unei sacadări",
+    "title": "Cicluri de reîmprospătare în timpul unei sacadări · CS2",
+    "h1": "Cicluri de reîmprospătare în timpul unei sacadări",
+    "blurb": "Estimă cât de multe intervaluri de refresh o singură lungă ramă spani. Diagnosticul este un atac izolat chiar și atunci când FPS mediu arată sănătos.",
+    "description": "Estimă cât de multe intervaluri de refresh o singură lungă ramă spani. Diagnosticul este un atac izolat chiar și atunci când FPS mediu arată sănătos.",
+    "summary": "Estimă cât de multe intervaluri de refresh o singură lungă ramă spani. Diagnosticul este un atac izolat chiar și atunci când FPS mediu arată sănătos.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziți durata de spike prin intervalul de refresh și în jurul valorii. Estimarea presupune o refrescă fixă și ignore comportamentul de prezentare a coajelor."
+    ]
+  },
+  "/cs2-benchmark-repeatability": {
+    "name": "Variația rezultatelor testelor de performanță",
+    "title": "Variația rezultatelor testelor de performanță · CS2",
+    "h1": "Variația rezultatelor testelor de performanță",
+    "blurb": "Comparați gama a trei runde de referință în raport cu media lor. Verificați dacă variația poate ascunde efectul unei schimbări de setare.",
+    "description": "Comparați gama a trei runde de referință în raport cu media lor. Verificați dacă variația poate ascunde efectul unei schimbări de setare.",
+    "summary": "Comparați gama a trei runde de referință în raport cu media lor. Verificați dacă variația poate ascunde efectul unei schimbări de setare.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosiți aceeași scenă, setări și fereastră de măsurare pentru toate cele trei lecturi FPS. O gamă relativă mai mică indică o acordare mai strânsă."
+    ]
+  },
+  "/cs2-fps-per-watt": {
+    "name": "Performanța pe watt",
+    "title": "Performanța pe watt · CS2",
+    "h1": "Performanța pe watt",
+    "blurb": "Comparați configurațiile PC folosind FPS mediu pe watt în timpul aceleiași referințe CS2. Mergeti in poziția de putere consistent pe parcursul cursurilor.",
+    "description": "Comparați configurațiile PC folosind FPS mediu pe watt în timpul aceleiași referințe CS2. Mergeti in poziția de putere consistent pe parcursul cursurilor.",
+    "summary": "Comparați configurațiile PC folosind FPS mediu pe watt în timpul aceleiași referințe CS2. Mergeti in poziția de putere consistent pe parcursul cursurilor.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziunea înseamnă FPS prin intermediul puterii de la același interval. Power-ul peretelui si telemetria componentelor masura diferite parti ale sistemului."
+    ]
+  },
+  "/cs2-stream-upload-headroom": {
+    "name": "Capacitatea de upload rămasă în streaming",
+    "title": "Capacitatea de upload rămasă în streaming · CS2",
+    "h1": "Capacitatea de upload rămasă în streaming",
+    "blurb": "Verificați cât de multă capacitate de încărcare rămâne în timp ce streaming-ul unui meci CS2. Include audio, video și o permisiune de suprafață selectată de utilizator.",
+    "description": "Verificați cât de multă capacitate de încărcare rămâne în timp ce streaming-ul unui meci CS2. Include audio, video și o permisiune de suprafață selectată de utilizator.",
+    "summary": "Verificați cât de multă capacitate de încărcare rămâne în timp ce streaming-ul unui meci CS2. Include audio, video și o permisiune de suprafață selectată de utilizator.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Adăugați bitrate de flux și suprapunere înainte de a subtrage din viteza măsurată a încărcării. O cameră de cap negativă înseamnă că fluxul planificat depășește link-ul măsurat."
+    ]
+  },
+  "/cs2-ping-jitter-sample": {
+    "name": "Variația între măsurători de ping",
+    "title": "Variația între măsurători de ping · CS2",
+    "h1": "Variația între măsurători de ping",
+    "blurb": "Calculează varianta de ping pe termen scurt de la patru lecturi consecutive. Găsiți un timp instabil pe care un ping mediu singur îl poate ascunde.",
+    "description": "Calculează varianta de ping pe termen scurt de la patru lecturi consecutive. Găsiți un timp instabil pe care un ping mediu singur îl poate ascunde.",
+    "summary": "Calculează varianta de ping pe termen scurt de la patru lecturi consecutive. Găsiți un timp instabil pe care un ping mediu singur îl poate ascunde.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "În medie, diferențele absolute între lecturile adiacente. Păstrați ordinea și măsurați toate cele patru împotriva aceluiași punct final."
+    ]
+  },
+  "/cs2-packet-loss-upper-bound": {
+    "name": "Limita superioară a pierderilor de pachete fără pierderi observate",
+    "title": "Limita superioară a pierderilor de pachete fără pierderi observate · CS2",
+    "h1": "Limita superioară a pierderilor de pachete fără pierderi observate",
+    "blurb": "Estimă o unică 95 la sută de bandă superioară pe pierderea pachetului după testarea cu zero pachete pierdute. Vezi cum mărimea eșantionului afectează încrederea.",
+    "description": "Estimă o unică 95 la sută de bandă superioară pe pierderea pachetului după testarea cu zero pachete pierdute. Vezi cum mărimea eșantionului afectează încrederea.",
+    "summary": "Estimă o unică 95 la sută de bandă superioară pe pierderea pachetului după testarea cu zero pachete pierdute. Vezi cum mărimea eșantionului afectează încrederea.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Asumați pachete independente cu o probabilitate constantă de pierdere. Condițiile de rețea bruște încalcă această presupunere și necesită observații mai lungi."
+    ]
+  },
+  "/cs2-demo-download-time": {
+    "name": "Timpul de descărcare al unui demo",
+    "title": "Timpul de descărcare al unui demo · CS2",
+    "h1": "Timpul de descărcare al unui demo",
+    "blurb": "Estimă cât timp va dura o descărcare demo folosind dimensiunea fișierului și viteza de conectare măsurată. Util atunci când se pregătește mai multe înregistrări pentru revizuire.",
+    "description": "Estimă cât timp va dura o descărcare demo folosind dimensiunea fișierului și viteza de conectare măsurată. Util atunci când se pregătește mai multe înregistrări pentru revizuire.",
+    "summary": "Estimă cât timp va dura o descărcare demo folosind dimensiunea fișierului și viteza de conectare măsurată. Util atunci când se pregătește mai multe înregistrări pentru revizuire.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește megabite și megabite decimal pe secundă. Divizirea dimensiunii fișierului în bite prin intermediul. Limitele serverului și suprafața pot prelungi așteptarea."
+    ]
+  },
+  "/cs2-opening-duel-impact": {
+    "name": "Bilanțul duelurilor de deschidere",
+    "title": "Bilanțul duelurilor de deschidere · CS2",
+    "h1": "Bilanțul duelurilor de deschidere",
+    "blurb": "Comparați primele morți și primele morți la o sută de rânduri. Măsură cât de des un jucător creează sau acordă avantajul de deschidere.",
+    "description": "Comparați primele morți și primele morți la o sută de rânduri. Măsură cât de des un jucător creează sau acordă avantajul de deschidere.",
+    "summary": "Comparați primele morți și primele morți la o sută de rânduri. Măsură cât de des un jucător creează sau acordă avantajul de deschidere.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Subtract de deschidere morți de deschidere morți și scala prin runde. Numărați un eveniment de deschidere maxim pentru fiecare runda."
+    ]
+  },
+  "/cs2-trade-coverage": {
+    "name": "Procentul de morți urmate de schimb",
+    "title": "Procentul de morți urmate de schimb · CS2",
+    "h1": "Procentul de morți urmate de schimb",
+    "blurb": "Măsură procentul de decese ale jucătorilor, urmat de un comerț cu echipă. Comparați echipe folosind aceeași fereastră de tranzacționare și reguli de revizuire demo.",
+    "description": "Măsură procentul de decese ale jucătorilor, urmat de un comerț cu echipă. Comparați echipe folosind aceeași fereastră de tranzacționare și reguli de revizuire demo.",
+    "summary": "Măsură procentul de decese ale jucătorilor, urmat de un comerț cu echipă. Comparați echipe folosind aceeași fereastră de tranzacționare și reguli de revizuire demo.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziunea morţilor comerciale prin toate morţii. Numărați o moarte doar o dată și aplicați un singur fereastră de timp consistent pe amprenta."
+    ]
+  },
+  "/cs2-clutch-expectation": {
+    "name": "Clutch-uri câștigate față de așteptări",
+    "title": "Clutch-uri câștigate față de așteptări · CS2",
+    "h1": "Clutch-uri câștigate față de așteptări",
+    "blurb": "Comparați câștigurile de clutch reale cu numărul așteptat la rata de referință aleasă. Evaluarea unei situații de clătire la un moment dat.",
+    "description": "Comparați câștigurile de clutch reale cu numărul așteptat la rata de referință aleasă. Evaluarea unei situații de clătire la un moment dat.",
+    "summary": "Comparați câștigurile de clutch reale cu numărul așteptat la rata de referință aleasă. Evaluarea unei situații de clătire la un moment dat.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Încercările multiple prin rata de câștig de referință, apoi subtractul câștigurilor așteptate din câștigurile observate. Păstrați un-într-un și cluturile mai mari separate."
+    ]
+  },
+  "/cs2-side-win-gap": {
+    "name": "Diferența de victorii între CT și T",
+    "title": "Diferența de victorii între CT și T · CS2",
+    "h1": "Diferența de victorii între CT și T",
+    "blurb": "Comparați procentele de câștiguri CT și T în rândul diferitelor dimensiuni de eșantion. Identificați care pagină merită o revizuire demo mai aprofundată.",
+    "description": "Comparați procentele de câștiguri CT și T în rândul diferitelor dimensiuni de eșantion. Identificați care pagină merită o revizuire demo mai aprofundată.",
+    "summary": "Comparați procentele de câștiguri CT și T în rândul diferitelor dimensiuni de eșantion. Identificați care pagină merită o revizuire demo mai aprofundată.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Calculă fiecare rată laterală separat, apoi retrageți rata T de la rata CT. O diferență pozitivă înseamnă că eșantionul CT câștigă mai des."
+    ]
+  },
+  "/cs2-pistol-conversion": {
+    "name": "Conversia după runda de pistoale",
+    "title": "Conversia după runda de pistoale · CS2",
+    "h1": "Conversia după runda de pistoale",
+    "blurb": "Măsură cât de des o victorie cu pistol devine un start cu două runde. Track a pierdut runde de urmărire separat de rezultatele pistolului.",
+    "description": "Măsură cât de des o victorie cu pistol devine un start cu două runde. Track a pierdut runde de urmărire separat de rezultatele pistolului.",
+    "summary": "Măsură cât de des o victorie cu pistol devine un start cu două runde. Track a pierdut runde de urmărire separat de rezultatele pistolului.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Numărați doar jumătate în cazul în care echipa dvs. a câștigat pistolul și a jucat următorul tur. Dividerea câștigurilor de urmărire prin câștiguri eligibile cu pistol."
+    ]
+  },
+  "/cs2-bomb-plant-round-rate": {
+    "name": "Victorii cu și fără plantarea bombei",
+    "title": "Victorii cu și fără plantarea bombei · CS2",
+    "h1": "Victorii cu și fără plantarea bombei",
+    "blurb": "Comparați rezultatele de rundă T-side cu și fără o plantă de bombe. Foloseste etichetele demo pentru a quantifica diferenta dintre cele doua situatii.",
+    "description": "Comparați rezultatele de rundă T-side cu și fără o plantă de bombe. Foloseste etichetele demo pentru a quantifica diferenta dintre cele doua situatii.",
+    "summary": "Comparați rezultatele de rundă T-side cu și fără o plantă de bombe. Foloseste etichetele demo pentru a quantifica diferenta dintre cele doua situatii.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Calculă atât ratele de câștig și subtrage rata fără plantă. Această gaură descriptivă reflectă, de asemenea, care runde au fost suficient de puternice pentru a ajunge la o plantă."
+    ]
+  },
+  "/cs2-support-damage-share": {
+    "name": "Ponderea daunelor cu grenade",
+    "title": "Ponderea daunelor cu grenade · CS2",
+    "h1": "Ponderea daunelor cu grenade",
+    "blurb": "Calculă fracțiunea prejudiciului CS2 al unui jucător care provine din grenade. Compara roluri și hărți prin eșantionele echivalente.",
+    "description": "Calculă fracțiunea prejudiciului CS2 al unui jucător care provine din grenade. Compara roluri și hărți prin eșantionele echivalente.",
+    "summary": "Calculă fracțiunea prejudiciului CS2 al unui jucător care provine din grenade. Compara roluri și hărți prin eșantionele echivalente.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Introduceți daunele totale inamice, inclusiv utilitatea. Excludeți daunele echipei din ambele numere și utilizați aceeași sursă de scor pentru fiecare meci."
+    ]
+  },
+  "/cs2-flash-assist-yield": {
+    "name": "Asistențe pe grenadă flash",
+    "title": "Asistențe pe grenadă flash · CS2",
+    "h1": "Asistențe pe grenadă flash",
+    "blurb": "Comparați flash-ul pentru fiecare zece flăcări aruncate. Utilizați aceeași definiție de parser demo și scoring atunci când revizuiți utilitatea de suport.",
+    "description": "Comparați flash-ul pentru fiecare zece flăcări aruncate. Utilizați aceeași definiție de parser demo și scoring atunci când revizuiți utilitatea de suport.",
+    "summary": "Comparați flash-ul pentru fiecare zece flăcări aruncate. Utilizați aceeași definiție de parser demo și scoring atunci când revizuiți utilitatea de suport.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Numărați toate aruncările, inclusiv flash-urile fără asistență. Acest rate poate depăși zece atunci când un singur flash permite mai multe asistențe."
+    ]
+  },
+  "/cs2-match-kill-share": {
+    "name": "Ponderea eliminărilor în echipă",
+    "title": "Ponderea eliminărilor în echipă · CS2",
+    "h1": "Ponderea eliminărilor în echipă",
+    "blurb": "Măsură cât de mult din totalul de ucidere a unei echipe vine dintr-un singur jucător și comparați cu o divizare de chiar cinci jucători. Folosește o hartă sau o serie.",
+    "description": "Măsură cât de mult din totalul de ucidere a unei echipe vine dintr-un singur jucător și comparați cu o divizare de chiar cinci jucători. Folosește o hartă sau o serie.",
+    "summary": "Măsură cât de mult din totalul de ucidere a unei echipe vine dintr-un singur jucător și comparați cu o divizare de chiar cinci jucători. Folosește o hartă sau o serie.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Subtrageți o acțiune egală cu douăzeci de procente din partea observată a jucătorului. Rolurile și oportunitățile afectează modul în care se interpretează diferența."
+    ]
+  },
+  "/cs2-series-win-probability": {
+    "name": "Șansa de victorie într-o serie BO3",
+    "title": "Șansa de victorie într-o serie BO3 · CS2",
+    "h1": "Șansa de victorie într-o serie BO3",
+    "blurb": "Estimă cea mai bună probabilitate de câștig din trei șanse specifice hărții. Explorați cum o hartă mai slabă de decizie afectează seria generală.",
+    "description": "Estimă cea mai bună probabilitate de câștig din trei șanse specifice hărții. Explorați cum o hartă mai slabă de decizie afectează seria generală.",
+    "summary": "Estimă cea mai bună probabilitate de câștig din trei șanse specifice hărții. Explorați cum o hartă mai slabă de decizie afectează seria generală.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Asumați rezultate independente de hartă. Adăugați șansa de a câștiga primele două cărți la șansa de a le împărți și de a câștiga decizorul."
+    ]
+  },
+  "/cs2-league-points-target": {
+    "name": "Victorii necesare pentru punctajul din ligă",
+    "title": "Victorii necesare pentru punctajul din ligă · CS2",
+    "h1": "Victorii necesare pentru punctajul din ligă",
+    "blurb": "Calculă câștigurile minime suplimentare necesare pentru a atinge un obiectiv de puncte. Folosește punctele organizatorului pentru victorie și numără fixarea rămășiță.",
+    "description": "Calculă câștigurile minime suplimentare necesare pentru a atinge un obiectiv de puncte. Folosește punctele organizatorului pentru victorie și numără fixarea rămășiță.",
+    "summary": "Calculă câștigurile minime suplimentare necesare pentru a atinge un obiectiv de puncte. Folosește punctele organizatorului pentru victorie și numără fixarea rămășiță.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Asumați fiecare premiu restant sau puncte de câștig complet sau zero. O marjă negativă în numărul fixar înseamnă că ținta este din punct de vedere."
+    ]
+  },
+  "/cs2-team-buy-shortfall": {
+    "name": "Buget pentru o armă oferită unui coechipier",
+    "title": "Buget pentru o armă oferită unui coechipier · CS2",
+    "h1": "Buget pentru o armă oferită unui coechipier",
+    "blurb": "Calculați banii disponibile pentru o scădere de echipă după rezervarea achiziției dvs. planificate. Comparați-l cu costul citat al articolului solicitat.",
+    "description": "Calculați banii disponibile pentru o scădere de echipă după rezervarea achiziției dvs. planificate. Comparați-l cu costul citat al articolului solicitat.",
+    "summary": "Calculați banii disponibile pentru o scădere de echipă după rezervarea achiziției dvs. planificate. Comparați-l cu costul citat al articolului solicitat.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Introduceți prețurile reale ale meniului de cumpărare. Un echilibru negativ arată deficitul după încercarea ambelor achiziții. Prețul exclude pick-up-urile și rambursările."
+    ]
+  },
+  "/cs2-round-loss-budget": {
+    "name": "Economii pentru runda următoare",
+    "title": "Economii pentru runda următoare · CS2",
+    "h1": "Economii pentru runda următoare",
+    "blurb": "Estimă cât de mulți bani poți cheltui acum, păstrând în același timp un echilibru țintă pentru următoarea rundă. Introduceți veniturile pe care le așteptați să le primiți.",
+    "description": "Estimă cât de mulți bani poți cheltui acum, păstrând în același timp un echilibru țintă pentru următoarea rundă. Introduceți veniturile pe care le așteptați să le primiți.",
+    "summary": "Estimă cât de mulți bani poți cheltui acum, păstrând în același timp un echilibru țintă pentru următoarea rundă. Introduceți veniturile pe care le așteptați să le primiți.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește plățile planificate pentru situația reală. Viitorul de ucidere, recompensele echipei sau regulile de supraviețuire pot schimba suma finală."
+    ]
+  },
+  "/cs2-rotation-time": {
+    "name": "Timp de rotație pe hartă",
+    "title": "Timp de rotație pe hartă · CS2",
+    "h1": "Timp de rotație pe hartă",
+    "blurb": "Calculați timpul de călătorie pentru o rute măsurată folosind viteza de mișcare și timpul pauzat. Comparați două rotații în timpul practicii de hărți private.",
+    "description": "Calculați timpul de călătorie pentru o rute măsurată folosind viteza de mișcare și timpul pauzat. Comparați două rotații în timpul practicii de hărți private.",
+    "summary": "Calculați timpul de călătorie pentru o rute măsurată folosind viteza de mișcare și timpul pauzat. Comparați două rotații în timpul practicii de hărți private.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Divideaza lungimea traseului in unitatile de joc prin viteza medie de miscare. Adăugați timpul petrecut staționar pentru a apropia ruta completă."
+    ]
+  },
+  "/cs2-retake-arrival-margin": {
+    "name": "Marja de timp pentru retake",
+    "title": "Marja de timp pentru retake · CS2",
+    "h1": "Marja de timp pentru retake",
+    "blurb": "Măsură timpul rămas pentru o retragere după mișcare și timp de defuză. Comparați diferite rute de practică folosind aceeași lectură de ceas.",
+    "description": "Măsură timpul rămas pentru o retragere după mișcare și timp de defuză. Comparați diferite rute de practică folosind aceeași lectură de ceas.",
+    "summary": "Măsură timpul rămas pentru o retragere după mișcare și timp de defuză. Comparați diferite rute de practică folosind aceeași lectură de ceas.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Se retrage călătoriile și se solicită o durată de defuză din timpul rămas. O marjă pozitivă este timpul rămas pentru tot ce este în retragere."
+    ]
+  },
+  "/cs2-site-execute-spacing": {
+    "name": "Decalajul intrării pe site",
+    "title": "Decalajul intrării pe site · CS2",
+    "h1": "Decalajul intrării pe site",
+    "blurb": "Planul când următorul jucător ar trebui să lase acoperirea pentru a ajunge la un site după intrarea jucătorului. Conturi pentru diferite ore de călătorie la același punct.",
+    "description": "Planul când următorul jucător ar trebui să lase acoperirea pentru a ajunge la un site după intrarea jucătorului. Conturi pentru diferite ore de călătorie la același punct.",
+    "summary": "Planul când următorul jucător ar trebui să lase acoperirea pentru a ajunge la un site după intrarea jucătorului. Conturi pentru diferite ore de călătorie la același punct.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Adăugați intervalul de sosire dorit la prima oră de călătorie și subtrageți a doua oră de călătorie. Un întârziere negativă înseamnă că al doilea jucător trebuie să plece mai devreme."
+    ]
+  },
+  "/cs2-utility-overlap": {
+    "name": "Suprapunerea duratei grenadelor",
+    "title": "Suprapunerea duratei grenadelor · CS2",
+    "h1": "Suprapunerea duratei grenadelor",
+    "blurb": "Estimă cât de multe secunde două intervaluuri de utilitate practică se încadrează într-un punct de șoc. Comparați liniile cu diferite timpuri de pornire și durate măsurate.",
+    "description": "Estimă cât de multe secunde două intervaluuri de utilitate practică se încadrează într-un punct de șoc. Comparați liniile cu diferite timpuri de pornire și durate măsurate.",
+    "summary": "Estimă cât de multe secunde două intervaluuri de utilitate practică se încadrează într-un punct de șoc. Comparați liniile cu diferite timpuri de pornire și durate măsurate.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Pentru intervalele măsurate de la aceeași oră rotundă, subtrageți începutul ulterior de la sfârșitul anterior. Intervalele de disjunct au zero overlap."
+    ]
+  },
+  "/cs2-lineup-success-sample": {
+    "name": "Fiabilitatea unei aruncări exersate",
+    "title": "Fiabilitatea unei aruncări exersate · CS2",
+    "h1": "Fiabilitatea unei aruncări exersate",
+    "blurb": "Estimă o rată conservatoare de succes pentru un CS2 practicat de la lovituri și încercări. Spectacolele mici produc o marjă mai largă de incertitudine.",
+    "description": "Estimă o rată conservatoare de succes pentru un CS2 practicat de la lovituri și încercări. Spectacolele mici produc o marjă mai largă de incertitudine.",
+    "summary": "Estimă o rată conservatoare de succes pentru un CS2 practicat de la lovituri și încercări. Spectacolele mici produc o marjă mai largă de incertitudine.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește punctul final inferior al intervalului de puncte de 95% Wilson cu două părți. Repetați în aceleași condiții și numărați fiecare încercare."
+    ]
+  },
+  "/cs2-map-veto-combinations": {
+    "name": "Combinații de hărți după veto",
+    "title": "Combinații de hărți după veto · CS2",
+    "h1": "Combinații de hărți după veto",
+    "blurb": "Câte seturi de hărți distincte pot rămâne după strângerea unei piscine. Folosiți-l pentru a măsura pregătirea pentru un turneu de hartă veto.",
+    "description": "Câte seturi de hărți distincte pot rămâne după strângerea unei piscine. Folosiți-l pentru a măsura pregătirea pentru un turneu de hartă veto.",
+    "summary": "Câte seturi de hărți distincte pot rămâne după strângerea unei piscine. Folosiți-l pentru a măsura pregătirea pentru un turneu de hartă veto.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Alegeți dimensiunea piscinei și numărul de hărți păstrate. Fiecare set diferit este numărat o dată, indiferent de ordinea veto sau alegerea laterală."
+    ]
+  },
+  "/cs2-demo-review-workload": {
+    "name": "Timp pentru analiza unui demo",
+    "title": "Timp pentru analiza unui demo · CS2",
+    "h1": "Timp pentru analiza unui demo",
+    "blurb": "Timpul de revizuire a bugetului pentru runde selectate la o viteză de refacere selectată. Includeți timpul pentru a scrie notele după fiecare rundă revizuită.",
+    "description": "Timpul de revizuire a bugetului pentru runde selectate la o viteză de refacere selectată. Includeți timpul pentru a scrie notele după fiecare rundă revizuită.",
+    "summary": "Timpul de revizuire a bugetului pentru runde selectate la o viteză de refacere selectată. Includeți timpul pentru a scrie notele după fiecare rundă revizuită.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Durata de înregistrare scală prin viteza de reproducere, apoi adăugați timp de notă pentru fiecare rundă. Pauzele de revizuire dincolo de permisul de notă extinde sesiunea."
+    ]
+  },
+  "/steam-ban-snapshot-difference": {
+    "name": "Compararea numărului de blocări Steam",
+    "title": "Compararea numărului de blocări Steam",
+    "h1": "Compararea numărului de blocări Steam",
+    "blurb": "Comparați interdicțiile publice din două verificări de profil Steam. Vezi câte interdicții suplimentare au fost vizibile între observațiile salvate.",
+    "description": "Comparați interdicțiile publice din două verificări de profil Steam. Vezi câte interdicții suplimentare au fost vizibile între observațiile salvate.",
+    "summary": "Comparați interdicțiile publice din două verificări de profil Steam. Vezi câte interdicții suplimentare au fost vizibile între observațiile salvate.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Comparați același cont pe același cont. Diferența nu poate identifica jocul, motivul unei interdicții sau data unui incident specific."
+    ]
+  },
+  "/steam-profile-playtime-gap": {
+    "name": "Diferența între două citiri ale orelor pe Steam",
+    "title": "Diferența între două citiri ale orelor pe Steam",
+    "h1": "Diferența între două citiri ale orelor pe Steam",
+    "blurb": "Comparați timpul total de joc Steam pe două observații și estimăți orele adăugate pe zi. Utilizați același joc și scara de raportare pentru ambele controale.",
+    "description": "Comparați timpul total de joc Steam pe două observații și estimăți orele adăugate pe zi. Utilizați același joc și scara de raportare pentru ambele controale.",
+    "summary": "Comparați timpul total de joc Steam pe două observații și estimăți orele adăugate pe zi. Utilizați același joc și scara de raportare pentru ambele controale.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Subtrageți cititul anterior și împărțiți-l pe zile încheiate. Timpul de joc al Steam poate include timpul idle și nu măsoară orele competitive ale meciurilor."
+    ]
+  },
+  "/steam-recent-playtime-share": {
+    "name": "Proporția timpului de joc în două săptămâni",
+    "title": "Proporția timpului de joc în două săptămâni · CS2",
+    "h1": "Proporția timpului de joc în două săptămâni",
+    "blurb": "Estimă cât de mult a fost înregistrat ca timp de joc Steam pentru un joc. Conversați numărul de ore din ultima perioadă într-o parte a timpului pierdut.",
+    "description": "Estimă cât de mult a fost înregistrat ca timp de joc Steam pentru un joc. Conversați numărul de ore din ultima perioadă într-o parte a timpului pierdut.",
+    "summary": "Estimă cât de mult a fost înregistrat ca timp de joc Steam pentru un joc. Conversați numărul de ore din ultima perioadă într-o parte a timpului pierdut.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Un interval de 14 zile are 336 de ore. Utilizați timpul de joc recent al unui joc pentru a evita adăugarea sesiunilor de supraîncărcare în diferite jocuri."
+    ]
+  },
+  "/cs2-evidence-clip-window": {
+    "name": "Începutul clipului pentru o sesizare",
+    "title": "Începutul clipului pentru o sesizare · CS2",
+    "h1": "Începutul clipului pentru o sesizare",
+    "blurb": "Alegeți un timestamp demo și un lead-in pentru a găsi cel mai bun clip de pornire pentru un raport. Lăsați spațiul pentru context imediat înainte de eveniment.",
+    "description": "Alegeți un timestamp demo și un lead-in pentru a găsi cel mai bun clip de pornire pentru un raport. Lăsați spațiul pentru context imediat înainte de eveniment.",
+    "summary": "Alegeți un timestamp demo și un lead-in pentru a găsi cel mai bun clip de pornire pentru un raport. Lăsați spațiul pentru context imediat înainte de eveniment.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Intră la câteva secunde de la începutul înregistrării. Dacă lead-inul solicitat începe înainte de înregistrare, clipul începe la zero."
+    ]
+  },
+  "/cs2-evidence-video-frame": {
+    "name": "Identificarea cadrului unui incident",
+    "title": "Identificarea cadrului unui incident · CS2",
+    "h1": "Identificarea cadrului unui incident",
+    "blurb": "Localizează-ți cadrul corespunzător orei de eveniment într-o înregistrare constantă a ratei cadrului CS2. Partajați o referință precisă cu un revizor.",
+    "description": "Localizează-ți cadrul corespunzător orei de eveniment într-o înregistrare constantă a ratei cadrului CS2. Partajați o referință precisă cu un revizor.",
+    "summary": "Localizează-ți cadrul corespunzător orei de eveniment într-o înregistrare constantă a ratei cadrului CS2. Partajați o referință precisă cu un revizor.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Multiplicate elapsed secunde prin rata exactă a cadrului de captură și întoarce în jos. Frame începe la zero. Video-ul cu rata de ramuri variabile necesită o vizualizare a timpului."
+    ]
+  },
+  "/steam-game-value-per-hour": {
+    "name": "Costul unei ore de joc pe Steam",
+    "title": "Costul unei ore de joc pe Steam",
+    "h1": "Costul unei ore de joc pe Steam",
+    "blurb": "Comparați prețul de cumpărare real cu timpul de joc Steam pentru un joc. Costul istoric de divertisment estimat pe oră înregistrată.",
+    "description": "Comparați prețul de cumpărare real cu timpul de joc Steam pentru un joc. Costul istoric de divertisment estimat pe oră înregistrată.",
+    "summary": "Comparați prețul de cumpărare real cu timpul de joc Steam pentru un joc. Costul istoric de divertisment estimat pe oră înregistrată.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește prețul plătit, inclusiv achizițiile opționale pe care doriți să le numărați. Diviziune prin orele înregistrate. Cumpărările gratuite pot fi introduse la zero."
+    ]
+  },
+  "/cs2-match-session-planner": {
+    "name": "Numărul de meciuri într-o sesiune",
+    "title": "Numărul de meciuri într-o sesiune · CS2",
+    "h1": "Numărul de meciuri într-o sesiune",
+    "blurb": "Vezi cât de multe meciuri complete se potrivesc înainte de un timp fix de oprire după încălzire și timp de coajă. Planificarea sesiunilor cu estimări realiste ale duratei meciului.",
+    "description": "Vezi cât de multe meciuri complete se potrivesc înainte de un timp fix de oprire după încălzire și timp de coajă. Planificarea sesiunilor cu estimări realiste ale duratei meciului.",
+    "summary": "Vezi cât de multe meciuri complete se potrivesc înainte de un timp fix de oprire după încălzire și timp de coajă. Planificarea sesiunilor cu estimări realiste ale duratei meciului.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Încălziți încălzitorul o dată. Calculă timpul de curse înainte de fiecare meci. Timpul de supra-timp și lungimea curcubeului variază, deci lăsați un buffer pentru termenele dure."
+    ]
+  },
+  "/cs2-demo-camera-fov": {
+    "name": "Conversia FOV orizontal în FOV vertical",
+    "title": "Conversia FOV orizontal în FOV vertical · CS2",
+    "h1": "Conversia FOV orizontal în FOV vertical",
+    "blurb": "Convertați un câmp de vedere al unei camere orizontale în câmp vertical de vedere la o proporție de aspect selectată. Perspectiva de joc atunci când editați imagini demo CS2.",
+    "description": "Convertați un câmp de vedere al unei camere orizontale în câmp vertical de vedere la o proporție de aspect selectată. Perspectiva de joc atunci când editați imagini demo CS2.",
+    "summary": "Convertați un câmp de vedere al unei camere orizontale în câmp vertical de vedere la o proporție de aspect selectată. Perspectiva de joc atunci când editați imagini demo CS2.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Folosește unghiul real al camerelor orizontale pentru cadru. Calcularea presupune o lentă rectilinară și o imagine centralizată fără a se înmulți."
+    ]
+  },
+  "/cs2-demo-recording-drift": {
+    "name": "Corecția derivei audio într-un demo",
+    "title": "Corecția derivei audio într-un demo · CS2",
+    "h1": "Corecția derivei audio într-un demo",
+    "blurb": "Calculă ajustarea vitezei de reproducere necesară pentru a alinia înregistrările audio și video separate care încep împreună, dar se termină la momente diferite.",
+    "description": "Calculă ajustarea vitezei de reproducere necesară pentru a alinia înregistrările audio și video separate care încep împreună, dar se termină la momente diferite.",
+    "summary": "Calculă ajustarea vitezei de reproducere necesară pentru a alinia înregistrările audio și video separate care încep împreună, dar se termină la momente diferite.",
+    "howTo": [
+      "Schimbați valorile de exemplu pentru a utiliza propriile măsurători.",
+      "Diviziunea duratei audio prin durata video. Aplicați această procentă de viteză pe traseul audio după sinteza inițialelor. Ofițetele fixe necesită o aliniere separată."
+    ]
   }
 }
