@@ -6,10 +6,10 @@ import { JsonLd } from "@/components/JsonLd";
 
 /** Shared shell for the static company and legal documents. */
 export const UPDATED_ISO = "2026-12-06";
-export const UPDATED_TEXT = "6 December 2026";
+const modifiedDate = (path: string) => path === "/about" ? "2026-12-11" : UPDATED_ISO;
 
 export function docMeta(p: { title: string; description: string; path: string }) {
-  return pageMeta({ ...p, type: "article", publishedTime: UPDATED_ISO, modifiedTime: UPDATED_ISO });
+  return pageMeta({ ...p, type: "article", publishedTime: UPDATED_ISO, modifiedTime: modifiedDate(p.path) });
 }
 
 const LEGAL: [string, string][] = [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/acceptable-use", "Acceptable use"], ["/disclaimer", "Disclaimer"], ["/refund-policy", "Payments & refunds"]];
@@ -20,6 +20,7 @@ export function LegalReviewNote() {
 }
 
 export function DocPage({ path, crumb, eyebrow, h1, lead, legal = false, wide = false, aside, children }: { path: string; crumb: string; eyebrow: string; h1: string; lead: ReactNode; legal?: boolean; wide?: boolean; aside?: ReactNode; children: ReactNode }) {
+  const updated = modifiedDate(path);
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">
       <Crumbs items={[{ name: "Home", href: "/" }, { name: crumb }]} />
@@ -27,7 +28,7 @@ export function DocPage({ path, crumb, eyebrow, h1, lead, legal = false, wide = 
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">{h1}</h1>
         <div className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{lead}</div>
-        <p className="mt-2 text-sm text-dim">Last updated <time dateTime={UPDATED_ISO}>{UPDATED_TEXT}</time></p>
+        <p className="mt-2 text-sm text-dim">Last updated <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}</time></p>
       </header>
       {legal && <div className="mt-6 max-w-3xl"><LegalReviewNote /></div>}
 

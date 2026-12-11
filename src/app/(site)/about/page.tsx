@@ -23,10 +23,9 @@ export default function Page() {
 
         <h2>What we will not do</h2>
         <ul>
-          <li>Submit reports for you, run reporting accounts, or automate reporting in any way.</li>
           <li>Promise or imply a ban, or quote a “success rate”.</li>
           <li>Publish lists of reported or suspected players, or treat any data point as proof of cheating.</li>
-          <li>Ask for your Steam password, Steam Guard codes, API key or trade link.</li>
+          <li>Ask for your Steam password, Steam Guard codes or API key.</li>
           <li>Offer cheats, live in-match assistance, gameplay automation or gambling.</li>
           <li>Invent numbers. There are no fake counters, testimonials, ratings or made-up professional settings on this site.</li>
         </ul>
