@@ -289,7 +289,7 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
     if (new Blob([raw]).size > 12 * 1024 * 1024) { setError("Inventory data exceeds 12 MB."); return; }
     setBusy(true); setError(null); setRes(null);
     try {
-      const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: raw });
+      const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8", ...(valid ? { "x-inventory-account": sid.trim() } : {}) }, body: raw });
       const j = await r.json().catch(() => ({}));
       if (r.ok) { setRes(j as ImportPayload); track("tool_complete", "cs2-inventory-import"); } else setError(j.error ?? "Import failed.");
     } catch { setError("Network error. Nothing was imported."); }

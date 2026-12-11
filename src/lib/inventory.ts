@@ -443,7 +443,7 @@ export type ImportResult =
  * user, and only when the JSON does not name a different SteamID. Never written to the public snapshot cache and never
  * listed on the leaderboard: a pasted file cannot be verified as genuine.
  */
-export async function importInventory(raw: string, user: { id: string; steamId: string } | null): Promise<ImportResult> {
+export async function importInventory(raw: string, user: { id: string; steamId: string } | null, requestedSteamId?: string | null): Promise<ImportResult> {
   const parsed = parseImport(raw);
   if (!parsed.ok) return { ok: false, status: 400, error: parsed.error };
   const ps = await priceStatus();
@@ -454,6 +454,7 @@ export async function importInventory(raw: string, user: { id: string; steamId: 
   let saved = false, reason: string | null = null;
   if (!user) reason = "Not saved: you are not signed in. Sign in with Steam to keep a private history of your imports.";
   else if (!isSteamId64(user.steamId)) reason = "Not saved: your account is not linked to a Steam account.";
+  else if (requestedSteamId && requestedSteamId !== user.steamId) reason = "This lookup is for a different Steam account. Its value is shown here only.";
   else if (parsed.ownerSteamId && parsed.ownerSteamId !== user.steamId) reason = "Not saved: this JSON names a different Steam account than the one you are signed in with. Shown as a one-off valuation only.";
   else { await recordValuePoint(user.steamId, { ...v, priceAsOf: ps.asOf }, "import", now); saved = true; }
   const valuation: InventoryOk = {

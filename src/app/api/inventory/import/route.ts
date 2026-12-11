@@ -20,7 +20,7 @@ export const POST = route(async (req) => {
   if (declared > IMPORT_MAX_BYTES + 1024) return fail(413, `That file is too large (limit ${Math.round(IMPORT_MAX_BYTES / 1024 / 1024)} MB).`, "too_large");
   const raw = await req.text();
   if (Buffer.byteLength(raw, "utf8") > IMPORT_MAX_BYTES) return fail(413, `That file is too large (limit ${Math.round(IMPORT_MAX_BYTES / 1024 / 1024)} MB).`, "too_large");
-  const r = await importInventory(raw, auth ? { id: auth.user.id, steamId: auth.user.steamId } : null);
+  const r = await importInventory(raw, auth ? { id: auth.user.id, steamId: auth.user.steamId } : null, req.headers.get("x-inventory-account"));
   if (!r.ok) return fail(r.status, r.error, "import_failed");
   return json({ inventory: r.valuation, saved: r.saved, reason: r.reason, history: r.history, viewer: { signedIn: !!auth, steamId: auth?.user.steamId ?? null } });
 });
