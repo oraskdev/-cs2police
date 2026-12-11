@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { NewsCard } from "@/components/News";
+import { LOCALE_INFO } from "@/i18n/config";
 import { publishedNews } from "@/lib/content";
 import { hasPage, pageContent } from "@/i18n/content";
 import { NEWS_INDEX, newsSource } from "@/i18n/sources";
@@ -21,16 +22,15 @@ export default async function NewsIndex({ params }: Params) {
     const path = `/news/${item.slug}`;
     const source = newsSource(item.slug);
     if (!source || !hasPage(locale, path) || item.body !== source.body || item.title !== source.title || item.description !== source.description || item.outdatedFlag) return [];
-    return [{ path, text: pageContent(locale, path, source) }];
+    return [{ item, path, text: pageContent(locale, path, source) }];
   });
   return <div className="container-x py-10">
     <h1 className="text-4xl font-bold">{copy.title}</h1>
     <p className="mt-4 max-w-3xl text-mute">{copy.description}</p>
     <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-      {articles.map(({ path, text }) => <li key={path}><Link href={`/${locale}${path}`} prefetch={false} className="panel panel-hover block h-full p-5">
-        <h2 className="text-lg font-semibold">{text.title}</h2>
-        <p className="mt-2 text-mute">{text.description}</p>
-      </Link></li>)}
+      {articles.map(({ item, path, text }) => <li key={path}>
+        <NewsCard href={`/${locale}${path}`} item={{ ...item, title: text.title, description: text.description }} lang={LOCALE_INFO[locale].htmlLang} />
+      </li>)}
     </ul>
     {articles.length === 0 && <p>{copy.empty}</p>}
   </div>;

@@ -1,3 +1,4 @@
+import { newsImage } from "./news-media";
 import { enabledModuleTools } from "./faceit";
 import { env } from "./env";
 import { db } from "./db";
@@ -17,7 +18,7 @@ import { indexableCatalog } from "./skins/catalog";
 import { reviewedPages } from "./i18n-review";
 import { localizedPath } from "@/i18n/pages";
 
-export type SitemapUrl = { loc: string; lastmod?: string };
+export type SitemapUrl = { loc: string; lastmod?: string; image?: string; news?: { title: string; published: string } };
 const LAUNCH = "2026-12-06";
 const DEPARTMENTS_UPDATED = "2026-12-09";
 const MAP_TRAINING_UPDATED = "2026-12-09";
@@ -80,8 +81,16 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
     case "guides":
       return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated }));
     case "news": {
-      const rows = await db.contentItem.findMany({ where: { type: "NEWS", status: "PUBLISHED", noindex: false, locale: "en" }, select: { slug: true, updatedAt: true }, orderBy: { publishedAt: "desc" }, take: 45000 }).catch(() => []);
-      return rows.map((r) => ({ loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10) }));
+      const rows = await db.contentItem.findMany({
+        where: { type: "NEWS", status: "PUBLISHED", noindex: false, locale: "en" },
+        select: { slug: true, updatedAt: true, title: true, publishedAt: true, createdAt: true, canonicalOverride: true },
+        orderBy: { publishedAt: "desc" }, take: 45000,
+      });
+      return rows.filter((r) => !r.canonicalOverride || r.canonicalOverride === `/news/${r.slug}`).map((r) => ({
+        loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10),
+        image: o + newsImage(r.slug),
+        news: { title: r.title, published: (r.publishedAt ?? r.createdAt).toISOString() },
+      }));
     }
     case "maps":
       return [
@@ -123,7 +132,23 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
   }
 }
 
-export function urlsetXml(urls: SitemapUrl[]): string {
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.slice(0, 45000).map((u) => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
+export function urlsetXml(urls: SitemapUrl[], now = Date.now()): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const namespaces = urls.some((u) => u.image || u.news)
+    ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"' : "";
+  let count = 0;
+  const entries = urls.slice(0, 45000).map((u) => {
+    const lastmod = u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : "";
+    const image = u.image ? `<image:image><image:loc>${esc(u.image)}</image:loc></image:image>` : "";
+    let news = "";
+    if (u.news && count < 1000) {
+      const age = now - Date.parse(u.news.published);
+      if (age >= 0 && age < 48 * 3600000) {
+        count++;
+        news = `<news:news><news:publication><news:name>CS2Police</news:name><news:language>en</news:language></news:publication><news:publication_date>${u.news.published}</news:publication_date><news:title>${esc(u.news.title)}</news:title></news:news>`;
+      }
+    }
+    return `  <url><loc>${esc(u.loc)}</loc>${lastmod}${news}${image}</url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${namespaces}>\n${entries.join("\n")}\n</urlset>\n`;
 }

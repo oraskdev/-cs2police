@@ -1,3 +1,4 @@
+import { NewsCard } from "@/components/News";
 import { notFound } from "next/navigation";
 import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
@@ -40,14 +41,7 @@ export default async function NewsIndex({ searchParams }: Props) {
         <p className="panel mt-8 p-6 text-mute">No reviewed articles have been published yet. We do not publish unreviewed or invented news. Until then, the <Link href="/patch-tracker" className="text-blue-2 underline underline-offset-4">patch tracker</Link> lists Valve’s official posts as they appear.</p>
       ) : (
         <div className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((n) => (
-            <Link key={n.id} href={`/news/${n.slug}`} prefetch={false} className="panel panel-hover p-5">
-              <span className="text-xs text-mute">{n.category === "explainer" ? "Explainer · " : n.category === "analysis" ? "Analysis · " : ""}</span>
-              <time className="mono text-xs text-dim" dateTime={(n.publishedAt ?? n.createdAt).toISOString()}>{(n.publishedAt ?? n.createdAt).toISOString().slice(0, 10)}</time>
-              <span className="display mt-1 block text-lg font-semibold">{n.title}</span>
-              <span className="mt-1 block text-sm text-mute">{n.description}</span>
-            </Link>
-          ))}
+          {items.map((n) => <NewsCard key={n.id} href={`/news/${n.slug}`} item={n} />)}
         </div>
       )}
       <nav className="mt-6 flex gap-6 text-blue-2 underline" aria-label="News archive pages">

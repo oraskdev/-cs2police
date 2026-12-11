@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
-import { ToolIcon, hasToolIcon } from "./ToolIcon";
+import { ToolIcon } from "./ToolIcon";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
 import { availability, linker } from "@/i18n/content";
@@ -31,13 +31,16 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "CS2Police helps you prepare a report. Submit it through Steam or in the game. Valve decides on VAC bans.")}</p>
           </div>
-          <nav aria-label={t("footer.nav", "Footer")} className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          <nav aria-label={t("footer.nav", "Footer")} className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-5">
             {COLS.map((c) => (
               <div key={c.title}>
                 <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{t(`footer.col:${c.title}`, c.title)}</h2>
                 <ul className="mt-3 grid gap-0.5">
                   {c.links.map(([href, label]) => (
-                    <li key={href}><Link href={L(href)} prefetch={false} className="inline-flex min-h-9 items-center gap-2 text-sm text-mute hover:text-blue-2">{hasToolIcon(href.slice(1)) && <ToolIcon slug={href.slice(1)} small />}{t(`footer:${href}`, label)}</Link></li>
+                    <li key={href}><Link href={L(href)} prefetch={false} className="flex min-h-9 items-center gap-2 py-1 text-sm text-mute hover:text-blue-2">
+                      <ToolIcon slug={href.slice(1)} small />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{t(`footer:${href}`, label)}</span>
+                    </Link></li>
                   ))}
                 </ul>
               </div>

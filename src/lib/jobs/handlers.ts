@@ -28,6 +28,7 @@ import { pruneDispatches } from "../notify/dispatch";
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
 export const handlers: Record<string, Handler> = {
+  "news.illustrate": async (payload) => (await import("./news-art")).createDailyArtwork(payload),
   "metrics.players": async () => {
     const n = await fetchCs2PlayerCount();
     if (n === null) throw new Error("Steam returned no player count");

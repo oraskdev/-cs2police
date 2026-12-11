@@ -1,3 +1,4 @@
+import { NewsCard } from "@/components/News";
 import Link from "next/link";
 import { pageMeta, organizationLd, websiteLd, faqLd, SITE_NAME, TAGLINE } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -169,13 +170,7 @@ export default async function Home() {
           <h2 id="news-h" className="sr-only">News</h2>
           {news.length > 0 ? (
             <div className="grid gap-3 md:grid-cols-3">
-              {news.map((n) => (
-                <Link key={n.id} href={`/news/${n.slug}`} className="panel panel-hover p-5">
-                  <time className="mono text-xs text-dim" dateTime={(n.publishedAt ?? n.createdAt).toISOString()}>{(n.publishedAt ?? n.createdAt).toISOString().slice(0, 10)}</time>
-                  <span className="display mt-1 block text-lg font-semibold">{n.title}</span>
-                  <span className="mt-1 block text-sm text-mute">{n.description}</span>
-                </Link>
-              ))}
+              {news.map((n) => <NewsCard key={n.id} href={`/news/${n.slug}`} item={n} />)}
             </div>
           ) : (
             <p className="panel p-5 text-mute">No reviewed articles have been published yet. Official patch notes are tracked in the <Link className="text-blue-2 underline underline-offset-4" href="/patch-tracker">patch tracker</Link> as soon as Valve posts them.</p>

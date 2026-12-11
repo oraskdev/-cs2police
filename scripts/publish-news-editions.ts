@@ -1,3 +1,4 @@
+import { dailyArtEligible } from "../src/lib/news-edition";
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -40,6 +41,12 @@ async function main() {
         ...item, type: "NEWS", locale: "en", status: "PUBLISHED", publishedAt,
         aiGenerated: true, provenance: { edition: file, workflow: "source-checked edition" },
       })) });
+      if (dailyArtEligible(file, publishedAt)) {
+        await tx.job.createMany({ skipDuplicates: true, data: articles.map(({ slug }, i) => ({
+          type: "news.illustrate", payload: { slug }, idempotencyKey: "news.illustrate:" + slug,
+          maxAttempts: 2, runAt: new Date(publishedAt.getTime() + i * 90000),
+        })) });
+      }
     });
   }
   console.log(`Validated ${slugs.size} editorial articles.`);

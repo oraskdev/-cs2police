@@ -1956,3 +1956,10 @@ model NameRewardClaim {
   @@unique([memberNumber, cycle])
   @@index([requestedAt, deliveredAt])
 }
+
+// Keep illustrations out of the article and archive text queries.
+model NewsImage {
+  slug      String   @id
+  webp      Bytes
+  createdAt DateTime @default(now())
+}
