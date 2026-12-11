@@ -1,3 +1,5 @@
+import { isCatalogIcon } from "@/tools/inventory/shared";
+import { providerCopy, steamAssetProperties, steamAttachments } from "./inventory-details";
 import type { InventorySnapshot, Prisma } from "@prisma/client";
 import { db } from "./db";
 import { env } from "./env";
@@ -11,7 +13,7 @@ import { PRICE_STALE_MS, priceStatus, pricesFor, type Price } from "./prices";
 import { enqueue } from "./jobs/queue";
 import type { AuditInput } from "./audit";
 import { COUNTRIES, REGIONS, REGION_SLUGS, countriesInRegion, countryName, isRegionSlug, normalizeCountry, regionOf, type RegionSlug } from "@/content/countries";
-import { INVENTORY_MESSAGES, type InventoryErr, type InventoryErrorState, type InventoryItem, type InventoryOk, type InventoryResult, type TopItem, type TypeBreakdown } from "@/tools/inventory/shared";
+import { INVENTORY_MESSAGES, type AssetDetails, type InventoryErr, type InventoryErrorState, type InventoryItem, type InventoryOk, type InventoryResult, type TopItem, type TypeBreakdown } from "@/tools/inventory/shared";
 
 const STEAM_API = "https://api.steampowered.com/IEconService/GetInventoryItemsWithDescriptions/v1/";
 const COMMUNITY = "https://steamcommunity.com/inventory";
@@ -21,8 +23,8 @@ const MAX_INT = 2_147_483_647;
 
 // ——————————————————————————— Parsing (pure) ———————————————————————————
 
-export type RawAsset = { classid: string; instanceid: string; amount: number };
-export type RawDescription = { classid: string; instanceid: string; marketHashName: string | null; name: string; type: string; icon: string | null; marketable: boolean; tradable: boolean };
+export type RawAsset = { copy?: AssetDetails; classid: string; instanceid: string; amount: number };
+export type RawDescription = { attachments?: Pick<AssetDetails, "stickers" | "charms">; classid: string; instanceid: string; marketHashName: string | null; name: string; type: string; icon: string | null; marketable: boolean; tradable: boolean };
 export type InventoryPage = { assets: RawAsset[]; descriptions: RawDescription[]; more: boolean; lastAssetId: string | null; total: number | null };
 
 const str = (v: unknown): string | null => (typeof v === "string" ? v : typeof v === "number" && Number.isFinite(v) ? String(v) : null);
@@ -51,6 +53,7 @@ export function parseInventoryPage(body: unknown): InventoryPage | null {
   const outer = body as Record<string, unknown>;
   const root = (outer.response && typeof outer.response === "object" && !Array.isArray(outer.response) ? outer.response : outer) as Record<string, unknown>;
   const assets: RawAsset[] = [];
+  const properties = steamAssetProperties(root.asset_properties);
   if (Array.isArray(root.assets)) {
     for (const a of root.assets) {
       if (!a || typeof a !== "object") continue;
@@ -58,7 +61,8 @@ export function parseInventoryPage(body: unknown): InventoryPage | null {
       const classid = idLike(r.classid);
       if (!classid) continue;
       const n = Number(str(r.amount) ?? "1");
-      assets.push({ classid, instanceid: idLike(r.instanceid) ?? "0", amount: Number.isInteger(n) && n > 0 ? Math.min(n, 1_000_000) : 1 });
+      const assetId = idLike(r.assetid);
+      assets.push({ ...(assetId ? { copy: { assetId, ...properties.get(assetId) } } : {}), classid, instanceid: idLike(r.instanceid) ?? "0", amount: Number.isInteger(n) && n > 0 ? Math.min(n, 1_000_000) : 1 });
     }
   }
   const descriptions: RawDescription[] = [];
@@ -71,7 +75,9 @@ export function parseInventoryPage(body: unknown): InventoryPage | null {
       const hash = str(r.market_hash_name)?.trim() || null;
       const name = (str(r.name)?.trim() || str(r.market_name)?.trim() || hash || "Unnamed item").slice(0, 200);
       const icon = str(r.icon_url);
+      const attachments = steamAttachments(r.descriptions);
       descriptions.push({
+        ...(Object.keys(attachments).length ? { attachments } : {}),
         classid, instanceid: idLike(r.instanceid) ?? "0", marketHashName: hash ? hash.slice(0, 300) : null, name, type: typeOf(r),
         icon: icon && /^[A-Za-z0-9_-]{10,400}$/.test(icon) ? icon : null, marketable: truthy(r.marketable), tradable: truthy(r.tradable),
       });
@@ -81,7 +87,7 @@ export function parseInventoryPage(body: unknown): InventoryPage | null {
   return { assets, descriptions, more: truthy(root.more_items), lastAssetId: idLike(root.last_assetid), total: total !== null && Number.isInteger(total) && total >= 0 ? total : null };
 }
 
-export type ItemGroup = { name: string; marketHashName: string | null; type: string; icon: string | null; marketable: boolean; count: number };
+export type ItemGroup = { copies?: AssetDetails[]; name: string; marketHashName: string | null; type: string; icon: string | null; marketable: boolean; count: number };
 
 /** Joins assets to their descriptions and groups identical items. An asset without a description is kept and never priced. */
 export function groupItems(assets: RawAsset[], descriptions: RawDescription[]): ItemGroup[] {
@@ -90,13 +96,17 @@ export function groupItems(assets: RawAsset[], descriptions: RawDescription[]): 
   for (const d of descriptions) { byKey.set(`${d.classid}_${d.instanceid}`, d); if (!byClass.has(d.classid)) byClass.set(d.classid, d); }
   const groups = new Map<string, ItemGroup>();
   for (const a of assets) {
-    const d = byKey.get(`${a.classid}_${a.instanceid}`) ?? byClass.get(a.classid);
+    const exact = byKey.get(`${a.classid}_${a.instanceid}`);
+    const d = exact ?? byClass.get(a.classid);
     const g: ItemGroup = d
       ? { name: d.name, marketHashName: d.marketHashName, type: d.type, icon: d.icon, marketable: d.marketable, count: 0 }
       : { name: "Item without a description from Steam", marketHashName: null, type: "Other", icon: null, marketable: false, count: 0 };
     const key = `${g.marketHashName ?? `name:${g.name}`}|${g.marketable ? 1 : 0}`;
     const cur = groups.get(key);
-    if (cur) cur.count += a.amount; else { g.count = a.amount; groups.set(key, g); }
+    const group = cur ?? g;
+    group.count += a.amount;
+    if (a.copy || exact?.attachments) (group.copies ??= []).push({ ...exact?.attachments, ...a.copy });
+    if (!cur) groups.set(key, group);
   }
   return [...groups.values()];
 }
@@ -158,7 +168,7 @@ const was429 = (e: unknown) => /HTTP 429/.test(String(((e as Error | undefined)?
 
 function pageUrl(source: Source, steamId: string, start: string | null): string {
   if (source === "steam_api") {
-    const qs = new URLSearchParams({ key: env.steamApiKey ?? "", steamid: steamId, appid: "730", contextid: "2", get_descriptions: "true", language: "english", count: "2000" });
+    const qs = new URLSearchParams({ key: env.steamApiKey ?? "", steamid: steamId, appid: "730", contextid: "2", get_descriptions: "true", get_asset_properties: "true", language: "english", count: "2000" });
     if (start) qs.set("start_assetid", start);
     return `${STEAM_API}?${qs}`;
   }
@@ -221,21 +231,24 @@ export function parseSteamWebApiItems(body: unknown): { assets: RawAsset[]; desc
     if (!classid) continue;
     const instanceid = idLike(r.instanceid) ?? "0";
     const count = typeof r.count === "number" && Number.isInteger(r.count) && r.count > 0 ? Math.min(r.count, 100_000) : 1;
-    assets.push({ classid, instanceid, amount: count });
+    const copy = providerCopy(r);
+    assets.push({ classid, instanceid, amount: count, ...(copy ? { copy } : {}) });
     const key = `${classid}_${instanceid}`;
     if (descriptions.has(key)) continue;
     const hash = str(r.markethashname)?.trim() || null;
     const name = (str(r.marketname) ?? hash ?? "Unnamed item").trim().slice(0, 200);
-    const icon = (str(r.image) ?? "").match(/\/economy\/image\/([A-Za-z0-9_-]{10,400})/)?.[1] ?? null;
-    const type = (str(r.tag1) ?? "").trim().slice(0, 40) || typeOf(r);
-    descriptions.set(key, { classid, instanceid, marketHashName: hash ? hash.slice(0, 200) : null, name, type, icon, marketable: truthy(r.marketable), tradable: truthy(r.tradable) });
+    const icon = (str(r.image) ?? "").match(/\/economy\/image\/([A-Za-z0-9_-]{10,400})/)?.[1] ?? (isCatalogIcon(r.image) ? r.image : null);
+    const marketable = r.marketable === undefined ? Number(r.pricelatestsell ?? r.pricelatest) > 0 : truthy(r.marketable);
+    const type = (str(r.tag1 ?? r.itemtype) ?? "").trim().slice(0, 40) || typeOf(r);
+    descriptions.set(key, { classid, instanceid, marketHashName: hash ? hash.slice(0, 200) : null, name, type, icon, marketable, tradable: truthy(r.tradable) });
   }
+  if (body.length && !assets.length) return null;
   return { assets, descriptions: [...descriptions.values()] };
 }
 
 /** steamwebapi.com: one request returns the whole public inventory. 403 PRIVATE means private; 429 is their quota. */
 async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<FetchedInventory> {
-  const qs = new URLSearchParams({ key: env.steamWebApiComKey ?? "", steam_id: steamId, game: "cs2" });
+  const qs = new URLSearchParams({ key: env.steamWebApiComKey ?? "", steam_id: steamId, game: "cs2", parse: "1", group: "0" });
   opts.onRequest?.();
   let res: Response;
   try {
@@ -245,7 +258,10 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
     console.warn(`inventory.fetch steamwebapi failed: ${String(((e as Error)?.cause as Error | undefined)?.message ?? (e as Error)?.message).replace(/key=[^&\s]+/gi, "key=[redacted]").slice(0, 160)}`);
     return { ok: false, state: "steam_error", rateLimited: was429(e) };
   }
-  if (res.status === 403) return { ok: false, state: "private" };
+  if (res.status === 403) {
+    const response = await res.json().catch(() => null);
+    return { ok: false, state: response?.error === "PRIVATE" ? "private" : "steam_error" };
+  }
   // 402 = the plan's daily quota is used up; treat it like a 429 so background jobs back off.
   if (res.status === 402 || res.status === 429) pauseSteamWebApi(res.status);
   if (!res.ok) { console.warn(`inventory.fetch steamwebapi HTTP ${res.status}`); return { ok: false, state: "steam_error", rateLimited: res.status === 402 || res.status === 429 }; }

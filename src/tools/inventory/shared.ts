@@ -2,11 +2,24 @@
 
 export type ItemStatus = "priced" | "unpriced" | "not_marketable";
 
+export type AssetDetails = {
+  assetId?: string;
+  wear?: number;
+  pattern?: number;
+  finish?: number;
+  nameTag?: string;
+  inspect?: string;
+  stickers?: string[];
+  charms?: string[];
+};
+
 export type InventoryItem = {
+  copies?: AssetDetails[];
+
   name: string;
   marketHashName: string | null;
   type: string;
-  /** Validated Steam economy icon id (never a full URL). */
+  /** Steam economy icon id or a validated Valve catalog image. */
   icon: string | null;
   count: number;
   marketable: boolean;
@@ -56,13 +69,25 @@ export const INVENTORY_MESSAGES: Record<InventoryErrorState, string> = {
 
 export const ESTIMATE_LABEL = "Estimate based on Skinport listing prices in USD. Not Steam Market prices, not an offer to buy.";
 
-const ICON_HOST = "https://community.cloudflare.steamstatic.com/economy/image/";
+const ICON_HOST = "https://community.steamstatic.com/economy/image/";
 
 /** Steam CDN icon URL for a validated icon id. */
-export function iconUrl(icon: string): string {
-  return `${ICON_HOST}${icon}/96fx96f`;
+export function iconUrl(icon: string, large = false): string {
+  if (isCatalogIcon(icon)) return icon;
+  return `${ICON_HOST}${icon}/${large ? "512fx384f" : "96fx96f"}`;
 }
 
 export function fmtUsd(cents: number): string {
   return (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+}
+
+/** Restrict external-app links to Valve's two documented CS2 preview forms. */
+export function validInspect(value: unknown): value is string {
+  return typeof value === "string" && value.length < 8192 &&
+    /^steam:\/\/(?:run\/730\/\/|rungame\/730\/76561202255233023\/)\+csgo_econ_action_preview(?:%20| )(?:[a-f0-9]{16,}|[sm]\d{1,24}a\d{1,24}d\d{1,24})$/i.test(value);
+}
+
+export function isCatalogIcon(value: unknown): value is string {
+  return typeof value === "string" && value.length < 750 &&
+    /^https:\/\/(?:cdn\.steamstatic\.com|cdn\.akamai\.steamstatic\.com|steamcdn-a\.akamaihd\.net)\/apps\/730\/icons\/[a-zA-Z0-9_/-]+\.(?:png|webp)$/i.test(value);
 }

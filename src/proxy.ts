@@ -6,7 +6,7 @@ const CSP = [
   // Next.js inlines small bootstrap scripts. The only third-party script origin is the owner's Google tag.
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://community.cloudflare.steamstatic.com https://community.akamai.steamstatic.com https://cdn.steamstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com https://avatars.fastly.steamstatic.com https://community.steamstatic.com https://community.cloudflare.steamstatic.com https://community.akamai.steamstatic.com https://cdn.steamstatic.com https://cdn.akamai.steamstatic.com https://steamcdn-a.akamaihd.net https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
   "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com",
   "frame-src 'none'",

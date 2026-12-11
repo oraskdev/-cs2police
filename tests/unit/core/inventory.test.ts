@@ -19,7 +19,7 @@ function priceMap(): Map<string, Price> {
 describe("inventory payload parser", () => {
   it("reads the official Web API shape (wrapped in response) with pagination markers", () => {
     const p1 = parseInventoryPage(OFFICIAL_PAGE_1)!;
-    expect(p1.assets).toEqual([{ classid: "1001", instanceid: "188530139", amount: 1 }, { classid: "1002", instanceid: "0", amount: 3 }]);
+    expect(p1.assets).toEqual([{ classid: "1001", instanceid: "188530139", amount: 1, copy: { assetId: "11" } }, { classid: "1002", instanceid: "0", amount: 3, copy: { assetId: "12" } }]);
     expect(p1.more).toBe(true);
     expect(p1.lastAssetId).toBe("12");
     expect(p1.total).toBe(6);
@@ -229,7 +229,7 @@ describe("inventory tools in the registry", () => {
     for (const m of Object.values(INVENTORY_MESSAGES)) expect(m).not.toMatch(/\$0|worth nothing/);
     expect(fmtUsd(5972)).toBe("$59.72");
     expect(fmtUsd(123456789)).toBe("$1,234,567.89");
-    expect(iconUrl("abc")).toBe("https://community.cloudflare.steamstatic.com/economy/image/abc/96fx96f");
+    expect(iconUrl("abc")).toBe("https://community.steamstatic.com/economy/image/abc/96fx96f");
   });
 });
 
@@ -248,5 +248,28 @@ describe("steamwebapi.com inventory mapping", () => {
   });
   it("returns null for a body that is not a list", () => {
     expect(parseSteamWebApiItems({ error: "PRIVATE" })).toBeNull();
+  });
+});
+
+describe("asset inspection", () => {
+  it("keeps float, stickers, custom names and inspect links on the correct copy", () => {
+    const asset = (assetid: string, instanceid: string) => ({ assetid, classid: "30", instanceid });
+    const desc = (instanceid: string, label: string) => ({ classid: "30", instanceid, market_hash_name: "Same skin", marketable: 1, descriptions: [{ name: "sticker_info", value: '<img title="Sticker: ' + label + '">' }] });
+    const cert = "abcd1234".repeat(12);
+    const p = parseInventoryPage({ assets: [asset("228", "3"), asset("229", "4")], descriptions: [desc("4", "B"), desc("3", "A")], asset_properties: [
+      { assetid: "229", asset_properties: [{ propertyid: 5, string_value: "My skin" }, { propertyid: 2, float_value: 0.21 }] },
+      { assetid: "228", asset_properties: [{ propertyid: 1, int_value: 0 }, { propertyid: 6, string_value: cert }] },
+    ] })!;
+    expect(groupItems(p.assets, p.descriptions)[0].copies).toEqual([
+      { assetId: "228", pattern: 0, inspect: "steam://run/730//+csgo_econ_action_preview%20" + cert, stickers: ["A"] },
+      { assetId: "229", wear: 0.21, nameTag: "My skin", stickers: ["B"] },
+    ]);
+  });
+  it("reads a provider record with price history and a Valve catalog icon", () => {
+    const img = "https://cdn.steamstatic.com/apps/730/icons/econ/test.png";
+    const p = parseSteamWebApiItems([{ classid: "30", assetid: "2", markethashname: "Variant", pricelatest: 2, itemtype: "Rifle", image: img, float: { floatvalue: 0, paintseed: 5 }, nametag: "Test" }])!;
+    expect(p.descriptions[0]).toMatchObject({ marketable: true, type: "Rifle", icon: img });
+    expect(iconUrl(img)).toBe(img);
+    expect(p.assets[0].copy).toMatchObject({ wear: 0, nameTag: "Test" });
   });
 });

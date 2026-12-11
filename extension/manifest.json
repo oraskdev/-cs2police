@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CS2Police Dashboard & Report Helper",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Track Steam name rewards, open your CS2Police dashboard and prepare reports on Steam profiles.",
   "permissions": [
     "activeTab",

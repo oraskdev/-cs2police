@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { track } from "@/components/client-ui";
-import { ESTIMATE_LABEL, fmtUsd, iconUrl, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
+import { ESTIMATE_LABEL, fmtUsd, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
+import { ItemImage as Icon, ItemDetails } from "./ItemDetails";
 import { ValueChart } from "@/components/skins/ValueChart";
 
 type HistoryPoint = { at: string; totalUsdCents: number; itemCount: number; pricedCount: number; source: string };
@@ -123,12 +124,6 @@ function Notes({ i }: { i: InventoryOk }) {
   );
 }
 
-function Icon({ icon, size = 48 }: { icon: string | null; size?: number }) {
-  return icon
-    ? <img src={iconUrl(icon)} alt="" width={size} height={size} loading="lazy" className="shrink-0 rounded-md bg-ink object-contain" style={{ width: size, height: size }} />
-    : <span aria-hidden="true" className="shrink-0 rounded-md border border-line bg-ink" style={{ width: size, height: size }} />;
-}
-
 /** Leaderboard controls. Only the signed-in owner of the account that was just valued gets buttons. */
 function BoardControls({ p, onChange }: { p: Payload; onChange: (s: BoardStatus) => void }) {
   const [busy, setBusy] = useState(false);
@@ -191,7 +186,18 @@ function History({ points, imported }: { points: HistoryPoint[]; imported: boole
   );
 }
 
+function openImportPanel() {
+  const panel = document.querySelector<HTMLDetailsElement>("[data-inventory-import]");
+  if (panel) {
+    panel.open = true;
+    panel.scrollIntoView({ block: "start" });
+    panel.querySelector("summary")?.focus({ preventScroll: true });
+  }
+}
+
 function ValueSummary({ p, i }: { p: Payload; i: InventoryOk }) {
+  const [selected, select] = useState<InventoryItem | null>(null);
+  const top = i.items.filter(item => item.status === "priced").slice(0, 12);
   const cell = "rounded-xl border border-line p-3";
   return (
     <>
@@ -209,20 +215,22 @@ function ValueSummary({ p, i }: { p: Payload; i: InventoryOk }) {
       </div>
 
       <h3 className="display mt-6 text-lg font-semibold">Most valuable items</h3>
-      {i.topItems.length === 0 ? <p className="mt-2 text-sm text-mute">None of the items in this inventory has a price on Skinport.</p> : (
+      {top.length === 0 ? <p className="mt-2 text-sm text-mute">None of the items in this inventory has a price on Skinport.</p> : (
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {i.topItems.map((t) => (
-            <li key={t.name} className="flex min-w-0 items-center gap-3 rounded-xl border border-line p-2.5">
+          {top.map((t) => (
+            <li key={t.marketHashName ?? t.name}><button type="button" aria-haspopup="dialog" className="flex h-full w-full min-w-0 items-center gap-3 rounded-xl border border-line p-2.5 text-left hover:border-blue-2" onClick={() => select(t)}>
               <Icon icon={t.icon} />
               <div className="min-w-0 flex-1">
                 <p className="break-words text-sm font-semibold text-silver">{t.name}</p>
-                <p className="mono text-xs text-mute">{t.count > 1 ? `${t.count} × ${fmtUsd(t.priceCents)} = ` : ""}{fmtUsd(t.totalCents)}</p>
+                <p className="mono text-xs text-mute">{t.count > 1 ? `${t.count} × ${fmtUsd(t.priceCents!)} = ` : ""}{fmtUsd(t.totalCents!)}</p>
               </div>
-            </li>
+              <span aria-hidden="true" className="text-blue-2">›</span>
+            </button></li>
           ))}
         </ul>
       )}
 
+      {selected && <ItemDetails item={selected} close={() => select(null)} refresh={i?.source === "import" ? undefined : openImportPanel} />}
       <h3 className="display mt-6 text-lg font-semibold">Breakdown by type</h3>
       <div className="table-wrap mt-3">
         <table className="table">
@@ -282,6 +290,12 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<ImportPayload | null>(null);
   useEffect(() => { if (defaultSteamId) setSid(defaultSteamId); }, [defaultSteamId]);
+  const helper = useRef<HTMLButtonElement>(null);
+  const [hasHelper, setHasHelper] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [allItems, showAllItems] = useState(false);
+  const [selectedItem, selectItem] = useState<InventoryItem | null>(null);
+  useEffect(() => { setHasHelper(document.documentElement.dataset.cs2pInventory === "1"); }, []);
   const valid = /^7656119\d{10}$/.test(sid.trim());
   const url = valid ? `https://steamcommunity.com/inventory/${sid.trim()}/730/2?l=english&count=2000` : null;
   async function submit(raw: string) {
@@ -295,6 +309,20 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
     } catch { setError("Network error. Nothing was imported."); }
     setBusy(false);
   }
+  useEffect(() => {
+    const button = helper.current;
+    if (!button) return;
+    const receive = (event: Event) => {
+      setReading(false);
+      try {
+        const result = JSON.parse((event as CustomEvent<string>).detail);
+        if (typeof result.raw === "string") void submit(result.raw);
+        else setError(result.error || "Steam did not return this inventory.");
+      } catch { setError("The helper returned an unreadable inventory."); }
+    };
+    button.addEventListener("cs2p-inventory-result", receive);
+    return () => button.removeEventListener("cs2p-inventory-result", receive);
+  });
   async function onFile(f: File | undefined) {
     if (!f) return;
     if (f.size > 12 * 1024 * 1024) { setError("That file is too large (limit 12 MB)."); return; }
@@ -304,10 +332,11 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   }
   const p: Payload | null = res ? { steamId: res.inventory.steamId, profile: null, inventory: res.inventory, viewer: { signedIn: res.viewer.signedIn, self: false, leaderboard: null }, history: res.history } : null;
   return (
-    <details className="mt-6 rounded-xl border border-line-2 p-4" open={open || undefined}>
+    <details data-inventory-import className="mt-6 rounded-xl border border-line-2 p-4" open={open || undefined}>
       <summary className="display cursor-pointer font-semibold">Value a copy of the Steam inventory</summary>
       <div className="mt-3 grid gap-3 text-sm text-mute">
         {!defaultSteamId && <label>SteamID64<input className="input mono mt-1" value={sid} onChange={(e) => setSid(e.target.value)} inputMode="numeric" maxLength={17} /></label>}
+        {hasHelper && valid && <button ref={helper} data-read-steam-inventory={sid.trim()} type="button" className="btn btn-primary" disabled={busy || reading} onClick={() => { setReading(true); setError(null); }}>{reading ? "Reading Steam…" : "Read with my Chrome helper"}</button>}
         <p>Open the public inventory on Steam, copy the page text, then return here. We’ll price the items with the same Skinport data.</p>
         <div className="flex flex-wrap gap-2">
           {url && <a className="btn btn-ghost" href={url} target="_blank" rel="noopener nofollow">1. Open inventory on Steam</a>}
@@ -319,6 +348,7 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
             } catch { setClipboardHelp(true); }
           }}>2. Paste and value</button>
         </div>
+        {!hasHelper && <p className="text-xs">On desktop Chrome, the <Link className="text-blue-2 underline" href="/chrome-extension">inventory helper</Link> can read directly from Steam.</p>}
         {clipboardHelp && <p role="status">Paste into the box below or choose the inventory file from your device.</p>}
         <form onSubmit={(e) => { e.preventDefault(); void submit(text); }}>
           <label htmlFor={`${id}-json`} className="label">Inventory JSON</label>
@@ -335,6 +365,9 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
         <div className="mt-5 border-t border-line pt-5" aria-live="polite">
           <p role="status" className={`mb-3 rounded-lg border p-3 text-sm ${res.saved ? "border-line-2 text-silver" : "border-[#7a5b10] bg-[rgba(251,191,36,.07)] text-[#fde68a]"}`}>{res.saved ? "Saved to your private value history (labelled “imported by you”)." : res.reason}</p>
           <ValueSummary p={p} i={res.inventory} />
+          <button type="button" className="btn btn-ghost mt-4" aria-expanded={allItems} onClick={() => showAllItems(!allItems)}>{allItems ? "Hide full item list" : "See every imported item"}</button>
+          {allItems && <ul className="mt-3 grid gap-2 sm:grid-cols-2">{res.inventory.items.map(item => <li key={(item.marketHashName ?? item.name) + item.status}><button type="button" aria-haspopup="dialog" className="flex items-center gap-2 text-left text-blue-2" onClick={() => selectItem(item)}><Icon icon={item.icon} size={36} />{item.marketHashName ?? item.name}</button></li>)}</ul>}
+          {selectedItem && <ItemDetails item={selectedItem} close={() => selectItem(null)} />}
         </div>
       )}
     </details>
@@ -351,6 +384,7 @@ export function sortItems(items: InventoryItem[], key: SortKey, dir: 1 | -1): In
 
 export function InventoryLookup() {
   const s = useInventory("cs2-inventory-lookup");
+  const [selected, select] = useState<InventoryItem | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "total", dir: -1 });
   const [type, setType] = useState("");
   const [q, setQ] = useState("");
@@ -376,6 +410,7 @@ export function InventoryLookup() {
   return (
     <div>
       <Form s={s} cta="Look up inventory" />
+      {selected && <ItemDetails item={selected} close={() => select(null)} refresh={openImportPanel} /> }
       {p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
@@ -398,10 +433,9 @@ export function InventoryLookup() {
                       {rows.map((r) => (
                         <tr key={`${r.marketHashName ?? r.name}|${r.status}`}>
                           <td className="min-w-[220px]">
-                            <span className="flex items-center gap-2.5">
-                              <Icon icon={r.icon} size={36} />
-                              {r.page ? <a href={r.page} target="_blank" rel="noopener nofollow" className="break-words text-silver underline-offset-2 hover:underline">{r.name}</a> : <span className="break-words">{r.name}</span>}
-                            </span>
+                            <button type="button" aria-haspopup="dialog" onClick={() => select(r)} className="flex items-center gap-2.5 text-left text-blue-2 hover:underline">
+                              <Icon icon={r.icon} size={36} />{r.name}
+                            </button>
                           </td>
                           <td className="whitespace-nowrap text-mute">{r.type}</td>
                           <td className="mono text-right">{r.count.toLocaleString("en-US")}</td>
@@ -419,7 +453,7 @@ export function InventoryLookup() {
           )}
         </div>
       )}
-      {i && !i.ok && i.state === "steam_error" && <ImportPanel key={p?.steamId} defaultSteamId={p?.steamId ?? null} open />}
+      {p && <ImportPanel key={p.steamId} defaultSteamId={p.steamId} open={!!i && !i.ok && i.state === "steam_error"} />}
     </div>
   );
 }
