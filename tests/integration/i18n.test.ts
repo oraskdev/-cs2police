@@ -6,6 +6,7 @@ import { localizedMeta, withAlternates } from "@/lib/i18n-seo";
 import { markTranslation, translationOverview } from "@/lib/admin/translations";
 import { sitemapUrls } from "@/lib/sitemap";
 import * as catalog from "@/i18n/content";
+import { PREFIXED_LOCALES } from "@/i18n/config";
 import { LOCALIZED_PATHS } from "@/i18n/pages";
 import { pageMeta } from "@/lib/seo";
 
@@ -33,7 +34,7 @@ beforeEach(clean);
 afterAll(async () => { await clean(); await db.$disconnect(); });
 
 describe("review status", () => {
-  it("everything ships as machine translation in the manifest", () => {
+  it("unapproved translations remain marked as machine translations", () => {
     expect(manifestStatus("tr", "/")).toBe("machine");
     expect(manifestStatus("ar", "/report-now")).toBe("machine");
   });
@@ -55,11 +56,12 @@ describe("review status", () => {
 
 describe("sitemap and metadata follow review status", () => {
   it("the languages sitemap lists only reviewed pages", async () => {
-    expect(await sitemapUrls("languages")).toEqual([]);
+    const guideUrls = PREFIXED_LOCALES.map((locale) => `${O}/${locale}/guides/csgo-inventory-worth`);
+    expect((await sitemapUrls("languages")).map((u) => u.loc).sort()).toEqual([...guideUrls].sort());
     await setReviewStatus({ locale: "tr", path: "/", status: "reviewed", reviewerId: actor.id, reviewerName: actor.name });
     await setReviewStatus({ locale: "tr", path: "/tools", status: "machine", reviewerId: actor.id, reviewerName: actor.name });
     const urls = (await sitemapUrls("languages")).map((u) => u.loc);
-    expect(urls).toEqual([`${O}/tr`]);
+    expect(urls.sort()).toEqual([...guideUrls, `${O}/tr`].sort());
   });
 
   it("reviewed pages are indexable with hreflang; machine pages are noindex without hreflang", async () => {
@@ -114,7 +116,7 @@ describe("admin: mark translation", () => {
   it("the overview reports coverage per locale", async () => {
     const o = await translationOverview();
     const tr = o.locales.find((l) => l.locale === "tr");
-    expect(tr).toMatchObject({ pages: LOCALIZED_PATHS.length, reviewed: 0 });
+    expect(tr).toMatchObject({ pages: LOCALIZED_PATHS.length, reviewed: 1 });
     const es = o.locales.find((l) => l.locale === "es");
     expect(es?.pages).toBeGreaterThan(0);
     expect(o.rows.find((r) => r.locale === "es" && r.path === "/edpi-calculator")).toMatchObject({ exists: true, status: "machine" });
