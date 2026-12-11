@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "我的旧 CS:GO 库存值多少钱？",
-    "description": "在 Steam 的 CS2 库存中找到旧 CS:GO 物品，了解如何用个人资料链接估算美元价值，以及数量、缺失报价和贴纸如何影响估值。",
+    "description": "在 Steam 的 CS2 库存中找到旧 CS:GO 物品，了解如何用个人资料链接估算基于 Skinport 价格的美元价值，以及数量、缺失报价和贴纸如何影响估值。",
     "summary": "原有的 CS:GO 物品已转入同一 Steam 账户的 CS2 库存。输入个人资料链接，或打开 CS2Police 控制面板，即可查看以美元计价的估值。",
     "sections": [
       {

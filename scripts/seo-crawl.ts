@@ -6,6 +6,9 @@
  * Writes a machine-readable report to docs/seo-crawl-report.json.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
+import { LOCALE_INFO, localeFromPath } from "../src/i18n/config";
+
+const chineseWords = new Intl.Segmenter("zh-Hans", { granularity: "word" });
 
 const ORIGIN = (process.argv[2] ?? process.env.CRAWL_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
 /** The canonical origin pages declare (production host), which may differ from the origin being crawled. */
@@ -91,13 +94,18 @@ async function main() {
     if (!canonical) err(`${path}: missing canonical`); else if (canonical.replace(/\/$/, "") !== u.replace(/\/$/, "")) err(`${path}: canonical ${canonical} is not self-referencing`);
     const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
     if (h1 !== 1) err(`${path}: ${h1} <h1> elements (expected exactly 1)`);
-    if (!/<html[^>]*\slang="en/.test(html)) err(`${path}: missing html lang`);
+    const locale = localeFromPath(path);
+    const expectedLang = LOCALE_INFO[locale].htmlLang;
+    const actualLang = attr(/<html\b[^>]*>/i.exec(html)?.[0] ?? "", "lang");
+    if (actualLang !== expectedLang) err(`${path}: expected html lang ${expectedLang}, found ${actualLang ?? "none"}`);
     if (!metas.some((m) => /property="og:title"/.test(m))) err(`${path}: missing og:title`);
     if (!metas.some((m) => /property="og:image"/.test(m))) err(`${path}: missing og:image`);
     if (!metas.some((m) => /name="viewport"/.test(m)) && !/name="viewport"/.test(head)) err(`${path}: missing viewport`);
     // Server-rendered content must exist without JavaScript.
     const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    const words = text.split(" ").length;
+    const words = locale === "zh"
+      ? Array.from(chineseWords.segment(text)).filter((part) => part.isWordLike).length
+      : text.split(" ").length;
     if (words < 250) err(`${path}: only ${words} words in server HTML (thin or client-only)`);
     for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       jsonLdBlocks++;
