@@ -111,7 +111,7 @@ function Notes({ i }: { i: InventoryOk }) {
   return (
     <>
       {i.pricesStale && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">Prices are stale: the price list used here was last updated {fmtWhen(i.priceAsOf)}, more than 6 hours before this inventory was valued.</p>}
-      {i.truncated && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">This inventory is larger than we read in one lookup. The figures cover only the items Steam returned.</p>}
+      {i.truncated && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">Steam returned a partial inventory. The estimate covers the items included in this response.</p>}
       <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory fetched</dt><dd className="text-silver">{fmtWhen(i.fetchedAt)}{i.fromCache ? " (cached)" : ""}</dd></div>
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Prices as of</dt><dd className="text-silver">{fmtWhen(i.priceAsOf)}</dd></div>

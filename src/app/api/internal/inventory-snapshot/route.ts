@@ -21,9 +21,9 @@ export const POST = route(async (req) => {
   const raw = await req.text();
   if (Buffer.byteLength(raw) !== bytes) return fail(400, "Incomplete body");
   const inv = parseImport(raw);
-  if (!inv.ok || inv.more || !inv.assets.length || (inv.ownerSteamId && inv.ownerSteamId !== steamId)) return fail(400, "A complete public inventory is required");
+  if (!inv.ok || !inv.assets.length || (inv.ownerSteamId && inv.ownerSteamId !== steamId)) return fail(400, "A readable public inventory is required");
   const prices = await priceStatus();
   if (!prices.asOf) return fail(503, "Prices unavailable");
-  const saved = await savePublicInventory(steamId, { ok: true, source: "community", assets: inv.assets, descriptions: inv.descriptions, truncated: false }, prices.asOf, new Date(checkedAt));
+  const saved = await savePublicInventory(steamId, { ok: true, source: "community", assets: inv.assets, descriptions: inv.descriptions, truncated: inv.more }, prices.asOf, new Date(checkedAt));
   return json({ itemCount: saved.itemCount, pricedCount: saved.pricedCount, totalUsdCents: saved.totalUsdCents });
 }, { csrf: false });

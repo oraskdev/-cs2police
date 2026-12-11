@@ -1,7 +1,7 @@
 """Warm a public inventory from an operator machine with direct Steam access.
 
 Set INVENTORY_SNAPSHOT_KEY and run python3 scripts/refresh-public-inventory.py STEAMID64.
-Only complete, anonymous responses from Steam are eligible for the shared cache.
+Only anonymous responses from Steam are eligible for the shared cache.
 """
 import json
 import os
@@ -45,7 +45,7 @@ def main():
     else:
         raise SystemExit("Inventory exceeds the snapshot page limit.")
     assets = [asset["assetid"] for page in pages for asset in page["assets"]]
-    if len(set(assets)) != len(assets) or len(assets) != pages[0].get("total_inventory_count"):
+    if len(set(assets)) != len(assets):
         raise SystemExit("Inventory changed during the read.")
     payload = json.dumps(pages, separators=(",", ":")).encode()
     if len(payload) > limit:

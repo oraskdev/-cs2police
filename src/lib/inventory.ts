@@ -173,6 +173,7 @@ async function fetchPages(source: Source, steamId: string, opts: FetchOpts): Pro
   const provider = source === "steam_api" ? "steam_inventory" : "steam_community";
   const assets: RawAsset[] = [];
   const descriptions = new Map<string, RawDescription>();
+  let reportedTotal = 0;
   let start: string | null = null;
   for (let page = 0; page < MAX_PAGES; page++) {
     let res: Response;
@@ -190,9 +191,10 @@ async function fetchPages(source: Source, steamId: string, opts: FetchOpts): Pro
     try { parsed = parseInventoryPage(await res.json()); } catch { parsed = null; }
     if (!parsed) return page === 0 ? { kind: "blank" } : { kind: "error", rateLimited: false };
     if (page === 0 && parsed.assets.length === 0) return parsed.total === 0 ? { kind: "empty" } : { kind: "blank" };
+    reportedTotal = Math.max(reportedTotal, parsed.total ?? 0);
     assets.push(...parsed.assets);
     for (const d of parsed.descriptions) descriptions.set(`${d.classid}_${d.instanceid}`, d);
-    if (!parsed.more || !parsed.lastAssetId || parsed.lastAssetId === start) return { kind: "items", assets, descriptions: [...descriptions.values()], truncated: false };
+    if (!parsed.more || !parsed.lastAssetId || parsed.lastAssetId === start) return { kind: "items", assets, descriptions: [...descriptions.values()], truncated: parsed.more || assets.length < reportedTotal };
     start = parsed.lastAssetId;
     if (pageDelayMs > 0) await new Promise((r) => setTimeout(r, pageDelayMs));
   }
@@ -408,6 +410,7 @@ export function parseImport(raw: string): ImportParse {
   const assets: RawAsset[] = [];
   const descriptions = new Map<string, RawDescription>();
   let owner: string | null = null, more = false;
+  let reportedTotal = 0;
   for (const page of pages) {
     if (page && typeof page === "object" && !Array.isArray(page)) {
       const o = page as Record<string, unknown>;
@@ -424,10 +427,11 @@ export function parseImport(raw: string): ImportParse {
     if (!p) return { ok: false, error: "This does not look like a Steam inventory page (no assets or descriptions found)." };
     assets.push(...p.assets);
     for (const d of p.descriptions) descriptions.set(`${d.classid}_${d.instanceid}`, d);
+    reportedTotal = Math.max(reportedTotal, p.total ?? 0);
     more = p.more;
   }
   if (!assets.length) return { ok: false, error: "The JSON contains no CS2 items. If your inventory is private Steam returns an empty or null answer." };
-  return { ok: true, assets, descriptions: [...descriptions.values()], ownerSteamId: owner, more };
+  return { ok: true, assets, descriptions: [...descriptions.values()], ownerSteamId: owner, more: more || assets.length < reportedTotal };
 }
 
 export type ImportResult =
