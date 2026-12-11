@@ -713,7 +713,7 @@
     "description": "Přidejte si CS2Police.com do jména na Steamu. Za každou ověřenou hodinu získáte kredit 0,01 USD na skin. Po 168 hodinách v řadě můžete jednou za účet uplatnit 1,68 USD.",
     "summary": "Přidejte si CS2Police.com do jména na Steamu. Za každou ověřenou hodinu získáte kredit 0,01 USD na skin. Po 168 hodinách v řadě můžete jednou za účet uplatnit 1,68 USD.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Pokud značku odeberete před dokončením série, počítadlo se vynuluje. Ověřené hodiny najdete v přehledu účtu."
     ]
   },
@@ -721,11 +721,11 @@
     "name": "Porovnání cen skinů s hodnotou odměny",
     "title": "Porovnání cen skinů s hodnotou odměny · CS2",
     "h1": "Porovnání cen skinů s hodnotou odměny",
-    "blurb": "Porovnejte ceny dvou Steamů ve stejný den s $ 1,68 název odměny. Zjistěte, která cena je nejblíže a jak daleko je od cíle.",
-    "description": "Porovnejte ceny dvou Steamů ve stejný den s $ 1,68 název odměny. Zjistěte, která cena je nejblíže a jak daleko je od cíle.",
-    "summary": "Porovnejte ceny dvou Steamů ve stejný den s $ 1,68 název odměny. Zjistěte, která cena je nejblíže a jak daleko je od cíle.",
+    "blurb": "Zadejte dvě ceny ze Steamu z téhož dne v amerických dolarech. Výsledkem je cena bližší odměně 1,68 USD. Při stejné odchylce se vybere první.",
+    "description": "Zadejte dvě ceny ze Steamu z téhož dne v amerických dolarech. Výsledkem je cena bližší odměně 1,68 USD. Při stejné odchylce se vybere první.",
+    "summary": "Zadejte dvě ceny ze Steamu z téhož dne v amerických dolarech. Výsledkem je cena bližší odměně 1,68 USD. Při stejné odchylce se vybere první.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Ceny v amerických dolarech se používají od stejného dne. Jeden z nich vybere první citát. Tato porovnání používá vaše citáty a nevyhraje inventář."
     ]
   },
@@ -737,7 +737,7 @@
     "description": "Zjistěte, kolik dalších ověřených hodin vaše Steam jméno potřebuje pro kožní CS2Police. Použijte poslední ověřený celek zobrazený ve vaší tabulce odměny.",
     "summary": "Zjistěte, kolik dalších ověřených hodin vaše Steam jméno potřebuje pro kožní CS2Police. Použijte poslední ověřený celek zobrazený ve vaší tabulce odměny.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Začněte počítat z desky po nejnovější restart. Celý průvodce je sedm po sobě jdoucích dnů a je vyplacen na jeden odměnu za účet."
     ]
   },
@@ -749,7 +749,7 @@
     "description": "Odhadujte celkový počet potřebných pro nákup přes dvě cenové úrovně na seznamu kůže. Zkontrolujte dostupné množství před rozpočtem pro více kopií.",
     "summary": "Odhadujte celkový počet potřebných pro nákup přes dvě cenové úrovně na seznamu kůže. Zkontrolujte dostupné množství před rozpočtem pro více kopií.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Nejlevnější cena je vyplněna nejprve. Odhad je platný pouze tehdy, když obě úrovně pokrývají požadovanou částku a používají stejnou měnu."
     ]
   },
@@ -761,7 +761,7 @@
     "description": "Kombinujte dvě nákupy stejné kůže, abyste našli průměrnou cenu za položku. Porovnejte náklady na nákup s aktuálními záznamy v jedné měně.",
     "summary": "Kombinujte dvě nákupy stejné kůže, abyste našli průměrnou cenu za položku. Porovnejte náklady na nákup s aktuálními záznamy v jedné měně.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vážíte každou nákupní cenu podle jejího množství. Zahrněte jakékoli nákupní poplatky do cen, které zadáte, a udržujte oddělené různé stupně ztráty."
     ]
   },
@@ -769,11 +769,11 @@
     "name": "Vzdálenost floatu od hranice opotřebení",
     "title": "Vzdálenost floatu od hranice opotřebení · CS2",
     "h1": "Vzdálenost floatu od hranice opotřebení",
-    "blurb": "Měříte vzdálenost mezi kožním plátnem CS2 a hranici nosu. Zjistěte, jak blízko je konkrétní seznamovací místo k vybranému číselnému prahu.",
-    "description": "Měříte vzdálenost mezi kožním plátnem CS2 a hranici nosu. Zjistěte, jak blízko je konkrétní seznamovací místo k vybranému číselnému prahu.",
-    "summary": "Měříte vzdálenost mezi kožním plátnem CS2 a hranici nosu. Zjistěte, jak blízko je konkrétní seznamovací místo k vybranému číselnému prahu.",
+    "blurb": "Od zvolené hranice opotřebení odečtěte float skinu. Záporný výsledek znamená, že float už hranici překročil.",
+    "description": "Od zvolené hranice opotřebení odečtěte float skinu. Záporný výsledek znamená, že float už hranici překročil.",
+    "summary": "Od zvolené hranice opotřebení odečtěte float skinu. Záporný výsledek znamená, že float už hranici překročil.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Zkontrolovaný námořník odtrhněte z hranice. Negativní vzdálenost znamená, že položka již překračuje tuto hranicu. Vhodnosti zůstanou fixovány během hry."
     ]
   },
@@ -785,7 +785,7 @@
     "description": "Zobrazit procento poklesu Steam kožní seznam by měl dosáhnout cílové nákupní ceny. Použijte variantu měny, nákladu a položky pro obě ceny.",
     "summary": "Zobrazit procento poklesu Steam kožní seznam by měl dosáhnout cílové nákupní ceny. Použijte variantu měny, nákladu a položky pro obě ceny.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělení rozdílu podle aktuálního cenového seznamu. Cílem na nebo nad seznamem nevyžaduje žádné slevy. Ceny jsou poskytovány Vám."
     ]
   },
@@ -797,7 +797,7 @@
     "description": "Zkontrolujte, kolik z vašich inventářů CS2 stojí v jednom položce. Odhadněte účinek změny ceny tohoto položky, zatímco zbytek inventury zůstává plochý.",
     "summary": "Zkontrolujte, kolik z vašich inventářů CS2 stojí v jednom položce. Odhadněte účinek změny ceny tohoto položky, zatímco zbytek inventury zůstává plochý.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělejte hodnotu položky na celou inventuru včetně položky. Použijte hodnoty z stejného trhu a měny."
     ]
   },
@@ -809,7 +809,7 @@
     "description": "Odhadněte, kolik týdenních vkladů potřebujete pro cílovou kůži z vašeho aktuálního rovnováhy. Přizpůsobte cenu nebo týdenní částku, abyste zkoušeli jiný rozpočet.",
     "summary": "Odhadněte, kolik týdenních vkladů potřebujete pro cílovou kůži z vašeho aktuálního rovnováhy. Přizpůsobte cenu nebo týdenní částku, abyste zkoušeli jiný rozpočet.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odstranit rovnováhu od cíle a otočit až do celého vkladu. Výsledek předpokládá pevnou cenu a neobsahuje žádný příjem z obchodu."
     ]
   },
@@ -821,7 +821,7 @@
     "description": "Převodit tři barevné kanály do přizpůsobených barevných konzolních příkazů pro křížovou židli CS2. Kopírujte výstup do konfig nebo konzole vývojáře.",
     "summary": "Převodit tři barevné kanály do přizpůsobených barevných konzolních příkazů pro křížovou židli CS2. Kopírujte výstup do konfig nebo konzole vývojáře.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vybírejte jeden celkový počet od 0 do 255 pro každý kanál. První příkaz vybere režim nastavení barev před nastavením hodnot červené, zelené a modré."
     ]
   },
@@ -829,11 +829,11 @@
     "name": "Příkazy průhlednosti zaměřovače",
     "title": "Příkazy průhlednosti zaměřovače · CS2",
     "h1": "Příkazy průhlednosti zaměřovače",
-    "blurb": "Konvertovat známý procentní podíl opacity na alfa hodnotu používanou CS2. Vytvořte dvě příkazy konzole potřebné k provedení nastavení společně.",
-    "description": "Konvertovat známý procentní podíl opacity na alfa hodnotu používanou CS2. Vytvořte dvě příkazy konzole potřebné k provedení nastavení společně.",
-    "summary": "Konvertovat známý procentní podíl opacity na alfa hodnotu používanou CS2. Vytvořte dvě příkazy konzole potřebné k provedení nastavení společně.",
+    "blurb": "Převeďte krytí zaměřovače na stupnici od 0 do 255. Výsledek obsahuje i příkaz pro zapnutí alfa kanálu.",
+    "description": "Převeďte krytí zaměřovače na stupnici od 0 do 255. Výsledek obsahuje i příkaz pro zapnutí alfa kanálu.",
+    "summary": "Převeďte krytí zaměřovače na stupnici od 0 do 255. Výsledek obsahuje i příkaz pro zapnutí alfa kanálu.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Zvětte procento 255 a otočte se na nejbližší celek. Umožňuje křížové alfa, takže nastavení alfa má účinek."
     ]
   },
@@ -845,7 +845,7 @@
     "description": "Vytvořte radarový zoomový tagy CS2 pro přechod mezi blízkým zobrazením a širším zobrazením mapy. Generovaný svazek používá klíč F6.",
     "summary": "Vytvořte radarový zoomový tagy CS2 pro přechod mezi blízkým zobrazením a širším zobrazením mapy. Generovaný svazek používá klíč F6.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vyberte si dvě rozlišující hodnoty radaru. Před použitím příkazu zkontrolujte aktuální F6 závěs, protože nový závěs ho nahrazuje."
     ]
   },
@@ -857,7 +857,7 @@
     "description": "Vytvořte jedno-klíčový přepínač mezi dvěma úrovněmi CS2 hlavního objemu. Procenty se mění na desáté hodnoty očekávané volumenovým příkazem.",
     "summary": "Vytvořte jedno-klíčový přepínač mezi dvěma úrovněmi CS2 hlavního objemu. Procenty se mění na desáté hodnoty očekávané volumenovým příkazem.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Výstupy se připojují k F7. Zkontrolujte, zda je F7 již přidělen před použitím. Snížení hlasitější nastavení, pokud se přechod cítí nepohodlně."
     ]
   },
@@ -869,7 +869,7 @@
     "description": "Horizontální a vertikální HUD marginy nastavte nezávisle se dvěma příkazmi konzole. Udržujte důležité informace na obrazovce v pohodlném prohlížečovém prostoru.",
     "summary": "Horizontální a vertikální HUD marginy nastavte nezávisle se dvěma příkazmi konzole. Udržujte důležité informace na obrazovce v pohodlném prohlížečovém prostoru.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vložte bezpečnostní zónu v rozmezí od 0,85 do 1. Menší škála pohybuje příslušný okraj HUD dovnitř. Ušetřete původní hodnoty před porovnáním nastavení."
     ]
   },
@@ -881,7 +881,7 @@
     "description": "Vytvořte nastavení okrúhlé délky pro soukromý CS2 praxe server. Použijte odpovídající délky na standardní, defuzní a rukojmích okruhové typy.",
     "summary": "Vytvořte nastavení okrúhlé délky pro soukromý CS2 praxe server. Použijte odpovídající délky na standardní, defuzní a rukojmích okruhové typy.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte minuty po požadovanou dobu. Aplikujte příkazy na serveru praxe, který ovládajete před zahájením dalšího kola."
     ]
   },
@@ -893,7 +893,7 @@
     "description": "Vytvořte soukromý server pro nákup okna v minutách a sekundách. Kopírujte správně vyrovnaný časový nastavení nákupu pro další kolo praxe.",
     "summary": "Vytvořte soukromý server pro nákup okna v minutách a sekundách. Kopírujte správně vyrovnaný časový nastavení nákupu pro další kolo praxe.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Nákupní doba trvá několik vteřin. Kombinujte dva vstupy a aplikujte výsledek na vlastní praxi server před novým kole."
     ]
   },
@@ -905,7 +905,7 @@
     "description": "Konvertovat vyčerpaný demo čas na playback tick pomocí nahrávací tick rate. Použijte výsledek, abyste našli okamžik pro recenzi v demo CS2.",
     "summary": "Konvertovat vyčerpaný demo čas na playback tick pomocí nahrávací tick rate. Použijte výsledek, abyste našli okamžik pro recenzi v demo CS2.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Měření od demo start a zadat tick rate pro toto zaznamenávání. Přestávky a úpravy v vyváženém videu mohou odškodnit jeho časové zátěže."
     ]
   },
@@ -917,7 +917,7 @@
     "description": "Vypočte rozměrový úhel dostupný z jedné myšové šrouby přes vaši použitelnou šířku pádu. Plánování pozice a citlivosti na velké otáčky.",
     "summary": "Vypočte rozměrový úhel dostupný z jedné myšové šrouby přes vaši použitelnou šířku pádu. Plánování pozice a citlivosti na velké otáčky.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělejte použitelné cesty podle měřené vzdálenosti po úplném otáčení a rozmnožte 360. Vylučte prostor, který obsadí klávesnice."
     ]
   },
@@ -929,7 +929,7 @@
     "description": "Porovnejte měřené myš počty s inzerovaným DPI přes známou vzdálenost. Odhadněte, jak daleko se kalibrace senzorů liší od nastavení.",
     "summary": "Porovnejte měřené myš počty s inzerovaným DPI přes známou vzdálenost. Odhadněte, jak daleko se kalibrace senzorů liší od nastavení.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Přejděte v pravé čáře a použijte surové počty z měřicího nástroje. Převod centimetru na palce před porovnáním počítá na palec."
     ]
   },
@@ -941,7 +941,7 @@
     "description": "Odhadujte citlivost testu po konzistentním přehřátí nebo podstránění. Použijte opakované měření zamýšlených a skutečných úhlů otočení.",
     "summary": "Odhadujte citlivost testu po konzistentním přehřátí nebo podstránění. Použijte opakované měření zamýšlených a skutečných úhlů otočení.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozšířte svou aktuální citlivost cílovým úhlem rozděleným měřeným úhlem. Zkuste přizpůsobenou hodnotu v praxi před přijetím."
     ]
   },
@@ -953,7 +953,7 @@
     "description": "Měření cíle se dotýká minuty od časového cílového drátu. Porovnejte opakované pokusy pomocí stejné cílové velikosti, pravidel pohybu a délky sezení.",
     "summary": "Měření cíle se dotýká minuty od časového cílového drátu. Porovnejte opakované pokusy pomocí stejné cílové velikosti, pravidel pohybu a délky sezení.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte pouze potvrzené údery a aktivní drážkový čas. Odstranění přestávek udržuje srovnatelnou sazbu v průběhu sezení."
     ]
   },
@@ -965,7 +965,7 @@
     "description": "Hodnotit časový cíl dril pomocí hit rychlosti a přesnosti spolu. Porovnejte sezení, kde střílení rychleji také mění počet chyb.",
     "summary": "Hodnotit časový cíl dril pomocí hit rychlosti a přesnosti spolu. Porovnejte sezení, kde střílení rychleji také mění počet chyb.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Množství úderů za minutu podle podílu střel, které se dotýkají. Tento praktický skóre má smysl pouze tehdy, když jsou podmínky drátu srovnatelné."
     ]
   },
@@ -977,7 +977,7 @@
     "description": "Odhadněte, jak daleko se pohybující cíle pohybuje během měřené reakční doby. Využijte rychlost a latenci demo pohybu ve stejném scénáři.",
     "summary": "Odhadněte, jak daleko se pohybující cíle pohybuje během měřené reakční doby. Využijte rychlost a latenci demo pohybu ve stejném scénáři.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Množství pohybu v herních jednotkách za sekundu podle času reakce za sekundu. Změny směru a zrychlení ovlivňují skutečné přemístění."
     ]
   },
@@ -989,7 +989,7 @@
     "description": "Odhadněte vizuální úhel pokrytý cílem z jeho šířky a vzdálenosti. Porovnejte cílové rozměry mezi dvěma nastaveními cílové praxe.",
     "summary": "Odhadněte vizuální úhel pokrytý cílem z jeho šířky a vzdálenosti. Porovnejte cílové rozměry mezi dvěma nastaveními cílové praxe.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte stejnou jednotku délky pro šířku a vzdálenost. Formule předpokládá, že cílový obličej se vám a leží v centru vašeho pohledu."
     ]
   },
@@ -1001,7 +1001,7 @@
     "description": "Připravte kompletní intervaly praxe do pevné sezení včetně přestávek. Zjistěte, kolik pokusů se hodí před koncem vašeho setkání.",
     "summary": "Připravte kompletní intervaly praxe do pevné sezení včetně přestávek. Zjistěte, kolik pokusů se hodí před koncem vašeho setkání.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odpočinek se počítá pouze mezi pokusy. Konečný pokus může skončit přesně na lhůtě sezení bez přestávky."
     ]
   },
@@ -1013,7 +1013,7 @@
     "description": "Porovnejte ostrost displeje v původní rozlišení pomocí diagonální velikosti a pixelových rozměrů. Užitečné při přemístění CS2 mezi různými monitory.",
     "summary": "Porovnejte ostrost displeje v původní rozlišení pomocí diagonální velikosti a pixelových rozměrů. Užitečné při přemístění CS2 mezi různými monitory.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Měření viditelné diagonály v palcích. Rozdělejte diagonální pixel fyzickou diagonálou, abyste získali nativní pixely na palec."
     ]
   },
@@ -1025,7 +1025,7 @@
     "description": "Odhadněte horizontální úhel, který monitor zaujímá na vašem sedadle. Porovnejte vzdálenost stolního a šířku zobrazení při uspořádání nastavení CS2.",
     "summary": "Odhadněte horizontální úhel, který monitor zaujímá na vašem sedadle. Porovnejte vzdálenost stolního a šířku zobrazení při uspořádání nastavení CS2.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Měření viditelné šířky monitoru a oční vzdálenosti v centimetrech. Výpočet předpokládá plochý obrazovku zobrazený z jeho centra."
     ]
   },
@@ -1037,7 +1037,7 @@
     "description": "Vypočte šířku každé boční čárky, když je úzkější poměr aspektů hry připraven k širšímu displeji. Použijte nativní rozměry displeje.",
     "summary": "Vypočte šířku každé boční čárky, když je úzkější poměr aspektů hry připraven k širšímu displeji. Použijte nativní rozměry displeje.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Udržujte pevnou výšku celého obrazovky a soustředěte obrázek. To umožňuje šířky pillarbox s aspekt-záchranným skalním povolením."
     ]
   },
@@ -1049,7 +1049,7 @@
     "description": "Zjistěte, jak lineární renderová škála mění celkové pixely pořizované na rám. Odhadujte změnu pracovní zátěže před testováním výkonu ve hře.",
     "summary": "Zjistěte, jak lineární renderová škála mění celkové pixely pořizované na rám. Odhadujte změnu pracovní zátěže před testováním výkonu ve hře.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Obě šířka a výška stupnice spolu, takže počítání pixelů se mění s čtvereční stupnice. To měří pixely namísto předpovědi FPS."
     ]
   },
@@ -1061,7 +1061,7 @@
     "description": "Porovnejte průměrné vzorky čekání na dvě sazby myši. Odhadněte ideální rozdíl v odkazu vstupu při změně nastavení zařízení.",
     "summary": "Porovnejte průměrné vzorky čekání na dvě sazby myši. Odhadněte ideální rozdíl v odkazu vstupu při změně nastavení zařízení.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Pro jednoduše časově nastavené události je průměrná čekání poloviční intervalem. Operační systém a herní zpracování přidávají samostatné zpoždění."
     ]
   },
@@ -1073,7 +1073,7 @@
     "description": "Odhadněte, kdy obrazovka skener nahoru dolů dosáhne dané pozice obrazovky. Porovnejte cílovou pozici a aktualizujte nastavení v jednoduchém modelu.",
     "summary": "Odhadněte, kdy obrazovka skener nahoru dolů dosáhne dané pozice obrazovky. Porovnejte cílovou pozici a aktualizujte nastavení v jednoduchém modelu.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozlišujte interval odstraňování vertikální frakcí displeje. Zbarvení, zpracování panelů a reakce na pixel přidává nejistotu."
     ]
   },
@@ -1085,7 +1085,7 @@
     "description": "Odhadované skladování vyžaduje záznam zápasu z bitrate videa, audio bitrate a délky. Plánování dostupného disku před zachytáváním.",
     "summary": "Odhadované skladování vyžaduje záznam zápasu z bitrate videa, audio bitrate a délky. Plánování dostupného disku před zachytáváním.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Kombinujte video a audio bitráty, rozmnožte podle trvání a konvertujte bity na byty. Deset gigabajtů vylučuje kontejnerové nadměrné."
     ]
   },
@@ -1097,7 +1097,7 @@
     "description": "Najděte bitrate videa k dispozici pro klip CS2 pod limitem velikosti souboru. Rezervujte prostor pro audio a malý kontejner.",
     "summary": "Najděte bitrate videa k dispozici pro klip CS2 pod limitem velikosti souboru. Rezervujte prostor pro audio a malý kontejner.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte desítky megabytů. Rezervujte tři procenta na balení, odstraňte audio bitrate a přepněte zbývající rozpočet videa na nulu."
     ]
   },
@@ -1109,7 +1109,7 @@
     "description": "Porovnejte měřený rámový čas s termínem pro obnovení monitoru. Zjistěte, kolik milisekund zůstane před následujícím odpočinkem.",
     "summary": "Porovnejte měřený rámový čas s termínem pro obnovení monitoru. Zjistěte, kolik milisekund zůstane před následujícím odpočinkem.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odstranit měřený rámový čas od rozmezí prodeje. Negativní výsledek naznačuje ztracený lhůtu v tomto jednoduchém časovém srovnání."
     ]
   },
@@ -1121,7 +1121,7 @@
     "description": "Odhadněte, kolik intervalů odstraňování jedné dlouhé rámové šipky. Diagnostika izolovaných úderů, i když průměrný FPS vypadá zdravě.",
     "summary": "Odhadněte, kolik intervalů odstraňování jedné dlouhé rámové šipky. Diagnostika izolovaných úderů, i když průměrný FPS vypadá zdravě.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělejte dobu trvání špičky intervalem odpočinku a otočte se. Odhad předpokládá pevné osvěžení a ignoruje chování prezentace."
     ]
   },
@@ -1133,7 +1133,7 @@
     "description": "Porovnejte rozsah tří referenčních kurzů ve vztahu k jejich průměru. Zkontrolujte, zda variace může ukrýt účinek změny nastavení.",
     "summary": "Porovnejte rozsah tří referenčních kurzů ve vztahu k jejich průměru. Zkontrolujte, zda variace může ukrýt účinek změny nastavení.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte stejné scény, nastavení a měřicí okno pro všechny tři čtení FPS. Menší relativní rozsah naznačuje blíže dohodu."
     ]
   },
@@ -1145,7 +1145,7 @@
     "description": "Porovnejte konfigurace PC pomocí průměrného FPS na watt během stejné CS2 referenční hodnoty. Měření energie udržujte v průběhu běhů konzistentní.",
     "summary": "Porovnejte konfigurace PC pomocí průměrného FPS na watt během stejné CS2 referenční hodnoty. Měření energie udržujte v průběhu běhů konzistentní.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělení znamená FPS tím, že měří sílu přes stejný interval. Stručná síla stěny a telemetry komponent měří různé části systému."
     ]
   },
@@ -1157,7 +1157,7 @@
     "description": "Zkontrolujte, kolik kapacity přenosu zůstává při streamování zápasu CS2. Zahrnuje audio, video a uživatelově zvolený přebytek.",
     "summary": "Zkontrolujte, kolik kapacity přenosu zůstává při streamování zápasu CS2. Zahrnuje audio, video a uživatelově zvolený přebytek.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Přidejte stream bitraty a nadměrné před odstupem z měřené rychlosti načítání. Negativní hlavní prostor znamená, že plánovaný proud překračuje měřený odkaz."
     ]
   },
@@ -1169,7 +1169,7 @@
     "description": "Odhadujte krátkodobou variantu ping od čtyř následujících čtení. Najděte nestabilní čas, který může skrývat pouze průměrný ping.",
     "summary": "Odhadujte krátkodobou variantu ping od čtyř následujících čtení. Najděte nestabilní čas, který může skrývat pouze průměrný ping.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "V průměru absolutní rozdíly mezi přítomnými čtení. Udržujte pořadí a měřte všechny čtyři proti stejnému bodu."
     ]
   },
@@ -1181,7 +1181,7 @@
     "description": "Odhadnout jednorázový 95 procent horní závazek na ztrátě balíčku po testu s nulovými ztracenými balíčky. Podívejte se, jak velikost vzoru ovlivňuje důvěru.",
     "summary": "Odhadnout jednorázový 95 procent horní závazek na ztrátě balíčku po testu s nulovými ztracenými balíčky. Podívejte se, jak velikost vzoru ovlivňuje důvěru.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Přijměte nezávislé balíčky s konstantní pravděpodobností ztráty. Brutální síťové podmínky porušují tuto předpokladu a vyžadují delší pozorování."
     ]
   },
@@ -1193,7 +1193,7 @@
     "description": "Odhadněte, jak dlouho bude demo stahování trvat pomocí velikosti souboru a měřených rychlostí připojení. Užitečné při přípravě několika záznamů pro recenzi.",
     "summary": "Odhadněte, jak dlouho bude demo stahování trvat pomocí velikosti souboru a měřených rychlostí připojení. Užitečné při přípravě několika záznamů pro recenzi.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte desítky megabajtů a megabajtů za sekundu. Rozdělení velikosti souboru na bity prostřednictvím průchodů. Serverové limity a nadměrné hodnoty mohou prodloužit čekání."
     ]
   },
@@ -1205,7 +1205,7 @@
     "description": "Porovnejte první úmrtí a první smrt za sto kroků. Měříte, jak často hráč vytváří nebo uděluje otevřené výhody.",
     "summary": "Porovnejte první úmrtí a první smrt za sto kroků. Měříte, jak často hráč vytváří nebo uděluje otevřené výhody.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odstranit otevření úmrtí od otevření zabijí a rozšiřovat po kolech. Maximálně jeden zahájený zápas na kolo pro hráče."
     ]
   },
@@ -1217,7 +1217,7 @@
     "description": "Měření podílu úmrtí hráče následované týmovým obchodem. Porovnejte týmy pomocí stejného obchodního okna a pravidel pro hodnocení demo.",
     "summary": "Měření podílu úmrtí hráče následované týmovým obchodem. Porovnejte týmy pomocí stejného obchodního okna a pravidel pro hodnocení demo.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělení obchodovaných úmrtí na všechny úmrtí. Počítat smrt jen jednou a aplikovat jeden konzistentní časový okno na vzorku."
     ]
   },
@@ -1229,7 +1229,7 @@
     "description": "Porovnejte skutečné vítězství s počtem očekávaným na vybrané referenční sazby. Hodnotit jednu situaci v jednom okamžiku.",
     "summary": "Porovnejte skutečné vítězství s počtem očekávaným na vybrané referenční sazby. Hodnotit jednu situaci v jednom okamžiku.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Množství pokusů podle referenční výhry, pak odstraňování očekávaných vítězství z pozorovaných vítězství. Jedno proti druhé a větší klouby odděleny."
     ]
   },
@@ -1241,7 +1241,7 @@
     "description": "Porovnejte procento CT a T v různém vzorkovém rozměru. Zjistěte, která stránka si zaslouží blíže demo recenzi.",
     "summary": "Porovnejte procento CT a T v různém vzorkovém rozměru. Zjistěte, která stránka si zaslouží blíže demo recenzi.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Každý boční kurz vypočítá odděleně a poté T-kasa od CT. Pozitivní rozdíl znamená, že CT vzorek vyhrává častěji."
     ]
   },
@@ -1253,7 +1253,7 @@
     "description": "Změřte, jak často se vítězství na okruhu pistole stane dvoukrýdlovým začátkem. Track ztratil sledování kola odděleně od výsledků pistole.",
     "summary": "Změřte, jak často se vítězství na okruhu pistole stane dvoukrýdlovým začátkem. Track ztratil sledování kola odděleně od výsledků pistole.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Spočítejte jen polovinu, kde váš tým vyhrál pistoli a hrál další kolo. Rozdělení následných výher podle kvalifikovaných pistolích."
     ]
   },
@@ -1265,7 +1265,7 @@
     "description": "Porovnejte výsledky T-side s a bez bombové elektrárny. Použijte demo tagy k kvantitativnímu rozdílu mezi oběma situacemi.",
     "summary": "Porovnejte výsledky T-side s a bez bombové elektrárny. Použijte demo tagy k kvantitativnímu rozdílu mezi oběma situacemi.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vypočítat jak výhry a odstraňovat bezplodní sazbu. Tento popisný rozdíl také odráží, které kola byly dostatečně silné k dosažení rostliny."
     ]
   },
@@ -1277,7 +1277,7 @@
     "description": "Vypočítá se část škody CS2 hráče, která pochází z granátů. Porovnejte role a mapy přes ekvivalentní vzorky zápasů.",
     "summary": "Vypočítá se část škody CS2 hráče, která pochází z granátů. Porovnejte role a mapy přes ekvivalentní vzorky zápasů.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vložte celkové škodě nepřítele včetně užitečnosti. Vylučte škody týmu z obou čísel a použijte stejný zdroj skóre pro každý zápas."
     ]
   },
@@ -1289,7 +1289,7 @@
     "description": "Porovnejte flash asysty na deset blesků hodených. Použijte stejnou demo parser a skóre definice při přezkoumání podpory.",
     "summary": "Porovnejte flash asysty na deset blesků hodených. Použijte stejnou demo parser a skóre definice při přezkoumání podpory.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Zpočítejte všechny výhonky, včetně blesku bez pomoci. Tato sazba může překročit deset, když jeden flash umožňuje více asistencí."
     ]
   },
@@ -1301,7 +1301,7 @@
     "description": "Měříte, kolik z celkového počtu úmrtí týmu pochází od jednoho hráče a porovnejte s dokonce pěti-hračím rozdělením. Použijte mapu nebo sérii.",
     "summary": "Měříte, kolik z celkového počtu úmrtí týmu pochází od jednoho hráče a porovnejte s dokonce pěti-hračím rozdělením. Použijte mapu nebo sérii.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odstranit rovnocennou dvacet procent podíl z pozorovaného podílu hráče. Role a příležitosti ovlivňují, jak interpretovat rozdíl."
     ]
   },
@@ -1313,7 +1313,7 @@
     "description": "Odhadněte nejlepší z tří šance na výhru ze tří šancí specifických pro mapu. Zjistěte, jak slabší rozhodovací mapa ovlivňuje celkový řád.",
     "summary": "Odhadněte nejlepší z tří šance na výhru ze tří šancí specifických pro mapu. Zjistěte, jak slabší rozhodovací mapa ovlivňuje celkový řád.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Přijměte nezávislé mapové výsledky. Přidejte šanci vyhrát první dvě mapy k šanci rozdělit je a vyhrát rozhodčí."
     ]
   },
@@ -1325,7 +1325,7 @@
     "description": "Vypočítat minimální dodatečné výhry potřebné k dosažení ligové body cíle. Použijte body organizátora na vítězství a zůstatek fixture počítání.",
     "summary": "Vypočítat minimální dodatečné výhry potřebné k dosažení ligové body cíle. Použijte body organizátora na vítězství a zůstatek fixture počítání.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vezměte si každou zbývající hru odměny buď plné výhry bodů nebo nulové. Negativní marže v počtu fixture znamená, že cíle je mimo dosah."
     ]
   },
@@ -1337,7 +1337,7 @@
     "description": "Vypočítat dostupné peníze pro týmový pokles po rezervaci vlastní plánované nákup. Porovnejte si to s uvedenými náklady požadovaného položky.",
     "summary": "Vypočítat dostupné peníze pro týmový pokles po rezervaci vlastní plánované nákup. Porovnejte si to s uvedenými náklady požadovaného položky.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Zadejte skutečné ceny nákupního menu. Negativní rovnováha ukazuje nedostatek po pokusu o obě nákupy. Odhaduje se, že výjimka z pickupů a vrácení."
     ]
   },
@@ -1349,7 +1349,7 @@
     "description": "Odhadněte, kolik peněz můžete nyní vynaložit a zároveň si udržujte cílovou rovnováhu pro další kolo. Zadejte příjmy, které očekáváte.",
     "summary": "Odhadněte, kolik peněz můžete nyní vynaložit a zároveň si udržujte cílovou rovnováhu pro další kolo. Zadejte příjmy, které očekáváte.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte plánovanou platbu pro vaši skutečnou situaci. Budoucí vrahy, týmové odměny nebo pravidla přežití mohou změnit konečnou částku."
     ]
   },
@@ -1361,7 +1361,7 @@
     "description": "Odhadujte čas cesty pro měřenou trasu pomocí rychlosti pohybu a přestávky. Porovnejte dvě rotace v soukromé mapě.",
     "summary": "Odhadujte čas cesty pro měřenou trasu pomocí rychlosti pohybu a přestávky. Porovnejte dvě rotace v soukromé mapě.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělení délky trasy v herních jednotkách průměrnou pohyblivou rychlostí. Přidejte čas strávený stacionárně k přibližování celé trasy."
     ]
   },
@@ -1373,7 +1373,7 @@
     "description": "Měříte zbývající čas pro odstup po pohybu a čas defuzí. Porovnejte různé praktické trasy pomocí stejného čtení hodin.",
     "summary": "Měříte zbývající čas pro odstup po pohybu a čas defuzí. Porovnejte různé praktické trasy pomocí stejného čtení hodin.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Odstranit cestování a požadované doba odpočinku z zbývající doby. Pozitivní marže je čas, který zůstává na všechno ostatní v návratnosti."
     ]
   },
@@ -1385,7 +1385,7 @@
     "description": "Plán, kdy by další hráč měl opustit kryt, aby se dostal na místo po vstupním hráči. Počítání na různé cestovní doby do stejného bodu.",
     "summary": "Plán, kdy by další hráč měl opustit kryt, aby se dostal na místo po vstupním hráči. Počítání na různé cestovní doby do stejného bodu.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Přidejte požadovanou příchodovou mezeru na první čas cesty a odložte druhý čas cesty. Negativní zpoždění znamená, že druhý hráč musí odejít dříve."
     ]
   },
@@ -1397,7 +1397,7 @@
     "description": "Odhadněte, kolik sekund dvou praktických utility intervalů překonává v šokovém bodě. Porovnejte lineupy s různými počátečními časy a měřenými trváními.",
     "summary": "Odhadněte, kolik sekund dvou praktických utility intervalů překonává v šokovém bodě. Porovnejte lineupy s různými počátečními časy a měřenými trváními.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Pro intervaly měřené z stejného okrúhlého času odtrhněte pozdější start od předchozího konce. Rozhraní rozhraní mají nulový přepín."
     ]
   },
@@ -1409,7 +1409,7 @@
     "description": "Odhadujte konzervativní míru úspěchu pro praktický CS2 lineup z úderů a pokusů. Malé vzorky vytvářejí širší míru nejistoty.",
     "summary": "Odhadujte konzervativní míru úspěchu pro praktický CS2 lineup z úderů a pokusů. Malé vzorky vytvářejí širší míru nejistoty.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte nižší koncový bod dvou straného 95 % Wilson skóre interval. Opakujte za stejných podmínek a počítáte každý pokus."
     ]
   },
@@ -1421,7 +1421,7 @@
     "description": "Spočítejte, kolik odlišných mapových souprav může zůstat po zúžení bazénu. Použijte ho k rozměru přípravy na turnajovou mapu veto.",
     "summary": "Spočítejte, kolik odlišných mapových souprav může zůstat po zúžení bazénu. Použijte ho k rozměru přípravy na turnajovou mapu veto.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vyberte velikost bazénu a počet map zachovaných. Každý jednotlivý set se počítá jednou bez ohledu na veto nebo vedlejší výběr."
     ]
   },
@@ -1433,7 +1433,7 @@
     "description": "Rozpočtový čas přezkumu pro vybrané kola v zvolené rychlosti zpětného odhadu. Zahrněte čas na psaní poznámek po každém přezkoumaném kole.",
     "summary": "Rozpočtový čas přezkumu pro vybrané kola v zvolené rychlosti zpětného odhadu. Zahrněte čas na psaní poznámek po každém přezkoumaném kole.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Doba natáčení je podle rychlosti přehrávání, pak přidejte čas poznámky pro každý kolo. Přezkumové přestávky nad výjimkou poznámek prodlužují zasedání."
     ]
   },
@@ -1445,7 +1445,7 @@
     "description": "Porovnejte veřejné zakázky počítá z dvou kontrol profilů Steam. Zjistěte, kolik dalších zákazů bylo viditelné mezi zachráněnými pozorováním.",
     "summary": "Porovnejte veřejné zakázky počítá z dvou kontrol profilů Steam. Zjistěte, kolik dalších zákazů bylo viditelné mezi zachráněnými pozorováním.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Porovnejte stejný účet na stejném účtu. Rozdíl sám o sobě nemůže identifikovat hru, důvod zákazu nebo datum konkrétního incidentu."
     ]
   },
@@ -1457,7 +1457,7 @@
     "description": "Porovnejte celkový čas přehrávání Steam přes dvě pozorování a odhadněte dodané hodiny za den. Použijte stejnou hru a rozsah hlášení pro oba kontroly.",
     "summary": "Porovnejte celkový čas přehrávání Steam přes dvě pozorování a odhadněte dodané hodiny za den. Použijte stejnou hru a rozsah hlášení pro oba kontroly.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Zrušte předchozí čtení a rozdělte na ztracené dny. Steam playtime může zahrnovat idle čas a nezměří konkurenční zápasové hodiny."
     ]
   },
@@ -1469,7 +1469,7 @@
     "description": "Odhadněte, kolik dvou týdnů bylo zaznamenáno jako čas přehrávání Steam pro jednu hru. Převodit poslední hodinky na část ztraceného času.",
     "summary": "Odhadněte, kolik dvou týdnů bylo zaznamenáno jako čas přehrávání Steam pro jednu hru. Převodit poslední hodinky na část ztraceného času.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Čtrnáctdenní interval má 336 hodin. Použijte poslední čas jednoho hry, abyste se vyhnuli přidávání přeplňujících sezení v různých hrách."
     ]
   },
@@ -1481,7 +1481,7 @@
     "description": "Vyberte si demo časový štít a lead-in, abyste našli nejlepší start klip pro zprávu. Zanechte prostor pro kontext bezprostředně před událostí.",
     "summary": "Vyberte si demo časový štít a lead-in, abyste našli nejlepší start klip pro zprávu. Zanechte prostor pro kontext bezprostředně před událostí.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Vstupte do sekundu od začátku nahrávání. Pokud požadovaný lead-in začíná před nahrávkou, klip začíná na nulu."
     ]
   },
@@ -1493,7 +1493,7 @@
     "description": "Umístěte rám odpovídající době události v konstantním záznamu CS2 s rychlostí rámu. Sdílejte přesnou referenci s revizorem.",
     "summary": "Umístěte rám odpovídající době události v konstantním záznamu CS2 s rychlostí rámu. Sdílejte přesnou referenci s revizorem.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Množství sekundy vyklíčených přesnou rychlostí zachycení rámu a otočené dolů. Frame začíná od nuly. Variabilní video s rychlostí rámu vyžaduje časový přehled."
     ]
   },
@@ -1505,7 +1505,7 @@
     "description": "Porovnejte skutečnou cenu nákupu s časem pro hraní hry Steam. Odhad historické zábavy náklady na zaznamenanou hodinu.",
     "summary": "Porovnejte skutečnou cenu nákupu s časem pro hraní hry Steam. Odhad historické zábavy náklady na zaznamenanou hodinu.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte svou zaplacenou cenu včetně volitelných nákupů, které chcete počítat. Rozdělení podle zaznamenaných hodin. Zdarma lze zadat až do nuly."
     ]
   },
@@ -1517,7 +1517,7 @@
     "description": "Zjistěte, kolik kompletních zápasů se hodí před stanoveným časem zastavení po oteplování a čase šroubování. Plánování setkání s realistickými odhady trvání zápasu.",
     "summary": "Zjistěte, kolik kompletních zápasů se hodí před stanoveným časem zastavení po oteplování a čase šroubování. Plánování setkání s realistickými odhady trvání zápasu.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Jednou se otepluje. Počítat čas před každým zápasem. Aktuální přebytečný čas a délky šipek se liší, takže zanechá buffer pro tvrdé lhůty."
     ]
   },
@@ -1529,7 +1529,7 @@
     "description": "Převod horizontálního pohledu fotoaparátu na vertikální pohled v zvoleném poměru. Závodní perspektivu při úpravě demo CS2 snímků.",
     "summary": "Převod horizontálního pohledu fotoaparátu na vertikální pohled v zvoleném poměru. Závodní perspektivu při úpravě demo CS2 snímků.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Použijte skutečný horizontální úhel kamery pro rám. Výpočet předpokládá rektilní čočku a středový obraz bez hroznů."
     ]
   },
@@ -1541,7 +1541,7 @@
     "description": "Vypočítat rychlost přehrávání potřebné k uspořádání oddělených audio a video záznamů, které začínají společně, ale končí v různých časech.",
     "summary": "Vypočítat rychlost přehrávání potřebné k uspořádání oddělených audio a video záznamů, které začínají společně, ale končí v různých časech.",
     "howTo": [
-      "Změňte hodnoty příkladu, abyste použili vlastní měření.",
+      "Nahraďte příklady vlastními hodnotami.",
       "Rozdělíte zvukovou dobu podle videa. Tento procentní podíl rychlosti aplikujte na zvukovou stopu po synchronizaci startů. Fixní offsety vyžadují samostatnou alignovanost."
     ]
   }

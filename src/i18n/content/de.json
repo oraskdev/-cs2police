@@ -753,7 +753,7 @@
     "description": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Nach 168 Stunden in Folge kannst du einmal pro Konto 1,68 USD einlösen.",
     "summary": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Nach 168 Stunden in Folge kannst du einmal pro Konto 1,68 USD einlösen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Entfernst du den Zusatz vor Ablauf der Frist, beginnt die Zählung von vorn. Die bestätigten Stunden stehen in deinem Dashboard."
     ]
   },
@@ -761,11 +761,11 @@
     "name": "Skinpreise mit dem Prämienwert vergleichen",
     "title": "Skinpreise mit dem Prämienwert vergleichen · CS2",
     "h1": "Skinpreise mit dem Prämienwert vergleichen",
-    "blurb": "Vergleichen Sie zwei Steam-Hödenpreise an einem Tag mit dem $1.68 Name-Preis. Sehen Sie, welcher zitiert Preis am nächsten ist und wie weit es von dem Ziel entfernt ist.",
-    "description": "Vergleichen Sie zwei Steam-Hödenpreise an einem Tag mit dem $1.68 Name-Preis. Sehen Sie, welcher zitiert Preis am nächsten ist und wie weit es von dem Ziel entfernt ist.",
-    "summary": "Vergleichen Sie zwei Steam-Hödenpreise an einem Tag mit dem $1.68 Name-Preis. Sehen Sie, welcher zitiert Preis am nächsten ist und wie weit es von dem Ziel entfernt ist.",
+    "blurb": "Gib zwei Steam-Preise desselben Tages in US-Dollar ein. Das Ergebnis ist der Preis, der den 1,68 USD Prämienwert am besten trifft. Bei Gleichstand zählt der erste Preis.",
+    "description": "Gib zwei Steam-Preise desselben Tages in US-Dollar ein. Das Ergebnis ist der Preis, der den 1,68 USD Prämienwert am besten trifft. Bei Gleichstand zählt der erste Preis.",
+    "summary": "Gib zwei Steam-Preise desselben Tages in US-Dollar ein. Das Ergebnis ist der Preis, der den 1,68 USD Prämienwert am besten trifft. Bei Gleichstand zählt der erste Preis.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie die Preise in US-Dollar ab demselben Tag. Ein Tea wählt die erste Zitate. Diese Vergleich verwendet Ihre Zitate und behält keine Inhalte."
     ]
   },
@@ -777,7 +777,7 @@
     "description": "Erfahren Sie, wie viele zusätzliche verifizierte Stunden Ihr Steam-Name für eine CS2Police Haut benötigt. Verwenden Sie das letzte verifizierte Gesamt, das in Ihrem Belohnungsschalter angezeigt wird.",
     "summary": "Erfahren Sie, wie viele zusätzliche verifizierte Stunden Ihr Steam-Name für eine CS2Police Haut benötigt. Verwenden Sie das letzte verifizierte Gesamt, das in Ihrem Belohnungsschalter angezeigt wird.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Start von der Dashboard-Zahl nach dem neuesten Reset. Eine volle Streak beträgt sieben verfolgte Tage und wird mit einer Belohnung pro Rechnung abgeschlossen."
     ]
   },
@@ -789,7 +789,7 @@
     "description": "Berechnen Sie den Gesamtbedarf, um durch zwei Preisniveaus auf einer Hautliste zu kaufen. Überprüfen Sie die verfügbaren Mengen vor der Budgetierung für mehrere Kopien.",
     "summary": "Berechnen Sie den Gesamtbedarf, um durch zwei Preisniveaus auf einer Hautliste zu kaufen. Überprüfen Sie die verfügbaren Mengen vor der Budgetierung für mehrere Kopien.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Die günstigste Preiswerte werden zunächst gefüllt. Die Schätzung ist nur gültig, wenn die beiden Ebenen Ihre gebuchte Menge abdecken und die gleiche Währung verwenden."
     ]
   },
@@ -801,7 +801,7 @@
     "description": "Kombinieren Sie zwei Einkaufs von derselben Haut, um den durchschnittlichen Preis pro Artikel zu finden. Vergleichen Sie Ihre Erwerbskosten mit aktuellen Aufzeichnungen in einer Währung.",
     "summary": "Kombinieren Sie zwei Einkaufs von derselben Haut, um den durchschnittlichen Preis pro Artikel zu finden. Vergleichen Sie Ihre Erwerbskosten mit aktuellen Aufzeichnungen in einer Währung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Gewichtet jeden Kaufpreis nach seiner Menge. Inkludieren Sie alle Kaufgebühren in den von Ihnen eingegebenen Preisen und halten Sie verschiedene Verbrauchsgrades separat."
     ]
   },
@@ -809,11 +809,11 @@
     "name": "Float-Abstand zur Verschleißgrenze",
     "title": "Float-Abstand zur Verschleißgrenze · CS2",
     "h1": "Float-Abstand zur Verschleißgrenze",
-    "blurb": "Messung der Entfernung zwischen einer CS2 Hautflüge und einer Verwendung Grenze. Sehen Sie, wie nahe ein bestimmtes Listeset zu Ihrem ausgewählten Zahlenröhr liegt.",
-    "description": "Messung der Entfernung zwischen einer CS2 Hautflüge und einer Verwendung Grenze. Sehen Sie, wie nahe ein bestimmtes Listeset zu Ihrem ausgewählten Zahlenröhr liegt.",
-    "summary": "Messung der Entfernung zwischen einer CS2 Hautflüge und einer Verwendung Grenze. Sehen Sie, wie nahe ein bestimmtes Listeset zu Ihrem ausgewählten Zahlenröhr liegt.",
+    "blurb": "Ziehe den Float-Wert des Skins von der gewählten Verschleißgrenze ab. Ein negativer Wert bedeutet, dass der Float bereits über der Grenze liegt.",
+    "description": "Ziehe den Float-Wert des Skins von der gewählten Verschleißgrenze ab. Ein negativer Wert bedeutet, dass der Float bereits über der Grenze liegt.",
+    "summary": "Ziehe den Float-Wert des Skins von der gewählten Verschleißgrenze ab. Ein negativer Wert bedeutet, dass der Float bereits über der Grenze liegt.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Entfernen Sie die Inspektion der Flotte von der Grenze. Eine negative Entfernung bedeutet, dass der Punkt bereits diese Grenze übersteigt. Wear Werte bleiben durch das Spiel festgelegt."
     ]
   },
@@ -825,7 +825,7 @@
     "description": "Sehen Sie den Prozentsatz fallen eine Steam-Hildliste benötigt, um Ihren Zielkaufpreis zu erreichen. Verwenden Sie die entsprechende Währung, Verbrauch und Gegenstand Variante für beide Preise.",
     "summary": "Sehen Sie den Prozentsatz fallen eine Steam-Hildliste benötigt, um Ihren Zielkaufpreis zu erreichen. Verwenden Sie die entsprechende Währung, Verbrauch und Gegenstand Variante für beide Preise.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie den Abstand durch die aktuelle Listepreise. Ein Ziel auf oder über der Liste erfordert keine Rabatt. Preise werden von Ihnen bereitgestellt."
     ]
   },
@@ -837,7 +837,7 @@
     "description": "Überprüfen Sie, wie viel Ihrer CS2 Inventory-Wert in einem Element befindet. Estimieren Sie den Effekt des Gegenstands, der sich den Preis ändert, während der Rest des Inventors flach bleibt.",
     "summary": "Überprüfen Sie, wie viel Ihrer CS2 Inventory-Wert in einem Element befindet. Estimieren Sie den Effekt des Gegenstands, der sich den Preis ändert, während der Rest des Inventors flach bleibt.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie den Gegenstandwert durch den gesamten Inventorwert, einschließlich des Gegenstands. Verwenden Sie Werte aus demselben Markt und Währung."
     ]
   },
@@ -849,7 +849,7 @@
     "description": "Schätzen Sie, wie viele Wochen-Einsätze Sie für eine Ziel Haut von Ihrem aktuellen Gleichgewicht benötigen. Ändern Sie den Preis oder die wöchentliche Summe, um einen anderen Budget zu testen.",
     "summary": "Schätzen Sie, wie viele Wochen-Einsätze Sie für eine Ziel Haut von Ihrem aktuellen Gleichgewicht benötigen. Ändern Sie den Preis oder die wöchentliche Summe, um einen anderen Budget zu testen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Entfernen Sie die Balance vom Ziel und runden Sie bis zu einem Gesamtdeponat. Das Ergebnis vertritt einen festen Preis und enthält keine Einnahmen aus dem Handel."
     ]
   },
@@ -861,7 +861,7 @@
     "description": "Drehen Sie drei Farbenkanäle in die benutzerdefinierte Farbkonzole-Forschriften für eine CS2-Kreuzhoche. Kopieren Sie die Ausgabe in eine Konfig- oder Entwicklerkonsole.",
     "summary": "Drehen Sie drei Farbenkanäle in die benutzerdefinierte Farbkonzole-Forschriften für eine CS2-Kreuzhoche. Kopieren Sie die Ausgabe in eine Konfig- oder Entwicklerkonsole.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Wählen Sie für jeden Kanal eine ganze Zahl von 0 bis 255 aus. Die erste Befehl wählt die angepasste Farbmodus, bevor Sie die roten, grünen und blauen Werte festlegen."
     ]
   },
@@ -869,11 +869,11 @@
     "name": "Deckkraft des Fadenkreuzes einstellen",
     "title": "Deckkraft des Fadenkreuzes einstellen · CS2",
     "h1": "Deckkraft des Fadenkreuzes einstellen",
-    "blurb": "Umwandeln Sie ein bekanntes Opacity-Prozent in den von CS2 verwendeten Alpha-Wert. Erstellen Sie die beiden Konsolen, die für die Anwendung der Einstellung zusammen erforderlich sind.",
-    "description": "Umwandeln Sie ein bekanntes Opacity-Prozent in den von CS2 verwendeten Alpha-Wert. Erstellen Sie die beiden Konsolen, die für die Anwendung der Einstellung zusammen erforderlich sind.",
-    "summary": "Umwandeln Sie ein bekanntes Opacity-Prozent in den von CS2 verwendeten Alpha-Wert. Erstellen Sie die beiden Konsolen, die für die Anwendung der Einstellung zusammen erforderlich sind.",
+    "blurb": "Rechne die Deckkraft deines Fadenkreuzes auf die Skala von 0 bis 255 um. Die Ausgabe enthält auch den Befehl zum Aktivieren des Alphakanals.",
+    "description": "Rechne die Deckkraft deines Fadenkreuzes auf die Skala von 0 bis 255 um. Die Ausgabe enthält auch den Befehl zum Aktivieren des Alphakanals.",
+    "summary": "Rechne die Deckkraft deines Fadenkreuzes auf die Skala von 0 bis 255 um. Die Ausgabe enthält auch den Befehl zum Aktivieren des Alphakanals.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Menge das Prozentsatz um 255 und runde bis zum nächstgelegenen Gesamt. Erlaubt Crosshair Alpha, so dass die Alpha-Settings wirkt."
     ]
   },
@@ -885,7 +885,7 @@
     "description": "Erstellen Sie einen CS2 Radar-Zoom-Toggle, um zwischen einem nahen Ausblick und einer breiteren Karte-View zu wechseln. Die generierte Binde verwendet den F6-Schlüssel.",
     "summary": "Erstellen Sie einen CS2 Radar-Zoom-Toggle, um zwischen einem nahen Ausblick und einer breiteren Karte-View zu wechseln. Die generierte Binde verwendet den F6-Schlüssel.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Wählen Sie zwei unterschiedliche Radar-Skalawerte aus. Überprüfen Sie Ihre aktuellen F6 Bindung vor der Verwendung des Kommandos, da die neue Bindung sie ersetzt."
     ]
   },
@@ -897,7 +897,7 @@
     "description": "Erstellen Sie einen Single-Key-Schalter zwischen zwei CS2 Master Volume-Level. Konvertieren Sie Prozentsätze in die von der Volumenkommando erwarteten Decimalwerte.",
     "summary": "Erstellen Sie einen Single-Key-Schalter zwischen zwei CS2 Master Volume-Level. Konvertieren Sie Prozentsätze in die von der Volumenkommando erwarteten Decimalwerte.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Die Ausgabe bindet F7. Überprüfen Sie, ob F7 bereits angegeben ist, bevor Sie es verwenden. Lass die höhere Einstellung ab, wenn der Übergang unangenehm fühlt."
     ]
   },
@@ -909,7 +909,7 @@
     "description": "Setzen Sie horizontale und vertikale HUD-Margen unabhängig mit zwei Konsolenordnungen. Halten Sie wichtige Informationen auf dem Bildschirm innerhalb eines komfortablen Anzeigebiets.",
     "summary": "Setzen Sie horizontale und vertikale HUD-Margen unabhängig mit zwei Konsolenordnungen. Halten Sie wichtige Informationen auf dem Bildschirm innerhalb eines komfortablen Anzeigebiets.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Geben Sie sichere Zone-Skala von 0.85 bis 1 ein. Eine kleinere Skala bewegt die entsprechende HUD-Einde nach innen. Speichern Sie Ihre ursprünglichen Werte vor der Vergleich von Einstellungen."
     ]
   },
@@ -921,7 +921,7 @@
     "description": "Erstellen Sie Runde-Länge-Einstellungen für einen privaten CS2-Praktikerver. Anwenden Sie die entsprechende Länge auf Standard-, Defuse- und Gefangenerundearten.",
     "summary": "Erstellen Sie Runde-Länge-Einstellungen für einen privaten CS2-Praktikerver. Anwenden Sie die entsprechende Länge auf Standard-, Defuse- und Gefangenerundearten.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie Minuten für die gewünschte Dauer. Anwenden Sie die Befehl auf einem Praktika-Server, den Sie kontrollieren, bevor Sie den nächsten Runde beginnen."
     ]
   },
@@ -933,7 +933,7 @@
     "description": "Erstellen Sie ein privates Server-Kauffenster von Minuten und Sekunden. Kopieren Sie eine ordnungsgemäß scaled Kaufzeit-Einstellung für Ihre nächste Übungsscheibe.",
     "summary": "Erstellen Sie ein privates Server-Kauffenster von Minuten und Sekunden. Kopieren Sie eine ordnungsgemäß scaled Kaufzeit-Einstellung für Ihre nächste Übungsscheibe.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Die Kaufzeit-Kommand dauert Sekunden. Kombinieren Sie die beiden Einträge und verwenden Sie das Ergebnis auf Ihrem eigenen Praktikumserver vor einem neuen Runde."
     ]
   },
@@ -945,7 +945,7 @@
     "description": "Konvertieren Sie eine verrückte Demo-Zeit zu einem Playback-Tick mit der Aufzeichnungs-Tickrate. Verwenden Sie das Ergebnis, um einen Moment für die Bewertung in einer CS2 Demo zu finden.",
     "summary": "Konvertieren Sie eine verrückte Demo-Zeit zu einem Playback-Tick mit der Aufzeichnungs-Tickrate. Verwenden Sie das Ergebnis, um einen Moment für die Bewertung in einer CS2 Demo zu finden.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Messung vom Start der Demo und geben Sie den Tick-Rate für diese Aufnahme ein. Pausen und Bearbeitungen in einem exportierten Video können seine Zeitstampen entschädigen."
     ]
   },
@@ -957,7 +957,7 @@
     "description": "Berechnen Sie den Zugang, der von einem Maus-Switch über Ihre benutzerdefinierten Pad-Gebäude verfügbar ist. Planposition und Empfindlichkeit für große Runden.",
     "summary": "Berechnen Sie den Zugang, der von einem Maus-Switch über Ihre benutzerdefinierten Pad-Gebäude verfügbar ist. Planposition und Empfindlichkeit für große Runden.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie die benutzerdefinierte Reise durch Ihre gemessene Entfernung pro volle Dreh- und Multiplikieren Sie sie um 360. Ausnahme des von der Tastatur besetzten Desktop-Raums."
     ]
   },
@@ -969,7 +969,7 @@
     "description": "Vergleichen Sie die gemessenen Mausrechnungen mit dem angekündigten DPI über eine bekannte Reiseabstand. Schätzen Sie, wie weit die Sensorkalibrierung von der Umgebung unterscheidet.",
     "summary": "Vergleichen Sie die gemessenen Mausrechnungen mit dem angekündigten DPI über eine bekannte Reiseabstand. Schätzen Sie, wie weit die Sensorkalibrierung von der Umgebung unterscheidet.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Bewegt sich in einer rechten Linie und nutzt Rohrechnungen aus einem Messgerät. Umwandeln Sie Zentremeter in Inches, bevor Sie die Zahlen pro Inch vergleichen."
     ]
   },
@@ -981,7 +981,7 @@
     "description": "Estimieren Sie eine Testempfindlichkeit nach konsistenter Flicküberschießen oder Unterschießen. Verwenden Sie wiederholte Messungen der geplanten und tatsächlichen Dreh-Winkel.",
     "summary": "Estimieren Sie eine Testempfindlichkeit nach konsistenter Flicküberschießen oder Unterschießen. Verwenden Sie wiederholte Messungen der geplanten und tatsächlichen Dreh-Winkel.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Skalieren Sie Ihre aktuelle Empfindlichkeit durch den Zielvinkel, der durch den gemessenen Winkel geteilt wird. Versuchen Sie die angepasene Wert in der Praxis vor der Annahme."
     ]
   },
@@ -993,7 +993,7 @@
     "description": "Messziele treffen pro Minute von einem zeitgemäßen Ziel-Driegel. Vergleichen Sie wiederholte Versuche mit der gleichen Zielgröße, Bewegungsregeln und Sitzungsdauer.",
     "summary": "Messziele treffen pro Minute von einem zeitgemäßen Ziel-Driegel. Vergleichen Sie wiederholte Versuche mit der gleichen Zielgröße, Bewegungsregeln und Sitzungsdauer.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie nur bestätigte Hits und aktive Trillzeit. Die Entfernung von Pausen hält die Rate über Sessions vergleichbar."
     ]
   },
@@ -1005,7 +1005,7 @@
     "description": "Score eine zeitlich angelegte Zielgröße mit Hit-Speed und Genauigkeit zusammen. Vergleiche Sitzungen, in denen Schießen schneller auch die Anzahl der Verluste ändert.",
     "summary": "Score eine zeitlich angelegte Zielgröße mit Hit-Speed und Genauigkeit zusammen. Vergleiche Sitzungen, in denen Schießen schneller auch die Anzahl der Verluste ändert.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Mehrfache Schritte pro Minute durch den Anteil der Schüsse, die geschlagen. Diese Praxis-Score hat nur Sinn, wenn die Trillbedingungen vergleichbar sind."
     ]
   },
@@ -1017,7 +1017,7 @@
     "description": "Bewerten Sie, wie weit ein bewegtes Ziel während Ihrer gemessenen Reaktionszeit reist. Verwenden Sie die Demo-Bewegungsgeschwindigkeit und Lateanz im gleichen Szenario.",
     "summary": "Bewerten Sie, wie weit ein bewegtes Ziel während Ihrer gemessenen Reaktionszeit reist. Verwenden Sie die Demo-Bewegungsgeschwindigkeit und Lateanz im gleichen Szenario.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Multiplizieren Sie Bewegungen in Spieleinheiten pro Sekunde durch Reaktionszeit in Sekunden. Richtungsänderungen und Beschleunigung beeinflussen die tatsächliche Verlagerung."
     ]
   },
@@ -1029,7 +1029,7 @@
     "description": "Estimieren Sie den visuellen Winkel, der von einem Ziel abgedeckt wird, von seiner Breite und Entfernung. Vergleichen Sie die Zielsteile zwischen zwei Zielsetzungsinstellungen.",
     "summary": "Estimieren Sie den visuellen Winkel, der von einem Ziel abgedeckt wird, von seiner Breite und Entfernung. Vergleichen Sie die Zielsteile zwischen zwei Zielsetzungsinstellungen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie die gleiche Länge für Breite und Entfernung. Die Formel vertritt das Ziel, das Sie ansieht und liegt im Zentrum Ihres Sichtens."
     ]
   },
@@ -1041,7 +1041,7 @@
     "description": "Fügen Sie die kompletten Praktikaintervalls in eine festen Sitzung einschließlich Pausen. Sehen Sie, wie viele vollständige Versuche vor Abschluss Ihrer Sitzung passen.",
     "summary": "Fügen Sie die kompletten Praktikaintervalls in eine festen Sitzung einschließlich Pausen. Sehen Sie, wie viele vollständige Versuche vor Abschluss Ihrer Sitzung passen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Erst zwischen Versuchen wird er ruhen. Der letzte Versuch kann genau an der Sitzungsgrenze ohne eine Trailing-Brücke beendet werden."
     ]
   },
@@ -1053,7 +1053,7 @@
     "description": "Vergleichen Sie die Displayschärfe bei nativer Auflösung mit diagonalen Größen und Pixeldimensionen. Nutzen, wenn CS2 zwischen verschiedenen Monitoren bewegt.",
     "summary": "Vergleichen Sie die Displayschärfe bei nativer Auflösung mit diagonalen Größen und Pixeldimensionen. Nutzen, wenn CS2 zwischen verschiedenen Monitoren bewegt.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Messung der sichtbaren Diagonale in Zoll. Teilen Sie die Pixel-Diagonal durch physische Diagonal, um native Pixels pro Zoll zu erhalten."
     ]
   },
@@ -1065,7 +1065,7 @@
     "description": "Schätzen Sie den horizontalen Winkel, der Ihr Monitor an Ihrem Sitz besetzt. Vergleichen Sie die Desktop-Distanzen und die Displayweite beim Einrichten einer CS2-Einstellung.",
     "summary": "Schätzen Sie den horizontalen Winkel, der Ihr Monitor an Ihrem Sitz besetzt. Vergleichen Sie die Desktop-Distanzen und die Displayweite beim Einrichten einer CS2-Einstellung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Messung der sichtbaren Monitorweite und Augeabstand in Zentimeter. Die Berechnung verweist auf einen flachen Bildschirm, der von seinem Zentrum gesehen wird."
     ]
   },
@@ -1077,7 +1077,7 @@
     "description": "Berechnen Sie die Breite jeder Seitenbar, wenn ein engeres Spiel-Aspekt-Ratio auf einen breiteren Display angepasst ist. Verwenden Sie die indigenen Display-Dimensionen.",
     "summary": "Berechnen Sie die Breite jeder Seitenbar, wenn ein engeres Spiel-Aspekt-Ratio auf einen breiteren Display angepasst ist. Verwenden Sie die indigenen Display-Dimensionen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Halten Sie die volle Bildschirmhöhung fest und zentralisieren Sie das Bild. Dies gibt Pillarbox-Wide mit Aspektreservierungsskalauflösung erlaubt."
     ]
   },
@@ -1089,7 +1089,7 @@
     "description": "Sehen Sie, wie eine lineare Render-Skala die Gesamtpixel pro Frame ändert. Bewerten Sie die Arbeitsbelastungsänderung, bevor Sie die Leistung im Spiel testen.",
     "summary": "Sehen Sie, wie eine lineare Render-Skala die Gesamtpixel pro Frame ändert. Bewerten Sie die Arbeitsbelastungsänderung, bevor Sie die Leistung im Spiel testen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Zwei Breite und Höhe Skala zusammen, so Pixel-Zahl ändert sich mit dem Quadrat der Skala. Dies messen Pixel statt FPS vorhersagen."
     ]
   },
@@ -1101,7 +1101,7 @@
     "description": "Vergleichen Sie die durchschnittliche Probenwarten für zwei Mäuse-Fragungsrate. Bewerten Sie den idealen Eingabe-Sample-Verschlag beim Ändern der Geräteinstellungen.",
     "summary": "Vergleichen Sie die durchschnittliche Probenwarten für zwei Mäuse-Fragungsrate. Bewerten Sie den idealen Eingabe-Sample-Verschlag beim Ändern der Geräteinstellungen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Für einheitlich timing-events ist die durchschnittliche warten halb ein polling interval. Das Betriebssystem und die Game-Verarbeitung fügen separate Verzögerungen hinzu."
     ]
   },
@@ -1113,7 +1113,7 @@
     "description": "Berechnen Sie, wann ein Display-Scanner oben nach unten eine bestimmte Bildschirmposition erreicht. Vergleichen Sie die Zielposition und erneuern Sie die Einstellungen in einem einfachen Modell.",
     "summary": "Berechnen Sie, wann ein Display-Scanner oben nach unten eine bestimmte Bildschirmposition erreicht. Vergleichen Sie die Zielposition und erneuern Sie die Einstellungen in einem einfachen Modell.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Multiplizieren Sie das Erfrischungsintervall durch die vertikale Fraktion des Displays. Blanking, Panelverarbeitung und Pixel-Reaktion erhöhen Unsicherheit."
     ]
   },
@@ -1125,7 +1125,7 @@
     "description": "Estimate Speicher erforderlich für eine Match-Rekordung von Video-Bitrate, Audio-Bitrate und Dauer. Planen Sie den verfügbaren Diskplatz vor der Fangen.",
     "summary": "Estimate Speicher erforderlich für eine Match-Rekordung von Video-Bitrate, Audio-Bitrate und Dauer. Planen Sie den verfügbaren Diskplatz vor der Fangen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Kombinieren Sie Video- und Audio-Bitraten, multiplizieren Sie sie nach Dauer und konvertieren Sie Bits in Byte. Die Decimal-Gigabyte enthalten den Containeroberflächen."
     ]
   },
@@ -1137,7 +1137,7 @@
     "description": "Finden Sie die verfügbare Video-Bitrate für einen CS2-Clip unter einer Dateigrenze. Reservieren Sie Platz für Audio und eine kleine Container-Zahlung.",
     "summary": "Finden Sie die verfügbare Video-Bitrate für einen CS2-Clip unter einer Dateigrenze. Reservieren Sie Platz für Audio und eine kleine Container-Zahlung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie die Decimalmegabiten. Reservieren Sie drei Prozent für die Verpackung, untertragen Sie Audio-Bitrate und klämmen Sie den übrigen Video-Budget auf Null."
     ]
   },
@@ -1149,7 +1149,7 @@
     "description": "Vergleichen Sie eine gemessene Frame-Type mit der Erfrischungsfrist Ihres Monitors. Sehen Sie, wie viele Millisekunden vor der nächsten Erfrischung bleiben.",
     "summary": "Vergleichen Sie eine gemessene Frame-Type mit der Erfrischungsfrist Ihres Monitors. Sehen Sie, wie viele Millisekunden vor der nächsten Erfrischung bleiben.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Abtreiben Sie die gemessene Frame-Dauer vom Erfrischungsintervall. Ein negativer Ergebnis zeigt in dieser einfachen Timing-Vergleichung einen vermissten Zeitraum an."
     ]
   },
@@ -1161,7 +1161,7 @@
     "description": "Schätzen Sie, wie viele Frischintervalls ein einzelner langen Rahmenspanne. Diagnose isolierte Schläge, auch wenn der durchschnittliche FPS gesund aussieht.",
     "summary": "Schätzen Sie, wie viele Frischintervalls ein einzelner langen Rahmenspanne. Diagnose isolierte Schläge, auch wenn der durchschnittliche FPS gesund aussieht.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie die Spike-Dauer durch den Erfrischungsintervall und runden Sie auf. Die Schätzung verweist eine fester Erfrischung und ignoriert das Präsentationsverhalten."
     ]
   },
@@ -1173,7 +1173,7 @@
     "description": "Vergleichen Sie das Reichweite von drei Benchmarksrunden im Verhältnis zu ihrem Durchschnitt. Überprüfen Sie, ob die Variation den Effekt einer Einstellungsänderung verbergen könnte.",
     "summary": "Vergleichen Sie das Reichweite von drei Benchmarksrunden im Verhältnis zu ihrem Durchschnitt. Überprüfen Sie, ob die Variation den Effekt einer Einstellungsänderung verbergen könnte.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie die gleiche Szenen, Einstellungen und Messfenster für alle drei FPS-Lesungen. Ein kleinerer relativer Bereich zeigt eine näherere Vereinbarung."
     ]
   },
@@ -1185,7 +1185,7 @@
     "description": "Compare PC-Konfigurationen mit einem durchschnittlichen FPS pro Watt während des gleichen CS2-Bereichs. Halten Sie die Strommessung Standort konsequent über Runden.",
     "summary": "Compare PC-Konfigurationen mit einem durchschnittlichen FPS pro Watt während des gleichen CS2-Bereichs. Halten Sie die Strommessung Standort konsequent über Runden.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Divide bedeutet FPS durch die Macht über das gleiche Intervall. Die Wändenerzeugung und die Komponententelemetrie messen verschiedene Teile des Systems."
     ]
   },
@@ -1197,7 +1197,7 @@
     "description": "Überprüfen Sie, wie viel Ladenkapazität während der Streaming eines CS2 Match bleibt. Dazu gehören Audio, Video und eine von der Benutzer ausgewählte Oberhead-Zahlung.",
     "summary": "Überprüfen Sie, wie viel Ladenkapazität während der Streaming eines CS2 Match bleibt. Dazu gehören Audio, Video und eine von der Benutzer ausgewählte Oberhead-Zahlung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Hinzufügen Sie Stream-Bitraten und Überhead vor Abtreibung von gemessener Ladengeschwindigkeit. Negative Headroom bedeutet, dass der geplante Strom den gemessenen Link übersteigt."
     ]
   },
@@ -1209,7 +1209,7 @@
     "description": "Schätzung kurzfristiger Ping-Variation von vier verfolgten Lesungen. Finden Sie eine instabile Timing, die ein durchschnittlicher Ping allein verstecken kann.",
     "summary": "Schätzung kurzfristiger Ping-Variation von vier verfolgten Lesungen. Finden Sie eine instabile Timing, die ein durchschnittlicher Ping allein verstecken kann.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Durchschnittliche absolute Unterschiede zwischen angrenzenden Lesungen. Halten Sie die Bestellung und messen Sie alle vier gegen das gleiche Endpunkt."
     ]
   },
@@ -1221,7 +1221,7 @@
     "description": "Estimieren Sie eine einseitige 95 Prozent obere Bindung auf Paketverlust nach einem Test mit null verloren pakete. Sehen Sie, wie die Probegröße Vertrauen beeinflusst.",
     "summary": "Estimieren Sie eine einseitige 95 Prozent obere Bindung auf Paketverlust nach einem Test mit null verloren pakete. Sehen Sie, wie die Probegröße Vertrauen beeinflusst.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Nehmen Sie unabhängige Pakete mit einer ständigen Verlust-Sansität an. Die starken Netzwerkbedingungen verletzen diese Annahme und benötigen längere Beobachtungen."
     ]
   },
@@ -1233,7 +1233,7 @@
     "description": "Berechnen Sie, wie lange ein Demo-Download mit der Dateigröße und gemessener Verbindungsschnelligkeit dauert. Nützlich bei der Vorbereitung mehrerer Aufnahmen für die Überprüfung.",
     "summary": "Berechnen Sie, wie lange ein Demo-Download mit der Dateigröße und gemessener Verbindungsschnelligkeit dauert. Nützlich bei der Vorbereitung mehrerer Aufnahmen für die Überprüfung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie Decimalmegabits und Megabits pro Sekunde. Teilen Sie die Dateigröße in Bits durch Durchput. Servergrenze und Oberhead können die Wartung verlängern."
     ]
   },
@@ -1245,7 +1245,7 @@
     "description": "Vergleichen Sie die ersten Toten und die ersten Toten pro hundert Runden. Messen Sie, wie oft ein Spieler den Öffnungsvorteil erstellt oder verleiht.",
     "summary": "Vergleichen Sie die ersten Toten und die ersten Toten pro hundert Runden. Messen Sie, wie oft ein Spieler den Öffnungsvorteil erstellt oder verleiht.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Ableiten Sie die Öffnungsmorden von Öffnungsmorden und Skalieren Sie sie durch Runden. Berechnen Sie maximal einen Eröffnungsveranstaltung pro Runde für den Spieler."
     ]
   },
@@ -1257,7 +1257,7 @@
     "description": "Messung des Teils der Spielersterbungen, gefolgt von einem Teamhandel. Vergleichen Sie Teams mit demselben Handelsfenster und Demo-Bewertungsregeln.",
     "summary": "Messung des Teils der Spielersterbungen, gefolgt von einem Teamhandel. Vergleichen Sie Teams mit demselben Handelsfenster und Demo-Bewertungsregeln.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Trades Todes mit allen Toten teilen. Berechnen Sie ein Tod nur einmal und verwenden Sie ein konsistentes Zeitraumfenster über Ihr Proben."
     ]
   },
@@ -1269,7 +1269,7 @@
     "description": "Vergleichen Sie die tatsächlichen Gewinne mit der Zahl, die auf einem gewählten Referenzrate erwartet wird. Bewerten Sie eine Schlagzustand zu einer Zeit.",
     "summary": "Vergleichen Sie die tatsächlichen Gewinne mit der Zahl, die auf einem gewählten Referenzrate erwartet wird. Bewerten Sie eine Schlagzustand zu einer Zeit.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Multiplizieren Sie versuche durch die Referenz Gewinnrate, dann Subtract erwartete Gewinne von beobachteten Gewinnen. Halten Sie ein-für-ein und größere Schlüsse getrennt."
     ]
   },
@@ -1281,7 +1281,7 @@
     "description": "Vergleichen Sie die CT und T rund gewinnprozentsätze über verschiedene Probengrößen. Identifizieren Sie, welche Seite eine genaue Demo-Review verdient.",
     "summary": "Vergleichen Sie die CT und T rund gewinnprozentsätze über verschiedene Probengrößen. Identifizieren Sie, welche Seite eine genaue Demo-Review verdient.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Berechnen Sie jede Seitenrate separat, dann trennen Sie die T-Rate von der CT-Rate ab. Ein positives Abstand bedeutet, dass die CT-Sample häufiger gewinnt."
     ]
   },
@@ -1293,7 +1293,7 @@
     "description": "Messen Sie, wie oft ein Pistol-Runde-Win zu einem zweier Runde-Start wird. Track verlor Follow-up Runden separat von Pistol Ergebnisse.",
     "summary": "Messen Sie, wie oft ein Pistol-Runde-Win zu einem zweier Runde-Start wird. Track verlor Follow-up Runden separat von Pistol Ergebnisse.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Zählen Sie nur die Hälfte, wo Ihr Team das Pistol gewann und den nächsten Runde gespielt hat. Teilen Sie die Follow-up Gewinne durch qualifizierte Pistol Gewinne."
     ]
   },
@@ -1305,7 +1305,7 @@
     "description": "Vergleichen Sie die T-Side-Rundergebnisse mit und ohne eine Bombenanlage. Verwenden Sie Demo-Tags, um den Unterschied zwischen den beiden Situationen zu quantieren.",
     "summary": "Vergleichen Sie die T-Side-Rundergebnisse mit und ohne eine Bombenanlage. Verwenden Sie Demo-Tags, um den Unterschied zwischen den beiden Situationen zu quantieren.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Berechnen Sie sowohl die Gewinnrate und subtragen Sie die Nicht-Planz-Rate. Dieser beschreibliche Abstand spiegelt auch, welche Runden stark genug waren, um eine Pflanze zu erreichen."
     ]
   },
@@ -1317,7 +1317,7 @@
     "description": "Berechnen Sie die Fraktion der CS2-Schadensrate eines Spielers aus Granaten. Vergleichen Sie Rollen und Karten über gleichwertige Match-Sample.",
     "summary": "Berechnen Sie die Fraktion der CS2-Schadensrate eines Spielers aus Granaten. Vergleichen Sie Rollen und Karten über gleichwertige Match-Sample.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Entfernen Sie die Gesamtfeindschäden einschließlich der Hilfsmittel. Ausnahmen von Teamschäden aus beiden Zahlen und verwenden Sie die gleiche Score-Quelle für jeden Match."
     ]
   },
@@ -1329,7 +1329,7 @@
     "description": "Vergleichen Sie die Flash-Assist pro zehn Blitzgeschehen. Verwenden Sie die gleiche Demo-Parser und Scoring-Definition beim Überprüfen der Support-Nutzung.",
     "summary": "Vergleichen Sie die Flash-Assist pro zehn Blitzgeschehen. Verwenden Sie die gleiche Demo-Parser und Scoring-Definition beim Überprüfen der Support-Nutzung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Zählen Sie alle Schläge, einschließlich Blitzschlägen ohne Assist. Diese Rate kann zehn überschreiten, wenn ein einzelner Flash mehrere Assistenz ermöglicht."
     ]
   },
@@ -1341,7 +1341,7 @@
     "description": "Messen Sie, wie viel der Totale von einem Team-Mord aus einem Spieler kam und vergleichen Sie mit einer sogar fünf-Player-Split. Verwenden Sie eine Karte oder eine Serie.",
     "summary": "Messen Sie, wie viel der Totale von einem Team-Mord aus einem Spieler kam und vergleichen Sie mit einer sogar fünf-Player-Split. Verwenden Sie eine Karte oder eine Serie.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Abtreiben Sie einen gleichmäßigen Zinssatz von einem 20 Prozent der beobachteten Anteil des Spielers. Rollen und Chancen beeinflussen, wie man den Unterschied interpretiert."
     ]
   },
@@ -1353,7 +1353,7 @@
     "description": "Bewerten Sie die beste von drei Gewinnsvermögen aus drei Karte-spezifischen Chancen. Erforschen Sie, wie eine schwache Entscheidungskarte die gesamte Serie beeinflusst.",
     "summary": "Bewerten Sie die beste von drei Gewinnsvermögen aus drei Karte-spezifischen Chancen. Erforschen Sie, wie eine schwache Entscheidungskarte die gesamte Serie beeinflusst.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Erhalten Sie unabhängige Karteergebnisse. Hinzufügen Sie die Chance, die ersten zwei Karten zu gewinnen, zur Chance, sie zu teilen und den Entscheidungsträger zu gewinnen."
     ]
   },
@@ -1365,7 +1365,7 @@
     "description": "Berechnen Sie die Mindestergebnisse, die für eine Liga-Zielziel erforderlich sind. Verwenden Sie die Punkte des Organisatoren pro Gewinn und das Rest der Fixture.",
     "summary": "Berechnen Sie die Mindestergebnisse, die für eine Liga-Zielziel erforderlich sind. Verwenden Sie die Punkte des Organisatoren pro Gewinn und das Rest der Fixture.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Nehmen Sie jede übrige Spielpreise entweder volles Gewinnpunkt oder Null. Eine negative Marge im Fix-Zahl bedeutet, dass das Ziel nicht aus dem Reichweite ist."
     ]
   },
@@ -1377,7 +1377,7 @@
     "description": "Berechnen Sie das verfügbare Geld für einen Team-Drop nach der Buchung Ihres eigenen geplanten Kaufes. Vergleichen Sie es mit dem zitierten Kosten des angeforderten Gegenstands.",
     "summary": "Berechnen Sie das verfügbare Geld für einen Team-Drop nach der Buchung Ihres eigenen geplanten Kaufes. Vergleichen Sie es mit dem zitierten Kosten des angeforderten Gegenstands.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Geben Sie die tatsächlichen Kauf-Menüpreise ein. Ein negativer Balance zeigt den Mangel nach dem Versuch beider Käufe. Die Schätzung enthält pickups und Rückerstattungen."
     ]
   },
@@ -1389,7 +1389,7 @@
     "description": "Schätzen Sie, wie viel Geld Sie jetzt ausgeben können und während der Erhaltung eines Ziels für den nächsten Runde. Geben Sie den Einkommen ein, den Sie erwarten.",
     "summary": "Schätzen Sie, wie viel Geld Sie jetzt ausgeben können und während der Erhaltung eines Ziels für den nächsten Runde. Geben Sie den Einkommen ein, den Sie erwarten.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie die geplante Zahlung für Ihre tatsächliche Situation. Zukunfts-Köhlen, Teambelohnen oder Überlebensregeln können die endgültige Summe ändern."
     ]
   },
@@ -1401,7 +1401,7 @@
     "description": "Berechnen Sie die Reisezeit für eine gemessene Route mit der Bewegungsgeschwindigkeit und der Pause. Vergleichen Sie zwei Rotationen während der privaten Karteübung.",
     "summary": "Berechnen Sie die Reisezeit für eine gemessene Route mit der Bewegungsgeschwindigkeit und der Pause. Vergleichen Sie zwei Rotationen während der privaten Karteübung.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie die Routelänge in Spieleinheiten durch die Durchschnittsgeschwindigkeit. Hinzufügen Sie die stationäre Zeit, um den gesamten Route näher zu bringen."
     ]
   },
@@ -1413,7 +1413,7 @@
     "description": "Messung der Zeit, die für eine Rückkehr nach Bewegung und Defusionszeit übrig bleibt. Vergleichen Sie verschiedene Praxisrouten mit dem gleichen Uhrlesen.",
     "summary": "Messung der Zeit, die für eine Rückkehr nach Bewegung und Defusionszeit übrig bleibt. Vergleichen Sie verschiedene Praxisrouten mit dem gleichen Uhrlesen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Abschreiben Sie die Reise und benötigen Sie die Verabreichungsdauer von der übrigen Zeit. Eine positive Marge ist die Zeit, die für alles andere in der Rückkehr übrig bleibt."
     ]
   },
@@ -1425,7 +1425,7 @@
     "description": "Planen Sie, wann der nächste Spieler die Decke verlassen sollte, um nach dem Eingangspielern eine Website zu erreichen. Zahlung für verschiedene Reisedaten zum selben Punkt.",
     "summary": "Planen Sie, wann der nächste Spieler die Decke verlassen sollte, um nach dem Eingangspielern eine Website zu erreichen. Zahlung für verschiedene Reisedaten zum selben Punkt.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Fügen Sie den gewünschten Ankunftspiel zur ersten Reisezeit hinzu und unterdrücken Sie die zweite Reisezeit. Eine negative Verzögerung bedeutet, dass der zweite Spieler früher verlassen muss."
     ]
   },
@@ -1437,7 +1437,7 @@
     "description": "Schätzen Sie, wie viele Sekunden zwei Übungen von Nutzungsintervallen auf einem Schockpunkt überschreiten. Vergleichen Sie die Linien mit verschiedenen Startzeiten und gemessenen Dauer.",
     "summary": "Schätzen Sie, wie viele Sekunden zwei Übungen von Nutzungsintervallen auf einem Schockpunkt überschreiten. Vergleichen Sie die Linien mit verschiedenen Startzeiten und gemessenen Dauer.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Für Intervalle, die von der gleichen Runden Uhr gemessen werden, ziehen Sie den späteren Start vom früheren Ende ab. Die Abwärtsintervalls haben eine Null-Überlänge."
     ]
   },
@@ -1449,7 +1449,7 @@
     "description": "Estimieren Sie eine konservative Erfolgsrate für einen praktischen CS2-Linieup von Hit und Versuch. Kleine Proben erzeugen eine breitere Unsicherheitsmarge.",
     "summary": "Estimieren Sie eine konservative Erfolgsrate für einen praktischen CS2-Linieup von Hit und Versuch. Kleine Proben erzeugen eine breitere Unsicherheitsmarge.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie den niedrigeren Endpunkt des zweisitigen 95 Prozent Wilson Score Intervals. Wiederholen Sie unter den gleichen Bedingungen und zählen Sie jede Versuchung."
     ]
   },
@@ -1461,7 +1461,7 @@
     "description": "Berechnen Sie, wie viele verschiedene gekennzeichneten Kartensätze nach der Vergrößung eines Pools bleiben können. Verwenden Sie es, um die Vorbereitung auf eine Tournamentkarte Veto zu messen.",
     "summary": "Berechnen Sie, wie viele verschiedene gekennzeichneten Kartensätze nach der Vergrößung eines Pools bleiben können. Verwenden Sie es, um die Vorbereitung auf eine Tournamentkarte Veto zu messen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Wählen Sie die Poolgröße und die Anzahl der gehaltenen Karten aus. Jedes einzelne Set wird einmal berechnet, unabhängig von Veto-Orden oder Seitenwahl."
     ]
   },
@@ -1473,7 +1473,7 @@
     "description": "Budget-Bewertungszeit für ausgewählte Runden bei einer gewählten Playback-Speed. Inkludieren Sie Zeit für die Schreib von Notizen nach jedem überprüften Runde.",
     "summary": "Budget-Bewertungszeit für ausgewählte Runden bei einer gewählten Playback-Speed. Inkludieren Sie Zeit für die Schreib von Notizen nach jedem überprüften Runde.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Scale die Aufnahmedauer nach Wiedergabegeschwindigkeit, dann hinzufügen Sie Zeit für jede Runde. Überprüfungspause über die Notatenzahl verlängert die Sitzung."
     ]
   },
@@ -1485,7 +1485,7 @@
     "description": "Vergleichen Sie die öffentlichen Verbotskosten aus zwei Steam-Profilchecks. Sehen Sie, wie viele zusätzliche Verbote zwischen den gesparten Beobachtungen sichtbar waren.",
     "summary": "Vergleichen Sie die öffentlichen Verbotskosten aus zwei Steam-Profilchecks. Sehen Sie, wie viele zusätzliche Verbote zwischen den gesparten Beobachtungen sichtbar waren.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Vergleichen Sie die gleiche Rechnung auf demselben Konto. Ein Unterschied allein kann das Spiel, die Ursache eines Verbotes oder das Datum eines bestimmten Vorfalls nicht identifizieren."
     ]
   },
@@ -1497,7 +1497,7 @@
     "description": "Vergleichen Sie die Gesamt-Steam-Playtime über zwei Beobachtungen und schätzen Sie die hinzugefügten Stunden pro Tag. Verwenden Sie das gleiche Spiel und die Berichterstattung für beide Check-ups.",
     "summary": "Vergleichen Sie die Gesamt-Steam-Playtime über zwei Beobachtungen und schätzen Sie die hinzugefügten Stunden pro Tag. Verwenden Sie das gleiche Spiel und die Berichterstattung für beide Check-ups.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Abschalten Sie die vorherige Lesung und teilen Sie sie durch gelöschte Tage. Steam-Playtime kann Idle-Type enthalten und messen nicht die Wettbewerbszeit."
     ]
   },
@@ -1509,7 +1509,7 @@
     "description": "Schätzen Sie, wie viel der zweistündigen Zeitraum als Steam-Playtime für ein Spiel aufgenommen wurde. Umwandeln Sie die letzten Stundenkonten in einen Teil der verloren gegebenen Zeit.",
     "summary": "Schätzen Sie, wie viel der zweistündigen Zeitraum als Steam-Playtime für ein Spiel aufgenommen wurde. Umwandeln Sie die letzten Stundenkonten in einen Teil der verloren gegebenen Zeit.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Ein vierzehntages Intervall hat 336 Stunden. Verwenden Sie die neuesten Spielzeiten eines Spiels, um überlappende Sitzungen in verschiedenen Spielen zu vermeiden."
     ]
   },
@@ -1521,7 +1521,7 @@
     "description": "Wählen Sie eine Demo-Timestamp und ein Lead-In, um den besten Start für einen Bericht zu finden. Lassen Sie den Kontext sofort vor dem Event aus.",
     "summary": "Wählen Sie eine Demo-Timestamp und ein Lead-In, um den besten Start für einen Bericht zu finden. Lassen Sie den Kontext sofort vor dem Event aus.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Eintritt in die abgelegten Sekunden vom Anfang der Aufnahme. Wenn der angefochtene Lead-in vor der Aufnahme beginnt, beginnt der Klip bei Null."
     ]
   },
@@ -1533,7 +1533,7 @@
     "description": "Finden Sie den Rahmen, der mit einer Ereigniszeit entspricht, in einem CS2-Rate-Konstant-Fram-Rate-Registrierung. Teilen Sie eine genaue Bezugnahme mit einem Reviewer.",
     "summary": "Finden Sie den Rahmen, der mit einer Ereigniszeit entspricht, in einem CS2-Rate-Konstant-Fram-Rate-Registrierung. Teilen Sie eine genaue Bezugnahme mit einem Reviewer.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Mehrfach gelapfte Sekunden durch die genaue Fangframe und runde nach unten. Frame beginnt mit Null. Variable-Frame-Rate-Video erfordert eine Zeitstamp-Searchup."
     ]
   },
@@ -1545,7 +1545,7 @@
     "description": "Vergleichen Sie Ihren tatsächlichen Kaufpreis mit Steam-Playtime für ein Spiel. Es wird geschätzte historische Unterhaltungskosten pro registrierten Stunde erwartet.",
     "summary": "Vergleichen Sie Ihren tatsächlichen Kaufpreis mit Steam-Playtime für ein Spiel. Es wird geschätzte historische Unterhaltungskosten pro registrierten Stunde erwartet.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie Ihren bezahlten Preis einschließlich optionaler Einkaufs, die Sie berechnen möchten. Teilen Sie die aufgezeichneten Stunden. Kostenlose Einkaufsleistungen können als Null eingegeben werden."
     ]
   },
@@ -1557,7 +1557,7 @@
     "description": "Sehen Sie, wie viele vollständige Spiele vor einer festen Stop-Zeit nach Wärme und Quec-Zeit passen. Planung von Sitzungen mit realistischen Match-Dauer-Schätzungen.",
     "summary": "Sehen Sie, wie viele vollständige Spiele vor einer festen Stop-Zeit nach Wärme und Quec-Zeit passen. Planung von Sitzungen mit realistischen Match-Dauer-Schätzungen.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Wärme einmal abschalten. Zählen Sie die Zeit vor jedem Spiel. Die tatsächliche Überzeit und die Haltungsdauer variieren, so lassen Sie einen Buffer für harte Fristen."
     ]
   },
@@ -1569,7 +1569,7 @@
     "description": "Umwandeln Sie ein horizontales Kamerafeld an das vertikale Feld im ausgewählten Aspektverhältnis. Match Perspektive beim Bearbeiten von CS2 Demo-Fotos.",
     "summary": "Umwandeln Sie ein horizontales Kamerafeld an das vertikale Feld im ausgewählten Aspektverhältnis. Match Perspektive beim Bearbeiten von CS2 Demo-Fotos.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Verwenden Sie den tatsächlichen horizontalen Kameraangriff für das Rahmen. Die Berechnung verweist auf eine rektilinearische Lens und ein zentrales Bild ohne Kropfen."
     ]
   },
@@ -1581,7 +1581,7 @@
     "description": "Berechnen Sie die Wiedergabegeschwindigkeit Anpassung erforderlich, um separate Audio- und Videoaufnahmen zu vergleichen, die zusammen beginnen, aber an verschiedenen Zeiten beenden.",
     "summary": "Berechnen Sie die Wiedergabegeschwindigkeit Anpassung erforderlich, um separate Audio- und Videoaufnahmen zu vergleichen, die zusammen beginnen, aber an verschiedenen Zeiten beenden.",
     "howTo": [
-      "Ändern Sie die Beispielwerte, um Ihre eigenen Messungen zu verwenden.",
+      "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Teilen Sie die Audio-Dauer durch die Video-Dauer. Anwenden Sie diesen Geschwindigkeitsprozentsatz auf die Audio-Strack nach Synchronisierung der Starts. Fest offset benötigen eine separate alliniation."
     ]
   }

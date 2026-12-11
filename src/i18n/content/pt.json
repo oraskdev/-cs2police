@@ -753,7 +753,7 @@
     "description": "Use CS2Police.com no seu nome da Steam. Cada hora verificada vale US$ 0,01 em crédito para skin. Após 168 horas seguidas, você pode resgatar US$ 1,68 uma vez por conta.",
     "summary": "Use CS2Police.com no seu nome da Steam. Cada hora verificada vale US$ 0,01 em crédito para skin. Após 168 horas seguidas, você pode resgatar US$ 1,68 uma vez por conta.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Se remover a identificação antes de completar a sequência, a contagem recomeça. Consulte as horas verificadas no seu painel."
     ]
   },
@@ -761,11 +761,11 @@
     "name": "Comparador de preços de skins para a recompensa",
     "title": "Comparador de preços de skins para a recompensa · CS2",
     "h1": "Comparador de preços de skins para a recompensa",
-    "blurb": "Compare dois preços de pele Steam do mesmo dia com a recompensa de nome de US $ 1,68 . Veja qual o preço mais próximo e quanto é distante do alvo.",
-    "description": "Compare dois preços de pele Steam do mesmo dia com a recompensa de nome de US $ 1,68 . Veja qual o preço mais próximo e quanto é distante do alvo.",
-    "summary": "Compare dois preços de pele Steam do mesmo dia com a recompensa de nome de US $ 1,68 . Veja qual o preço mais próximo e quanto é distante do alvo.",
+    "blurb": "Informe dois preços da Steam do mesmo dia, em dólares. O resultado é o preço mais próximo da recompensa de US$ 1,68. Em caso de empate, aparece o primeiro.",
+    "description": "Informe dois preços da Steam do mesmo dia, em dólares. O resultado é o preço mais próximo da recompensa de US$ 1,68. Em caso de empate, aparece o primeiro.",
+    "summary": "Informe dois preços da Steam do mesmo dia, em dólares. O resultado é o preço mais próximo da recompensa de US$ 1,68. Em caso de empate, aparece o primeiro.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use os preços em dólares americanos a partir do mesmo dia. Uma citação seleciona a primeira citação. Esta comparação usa suas citações e não reserva inventário."
     ]
   },
@@ -777,7 +777,7 @@
     "description": "Descubra quantos horas verificadas adicionais o seu nome de Steam precisa para uma pele CS2Police. Use o último total verificado mostrado no seu painel de recompensa.",
     "summary": "Descubra quantos horas verificadas adicionais o seu nome de Steam precisa para uma pele CS2Police. Use o último total verificado mostrado no seu painel de recompensa.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Começa com o computador de painel após a mais recente reinstalação. Um salário completo é de sete dias consecutivos e é capturado com uma recompensa por conta."
     ]
   },
@@ -789,7 +789,7 @@
     "description": "Estima o total necessário para comprar através de dois níveis de preço em uma lista de pele. Verifique as quantidades disponíveis antes de orçamento para múltiplas cópias.",
     "summary": "Estima o total necessário para comprar através de dois níveis de preço em uma lista de pele. Verifique as quantidades disponíveis antes de orçamento para múltiplas cópias.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "O preço mais barato é preenchido primeiro. A estimativa é válida apenas quando os dois níveis cobrem a quantidade solicitada e usam a mesma moeda."
     ]
   },
@@ -801,7 +801,7 @@
     "description": "Combine duas compras da mesma pele para encontrar o custo médio por item. Compare o seu custo de aquisição com as listas atuais em uma única moeda.",
     "summary": "Combine duas compras da mesma pele para encontrar o custo médio por item. Compare o seu custo de aquisição com as listas atuais em uma única moeda.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Cada preço de compra é pesado pela sua quantidade. Inclua quaisquer taxas de compra nos preços que você inserir e mantenha diferentes graus de desgaste separados."
     ]
   },
@@ -809,11 +809,11 @@
     "name": "Margem de float até o limite de desgaste",
     "title": "Margem de float até o limite de desgaste · CS2",
     "h1": "Margem de float até o limite de desgaste",
-    "blurb": "Mide a distância entre uma pele de flato CS2 e um limite de uso. Veja como um determinado listing se encontra próximo do seu limite numérico escolhido.",
-    "description": "Mide a distância entre uma pele de flato CS2 e um limite de uso. Veja como um determinado listing se encontra próximo do seu limite numérico escolhido.",
-    "summary": "Mide a distância entre uma pele de flato CS2 e um limite de uso. Veja como um determinado listing se encontra próximo do seu limite numérico escolhido.",
+    "blurb": "Subtraia o float do item do limite de desgaste escolhido. Um resultado negativo indica que o float já ultrapassou esse limite.",
+    "description": "Subtraia o float do item do limite de desgaste escolhido. Um resultado negativo indica que o float já ultrapassou esse limite.",
+    "summary": "Subtraia o float do item do limite de desgaste escolhido. Um resultado negativo indica que o float já ultrapassou esse limite.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração da frota inspeccionada do limite. Uma distância negativa significa que o item já excede esse limite. Os valores de porta permanecem fixados através do jogo."
     ]
   },
@@ -825,7 +825,7 @@
     "description": "Ver a percentagem de queda uma lista de pele Steam precisaria para atingir o preço de compra alvo. Use a moeda, o peso e a variante de item para ambos os preços.",
     "summary": "Ver a percentagem de queda uma lista de pele Steam precisaria para atingir o preço de compra alvo. Use a moeda, o peso e a variante de item para ambos os preços.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida a diferença pelo preço de lista atual. Um alvo acima ou acima da lista não requer desconto. Os preços são fornecidos por você."
     ]
   },
@@ -837,7 +837,7 @@
     "description": "Verifique quantas de suas ações CS2 são colocadas em um item. Estimar o efeito desse item mudando preço enquanto o resto do inventário permanece plano.",
     "summary": "Verifique quantas de suas ações CS2 são colocadas em um item. Estimar o efeito desse item mudando preço enquanto o resto do inventário permanece plano.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida o valor do item pelo todo o valor de inventário, incluindo o item. Use valores do mesmo mercado e moeda."
     ]
   },
@@ -849,7 +849,7 @@
     "description": "Estima quantos depósitos semanais você precisa para uma pele alvo do seu equilíbrio atual. Ajuste o preço ou a quantidade semanal para testar um orçamento diferente.",
     "summary": "Estima quantos depósitos semanais você precisa para uma pele alvo do seu equilíbrio atual. Ajuste o preço ou a quantidade semanal para testar um orçamento diferente.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Retire o saldo do alvo e rote até um depósito inteiro. O resultado assume um preço fixo e não inclui receita de negociação."
     ]
   },
@@ -861,7 +861,7 @@
     "description": "Torne três canais de cores para as comandas da consola de cores personalizadas para uma cadeira de cruz CS2. Copie a saída para um config ou consola de desenvolvedor.",
     "summary": "Torne três canais de cores para as comandas da consola de cores personalizadas para uma cadeira de cruz CS2. Copie a saída para um config ou consola de desenvolvedor.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Escolha um número inteiro de 0 a 255 para cada canal. O primeiro comando seleciona o modo de cor personalizado antes de definir os valores vermelho, verde e azul."
     ]
   },
@@ -869,11 +869,11 @@
     "name": "Comandos de opacidade da mira",
     "title": "Comandos de opacidade da mira · CS2",
     "h1": "Comandos de opacidade da mira",
-    "blurb": "Converter uma percentagem familiar de opacidade para o valor alfa usado pela CS2. Gerar os dois comandos da consola necessários para aplicar a configuração juntos.",
-    "description": "Converter uma percentagem familiar de opacidade para o valor alfa usado pela CS2. Gerar os dois comandos da consola necessários para aplicar a configuração juntos.",
-    "summary": "Converter uma percentagem familiar de opacidade para o valor alfa usado pela CS2. Gerar os dois comandos da consola necessários para aplicar a configuração juntos.",
+    "blurb": "Converta a opacidade da mira para a escala de 0 a 255. O resultado inclui o comando que ativa o canal alfa.",
+    "description": "Converta a opacidade da mira para a escala de 0 a 255. O resultado inclui o comando que ativa o canal alfa.",
+    "summary": "Converta a opacidade da mira para a escala de 0 a 255. O resultado inclui o comando que ativa o canal alfa.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplique a percentagem por 255 e redonde para o íntegro mais próximo. Ativa o crosshair alfa para que a configuração alfa tenha efeito."
     ]
   },
@@ -885,7 +885,7 @@
     "description": "Crie um zoom de radar CS2 para se mudar entre uma vista próxima e uma vista de mapa mais ampla. O bando gerado usa a chave F6.",
     "summary": "Crie um zoom de radar CS2 para se mudar entre uma vista próxima e uma vista de mapa mais ampla. O bando gerado usa a chave F6.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Escolha dois valores de escala de radar diferentes. Verifique o seu fio F6 atual antes de usar o comando porque o novo fio substitui."
     ]
   },
@@ -897,7 +897,7 @@
     "description": "Construa uma interrupção de chave única entre dois níveis de volume CS2. Converter percentagens para os valores decimais esperados pelo comando de volume.",
     "summary": "Construa uma interrupção de chave única entre dois níveis de volume CS2. Converter percentagens para os valores decimais esperados pelo comando de volume.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "A saída é ligada ao F7. Verifique se o F7 já está atribuído antes de usá-lo. Baixe a configuração mais alta se a transição se sentir desconfortável."
     ]
   },
@@ -909,7 +909,7 @@
     "description": "Configurar margens horizontais e verticais HUD independentemente com dois comandos de consola. Mantenha informações importantes na tela dentro de uma área confortável de visualização.",
     "summary": "Configurar margens horizontais e verticais HUD independentemente com dois comandos de consola. Mantenha informações importantes na tela dentro de uma área confortável de visualização.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Entre a escala da zona segura de 0,85 a 1. Uma escala menor move o limiar HUD relevante para dentro. Salve seus valores originais antes de comparar as configurações."
     ]
   },
@@ -921,7 +921,7 @@
     "description": "Gerar configurações de comprimento redondo para um servidor de prática CS2 privado. Aplique comprimentos de correspondência para os tipos padrão, defuso e rolamento de reféns.",
     "summary": "Gerar configurações de comprimento redondo para um servidor de prática CS2 privado. Aplique comprimentos de correspondência para os tipos padrão, defuso e rolamento de reféns.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use minutos para a duração desejada. Aplique os comandos em um servidor de prática que você controla antes de iniciar a próxima rodada."
     ]
   },
@@ -933,7 +933,7 @@
     "description": "Crie uma janela de compra de um servidor privado a partir de minutos e segundos. Copie uma configuração de tempo de compra escalado corretamente para a próxima rodada de exercícios.",
     "summary": "Crie uma janela de compra de um servidor privado a partir de minutos e segundos. Copie uma configuração de tempo de compra escalado corretamente para a próxima rodada de exercícios.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "O tempo de compra do comando leva segundos. Combine as duas entradas e aplique o resultado no seu próprio servidor de prática antes de uma nova rodada."
     ]
   },
@@ -945,7 +945,7 @@
     "description": "Converter um tempo de demonstração em um tick de reprodução usando a taxa de tick de gravação. Use o resultado para localizar um momento para revisão em uma demo CS2.",
     "summary": "Converter um tempo de demonstração em um tick de reprodução usando a taxa de tick de gravação. Use o resultado para localizar um momento para revisão em uma demo CS2.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Medir a partir da demo começa e introduza o tick rate para essa gravação. Pausas e edição em um vídeo exportado podem compensar seus horários."
     ]
   },
@@ -957,7 +957,7 @@
     "description": "Calcule o ângulo de rotação disponível a partir de uma espinha de mouse através da largura do seu pad usável. Posição de plano e sensibilidade para grandes voltas.",
     "summary": "Calcule o ângulo de rotação disponível a partir de uma espinha de mouse através da largura do seu pad usável. Posição de plano e sensibilidade para grandes voltas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida os viagens usáveis pela sua distância medida por rotação completa e multiplique por 360. Exclude o espaço ocupado pela tecla."
     ]
   },
@@ -969,7 +969,7 @@
     "description": "Compare os conteúdos de mouse medidos com o DPI anunciado em uma distância conhecida. Estima-se até que ponto a calibração do sensor difere da configuração.",
     "summary": "Compare os conteúdos de mouse medidos com o DPI anunciado em uma distância conhecida. Estima-se até que ponto a calibração do sensor difere da configuração.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Mova-se em uma linha reta e use contas crus de uma ferramenta de medição. Converter centímetros para polegadas antes de comparar contas por polegada."
     ]
   },
@@ -981,7 +981,7 @@
     "description": "Estima a sensibilidade do teste após o super-escolhimento ou sub-escolhimento consistente. Use medições repetidas de ângulos de rotação pretendidos e reais.",
     "summary": "Estima a sensibilidade do teste após o super-escolhimento ou sub-escolhimento consistente. Use medições repetidas de ângulos de rotação pretendidos e reais.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Escale a sua sensibilidade corrente pelo ângulo-alvo dividido pelo ângulo medido. Experimente o valor ajustado na prática antes de adotar."
     ]
   },
@@ -993,7 +993,7 @@
     "description": "Os objetivos de medição atingem por minuto a partir de um trecho de objetivo temporário. Compare tentativas repetidas usando o mesmo tamanho do alvo, regras de movimento e duração da sessão.",
     "summary": "Os objetivos de medição atingem por minuto a partir de um trecho de objetivo temporário. Compare tentativas repetidas usando o mesmo tamanho do alvo, regras de movimento e duração da sessão.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use apenas hits confirmados e tempo de borracha ativo. Remover pausas mantém a taxa comparável em sessões."
     ]
   },
@@ -1005,7 +1005,7 @@
     "description": "Sorte um tempo de alvo usando a velocidade e precisão de ataque juntos. Compare sessões onde a fogo mais rápido também muda o número de falhas.",
     "summary": "Sorte um tempo de alvo usando a velocidade e precisão de ataque juntos. Compare sessões onde a fogo mais rápido também muda o número de falhas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplicar os gols por minuto pela proporção de gols que atingem. Este resultado prático só tem significado quando as condições de drill são comparáveis."
     ]
   },
@@ -1017,7 +1017,7 @@
     "description": "Estima a distância que um alvo em movimento viaja durante o seu tempo de reação medido. Use a velocidade e latencia do movimento em um cenário.",
     "summary": "Estima a distância que um alvo em movimento viaja durante o seu tempo de reação medido. Use a velocidade e latencia do movimento em um cenário.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplique o movimento em unidades de jogo por segundo pelo tempo de reação em segundos. As mudanças de direção e aceleração afetam o deslocamento real."
     ]
   },
@@ -1029,7 +1029,7 @@
     "description": "Estimar o ângulo visual coberto por um alvo de sua largura e distância. Compare os tamanhos do objetivo entre duas configurações de prática do objetivo.",
     "summary": "Estimar o ângulo visual coberto por um alvo de sua largura e distância. Compare os tamanhos do objetivo entre duas configurações de prática do objetivo.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use a mesma unidade de comprimento para largura e distância. A fórmula assume que o alvo se vê em você e está no centro da sua visão."
     ]
   },
@@ -1041,7 +1041,7 @@
     "description": "Faça intervalos de prática completos em uma sessão fixa, incluindo pausas. Veja quantas tentativas completas se encaixam antes de sua sessão terminar.",
     "summary": "Faça intervalos de prática completos em uma sessão fixa, incluindo pausas. Veja quantas tentativas completas se encaixam antes de sua sessão terminar.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "O descanso só é entre tentativas. O último esforço pode terminar exatamente no limite da sessão sem uma pausa de rastreamento."
     ]
   },
@@ -1053,7 +1053,7 @@
     "description": "Compare a escuração da tela na resolução nativa usando tamanhos diagonais e dimensões de pixel. Utilidade quando se move CS2 entre diferentes monitores.",
     "summary": "Compare a escuração da tela na resolução nativa usando tamanhos diagonais e dimensões de pixel. Utilidade quando se move CS2 entre diferentes monitores.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Méterias do diagonal visível em polegadas. Divida o diagonal do pixel por diagonal físico para obter pixels nativos por polegada."
     ]
   },
@@ -1065,7 +1065,7 @@
     "description": "Estima o ângulo horizontal que seu monitor ocupa em seu lugar. Compare a distância de escritório e a largura de exibição quando você organiza uma configuração CS2.",
     "summary": "Estima o ângulo horizontal que seu monitor ocupa em seu lugar. Compare a distância de escritório e a largura de exibição quando você organiza uma configuração CS2.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Métere a largura do monitor visível e a distância do olho em centímetros. O cálculo assume uma tela plana vista do seu centro."
     ]
   },
@@ -1077,7 +1077,7 @@
     "description": "Calcular a largura de cada barra lateral quando uma relação de aspecto do jogo mais estreita é ajustada para um display mais amplo. Use as dimensões de exibição nativas.",
     "summary": "Calcular a largura de cada barra lateral quando uma relação de aspecto do jogo mais estreita é ajustada para um display mais amplo. Use as dimensões de exibição nativas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Mantenha a altura da tela completa fixa e centra-se na imagem. Isso dá amplas pillarbox com escalagem de aspecto-reservado ativada."
     ]
   },
@@ -1089,7 +1089,7 @@
     "description": "Veja como uma escala de render linear muda os pixels totais desenhados por quadro. Estima a mudança de carga de trabalho antes de testar o desempenho no jogo.",
     "summary": "Veja como uma escala de render linear muda os pixels totais desenhados por quadro. Estima a mudança de carga de trabalho antes de testar o desempenho no jogo.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Ambos a largura e a altitude escala juntos, então o número de pixel muda com o quadrado da escala. Isso mede os pixels em vez de prever FPS."
     ]
   },
@@ -1101,7 +1101,7 @@
     "description": "Compare a média de amostragem espera para duas taxas de pesquisa de mouse. Estima a diferença de amostragem ideal quando muda as configurações do dispositivo.",
     "summary": "Compare a média de amostragem espera para duas taxas de pesquisa de mouse. Estima a diferença de amostragem ideal quando muda as configurações do dispositivo.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Para eventos uniformemente agendados, a expectativa média é metade de um intervalo de pesquisa. O sistema operacional e o processamento de jogos adicionam atrasos separados."
     ]
   },
@@ -1113,7 +1113,7 @@
     "description": "Estima quando um monitor de cima para baixo atinge uma posição específica da tela. Compare a posição-alvo e refresque as configurações em um modelo simples.",
     "summary": "Estima quando um monitor de cima para baixo atinge uma posição específica da tela. Compare a posição-alvo e refresque as configurações em um modelo simples.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplique o intervalo de refresco pela fração vertical do display. A branqueamento, o processamento de painéis e a resposta de pixel adicionam incerteza."
     ]
   },
@@ -1125,7 +1125,7 @@
     "description": "Estimação de armazenamento necessário para uma gravação de jogo a partir da bitrate do vídeo, bitrate do áudio e duração. Planeje o espaço disponível antes da captura.",
     "summary": "Estimação de armazenamento necessário para uma gravação de jogo a partir da bitrate do vídeo, bitrate do áudio e duração. Planeje o espaço disponível antes da captura.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Combine bitratos de vídeo e áudio, multiplique por duração e converte bits em bytes. Gigabytes decimais excluem o recipiente."
     ]
   },
@@ -1137,7 +1137,7 @@
     "description": "Encontre a taxa de bit do vídeo disponível para um clipe CS2 sob uma limitação de tamanho de arquivo. Reserve espaço para áudio e um pequeno contagem de container.",
     "summary": "Encontre a taxa de bit do vídeo disponível para um clipe CS2 sob uma limitação de tamanho de arquivo. Reserve espaço para áudio e um pequeno contagem de container.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use megabytes decimais. Reserve 3% para embalagens, subtraque a taxa de bitragem de áudio e clame o orçamento de vídeo restante em zero."
     ]
   },
@@ -1149,7 +1149,7 @@
     "description": "Compare um tempo de cadastro medido com o prazo de renovação do seu monitor. Veja quantos milisecundos permanecem antes da próxima refrescante.",
     "summary": "Compare um tempo de cadastro medido com o prazo de renovação do seu monitor. Veja quantos milisecundos permanecem antes da próxima refrescante.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração da duração do quadro medido do intervalo de refresco. Um resultado negativo indica um prazo perdido neste simples comparação de horários."
     ]
   },
@@ -1161,7 +1161,7 @@
     "description": "Estima quantos intervalos de refresco uma única faixa de longo quadro. Diagnóstico de fatos isolados mesmo quando o FPS médio parece saudável.",
     "summary": "Estima quantos intervalos de refresco uma única faixa de longo quadro. Diagnóstico de fatos isolados mesmo quando o FPS médio parece saudável.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida a duração da espinha pelo intervalo de refresco e redonde. A estimativa assume uma refrescante fixa e ignora o comportamento da apresentação."
     ]
   },
@@ -1173,7 +1173,7 @@
     "description": "Compare o ramo de três correntes de referência em relação ao seu meio. Verifique se a variação pode esconder o efeito de uma mudança de configuração.",
     "summary": "Compare o ramo de três correntes de referência em relação ao seu meio. Verifique se a variação pode esconder o efeito de uma mudança de configuração.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use a mesma cena, configurações e janela de medição para todas as três leitura FPS. Uma faixa relativa menor indica um acordo mais próximo."
     ]
   },
@@ -1185,7 +1185,7 @@
     "description": "Compare configurações de PC usando FPS médio por watt durante o mesmo referencial CS2. Mantenha a posição de medição da potência consistente em todas as corridas.",
     "summary": "Compare configurações de PC usando FPS médio por watt durante o mesmo referencial CS2. Mantenha a posição de medição da potência consistente em todas as corridas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida significa FPS por meio de poder em um mesmo intervalo. A energia de parede e a telemetria de componentes medem diferentes partes do sistema."
     ]
   },
@@ -1197,7 +1197,7 @@
     "description": "Verifique o quanto a capacidade de upload permanece enquanto uma partida CS2 é transmitida. Inclui áudio, vídeo e uma permissão de superfície selecionada pelo usuário.",
     "summary": "Verifique o quanto a capacidade de upload permanece enquanto uma partida CS2 é transmitida. Inclui áudio, vídeo e uma permissão de superfície selecionada pelo usuário.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Adicione bitratos de fluxo e sobrehead antes de subtrair da velocidade de upload medida. O headroom negativo significa que o fluxo planejado excede o link medido."
     ]
   },
@@ -1209,7 +1209,7 @@
     "description": "Estima a variação de ping de curto prazo de quatro leituras consecutivas. Encontre um tempo instabil que apenas um ping médio pode esconder.",
     "summary": "Estima a variação de ping de curto prazo de quatro leituras consecutivas. Encontre um tempo instabil que apenas um ping médio pode esconder.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "A diferença absoluta entre as leituras adjacentes. Mantenha a ordem e medir todos os quatro contra o mesmo ponto final."
     ]
   },
@@ -1221,7 +1221,7 @@
     "description": "Estima uma única parte de 95% acima da linha sobre a perda de pacote após um teste com zero pacotes perdidos. Veja como o tamanho da amostra afeta a confiança.",
     "summary": "Estima uma única parte de 95% acima da linha sobre a perda de pacote após um teste com zero pacotes perdidos. Veja como o tamanho da amostra afeta a confiança.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Assuma pacotes independentes com uma probabilidade de perda constante. As condições de rede brutas violam esta suposição e precisam de observações mais longas."
     ]
   },
@@ -1233,7 +1233,7 @@
     "description": "Estima quanto tempo um download de demo levará usando o tamanho do arquivo e a velocidade de conexão medida. Utilidade na preparação de vários registros para revisão.",
     "summary": "Estima quanto tempo um download de demo levará usando o tamanho do arquivo e a velocidade de conexão medida. Utilidade na preparação de vários registros para revisão.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use megabytes e megabytes por segundo. Divida o tamanho do arquivo em bits por passagem. Limites de servidor e superfície podem estender a espera."
     ]
   },
@@ -1245,7 +1245,7 @@
     "description": "Compare as primeiras mortes e as primeiras mortes por 100 rodadas. Medir a frequência com que um jogador cria ou concede o benefício de abertura.",
     "summary": "Compare as primeiras mortes e as primeiras mortes por 100 rodadas. Medir a frequência com que um jogador cria ou concede o benefício de abertura.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração de mortes abertas a partir de mortes abertas e escala por rodadas. Contar um máximo de um evento de abertura por turno para o jogador."
     ]
   },
@@ -1257,7 +1257,7 @@
     "description": "Medir a percentagem de mortes do jogador seguida por um comércio de equipe. Compare equipes usando a mesma janela de negociação e regras de revisão de demonstração.",
     "summary": "Medir a percentagem de mortes do jogador seguida por um comércio de equipe. Compare equipes usando a mesma janela de negociação e regras de revisão de demonstração.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida as mortes comerciais por todas as mortes. Contar uma morte apenas uma vez e aplicar uma janela de tempo consistente em toda a amostra."
     ]
   },
@@ -1269,7 +1269,7 @@
     "description": "Compare as vitórias de clutch reais com o número esperado em uma taxa de referência escolhida. Avalie uma situação de clutches ao mesmo tempo.",
     "summary": "Compare as vitórias de clutch reais com o número esperado em uma taxa de referência escolhida. Avalie uma situação de clutches ao mesmo tempo.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplicar tentativas pela taxa de vitória de referência, subtraindo então as ganhos esperadas das vitórias observadas. Mantenha um-a-um e os clusters maiores separados."
     ]
   },
@@ -1281,7 +1281,7 @@
     "description": "Compare as percentagens de vitória CT e T em diferentes tamanhos de amostra. Identificar qual página merece uma revisão de demo mais aprofundada.",
     "summary": "Compare as percentagens de vitória CT e T em diferentes tamanhos de amostra. Identificar qual página merece uma revisão de demo mais aprofundada.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Calcular cada taxa lateral separadamente, depois retirar a taxa T da taxa CT. Uma diferença positiva significa que a amostra CT ganha mais frequentemente."
     ]
   },
@@ -1293,7 +1293,7 @@
     "description": "Medir a frequência com que uma vitória de arsenal torna-se um começo de duas rodadas. Track perdeu rodadas de acompanhamento separadamente dos resultados da pistola.",
     "summary": "Medir a frequência com que uma vitória de arsenal torna-se um começo de duas rodadas. Track perdeu rodadas de acompanhamento separadamente dos resultados da pistola.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Contar apenas metade onde a sua equipe ganhou a pistola e jogou o próximo turno. Divida as vitórias seguidas por pistolas elegíveis."
     ]
   },
@@ -1305,7 +1305,7 @@
     "description": "Compare os resultados de volta do lado T com e sem uma planta de bomba. Use tags de demonstração para quantificar a diferença entre as duas situações.",
     "summary": "Compare os resultados de volta do lado T com e sem uma planta de bomba. Use tags de demonstração para quantificar a diferença entre as duas situações.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Calcule as taxas de ganho e subtra a taxa de não-plantação. Esta lacuna descritiva também reflete quais rodas eram fortes o suficiente para atingir uma planta."
     ]
   },
@@ -1317,7 +1317,7 @@
     "description": "Calcular a fração do dano CS2 de um jogador que vem das grenadas. Compare roles e mapas em amostras de jogo equivalentes.",
     "summary": "Calcular a fração do dano CS2 de um jogador que vem das grenadas. Compare roles e mapas em amostras de jogo equivalentes.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Introduza danos totais inimigos, incluindo utilidade. Exclude o dano da equipe de ambos os números e use a mesma fonte de pontuação para cada jogo."
     ]
   },
@@ -1329,7 +1329,7 @@
     "description": "Compare flash assists por dez flashes jogados. Use o mesmo parser de demonstração e definição de pontuação ao revisar a utilidade de suporte.",
     "summary": "Compare flash assists por dez flashes jogados. Use o mesmo parser de demonstração e definição de pontuação ao revisar a utilidade de suporte.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Contar todos os lançamentos, incluindo flashes sem assistência. Esta taxa pode exceder dez quando um flash único permite múltiplas assistências."
     ]
   },
@@ -1341,7 +1341,7 @@
     "description": "Medir o número de mortes total de uma equipe vem de um jogador e comparar com uma divisão de cinco jogadores. Use um mapa ou série.",
     "summary": "Medir o número de mortes total de uma equipe vem de um jogador e comparar com uma divisão de cinco jogadores. Use um mapa ou série.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtrair uma participação igual a vinte por cento da participação observada do jogador. Os papéis e as oportunidades afetam a forma como se interpreta a diferença."
     ]
   },
@@ -1353,7 +1353,7 @@
     "description": "Estima a melhor de três chances de ganhar de três oportunidades específicas do mapa. Explore como um mapa de decisão mais fraco afeta a série geral.",
     "summary": "Estima a melhor de três chances de ganhar de três oportunidades específicas do mapa. Explore como um mapa de decisão mais fraco afeta a série geral.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Assuma resultados independentes de mapas. Adicione a chance de ganhar os dois primeiros mapas à chance de dividir-los e ganhar o decisor."
     ]
   },
@@ -1365,7 +1365,7 @@
     "description": "Calcular as vitórias mínimas adicionais necessárias para atingir um objetivo de pontos da liga. Use os pontos do organizador por vitória e o restante contas de fixação.",
     "summary": "Calcular as vitórias mínimas adicionais necessárias para atingir um objetivo de pontos da liga. Use os pontos do organizador por vitória e o restante contas de fixação.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Assuma cada prêmio restante de jogo ou pontos ganhos completos ou zero. Uma margem negativa no número de fixação significa que o objetivo está fora do alcance."
     ]
   },
@@ -1377,7 +1377,7 @@
     "description": "Calcule o dinheiro disponível para uma queda de equipe após reservar a sua própria compra planejada. Compare-o com o custo citado do item solicitado.",
     "summary": "Calcule o dinheiro disponível para uma queda de equipe após reservar a sua própria compra planejada. Compare-o com o custo citado do item solicitado.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Entre os preços do menu de compra. Um equilíbrio negativo mostra o déficit após tentar ambos os compramentos. A estimativa exclui pickups e reembolsos."
     ]
   },
@@ -1389,7 +1389,7 @@
     "description": "Estima quanto dinheiro você pode gastar agora, enquanto mantém um equilíbrio de alvo para a próxima rodada. Entre o rendimento que você espera receber.",
     "summary": "Estima quanto dinheiro você pode gastar agora, enquanto mantém um equilíbrio de alvo para a próxima rodada. Entre o rendimento que você espera receber.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use o pagamento previsto para a sua situação real. Futuras mortes, recompensas de equipe ou regras de sobrevivência podem mudar o montante final."
     ]
   },
@@ -1401,7 +1401,7 @@
     "description": "Estima o tempo de viagem para uma rota medida usando a velocidade de movimento e o tempo descansado. Compare duas rotações durante a prática de mapas privados.",
     "summary": "Estima o tempo de viagem para uma rota medida usando a velocidade de movimento e o tempo descansado. Compare duas rotações durante a prática de mapas privados.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida a duração da rota em unidades de jogo por velocidade média. Adicione tempo gasto estacionário para aproximar o percurso completo."
     ]
   },
@@ -1413,7 +1413,7 @@
     "description": "Medir o tempo restante para uma retagem após o movimento e tempo de defusão. Compare diferentes rotas de prática usando a mesma leitura horária.",
     "summary": "Medir o tempo restante para uma retagem após o movimento e tempo de defusão. Compare diferentes rotas de prática usando a mesma leitura horária.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração de viagens e duração de desvio exigida do tempo restante. Uma margem positiva é o tempo que resta para tudo o resto na retração."
     ]
   },
@@ -1425,7 +1425,7 @@
     "description": "Planejar quando o próximo jogador deve deixar a cobertura para chegar a um site depois do jogador de entrada. Contas para diferentes horas de viagem para o mesmo ponto.",
     "summary": "Planejar quando o próximo jogador deve deixar a cobertura para chegar a um site depois do jogador de entrada. Contas para diferentes horas de viagem para o mesmo ponto.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Adicione a diferença de chegada desejada ao primeiro tempo de viagem e subtraga o segundo tempo de viagem. Um atraso negativo significa que o segundo jogador tem de sair mais cedo."
     ]
   },
@@ -1437,7 +1437,7 @@
     "description": "Estima quantas segundos dois intervalos de utilidade de prática se superam em um ponto de choque. Compare as linhas com diferentes horários de início e duradas medidas.",
     "summary": "Estima quantas segundos dois intervalos de utilidade de prática se superam em um ponto de choque. Compare as linhas com diferentes horários de início e duradas medidas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Para intervalos medidos a partir do mesmo relógio redondo, subtrage o início posterior a partir do final anterior. Os intervalos de disjunção têm zero sobrelap."
     ]
   },
@@ -1449,7 +1449,7 @@
     "description": "Estima uma taxa de sucesso conservadora para um lineup CS2 praticado de hits e tentativas. Pequenas amostras produzem uma margem de incerteza mais ampla.",
     "summary": "Estima uma taxa de sucesso conservadora para um lineup CS2 praticado de hits e tentativas. Pequenas amostras produzem uma margem de incerteza mais ampla.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use o ponto final inferior do intervalo de pontuação de 95% Wilson de dois lados. Repita nas mesmas condições e conte cada tentativa."
     ]
   },
@@ -1461,7 +1461,7 @@
     "description": "Calcular quantos conjuntos de mapas separados podem permanecer após o estreitamento de uma piscina. Use-o para medir a preparação para um torneio mapa veto.",
     "summary": "Calcular quantos conjuntos de mapas separados podem permanecer após o estreitamento de uma piscina. Use-o para medir a preparação para um torneio mapa veto.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Escolha o tamanho da piscina e o número de mapas mantidos. Cada conjunto distinto é contado uma vez, independentemente da ordem de veto ou escolha lateral."
     ]
   },
@@ -1473,7 +1473,7 @@
     "description": "Tempo de revisão orçamental para rodas selecionadas a uma velocidade de reprodução escolhida. Incluir tempo para escrever notas após cada round revisado.",
     "summary": "Tempo de revisão orçamental para rodas selecionadas a uma velocidade de reprodução escolhida. Incluir tempo para escrever notas após cada round revisado.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Escale a duração da gravação por velocidade de reprodução, depois adicione tempo de nota para cada rodada. As pausas de revisão além do subsídio de nota estendem a sessão."
     ]
   },
@@ -1485,7 +1485,7 @@
     "description": "Compare o número de proibições públicas a partir de dois cheques de perfil do Steam. Veja quantas proibições adicionais foram visíveis entre as observações salvas.",
     "summary": "Compare o número de proibições públicas a partir de dois cheques de perfil do Steam. Veja quantas proibições adicionais foram visíveis entre as observações salvas.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Compare o mesmo contador na mesma conta. A diferença só não pode identificar o jogo, a razão de uma proibição ou a data de um incidente específico."
     ]
   },
@@ -1497,7 +1497,7 @@
     "description": "Compare o tempo total de jogo do Steam em duas observações e estimule as horas adicionadas por dia. Use o mesmo jogo e alcance de relatório para ambos os cheques.",
     "summary": "Compare o tempo total de jogo do Steam em duas observações e estimule as horas adicionadas por dia. Use o mesmo jogo e alcance de relatório para ambos os cheques.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração da leitura anterior e divisão por dias passados. O tempo de jogo do Steam pode incluir o tempo idle e não mede as horas competitivas."
     ]
   },
@@ -1509,7 +1509,7 @@
     "description": "Estima quanto de um período de duas semanas foi gravado como tempo de jogo do Steam para um jogo. Converse o relógio de horas recentes em uma parte do tempo perdido.",
     "summary": "Estima quanto de um período de duas semanas foi gravado como tempo de jogo do Steam para um jogo. Converse o relógio de horas recentes em uma parte do tempo perdido.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Um intervalo de 14 dias tem 336 horas. Use o tempo de jogo recente de um jogo para evitar adicionar sessões de sobrecarregamento em vários jogos."
     ]
   },
@@ -1521,7 +1521,7 @@
     "description": "Escolha um timestamp e uma lead-in para encontrar o melhor começo de clipe para um relatório. Deixe espaço para contexto imediatamente antes do evento.",
     "summary": "Escolha um timestamp e uma lead-in para encontrar o melhor começo de clipe para um relatório. Deixe espaço para contexto imediatamente antes do evento.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Entre em segundos de início da gravação. Se o lead-in solicitado começa antes da gravação, o clipe começa a zero."
     ]
   },
@@ -1533,7 +1533,7 @@
     "description": "Localize o quadro correspondente a um tempo de evento em uma gravação de taxa de quadros constante CS2. Compartilhe uma referência precisa com um revisor.",
     "summary": "Localize o quadro correspondente a um tempo de evento em uma gravação de taxa de quadros constante CS2. Compartilhe uma referência precisa com um revisor.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Multiplicado elapsed segundos pelo ritmo exato de cadastro e redondear para baixo. Os quadros começam a zero. O vídeo de taxa de frame variável requer uma visualização de tempo."
     ]
   },
@@ -1545,7 +1545,7 @@
     "description": "Compare o seu preço de compra real com o tempo de jogo do Steam para um jogo. Estima o custo histórico de entretenimento por hora registrada.",
     "summary": "Compare o seu preço de compra real com o tempo de jogo do Steam para um jogo. Estima o custo histórico de entretenimento por hora registrada.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use seu preço pago, incluindo compras opcionais que você deseja contar. Divida por horas registradas. As compras gratuitas podem ser inseridas como zero."
     ]
   },
@@ -1557,7 +1557,7 @@
     "description": "Veja quantas partidas completas se encaixam antes de um tempo de parada fixo após o tempo de aquecimento e de quebra. Planejar sessões com estimativas realistas de duração do jogo.",
     "summary": "Veja quantas partidas completas se encaixam antes de um tempo de parada fixo após o tempo de aquecimento e de quebra. Planejar sessões com estimativas realistas de duração do jogo.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Subtração do aquecimento uma vez. Calcular o tempo antes de cada jogo. O tempo excedente e as comprimentos de cera variam, então deixe um buffer para prazos difíceis."
     ]
   },
@@ -1569,7 +1569,7 @@
     "description": "Converter um campo de visão da câmara horizontal para o campo vertical de visão em uma relação de aspecto escolhida. Perspectivas de jogo quando editar imagens demo CS2.",
     "summary": "Converter um campo de visão da câmara horizontal para o campo vertical de visão em uma relação de aspecto escolhida. Perspectivas de jogo quando editar imagens demo CS2.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Use o ângulo da câmera horizontal real para o quadro. O cálculo assume uma lente rectilina e uma imagem centrada sem cotação."
     ]
   },
@@ -1581,7 +1581,7 @@
     "description": "Calcular a ajuste de velocidade de reprodução necessária para alinhar gravações de áudio e vídeo separadas que começam juntos, mas terminam em tempos diferentes.",
     "summary": "Calcular a ajuste de velocidade de reprodução necessária para alinhar gravações de áudio e vídeo separadas que começam juntos, mas terminam em tempos diferentes.",
     "howTo": [
-      "Mude os valores de exemplo para usar suas próprias medições.",
+      "Troque os valores do exemplo pelos seus dados.",
       "Divida a duração de áudio pela duração do vídeo. Aplique esse percentual de velocidade para a faixa de áudio após sincronizar os inicios. Os offset fixos requerem uma alinhamento separada."
     ]
   }

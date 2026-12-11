@@ -19,7 +19,7 @@
   {
     "slug": "cs2-reward-skin-value-matcher",
     "name": "CS2 reward skin value comparison",
-    "description": "Compare two same-day Steam skin prices with the $1.68 name reward. See which quoted price is closest and how far it is from the target.",
+    "description": "Compare two same-day Steam skin prices with the $1.68 name reward. Find the price closest to the reward amount.",
     "method": "Use prices in US dollars from the same day. A tie selects the first quote. This comparison uses your quotes and does not reserve inventory.",
     "fields": [
       {

@@ -713,7 +713,7 @@
     "description": "Lisää Steam-nimeesi CS2Police.com. Jokainen vahvistettu tunti kerryttää 0,01 USD skinisaldoa. Kun 168 peräkkäistä tuntia täyttyy, voit lunastaa 1,68 USD:n palkkion kerran tiliä kohden.",
     "summary": "Lisää Steam-nimeesi CS2Police.com. Jokainen vahvistettu tunti kerryttää 0,01 USD skinisaldoa. Kun 168 peräkkäistä tuntia täyttyy, voit lunastaa 1,68 USD:n palkkion kerran tiliä kohden.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jos poistat tunnuksen ennen jakson päättymistä, laskuri nollautuu. Näet vahvistetut tunnit omasta hallintapaneelistasi."
     ]
   },
@@ -721,11 +721,11 @@
     "name": "Palkintoskiniä vastaavien hintojen vertailu",
     "title": "Palkintoskiniä vastaavien hintojen vertailu · CS2",
     "h1": "Palkintoskiniä vastaavien hintojen vertailu",
-    "blurb": "Vertaa kaksi samana päivänä Steam ihon hinnat $ 1.68 nimen palkinto. Katso, mikä hinnan hinta on lähimpänä ja kuinka kaukana se on kohdetta.",
-    "description": "Vertaa kaksi samana päivänä Steam ihon hinnat $ 1.68 nimen palkinto. Katso, mikä hinnan hinta on lähimpänä ja kuinka kaukana se on kohdetta.",
-    "summary": "Vertaa kaksi samana päivänä Steam ihon hinnat $ 1.68 nimen palkinto. Katso, mikä hinnan hinta on lähimpänä ja kuinka kaukana se on kohdetta.",
+    "blurb": "Anna kaksi saman päivän Steam-hintaa Yhdysvaltain dollareina. Tulos on lähempänä 1,68 USD:n palkkiota oleva hinta. Tasatilanteessa näytetään ensimmäinen hinta.",
+    "description": "Anna kaksi saman päivän Steam-hintaa Yhdysvaltain dollareina. Tulos on lähempänä 1,68 USD:n palkkiota oleva hinta. Tasatilanteessa näytetään ensimmäinen hinta.",
+    "summary": "Anna kaksi saman päivän Steam-hintaa Yhdysvaltain dollareina. Tulos on lähempänä 1,68 USD:n palkkiota oleva hinta. Tasatilanteessa näytetään ensimmäinen hinta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä hintoja Yhdysvaltain dollareissa samasta päivästä alkaen. Yksi tiili valitsee ensimmäisen lauseen. Tämä vertailu käyttää viitteitäsi ja ei varaa talletusta."
     ]
   },
@@ -737,7 +737,7 @@
     "description": "Selvitä, kuinka monta lisätodistusta tuntia Steam-nimesi tarvitsee CS2Police-laadulle. Käytä viimeistä todennettu kokonaisuus, joka on näytetty palkinnon ohjaamistoiminnassasi.",
     "summary": "Selvitä, kuinka monta lisätodistusta tuntia Steam-nimesi tarvitsee CS2Police-laadulle. Käytä viimeistä todennettu kokonaisuus, joka on näytetty palkinnon ohjaamistoiminnassasi.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Aloita laskutuslevystä viimeisimmän uudelleen asennuksen jälkeen. Täysi viikko on seitsemän peräkkäistä päivää ja se on maksettu yhdellä palkalla tilillä."
     ]
   },
@@ -749,7 +749,7 @@
     "description": "Arvioi kokonaismäärä, jota tarvitaan ostamaan kahden hintatason kautta ihon luettelossa. Tarkista saatavilla olevat määrät ennen budjetointia useiden kopioiden osalta.",
     "summary": "Arvioi kokonaismäärä, jota tarvitaan ostamaan kahden hintatason kautta ihon luettelossa. Tarkista saatavilla olevat määrät ennen budjetointia useiden kopioiden osalta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Halvin hinta täyttyy ensin. Arvio on voimassa vain, kun kaksi tasoa kattaa pyydetyn määrän ja käyttää samaa valuuttaa."
     ]
   },
@@ -761,7 +761,7 @@
     "description": "Yhdistä kaksi samanlaista ihoa ostoksia löytääkseen keskimääräinen hinta kohden. Vertaa hankinta kustannukset nykyisiin luetteloihin yhdellä valuutalla.",
     "summary": "Yhdistä kaksi samanlaista ihoa ostoksia löytääkseen keskimääräinen hinta kohden. Vertaa hankinta kustannukset nykyisiin luetteloihin yhdellä valuutalla.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jokaisen ostohinnan painot ovat sen määrän mukaan. Sisällytä kaikki ostokorot sisään kirjoitetuissa hinnoissa ja pidä eri laskuasteet erillään."
     ]
   },
@@ -769,11 +769,11 @@
     "name": "Float-arvon etäisyys kulumarajasta",
     "title": "Float-arvon etäisyys kulumarajasta · CS2",
     "h1": "Float-arvon etäisyys kulumarajasta",
-    "blurb": "Mittaa etäisyys CS2 ihon kuoren ja kuorma-alueen välillä. Katso, kuinka lähellä tietty luettelo asetukset valitsemasi numerotaso.",
-    "description": "Mittaa etäisyys CS2 ihon kuoren ja kuorma-alueen välillä. Katso, kuinka lähellä tietty luettelo asetukset valitsemasi numerotaso.",
-    "summary": "Mittaa etäisyys CS2 ihon kuoren ja kuorma-alueen välillä. Katso, kuinka lähellä tietty luettelo asetukset valitsemasi numerotaso.",
+    "blurb": "Vähennä skinin float-arvo valitusta kulumarajasta. Negatiivinen tulos tarkoittaa, että float on jo rajan yläpuolella.",
+    "description": "Vähennä skinin float-arvo valitusta kulumarajasta. Negatiivinen tulos tarkoittaa, että float on jo rajan yläpuolella.",
+    "summary": "Vähennä skinin float-arvo valitusta kulumarajasta. Negatiivinen tulos tarkoittaa, että float on jo rajan yläpuolella.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista tarkastettu laivasto rajan ulkopuolelta. Negatiivinen etäisyys tarkoittaa, että kohde jo ylittää tuon rajan. Pidä arvot pysyvällä pelin kautta."
     ]
   },
@@ -785,7 +785,7 @@
     "description": "Katso prosenttiosuus laskevat Steam ihon luettelo pitäisi saavuttaa kohde ostohinta. Käytä vastaavaa valuutta, lasku ja kohdevaihto molemmille hinnoille.",
     "summary": "Katso prosenttiosuus laskevat Steam ihon luettelo pitäisi saavuttaa kohde ostohinta. Käytä vastaavaa valuutta, lasku ja kohdevaihto molemmille hinnoille.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaa ero nykyisen luettelohinnan mukaan. Tavoite listan yläpuolella tai sen yläpuolella ei vaadi alennusta. Hinnat toimitetaan sinulle."
     ]
   },
@@ -797,7 +797,7 @@
     "description": "Tarkista, kuinka paljon CS2 -varaston arvo asettaa yhteen kohteeseen. Arvioi tuon kohdan hintojen muutosvaikutus, kun taas loput varastosta pysyvät tasaisina.",
     "summary": "Tarkista, kuinka paljon CS2 -varaston arvo asettaa yhteen kohteeseen. Arvioi tuon kohdan hintojen muutosvaikutus, kun taas loput varastosta pysyvät tasaisina.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaa kohteen arvo koko talletusarvon mukaan lukien kohde. Käytä arvoja samasta markkinasta ja valuutasta."
     ]
   },
@@ -809,7 +809,7 @@
     "description": "Arvioi, kuinka monta viikossa talletusta tarvitset kohdennetulle iholle nykyisestä tasapainosta. Sopeudu hintaan tai viikoittaiseen määrään testata eri budjetti.",
     "summary": "Arvioi, kuinka monta viikossa talletusta tarvitset kohdennetulle iholle nykyisestä tasapainosta. Sopeudu hintaan tai viikoittaiseen määrään testata eri budjetti.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista tasapaino kohdasta ja pyöri koko talletukseen. Tuloksena on kiinteä hinta ja se ei sisällä kaupankäynnin tulosta."
     ]
   },
@@ -821,19 +821,19 @@
     "description": "Käännä kolme väri kanavaa CS2 risteyksessä käytettävissä oleviin värikonsoliin. Kopioi tuote konfigkiin tai kehittäjän konsoliin.",
     "summary": "Käännä kolme väri kanavaa CS2 risteyksessä käytettävissä oleviin värikonsoliin. Kopioi tuote konfigkiin tai kehittäjän konsoliin.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
-      "Valitse yksi kokonainen numero 0-250 kunkin kanavan osalta. Ensimmäinen komento valitsee räätälöity väriasetuksen ennen punaisen, vihreän ja sinisen arvojen määrittämistä."
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
+      "Valitse punaiselle, vihreälle ja siniselle kanavalle kokonaisluku väliltä 0–255. Ensimmäinen komento ottaa käyttöön mukautetun värin."
     ]
   },
   "/cs2-crosshair-opacity-commands": {
     "name": "Tähtäimen peittävyyden komennot",
     "title": "Tähtäimen peittävyyden komennot · CS2",
     "h1": "Tähtäimen peittävyyden komennot",
-    "blurb": "Muunna tuttu epätarkkuusprosentti alfa-arvoon, jota CS2 käyttää. Luo kaksi konsolin komentoa, joita tarvitaan asetuksen soveltamiseksi yhdessä.",
-    "description": "Muunna tuttu epätarkkuusprosentti alfa-arvoon, jota CS2 käyttää. Luo kaksi konsolin komentoa, joita tarvitaan asetuksen soveltamiseksi yhdessä.",
-    "summary": "Muunna tuttu epätarkkuusprosentti alfa-arvoon, jota CS2 käyttää. Luo kaksi konsolin komentoa, joita tarvitaan asetuksen soveltamiseksi yhdessä.",
+    "blurb": "Muunna tähtäimen peittävyysprosentti asteikolle 0–255. Tulos sisältää myös alfakanavan käyttöön ottavan komennon.",
+    "description": "Muunna tähtäimen peittävyysprosentti asteikolle 0–255. Tulos sisältää myös alfakanavan käyttöön ottavan komennon.",
+    "summary": "Muunna tähtäimen peittävyysprosentti asteikolle 0–255. Tulos sisältää myös alfakanavan käyttöön ottavan komennon.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Moninkertaista prosenttiosuus 255 ja pyöri lähimpään kokonaisuuteen. Sijoita alfa-muotoon, jotta alfa-asetukset vaikuttavat."
     ]
   },
@@ -845,7 +845,7 @@
     "description": "Luo CS2 radarin zoomitunnus, joka vaihtaa lähellä näkyvyyttä ja laajempaa kartan näkyvyyttä. Tuotettu liima käyttää F6- avainta.",
     "summary": "Luo CS2 radarin zoomitunnus, joka vaihtaa lähellä näkyvyyttä ja laajempaa kartan näkyvyyttä. Tuotettu liima käyttää F6- avainta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Valitse kaksi erillistä radaritasoa. Tarkista nykyinen F6 -liitäntä ennen komennon käyttöä, koska uusi liitin korvaa sen."
     ]
   },
@@ -857,7 +857,7 @@
     "description": "Rakenna yksi avainliitännä kahden CS2 päävolyymin tason välillä. Muunna prosenttiosuudet kymmenenkertaisiin arvoihin, joita volyymi-komandaatti odottaa.",
     "summary": "Rakenna yksi avainliitännä kahden CS2 päävolyymin tason välillä. Muunna prosenttiosuudet kymmenenkertaisiin arvoihin, joita volyymi-komandaatti odottaa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Tuotanto sitoo F7. Tarkista, onko F7 jo määrätty ennen sen käyttöä. Alennetaan äänen asennus, jos siirtymä tuntuu epämukavalta."
     ]
   },
@@ -869,7 +869,7 @@
     "description": "Aseta horisontaalinen ja vertikaalinen HUD-marginaalit riippumatta kahdella konsolin komentoilla. Pidä tärkeät tiedot näytön päällä mukavan katselualueen sisällä.",
     "summary": "Aseta horisontaalinen ja vertikaalinen HUD-marginaalit riippumatta kahdella konsolin komentoilla. Pidä tärkeät tiedot näytön päällä mukavan katselualueen sisällä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Sisällytä turvallisen alueen mittakaava 0,85: stä 1 :een. Pienempi mittakaava siirtää asiaankuuluvan HUD-piirin sisäänpäin. Tallenna alkuperäiset arvosi ennen asetusten vertaamista."
     ]
   },
@@ -881,7 +881,7 @@
     "description": "Luo pyöreän pituuden asetukset yksityiselle CS2 -käytännön palvelimelle. Soveltaa vastaavia pituuksia standardille, defuse- ja panttivankityypeille.",
     "summary": "Luo pyöreän pituuden asetukset yksityiselle CS2 -käytännön palvelimelle. Soveltaa vastaavia pituuksia standardille, defuse- ja panttivankityypeille.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä minuuttia halutun ajan. Soveltaa komentoja hallitsematon harjoituspalvelimelle ennen seuraavan kierroksen alkamista."
     ]
   },
@@ -893,7 +893,7 @@
     "description": "Luo yksityinen palvelin ostosikkuna minuutista ja sekunneista. Kopioi oikein mittattu oston ajan asetukset seuraavaan harjoitusringiin.",
     "summary": "Luo yksityinen palvelin ostosikkuna minuutista ja sekunneista. Kopioi oikein mittattu oston ajan asetukset seuraavaan harjoitusringiin.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Osta-aika käsky vie sekuntia. Yhdistä kaksi tulosta ja soveltaa tulosta omalle harjoituspalvelimellesi ennen uutta kierrosta."
     ]
   },
@@ -905,7 +905,7 @@
     "description": "Muunna katoava demo-aika playback tickin tallennuksen tick-tason avulla. Käytä tulosta löytää hetki tarkistuksen CS2 demo.",
     "summary": "Muunna katoava demo-aika playback tickin tallennuksen tick-tason avulla. Käytä tulosta löytää hetki tarkistuksen CS2 demo.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Mittaa demo-käynnistä ja kirjoita tick-taso kyseiselle tallennukselle. Vienti-videoiden tauot ja muokkaukset voivat korvata sen aikajännitteet."
     ]
   },
@@ -917,7 +917,7 @@
     "description": "Laske käänteinen kulma, joka on saatavilla yhdestä hiirestä, käytettävissä olevan pad-levyjen yli. Suunnittele asema ja herkkyys suurille kierroksille.",
     "summary": "Laske käänteinen kulma, joka on saatavilla yhdestä hiirestä, käytettävissä olevan pad-levyjen yli. Suunnittele asema ja herkkyys suurille kierroksille.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaa käytettävät matkat mitatun etäisyyden mukaan täysikään ja toista 360. Poista pöytä tilaa, jota painopiste on miehittänyt."
     ]
   },
@@ -929,7 +929,7 @@
     "description": "Vertaa mitattu hiiren laskelmat mainostettuun DPI: n kanssa tunnetun matkan etäisyyden yli. Arvioi, kuinka kaukana sensorin kalibrointi eroaa asetuksesta.",
     "summary": "Vertaa mitattu hiiren laskelmat mainostettuun DPI: n kanssa tunnetun matkan etäisyyden yli. Arvioi, kuinka kaukana sensorin kalibrointi eroaa asetuksesta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Liikkuminen suorassa rivissä ja käytä raaka-laskuja mittaustyökalusta. Muunna senttimetrejä inksiksi ennen vertailua lasketaan per tuumaa."
     ]
   },
@@ -941,7 +941,7 @@
     "description": "Arvioi testin herkkyys johdonmukaisen flick overshoot tai undershoot jälkeen. Käytä toistuvia mittauksia tarkoitetuista ja todellisista kääntymisikkunoista.",
     "summary": "Arvioi testin herkkyys johdonmukaisen flick overshoot tai undershoot jälkeen. Käytä toistuvia mittauksia tarkoitetuista ja todellisista kääntymisikkunoista.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Skalaat nykyistä herkkyyttäsi kohdekohtaisesti, joka on jaettu mitattuun kulmaan. Kokeile mukautettua arvoa käytännössä ennen sen hyväksymistä."
     ]
   },
@@ -953,7 +953,7 @@
     "description": "Mittauksen tavoitteet lyövät minuutissa ajallisesta kohdennuksesta. Vertaa toistuvia yrityksiä samalla kohde-tyypillä, liikkeen sääntöjen ja istunnon pituuden avulla.",
     "summary": "Mittauksen tavoitteet lyövät minuutissa ajallisesta kohdennuksesta. Vertaa toistuvia yrityksiä samalla kohde-tyypillä, liikkeen sääntöjen ja istunnon pituuden avulla.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä vain vahvistettuja hyppyjä ja aktiivista kaivaaikaa. Jätä taukoja pitää tason vertailukelpoinen kokousten."
     ]
   },
@@ -965,7 +965,7 @@
     "description": "Pisteet aikavälillä kohdennetun kierroksen avulla hit nopeus ja tarkkuus yhdessä. Vertaile istuntoja, joissa ampuminen nopeammin myös muuttuu puutteiden määrän.",
     "summary": "Pisteet aikavälillä kohdennetun kierroksen avulla hit nopeus ja tarkkuus yhdessä. Vertaile istuntoja, joissa ampuminen nopeammin myös muuttuu puutteiden määrän.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Useita iskuja minuutissa osuus ampumista, joka lyö. Tämä käytännön piste on merkityksellistä vain, kun kaivostusolosuhteet ovat vertailukelpoisia."
     ]
   },
@@ -977,7 +977,7 @@
     "description": "Arvioi, kuinka pitkälle liikkuva kohde matkustaa mitattujen reaktio-aikojen aikana. Käytä demo liikkeen nopeutta ja latenssia samassa skenaarioissa.",
     "summary": "Arvioi, kuinka pitkälle liikkuva kohde matkustaa mitattujen reaktio-aikojen aikana. Käytä demo liikkeen nopeutta ja latenssia samassa skenaarioissa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Moninkertaista liikettä pelin yksiköiden sekunnissa reaktio-aikaa sekuntien. Suunta- ja nopeusmuutokset vaikuttavat todelliseen siirtymiseen."
     ]
   },
@@ -989,7 +989,7 @@
     "description": "Arvioi kohde-alueen katettu visuaalinen kulma sen leveydestä ja etäisyyksestä. Vertaa tavoitteiden koot kahden tavoitteen käytäntöasetusten välillä.",
     "summary": "Arvioi kohde-alueen katettu visuaalinen kulma sen leveydestä ja etäisyyksestä. Vertaa tavoitteiden koot kahden tavoitteen käytäntöasetusten välillä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä samaa pituusyksikköä leveydelle ja etäisyykselle. Kaava ottaa tavoitteen etsimään sinua ja on keskellä näkemystäsi."
     ]
   },
@@ -1001,7 +1001,7 @@
     "description": "Täydellinen harjoitusvaiheet sovitetaan kiinteään istuntoon, mukaan lukien taukoja. Katso, kuinka monta kokeilua sopii ennen istuntoa päättyy.",
     "summary": "Täydellinen harjoitusvaiheet sovitetaan kiinteään istuntoon, mukaan lukien taukoja. Katso, kuinka monta kokeilua sopii ennen istuntoa päättyy.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Pysy vain yritysten välillä. Lopullinen yritys voi päättyä juuri istunnon rajoissa ilman jäljennöspainoa."
     ]
   },
@@ -1013,7 +1013,7 @@
     "description": "Vertaa näytön terävyys kotimaisessa resoluution avulla diagonaalinen koko ja pixel-muodot. Kätevä, kun siirtää CS2 eri näytöille.",
     "summary": "Vertaa näytön terävyys kotimaisessa resoluution avulla diagonaalinen koko ja pixel-muodot. Kätevä, kun siirtää CS2 eri näytöille.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Näkyvä diagonaali mitataan inksissa. Jaa pixelin diagonaali fyysisesti diagonaalilla saadaksesi alkuperäiset pikselit tuumaa kohti."
     ]
   },
@@ -1025,7 +1025,7 @@
     "description": "Arvioi horisontaalinen kulma, jonka monitorisi on istuessasi. Vertaa pöytä etäisyys ja näytön leveys, kun järjestät CS2 asetus.",
     "summary": "Arvioi horisontaalinen kulma, jonka monitorisi on istuessasi. Vertaa pöytä etäisyys ja näytön leveys, kun järjestät CS2 asetus.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Mittaa näkyvä monitorin leveys ja silmän etäisyys senttimetrina. Laskelma edellyttää keskeltä katsottua tasaista näytöä."
     ]
   },
@@ -1037,7 +1037,7 @@
     "description": "Laske kunkin sivupen leveys, kun tiiviimmän pelin näkökohta- suhteen on määritetty laajemmalle näytölle. Käytä alkuperäisiä näytön ulottuvuuksia.",
     "summary": "Laske kunkin sivupen leveys, kun tiiviimmän pelin näkökohta- suhteen on määritetty laajemmalle näytölle. Käytä alkuperäisiä näytön ulottuvuuksia.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Pidä koko näytön korkeus kiinteänä ja keskittyy kuvaa. Tämä antaa pilarin laajennuksia, joissa on näkökulman säilyttämisen mittakaava."
     ]
   },
@@ -1049,7 +1049,7 @@
     "description": "Katso, miten lineaarinen renderin mittakaava muuttaa kerrallaan vetäytyneitä kokonaispikselejä. Arvioi työpaineen muutos ennen pelin suorituskyvyn testaamista.",
     "summary": "Katso, miten lineaarinen renderin mittakaava muuttaa kerrallaan vetäytyneitä kokonaispikselejä. Arvioi työpaineen muutos ennen pelin suorituskyvyn testaamista.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Sekä leveys ja korkeus asteikko yhdessä, joten pixel-laskenta muuttuu neliön asteikolla. Tämä mittaa pikselejä sen sijaan, että ennustetaan FPS:tä."
     ]
   },
@@ -1061,7 +1061,7 @@
     "description": "Vertaa keskimääräinen näytteenotto odottaa kaksi hiiren kyselyä. Arvioi ihanteellinen tulosnäytteiden ero laitteen asetusten muuttamisen aikana.",
     "summary": "Vertaa keskimääräinen näytteenotto odottaa kaksi hiiren kyselyä. Arvioi ihanteellinen tulosnäytteiden ero laitteen asetusten muuttamisen aikana.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Yhdenmukaisesti ajalliset tapahtumat, keskimääräinen odotus on puolet kyselyvälin. Käyttöjärjestelmä ja pelin käsittely lisää erillisiä viiveitä."
     ]
   },
@@ -1073,7 +1073,7 @@
     "description": "Arvioi, kun näytön tarkastus ylhäältä alaspäin saavuttaa tietyn näytön aseman. Vertaa kohdennettuja asentoja ja päivittää asetuksia yksinkertaisessa mallissa.",
     "summary": "Arvioi, kun näytön tarkastus ylhäältä alaspäin saavuttaa tietyn näytön aseman. Vertaa kohdennettuja asentoja ja päivittää asetuksia yksinkertaisessa mallissa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Moninkertaista väritysintervallin näytön vertikaalisella osalla. Valkoisuus, paneelin käsittely ja pixel-vastaus lisää epävarmuutta."
     ]
   },
@@ -1085,7 +1085,7 @@
     "description": "Arvioitu tallennus, joka vaaditaan videon bitrateista, äänen bitrateista ja kestoa koskevan matkan tallennuksen kannalta. Suunnittele käytettävissä oleva levyn tilaa ennen tallennusta.",
     "summary": "Arvioitu tallennus, joka vaaditaan videon bitrateista, äänen bitrateista ja kestoa koskevan matkan tallennuksen kannalta. Suunnittele käytettävissä oleva levyn tilaa ennen tallennusta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Yhdistä video- ja äänitiedostoja, lisätä kestoon ja muuntaa bitit byteiksi. 10 gigabytin päällikkö poistaa konteintikonttorin."
     ]
   },
@@ -1097,7 +1097,7 @@
     "description": "Löydä videon bitrate, joka on saatavilla CS2 -klipille tiedoston koon rajoituksen alla. Varaa tilaa äänen ja pienen säiliön tueksi.",
     "summary": "Löydä videon bitrate, joka on saatavilla CS2 -klipille tiedoston koon rajoituksen alla. Varaa tilaa äänen ja pienen säiliön tueksi.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä 10 megabyttia. Varaa kolme prosenttia pakkauksesta, alentaa äänen bitrate ja kiinnittää jäljellä oleva video budjetti nollaan."
     ]
   },
@@ -1109,7 +1109,7 @@
     "description": "Vertaa mitattu puiteaika näytön päivitysajan kanssa. Katso, kuinka monta millisekuntia on jäljellä ennen seuraavaa tuuletusta.",
     "summary": "Vertaa mitattu puiteaika näytön päivitysajan kanssa. Katso, kuinka monta millisekuntia on jäljellä ennen seuraavaa tuuletusta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista mitattu kehän kesto uudelleenkorjauksen väliajoista. Negatiivinen tulos osoittaa menetetyn määräajan tässä yksinkertaisessa ajankäyttöön verrattuna."
     ]
   },
@@ -1121,7 +1121,7 @@
     "description": "Arvioi, kuinka monta raaka-aikaa yksi pitkä kaava on. Diagnoosi eristettyjä hyytsiä, vaikka keskimääräinen FPS näyttää terveeltä.",
     "summary": "Arvioi, kuinka monta raaka-aikaa yksi pitkä kaava on. Diagnoosi eristettyjä hyytsiä, vaikka keskimääräinen FPS näyttää terveeltä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaa huippuaika uudelleen ja pyöri ylös. Arviointi edellyttää kiinteää tuoreutta ja sivuuttaa esityksen kuvan käyttäytymistä."
     ]
   },
@@ -1133,7 +1133,7 @@
     "description": "Vertaa kolmesta vertailuarvon kierroksesta niiden keskiarvoon. Tarkista, voiko vaihtelu piilottaa asetusten muutoksen vaikutuksen.",
     "summary": "Vertaa kolmesta vertailuarvon kierroksesta niiden keskiarvoon. Tarkista, voiko vaihtelu piilottaa asetusten muutoksen vaikutuksen.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä samaa kohtausta, asetuksia ja mittausikkuna kaikkien kolmen FPS-lukuun. Pienempi suhteellinen taajuus osoittaa läheisempää sopimusta."
     ]
   },
@@ -1145,7 +1145,7 @@
     "description": "Vertaa PC-konfiguratioita käyttämällä keskimäärin FPS/watt samassa CS2 vertailuarvossa. Pidä voiman mittauksen sijainti johdonmukaisesti kierroksilla.",
     "summary": "Vertaa PC-konfiguratioita käyttämällä keskimäärin FPS/watt samassa CS2 vertailuarvossa. Pidä voiman mittauksen sijainti johdonmukaisesti kierroksilla.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "FPS:n jakautuminen tarkoittaa FPS:tä, kun se mittaa voimaa samassa välissä. Seinän voima ja komponenttien telemetri mittaavat järjestelmän eri osia."
     ]
   },
@@ -1157,7 +1157,7 @@
     "description": "Tarkista, kuinka paljon latauskykyä on jäljellä CS2 -peliä suoratoistettaessa. Sisältää äänen, videon ja käyttäjän valitseman ylimääräisen maksun.",
     "summary": "Tarkista, kuinka paljon latauskykyä on jäljellä CS2 -peliä suoratoistettaessa. Sisältää äänen, videon ja käyttäjän valitseman ylimääräisen maksun.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Lisää virta bitrat ja ylimäärä ennen subtracting mitattu latausnopeuden. Negatiivinen päähuone tarkoittaa, että suunnitellut virrat ylittävät mitattu linkki."
     ]
   },
@@ -1169,7 +1169,7 @@
     "description": "Arvioi lyhyen aikavälin ping vaihtelu neljästä peräkkäisestä lukemisesta. Löydä epävakaa ajanjakso, jonka keskimääräinen ping voi vain piilottaa.",
     "summary": "Arvioi lyhyen aikavälin ping vaihtelu neljästä peräkkäisestä lukemisesta. Löydä epävakaa ajanjakso, jonka keskimääräinen ping voi vain piilottaa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Keskimääräinen absoluuttinen ero lähellä lukemisen välillä. Pidä tila ja mitata kaikki neljä saman loppupisteen suhteen."
     ]
   },
@@ -1181,7 +1181,7 @@
     "description": "Arvioi yksipuolinen 95 prosenttia ylärajaa paketin menetys testi jälkeen nolla menetettyjä paketteja. Katso, miten näytteen koko vaikuttaa luottamukseen.",
     "summary": "Arvioi yksipuolinen 95 prosenttia ylärajaa paketin menetys testi jälkeen nolla menetettyjä paketteja. Katso, miten näytteen koko vaikuttaa luottamukseen.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Otetaan itsenäiset paketit, joilla on jatkuva menetys todennäköisyys. Bursty verkkoolosuhteet rikkovat tätä olettamusta ja vaativat pidempää havaintoa."
     ]
   },
@@ -1193,7 +1193,7 @@
     "description": "Arvioi, kuinka kauan demo-lataus kestää tiedoston koon ja mitattu yhteysnopeuden avulla. Kätevä valmistellessaan useita tallenteita tarkasteluun.",
     "summary": "Arvioi, kuinka kauan demo-lataus kestää tiedoston koon ja mitattu yhteysnopeuden avulla. Kätevä valmistellessaan useita tallenteita tarkasteluun.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä kymmenen megabitin ja megabitin sekunnissa. Jaa tiedoston koko biteiksi läpimurron kautta. Palvelinrajat ja ylimääräiset päätyöt voivat pidentää odottamista."
     ]
   },
@@ -1205,7 +1205,7 @@
     "description": "Ensimmäiset kuolemat ja ensimmäiset kuolemat verrataan sata kierrosta. Mittaa, kuinka usein pelaaja luo tai myöntää avausvoiton.",
     "summary": "Ensimmäiset kuolemat ja ensimmäiset kuolemat verrataan sata kierrosta. Mittaa, kuinka usein pelaaja luo tai myöntää avausvoiton.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista avautuminen kuolemien avautumisen tappojen ja asteittaen kierroksilla. Lataa enintään yksi avaus tapahtuma kierrosta pelaajan."
     ]
   },
@@ -1217,7 +1217,7 @@
     "description": "Mittaa pelaajan kuoleman osuus, jota seuraa joukkue-kauppa. Vertaa joukkueita käyttämällä samaa kaupankäynnin ikkuna ja demo-arviointi sääntöjä.",
     "summary": "Mittaa pelaajan kuoleman osuus, jota seuraa joukkue-kauppa. Vertaa joukkueita käyttämällä samaa kaupankäynnin ikkuna ja demo-arviointi sääntöjä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaat pois kaikki kuolemat. Laske kuolema vain kerran ja soveltaa yhden johdonmukaisen ajan ikkunan näytteeseen."
     ]
   },
@@ -1229,7 +1229,7 @@
     "description": "Vertaa todelliset voittot odotetulla numeroa valitsemalla viitekorolla. Arvioi yksi kello tilannetta kerralla.",
     "summary": "Vertaa todelliset voittot odotetulla numeroa valitsemalla viitekorolla. Arvioi yksi kello tilannetta kerralla.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Useita yrityksiä viittaus voittoa, sitten alentaa odotetut voitot havaittujen voittojen. Pidä yksi-toinen ja suuremmat liukut erillään."
     ]
   },
@@ -1241,7 +1241,7 @@
     "description": "Vertaa CT ja T kierroksen voitto prosenttiosuudet eri näytteen kokojen. Tunnista, mikä sivu ansaitsee lähemmin demo-arviointia.",
     "summary": "Vertaa CT ja T kierroksen voitto prosenttiosuudet eri näytteen kokojen. Tunnista, mikä sivu ansaitsee lähemmin demo-arviointia.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Laske kunkin sivunopeus erikseen, sitten vetää T-taso CT-tasoon. Positiivinen ero tarkoittaa, että CT-näyte voittaa useammin."
     ]
   },
@@ -1253,7 +1253,7 @@
     "description": "Mittaa kuinka usein pistolipyörä voittaa kahden kierroksen alkuun. Track menetti seuranta kierroksia erikseen pistolipisteestä.",
     "summary": "Mittaa kuinka usein pistolipyörä voittaa kahden kierroksen alkuun. Track menetti seuranta kierroksia erikseen pistolipisteestä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Laske vain puolet, jossa joukkue voitti ampu ja pelasi seuraavan kierroksen. Jatkat seuraukset voittoja pätevillä pistolilla."
     ]
   },
@@ -1265,7 +1265,7 @@
     "description": "Vertaa T-sivuja kierroksia tuloksia pommi- ja ilman. Käytä demo-tunnuksia määrittääksesi kahden tilanteen välisen eron.",
     "summary": "Vertaa T-sivuja kierroksia tuloksia pommi- ja ilman. Käytä demo-tunnuksia määrittääksesi kahden tilanteen välisen eron.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Laske sekä voittokustannukset että alennetaan ei-kasvien taso. Tämä kuvauskuvaus heijastaa myös, mitkä kierrokset olivat tarpeeksi vahvoja saavuttaakseen kasvin."
     ]
   },
@@ -1277,7 +1277,7 @@
     "description": "Laske pelaajan CS2-vaurion osuus, joka tulee grenadeista. Vertaa rooleja ja karttoja vastaavien matkapuhelinten näytösten kautta.",
     "summary": "Laske pelaajan CS2-vaurion osuus, joka tulee grenadeista. Vertaa rooleja ja karttoja vastaavien matkapuhelinten näytösten kautta.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Sisällytä vihollisen kokonaishäiriö mukaan lukien hyödyllisyys. Poista joukkueen vahinko molemmilta laskelmilta ja käytä samaa pisteenlähteä jokaiselle ottelulle."
     ]
   },
@@ -1289,7 +1289,7 @@
     "description": "Vertaa flash-asistukset kymmenen heitetyn flashin osalta. Käytä samaa demo-parseria ja pisteen määritelmää tarkastellessaan tuen apuvälineitä.",
     "summary": "Vertaa flash-asistukset kymmenen heitetyn flashin osalta. Käytä samaa demo-parseria ja pisteen määritelmää tarkastellessaan tuen apuvälineitä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Laske kaikki heitet, mukaan lukien lamput ilman apua. Tämä nopeus voi ylittää kymmenen, kun yksi flash mahdollistaa useita avustuksia."
     ]
   },
@@ -1301,7 +1301,7 @@
     "description": "Mittaa, kuinka paljon joukkueen tappion kokonaismäärää on peräisin yhdestä pelaajasta ja verrata jopa viiden pelaajan jakautumiseen. Käytä yhden kartan tai sarjan.",
     "summary": "Mittaa, kuinka paljon joukkueen tappion kokonaismäärää on peräisin yhdestä pelaajasta ja verrata jopa viiden pelaajan jakautumiseen. Käytä yhden kartan tai sarjan.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista vastaava 20 prosenttia pelaajan havaitusta osuudesta. Rolut ja mahdollisuudet vaikuttavat siihen, miten ero tulkitaan."
     ]
   },
@@ -1313,7 +1313,7 @@
     "description": "Arvioi parhaat kolmesta voiton todennäköisyys kolmesta kartta-specific mahdollisuudet. Tutki, miten heikompi päätöksenteko kartta vaikuttaa koko sarjaan.",
     "summary": "Arvioi parhaat kolmesta voiton todennäköisyys kolmesta kartta-specific mahdollisuudet. Tutki, miten heikompi päätöksenteko kartta vaikuttaa koko sarjaan.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Otetaan itsenäiset kartan tulokset. Lisää mahdollisuus voittaa kaksi ensimmäistä korttia mahdollisuuteen jakaa ne ja voittaa päätöksentekijä."
     ]
   },
@@ -1325,7 +1325,7 @@
     "description": "Laske vähimmäismäärä lisävoittoja tarvitaan saavuttaa liigan pisteitä kohde. Käytä järjestäjän pisteitä voiton ja jäljellä olevan kiinteistön laskeminen.",
     "summary": "Laske vähimmäismäärä lisävoittoja tarvitaan saavuttaa liigan pisteitä kohde. Käytä järjestäjän pisteitä voiton ja jäljellä olevan kiinteistön laskeminen.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Otetaan kaikki jäljellä olevat pelit joko täyspalkinnon tai nollan. Negatiivinen marginaali kiinteistön laskessa tarkoittaa, että tavoite on ulottuvilla."
     ]
   },
@@ -1337,7 +1337,7 @@
     "description": "Laske saatavilla olevat rahat tiimikuonetta varten, kun varaat oman suunnitelman ostoksen. Vertaa se pyydetyn tuotteen viitattuun kustannukseen.",
     "summary": "Laske saatavilla olevat rahat tiimikuonetta varten, kun varaat oman suunnitelman ostoksen. Vertaa se pyydetyn tuotteen viitattuun kustannukseen.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Sisällytä todelliset ostomenuokavero hinnat. Negatiivinen tasapaino osoittaa puutteen molempien ostosten yrityksen jälkeen. Arviota ei ole, että pyyntöjä ja palautuksia."
     ]
   },
@@ -1349,7 +1349,7 @@
     "description": "Arvioi, kuinka paljon rahaa voit käyttää nyt ja säilyttää tavoitetun tasapainon seuraavalle kierrokselle. Kirjoita tulot, joita odotat saavan.",
     "summary": "Arvioi, kuinka paljon rahaa voit käyttää nyt ja säilyttää tavoitetun tasapainon seuraavalle kierrokselle. Kirjoita tulot, joita odotat saavan.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä suunniteltua maksua todelliseen tilanteeseen. Tulevaiset tappamat, tiimipalkinto tai selviytymisäännöt voivat muuttaa lopullista määrää."
     ]
   },
@@ -1361,7 +1361,7 @@
     "description": "Arvioi matkan aika mitattuun reittiin liikenteen nopeuden ja taukoajan avulla. Vertaa kaksi kierrosta yksityisen kartan käytäntöjen aikana.",
     "summary": "Arvioi matkan aika mitattuun reittiin liikenteen nopeuden ja taukoajan avulla. Vertaa kaksi kierrosta yksityisen kartan käytäntöjen aikana.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaa reitin pituus peliyksiköissä keskimäärin liikkuvan nopeuden mukaan. Lisää aikaa, joka kulkee pysyvästi lähentääkseen koko reittiä."
     ]
   },
@@ -1373,7 +1373,7 @@
     "description": "Mittaa jäljellä oleva aika retaksen jälkeen liikkeen ja defussi aikaa. Vertaa eri käytäntöjen reittejä käyttämällä samaa kellon lukemista.",
     "summary": "Mittaa jäljellä oleva aika retaksen jälkeen liikkeen ja defussi aikaa. Vertaa eri käytäntöjen reittejä käyttämällä samaa kellon lukemista.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Matkan peruuttaminen ja tarvittava poistoaika jäljellä olevasta ajasta. Positiivinen marginaali on aika, joka jää kaiken muun takaisinottoon."
     ]
   },
@@ -1385,7 +1385,7 @@
     "description": "Suunnittele, milloin seuraava pelaaja pitäisi jättää katon päästäkseen sivustoon päätyttyä sisäänkäynnin jälkeen. Lataa eri matkojen ajan samalle pisteelle.",
     "summary": "Suunnittele, milloin seuraava pelaaja pitäisi jättää katon päästäkseen sivustoon päätyttyä sisäänkäynnin jälkeen. Lataa eri matkojen ajan samalle pisteelle.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Lisää haluttu saapumisajan ensimmäiseen matkan aikaan ja vetäytyä toinen matkan aika. Negatiivinen viivästyminen tarkoittaa, että toisen pelaajan on poistuttava aikaisemmin."
     ]
   },
@@ -1397,7 +1397,7 @@
     "description": "Arvioi, kuinka monta sekuntia kaksi käytön käyttötarkoitusta ovat ylipainoisia jakson pisteessä. Vertaa linjauksia eri käynnistysajat ja mitattujen kestojen kanssa.",
     "summary": "Arvioi, kuinka monta sekuntia kaksi käytön käyttötarkoitusta ovat ylipainoisia jakson pisteessä. Vertaa linjauksia eri käynnistysajat ja mitattujen kestojen kanssa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Samasta kierroksesta mitattujen väliajoiden osalta alennetaan myöhempi alku aikaisemmasta loppusta. Jäsenet ovat nollan ylityksiä."
     ]
   },
@@ -1409,7 +1409,7 @@
     "description": "Arvioi konservatiivinen menestysaste harjoitetun CS2-linjan saavuttamiseksi hyppyistä ja yrityksistä. Pienet näytöt tuottavat laajempaa epävarmuuden marginaalia.",
     "summary": "Arvioi konservatiivinen menestysaste harjoitetun CS2-linjan saavuttamiseksi hyppyistä ja yrityksistä. Pienet näytöt tuottavat laajempaa epävarmuuden marginaalia.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä kahden sivun 95 prosentin Wilson-pisteintervallin alempi loppupiste. Toista samassa tilanteessa ja laske jokainen yritys."
     ]
   },
@@ -1421,7 +1421,7 @@
     "description": "Laske, kuinka monta erillistä kartta-asetusta voi jäädä poiketen uima-altaan. Käytä sitä valikoimaan valmistelu turnauksen kartta veto.",
     "summary": "Laske, kuinka monta erillistä kartta-asetusta voi jäädä poiketen uima-altaan. Käytä sitä valikoimaan valmistelu turnauksen kartta veto.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Valitse uima-allas koko ja kartan määrä säilytetään. Jokainen erillinen kerta lasketaan kerran veto-järjestystä tai sivuvaihtoehtoa riippumatta."
     ]
   },
@@ -1433,7 +1433,7 @@
     "description": "Valittujen kierroksien budjettiarviointiaika valitulla pelin palautusaikalla. Sisältää aikaa kirjoittaa muistiinpanoja kunkin tarkistettu kierros.",
     "summary": "Valittujen kierroksien budjettiarviointiaika valitulla pelin palautusaikalla. Sisältää aikaa kirjoittaa muistiinpanoja kunkin tarkistettu kierros.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Skalaus kuvan kestoa toistuvasti, lisää sitten huomautusajan jokaiselle kierrokselle. Tarkastelu taukoja yli huomautusmaksun pidentää istuntoa."
     ]
   },
@@ -1445,7 +1445,7 @@
     "description": "Vertaa julkisen kiellon laskut kahdesta Steam-profiilitarkastuksesta. Katso, kuinka monta lisävakoa näkyy säästettyjen havaintojen välillä.",
     "summary": "Vertaa julkisen kiellon laskut kahdesta Steam-profiilitarkastuksesta. Katso, kuinka monta lisävakoa näkyy säästettyjen havaintojen välillä.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Vertaa sama lasku samassa tilissä. Erona ei voi yksin tunnistaa pelin, kiellon syytä tai tietyn tapahtuman päivämäärää."
     ]
   },
@@ -1457,7 +1457,7 @@
     "description": "Vertaa kokonaisharjan peliaikaa kahden havainnon aikana ja arvioi päivässä lisättyjä tunteja. Käytä samaa peliä ja raportointialueita molemmille tarkastuksille.",
     "summary": "Vertaa kokonaisharjan peliaikaa kahden havainnon aikana ja arvioi päivässä lisättyjä tunteja. Käytä samaa peliä ja raportointialueita molemmille tarkastuksille.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Poista aiemmat lukemukset ja jakaa ne jaksot. Steam-peliaika voi sisältää idle-aikaa eikä mitata kilpailukykyisiä otteluja."
     ]
   },
@@ -1469,7 +1469,7 @@
     "description": "Arvioi, kuinka paljon kahden viikon ajan on tallennettu Steam-peliajaksi yhden pelin aikana. Muunna viimeaikainen tuntiosuus osaksi menetetyn ajan.",
     "summary": "Arvioi, kuinka paljon kahden viikon ajan on tallennettu Steam-peliajaksi yhden pelin aikana. Muunna viimeaikainen tuntiosuus osaksi menetetyn ajan.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Neljätoista päivän väli on 336 tuntia. Käytä yhden pelin viimeisintä leikkiaikaa, jotta vältetään liittämistä eri peleissä."
     ]
   },
@@ -1481,7 +1481,7 @@
     "description": "Valitse demo-tunniste ja johdatus löytääksesi paras klip-alku raportille. Jätä tilaa kontekstille välittömästi ennen tapahtumaa.",
     "summary": "Valitse demo-tunniste ja johdatus löytääksesi paras klip-alku raportille. Jätä tilaa kontekstille välittömästi ennen tapahtumaa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Sisäänpääsy kulunut sekunti alusta alkaen tallennus. Jos pyydetty johdus alkaa ennen tallennusta, klippi alkaa nollaan."
     ]
   },
@@ -1493,7 +1493,7 @@
     "description": "Siirrä tapahtumapaikan mukainen kehys jatkuvassa CS2-tasoisessa tallennuksessa. Jaa tarkka viittaus tarkasta tutkijaa.",
     "summary": "Siirrä tapahtumapaikan mukainen kehys jatkuvassa CS2-tasoisessa tallennuksessa. Jaa tarkka viittaus tarkasta tutkijaa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Usein sekuntia, jotka on laskettu tarkkaan otosradan nopeudella ja pyöri alas. Frame alkaa nollasta. Vaihtovaiheinen videon nopeus vaatii aikapuhelun katselua."
     ]
   },
@@ -1505,7 +1505,7 @@
     "description": "Vertaa todellista ostohintaasi Steam-pelin pelaamisen ajan kanssa. Arvioi historiallisen viihteen kustannukset tallennettuun tuntiin.",
     "summary": "Vertaa todellista ostohintaasi Steam-pelin pelaamisen ajan kanssa. Arvioi historiallisen viihteen kustannukset tallennettuun tuntiin.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä maksullista hintaa, mukaan lukien valinnaiset ostot, joita haluat laskea. jaetaan rekisteröityjen tuntien mukaan. Vapaa ostos voi olla nolla."
     ]
   },
@@ -1517,7 +1517,7 @@
     "description": "Katso, kuinka monta täydellistä ottelua sopii ennen kiinteää pysähdysaikaa lämmitysten ja kuutien jälkeen. Suunnittele istuntoja realististen matkapuhelin kestoarvioiden kanssa.",
     "summary": "Katso, kuinka monta täydellistä ottelua sopii ennen kiinteää pysähdysaikaa lämmitysten ja kuutien jälkeen. Suunnittele istuntoja realististen matkapuhelin kestoarvioiden kanssa.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Lämmityspainiketta kerran. Lataa aika ennen jokaista ottelua. Tosiantilainen ylijäämä ja kuori pituudet vaihtelevat, joten jätä buffer raskaille määräaikoille."
     ]
   },
@@ -1529,7 +1529,7 @@
     "description": "Muunna horisontaalinen kamera-näkökulma vertikaaliseksi näkökentäksi valitsemalla näkökulman suhteella. Peliä edistää CS2 demo-kuvien muokkaamisen aikana.",
     "summary": "Muunna horisontaalinen kamera-näkökulma vertikaaliseksi näkökentäksi valitsemalla näkökulman suhteella. Peliä edistää CS2 demo-kuvien muokkaamisen aikana.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Käytä todellista horisontaalista kameran kulmaa kerman kannalta. Laskelmassa otetaan huomioon rektilinearinen objektiivi ja keskittynyt kuva ilman kaivamista."
     ]
   },
@@ -1541,7 +1541,7 @@
     "description": "Laske toistuvien nopeuksien mukauttaminen, joka on tarpeen erillisten äänen ja videon tallenteiden yhdenmukaistamiseksi, jotka alkavat yhdessä mutta päättyvät eri aikoina.",
     "summary": "Laske toistuvien nopeuksien mukauttaminen, joka on tarpeen erillisten äänen ja videon tallenteiden yhdenmukaistamiseksi, jotka alkavat yhdessä mutta päättyvät eri aikoina.",
     "howTo": [
-      "Muokkaa esimerkkinä arvoja käyttämään omia mittauksia.",
+      "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jaat äänen kesto videon kestoa kohden. Soveltaa tämä nopeusprosentti äänitiedostoon synkronoinnin jälkeen käynnistysten. Kiinteät ohjat vaativat erillistä yhdenmukaistamista."
     ]
   }

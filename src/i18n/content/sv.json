@@ -713,7 +713,7 @@
     "description": "Lägg till CS2Police.com i ditt Steam-namn. Varje verifierad timme ger 0,01 USD i saldo för ett skin. Efter 168 timmar i följd kan du lösa in 1,68 USD en gång per konto.",
     "summary": "Lägg till CS2Police.com i ditt Steam-namn. Varje verifierad timme ger 0,01 USD i saldo för ett skin. Efter 168 timmar i följd kan du lösa in 1,68 USD en gång per konto.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Om du tar bort taggen innan perioden är klar nollställs räknaren. Du hittar dina verifierade timmar på kontosidan."
     ]
   },
@@ -721,11 +721,11 @@
     "name": "Jämför skinpriser med belöningen",
     "title": "Jämför skinpriser med belöningen · CS2",
     "h1": "Jämför skinpriser med belöningen",
-    "blurb": "Jämför två Steam-skinn på samma dag med $1.68 namnbelöning. Se vilken pris som är närmast och hur långt det är från målet.",
-    "description": "Jämför två Steam-skinn på samma dag med $1.68 namnbelöning. Se vilken pris som är närmast och hur långt det är från målet.",
-    "summary": "Jämför två Steam-skinn på samma dag med $1.68 namnbelöning. Se vilken pris som är närmast och hur långt det är från målet.",
+    "blurb": "Ange två Steam-priser från samma dag i amerikanska dollar. Resultatet är det pris som ligger närmast 1,68 USD. Vid lika avstånd visas det första priset.",
+    "description": "Ange två Steam-priser från samma dag i amerikanska dollar. Resultatet är det pris som ligger närmast 1,68 USD. Vid lika avstånd visas det första priset.",
+    "summary": "Ange två Steam-priser från samma dag i amerikanska dollar. Resultatet är det pris som ligger närmast 1,68 USD. Vid lika avstånd visas det första priset.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd priserna i amerikanska dollar från samma dag. En tjej väljer den första citatet. Denna jämförelse använder dina citat och reserverar inte inventering."
     ]
   },
@@ -737,7 +737,7 @@
     "description": "Utforska hur många extra verifierade timmar ditt Steam-namn behöver för en CS2Police hud. Använd det senaste verifierade totalet som visas i din belöningsdashboard.",
     "summary": "Utforska hur många extra verifierade timmar ditt Steam-namn behöver för en CS2Police hud. Använd det senaste verifierade totalet som visas i din belöningsdashboard.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Börja från dashboard räkning efter den senaste reset. En fullständig spårning är sju dagar i rad och tas med en belöning per konto."
     ]
   },
@@ -749,7 +749,7 @@
     "description": "Uppskattar det totala som behövs för att köpa genom två prisnivåer på en hudlista. Kontrollera tillgängliga mängder innan du budgeterar för flera kopior.",
     "summary": "Uppskattar det totala som behövs för att köpa genom två prisnivåer på en hudlista. Kontrollera tillgängliga mängder innan du budgeterar för flera kopior.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Den billigaste prisnivån fylls först. Uppskattningen är endast giltig när de två nivåerna täcker din begärda mängd och använder samma valuta."
     ]
   },
@@ -761,7 +761,7 @@
     "description": "Kombinera två inköp av samma hud för att hitta den genomsnittliga kostnaden per objekt. Jämför dina förvärvskostnader med aktuella listor i en enda valuta.",
     "summary": "Kombinera två inköp av samma hud för att hitta den genomsnittliga kostnaden per objekt. Jämför dina förvärvskostnader med aktuella listor i en enda valuta.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Vikt varje köppris per mängd. Inkludera alla köpavgifter i de priser du anger och hålla olika slitage grader separata."
     ]
   },
@@ -769,11 +769,11 @@
     "name": "Float-marginal till nästa slitagegräns",
     "title": "Float-marginal till nästa slitagegräns · CS2",
     "h1": "Float-marginal till nästa slitagegräns",
-    "blurb": "Mät avståndet mellan en CS2 hudflåte och en bärgräns. Se hur nära en specifik listningsplats är till ditt valda numeriska tröskel.",
-    "description": "Mät avståndet mellan en CS2 hudflåte och en bärgräns. Se hur nära en specifik listningsplats är till ditt valda numeriska tröskel.",
-    "summary": "Mät avståndet mellan en CS2 hudflåte och en bärgräns. Se hur nära en specifik listningsplats är till ditt valda numeriska tröskel.",
+    "blurb": "Dra skinets floatvärde från den valda slitagegränsen. Ett negativt resultat betyder att floatvärdet redan ligger över gränsen.",
+    "description": "Dra skinets floatvärde från den valda slitagegränsen. Ett negativt resultat betyder att floatvärdet redan ligger över gränsen.",
+    "summary": "Dra skinets floatvärde från den valda slitagegränsen. Ett negativt resultat betyder att floatvärdet redan ligger över gränsen.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avlägsna den inspekterade floden från gränsen. En negativ avstånd innebär att objektet redan överskrider den gränsen. Bär värden för att hålla fast genom spelet."
     ]
   },
@@ -785,7 +785,7 @@
     "description": "Se procentandelen fall en Steam hudlista skulle behöva nå ditt mål köppris. Använd matchande valuta, wear och objekt variation för båda priserna.",
     "summary": "Se procentandelen fall en Steam hudlista skulle behöva nå ditt mål köppris. Använd matchande valuta, wear och objekt variation för båda priserna.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela gapet med det aktuella listpriset. Ett mål på eller ovanför listan kräver ingen rabatt. Priserna levereras av dig."
     ]
   },
@@ -797,7 +797,7 @@
     "description": "Kontrollera hur mycket av din CS2 inventeringsvärde placeras i ett objekt. Beräkna effekten av det ändringspriset medan resten av inventären förblir platt.",
     "summary": "Kontrollera hur mycket av din CS2 inventeringsvärde placeras i ett objekt. Beräkna effekten av det ändringspriset medan resten av inventären förblir platt.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela objektvärdet med hela inventarivärdet inklusive objektet. Använd värden från samma marknad och valuta."
     ]
   },
@@ -809,7 +809,7 @@
     "description": "Beräkna hur många veckovisa insättningar du behöver för en mål hud från din nuvarande balans. Anpassa priset eller veckovisbeloppet för att testa en annan budget.",
     "summary": "Beräkna hur många veckovisa insättningar du behöver för en mål hud från din nuvarande balans. Anpassa priset eller veckovisbeloppet för att testa en annan budget.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avdrag balans från målet och rund upp till en hel insättning. Resultatet innebär ett fast pris och inkluderar ingen inkomst från handel."
     ]
   },
@@ -821,7 +821,7 @@
     "description": "Turn tre färgen kanaler in i anpassade färgkonsolkommandon för en CS2 crosshair. Kopiera utgången till en konfiguration eller utvecklingskonsolen.",
     "summary": "Turn tre färgen kanaler in i anpassade färgkonsolkommandon för en CS2 crosshair. Kopiera utgången till en konfiguration eller utvecklingskonsolen.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Välj ett helt nummer från 0 till 255 för varje kanal. Den första kommandot väljer anpassad färgläge innan du ställer in röda, gröna och blå värden."
     ]
   },
@@ -829,11 +829,11 @@
     "name": "Kommandon för siktets opacitet",
     "title": "Kommandon för siktets opacitet · CS2",
     "h1": "Kommandon för siktets opacitet",
-    "blurb": "Konvertera en bekant opacity-procent till det alfa värdet som används av CS2. Generera de två konsolkommandon som behövs för att tillämpa inställningen tillsammans.",
-    "description": "Konvertera en bekant opacity-procent till det alfa värdet som används av CS2. Generera de två konsolkommandon som behövs för att tillämpa inställningen tillsammans.",
-    "summary": "Konvertera en bekant opacity-procent till det alfa värdet som används av CS2. Generera de två konsolkommandon som behövs för att tillämpa inställningen tillsammans.",
+    "blurb": "Räkna om siktets opacitet till skalan 0–255. Resultatet innehåller även kommandot som aktiverar alfakanalen.",
+    "description": "Räkna om siktets opacitet till skalan 0–255. Resultatet innehåller även kommandot som aktiverar alfakanalen.",
+    "summary": "Räkna om siktets opacitet till skalan 0–255. Resultatet innehåller även kommandot som aktiverar alfakanalen.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicera andelen med 255 och runda till närmaste helhet. Tillåta crosshair alpha så att alfa-inställningen tar effekt."
     ]
   },
@@ -845,7 +845,7 @@
     "description": "Skapa en CS2 radar zoom-tåg för att byta mellan en närliggande och en bredare kartvyn. Den genererade binden använder F6-nyckeln.",
     "summary": "Skapa en CS2 radar zoom-tåg för att byta mellan en närliggande och en bredare kartvyn. Den genererade binden använder F6-nyckeln.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Välj två olika radarskala värden. Kontrollera din nuvarande F6 binding innan du använder kommandot eftersom den nya binden ersätter det."
     ]
   },
@@ -857,7 +857,7 @@
     "description": "Bygg en enkelnyckelväxling mellan två CS2-mastervolymnivåer. Konvertera procentsatser till de decimalvärden som förväntas av volymkommandon.",
     "summary": "Bygg en enkelnyckelväxling mellan två CS2-mastervolymnivåer. Konvertera procentsatser till de decimalvärden som förväntas av volymkommandon.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Utgången binder F7. Kontrollera om F7 redan tilldelats innan du använder den. Låta ner den högare inställningen om övergången känns obekväm."
     ]
   },
@@ -869,7 +869,7 @@
     "description": "Ställ in horisontella och vertikala HUD-marginer oberoende med två konsolkommandon. Håll viktig information på skärmen inom ett bekvämt synområde.",
     "summary": "Ställ in horisontella och vertikala HUD-marginer oberoende med två konsolkommandon. Håll viktig information på skärmen inom ett bekvämt synområde.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Skriv in säkerzonskalan från 0.85 till 1. En mindre skala flyttar den relevanta HUD-kanten inåt. Spara dina ursprungliga värden innan du jämför inställningar."
     ]
   },
@@ -881,7 +881,7 @@
     "description": "Generera runda längdinställningar för en privat CS2-praktik server. Applicera matchande längder till standard, defus och hosta rundtyper.",
     "summary": "Generera runda längdinställningar för en privat CS2-praktik server. Applicera matchande längder till standard, defus och hosta rundtyper.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd minuter för önskad längd. Applicera kommandon på en server som du kontrollerar innan nästa rund startas."
     ]
   },
@@ -893,7 +893,7 @@
     "description": "Generera ett privat server köpfönster från minuter och sekunder. Kopiera en korrekt skalad köptidsinställning för din nästa övning.",
     "summary": "Generera ett privat server köpfönster från minuter och sekunder. Kopiera en korrekt skalad köptidsinställning för din nästa övning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Köptid kommandot tar sekunder. Kombinera de två inmatningarna och applicera resultatet på din egen praktik server innan en ny rund."
     ]
   },
@@ -905,7 +905,7 @@
     "description": "Konvertera en elapsad demo tid till en playback tick med hjälp av inspelnings tick-hastigheten. Använd resultatet för att hitta ett ögonblick för granskning i en CS2 demo.",
     "summary": "Konvertera en elapsad demo tid till en playback tick med hjälp av inspelnings tick-hastigheten. Använd resultatet för att hitta ett ögonblick för granskning i en CS2 demo.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Mät från demo start och ange tickräkningen för den inspelningen. Pauser och redigeringar i en exporterad video kan kompensera för dess tidstamp."
     ]
   },
@@ -917,7 +917,7 @@
     "description": "Beräkna den vändkrets som finns från en mus svip över din användbara pad bredd. Plan position och känslighet för stora omgångar.",
     "summary": "Beräkna den vändkrets som finns från en mus svip över din användbara pad bredd. Plan position och känslighet för stora omgångar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela användbara resor med din mätade avstånd per fullrund och multiplicera med 360. Undvik skrivbordsutrymme som är ockuperat av tangentbordet."
     ]
   },
@@ -929,7 +929,7 @@
     "description": "Jämför mäta mus räkningar med annonserad DPI över en känt resavstånd. Beräkna hur långt sensorkalibrationen skiljer sig från läget.",
     "summary": "Jämför mäta mus räkningar med annonserad DPI över en känt resavstånd. Beräkna hur långt sensorkalibrationen skiljer sig från läget.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Flytta i en raka linje och använd rå räkningar från ett mätverktyg. Konvertera centimeter till inches innan du jämför räkningar per inches."
     ]
   },
@@ -941,7 +941,7 @@
     "description": "Uppskattar en testkänslighet efter konsekvent flick overshoot eller undershoot. Använd upprepade mätningar av avsatta och faktiska vridmoment.",
     "summary": "Uppskattar en testkänslighet efter konsekvent flick overshoot eller undershoot. Använd upprepade mätningar av avsatta och faktiska vridmoment.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Skala din aktuella känslighet med mållanget som delas av den mätade vinkeln. Försök justerad värde i praktiken innan du tar det."
     ]
   },
@@ -953,7 +953,7 @@
     "description": "Måttmål träffas per minut från en timmed målrull. Jämför upprepade försök med samma målstorlek, rörelseskrifter och sessionslängd.",
     "summary": "Måttmål träffas per minut från en timmed målrull. Jämför upprepade försök med samma målstorlek, rörelseskrifter och sessionslängd.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd endast bekräftade hits och aktiv drilltid. Avlägsnande av pauserna håller hastigheten jämförbar över sessioner."
     ]
   },
@@ -965,7 +965,7 @@
     "description": "Score en timed målrull med hjälp av hithastighet och noggrannhet tillsammans. Jämför sessioner där skjutning snabbare också ändrar antalet missar.",
     "summary": "Score en timed målrull med hjälp av hithastighet och noggrannhet tillsammans. Jämför sessioner där skjutning snabbare också ändrar antalet missar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicera träffar per minut av andelen skott som träffar. Denna övningsskott betyder endast när drillförhållandena är jämförbara."
     ]
   },
@@ -977,7 +977,7 @@
     "description": "Beräkna hur långt ett rörligt mål reser under din mätade reaktionstid. Använd demo-rörelsens hastighet och latens i samma scenario.",
     "summary": "Beräkna hur långt ett rörligt mål reser under din mätade reaktionstid. Använd demo-rörelsens hastighet och latens i samma scenario.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicera rörelser i spelenheter per sekund genom reaktionstid på sekunder. Växling och förändring av riktning påverkar den faktiska flyttningen."
     ]
   },
@@ -989,7 +989,7 @@
     "description": "Uppskattar den visuella vinkeln som täcks av ett mål från dess bredd och avstånd. Jämför målstorlekar mellan två målbaserade övningar.",
     "summary": "Uppskattar den visuella vinkeln som täcks av ett mål från dess bredd och avstånd. Jämför målstorlekar mellan två målbaserade övningar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd samma längdsenhet för bredd och avstånd. Formeln antar att målet står inför dig och ligger i mitten av din syn."
     ]
   },
@@ -1001,7 +1001,7 @@
     "description": "Anpassa fullständig övning mellanrum till en fast session inklusive paus. Se hur många fullständiga försök passar innan sessionen avslutas.",
     "summary": "Anpassa fullständig övning mellanrum till en fast session inklusive paus. Se hur många fullständiga försök passar innan sessionen avslutas.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Det är bara vila mellan försök. Den slutliga försöket kan sluta exakt vid sessiongränsen utan en spårningsperiod."
     ]
   },
@@ -1013,7 +1013,7 @@
     "description": "Jämför skärmskärlighet vid inhemska upplösning med diagonala storlekar och pixeldimensioner. Användbar när du flyttar CS2 mellan olika monitörer.",
     "summary": "Jämför skärmskärlighet vid inhemska upplösning med diagonala storlekar och pixeldimensioner. Användbar när du flyttar CS2 mellan olika monitörer.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Mät den synliga diagonalen i tum. Dela diagonalen i en fysisk diagonalt för att få inhemska pixlar per tum."
     ]
   },
@@ -1025,7 +1025,7 @@
     "description": "Beräkna den horisontella vinkeln din monitor tar plats. Jämför skrivbordslängd och visningsbredd när du ordnar en CS2-inställning.",
     "summary": "Beräkna den horisontella vinkeln din monitor tar plats. Jämför skrivbordslängd och visningsbredd när du ordnar en CS2-inställning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Mät synlig monitor bredd och ögonsavstånd i centimeter. Beräkningen antar en platt skärm som ses från dess centrum."
     ]
   },
@@ -1037,7 +1037,7 @@
     "description": "Beräkna bredden på varje sidbar när en smalare spelansatsförhållande är anpassad till ett bredare display. Använd inhemska displaydimensioner.",
     "summary": "Beräkna bredden på varje sidbar när en smalare spelansatsförhållande är anpassad till ett bredare display. Använd inhemska displaydimensioner.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Håll hela skärmhöjden fixad och fokusera bilden. Detta ger pillarbox bredd med aspekter bevarande skalning aktiverad."
     ]
   },
@@ -1049,7 +1049,7 @@
     "description": "Se hur en linjär render skala ändrar de totala pixlarna som dragits per ram. Uppskattar arbetsbelastningen innan du testar prestanda i spelet.",
     "summary": "Se hur en linjär render skala ändrar de totala pixlarna som dragits per ram. Uppskattar arbetsbelastningen innan du testar prestanda i spelet.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Både bredd och höjd skala tillsammans, så piksel räkning ändras med kvadraten av skalan. Detta mäter pixlar snarare än FPS-prognoser."
     ]
   },
@@ -1061,7 +1061,7 @@
     "description": "Jämför genomsnittliga provning väntar för två musen undersökningsfrekvenser. Uppskattar den ideala ingångsproveringsskillnaden när du ändrar enhetens inställningar.",
     "summary": "Jämför genomsnittliga provning väntar för två musen undersökningsfrekvenser. Uppskattar den ideala ingångsproveringsskillnaden när du ändrar enhetens inställningar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "För enhetligt tidsbegränsade händelser är genomsnittlig väntan halva ett undersökningsintervall. Operativsystemet och spelbearbetningen lägger till separata förseningar."
     ]
   },
@@ -1073,7 +1073,7 @@
     "description": "Beräkna när en skärmskanning upp till botten når en viss skärmposition. Jämför målpositionen och förnyar inställningarna i en enkel modell.",
     "summary": "Beräkna när en skärmskanning upp till botten når en viss skärmposition. Jämför målpositionen och förnyar inställningarna i en enkel modell.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicera uppfriskningsintervallet med den vertikala fraktion av displayen. Blanking, panelbehandling och pixelrespons ger osäkerhet."
     ]
   },
@@ -1085,7 +1085,7 @@
     "description": "Uppskattad lagring krävs för en matchinspelning från video bitrate, ljud bitrate och varaktighet. Planera tillgänglig diskutrymme innan fången.",
     "summary": "Uppskattad lagring krävs för en matchinspelning från video bitrate, ljud bitrate och varaktighet. Planera tillgänglig diskutrymme innan fången.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Kombinera video och ljudbitrater, multiplicera efter varaktighet och konvertera bitar till byter. Decimal gigabytes utesluter container överhuvudtaget."
     ]
   },
@@ -1097,7 +1097,7 @@
     "description": "Hitta den tillgängliga videobitratten för en CS2-klipp under en filstorlek begränsad. Reserverar utrymme för ljud och en liten behållare tillstånd.",
     "summary": "Hitta den tillgängliga videobitratten för en CS2-klipp under en filstorlek begränsad. Reserverar utrymme för ljud och en liten behållare tillstånd.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd decimal megabytes. Reservera tre procent för förpackning, subtract ljudbitrate och klämma den återstående videobudgeten till noll."
     ]
   },
@@ -1109,7 +1109,7 @@
     "description": "Jämför en mätad ramtid med uppdateringstiden för din skärm. Se hur många millisekunder som finns kvar innan nästa uppfriskning.",
     "summary": "Jämför en mätad ramtid med uppdateringstiden för din skärm. Se hur många millisekunder som finns kvar innan nästa uppfriskning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avdrag den mätade ramtiden från uppfriskningsintervallet. Ett negativt resultat indikerar en förlorad tidsfrist i denna enkla timing jämförelse."
     ]
   },
@@ -1121,7 +1121,7 @@
     "description": "Beräkna hur många uppfriskningsintervall en enda lång ram spänningar. Diagnos isolerade hits även när genomsnittlig FPS ser hälsosamt.",
     "summary": "Beräkna hur många uppfriskningsintervall en enda lång ram spänningar. Diagnos isolerade hits även när genomsnittlig FPS ser hälsosamt.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela spiketiden genom uppfriskningsintervallet och runda upp. Uppskattningen antar en fast uppfriskning och ignorerar presentationsreve beteende."
     ]
   },
@@ -1133,7 +1133,7 @@
     "description": "Jämför intervallet av tre referensruns relaterade till deras genomsnitt. Kontrollera om variation kan dölja effekten av en inställningsändring.",
     "summary": "Jämför intervallet av tre referensruns relaterade till deras genomsnitt. Kontrollera om variation kan dölja effekten av en inställningsändring.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd samma scen, inställningar och mätfönstret för alla tre FPS-läsningar. Ett mindre förhållandevis indikerar närmare avtal."
     ]
   },
@@ -1145,7 +1145,7 @@
     "description": "Jämför PC-konfigurationer med genomsnittlig FPS per watt under samma CS2-baserade referens. Håll strömmätningslokalen konsekvent över löpningar.",
     "summary": "Jämför PC-konfigurationer med genomsnittlig FPS per watt under samma CS2-baserade referens. Håll strömmätningslokalen konsekvent över löpningar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dividera betyder FPS genom att mäta kraft över samma intervall. Väggkraft och komponenttelemetri mäter olika delar av systemet."
     ]
   },
@@ -1157,7 +1157,7 @@
     "description": "Kontrollera hur mycket uppladdningskapacitet som återstår medan en CS2 match strömmar. Inkludera ljud, video och en användarvalad överhuvudgivande.",
     "summary": "Kontrollera hur mycket uppladdningskapacitet som återstår medan en CS2 match strömmar. Inkludera ljud, video och en användarvalad överhuvudgivande.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Lägg till strömbitrater och överhead innan subtracting från mätad uppladdningshastighet. Negativ huvudrum betyder att den planerade strömmen överstiger den mätade länken."
     ]
   },
@@ -1169,7 +1169,7 @@
     "description": "Beräkna kortsiktig ping variation från fyra efterföljande läsningar. Hitta instabila tidningar som en genomsnittlig ping kan dölja.",
     "summary": "Beräkna kortsiktig ping variation från fyra efterföljande läsningar. Hitta instabila tidningar som en genomsnittlig ping kan dölja.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Genomsnittliga absoluta skillnader mellan närliggande läsningar. Håll ordningen och mät alla fyra mot samma slutpunkt."
     ]
   },
@@ -1181,7 +1181,7 @@
     "description": "Uppskattar en ensidig 95 procent övre bunden på förlust av paket efter ett test med nollförlorade paket. Se hur mönstern påverkar förtroendet.",
     "summary": "Uppskattar en ensidig 95 procent övre bunden på förlust av paket efter ett test med nollförlorade paket. Se hur mönstern påverkar förtroendet.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Anta oberoende paket med en konstant förlust sannolikhet. Bråkiga nätverksförhållanden bryter mot denna antagning och kräver längre observationer."
     ]
   },
@@ -1193,7 +1193,7 @@
     "description": "Beräkna hur länge en demo nedladdning kommer att ta med hjälp av filstorlek och mätad anslutningshastighet. Användbar när du förbereder flera inspelningar för granskning.",
     "summary": "Beräkna hur länge en demo nedladdning kommer att ta med hjälp av filstorlek och mätad anslutningshastighet. Användbar när du förbereder flera inspelningar för granskning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd decimal megabytes och megabytes per sekund. Dela filstorleken i bitar genom genomgång. Servergränser och överhead kan förlänga väntetiden."
     ]
   },
@@ -1205,7 +1205,7 @@
     "description": "Jämför de första dödsfallen och de första döda i hundra omgångar. Mät hur ofta en spelare skapar eller ger öppningsfördelen.",
     "summary": "Jämför de första dödsfallen och de första döda i hundra omgångar. Mät hur ofta en spelare skapar eller ger öppningsfördelen.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avdrag öppningsdöd från öppning döda och skala i runder. Beräkna ett maximalt av en öppningsevent per rund för spelaren."
     ]
   },
@@ -1217,7 +1217,7 @@
     "description": "Mät andelen spelares dödsfall följt av en laghandel. Jämför team med samma handelsfönster och demo-recension regler.",
     "summary": "Mät andelen spelares dödsfall följt av en laghandel. Jämför team med samma handelsfönster och demo-recension regler.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dividerade handlade dödsfall med alla dödsfall. Beräkna en död endast en gång och applicera ett konsekvent tidslinje över din prov."
     ]
   },
@@ -1229,7 +1229,7 @@
     "description": "Jämför faktiska matchvinster med det förväntade antalet vid en vald referens. Utvärdera en klutssituation på en gång.",
     "summary": "Jämför faktiska matchvinster med det förväntade antalet vid en vald referens. Utvärdera en klutssituation på en gång.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicera försök genom referensvinst, sedan subtract förväntade vinster från observerade vinster. Håll en mot en och större klistermärken separerade."
     ]
   },
@@ -1241,7 +1241,7 @@
     "description": "Jämför CT och T rundvinstprocenten över olika provstorlekar. Identifiera vilken sida som förtjänar närmare demo-översikt.",
     "summary": "Jämför CT och T rundvinstprocenten över olika provstorlekar. Identifiera vilken sida som förtjänar närmare demo-översikt.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Beräkna varje sidrikt separat, sedan dra T-riktningen från CT-riktningen. En positiv gap innebär att CT-mönstret vinner oftare."
     ]
   },
@@ -1253,7 +1253,7 @@
     "description": "Mät hur ofta en pistol-runda seger blir en tvårunda start. Track förlorat spårningssessioner separat från pistolresultat.",
     "summary": "Mät hur ofta en pistol-runda seger blir en tvårunda start. Track förlorat spårningssessioner separat från pistolresultat.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Tala bara på hälften där ditt lag vann pistolen och spelade nästa rund. Dividera spårvinning genom kvalificerad pistolvinst."
     ]
   },
@@ -1265,7 +1265,7 @@
     "description": "Jämför T-sidan runda resultat med och utan en bomberanläggning. Använd demo-taggar för att kvantitera skillnaden mellan de två situationerna.",
     "summary": "Jämför T-sidan runda resultat med och utan en bomberanläggning. Använd demo-taggar för att kvantitera skillnaden mellan de två situationerna.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Beräkna både vintrader och subtract den ingen-plant ränta. Denna beskrivande gap återspeglar också vilka runder som var starka nog att nå en anläggning."
     ]
   },
@@ -1277,7 +1277,7 @@
     "description": "Beräkna en spelares CS2-skada från grenader. Jämför roller och kartor över motsvarande matchmönster.",
     "summary": "Beräkna en spelares CS2-skada från grenader. Jämför roller och kartor över motsvarande matchmönster.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Ange total fiendeskada inklusive användbarhet. Undvik lagskada från båda räkningarna och använd samma scorings källor för varje match."
     ]
   },
@@ -1289,7 +1289,7 @@
     "description": "Jämför flash assist per tio bläck kastas. Använd samma demo parser och scoring definition när du granskar supportverktyget.",
     "summary": "Jämför flash assist per tio bläck kastas. Använd samma demo parser och scoring definition när du granskar supportverktyget.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Beräkna alla skott, inklusive bländare utan hjälp. Denna hastighet kan överstiga tio när en enda flash möjliggör flera assist."
     ]
   },
@@ -1301,7 +1301,7 @@
     "description": "Mät hur mycket av ett lags död totala kom från en spelare och jämför med en ensam fem-spelare split. Använd en karta eller serie.",
     "summary": "Mät hur mycket av ett lags död totala kom från en spelare och jämför med en ensam fem-spelare split. Använd en karta eller serie.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avdrag en lika tjugofem procentandel från spelares observerade andel. Rollen och möjligheter påverkar hur man tolkar skillnaden."
     ]
   },
@@ -1313,7 +1313,7 @@
     "description": "Uppskattar bästa av tre vinst sannolikhet från tre kartspecifika chanser. Utforska hur en svagare beslutskarta påverkar den övergripande serien.",
     "summary": "Uppskattar bästa av tre vinst sannolikhet från tre kartspecifika chanser. Utforska hur en svagare beslutskarta påverkar den övergripande serien.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Anta oberoende kartor resultat. Lägg till chansen att vinna de första två kartorna till chansen att dela dem och vinna beslutsfattaren."
     ]
   },
@@ -1325,7 +1325,7 @@
     "description": "Beräkna de minsta extra vinster som behövs för att nå ett ligapunktsmål. Använd organisatorns poäng per seger och återstående fixture räkning.",
     "summary": "Beräkna de minsta extra vinster som behövs för att nå ett ligapunktsmål. Använd organisatorns poäng per seger och återstående fixture räkning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Anta varje återstående spelpris antingen full vinstpoäng eller noll. En negativ marginal i fixeringskonton innebär att målet är utanför räckhåll."
     ]
   },
@@ -1337,7 +1337,7 @@
     "description": "Beräkna tillgängliga pengar för en lagdrop efter att ha bokat ditt eget planerade köp. Jämför det med den anmälda kostnaden för den begärda artikeln.",
     "summary": "Beräkna tillgängliga pengar för en lagdrop efter att ha bokat ditt eget planerade köp. Jämför det med den anmälda kostnaden för den begärda artikeln.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Ange faktiska köp-menyn priser. En negativ balans visar bristen efter att ha försökt båda inköp. Uppskattningen utesluter pickup och återbetalningar."
     ]
   },
@@ -1349,7 +1349,7 @@
     "description": "Beräkna hur mycket pengar du kan spendera nu samtidigt som du behåller en målbalans för nästa rund. Skriv in den inkomst du förväntar dig att få.",
     "summary": "Beräkna hur mycket pengar du kan spendera nu samtidigt som du behåller en målbalans för nästa rund. Skriv in den inkomst du förväntar dig att få.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd den planerade betalningen för din faktiska situation. Framtida dödsfall, lagbelöningar eller överlevnadsregler kan ändra det slutliga beloppet."
     ]
   },
@@ -1361,7 +1361,7 @@
     "description": "Beräkna resetid för en mätad rutt med hjälp av rörelsesnedsättning och paustid. Jämför två rotationer under privat kartpraktik.",
     "summary": "Beräkna resetid för en mätad rutt med hjälp av rörelsesnedsättning och paustid. Jämför två rotationer under privat kartpraktik.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela längden på vägen i spelenheter med genomsnittlig rörelsesnedsättning. Lägg till tid som spenderas stationärt för att närma sig hela rutan."
     ]
   },
@@ -1373,7 +1373,7 @@
     "description": "Mät den återstående tiden för en återgång efter rörelse och avfallstiden. Jämför olika rutter med samma klockläsning.",
     "summary": "Mät den återstående tiden för en återgång efter rörelse och avfallstiden. Jämför olika rutter med samma klockläsning.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avdrag resor och krävs avfallsperiod från återstående tid. En positiv marginal är tiden som finns kvar för allt annat i återgången."
     ]
   },
@@ -1385,7 +1385,7 @@
     "description": "Planera när nästa spelare ska lämna täckningen för att nå en plats efter inträdesspelaren. räknas för olika resetider till samma punkt.",
     "summary": "Planera när nästa spelare ska lämna täckningen för att nå en plats efter inträdesspelaren. räknas för olika resetider till samma punkt.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Lägg till önskad ankomstavstånd till den första resetid och avdrag den andra resetidningen. En negativ försening innebär att den andra spelaren måste lämna tidigare."
     ]
   },
@@ -1397,7 +1397,7 @@
     "description": "Beräkna hur många sekunder två övningsintervall överlappar vid en chockpunkt. Jämför linup med olika starttider och mätade varaktigheter.",
     "summary": "Beräkna hur många sekunder två övningsintervall överlappar vid en chockpunkt. Jämför linup med olika starttider och mätade varaktigheter.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "För intervaller som mäts från samma runda klocka, avdrag den senare starten från det tidigare slutet. Avvikande intervaller har noll överlap."
     ]
   },
@@ -1409,7 +1409,7 @@
     "description": "Beräkna en konservativ framgångsraten för en praktiserad CS2-linje från hits och försök. Små prover ger en bredare osäkerhetsmarginal.",
     "summary": "Beräkna en konservativ framgångsraten för en praktiserad CS2-linje från hits och försök. Små prover ger en bredare osäkerhetsmarginal.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd den lägre slutpunkten i det tvåsidiga 95 procent Wilson-poängintervallet. Upprepa under samma villkor och räkna varje försök."
     ]
   },
@@ -1421,7 +1421,7 @@
     "description": "Beräkna hur många separata uppsättningar av kartor kan stanna efter att ha smalnat en pool. Använd den för att mäta förberedelserna för en turnerings karta veto.",
     "summary": "Beräkna hur många separata uppsättningar av kartor kan stanna efter att ha smalnat en pool. Använd den för att mäta förberedelserna för en turnerings karta veto.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Välj poolstorlek och antal kartor som bevarats. Varje separat uppsättning räknas en gång oavsett veto order eller sidval."
     ]
   },
@@ -1433,7 +1433,7 @@
     "description": "Budgetöversynstiden för valda rundor vid en vald spellånghastighet. Inkludera tid för att skriva anteckningar efter varje granskad rund.",
     "summary": "Budgetöversynstiden för valda rundor vid en vald spellånghastighet. Inkludera tid för att skriva anteckningar efter varje granskad rund.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Skala uppspelningstiden efter spellast, sedan lägga till anteckningstid för varje rund. Översiktspoäng utöver noteringsbeviljandet förlänger sessionen."
     ]
   },
@@ -1445,7 +1445,7 @@
     "description": "Jämför den offentliga förbudsberäkningen från två Steam-profilcheckningar. Se hur många ytterligare förbud som var synliga mellan de spara observationerna.",
     "summary": "Jämför den offentliga förbudsberäkningen från två Steam-profilcheckningar. Se hur många ytterligare förbud som var synliga mellan de spara observationerna.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Jämför samma konto på samma konto. En skillnad ensam kan inte identifiera spelet, orsaken till ett förbud eller datumet för en viss incident."
     ]
   },
@@ -1457,7 +1457,7 @@
     "description": "Jämför total Steam-speltid över två observationer och uppskattar tilläggstider per dag. Använd samma spel och rapporteringssammanhang för båda kontrollerna.",
     "summary": "Jämför total Steam-speltid över två observationer och uppskattar tilläggstider per dag. Använd samma spel och rapporteringssammanhang för båda kontrollerna.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Avbryta tidigare läsning och dela upp den med utsläppsdagar. Steam-speltiden kan innehålla idle-tid och mäter inte konkurrenskraftiga matchtimmar."
     ]
   },
@@ -1469,7 +1469,7 @@
     "description": "Beräkna hur mycket av en tvåveckorsperiod som spelas in som Steam-speltid för ett spel. Omvandla de senaste timmars konton till en del av den förlorade tiden.",
     "summary": "Beräkna hur mycket av en tvåveckorsperiod som spelas in som Steam-speltid för ett spel. Omvandla de senaste timmars konton till en del av den förlorade tiden.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "En fjortondagars intervall är 336 timmar. Använd ett spel av senaste spellängd för att undvika att lägga till överlappning sessioner över olika spel."
     ]
   },
@@ -1481,7 +1481,7 @@
     "description": "Välj en demo timestamp och en lead-in för att hitta den bästa klippstart för en rapport. Låt plats för sammanhang direkt före händelsen.",
     "summary": "Välj en demo timestamp och en lead-in för att hitta den bästa klippstart för en rapport. Låt plats för sammanhang direkt före händelsen.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Inträde ett tag från början av inspelningen. Om den begärda led-in börjar före inspelningen, börjar klippet på noll."
     ]
   },
@@ -1493,7 +1493,7 @@
     "description": "Placera rammen som motsvarar en händelsetid i en konstant-framsats CS2-inspelning. Dela en noggrann referens med en granskare.",
     "summary": "Placera rammen som motsvarar en händelsetid i en konstant-framsats CS2-inspelning. Dela en noggrann referens med en granskare.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Multiplicerat elapsed sekunder av exakt fällningsramhastighet och runda ner. Frame börjar från noll. Variabel-framsats video kräver en timestamp lookup."
     ]
   },
@@ -1505,7 +1505,7 @@
     "description": "Jämför ditt faktiska köppris med Steam-speltid för ett spel. Uppskattar historiska underhållningskostnader per inspelad timme.",
     "summary": "Jämför ditt faktiska köppris med Steam-speltid för ett spel. Uppskattar historiska underhållningskostnader per inspelad timme.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd ditt betalda pris inklusive valfria inköp som du vill räkna. Uppdelad efter registrerade timmar. Gratis inköp kan inges som noll."
     ]
   },
@@ -1517,7 +1517,7 @@
     "description": "Se hur många hel matcher som passar innan en fast stopptid efter uppvärmning och kvisttid. Planera sessioner med realistiska matchtidsbedömningar.",
     "summary": "Se hur många hel matcher som passar innan en fast stopptid efter uppvärmning och kvisttid. Planera sessioner med realistiska matchtidsbedömningar.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Slutar upp värmen en gång. Titta på tid före varje match. Faktiska övertid och krets längder varierar, så lämna en buffer för hårda tidsfrister."
     ]
   },
@@ -1529,7 +1529,7 @@
     "description": "Konvertera ett horisontellt kamerafält till vertikalt synfält vid en vald aspektförhållande. Match perspektiv när du redigerar CS2 demo-bilder.",
     "summary": "Konvertera ett horisontellt kamerafält till vertikalt synfält vid en vald aspektförhållande. Match perspektiv när du redigerar CS2 demo-bilder.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Använd den faktiska horisontella kameran för ram. Beräkningen antar en rektiline lins och ett centralt bild utan att krossa."
     ]
   },
@@ -1541,7 +1541,7 @@
     "description": "Beräkna den justering av spelet hastighet som behövs för att anpassa separata ljud- och videoinspelningar som börjar tillsammans men slutar vid olika tider.",
     "summary": "Beräkna den justering av spelet hastighet som behövs för att anpassa separata ljud- och videoinspelningar som börjar tillsammans men slutar vid olika tider.",
     "howTo": [
-      "Ändra exempelvärden för att använda dina egna mätningar.",
+      "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Dela ljudtiden med video-tiden. Applicera denna hastighetsprocent på ljudspåret efter synkronisering av startarna. Fasta offset kräver en separat anpassning."
     ]
   }

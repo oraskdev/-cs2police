@@ -713,7 +713,7 @@
     "description": "Voeg CS2Police.com toe aan je Steam-naam. Elk geverifieerd uur levert 0,01 USD aan skintegoed op. Na 168 aaneengesloten uren kun je eenmalig per account 1,68 USD inwisselen.",
     "summary": "Voeg CS2Police.com toe aan je Steam-naam. Elk geverifieerd uur levert 0,01 USD aan skintegoed op. Na 168 aaneengesloten uren kun je eenmalig per account 1,68 USD inwisselen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder je de tag voordat de reeks is voltooid, dan begint de teller opnieuw. Je geverifieerde uren staan in je dashboard."
     ]
   },
@@ -721,11 +721,11 @@
     "name": "Skinprijzen vergelijken met de beloning",
     "title": "Skinprijzen vergelijken met de beloning · CS2",
     "h1": "Skinprijzen vergelijken met de beloning",
-    "blurb": "Vergelijk twee dag Steam huidprijzen met de $1.68 naam beloning. Zie welke prijs het dichtst bij elkaar ligt en hoe ver het van de doelstelling is.",
-    "description": "Vergelijk twee dag Steam huidprijzen met de $1.68 naam beloning. Zie welke prijs het dichtst bij elkaar ligt en hoe ver het van de doelstelling is.",
-    "summary": "Vergelijk twee dag Steam huidprijzen met de $1.68 naam beloning. Zie welke prijs het dichtst bij elkaar ligt en hoe ver het van de doelstelling is.",
+    "blurb": "Vul twee Steam-prijzen van dezelfde dag in Amerikaanse dollars in. De prijs die het dichtst bij 1,68 USD ligt, verschijnt als resultaat. Bij gelijke afstand geldt de eerste prijs.",
+    "description": "Vul twee Steam-prijzen van dezelfde dag in Amerikaanse dollars in. De prijs die het dichtst bij 1,68 USD ligt, verschijnt als resultaat. Bij gelijke afstand geldt de eerste prijs.",
+    "summary": "Vul twee Steam-prijzen van dezelfde dag in Amerikaanse dollars in. De prijs die het dichtst bij 1,68 USD ligt, verschijnt als resultaat. Bij gelijke afstand geldt de eerste prijs.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik de prijzen in US dollar vanaf dezelfde dag. Een taai selecteert de eerste citat. Deze vergelijking gebruikt uw quotes en reserveert geen inventaris."
     ]
   },
@@ -737,7 +737,7 @@
     "description": "Ontdek hoeveel extra gecontroleerde uren uw Steam-naam nodig heeft voor een CS2Police huid. Gebruik het laatste gecontroleerde totaal dat wordt weergegeven in uw beloning dashboard.",
     "summary": "Ontdek hoeveel extra gecontroleerde uren uw Steam-naam nodig heeft voor een CS2Police huid. Gebruik het laatste gecontroleerde totaal dat wordt weergegeven in uw beloning dashboard.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Start vanaf het dashboard tellen na de nieuwste reset. Een volledige streak is zeven opeenvolgende dagen en wordt gecappteerd met één beloning per rekening."
     ]
   },
@@ -749,7 +749,7 @@
     "description": "Verwachten het totale dat nodig is om te kopen door twee prijzen op een huidlijst. Controleer de beschikbare hoeveelheden voordat u voor meerdere kopieën budgetteert.",
     "summary": "Verwachten het totale dat nodig is om te kopen door twee prijzen op een huidlijst. Controleer de beschikbare hoeveelheden voordat u voor meerdere kopieën budgetteert.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De goedkoopste prijs wordt eerst gevuld. De schatting is alleen geldig wanneer de twee niveaus uw gevraagd bedrag dekken en dezelfde valuta gebruiken."
     ]
   },
@@ -761,7 +761,7 @@
     "description": "Combineer twee aankopen van dezelfde huid om de gemiddelde prijs per item te vinden. Vergelijk uw aankoopkosten met de huidige lijsten in één valuta.",
     "summary": "Combineer twee aankopen van dezelfde huid om de gemiddelde prijs per item te vinden. Vergelijk uw aankoopkosten met de huidige lijsten in één valuta.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Weegt elke aankoopprijs per hoeveelheid. Inclusie van alle aankoopkosten in de prijzen die u invoert en houd verschillende afvalgraden apart."
     ]
   },
@@ -769,11 +769,11 @@
     "name": "Float-afstand tot de slijtagegrens",
     "title": "Float-afstand tot de slijtagegrens · CS2",
     "h1": "Float-afstand tot de slijtagegrens",
-    "blurb": "De afstand tussen een CS2 huidvloer en een draaggrens meten. Zie hoe dicht een specifieke lijstplaats is bij uw gekozen getallijn.",
-    "description": "De afstand tussen een CS2 huidvloer en een draaggrens meten. Zie hoe dicht een specifieke lijstplaats is bij uw gekozen getallijn.",
-    "summary": "De afstand tussen een CS2 huidvloer en een draaggrens meten. Zie hoe dicht een specifieke lijstplaats is bij uw gekozen getallijn.",
+    "blurb": "Trek de floatwaarde van de skin af van de gekozen slijtagegrens. Een negatieve uitkomst betekent dat de float al boven de grens ligt.",
+    "description": "Trek de floatwaarde van de skin af van de gekozen slijtagegrens. Een negatieve uitkomst betekent dat de float al boven de grens ligt.",
+    "summary": "Trek de floatwaarde van de skin af van de gekozen slijtagegrens. Een negatieve uitkomst betekent dat de float al boven de grens ligt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder de geïnspecteerde vloot van de grens. Een negatieve afstand betekent dat het item al die grens overschrijdt. Weer waarden blijven vast door het spel."
     ]
   },
@@ -785,7 +785,7 @@
     "description": "Zie de percentage van het afval een Steam huidlijst zou nodig zijn om uw doel koopprijs te bereiken. Gebruik een overeenkomstige valuta, wear en item variant voor beide prijzen.",
     "summary": "Zie de percentage van het afval een Steam huidlijst zou nodig zijn om uw doel koopprijs te bereiken. Gebruik een overeenkomstige valuta, wear en item variant voor beide prijzen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De kloof verdeelt door de huidige lijstprijs. Een doelpunt boven of bij de lijst vereist geen korting. De prijzen worden door u geleverd."
     ]
   },
@@ -797,7 +797,7 @@
     "description": "Bekijk hoeveel van uw CS2 inventariswaarde in één item zit. Verwachten de effecten van dat item veranderen prijs terwijl de rest van het inzicht vlak blijft.",
     "summary": "Bekijk hoeveel van uw CS2 inventariswaarde in één item zit. Verwachten de effecten van dat item veranderen prijs terwijl de rest van het inzicht vlak blijft.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verdeling van de itemwaarde door het hele inventariswaarde, inclusief het item. Gebruik waarden van dezelfde markt en valuta."
     ]
   },
@@ -809,7 +809,7 @@
     "description": "Bereken hoeveel wekelijkse deposito's u nodig hebt voor een doel huid van uw huidige balans. Voeg de prijs of het wekelijkse bedrag aan om een andere begroting te testen.",
     "summary": "Bereken hoeveel wekelijkse deposito's u nodig hebt voor een doel huid van uw huidige balans. Voeg de prijs of het wekelijkse bedrag aan om een andere begroting te testen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder de balans van het doel en rond tot een hele storting. Het resultaat neemt een vaste prijs op en omvat geen inkomsten uit de handel."
     ]
   },
@@ -821,7 +821,7 @@
     "description": "Verwijder drie kleurenkanalen in de aangepaste kleurconsole-besturen voor een CS2 crosshair. Kopieer de uitgang naar een config of de ontwikkelaarsconsole.",
     "summary": "Verwijder drie kleurenkanalen in de aangepaste kleurconsole-besturen voor een CS2 crosshair. Kopieer de uitgang naar een config of de ontwikkelaarsconsole.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Kies een totaal getal van 0 tot 255 voor elke kanaal. De eerste opdracht selecteert de aangepaste kleurmodus voordat de waarden worden ingesteld in rood, groen en blauw."
     ]
   },
@@ -829,11 +829,11 @@
     "name": "Commando’s voor vizierdekking",
     "title": "Commando’s voor vizierdekking · CS2",
     "h1": "Commando’s voor vizierdekking",
-    "blurb": "Convert een bekende opaciteitpercentage in de alfa-waarde die door CS2 wordt gebruikt. De twee console-besturen die nodig zijn om de set samen te passen.",
-    "description": "Convert een bekende opaciteitpercentage in de alfa-waarde die door CS2 wordt gebruikt. De twee console-besturen die nodig zijn om de set samen te passen.",
-    "summary": "Convert een bekende opaciteitpercentage in de alfa-waarde die door CS2 wordt gebruikt. De twee console-besturen die nodig zijn om de set samen te passen.",
+    "blurb": "Reken de dekking van het vizier om naar een waarde van 0 tot 255. Het resultaat bevat ook het commando om het alfakanaal in te schakelen.",
+    "description": "Reken de dekking van het vizier om naar een waarde van 0 tot 255. Het resultaat bevat ook het commando om het alfakanaal in te schakelen.",
+    "summary": "Reken de dekking van het vizier om naar een waarde van 0 tot 255. Het resultaat bevat ook het commando om het alfakanaal in te schakelen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Vermenigvuldigen het percentage met 255 en rond naar de dichtstbijzijnde geheel. De crosshair alpha wordt toegestaan zodat de alfa-instelling effectief is."
     ]
   },
@@ -845,7 +845,7 @@
     "description": "Creëer een CS2 radarzoom-toggle om te schakelen tussen een dichtheidsgraad en een bredere kaartbeeld. De gecreëerde bind gebruikt de F6 sleutel.",
     "summary": "Creëer een CS2 radarzoom-toggle om te schakelen tussen een dichtheidsgraad en een bredere kaartbeeld. De gecreëerde bind gebruikt de F6 sleutel.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Kies twee verschillende radar scale waarden. Controleer uw huidige F6 binding voordat u de opdracht gebruikt, omdat de nieuwe binding het vervangt."
     ]
   },
@@ -857,7 +857,7 @@
     "description": "Een enkelkeuze schakelaar maken tussen twee CS2 master volume niveaus. Convert percentages in de decimalwaarden verwacht door het volume-bevel.",
     "summary": "Een enkelkeuze schakelaar maken tussen twee CS2 master volume niveaus. Convert percentages in de decimalwaarden verwacht door het volume-bevel.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De uitgang bindt F7. Controleer of F7 al is toegewezen voordat u het gebruikt. Verlaag de luider setting als de overgang ongemakkelijk voelt."
     ]
   },
@@ -869,7 +869,7 @@
     "description": "Set horizontale en verticale HUD-marges onafhankelijk met twee console-besturen. Houd belangrijke informatie op het scherm in een comfortabele bekijkingsgebied.",
     "summary": "Set horizontale en verticale HUD-marges onafhankelijk met twee console-besturen. Houd belangrijke informatie op het scherm in een comfortabele bekijkingsgebied.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Voer de veilig zone scales van 0.85 tot 1. Een kleinere schaal verplaatst de relevante HUD-kern naar binnen. Bewaar uw oorspronkelijke waarden voordat u de instellingen vergelijkt."
     ]
   },
@@ -881,7 +881,7 @@
     "description": "Maak rondlengte-instellingen voor een privé CS2-praktijkserver. Geef overeenkomende lengtes aan standaard, defuse en gijzelaar rond typen.",
     "summary": "Maak rondlengte-instellingen voor een privé CS2-praktijkserver. Geef overeenkomende lengtes aan standaard, defuse en gijzelaar rond typen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik minuten voor de gewenste duur. Voer de commando's toe op een oefenserver die u beheert voordat u de volgende ronde begint."
     ]
   },
@@ -893,7 +893,7 @@
     "description": "Een privé server maken van een winkelfijn van minuten en seconden. Kopieer een correct gescaleerde aankooptijdsinstelling voor uw volgende oefenroonde.",
     "summary": "Een privé server maken van een winkelfijn van minuten en seconden. Kopieer een correct gescaleerde aankooptijdsinstelling voor uw volgende oefenroonde.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De aankooptijdbevel duurt een seconde. Combineer de twee inputs en toepas het resultaat op je eigen oefenserver voordat een nieuwe ronde."
     ]
   },
@@ -905,7 +905,7 @@
     "description": "Convert een geëxploiteerde demo tijd naar een playback tick met behulp van de recording tick rate. Gebruik het resultaat om een moment voor beoordeling in een CS2 demo te vinden.",
     "summary": "Convert een geëxploiteerde demo tijd naar een playback tick met behulp van de recording tick rate. Gebruik het resultaat om een moment voor beoordeling in een CS2 demo te vinden.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Meten vanaf de demo start en voer de tick tarieven voor die opname in. Pauzes en bewerken in een geëxporteerde video kunnen de timestamps compenseren."
     ]
   },
@@ -917,7 +917,7 @@
     "description": "Bereken de omzetkwaliteit die beschikbaar is van één muisspijf over uw gebruikbare pad breedte. Planning positie en gevoeligheid voor grote omwentelingen.",
     "summary": "Bereken de omzetkwaliteit die beschikbaar is van één muisspijf over uw gebruikbare pad breedte. Planning positie en gevoeligheid voor grote omwentelingen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Deel gebruikbare reizen door je gemeten afstand per volle omloop en vermenigvuldigen met 360. Verwijder de ruimte die door de toetsenbord wordt bezet."
     ]
   },
@@ -929,7 +929,7 @@
     "description": "Vergelijk gemeten muis rekeningen met geadverteerd DPI over een bekende reisafstand. Bereken hoe ver de sensor calibratie van de setting verschilt.",
     "summary": "Vergelijk gemeten muis rekeningen met geadverteerd DPI over een bekende reisafstand. Bereken hoe ver de sensor calibratie van de setting verschilt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verplaats in een rechte lijn en gebruik rauwe rekeningen van een metingstool. Convert centimeter naar inch voordat u de cijfers per inch vergelijkt."
     ]
   },
@@ -941,7 +941,7 @@
     "description": "Verwachten van een testgevoeligheid na consistente flick overshoot of undershoot. Gebruik herhaalde metingen van bedoelde en werkelijke omzethoeken.",
     "summary": "Verwachten van een testgevoeligheid na consistente flick overshoot of undershoot. Gebruik herhaalde metingen van bedoelde en werkelijke omzethoeken.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Scaleer uw huidige gevoeligheid door de doelkijk die is verdeeld door de gemeten hoek. Probeer de aangepaste waarde in de praktijk voordat u het aanvaardt."
     ]
   },
@@ -953,7 +953,7 @@
     "description": "Meet doelstellingen slaan per minuut van een tijdige doelwinning. Vergelijk herhaalde pogingen met dezelfde doelgrootte, bewegingsregels en sessielengte.",
     "summary": "Meet doelstellingen slaan per minuut van een tijdige doelwinning. Vergelijk herhaalde pogingen met dezelfde doelgrootte, bewegingsregels en sessielengte.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik alleen bevestigde hits en actieve drilltijd. Het verwijderen van pauzes houdt de tarieven vergelijkbaar in sessies."
     ]
   },
@@ -965,7 +965,7 @@
     "description": "Score een tijdige doelgerichte drill met behulp van hit snelheid en nauwkeurigheid samen. Vergelijk sessies waar schieters sneller ook het aantal misses veranderen.",
     "summary": "Score een tijdige doelgerichte drill met behulp van hit snelheid en nauwkeurigheid samen. Vergelijk sessies waar schieters sneller ook het aantal misses veranderen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Multiply hits per minuut door het aandeel van de schoten dat hit. Deze beoefening score heeft alleen betekenis wanneer de drillvoorwaarden vergelijkbaar zijn."
     ]
   },
@@ -977,7 +977,7 @@
     "description": "Bereken hoe ver een bewegende doelstelling reist tijdens uw gemeten reactietijd. Gebruik demo beweging snelheid en latentie in hetzelfde scenario.",
     "summary": "Bereken hoe ver een bewegende doelstelling reist tijdens uw gemeten reactietijd. Gebruik demo beweging snelheid en latentie in hetzelfde scenario.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Vermenigvuldigen van beweging in de game-eenheden per seconde door reactietijd in seconden. Richtingswijzigingen en versnelling beïnvloeden de werkelijke verplaatsing."
     ]
   },
@@ -989,7 +989,7 @@
     "description": "De visuele hoek die door een doel wordt bedekt, kan worden berekend vanuit de breedte en afstand. Vergelijk de doelgrootte tussen twee doelpraktijnsettings.",
     "summary": "De visuele hoek die door een doel wordt bedekt, kan worden berekend vanuit de breedte en afstand. Vergelijk de doelgrootte tussen twee doelpraktijnsettings.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik dezelfde lengte eenheid voor breedte en afstand. De formule neemt de doelstelling voor je aan en ligt in het centrum van je visie."
     ]
   },
@@ -1001,7 +1001,7 @@
     "description": "Maak complete oefenintervallen in een vaste sessie, inclusief pauzes. Bekijk hoeveel volledige pogingen passen voordat uw sessie eindigt.",
     "summary": "Maak complete oefenintervallen in een vaste sessie, inclusief pauzes. Bekijk hoeveel volledige pogingen passen voordat uw sessie eindigt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Het is alleen een rust tussen pogingen. De laatste poging kan precies eindigen bij de sessieslimit zonder een trailing break."
     ]
   },
@@ -1013,7 +1013,7 @@
     "description": "Vergelijk de scherpheid van het display bij native resolutie met behulp van diagonale grootte en pixelafmetingen. Gebruikbaar bij het verplaatsen van CS2 tussen verschillende monitors.",
     "summary": "Vergelijk de scherpheid van het display bij native resolutie met behulp van diagonale grootte en pixelafmetingen. Gebruikbaar bij het verplaatsen van CS2 tussen verschillende monitors.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De zichtbare diagonale in inch meten. Verdeling van de diagonale pixels door fysieke diagonale te krijgen native pixels per inch."
     ]
   },
@@ -1025,7 +1025,7 @@
     "description": "Verwachte de horizontale hoek van uw monitor op uw zitplaats. Vergelijk de desktopafstand en de weergave bij het organiseren van een CS2-instelling.",
     "summary": "Verwachte de horizontale hoek van uw monitor op uw zitplaats. Vergelijk de desktopafstand en de weergave bij het organiseren van een CS2-instelling.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De zichtbare monitor breedte en oogafstand meten in centimeter. De berekening neemt een vlakke scherm op die vanuit het centrum wordt gezien."
     ]
   },
@@ -1037,7 +1037,7 @@
     "description": "Berekenen van de breedte van elke zijbalk wanneer een smaller spel aspectpercentage is aangepast aan een breder display. Gebruik native display dimensions.",
     "summary": "Berekenen van de breedte van elke zijbalk wanneer een smaller spel aspectpercentage is aangepast aan een breder display. Gebruik native display dimensions.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Houd de volledige schermhoogte vast en centraal het beeld. Dit geeft pillarbox breedte met aspectbeheersende scaling in aanmerking."
     ]
   },
@@ -1049,7 +1049,7 @@
     "description": "Zie hoe een lineaire render scale de totale pixels die per frame worden getransporteerd verandert. Verwachten de werkbelasting verandert voordat u de prestaties in het spel testen.",
     "summary": "Zie hoe een lineaire render scale de totale pixels die per frame worden getransporteerd verandert. Verwachten de werkbelasting verandert voordat u de prestaties in het spel testen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Zowel breedte en hoogte schaal samen, dus pixels tellen verandert met de vierkant van de schaal. Dit meet pixels in plaats van FPS voorspellen."
     ]
   },
@@ -1061,7 +1061,7 @@
     "description": "Vergelijk de gemiddelde sampling wachten voor twee muis-vraag tarieven. De ideale input samplingsverschil schatten bij het wijzigen van de instellingen van het apparaat.",
     "summary": "Vergelijk de gemiddelde sampling wachten voor twee muis-vraag tarieven. De ideale input samplingsverschil schatten bij het wijzigen van de instellingen van het apparaat.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Voor evenementen die op een uniform tijd zijn, is de gemiddelde wacht halverwege het medicijn. Het besturingssysteem en de game-verwerking voegen afzonderlijke vertragingen toe."
     ]
   },
@@ -1073,7 +1073,7 @@
     "description": "Bereken wanneer een display scan boven naar beneden bereikt een bepaalde screenshotsing. Vergelijk de doelpositie en vernieuw de instellingen in een eenvoudige model.",
     "summary": "Bereken wanneer een display scan boven naar beneden bereikt een bepaalde screenshotsing. Vergelijk de doelpositie en vernieuw de instellingen in een eenvoudige model.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Vermenigvuldige het verfrissingsinterval door de verticale fractie van het display. Blanking, panelverwerking en pixelrespons voegen onzekerheid toe."
     ]
   },
@@ -1085,7 +1085,7 @@
     "description": "Verwachte opslag vereist voor een matchopname van video-bittrate, audio-bittrate en duur. Plannen van de beschikbare schijfruimte voordat het wordt vastgehouden.",
     "summary": "Verwachte opslag vereist voor een matchopname van video-bittrate, audio-bittrate en duur. Plannen van de beschikbare schijfruimte voordat het wordt vastgehouden.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Combineer video en audio bitraten, vermenigvuldigen door duur en converteren bits in byten. Decimal gigabyte uitsluit de container overhead."
     ]
   },
@@ -1097,7 +1097,7 @@
     "description": "Vind de video-bittrate beschikbaar voor een CS2 clip onder een bestandgrootgrens. Reserveer ruimte voor audio en een kleine containervergunning.",
     "summary": "Vind de video-bittrate beschikbaar voor een CS2 clip onder een bestandgrootgrens. Reserveer ruimte voor audio en een kleine containervergunning.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik decimal megabytes. Reserveer 3% voor verpakking, subtract audio bitrate en klem de resterende video budget op nul."
     ]
   },
@@ -1109,7 +1109,7 @@
     "description": "Vergelijk een gemeten frametijd met de vernieuwingsdatum van uw monitor. Zie hoeveel milliseconden er voor de volgende verfrissing over blijft.",
     "summary": "Vergelijk een gemeten frametijd met de vernieuwingsdatum van uw monitor. Zie hoeveel milliseconden er voor de volgende verfrissing over blijft.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder de gemeten frame duur van het verfrissingsinterval. Een negatief resultaat geeft een verloren termijn aan in deze eenvoudige timing vergelijking."
     ]
   },
@@ -1121,7 +1121,7 @@
     "description": "Bereken hoeveel verfrissingsintervallen een enkele lange frame spannen. Diagnoseer geïsoleerde hitjes zelfs wanneer de gemiddelde FPS gezond lijkt.",
     "summary": "Bereken hoeveel verfrissingsintervallen een enkele lange frame spannen. Diagnoseer geïsoleerde hitjes zelfs wanneer de gemiddelde FPS gezond lijkt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verdeling van de spike duur door het verfrissingsinterval en rond op. De schatting veronderstelt een vaste verfrissing en ignoreert presentatie quue gedrag."
     ]
   },
@@ -1133,7 +1133,7 @@
     "description": "Vergelijk het bereik van drie benchmarking runs in relatie tot hun gemiddelde. Controleer of de variatie het effect van een instellingswijziging kan verbergen.",
     "summary": "Vergelijk het bereik van drie benchmarking runs in relatie tot hun gemiddelde. Controleer of de variatie het effect van een instellingswijziging kan verbergen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik dezelfde scène, instellingen en metingvenster voor alle drie FPS-lezen. Een kleinere relatieve rijkdom geeft aan nauwere overeenkomst."
     ]
   },
@@ -1145,7 +1145,7 @@
     "description": "Compareer PC-configuraties met een gemiddelde FPS per watt tijdens hetzelfde CS2 benchmark. Houd de vermogenmeting in een consistente locatie over runs.",
     "summary": "Compareer PC-configuraties met een gemiddelde FPS per watt tijdens hetzelfde CS2 benchmark. Houd de vermogenmeting in een consistente locatie over runs.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Divide betekent FPS door de macht over hetzelfde interval te meten. De muur- en componenttelemetry meten verschillende delen van het systeem."
     ]
   },
@@ -1157,7 +1157,7 @@
     "description": "Bekijk hoeveel uploadscapaciteit er blijft tijdens het streamen van een CS2 match. Inclusief audio, video en een door de gebruiker geselecteerde overhead toewijzing.",
     "summary": "Bekijk hoeveel uploadscapaciteit er blijft tijdens het streamen van een CS2 match. Inclusief audio, video en een door de gebruiker geselecteerde overhead toewijzing.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Voeg stroom bitraten en overhead toe voordat u zich aftrekt van de gemeten opladen snelheid. Negatieve hoofdkwartier betekent dat de geplande stroom de gemeten link overschrijdt."
     ]
   },
@@ -1169,7 +1169,7 @@
     "description": "Schatting korte termijn ping variatie van vier opeenvolgende lezingen. Vind onstabiele timing die alleen een gemiddelde ping kan verbergen.",
     "summary": "Schatting korte termijn ping variatie van vier opeenvolgende lezingen. Vind onstabiele timing die alleen een gemiddelde ping kan verbergen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gemiddeld de absolute verschillen tussen aanhangende lezingen. Houd de volgorde vast en meet alle vier tegen hetzelfde eindpunt."
     ]
   },
@@ -1181,7 +1181,7 @@
     "description": "Schat een one-sided 95 procent bovenbonden op pakketverlies na een test met nul verloren pakketten. Bekijk hoe de grootte van het monster vertrouwen beïnvloedt.",
     "summary": "Schat een one-sided 95 procent bovenbonden op pakketverlies na een test met nul verloren pakketten. Bekijk hoe de grootte van het monster vertrouwen beïnvloedt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Neem onafhankelijke pakketten met een constante verliesgevaar. De verwarmende netwerkklausels schenden deze aanname en vereisen langer waarnemingen."
     ]
   },
@@ -1193,7 +1193,7 @@
     "description": "Bereken hoe lang een demo-download zal duren met behulp van bestandgrootte en gemeten verbindingshastigheid. Nuttig bij het voorbereiden van verschillende opnames voor beoordeling.",
     "summary": "Bereken hoe lang een demo-download zal duren met behulp van bestandgrootte en gemeten verbindingshastigheid. Nuttig bij het voorbereiden van verschillende opnames voor beoordeling.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik decimal megabytes en megabytes per seconde. Deel de bestandgrootte in bits door doorlopen. Servergrens en overhead kunnen de wacht verlengen."
     ]
   },
@@ -1205,7 +1205,7 @@
     "description": "Vergelijk de eerste doden en de eerste doden per honderd ronden. Meet hoe vaak een speler de openingvoordeel creëert of toekent.",
     "summary": "Vergelijk de eerste doden en de eerste doden per honderd ronden. Meet hoe vaak een speler de openingvoordeel creëert of toekent.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Subtract opening doden van opening doden en scale door ronden. Tellen een maximum van één openingsevenement per ronde voor de speler."
     ]
   },
@@ -1217,7 +1217,7 @@
     "description": "Het meten van het aandeel van de spelers dood gevolgd door een teamhandel. Vergelijk teams met dezelfde trading window en demo review regels.",
     "summary": "Het meten van het aandeel van de spelers dood gevolgd door een teamhandel. Vergelijk teams met dezelfde trading window en demo review regels.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De handelde doden door alle doden te delen. Tellen een dood slechts één keer en toepassen een consistente tijdvenster over uw sampel."
     ]
   },
@@ -1229,7 +1229,7 @@
     "description": "Vergelijk de werkelijke winst van de clutch met het verwachte aantal op een geselecteerde referentieprijs. Evaluatie van een clutch situatie op het moment.",
     "summary": "Vergelijk de werkelijke winst van de clutch met het verwachte aantal op een geselecteerde referentieprijs. Evaluatie van een clutch situatie op het moment.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Multiple pogingen door de referenties win-rate, dan subtract verwachte winst van waargenomen winst. Houd een-vers-een en grotere kletsen gescheiden."
     ]
   },
@@ -1241,7 +1241,7 @@
     "description": "Vergelijk de CT en T rond winnende percentages over verschillende monstergrootte. Identificeer welke pagina de nadere demo-recensie verdient.",
     "summary": "Vergelijk de CT en T rond winnende percentages over verschillende monstergrootte. Identificeer welke pagina de nadere demo-recensie verdient.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Berekent elke zijrente afzonderlijk, dan de T-rente van de CT-rente aftrekken. Een positieve kloof betekent dat de CT-monster vaker wint."
     ]
   },
@@ -1253,7 +1253,7 @@
     "description": "Meet hoe vaak een winnaar met een pistol rond een tweekundige start wordt. Track verloor follow-up ronden gescheiden van pistol resultaten.",
     "summary": "Meet hoe vaak een winnaar met een pistol rond een tweekundige start wordt. Track verloor follow-up ronden gescheiden van pistol resultaten.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Tellen slechts de helft waar je team het pistol won en de volgende ronde speelde. Divide follow-up winnen door de kwalificerende pistol winnen."
     ]
   },
@@ -1265,7 +1265,7 @@
     "description": "Vergelijk de T-side rondresultaten met en zonder een bomwereld. Gebruik demo tags om het verschil tussen de twee situaties te kwantificeren.",
     "summary": "Vergelijk de T-side rondresultaten met en zonder een bomwereld. Gebruik demo tags om het verschil tussen de twee situaties te kwantificeren.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Berekenen beide winnende tarieven en subtract de no-plant tarieven. Dit beschrijvende gap weerspiegelt ook welke ronden sterk genoeg waren om een plant te bereiken."
     ]
   },
@@ -1277,7 +1277,7 @@
     "description": "Bereken de fractie van een CS2 schade van een speler die voortvloeit uit grenaden. Vergelijk rollen en kaarten over gelijkwaardige matchproeven.",
     "summary": "Bereken de fractie van een CS2 schade van een speler die voortvloeit uit grenaden. Vergelijk rollen en kaarten over gelijkwaardige matchproeven.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Toon totale vijandskade, inclusief utiliteit. Verwijder teamschade van beide rekeningen en gebruik dezelfde scorebron voor elke wedstrijd."
     ]
   },
@@ -1289,7 +1289,7 @@
     "description": "Vergelijk flash assists per tien flits gegooid. Gebruik dezelfde demo parser en scoring definitie bij het beoordelen van de ondersteunende utiliteit.",
     "summary": "Vergelijk flash assists per tien flits gegooid. Gebruik dezelfde demo parser en scoring definitie bij het beoordelen van de ondersteunende utiliteit.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Tellen alle gooien, inclusief flits zonder hulp. Deze snelheid kan tien overschrijden wanneer een enkele flash meerdere assists mogelijk maakt."
     ]
   },
@@ -1301,7 +1301,7 @@
     "description": "Meten hoeveel van het totale doden van een team komt uit één speler en vergelijken met een zelfs vijfspeler split. Gebruik een kaart of serie.",
     "summary": "Meten hoeveel van het totale doden van een team komt uit één speler en vergelijken met een zelfs vijfspeler split. Gebruik een kaart of serie.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Aftrek een gelijkwaardige twintig procent van de waargenomen aandeel van de speler. Rollen en mogelijkheden beïnvloeden hoe je het verschil interpreteren."
     ]
   },
@@ -1313,7 +1313,7 @@
     "description": "Schat de beste van drie winningsverwachtingen uit drie kaart-specifieke kansen. Ontdek hoe een zwakker besluitvormingskarte de gehele serie beïnvloedt.",
     "summary": "Schat de beste van drie winningsverwachtingen uit drie kaart-specifieke kansen. Ontdek hoe een zwakker besluitvormingskarte de gehele serie beïnvloedt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Onafhankelijke kaartresultaten vaststellen. Voeg de kans toe om de eerste twee kaarten te winnen aan de kans om ze te splitsen en de beslisser te winnen."
     ]
   },
@@ -1325,7 +1325,7 @@
     "description": "Bereken de minimum extra winst die nodig is om een ligapunkte doel te bereiken. Gebruik de punten van de organisator per winnaar en het resterende vasthoudingsbedrag.",
     "summary": "Bereken de minimum extra winst die nodig is om een ligapunkte doel te bereiken. Gebruik de punten van de organisator per winnaar en het resterende vasthoudingsbedrag.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Neem elke overige game-prijs of vol winnende punten of nul. Een negatieve marge in het vastgelegde getal betekent dat de doelstelling buiten bereik is."
     ]
   },
@@ -1337,7 +1337,7 @@
     "description": "Bereken het beschikbare geld voor een team drop na het reserveren van uw eigen geplande aankoop. Vergelijk het met de genoemde kosten van het aangevraagde item.",
     "summary": "Bereken het beschikbare geld voor een team drop na het reserveren van uw eigen geplande aankoop. Vergelijk het met de genoemde kosten van het aangevraagde item.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Invoeren van de echte buy-menu prijzen. Een negatieve balans toont het tekort na het proberen van beide aankopen. De schatting sluit pickups en terugbetalingen uit."
     ]
   },
@@ -1349,7 +1349,7 @@
     "description": "Bereken hoeveel geld je nu kunt besteden terwijl je een doelbalans voor de volgende ronde behouden. Geef de inkomsten in die u verwacht te ontvangen.",
     "summary": "Bereken hoeveel geld je nu kunt besteden terwijl je een doelbalans voor de volgende ronde behouden. Geef de inkomsten in die u verwacht te ontvangen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik de geplande betaling voor uw werkelijke situatie. De toekomstige doden, teambeloningen of overlevingsregels kunnen de uiteindelijke bedrag veranderen."
     ]
   },
@@ -1361,7 +1361,7 @@
     "description": "Verwachte reistijd voor een gemeten route met behulp van bewegingsgeschiedenis en pauze tijd. Vergelijk twee rotatieën tijdens de private kaart praktijk.",
     "summary": "Verwachte reistijd voor een gemeten route met behulp van bewegingsgeschiedenis en pauze tijd. Vergelijk twee rotatieën tijdens de private kaart praktijk.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Deel de route lengte in spel eenheden door gemiddelde bewegende snelheid. Voeg stabiele tijd toe om de volledige route te naderen."
     ]
   },
@@ -1373,7 +1373,7 @@
     "description": "De tijd die voor een terugkeer na beweging en de afvaltijd is gebleven, meten. Vergelijk verschillende praktijken met dezelfde klok lezen.",
     "summary": "De tijd die voor een terugkeer na beweging en de afvaltijd is gebleven, meten. Vergelijk verschillende praktijken met dezelfde klok lezen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Aftrekt reizen en vereiste afvalduur van de resterende tijd. Een positieve marge is de tijd die voor alles wat in de terugkeer overblijft."
     ]
   },
@@ -1385,7 +1385,7 @@
     "description": "Plan wanneer de volgende speler moet verlaten om een site te bereiken na de invoeringspeler. Het is een rekening voor verschillende reistijd naar hetzelfde punt.",
     "summary": "Plan wanneer de volgende speler moet verlaten om een site te bereiken na de invoeringspeler. Het is een rekening voor verschillende reistijd naar hetzelfde punt.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Voeg de gewenste aankomstruimte toe aan de eerste reistijd en onderdrukt de tweede reistijd. Een negatieve vertraging betekent dat de tweede speler eerder moet vertrekken."
     ]
   },
@@ -1397,7 +1397,7 @@
     "description": "Bereken hoeveel seconden twee oefening utility intervals overlappen op een schokpunt. Vergelijk lineups met verschillende starttijden en gemeten duur.",
     "summary": "Bereken hoeveel seconden twee oefening utility intervals overlappen op een schokpunt. Vergelijk lineups met verschillende starttijden en gemeten duur.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Voor intervallen die worden gemeten vanaf dezelfde rond uur, onderdrukt u de latere start van het vroegere einde. De afwijkingsintervallen hebben een nul overlap."
     ]
   },
@@ -1409,7 +1409,7 @@
     "description": "Schat een conservatieve succesratio voor een beoefend CS2 lineup van hits en pogingen. Kleine monsters produceren een breder onzekerheidsmarge.",
     "summary": "Schat een conservatieve succesratio voor een beoefend CS2 lineup van hits en pogingen. Kleine monsters produceren een breder onzekerheidsmarge.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik het lagere eindpunt van de tweedehands 95 procent Wilson score interval. Herhaal onder dezelfde voorwaarden en tellen elke poging."
     ]
   },
@@ -1421,7 +1421,7 @@
     "description": "Berekent hoeveel verschillende geïntroduceerde kaarten kunnen blijven na het verzachten van een zwembad. Gebruik het om de voorbereiding op een toernooi kaart veto te meten.",
     "summary": "Berekent hoeveel verschillende geïntroduceerde kaarten kunnen blijven na het verzachten van een zwembad. Gebruik het om de voorbereiding op een toernooi kaart veto te meten.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Kies de poolgrootte en het aantal bewaard kaarten. Elk aparte set wordt één keer geteld, ongeacht de veto-ordre of de kantoptie."
     ]
   },
@@ -1433,7 +1433,7 @@
     "description": "Budget review tijd voor geselecteerde ronden bij een geselecteerde playback snelheid. Inclusie tijd voor het schrijven van noten na elke herziene ronde.",
     "summary": "Budget review tijd voor geselecteerde ronden bij een geselecteerde playback snelheid. Inclusie tijd voor het schrijven van noten na elke herziene ronde.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Scale de duur van het afbeelding door de snelheid van het spelen, voeg vervolgens een notitietijd toe voor elke ronde. Overzicht pauzes buiten de notitievergunning verlengen de sessie."
     ]
   },
@@ -1445,7 +1445,7 @@
     "description": "Vergelijk de openbare verbod rekenen uit twee Steam profiel checks. Zie hoeveel extra verboden zichtbaar waren tussen de gered observatieën.",
     "summary": "Vergelijk de openbare verbod rekenen uit twee Steam profiel checks. Zie hoeveel extra verboden zichtbaar waren tussen de gered observatieën.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Vergelijk hetzelfde account op hetzelfde account. Alleen een verschil kan het spel niet identificeren, de reden van een verbod of de datum van een specifiek incident."
     ]
   },
@@ -1457,7 +1457,7 @@
     "description": "Vergelijk de totale Steam-spelertijd over twee observaties en schat extra uur per dag. Gebruik hetzelfde spel en rapportage bereik voor beide checks.",
     "summary": "Vergelijk de totale Steam-spelertijd over twee observaties en schat extra uur per dag. Gebruik hetzelfde spel en rapportage bereik voor beide checks.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder de vorige lezing en verdeel het door vervallen dagen. Steam-spelertijd kan idle-tijd bevatten en meet niet de concurrerende wedstrijduren."
     ]
   },
@@ -1469,7 +1469,7 @@
     "description": "Schat hoeveel van een twee weken periode is opgenomen als Steam-speltijd voor één spel. Verwijder de laatste uren in een deel van de verloren tijd.",
     "summary": "Schat hoeveel van een twee weken periode is opgenomen als Steam-speltijd voor één spel. Verwijder de laatste uren in een deel van de verloren tijd.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Een interval van veertien dagen is 336 uur. Gebruik de recente speeltijd van één spel om overlapping-sessieën over verschillende games te vermijden."
     ]
   },
@@ -1481,7 +1481,7 @@
     "description": "Kies een demo timestamp en een lead-in om de beste clip start voor een rapport te vinden. Laat de context onmiddellijk voor het evenement.",
     "summary": "Kies een demo timestamp en een lead-in om de beste clip start voor een rapport te vinden. Laat de context onmiddellijk voor het evenement.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Geef een paar seconden van het begin van de opname. Als de aangevraagde lead-in voor het opnemen begint, begint de clip bij nul."
     ]
   },
@@ -1493,7 +1493,7 @@
     "description": "Plaats het kader dat overeenkomt met een evenementtijd in een constante CS2-record. Deel een nauwkeurige verwijzing met een beoordelaar.",
     "summary": "Plaats het kader dat overeenkomt met een evenementtijd in een constante CS2-record. Deel een nauwkeurige verwijzing met een beoordelaar.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Multiply elapsed seconden door de exacte opname frame rate en rond naar beneden. Frames beginnen bij nul. Variabele frame-rate video vereist een timestamp lookup."
     ]
   },
@@ -1505,7 +1505,7 @@
     "description": "Vergelijk uw echte aankoopprijs met Steam playtime voor een spel. Geschatte historische entertainment kosten per geregistreerde uur.",
     "summary": "Vergelijk uw echte aankoopprijs met Steam playtime voor een spel. Geschatte historische entertainment kosten per geregistreerde uur.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik uw betaalde prijs, inclusief optionele aankopen die u wilt tellen. De tijd is verdeeld door geregistreerde uren. Gratis aankopen kunnen tot nul worden ingediend."
     ]
   },
@@ -1517,7 +1517,7 @@
     "description": "Bekijk hoeveel complete wedstrijden passen voor een vaste stoptijd na warmup en quue tijd. Plannen van sessies met realistische matchdurendschattingen.",
     "summary": "Bekijk hoeveel complete wedstrijden passen voor een vaste stoptijd na warmup en quue tijd. Plannen van sessies met realistische matchdurendschattingen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Sluit de warmte een keer af. Teken de tijd voor elke wedstrijd. De huidige overtijd en de lengte van de rand variëren, dus laat een buffer voor harde deadlines."
     ]
   },
@@ -1529,7 +1529,7 @@
     "description": "Converteer een horizontale camera-veld van zicht naar verticale veld van zicht op een gekozen aspectverhouding. Match perspectief bij het bewerken van CS2 demo-afbeeldingen.",
     "summary": "Converteer een horizontale camera-veld van zicht naar verticale veld van zicht op een gekozen aspectverhouding. Match perspectief bij het bewerken van CS2 demo-afbeeldingen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Gebruik de werkelijke horizontale camera-hoek voor het frame. De berekening neemt een rectilinear lens en een centraal beeld zonder grap."
     ]
   },
@@ -1541,7 +1541,7 @@
     "description": "Berekenen van de snelheid aanpassing die nodig is om afzonderlijke audio en video opnamen te coördineren die samen beginnen maar op verschillende tijden eindigen.",
     "summary": "Berekenen van de snelheid aanpassing die nodig is om afzonderlijke audio en video opnamen te coördineren die samen beginnen maar op verschillende tijden eindigen.",
     "howTo": [
-      "Verander de voorbeeldwaarden om uw eigen metingen te gebruiken.",
+      "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "De audio-duur verdeelt door de video-duur. Geef deze snelheidpercentage toe aan de audio track na het synchroniseren van de starts. Fixed offset vereist een afzonderlijke aanpassing."
     ]
   }
