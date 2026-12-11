@@ -7,10 +7,8 @@ import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { publicGiveaway, type PublicGiveaway, WINNER_RESPONSE_DAYS } from "@/lib/giveaway";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
-import { getSetting } from "@/lib/settings";
 import { Countdown } from "@/components/giveaway/Countdown";
 import { EntryPanel } from "@/components/giveaway/EntryPanel";
-import { EntryCount } from "@/components/giveaway/EntryCount";
 import { fmtEnd } from "@/components/giveaway/HomeSection";
 import { Snowflakes, isSeasonal } from "@/components/giveaway/Seasonal";
 
@@ -45,7 +43,7 @@ function faq(g: PublicGiveaway) {
 }
 
 export default async function GiveawayPage() {
-  const [g, social] = await Promise.all([load(), getSetting("giveaway.social_joined")]);
+  const g = await load();
   const crumbs = <Crumbs items={[{ name: "Home", href: "/" }, { name: "Giveaway" }]} />;
   const ld = <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Giveaway", path: PATH }])} />;
 
@@ -96,11 +94,11 @@ export default async function GiveawayPage() {
             </div>
             <dl className="grid grid-cols-2 gap-3 self-start">
               <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">Winners</dt><dd className="mono mt-1 text-3xl font-bold text-blue">{g.winnersCount}</dd></div>
-              <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">Confirmed entries</dt>
-                <dd className="mt-1 flex min-h-9 items-center"><EntryCount initial={g.entryCount} open={g.open} /></dd>
-                {social > 0 && <dd className="mt-1 text-xs text-dim">Separately reported on social channels: {social.toLocaleString("en-US")}</dd>}
-              </div>
+              {g.participationMilestone > 0 && <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-dim">Reported participation</dt>
+                <dd className="mono mt-1 text-3xl font-bold text-silver">{g.participationMilestone.toLocaleString("en-US")}+</dd>
+                {g.slug === "christmas-gloves" && <dd className="mt-1 text-xs text-dim">Website and social channels</dd>}
+              </div>}
             </dl>
           </div>
 

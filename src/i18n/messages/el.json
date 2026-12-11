@@ -651,5 +651,7 @@
   "workshop.Wide scale": "Μεγάλη κλίμακα",
   "workshop.Win rate gap (percentage points)": "Κερδίζοντας το χάσμα ποσοστού (προσωπικά σημεία)",
   "workshop.Wins": "Νικητής",
-  "workshop.Wins above baseline": "Νίκη πάνω από την βάση"
+  "workshop.Wins above baseline": "Νίκη πάνω από την βάση",
+  "gw.participation": "Δηλωμένες συμμετοχές",
+  "gw.channels": "Ιστότοπος και μέσα κοινωνικής δικτύωσης"
 }

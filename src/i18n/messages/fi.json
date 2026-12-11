@@ -651,5 +651,7 @@
   "workshop.Wide scale": "Laaja skala",
   "workshop.Win rate gap (percentage points)": "Voittokertojen väli (prosenttipisteet)",
   "workshop.Wins": "voitto",
-  "workshop.Wins above baseline": "Voittoa yli baselin"
+  "workshop.Wins above baseline": "Voittoa yli baselin",
+  "gw.participation": "Ilmoitetut osallistumiset",
+  "gw.channels": "Sivusto ja sosiaalinen media"
 }

@@ -651,5 +651,7 @@
   "workshop.Wide scale": "широкий масштаб",
   "workshop.Win rate gap (percentage points)": "Відмінність відсотків (процентні пункти)",
   "workshop.Wins": "Перемоги",
-  "workshop.Wins above baseline": "Перемога над базою"
+  "workshop.Wins above baseline": "Перемога над базою",
+  "gw.participation": "Заявлена кількість участей",
+  "gw.channels": "Сайт і соціальні мережі"
 }

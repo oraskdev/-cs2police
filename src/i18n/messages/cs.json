@@ -651,5 +651,7 @@
   "workshop.Wide scale": "Rozsáhlé",
   "workshop.Win rate gap (percentage points)": "Rozdíl v míře výhry (procentní body)",
   "workshop.Wins": "Vítězství",
-  "workshop.Wins above baseline": "Vítězství nad bazénem"
+  "workshop.Wins above baseline": "Vítězství nad bazénem",
+  "gw.participation": "Hlášený počet účastí",
+  "gw.channels": "Web a sociální sítě"
 }

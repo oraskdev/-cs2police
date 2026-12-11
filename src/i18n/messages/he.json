@@ -651,5 +651,7 @@
   "workshop.Wide scale": "בקנה מידה",
   "workshop.Win rate gap (percentage points)": "שער שיעור ניצחון (נקודות אחוז)",
   "workshop.Wins": "ניצחון",
-  "workshop.Wins above baseline": "ניצחון מעל הבסיס"
+  "workshop.Wins above baseline": "ניצחון מעל הבסיס",
+  "gw.participation": "היקף ההשתתפות המדווח",
+  "gw.channels": "האתר והרשתות החברתיות"
 }

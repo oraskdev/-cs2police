@@ -651,5 +651,7 @@
   "workshop.Wide scale": "广度",
   "workshop.Win rate gap (percentage points)": "胜利率差距(百分点)",
   "workshop.Wins": "胜利",
-  "workshop.Wins above baseline": "胜利在基线上"
+  "workshop.Wins above baseline": "胜利在基线上",
+  "gw.participation": "已报告的参与数",
+  "gw.channels": "网站及社交平台"
 }

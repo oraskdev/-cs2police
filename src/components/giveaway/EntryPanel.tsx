@@ -3,7 +3,6 @@ import { useLocale, useT } from "@/i18n/client";
 import { localizedPath } from "@/i18n/pages";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ENTRY_CHANGED } from "./EntryCount";
 
 type Entry = {
   tickets: number; bonusTickets: number; bonusCheckedAt: string | null; personaChecked: string;
@@ -137,10 +136,7 @@ export function EntryPanel(props: Props) {
         entryEvent("error");
         return setMsg({ ok: false, text: r.error });
       }
-      if (r.data.created) {
-        entryEvent("confirmed");
-        window.dispatchEvent(new CustomEvent(ENTRY_CHANGED, { detail: 1 }));
-      }
+      if (r.data.created) entryEvent("confirmed");
       adopt(r.data.entry);
       setMsg({ ok: true, text: t("gw.success", "You are in. Good luck.") });
     });
@@ -164,7 +160,6 @@ export function EntryPanel(props: Props) {
     const r = await api("/api/giveaway/entry", "DELETE");
     if (!r.ok) return setMsg({ ok: false, text: r.error });
     setMe((m) => (m ? { ...m, entry: null } : m));
-    window.dispatchEvent(new CustomEvent(ENTRY_CHANGED, { detail: -1 }));
     setEmail(""); setTradeUrl(""); setRules(false); setEligible(false); setMarketing(false); setConfirmWithdraw(false); setEditing(false);
     setMsg({ ok: true, text: t("gw.removed", "Your entry and contact details were deleted.") });
   });

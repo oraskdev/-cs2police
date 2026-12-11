@@ -1,3 +1,5 @@
+import { giveawayMilestone } from "./giveaway-milestone";
+import { getSetting } from "./settings";
 import { randomInt } from "node:crypto";
 import type { Giveaway, GiveawayEntry, GiveawayStatus, Prisma, Role, User } from "@prisma/client";
 import { z } from "zod";
@@ -91,7 +93,7 @@ export async function ensureDefaultGiveaway(): Promise<Giveaway> {
   const existing = await db.giveaway.findFirst({ orderBy: { createdAt: "desc" } });
   if (existing) return existing;
   try {
-    return await db.giveaway.create({ data: { ...DEFAULT_GIVEAWAY, status: "LIVE", startsAt: new Date(), endsAt: new Date(DEFAULT_GIVEAWAY.endsAt) } });
+    return await db.giveaway.create({ data: { ...DEFAULT_GIVEAWAY, milestoneStartEntries: 0, status: "LIVE", startsAt: new Date(), endsAt: new Date(DEFAULT_GIVEAWAY.endsAt) } });
   } catch {
     // Two requests raced on the unique slug: the other one created it.
     return db.giveaway.findFirstOrThrow({ orderBy: { createdAt: "desc" } });
@@ -111,6 +113,7 @@ export type PublicGiveaway = {
   bonusNameTag: string; bonusTickets: number; rulesExtra: string | null; drawnAt: string | null;
   /** Real number of entries that are not disqualified. */
   entryCount: number;
+  participationMilestone: number;
   winners: PublicWinner[];
 };
 
@@ -118,7 +121,10 @@ export type PublicGiveaway = {
 export async function publicGiveaway(): Promise<PublicGiveaway | null> {
   const g = await currentGiveaway();
   if (!g) return null;
-  const entryCount = await db.giveawayEntry.count({ where: { giveawayId: g.id, disqualifiedAt: null } });
+  const [entryCount, social] = await Promise.all([
+    db.giveawayEntry.count({ where: { giveawayId: g.id, disqualifiedAt: null } }),
+    g.milestoneStartEntries === null ? 0 : getSetting("giveaway.social_joined"),
+  ]);
   let winners: PublicWinner[] = [];
   if (g.status === "DRAWN") {
     const rows = await db.giveawayEntry.findMany({ where: { giveawayId: g.id, wonAt: { not: null }, disqualifiedAt: null }, orderBy: { winnerRank: "asc" }, select: { userId: true, winnerRank: true, personaAtEntry: true } });
@@ -134,7 +140,7 @@ export async function publicGiveaway(): Promise<PublicGiveaway | null> {
     id: g.id, slug: g.slug, title: g.title, prizeText: g.prizeText, winnersCount: g.winnersCount,
     startsAt: g.startsAt.toISOString(), endsAt: g.endsAt.toISOString(), status: g.status, open: isOpen(g),
     bonusNameTag: g.bonusNameTag, bonusTickets: g.bonusTickets, rulesExtra: g.rulesExtra, drawnAt: g.drawnAt?.toISOString() ?? null,
-    entryCount, winners,
+    entryCount, participationMilestone: giveawayMilestone(entryCount, g.milestoneStartEntries, social), winners,
   };
 }
 

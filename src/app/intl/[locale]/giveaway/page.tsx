@@ -31,7 +31,7 @@ export default async function Giveaway({ params }: Props) {
         <p lang={currentPrize ? undefined : "en"}>{currentPrize ? t("gw.prizeDetail", "Ten winners each receive one prize. The first five drawn receive a knife and the next five receive a pair of gloves. The organisers announce the exact items with the winners.") : g.prizeText}</p>
         <dl className="panel space-y-2 p-4">
           <div><dt>{t("gw.deadline", "Entries close")}</dt><dd><time dateTime={g.endsAt}>{new Intl.DateTimeFormat(LOCALE_INFO[locale].htmlLang, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }).format(new Date(g.endsAt))} UTC</time></dd></div>
-          <div><dt>{t("gw.count", "Confirmed entries")}</dt><dd>{g.entryCount.toLocaleString(locale)}</dd></div>
+          {g.participationMilestone > 0 && <div><dt>{t("gw.participation", "Reported participation")}</dt><dd><bdi dir="ltr">{g.participationMilestone.toLocaleString(locale)}+</bdi></dd>{g.slug === "christmas-gloves" && <dd className="text-xs text-dim">{t("gw.channels", "Website and social channels")}</dd>}</div>}
         </dl>
         <p>{t("gw.summary", "One entry per person and Steam account. You must meet the age and local eligibility requirements in the official rules. No purchase is necessary.")}</p>
         <Link href="/giveaway/rules" hrefLang="en" className="text-blue-2 underline">{t("gw.rulesEnglish", "Official rules (English)")}</Link>

@@ -651,5 +651,7 @@
   "workshop.Wide scale": "واسعة النطاق",
   "workshop.Win rate gap (percentage points)": "الفجوة في معدل الفوز (نقاط النسبة المئوية)",
   "workshop.Wins": "الفوز",
-  "workshop.Wins above baseline": "الفوز فوق البازلاء"
+  "workshop.Wins above baseline": "الفوز فوق البازلاء",
+  "gw.participation": "المشاركات المُبلّغ عنها",
+  "gw.channels": "الموقع وقنوات التواصل الاجتماعي"
 }

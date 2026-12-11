@@ -651,5 +651,7 @@
   "workshop.Wide scale": "széles skálán",
   "workshop.Win rate gap (percentage points)": "A nyerési aránytávolság (percentage points)",
   "workshop.Wins": "győzelem",
-  "workshop.Wins above baseline": "Győzelem a baselin felett"
+  "workshop.Wins above baseline": "Győzelem a baselin felett",
+  "gw.participation": "Jelentett részvételek",
+  "gw.channels": "Weboldal és közösségi média"
 }

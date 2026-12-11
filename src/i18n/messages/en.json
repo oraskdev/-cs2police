@@ -651,5 +651,7 @@
   "workshop.Wide scale": "Wide scale",
   "workshop.Win rate gap (percentage points)": "Win rate gap (percentage points)",
   "workshop.Wins": "Wins",
-  "workshop.Wins above baseline": "Wins above baseline"
+  "workshop.Wins above baseline": "Wins above baseline",
+  "gw.participation": "Reported participation",
+  "gw.channels": "Website and social channels"
 }
