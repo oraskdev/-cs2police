@@ -20,7 +20,7 @@ async function main() {
   const directory = path.resolve("content/news");
   const slugs = new Set<string>();
   for (const file of (await readdir(directory)).sort()) {
-    if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) continue;
+    if (!/^\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.json$/.test(file)) continue;
     const raw = await readFile(path.join(directory, file), "utf8");
     const articles = z.array(article).min(1).parse(JSON.parse(raw));
     for (const item of articles) {
