@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "CS2-arvonta",
     "description": "Kirjoita ilmainen CS2Police palkinnon piirustus Steam-tilillesi. Tarkista palkinnot, kelpoisuus ja sulkemisaika ennen sisäänpääsyä."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI pudotti FUTin 2–0 ja eteni välieriin Singaporessa",
+    "description": "FUT oli voittanut kuusi ottelua kahdessa edellisessä vaiheessa. NAVI kohtaa G2:n välierässä 12. joulukuuta.",
+    "body": "NAVI voitti FUTin 2–0 PGL Major Singapore 2026 -turnauksen puolivälierässä 10. joulukuuta. FUT oli voittanut kaikki kuusi otteluaan kahdessa edellisessä vaiheessa. Ensimmäinen ottelutappio päätti joukkueen turnauksen. [Puolivälierän tulos](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nKolme entistä NAVI Juniorin pelaajaa kohtasi vanhan organisaationsa: dem0n, Krabeni ja dziugss. FUTin muut pelaajat olivat SunPayus ja xfl0ud. NAVIn kokoonpanossa pelasivat Aleksib, b1t, iM, w0nderful ja Makazze.\n\n## FUTin tie puolivälieriin\n\nToisessa vaiheessa FUT voitti FlyQuestin 13–10 ja 100 Thievesin 13–8. Joukkue varmisti jatkopaikkansa kukistamalla Astraliksen 2–0. Kolmannessa vaiheessa sekä MOUZ että G2 kaatuivat 2–0. Spirit vei yhden kartan, mutta FUT voitti ottelun 2–1. FUT oli siis hävinnyt kartan jo ennen pudotuspelejä, vaikka oli edelleen voittamaton otteluissa.\n\nMaaliskuussa NAVI oli voittanut joukkueiden kohtaamisen 2–1. Sen jälkeen SunPayus ja xfl0ud tulivat FUTiin pelaajien cmtry ja lauNX tilalle. NAVIn otteluennakon mukaan joukkueet eivät olleet kohdanneet muutosten jälkeen.\n\nNAVI kohtaa G2:n välierässä 12. joulukuuta. Sveitsiläinen järjestelmä antoi G2:lle mahdollisuuden jatkaa kolmannen vaiheen FUT-tappiosta huolimatta. FUT puolestaan hävisi NAVIlle pudotuspelissä, josta vain voittaja eteni. [Välierän ottelusivu](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

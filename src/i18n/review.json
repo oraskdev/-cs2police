@@ -20,7 +20,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "pt": {
     "/": "machine",
@@ -42,7 +43,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "ru": {
     "/": "machine",
@@ -64,7 +66,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "de": {
     "/": "machine",
@@ -86,7 +89,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "fr": {
     "/": "machine",
@@ -108,7 +112,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "tr": {
     "/": "machine",
@@ -130,7 +135,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "pl": {
     "/": "machine",
@@ -152,7 +158,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "uk": {
     "/": "machine",
@@ -174,7 +181,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "zh": {
     "/": "machine",
@@ -196,7 +204,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "he": {
     "/": "machine",
@@ -218,7 +227,8 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   },
   "ar": {
     "/": "machine",
@@ -240,6 +250,31 @@
     "/tools/map-academy": "machine",
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
-    "/guides/how-to-report-a-cheater-in-cs2": "machine"
+    "/guides/how-to-report-a-cheater-in-cs2": "machine",
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "bg": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "sv": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "fi": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "el": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "cs": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "it": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "nl": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+  },
+  "ro": {
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
   }
 }

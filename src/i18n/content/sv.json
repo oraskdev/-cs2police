@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "CS2-utlottning",
     "description": "Skriv in den kostnadsfria CS2Police-priset med ditt Steam-konto. Kontrollera priserna, kvalificeringen och stängningstiden innan du går in."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI slår ut FUT med 2–0 och når semifinal i Singapore",
+    "description": "FUT hade vunnit sex matcher i rad i Singapore. Efter kvartsfinalen väntar G2 för NAVI den 12 december.",
+    "body": "NAVI vann med 2–0 mot FUT den 10 december i kvartsfinalen av PGL Major Singapore 2026. FUT hade vunnit samtliga sex matcher under de två föregående etapperna. Lagets första förlust i en match innebar också att turneringen var över. [Kvartsfinalens resultat](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTre tidigare spelare i NAVI Junior ställdes mot sin gamla organisation: dem0n, Krabeni och dziugss. SunPayus och xfl0ud tog de övriga platserna hos FUT. NAVI spelade med Aleksib, b1t, iM, w0nderful och Makazze.\n\n## FUT:s väg till kvartsfinalen\n\nI den andra etappen besegrade FUT först FlyQuest med 13–10 och 100 Thieves med 13–8. Segern med 2–0 mot Astralis säkrade avancemanget. I den tredje etappen slog FUT både MOUZ och G2 med 2–0. Spirit tog en karta, men FUT vann matchen med 2–1. Redan före slutspelet hade FUT alltså förlorat en karta, även om laget fortfarande var obesegrat i matcher.\n\nI mars vann NAVI ett tidigare möte med 2–1. Sedan dess har SunPayus och xfl0ud ersatt cmtry och lauNX hos FUT. Enligt NAVI:s förhandsartikel var kvartsfinalen lagens första möte efter bytena.\n\nNAVI möter G2 i semifinalen den 12 december. G2 kunde gå vidare trots förlusten mot FUT i den tredje etappens schweizersystem. För FUT kom däremot förlusten i utslagsfasen. [Semifinalens matchsida](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

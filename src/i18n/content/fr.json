@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Tirage au sort CS2",
     "description": "Entrez le drapeau de prix CS2Police gratuit avec votre compte Steam. Vérifiez les prix, l’éligibilité et le temps de fermeture avant d’entrer."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI élimine FUT 2–0 et rejoint les demi-finales à Singapour",
+    "description": "FUT avait remporté ses six rencontres des deux phases précédentes. NAVI affrontera G2 le 12 décembre pour une place en finale.",
+    "body": "NAVI a battu FUT 2–0 le 10 décembre en quart de finale du PGL Major Singapore 2026. FUT avait remporté ses six rencontres des deux phases précédentes. Sa première défaite dans une série a mis fin à son parcours. [Résultat du quart de finale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrois anciens de NAVI Junior ont affronté leur ancienne organisation : dem0n, Krabeni et dziugss. SunPayus et xfl0ud complétaient le cinq de FUT. NAVI alignait Aleksib, b1t, iM, w0nderful et Makazze.\n\n## Le parcours de FUT jusqu’aux quarts\n\nLors de la deuxième phase, FUT a battu FlyQuest 13–10 puis 100 Thieves 13–8, avant de valider sa qualification avec un succès 2–0 face à Astralis. En troisième phase, FUT a dominé MOUZ et G2 sur le même score de 2–0. Spirit a pris une carte, mais FUT a remporté la série 2–1. L’équipe avait donc déjà perdu une carte avant les playoffs, tout en restant invaincue en rencontres.\n\nNAVI avait remporté un précédent duel 2–1 en mars. Depuis, SunPayus et xfl0ud avaient remplacé cmtry et lauNX chez FUT. Dans son avant-match, NAVI précisait que les deux équipes ne s’étaient pas encore rencontrées depuis ces changements.\n\nLa demi-finale face à G2 est prévue le 12 décembre. Le système suisse avait permis à G2 de poursuivre son tournoi malgré sa défaite contre FUT en troisième phase. Pour FUT, la défaite contre NAVI est survenue dans le tableau à élimination directe. [Fiche de la demi-finale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

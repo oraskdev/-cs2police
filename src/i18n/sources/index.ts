@@ -7,7 +7,8 @@
  * Their long methodology sections stay in English and are linked, not machine-translated wholesale.
  */
 import catalogEn from "../catalog/en.json";
-import newsEdition from "../../../content/news/2026-12-10.json";
+import december10 from "../../../content/news/2026-12-10.json";
+import december11 from "../../../content/news/2026-12-11.json";
 import { getTool } from "@/tools/registry";
 import { getDepartment } from "@/tools/departments";
 import { getGuide } from "@/content/guides";
@@ -52,8 +53,10 @@ export const NEWS_INDEX = {
   published: "Published",
   empty: "There are no published articles in this language yet.",
 };
+const newsEditions = [...december10, ...december11];
+
 export function newsSource(slug: string) {
-  const item = newsEdition.find((article) => article.slug === slug);
+  const item = newsEditions.find((article) => article.slug === slug);
   if (!item) return null;
   return { title: item.title, description: item.description, body: item.body };
 }

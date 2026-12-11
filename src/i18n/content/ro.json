@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Tombolă CS2",
     "description": "Introduceți desenul gratuit CS2Police cu contul dvs. Steam. Verificați premiile, eligibilitatea și timpul de închidere înainte de intrare."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI învinge FUT cu 2–0 și ajunge în semifinalele de la Singapore",
+    "description": "FUT câștigase toate cele șase meciuri din cele două faze precedente. NAVI va întâlni G2 pe 12 decembrie pentru un loc în finală.",
+    "body": "NAVI a învins FUT cu 2–0 pe 10 decembrie în sferturile de finală ale PGL Major Singapore 2026. FUT câștigase toate cele șase meciuri din cele două faze precedente. Prima serie pierdută a însemnat și eliminarea din turneu. [Rezultatul sfertului de finală](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrei foști jucători de la NAVI Junior s-au întâlnit cu fosta lor organizație: dem0n, Krabeni și dziugss. SunPayus și xfl0ud au completat echipa FUT. Pentru NAVI au jucat Aleksib, b1t, iM, w0nderful și Makazze.\n\n## Drumul lui FUT până în sferturi\n\nÎn faza a doua, FUT a trecut de FlyQuest cu 13–10 și de 100 Thieves cu 13–8, apoi și-a asigurat calificarea cu 2–0 împotriva Astralis. În faza a treia a învins MOUZ și G2, de fiecare dată cu 2–0. Spirit a câștigat o hartă, dar FUT a luat seria cu 2–1. Așadar, înaintea fazei eliminatorii FUT pierduse deja o hartă, deși câștigase toate meciurile.\n\nÎn martie, NAVI câștigase o întâlnire anterioară cu 2–1. Între timp, SunPayus și xfl0ud i-au înlocuit pe cmtry și lauNX în lotul FUT. În prezentarea partidei, NAVI a precizat că echipele nu se mai întâlniseră după aceste schimbări.\n\nÎn semifinala din 12 decembrie, NAVI va juca împotriva G2. Sistemul elvețian i-a permis echipei G2 să continue după înfrângerea cu FUT din faza a treia. Pentru FUT, înfrângerea cu NAVI a venit în faza eliminatorie. [Pagina semifinalei](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

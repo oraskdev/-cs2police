@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Estrazione a premi di CS2",
     "description": "Inserisci il disegno gratuito CS2Police con il tuo account Steam. Verificare i premi, l'elezione e il tempo di chiusura prima dell'ingresso."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI batte FUT 2–0 e raggiunge le semifinali del Major di Singapore",
+    "description": "FUT aveva vinto tutti e sei gli incontri delle due fasi precedenti. Il 12 dicembre NAVI affronterà G2 per un posto in finale.",
+    "body": "Il 10 dicembre NAVI ha battuto FUT 2–0 nei quarti di finale del PGL Major Singapore 2026. FUT aveva vinto tutti e sei gli incontri disputati nelle due fasi precedenti. La prima sconfitta in una serie ha chiuso il suo torneo. [Risultato del quarto di finale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTre ex giocatori di NAVI Junior hanno affrontato la loro vecchia organizzazione: dem0n, Krabeni e dziugss. SunPayus e xfl0ud completavano il quintetto di FUT. NAVI ha schierato Aleksib, b1t, iM, w0nderful e Makazze.\n\n## Il percorso di FUT fino ai quarti\n\nNella seconda fase FUT ha battuto FlyQuest 13–10 e 100 Thieves 13–8, poi ha conquistato la qualificazione con un 2–0 su Astralis. Nella terza fase ha superato sia MOUZ sia G2 per 2–0. Spirit è riuscita a strappare una mappa, ma FUT ha vinto la serie 2–1. Prima dei playoff aveva dunque già perso una mappa, pur avendo vinto ogni incontro.\n\nA marzo NAVI aveva vinto un precedente confronto per 2–1. Da allora SunPayus e xfl0ud avevano preso il posto di cmtry e lauNX in FUT. Nella presentazione del quarto di finale NAVI ha precisato che le squadre non si erano ancora affrontate dopo i cambi.\n\nIl 12 dicembre NAVI incontrerà G2 in semifinale. Il sistema svizzero ha permesso a G2 di proseguire dopo la sconfitta contro FUT nella terza fase. Per FUT, invece, la sconfitta contro NAVI è arrivata nel tabellone a eliminazione diretta. [Scheda della semifinale](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

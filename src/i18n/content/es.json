@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Sorteo de CS2",
     "description": "Introduce el gráfico de premios CS2Police gratuito con su cuenta Steam. Verifique los premios, el tiempo de elegibilidad y la fecha de cierre antes de entrar."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI elimina a FUT por 2–0 y alcanza las semifinales de Singapur",
+    "description": "FUT había ganado sus seis encuentros en las dos fases anteriores. NAVI se enfrentará a G2 el 12 de diciembre por una plaza en la final.",
+    "body": "NAVI venció a FUT por 2–0 el 10 de diciembre en los cuartos de final del PGL Major Singapore 2026. FUT había ganado los seis encuentros que disputó en las dos fases anteriores. Su primera derrota en una serie acabó con su participación en el torneo. [Resultado oficial del cruce](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTres antiguos jugadores de NAVI Junior se enfrentaron a su anterior organización: dem0n, Krabeni y dziugss. SunPayus y xfl0ud completaron el quinteto de FUT. Por NAVI jugaron Aleksib, b1t, iM, w0nderful y Makazze.\n\n## El camino de FUT a cuartos\n\nEn la segunda fase, FUT ganó a FlyQuest por 13–10 y a 100 Thieves por 13–8 antes de asegurar la clasificación con un 2–0 ante Astralis. En la tercera fase venció por 2–0 tanto a MOUZ como a G2. Spirit le arrebató un mapa, pero FUT se llevó la serie por 2–1. Antes de los playoffs había cedido un mapa, aunque seguía invicto en encuentros.\n\nNAVI ya había ganado un duelo entre ambos por 2–1 en marzo. Desde entonces, FUT había incorporado a SunPayus y xfl0ud en sustitución de cmtry y lauNX. Según la previa de NAVI, los equipos aún no se habían enfrentado tras los cambios.\n\nEl 12 de diciembre, NAVI jugará la semifinal contra G2. El formato suizo dio a G2 margen para recuperarse de su derrota ante FUT. Para FUT, en cambio, perder en el cuadro de eliminación directa supuso la despedida. [Ficha de la semifinal](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Losowanie nagród w CS2",
     "description": "Wprowadź darmowe nagrody CS2Police z kontem Steam. Sprawdź nagrody, kwalifikacje i czas zamknięcia przed wejściem."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI pokonuje FUT 2–0 i awansuje do półfinału Majora w Singapurze",
+    "description": "FUT wygrało sześć spotkań w dwóch poprzednich etapach. Po zwycięstwie w ćwierćfinale NAVI zagra z G2 12 grudnia.",
+    "body": "10 grudnia NAVI pokonało FUT 2–0 w ćwierćfinale PGL Major Singapore 2026. FUT wygrało wszystkie sześć spotkań w dwóch poprzednich etapach. Pierwsza przegrana seria zakończyła występ drużyny na turnieju. [Wynik ćwierćfinału](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrzech byłych zawodników NAVI Junior zmierzyło się ze swoją dawną organizacją: dem0n, Krabeni i dziugss. Piątkę FUT uzupełnili SunPayus i xfl0ud. NAVI wystawiło skład Aleksib, b1t, iM, w0nderful i Makazze.\n\n## Droga FUT do ćwierćfinału\n\nW drugim etapie FUT pokonało FlyQuest 13–10 i 100 Thieves 13–8, po czym zapewniło sobie awans zwycięstwem 2–0 nad Astralis. W trzecim etapie wygrało po 2–0 z MOUZ i G2. Spirit zdobyło mapę, ale FUT zwyciężyło w serii 2–1. Jeszcze przed play-offami drużyna straciła więc mapę, choć wciąż miała komplet wygranych meczów.\n\nW marcu NAVI wygrało wcześniejsze spotkanie obu drużyn 2–1. Od tego czasu SunPayus i xfl0ud zastąpili w FUT zawodników cmtry i lauNX. Jak podało NAVI w zapowiedzi, zespoły nie grały ze sobą po tych zmianach.\n\n12 grudnia NAVI zmierzy się w półfinale z G2. System szwajcarski dał G2 szansę na dalszą grę po porażce z FUT w trzecim etapie. FUT przegrało z NAVI już w fazie pucharowej. [Strona półfinału](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

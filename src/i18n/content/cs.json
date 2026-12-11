@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "Slosování o předměty do CS2",
     "description": "Vložte si zdarma CS2Police cenu s účtem Steam. Zkontrolujte ceny, způsobilost a dobu uzavření před vstupem."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI porazili FUT 2–0 a postoupili do semifinále Majoru v Singapuru",
+    "description": "FUT vyhráli všech šest zápasů ve dvou předchozích fázích. Po vítězství ve čtvrtfinále čeká NAVI 12. prosince tým G2.",
+    "body": "NAVI 10. prosince porazili FUT 2–0 ve čtvrtfinále PGL Major Singapore 2026. FUT zvítězili ve všech šesti utkáních ve dvou předchozích fázích. První porážka v sérii znamenala konec jejich účasti na turnaji. [Výsledek čtvrtfinále](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nProti své bývalé organizaci nastoupili tři někdejší hráči NAVI Junior: dem0n, Krabeni a dziugss. Pětici FUT doplnili SunPayus a xfl0ud. Za NAVI hráli Aleksib, b1t, iM, w0nderful a Makazze.\n\n## Cesta FUT do čtvrtfinále\n\nVe druhé fázi FUT porazili FlyQuest 13–10 a 100 Thieves 13–8. Postup si zajistili výhrou 2–0 nad Astralis. Ve třetí fázi zdolali shodně 2–0 týmy MOUZ a G2. Spirit získali mapu, ale FUT vyhráli sérii 2–1. Ještě před play-off tedy FUT přišli o mapu, přestože každý zápas dotáhli do vítězného konce.\n\nV březnu vyhráli předchozí vzájemný zápas NAVI 2–1. Od té doby SunPayus a xfl0ud v sestavě FUT nahradili hráče cmtry a lauNX. Podle předzápasové zprávy NAVI se týmy po těchto změnách dosud neutkaly.\n\nV semifinále 12. prosince čeká NAVI soupeř G2. Švýcarský systém umožnil G2 pokračovat po porážce od FUT ve třetí fázi. FUT už proti NAVI hráli vyřazovací zápas, po němž se do turnaje vrátit nemohli. [Semifinálové utkání](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }

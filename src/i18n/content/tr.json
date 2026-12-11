@@ -699,5 +699,10 @@
   "/giveaway": {
     "title": "CS2 çekilişi",
     "description": "Ücretsiz CS2Police ödül çizimini Steam hesabınızla girin. Giriş öncesi ödül, uygunluk ve kapanma saatlerini kontrol edin."
+  },
+  "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": {
+    "title": "NAVI, FUT’u 2–0 yenerek Singapur Major’da yarı finale çıktı",
+    "description": "Önceki iki aşamada altı maçını da kazanan FUT çeyrek finalde elendi. NAVI, 12 Aralık’ta yarı finalde G2 ile karşılaşacak.",
+    "body": "NAVI, 10 Aralık’ta PGL Major Singapore 2026 çeyrek finalinde FUT’u 2–0 yendi. FUT önceki iki aşamada oynadığı altı maçın tamamını kazanmıştı. Kaybettiği ilk seri, turnuvadaki son maçı oldu. [Çeyrek final sonucu](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nFUT kadrosunda üç eski NAVI Junior oyuncusu vardı: dem0n, Krabeni ve dziugss. Bu üçlüye SunPayus ve xfl0ud eşlik etti. NAVI ise Aleksib, b1t, iM, w0nderful ve Makazze ile oynadı.\n\n## FUT çeyrek finale nasıl geldi?\n\nFUT ikinci aşamada FlyQuest’i 13–10, 100 Thieves’i 13–8 yendi. Astralis karşısında aldığı 2–0’lık galibiyetle tur atladı. Üçüncü aşamada hem MOUZ hem de G2 karşısında 2–0 kazandı. Spirit bir harita alsa da seriyi 2–1 kazanan FUT oldu. Böylece FUT, play-off öncesinde bir harita kaybetmiş olmasına rağmen bütün maçlarından galip ayrıldı.\n\nMart ayındaki önceki karşılaşmayı NAVI 2–1 kazanmıştı. O tarihten sonra FUT kadrosunda cmtry ve lauNX ayrılırken SunPayus ve xfl0ud takıma katıldı. NAVI’nin maç öncesi yazısına göre iki takım bu değişikliklerden sonra henüz karşılaşmamıştı.\n\nNAVI, 12 Aralık’taki yarı finalde G2 ile oynayacak. İsviçre sistemi sayesinde G2, üçüncü aşamada FUT’a kaybettikten sonra turnuvaya devam edebilmişti. FUT’un NAVI karşısındaki mağlubiyeti ise tek elemeli aşamada geldi. [Yarı final maç sayfası](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
   }
 }
