@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} — ${TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description: "Independent CS2 community toolkit: check Steam profiles and VAC bans, prepare a proper cheater report, and tune your settings with 50+ free tools.",
   applicationName: SITE_NAME,
+  icons: { icon: { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" } },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false },
   verification: { google: env.googleVerification, other: env.bingVerification ? { "msvalidate.01": env.bingVerification } : undefined },
