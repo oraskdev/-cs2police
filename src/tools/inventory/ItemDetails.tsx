@@ -15,6 +15,7 @@ function GameImage({ inspect }: { inspect: string }) {
   const [message, setMessage] = useState("");
   const [image, setImage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   useEffect(() => {
     if (!start) return;
     const controller = new AbortController();
@@ -51,6 +52,17 @@ function GameImage({ inspect }: { inspect: string }) {
     {image ? <img src={image} alt="In-game render of the selected copy" className="w-full rounded-lg" /> :
       <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => { setBusy(true); setMessage("Requesting the in-game image…"); setStart(n => n + 1); }}>View in-game image</button>}
     {message && <p role="status" className="mt-2 text-sm text-mute">{message}</p>}
+    {message && !busy && !image && <div className="mt-3 space-y-2 text-sm">
+      <p className="text-mute">You can also paste this copy’s inspect link into CS2 Inspects to render it in your browser.</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn-ghost btn-sm" onClick={async () => {
+          try { await navigator.clipboard.writeText(inspect); setCopyState("copied"); }
+          catch { setCopyState("manual"); }
+        }}>{copyState === "copied" ? "Inspect link copied" : "Copy inspect link"}</button>
+        <a href="https://inspectskins.com/screenshots" className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Open screenshot viewer</a>
+      </div>
+      {copyState === "manual" && <input aria-label="Inspect link to copy" className="input mono" readOnly value={inspect} onFocus={e => e.currentTarget.select()} />}
+    </div>}
   </div>;
 }
 
