@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "CS2Police | Tjek Steam-profiler og VAC-udelukkelser i CS2",
+    "ogTitle": "Tjek en CS2-spillers Steam-profil",
+    "description": "Slå en Steam-profil op, se offentlige spil- og VAC-udelukkelser, og læs, hvordan du selv indsender en anmeldelse i CS2 eller på Steam.",
+    "eyebrow": "Værktøjer til CS2",
+    "h1a": "Tjek en",
+    "h1b": "CS2-spiller",
+    "lead": "Indsæt et profillink eller et SteamID. Se spillerens offentlige oplysninger, før du eventuelt indsender en anmeldelse.",
+    "popularSearches": "Populære søgninger",
+    "links": {
+      "reportTool": "Forbered en anmeldelse",
+      "reportBots": "Om anmeldelsesbots i CS2",
+      "vac": "Tjek VAC-udelukkelser",
+      "profile": "Slå en Steam-profil op",
+      "guide": "Sådan anmelder du snyd i CS2"
+    },
+    "bullets": [
+      "Sagen gemmes med betalt sagsopfølgning",
+      "Opfølgning i 90 dage",
+      "Du skal aldrig oplyse din Steam-adgangskode",
+      "Anmeld kun noget, du selv har observeret"
+    ],
+    "figures": {
+      "label": "Aktuelle tal",
+      "players": "CS2-spillere online nu",
+      "playersSource": "Steam Web API, opdateres hvert femte minut",
+      "playersMissing": "Steam har ikke oplyst et antal",
+      "unavailable": "Utilgængelig",
+      "tools": "Gratis værktøjer",
+      "toolsSub": "Med test og kilder",
+      "commands": "Dokumenterede konsolkommandoer",
+      "commandsSub": "Kontrolleret til CS2",
+      "maps": "Baner med positionsnavne",
+      "mapsSub": "Tegnede oversigtskort"
+    },
+    "popular": {
+      "eyebrow": "Populære værktøjer",
+      "title": "Værktøjer til din næste kamp",
+      "lead": "Brug værktøjerne gratis uden konto. På hver side finder du beregningsmetoden eller datakilden.",
+      "all": "Alle {n} værktøjer"
+    },
+    "how": {
+      "eyebrow": "Sådan gør du",
+      "title": "Fra observation til anmeldelse i tre trin",
+      "step": "Trin {n}",
+      "steps": [
+        {
+          "t": "Kontrollér kontoen",
+          "d": "Indsæt et profillink eller et SteamID. Vi bekræfter kontoen via Steams officielle web-API og viser offentlige udelukkelser."
+        },
+        {
+          "t": "Indsend din anmeldelse",
+          "d": "Indsend selv anmeldelsen i spillet eller på Steam-profilen. Beskriv det, du har set."
+        },
+        {
+          "t": "Følg sagen",
+          "d": "Med betalt sagsopfølgning gemmes sagen på din konto. I 90 dage følger vi offentlige ændringer og giver besked, hvis der registreres en udelukkelse."
+        }
+      ],
+      "note": "Vælg Mass Report, hvis du vil gemme sagen og følge udviklingen i 90 dage.",
+      "noteLink": "Åbn anmeldelsessiden"
+    },
+    "mass": {
+      "eyebrow": "Mass Report",
+      "title": "Sagsopfølgning og offentlige udelukkelser",
+      "lead": "Med den valgfrie betalingstjeneste kan du følge ændringer i Steams offentlige oplysninger om udelukkelser i 90 dage.",
+      "cards": [
+        {
+          "t": "Indsend anmeldelsen på Steam",
+          "d": "Du indsender selv anmeldelsen. CS2Police kan ikke love et bestemt udfald. Afgørelsen ligger hos Valve eller spiludvikleren."
+        },
+        {
+          "t": "Sagen gemmes på din konto",
+          "d": "Spiller, SteamID og begrundelse gemmes, når du opretter sagen, så du kan finde oplysningerne igen."
+        },
+        {
+          "t": "Opfølgning i 90 dage",
+          "d": "Efter betaling kontrollerer vi i 90 dage, om en VAC-, spil- eller fællesskabsudelukkelse bliver synlig, og giver dig besked ved en ændring."
+        }
+      ],
+      "cta": "Åbn sagsopfølgning"
+    },
+    "guides": {
+      "eyebrow": "Vejledninger",
+      "title": "Indstillinger, fejlfinding og forklaringer",
+      "all": "Alle vejledninger",
+      "englishNote": "Det samlede arkiv er på engelsk."
+    },
+    "faqHead": {
+      "eyebrow": "Ofte stillede spørgsmål",
+      "title": "Spørgsmål og svar",
+      "lead": "Læs om anmeldelse af spillere og opfølgning på offentlige udelukkelser."
+    },
+    "faq": [
+      {
+        "q": "Er CS2Police en anmeldelsesbot?",
+        "a": "CS2Police hjælper med at forberede sagen. Du indsender selv anmeldelsen i spillet eller på Steam."
+      },
+      {
+        "q": "Hvem træffer afgørelsen?",
+        "a": "Valve håndterer VAC-udelukkelser. Spiludvikleren håndterer spiludelukkelser."
+      },
+      {
+        "q": "Får jeg besked, hvis spilleren bliver udelukket?",
+        "a": "Med betalt opfølgning kontrollerer vi de offentlige oplysninger i 90 dage og giver besked ved en ny VAC-, spil- eller fællesskabsudelukkelse. Opfølgningen er en betalt funktion."
+      },
+      {
+        "q": "Er CS2Police tilknyttet Valve, Steam eller politiet?",
+        "a": "CS2Police er en uafhængig fællesskabstjeneste. Navnet henviser til fairplay."
+      },
+      {
+        "q": "Skal jeg logge ind?",
+        "a": "Du kan tjekke profiler, forberede anmeldelser og bruge beregnere uden konto. Log ind med Steam for at gemme private sager, følge ændringer eller købe udvidet sagsopfølgning."
+      },
+      {
+        "q": "Hvad deler Steam ved login?",
+        "a": "Steam bekræfter dit offentlige SteamID. Du skal aldrig give os din adgangskode, Steam Guard-koder eller sessionscookies."
+      },
+      {
+        "q": "Hvor kommer oplysningerne fra?",
+        "a": "Profiloplysninger og offentlige udelukkelser kommer fra Steams officielle web-API. Vi viser hentetidspunktet og angiver, hvis oplysningerne er utilgængelige."
+      }
+    ]
+  },
+  "/guides/change-mouse-dpi-keep-cs2-sensitivity": {
+    "title": "Behold din følsomhed i CS2, når du skifter musens DPI",
+    "description": "Beregn din nye musefølsomhed i CS2, når du skifter DPI. Følg regneeksemplet og afprøv drejeafstanden på en træningsbane.",
+    "summary": "Gang musens hidtidige DPI med din følsomhed i CS2, og dividér med det nye DPI-tal. Så bevarer du samme drejeafstand uden zoom, hvis de øvrige indstillinger er de samme.",
+    "sections": [
+      {
+        "heading": "Skriv de to værdier ned",
+        "body": "Find det aktive DPI-trin på musen eller i dens software. En mus, der understøtter 26.000 DPI, kan sagtens være indstillet til 800. Skriv også din musefølsomhed i CS2 ned. Skifter softwaren automatisk profil, når spillet åbner, skal du bruge DPI-værdien fra spilprofilen."
+      },
+      {
+        "heading": "Beregn den nye følsomhed",
+        "body": "Med 800 DPI og en følsomhed på 1,2 får du 960 eDPI. Skifter du til 1600 DPI, giver 960 delt med 1600 en følsomhed på 0,6. Skifter du fra 800 til 400 DPI, er resultatet 2,4. Behold samme zoomfaktor og vandrette drejeindstilling, mens du tester. Kontrollér tallene med [eDPI-beregneren](/edpi-calculator)."
+      },
+      {
+        "heading": "Afprøv resultatet på en træningsbane",
+        "body": "Sigt mod et fast punkt uden zoom. Markér musens startposition, og flyt den en afmålt afstand sidelæns. Gentag fra samme punkt med de nye indstillinger. Ender du et andet sted, så tjek DPI-trin, decimaltegn og automatisk profilskift. En ny mus kan føles anderledes på grund af vægt, glidefødder og greb."
+      }
+    ],
+    "faq": []
+  },
+  "/guides/steam-profile-url-vs-trade-link": {
+    "title": "Hvilket Steam-link skal du bruge til et profiltjek i CS2?",
+    "description": "Se forskel på et profillink og et handelslink i Steam, og kontrollér spillerens konto, når flere bruger samme navn.",
+    "summary": "Et profiltjek bruger et link til spillerens Steam-fællesskabsprofil eller et SteamID64. Åbn spillerens profil, og kopiér adressen. Hvis linket åbner et byttetilbud, har du kopieret et handelslink.",
+    "sections": [
+      {
+        "heading": "Læs stien efter domænet",
+        "body": "En profiladresse på steamcommunity.com har normalt /profiles/ efterfulgt af et numerisk SteamID64 eller /id/ efterfulgt af et selvvalgt navn. Begge fører til en profil. En adresse med /tradeoffer/new/ åbner et byttetilbud og kan indeholde et token. Undlad at dele den i offentlige anmeldelser og skærmbilleder."
+      },
+      {
+        "heading": "Kontrollér den valgte konto",
+        "body": "To spillere kan have samme navn og avatar. Åbn profilen fra kampen eller resultattavlen. Sammenlign kontoens SteamID64 med resultatet fra [Steam-profiltjekket](/steam-profile-checker). Nummeret følger kontoen, også når spilleren ændrer visningsnavn. Privatlivsindstillinger kan begrænse, hvilke oplysninger du kan se."
+      },
+      {
+        "heading": "Hvis en præmie skal leveres",
+        "body": "Ved levering af et skin kan afsenderen have brug for dit handelslink for at sende et tilbud. Indtast kun linket i det private felt til formålet, efter du har kontrolleret siden. Et profiltjek kræver kun profiladressen. Del aldrig adgangskode eller Steam Guard-kode. Gennemgå genstandene i Steam, før du godkender et tilbud."
+      }
+    ],
+    "faq": []
+  }
+}

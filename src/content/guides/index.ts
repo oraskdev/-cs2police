@@ -3,7 +3,10 @@ import { GUIDES_A } from "./a";
 import { GUIDES_B } from "./b";
 import { GUIDES_C } from "./c";
 
-export const GUIDES: Guide[] = [...GUIDES_A, ...GUIDES_B, ...GUIDES_C];
+import { guide as dpiGuide } from "./change-mouse-dpi-keep-cs2-sensitivity";
+import { guide as profileLinkGuide } from "./steam-profile-url-vs-trade-link";
+
+export const GUIDES: Guide[] = [...GUIDES_A, ...GUIDES_B, ...GUIDES_C, dpiGuide, profileLinkGuide];
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);

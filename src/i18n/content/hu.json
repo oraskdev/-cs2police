@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "CS2Police | Steam-profilok és VAC-tiltások ellenőrzése",
+    "ogTitle": "CS2-játékos Steam-profiljának ellenőrzése",
+    "description": "Ellenőrizd a Steam-profil nyilvános adatait és tiltásait, és nézd meg, hogyan jelenthetsz egy játékost a CS2-ben vagy a Steamen.",
+    "eyebrow": "CS2-eszközök",
+    "h1a": "CS2-játékos",
+    "h1b": "ellenőrzése",
+    "lead": "Illeszd be a Steam-profil címét vagy a SteamID-t. Ellenőrizd a nyilvános adatokat és tiltásokat, mielőtt bejelentést teszel.",
+    "popularSearches": "Gyakori keresések",
+    "links": {
+      "reportTool": "Bejelentés előkészítése",
+      "reportBots": "Mik azok a bejelentőbotok?",
+      "vac": "VAC-tiltások ellenőrzése",
+      "profile": "Steam-profil keresése",
+      "guide": "Hogyan jelenthetsz csalást a CS2-ben?"
+    },
+    "bullets": [
+      "Fizetős követésnél az ügy mentésre kerül",
+      "90 napos utánkövetés",
+      "Steam-jelszót soha nem kérünk",
+      "Csak azt jelentsd, amit magad is láttál"
+    ],
+    "figures": {
+      "label": "Aktuális adatok",
+      "players": "CS2-játékosok jelenleg online",
+      "playersSource": "Steam Web API, ötpercenkénti frissítéssel",
+      "playersMissing": "A Steam nem adott meg játékosszámot",
+      "unavailable": "Nem elérhető",
+      "tools": "Ingyenes eszközök",
+      "toolsSub": "Teszttel és forrásmegjelöléssel",
+      "commands": "Dokumentált konzolparancsok",
+      "commandsSub": "CS2-höz ellenőrizve",
+      "maps": "Pályák pozíciónevekkel",
+      "mapsSub": "Saját készítésű térképek"
+    },
+    "popular": {
+      "eyebrow": "Népszerű eszközök",
+      "title": "Eszközök a következő meccshez",
+      "lead": "Minden eszköz ingyenes és fiók nélkül használható. Az oldalán megtalálod a képletet vagy az adatforrást.",
+      "all": "Mind a(z) {n} eszköz"
+    },
+    "how": {
+      "eyebrow": "Így működik",
+      "title": "A megfigyeléstől a bejelentésig három lépésben",
+      "step": "{n}. lépés",
+      "steps": [
+        {
+          "t": "Ellenőrizd a fiókot",
+          "d": "Illeszd be a profilcímet vagy a SteamID-t. A Steam hivatalos webes API-jával ellenőrizzük a fiókot, és megmutatjuk a nyilvános tiltásokat."
+        },
+        {
+          "t": "Küldd el a bejelentést",
+          "d": "A játékban vagy a Steam-profilon te magad küldöd el a bejelentést. Írd le, amit láttál."
+        },
+        {
+          "t": "Kövesd az ügyet",
+          "d": "Fizetős követésnél az ügy a fiókodba kerül. A nyilvános tiltásokat 90 napig figyeljük, és jelezzük, ha új tiltás jelenik meg."
+        }
+      ],
+      "note": "A Mass Report lehetőséggel mentheted az ügyet, és 90 napig követheted a tiltások változását.",
+      "noteLink": "Bejelentési oldal megnyitása"
+    },
+    "mass": {
+      "eyebrow": "Mass Report",
+      "title": "Ügykövetés és nyilvános tiltások",
+      "lead": "A választható fizetős ügykövetés 90 napig figyeli a nyilvános Steam-tiltások változását.",
+      "cards": [
+        {
+          "t": "Küldd el a bejelentést a Steamen",
+          "d": "A bejelentést te küldöd el. A CS2Police nem ígérhet konkrét eredményt. A döntést a Valve vagy a játék fejlesztője hozza meg."
+        },
+        {
+          "t": "Az ügy megmarad a fiókodban",
+          "d": "Az ügy indításakor elmentjük a játékost, a SteamID-t és az indokot, így később is megtalálod őket."
+        },
+        {
+          "t": "90 napos utánkövetés",
+          "d": "Fizetés után 90 napig ellenőrizzük a nyilvános tiltásokat, és jelezzük, ha VAC-, játék- vagy közösségi tiltás jelenik meg."
+        }
+      ],
+      "cta": "Ügykövetés megnyitása"
+    },
+    "guides": {
+      "eyebrow": "Útmutatók",
+      "title": "Beállítások, hibaelhárítás és magyarázatok",
+      "all": "Összes útmutató",
+      "englishNote": "A teljes gyűjtemény angol nyelvű."
+    },
+    "faqHead": {
+      "eyebrow": "Gyakori kérdések",
+      "title": "Kérdések és válaszok",
+      "lead": "Tudd meg, hol tehetsz bejelentést, és hogyan működik a nyilvános tiltások követése."
+    },
+    "faq": [
+      {
+        "q": "A CS2Police egy bejelentőbot?",
+        "a": "A CS2Police segít az ügy előkészítésében. A bejelentést a játékban vagy a Steamen te küldöd el."
+      },
+      {
+        "q": "Ki dönt a tiltásról?",
+        "a": "A VAC-tiltásokról a Valve dönt. A játéktiltásokat az adott játék fejlesztője kezeli."
+      },
+      {
+        "q": "Kapok értesítést az új tiltásról?",
+        "a": "Fizetős követésnél 90 napig ellenőrizzük a nyilvános adatokat, és értesítünk új VAC-, játék- vagy közösségi tiltás esetén. Az ingyenes bejelentéshez külön igényelhető a követés."
+      },
+      {
+        "q": "Kapcsolatban áll a CS2Police a Valve-val, a Steammel vagy a rendőrséggel?",
+        "a": "A CS2Police független közösségi szolgáltatás. A név a sportszerű játékra utal."
+      },
+      {
+        "q": "Be kell jelentkeznem?",
+        "a": "A profilkeresés, a bejelentés előkészítése és a kalkulátorok fiók nélkül használhatók. Privát ügyek mentéséhez, a tiltásfigyelőhöz és a fizetős ügykövetéshez Steam-bejelentkezés szükséges."
+      },
+      {
+        "q": "Mit láttok, ha a Steammel jelentkezem be?",
+        "a": "A Steam a nyilvános SteamID-det igazolja. Jelszót, Steam Guard-kódot és munkamenetsütit soha nem kérünk."
+      },
+      {
+        "q": "Honnan származnak az adatok?",
+        "a": "A profiladatok és a tiltások a Steam hivatalos webes API-jából származnak. Feltüntetjük a lekérés idejét, és jelezzük, ha az adatok éppen nem érhetők el."
+      }
+    ]
+  },
+  "/guides/change-mouse-dpi-keep-cs2-sensitivity": {
+    "title": "Hogyan marad azonos a CS2 érzékenysége DPI-váltáskor?",
+    "description": "Számítsd ki az új CS2-es egérérzékenységet DPI-váltáskor, majd egy gyakorlópályán ellenőrizd, hogy ugyanakkora egérmozdulatra ugyanannyit fordulsz-e.",
+    "summary": "Szorozd meg a régi DPI-t a régi játékbeli érzékenységgel, majd oszd el az új DPI-vel. Ha a többi beállítás változatlan, nagyítás nélkül azonos távolságú egérmozgásra ugyanannyit fordulsz.",
+    "sections": [
+      {
+        "heading": "Írd fel mindkét értéket",
+        "body": "Keresd meg az aktív DPI-fokozatot az egéren vagy a hozzá tartozó szoftverben. Egy 26 000 DPI-re képes egér is működhet 800 DPI-n. Jegyezd fel a CS2-ben beállított érzékenységet is. Ha játékindításkor automatikusan profilt vált az egér, a CS2-höz tartozó profil értékével számolj."
+      },
+      {
+        "heading": "Számold ki az új érzékenységet",
+        "body": "800 DPI és 1,2-es érzékenység szorzata 960 eDPI. Ha 1600 DPI-re váltasz, 960 osztva 1600-zal 0,6-os érzékenységet ad. Ha 800-ról 400 DPI-re váltasz, az eredmény 2,4. A próba során hagyd a nagyítási szorzót és a vízszintes forgatás beállítását a régi értéken. Az [eDPI-kalkulátorral](/edpi-calculator) ellenőrizheted a számítást."
+      },
+      {
+        "heading": "Próbáld ki egy gyakorlópályán",
+        "body": "Nagyítás nélkül célozz egy fix pontra. Jelöld meg az egér kezdőhelyét a padon, és mozgasd oldalra egy kimért távolságra. Az új beállításokkal ismételd meg ugyanonnan. Eltérésnél ellenőrizd a DPI-fokozatot, a tizedesjelet és a profilváltást. Egy másik egér súlya, talpa és fogása azonos fordulási szög mellett is más érzetet adhat."
+      }
+    ],
+    "faq": []
+  },
+  "/guides/steam-profile-url-vs-trade-link": {
+    "title": "Melyik Steam-link kell egy CS2-es profil ellenőrzéséhez?",
+    "description": "Ismerd fel a Steam-profillinket és a csereajánlati linket, és azonosítsd a megfelelő fiókot akkor is, ha két játékos neve megegyezik.",
+    "summary": "A profil ellenőrzéséhez a játékos Steam közösségi profiljának címe vagy a SteamID64 szükséges. Nyisd meg a profilt, és másold ki a címét. A csereajánlatot megnyitó link más célra szolgál.",
+    "sections": [
+      {
+        "heading": "Nézd meg a domain utáni részt",
+        "body": "A steamcommunity.com profilcímében általában /profiles/ és egy számszerű SteamID64, vagy /id/ és egy egyéni név szerepel. Mindkettő profilra vezet. A /tradeoffer/new/ útvonal csereajánlatot nyit meg, és a cím tokent is tartalmazhat. Nyilvános bejelentésből és képernyőképből hagyd ki a cserelinket."
+      },
+      {
+        "heading": "Ellenőrizd a kiválasztott fiókot",
+        "body": "Többen is használhatnak azonos nevet és avatárt. A meccsből vagy az eredményjelzőről nyisd meg a játékos profilját. Vesd össze a SteamID64-et a [Steam-profilkereső](/steam-profile-checker) találatával. A számszerű azonosító névváltás után is ugyanahhoz a fiókhoz tartozik. Az adatvédelmi beállítások korlátozhatják a látható adatokat."
+      },
+      {
+        "heading": "Amikor nyereményt küldenek",
+        "body": "Egy skin átadásához külön kérhetik a cserelinkedet, hogy ajánlatot küldhessenek. Ellenőrizd az oldalt, és a linket csak az erre szolgáló privát mezőbe írd. Profilkereséshez elég a profilcím. A jelszavadat és a Steam Guard kódodat egyikhez sem kell átadnod. Jóváhagyás előtt nézd át az ajánlat tartalmát a Steamben."
+      }
+    ],
+    "faq": []
+  }
+}

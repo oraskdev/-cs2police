@@ -704,5 +704,45 @@
     "title": "NAVI vence a FUT por 2–0 e chega à semifinal do Major em Singapura",
     "description": "A FUT venceu seus seis confrontos nas duas fases anteriores. A NAVI agora enfrenta a G2 em 12 de dezembro por uma vaga na final.",
     "body": "A NAVI venceu a FUT por 2–0 em 10 de dezembro, nas quartas de final do PGL Major Singapore 2026. A FUT havia ganhado os seis confrontos das duas fases anteriores. A primeira derrota em uma série encerrou sua participação. [Resultado das quartas de final](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nTrês ex-jogadores da NAVI Junior enfrentaram sua antiga organização: dem0n, Krabeni e dziugss. SunPayus e xfl0ud completaram a escalação da FUT. A NAVI jogou com Aleksib, b1t, iM, w0nderful e Makazze.\n\n## A campanha da FUT até as quartas\n\nNa segunda fase, a FUT venceu a FlyQuest por 13–10 e a 100 Thieves por 13–8. Depois, garantiu a classificação vencendo a Astralis por 2–0. Na terceira fase, superou a MOUZ e a G2 por 2–0 em ambos os confrontos. A Spirit conseguiu levar um mapa, mas a FUT fechou a série em 2–1. A campanha já tinha uma derrota em mapa, embora o time ainda estivesse invicto em séries.\n\nEm março, a NAVI havia vencido outro encontro por 2–1. Desde então, SunPayus e xfl0ud substituíram cmtry e lauNX na FUT. Segundo a prévia da NAVI, as equipes ainda não haviam se enfrentado após as mudanças.\n\nA semifinal contra a G2 será em 12 de dezembro. O sistema suíço permitiu que a G2 continuasse no torneio depois de perder para a FUT na terceira fase. Já a derrota da FUT veio na etapa de eliminação direta. [Partida da semifinal](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
+  },
+  "/guides/change-mouse-dpi-keep-cs2-sensitivity": {
+    "title": "Como manter a sensibilidade do CS2 ao mudar o DPI do mouse",
+    "description": "Calcule a nova sensibilidade ao trocar o DPI do mouse e confira em um mapa de treino se o mesmo movimento ainda produz o mesmo giro no CS2.",
+    "summary": "Multiplique o DPI antigo pela sensibilidade antiga no CS2 e divida pelo novo DPI. Mantendo os outros ajustes, a distância que o mouse percorre para girar sem zoom será a mesma.",
+    "sections": [
+      {
+        "heading": "Anote os dois valores antes da troca",
+        "body": "Veja qual nível de DPI está ativo no mouse ou no software dele. Um mouse anunciado com até 26.000 DPI pode estar configurado para 800. Anote também a sensibilidade usada no CS2. Se o software trocar de perfil ao abrir o jogo, use o DPI desse perfil."
+      },
+      {
+        "heading": "Calcule a nova sensibilidade",
+        "body": "Com 800 DPI e sensibilidade 1,2, o produto é 960 eDPI. Ao mudar para 1600 DPI, divida 960 por 1600 para chegar a 0,6. Se reduzir de 800 para 400 DPI, o resultado será 2,4. Mantenha o multiplicador de zoom e o ajuste de rotação horizontal durante o teste. Confira a conta na [calculadora de eDPI](/edpi-calculator)."
+      },
+      {
+        "heading": "Faça o teste em um mapa de treino",
+        "body": "Sem zoom, mire em um ponto fixo. Marque a posição inicial do mouse no tapete e mova uma distância conhecida para o lado. Repita a partir do mesmo ponto após a troca. Se o giro terminar em outra direção, revise o DPI ativo, a casa decimal e a troca automática de perfil. Peso, pés e pegada também alteram a sensação ao trocar de mouse."
+      }
+    ],
+    "faq": []
+  },
+  "/guides/steam-profile-url-vs-trade-link": {
+    "title": "Qual link da Steam usar para conferir um perfil de CS2?",
+    "description": "Saiba distinguir o endereço de perfil do link de troca da Steam e confira a conta certa quando dois jogadores usam o mesmo nome e avatar.",
+    "summary": "Para consultar uma conta, use o endereço do perfil na Comunidade Steam ou o SteamID64. Abra o perfil do jogador e copie o endereço. O link que abre uma proposta de troca serve para outra finalidade.",
+    "sections": [
+      {
+        "heading": "Leia o caminho depois do domínio",
+        "body": "Em steamcommunity.com, um perfil costuma ter /profiles/ seguido do SteamID64 numérico ou /id/ seguido de um nome personalizado. Os dois caminhos levam ao perfil. Um endereço com /tradeoffer/new/ abre uma proposta de troca e pode conter um token. Evite expor esse link em denúncias públicas e capturas de tela."
+      },
+      {
+        "heading": "Confira a conta selecionada",
+        "body": "Dois jogadores podem usar o mesmo nome e avatar. Abra o perfil pela partida ou pelo placar. Compare o SteamID64 da conta com o resultado do [verificador de perfil Steam](/steam-profile-checker). O número continua ligado à conta mesmo quando o jogador muda o nome de exibição. As opções de privacidade podem limitar os dados públicos."
+      },
+      {
+        "heading": "Quando um sorteio pedir outro link",
+        "body": "Para entregar uma skin, o remetente pode precisar do seu link de troca para enviar a oferta. Confira o site e coloque o link apenas no campo privado destinado à entrega. Para consultar um perfil, basta a URL do perfil. Nunca passe sua senha nem um código do Steam Guard. Confira os itens na Steam antes de confirmar a troca."
+      }
+    ],
+    "faq": []
   }
 }

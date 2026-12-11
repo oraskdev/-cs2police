@@ -704,5 +704,45 @@
     "title": "NAVI schlägt FUT 2–0 und erreicht das Major-Halbfinale in Singapur",
     "description": "FUT hatte in Singapur sechs Begegnungen in Folge gewonnen. Nach dem Viertelfinalsieg trifft NAVI am 12. Dezember auf G2.",
     "body": "NAVI hat FUT am 10. Dezember im Viertelfinale des PGL Major Singapore 2026 mit 2–0 besiegt. FUT hatte alle sechs Begegnungen in den beiden vorangegangenen Turnierphasen gewonnen. Mit der ersten Niederlage in einer Serie schied das Team aus. [Spielbericht mit Endstand](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nDrei ehemalige Spieler von NAVI Junior traten gegen ihre frühere Organisation an: dem0n, Krabeni und dziugss. SunPayus und xfl0ud komplettierten das Aufgebot von FUT. Für NAVI spielten Aleksib, b1t, iM, w0nderful und Makazze.\n\n## Wie FUT das Viertelfinale erreichte\n\nIn der zweiten Phase gewann FUT zunächst 13–10 gegen FlyQuest und 13–8 gegen 100 Thieves. Ein 2–0 gegen Astralis sicherte das Weiterkommen. In der dritten Phase besiegte FUT MOUZ und G2 jeweils 2–0. Spirit gelang ein Kartensieg, doch FUT gewann die Serie 2–1. FUT hatte also vor den Playoffs bereits eine Karte abgegeben, alle Begegnungen aber für sich entschieden.\n\nIm März hatte NAVI ein früheres Duell mit 2–1 gewonnen. In der Zwischenzeit ersetzten SunPayus und xfl0ud bei FUT die Spieler cmtry und lauNX. Laut NAVIs Vorschau war das Viertelfinale die erste Begegnung seit den Wechseln.\n\nAm 12. Dezember trifft NAVI auf G2. Die Niederlage gegen FUT in der dritten Phase konnte G2 dank des Schweizer Systems noch ausgleichen. Für FUT gab es nach der Niederlage in der K.-o.-Runde kein weiteres Spiel. [Halbfinal-Ansetzung](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
+  },
+  "/guides/change-mouse-dpi-keep-cs2-sensitivity": {
+    "title": "CS2-Empfindlichkeit beim Wechsel der Maus-DPI beibehalten",
+    "description": "Berechne die neue Empfindlichkeit beim Wechsel der Maus-DPI und prüfe auf einer Übungskarte, ob dieselbe Mausbewegung zur gleichen Drehung führt.",
+    "summary": "Multipliziere die bisherigen DPI mit der bisherigen CS2-Empfindlichkeit und teile durch die neuen DPI. Bei sonst gleichen Einstellungen bleibt der Mausweg für eine Drehung ohne Zoom gleich.",
+    "sections": [
+      {
+        "heading": "Beide Ausgangswerte aufschreiben",
+        "body": "Lies die aktive DPI-Stufe an der Maus oder in ihrer Software ab. Eine Maus mit maximal 26.000 DPI kann auf 800 eingestellt sein. Notiere zusätzlich die Empfindlichkeit in CS2. Wechselt die Software beim Spielstart das Profil, verwende die DPI aus dem Spielprofil."
+      },
+      {
+        "heading": "Die neue Empfindlichkeit berechnen",
+        "body": "800 DPI mal 1,2 ergeben 960 eDPI. Beim Wechsel auf 1600 DPI teilst du 960 durch 1600 und erhältst 0,6. Beim Wechsel von 800 auf 400 DPI sind es 2,4. Lass den Zoom-Multiplikator und die Einstellung für die horizontale Drehung während des Vergleichs gleich. Mit dem [eDPI-Rechner](/edpi-calculator) kannst du das Ergebnis prüfen."
+      },
+      {
+        "heading": "Auf einer Übungskarte vergleichen",
+        "body": "Visiere ohne Zoom einen festen Punkt an. Markiere die Startposition auf dem Mauspad und bewege die Maus eine abgemessene Strecke seitwärts. Wiederhole den Versuch mit den neuen Werten. Endet die Drehung deutlich woanders, prüfe DPI-Stufe, Dezimalstelle und Profilwechsel. Eine andere Maus kann sich durch Gewicht, Gleitfüße und Griff trotz gleicher Drehung anders anfühlen."
+      }
+    ],
+    "faq": []
+  },
+  "/guides/steam-profile-url-vs-trade-link": {
+    "title": "Welchen Steam-Link brauchst du für einen CS2-Profilcheck?",
+    "description": "Unterscheide die Steam-Profiladresse vom Handelslink und finde bei identischen Spielernamen über die numerische SteamID64 das richtige Konto.",
+    "summary": "Für einen Profilcheck brauchst du die Steam-Community-Profiladresse oder die SteamID64. Öffne das Profil des Spielers und kopiere die Adresse. Ein Link, der ein Handelsangebot öffnet, hat einen anderen Zweck.",
+    "sections": [
+      {
+        "heading": "Den Pfad hinter der Domain lesen",
+        "body": "Profiladressen auf steamcommunity.com enthalten üblicherweise /profiles/ und eine numerische SteamID64 oder /id/ und einen benutzerdefinierten Namen. Beide führen zum Profil. Ein Link mit /tradeoffer/new/ öffnet ein Handelsangebot und kann ein Token enthalten. Lass ihn aus öffentlichen Meldungen und Screenshots heraus."
+      },
+      {
+        "heading": "Das Konto abgleichen",
+        "body": "Zwei Spieler können denselben Namen und Avatar verwenden. Öffne das Profil aus dem Match oder von der Punktetafel aus. Vergleiche die SteamID64 mit dem Ergebnis im [Steam-Profilcheck](/steam-profile-checker). Die Nummer bleibt beim Konto, wenn der Spieler seinen Anzeigenamen ändert. Datenschutzeinstellungen können die sichtbaren Angaben einschränken."
+      },
+      {
+        "heading": "Wenn ein Gewinn zugestellt wird",
+        "body": "Beim Versand eines Skins kann nach der Handels-URL gefragt werden, damit der Absender ein Angebot erstellen kann. Prüfe die Website und verwende dafür nur das vorgesehene private Feld. Für den Profilcheck genügt die Profiladresse. Gib weder dein Passwort noch deinen Steam-Guard-Code weiter. Kontrolliere die Gegenstände in Steam, bevor du das Angebot bestätigst."
+      }
+    ],
+    "faq": []
   }
 }

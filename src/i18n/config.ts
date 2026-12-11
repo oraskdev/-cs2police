@@ -2,7 +2,7 @@
  * Locale configuration (spec section 30). Client-safe: no server imports.
  * English is the default and keeps its unprefixed URLs; every other locale lives under /{locale}/….
  */
-export const LOCALES = ["en", "es", "pt", "ru", "de", "fr", "tr", "pl", "uk", "zh", "he", "ar", "bg", "fi", "el", "sv", "it", "nl", "cs", "ro"] as const;
+export const LOCALES = ["en", "es", "pt", "ru", "de", "fr", "tr", "pl", "uk", "zh", "he", "ar", "bg", "fi", "el", "sv", "it", "nl", "cs", "ro", "da", "hu"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export type PrefixedLocale = Exclude<Locale, "en">;
@@ -36,6 +36,8 @@ export const LOCALE_INFO: Record<Locale, Info> = {
   it: { native: "Italiano", english: "Italian", htmlLang: "it", hreflang: "it", og: "it_IT", dir: "ltr", skip: "Vai al contenuto" },
   nl: { native: "Nederlands", english: "Dutch", htmlLang: "nl", hreflang: "nl", og: "nl_NL", dir: "ltr", skip: "Ga naar de inhoud" },
   cs: { native: "Čeština", english: "Czech", htmlLang: "cs", hreflang: "cs", og: "cs_CZ", dir: "ltr", skip: "Přejít na obsah" },
+  da: { native: "Dansk", english: "Danish", htmlLang: "da", hreflang: "da", og: "da_DK", dir: "ltr", skip: "Gå til indholdet" },
+  hu: { native: "Magyar", english: "Hungarian", htmlLang: "hu", hreflang: "hu", og: "hu_HU", dir: "ltr", skip: "Ugrás a tartalomhoz" },
   ro: { native: "Română", english: "Romanian", htmlLang: "ro", hreflang: "ro", og: "ro_RO", dir: "ltr", skip: "Sari la conținut" },
   en: { native: "English", english: "English", htmlLang: "en", hreflang: "en", og: "en_US", dir: "ltr", skip: "Skip to content" },
   es: { native: "Español", english: "Spanish", htmlLang: "es", hreflang: "es", og: "es_ES", dir: "ltr", skip: "Saltar al contenido" },

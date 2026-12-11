@@ -18,6 +18,8 @@ import sv from "./catalog/sv.json";
 import it from "./catalog/it.json";
 import nl from "./catalog/nl.json";
 import cs from "./catalog/cs.json";
+import da from "./catalog/da.json";
+import hu from "./catalog/hu.json";
 import ro from "./catalog/ro.json";
 
-export const CATALOG_COPY: Record<Locale, typeof en> = { en, es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro };
+export const CATALOG_COPY: Record<Locale, typeof en> = { en, es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro, da, hu };

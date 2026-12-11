@@ -101,6 +101,8 @@ const SUGGEST: Record<Locale, string> = {
   it: "Questa pagina è disponibile anche in italiano.",
   nl: "Deze pagina is ook beschikbaar in het Nederlands.",
   cs: "Tato stránka je k dispozici také v češtině.",
+  da: "Denne side findes også på dansk.",
+  hu: "Ez az oldal magyarul is elérhető.",
   ro: "Această pagină este disponibilă și în română.",
   en: "This page is also available in English.",
   es: "Esta página también está disponible en español.",
@@ -124,6 +126,8 @@ const DISMISS: Record<Locale, string> = {
   it: "Chiudi",
   nl: "Sluiten",
   cs: "Zavřít",
+  da: "Luk",
+  hu: "Bezárás",
   ro: "Închide",
   en: "Dismiss", es: "Cerrar", pt: "Fechar", ru: "Закрыть", de: "Schließen", fr: "Fermer", tr: "Kapat", pl: "Zamknij", uk: "Закрити", zh: "关闭", he: "סגירה", ar: "إغلاق",
 };

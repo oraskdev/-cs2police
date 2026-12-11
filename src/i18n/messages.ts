@@ -20,12 +20,14 @@ import sv from "./messages/sv.json";
 import it from "./messages/it.json";
 import nl from "./messages/nl.json";
 import cs from "./messages/cs.json";
+import da from "./messages/da.json";
+import hu from "./messages/hu.json";
 import ro from "./messages/ro.json";
 import ar from "./messages/ar.json";
 import { DEFAULT_LOCALE, type Locale } from "./config";
 import { makeT, type Messages, type T } from "./t";
 
-export const MESSAGES: Record<Locale, Messages> = { en, es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro };
+export const MESSAGES: Record<Locale, Messages> = { en, es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro, da, hu };
 
 /** Dictionary for a locale; null for English (call sites carry the English text). */
 export function messagesFor(locale: Locale): Messages | null {

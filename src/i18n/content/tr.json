@@ -704,5 +704,45 @@
     "title": "NAVI, FUT’u 2–0 yenerek Singapur Major’da yarı finale çıktı",
     "description": "Önceki iki aşamada altı maçını da kazanan FUT çeyrek finalde elendi. NAVI, 12 Aralık’ta yarı finalde G2 ile karşılaşacak.",
     "body": "NAVI, 10 Aralık’ta PGL Major Singapore 2026 çeyrek finalinde FUT’u 2–0 yendi. FUT önceki iki aşamada oynadığı altı maçın tamamını kazanmıştı. Kaybettiği ilk seri, turnuvadaki son maçı oldu. [Çeyrek final sonucu](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2780)\n\nFUT kadrosunda üç eski NAVI Junior oyuncusu vardı: dem0n, Krabeni ve dziugss. Bu üçlüye SunPayus ve xfl0ud eşlik etti. NAVI ise Aleksib, b1t, iM, w0nderful ve Makazze ile oynadı.\n\n## FUT çeyrek finale nasıl geldi?\n\nFUT ikinci aşamada FlyQuest’i 13–10, 100 Thieves’i 13–8 yendi. Astralis karşısında aldığı 2–0’lık galibiyetle tur atladı. Üçüncü aşamada hem MOUZ hem de G2 karşısında 2–0 kazandı. Spirit bir harita alsa da seriyi 2–1 kazanan FUT oldu. Böylece FUT, play-off öncesinde bir harita kaybetmiş olmasına rağmen bütün maçlarından galip ayrıldı.\n\nMart ayındaki önceki karşılaşmayı NAVI 2–1 kazanmıştı. O tarihten sonra FUT kadrosunda cmtry ve lauNX ayrılırken SunPayus ve xfl0ud takıma katıldı. NAVI’nin maç öncesi yazısına göre iki takım bu değişikliklerden sonra henüz karşılaşmamıştı.\n\nNAVI, 12 Aralık’taki yarı finalde G2 ile oynayacak. İsviçre sistemi sayesinde G2, üçüncü aşamada FUT’a kaybettikten sonra turnuvaya devam edebilmişti. FUT’un NAVI karşısındaki mağlubiyeti ise tek elemeli aşamada geldi. [Yarı final maç sayfası](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2788)"
+  },
+  "/guides/change-mouse-dpi-keep-cs2-sensitivity": {
+    "title": "Fare DPI değeri değiştiğinde CS2 hassasiyeti nasıl korunur?",
+    "description": "Fare DPI değerini değiştirirken yeni CS2 hassasiyetini hesaplayın ve aynı fare hareketiyle aynı açıda döndüğünüzü antrenman haritasında kontrol edin.",
+    "summary": "Eski DPI değerini eski CS2 hassasiyetiyle çarpıp yeni DPI değerine bölün. Diğer ayarlar aynı kaldığında dürbünsüz oynarken aynı mesafedeki fare hareketi aynı dönüşü sağlar.",
+    "sections": [
+      {
+        "heading": "İki değeri de not alın",
+        "body": "Etkin DPI kademesini farenizden veya fare yazılımından kontrol edin. En fazla 26.000 DPI destekleyen bir fare 800 DPI ile çalışıyor olabilir. CS2 içindeki hassasiyet değerini de yazın. Yazılım oyun açıldığında profil değiştiriyorsa oyun profilindeki DPI değerini kullanın."
+      },
+      {
+        "heading": "Yeni hassasiyeti hesaplayın",
+        "body": "800 DPI ile 1,2 hassasiyetin çarpımı 960 eDPI eder. 1600 DPI değerine geçerken 960 sayısını 1600'e bölerseniz 0,6 bulursunuz. 800'den 400 DPI değerine geçerseniz sonuç 2,4 olur. Karşılaştırma sırasında dürbün çarpanını ve yatay dönüş ayarını sabit tutun. İşlemi [eDPI hesaplayıcısıyla](/edpi-calculator) kontrol edebilirsiniz."
+      },
+      {
+        "heading": "Antrenman haritasında deneyin",
+        "body": "Dürbün açmadan sabit bir noktaya nişan alın. Farenin başlangıç yerini işaretleyip fareyi yana doğru ölçtüğünüz mesafe kadar kaydırın. Yeni ayarla aynı noktadan tekrarlayın. Farklı yöne dönüyorsanız etkin DPI kademesini, ondalık basamağı ve otomatik profil geçişini kontrol edin. Başka bir farenin ağırlığı, ayakları ve tutuşu aynı dönüş açısında bile farklı hissettirebilir."
+      }
+    ],
+    "faq": []
+  },
+  "/guides/steam-profile-url-vs-trade-link": {
+    "title": "CS2 profil kontrolü için hangi Steam bağlantısı paylaşılır?",
+    "description": "Steam profil adresiyle takas bağlantısını ayırt edin ve aynı adı kullanan oyuncular arasında doğru hesabı SteamID64 üzerinden kontrol edin.",
+    "summary": "Profil sorgusu için oyuncunun Steam Topluluğu profil adresini veya SteamID64 numarasını kullanın. Oyuncunun profilini açıp adresi kopyalayın. Takas teklifi açan bağlantı başka bir amaç içindir.",
+    "sections": [
+      {
+        "heading": "Alan adından sonraki bölüme bakın",
+        "body": "steamcommunity.com üzerindeki profil adresinde genellikle /profiles/ ve sayısal SteamID64 veya /id/ ve özel bir ad bulunur. İkisi de profile gider. /tradeoffer/new/ içeren adres takas teklifi açar ve bir token içerebilir. Bu bağlantıyı herkese açık bildirimlerde veya ekran görüntülerinde paylaşmayın."
+      },
+      {
+        "heading": "Seçtiğiniz hesabı doğrulayın",
+        "body": "İki oyuncu aynı görünen adı ve avatarı kullanabilir. Profili maç içinden veya skor tablosundan açın. Hesabın SteamID64 numarasını [Steam profil denetleyicisindeki](/steam-profile-checker) sonuçla karşılaştırın. Oyuncu görünen adını değiştirse bile numara aynı hesapta kalır. Gizlilik ayarları görebileceğiniz bilgileri sınırlayabilir."
+      },
+      {
+        "heading": "Bir çekilişte başka bağlantı istenirse",
+        "body": "Skin gönderecek kişi takas teklifi oluşturmak için takas bağlantınızı isteyebilir. Siteyi kontrol ettikten sonra bağlantıyı yalnızca teslimat için ayrılmış özel alana girin. Profil sorgulaması için profil adresi yeterlidir. Şifrenizi veya Steam Guard kodunuzu paylaşmayın. Onaylamadan önce teklifin içeriğini Steam üzerinde kontrol edin."
+      }
+    ],
+    "faq": []
   }
 }

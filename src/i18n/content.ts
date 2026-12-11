@@ -22,6 +22,8 @@ import sv from "./content/sv.json";
 import it from "./content/it.json";
 import nl from "./content/nl.json";
 import cs from "./content/cs.json";
+import da from "./content/da.json";
+import hu from "./content/hu.json";
 import ro from "./content/ro.json";
 import ar from "./content/ar.json";
 import { PREFIXED_LOCALES, type Locale, type PrefixedLocale } from "./config";
@@ -31,7 +33,7 @@ import { DEPARTMENT_LABEL, type DepartmentSlug, type ToolMeta } from "@/tools/ty
 import { overlay, type Coverage } from "./overlay";
 
 type ContentFile = Record<string, unknown>;
-export const CONTENT: Record<PrefixedLocale, ContentFile> = { es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro };
+export const CONTENT: Record<PrefixedLocale, ContentFile> = { es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro, da, hu };
 
 export function hasPage(locale: PrefixedLocale, path: string): boolean {
   return LOCALIZED_PATHS.includes(path) && CONTENT[locale]?.[path] != null && englishSource(path) != null;
