@@ -709,9 +709,9 @@
     "name": "Calculator de recompense pentru numele CS2Police pe Steam",
     "title": "Calculator de recompense pentru numele CS2Police pe Steam",
     "h1": "Calculator de recompense pentru numele CS2Police pe Steam",
-    "blurb": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
-    "description": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
-    "summary": "Adaugă CS2Police.com la numele tău de pe Steam. Fiecare oră verificată valorează 0,01 USD în credit pentru un skin. După 168 de ore consecutive poți folosi 1,68 USD o singură dată pe cont.",
+    "blurb": "Păstrează CS2Police.com în numele tău de pe Steam și acumulează 0,01 USD în credit pentru skinuri la fiecare oră verificată. Poți continua în fiecare săptămână.",
+    "description": "Păstrează CS2Police.com în numele tău de pe Steam și acumulează 0,01 USD în credit pentru skinuri la fiecare oră verificată. Poți continua în fiecare săptămână.",
+    "summary": "Păstrează CS2Police.com în numele tău de pe Steam și acumulează 0,01 USD în credit pentru skinuri la fiecare oră verificată. Poți continua în fiecare săptămână. Fiecare serie de 168 de ore verificate adaugă încă 1,68 USD în credit. Următoarea serie începe automat, inclusiv în timp ce aștepți livrarea unui skin.",
     "howTo": [
       "Înlocuiește valorile din exemplu cu datele tale.",
       "Dacă scoți eticheta înainte de a termina seria, contorul revine la zero. Poți verifica numărul de ore în panoul contului."
@@ -738,7 +738,7 @@
     "summary": "Aflați cât de multe ore suplimentare verificate are nevoie numele dvs. Steam pentru o piele CS2Police. Utilizați ultimul total verificat afișat în dashboard-ul dvs. de recompense.",
     "howTo": [
       "Înlocuiește valorile din exemplu cu datele tale.",
-      "Începeți de la numărul de bord după cea mai recentă reînnoire. O plată completă este de șapte zile consecutive și este capturat la o recompensă pe cont."
+      "Fiecare serie de 168 de ore verificate adaugă încă 1,68 USD în credit. Următoarea serie începe automat, inclusiv în timp ce aștepți livrarea unui skin."
     ]
   },
   "/cs2-skin-order-depth": {

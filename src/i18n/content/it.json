@@ -709,9 +709,9 @@
     "name": "Calcolatore del credito skin per il nome CS2Police su Steam",
     "title": "Calcolatore del credito skin per il nome CS2Police su Steam",
     "h1": "Calcolatore del credito skin per il nome CS2Police su Steam",
-    "blurb": "Aggiungi CS2Police.com al tuo nome su Steam. Ogni ora verificata vale 0,01 USD in credito per una skin. Dopo 168 ore consecutive puoi riscattare 1,68 USD una sola volta per account.",
-    "description": "Aggiungi CS2Police.com al tuo nome su Steam. Ogni ora verificata vale 0,01 USD in credito per una skin. Dopo 168 ore consecutive puoi riscattare 1,68 USD una sola volta per account.",
-    "summary": "Aggiungi CS2Police.com al tuo nome su Steam. Ogni ora verificata vale 0,01 USD in credito per una skin. Dopo 168 ore consecutive puoi riscattare 1,68 USD una sola volta per account.",
+    "blurb": "Mantieni CS2Police.com nel tuo nome su Steam per accumulare 0,01 USD di credito per skin per ogni ora verificata. Puoi continuare ogni settimana.",
+    "description": "Mantieni CS2Police.com nel tuo nome su Steam per accumulare 0,01 USD di credito per skin per ogni ora verificata. Puoi continuare ogni settimana.",
+    "summary": "Mantieni CS2Police.com nel tuo nome su Steam per accumulare 0,01 USD di credito per skin per ogni ora verificata. Puoi continuare ogni settimana. Ogni serie di 168 ore verificate aggiunge altri 1,68 USD di credito. La serie successiva inizia automaticamente anche mentre aspetti la consegna di una skin.",
     "howTo": [
       "Sostituisci i valori di esempio con i tuoi dati.",
       "Se rimuovi il tag prima di completare la serie, il conteggio riparte da zero. Controlla le ore verificate nella tua area personale."
@@ -738,7 +738,7 @@
     "summary": "Scopri quante ore di verifica aggiuntive il tuo nome Steam ha bisogno per una pelle CS2Police. Utilizzare l'ultimo totale verificato mostrato nel tuo dashboard di ricompense.",
     "howTo": [
       "Sostituisci i valori di esempio con i tuoi dati.",
-      "Inizia dal conteggio del dashboard dopo la più recente ristrutturazione. Un totale di 7 giorni consecutivi e viene catturato con una ricompensa per conto."
+      "Ogni serie di 168 ore verificate aggiunge altri 1,68 USD di credito. La serie successiva inizia automaticamente anche mentre aspetti la consegna di una skin."
     ]
   },
   "/cs2-skin-order-depth": {

@@ -167,9 +167,9 @@
     "name": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
     "title": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
     "h1": "A Steam-névben szereplő CS2Police címke jutalmának kiszámítása",
-    "blurb": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
-    "description": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
-    "summary": "Írd be a CS2Police.com címkét a Steam-nevedbe. Minden igazolt óráért 0,01 USD skinjóváírás jár. 168 egymást követő óra után fiókonként egyszer válthatod be az 1,68 USD értékű jutalmat.",
+    "blurb": "Tartsd a CS2Police.com címkét a Steam-nevedben, és gyűjts 0,01 USD skinjóváírást minden igazolt óráért. Minden héten folytathatod a gyűjtést.",
+    "description": "Tartsd a CS2Police.com címkét a Steam-nevedben, és gyűjts 0,01 USD skinjóváírást minden igazolt óráért. Minden héten folytathatod a gyűjtést.",
+    "summary": "Tartsd a CS2Police.com címkét a Steam-nevedben, és gyűjts 0,01 USD skinjóváírást minden igazolt óráért. Minden héten folytathatod a gyűjtést. Minden 168 igazolt órából álló sorozat újabb 1,68 USD skinjóváírást ér. A következő sorozat automatikusan elindul akkor is, ha még a skin kézbesítésére vársz.",
     "howTo": [
       "Cseréld ki a példaértékeket a saját adataidra.",
       "Ha a sorozat vége előtt eltávolítod a címkét, a számláló újraindul. Az igazolt órákat a fiókod vezérlőpultján találod."
@@ -196,7 +196,7 @@
     "summary": "Ismerje meg, hogy mennyi további ellenőrzött órát igényel a Steam nevének egy CS2Police bőrre. Használja a legutóbbi ellenőrzött összeget, amelyet a jutalom táblázatában mutatnak be.",
     "howTo": [
       "Cseréld ki a példaértékeket a saját adataidra.",
-      "Kezdje a dashboard számlálását a legújabb újraállítást követően. A teljes nyaralás hét egymást követő nap, és egy jutalomra kapható számlájára."
+      "Minden 168 igazolt órából álló sorozat újabb 1,68 USD skinjóváírást ér. A következő sorozat automatikusan elindul akkor is, ha még a skin kézbesítésére vársz."
     ]
   },
   "/cs2-skin-order-depth": {

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { SaveSite } from "@/components/favorites/SaveSite";
 import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
@@ -16,9 +17,7 @@ import { Snowflakes, isSeasonal } from "@/components/giveaway/Seasonal";
 const PATH = "/giveaway";
 export const dynamic = "force-dynamic";
 
-async function load(): Promise<PublicGiveaway | null> {
-  return publicGiveaway();
-}
+const load = cache(publicGiveaway);
 
 export async function generateMetadata(): Promise<Metadata> {
   const g = await load();

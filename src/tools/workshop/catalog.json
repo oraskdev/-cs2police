@@ -2,14 +2,13 @@
   {
     "slug": "passive-income-with-cs2police",
     "name": "Passive income with CS2Police: skin credit estimator",
-    "description": "Estimate skin credit for keeping CS2Police.com in your Steam name. A completed 168-hour streak unlocks one skin reward worth $1.68 per Steam account.",
+    "description": "Estimate recurring CS2Police skin credit at $0.01 per verified hour with CS2Police.com in your Steam name. Every seven-day streak earns another skin reward.",
     "method": "Only whole verified hours count. Removing the tag before qualification resets the streak. The dashboard records eligibility and the owner selects the skin.",
     "fields": [
       {
         "label": "Verified hours",
         "initial": 84.0,
         "min": 0.0,
-        "max": 168.0,
         "integer": true
       }
     ],
@@ -40,7 +39,7 @@
     "slug": "cs2-reward-streak-planner",
     "name": "CS2Police seven-day streak planner",
     "description": "Work out how many additional verified hours your Steam name needs for a CS2Police skin. Use the last verified total shown in your reward dashboard.",
-    "method": "Start from the dashboard count after the most recent reset. A full streak is seven consecutive days and is capped at one reward per account.",
+    "method": "Each completed 168-hour streak earns another $1.68 in skin credit. Your next streak starts automatically, including while a skin is awaiting delivery.",
     "fields": [
       {
         "label": "Completed days",

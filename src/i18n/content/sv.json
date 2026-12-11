@@ -709,9 +709,9 @@
     "name": "Beräkna skinbelöningen för CS2Police i ditt Steam-namn",
     "title": "Beräkna skinbelöningen för CS2Police i ditt Steam-namn",
     "h1": "Beräkna skinbelöningen för CS2Police i ditt Steam-namn",
-    "blurb": "Lägg till CS2Police.com i ditt Steam-namn. Varje verifierad timme ger 0,01 USD i saldo för ett skin. Efter 168 timmar i följd kan du lösa in 1,68 USD en gång per konto.",
-    "description": "Lägg till CS2Police.com i ditt Steam-namn. Varje verifierad timme ger 0,01 USD i saldo för ett skin. Efter 168 timmar i följd kan du lösa in 1,68 USD en gång per konto.",
-    "summary": "Lägg till CS2Police.com i ditt Steam-namn. Varje verifierad timme ger 0,01 USD i saldo för ett skin. Efter 168 timmar i följd kan du lösa in 1,68 USD en gång per konto.",
+    "blurb": "Behåll CS2Police.com i ditt Steam-namn och tjäna 0,01 USD i skinsaldo per verifierad timme. Du kan fortsätta tjäna varje vecka.",
+    "description": "Behåll CS2Police.com i ditt Steam-namn och tjäna 0,01 USD i skinsaldo per verifierad timme. Du kan fortsätta tjäna varje vecka.",
+    "summary": "Behåll CS2Police.com i ditt Steam-namn och tjäna 0,01 USD i skinsaldo per verifierad timme. Du kan fortsätta tjäna varje vecka. Varje period på 168 verifierade timmar ger ytterligare 1,68 USD i skinsaldo. Nästa period börjar automatiskt, även medan du väntar på leverans.",
     "howTo": [
       "Byt ut exempelvärdena mot dina egna uppgifter.",
       "Om du tar bort taggen innan perioden är klar nollställs räknaren. Du hittar dina verifierade timmar på kontosidan."
@@ -738,7 +738,7 @@
     "summary": "Utforska hur många extra verifierade timmar ditt Steam-namn behöver för en CS2Police hud. Använd det senaste verifierade totalet som visas i din belöningsdashboard.",
     "howTo": [
       "Byt ut exempelvärdena mot dina egna uppgifter.",
-      "Börja från dashboard räkning efter den senaste reset. En fullständig spårning är sju dagar i rad och tas med en belöning per konto."
+      "Varje period på 168 verifierade timmar ger ytterligare 1,68 USD i skinsaldo. Nästa period börjar automatiskt, även medan du väntar på leverans."
     ]
   },
   "/cs2-skin-order-depth": {

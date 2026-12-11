@@ -709,9 +709,9 @@
     "name": "Bereken je skintegoed met CS2Police in je Steam-naam",
     "title": "Bereken je skintegoed met CS2Police in je Steam-naam",
     "h1": "Bereken je skintegoed met CS2Police in je Steam-naam",
-    "blurb": "Voeg CS2Police.com toe aan je Steam-naam. Elk geverifieerd uur levert 0,01 USD aan skintegoed op. Na 168 aaneengesloten uren kun je eenmalig per account 1,68 USD inwisselen.",
-    "description": "Voeg CS2Police.com toe aan je Steam-naam. Elk geverifieerd uur levert 0,01 USD aan skintegoed op. Na 168 aaneengesloten uren kun je eenmalig per account 1,68 USD inwisselen.",
-    "summary": "Voeg CS2Police.com toe aan je Steam-naam. Elk geverifieerd uur levert 0,01 USD aan skintegoed op. Na 168 aaneengesloten uren kun je eenmalig per account 1,68 USD inwisselen.",
+    "blurb": "Houd CS2Police.com in je Steam-naam en verdien 0,01 USD aan skintegoed per geverifieerd uur. Je kunt elke week verder verdienen.",
+    "description": "Houd CS2Police.com in je Steam-naam en verdien 0,01 USD aan skintegoed per geverifieerd uur. Je kunt elke week verder verdienen.",
+    "summary": "Houd CS2Police.com in je Steam-naam en verdien 0,01 USD aan skintegoed per geverifieerd uur. Je kunt elke week verder verdienen. Elke reeks van 168 geverifieerde uren levert opnieuw 1,68 USD aan skintegoed op. De volgende reeks start automatisch, ook als je nog op levering wacht.",
     "howTo": [
       "Vervang de voorbeeldwaarden door je eigen gegevens.",
       "Verwijder je de tag voordat de reeks is voltooid, dan begint de teller opnieuw. Je geverifieerde uren staan in je dashboard."
@@ -738,7 +738,7 @@
     "summary": "Ontdek hoeveel extra gecontroleerde uren uw Steam-naam nodig heeft voor een CS2Police huid. Gebruik het laatste gecontroleerde totaal dat wordt weergegeven in uw beloning dashboard.",
     "howTo": [
       "Vervang de voorbeeldwaarden door je eigen gegevens.",
-      "Start vanaf het dashboard tellen na de nieuwste reset. Een volledige streak is zeven opeenvolgende dagen en wordt gecappteerd met één beloning per rekening."
+      "Elke reeks van 168 geverifieerde uren levert opnieuw 1,68 USD aan skintegoed op. De volgende reeks start automatisch, ook als je nog op levering wacht."
     ]
   },
   "/cs2-skin-order-depth": {

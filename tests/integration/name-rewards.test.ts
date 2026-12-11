@@ -41,7 +41,7 @@ it("requires the full domain at signup", async () => {
   }
 });
 
-it("closes to newcomers mid-verification, vests and settles an existing member once, and reopens", async () => {
+it("closes to newcomers mid-verification, vests recurring rewards and settles each claim once, and reopens", async () => {
   await Promise.all([enrollReward(member), enrollReward(member)]);
   await expect(requestSkin(member, trade)).rejects.toMatchObject({ code: "not_earned" });
   await expect(setEnrollment({ ...owner, role: "ADMIN" }, false)).rejects.toMatchObject({ status: 403 });
@@ -57,13 +57,36 @@ it("closes to newcomers mid-verification, vests and settles an existing member o
   const { place, open } = await rewardStatus(member.id);
   expect(open).toBe(false);
   expect(place?.requiredTag).toBe("CS2Police.com");
-  expect(place?.earnedAt).toBeTruthy();
-  expect(place?.progressMs).toBe(TARGET);
+  expect(place?.claims[0].earnedAt).toBeTruthy();
+  expect(place?.completedCycles).toBe(1);
+  expect(place!.progressMs).toBeLessThan(HOUR);
+  expect(place?._count.claims).toBe(1);
   await Promise.all([requestSkin(member, trade), requestSkin(member, trade)]);
+  // Keep earning through fulfillment delays and while new enrollment is paused.
+  await db.nameRewardMember.update({ where: { userId: member.id }, data: {
+    checkedAt: new Date(Date.now() - HOUR), nextCheckAt: new Date(0), progressMs: TARGET - HOUR + 1800000,
+  } });
+  await Promise.all([observeRewards(), observeRewards()]);
+  const second = await rewardStatus(member.id);
+  expect(second.place?.completedCycles).toBe(2);
+  expect(second.nextCycle).toBe(2);
+  expect(second.place!.progressMs).toBeGreaterThanOrEqual(1800000);
+  expect(second.place!.progressMs).toBeLessThan(HOUR);
+  await requestSkin(member, trade, 1);
+  expect((await rewardStatus(member.id)).nextCycle).toBe(2);
   const delivery = { offerId: "900001111", skin: "Sample skin (Field-Tested)", steamPriceCents: 166, priceDate: new Date().toISOString().slice(0, 10) };
   await Promise.all([fulfillReward(owner, place!.number, delivery), fulfillReward(owner, place!.number, delivery)]);
-  expect((await rewardStatus(member.id)).place).toMatchObject({ steamPriceCents: 166, offerId: delivery.offerId });
+  expect((await rewardStatus(member.id)).place?.claims.find(c => c.cycle === 1)).toMatchObject({ steamPriceCents: 166, offerId: delivery.offerId });
   await expect(fulfillReward(owner, place!.number, { ...delivery, offerId: "900001112" })).rejects.toMatchObject({ code: "delivered" });
+  await requestSkin(member, trade, 2);
+  await expect(fulfillReward(owner, place!.number, delivery, 2)).rejects.toMatchObject({ code: "offer_used" });
+  await fulfillReward(owner, place!.number, { ...delivery, offerId: "900001113" }, 2);
+  expect(await db.nameRewardClaim.count({ where: { memberNumber: place!.number, deliveredAt: { not: null } } })).toBe(2);
+  const tagMissing = await db.nameRewardMember.update({ where: { userId: member.id }, data: { nextCheckAt: new Date(0) } });
+  vi.mocked(fetchSummaries).mockResolvedValueOnce([{ ...profile(member.steamId), personaName: "Without the tag" }]);
+  await observeRewards();
+  expect((await rewardStatus(member.id)).place).toMatchObject({ completedCycles: 2, progressMs: 0 });
+  expect(await db.nameRewardClaim.count({ where: { memberNumber: tagMissing.number } })).toBe(2);
   await setEnrollment(owner, true);
   await enrollReward(newcomer);
 });

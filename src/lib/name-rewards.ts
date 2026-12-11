@@ -26,7 +26,7 @@ export function measure(row: Pick<NameRewardMember,"progressMs" | "observation" 
   if (elapsed <= 0) return row.progressMs;
   if (observation === "missing") return 0;
   if (observation !== "match" || row.observation !== "match" || elapsed > HOUR * 1.5) return row.progressMs;
-  return Math.min(TARGET, row.progressMs + elapsed);
+  return row.progressMs + elapsed;
 }
 
 const enrollmentClosed = () => new HttpError(409, "New enrollments are paused.", "enrollment_closed");
@@ -36,11 +36,17 @@ export async function rewardStatus(userId?: string) {
   const [program, place] = await Promise.all([
     db.nameRewardProgram.findUniqueOrThrow({ where: { id: 1 } }),
     userId ? db.nameRewardMember.findUnique({ where: { userId }, select: {
-      number: true, requiredTag: true, skin: true, steamPriceCents: true, priceDate: true, checkedAt: true, observation: true,
-      progressMs: true, earnedAt: true, requestedAt: true, deliveredAt: true, offerId: true,
+      number: true, requiredTag: true, checkedAt: true, observation: true, progressMs: true, completedCycles: true,
+      claims: { orderBy: { cycle: "desc" }, take: 5, select: {
+        cycle: true, earnedAt: true, requestedAt: true, deliveredAt: true, offerId: true, skin: true, steamPriceCents: true, priceDate: true,
+      } },
+      _count: { select: { claims: { where: { requestedAt: null } } } },
     } }) : null,
   ]);
-  return { open: program.open, place };
+  const next = place && place._count.claims > 0 ? await db.nameRewardClaim.findFirst({
+    where: { memberNumber: place.number, requestedAt: null }, orderBy: { cycle: "asc" }, select: { cycle: true },
+  }) : null;
+  return { open: program.open, place, nextCycle: next?.cycle ?? null };
 }
 
 export async function setEnrollment(actor: Actor, open: boolean) {
@@ -83,7 +89,7 @@ export async function observeRewards() {
   let earned = 0, unavailableCount = 0, checked = 0;
   while (true) {
     const rows = await db.nameRewardMember.findMany({
-      where: { nextCheckAt: { lte: cutoff }, earnedAt: null, user: { state: "ACTIVE" } },
+      where: { nextCheckAt: { lte: cutoff }, user: { state: "ACTIVE" } },
       include: { user: { select: { steamId: true } } }, orderBy: [{ nextCheckAt: "asc" }, { number: "asc" }], take: 100,
     });
     if (!rows.length) break;
@@ -93,12 +99,22 @@ export async function observeRewards() {
     for (const row of rows) {
       const observation = tag(names.get(row.user!.steamId), row.requiredTag);
       const progressMs = measure(row, observation, now);
-      const vested = progressMs === TARGET;
-      const changed = await db.nameRewardMember.updateMany({ where: { number: row.number, revision: row.revision, earnedAt: null }, data: {
-        progressMs, observation, checkedAt: now, revision: { increment: 1 }, earnedAt: vested ? now : null,
-        nextCheckAt: vested ? null : new Date(+now + (observation === "unknown" ? HOUR / 4 : HOUR)),
-      } });
-      if (!changed.count) continue;
+      const vested = progressMs >= TARGET;
+      const changed = await db.$transaction(async (tx) => {
+        const result = await tx.nameRewardMember.updateMany({
+          where: { number: row.number, revision: row.revision, userId: row.userId },
+          data: {
+            progressMs: vested ? progressMs - TARGET : progressMs,
+            completedCycles: { increment: vested ? 1 : 0 }, observation, checkedAt: now,
+            revision: { increment: 1 }, nextCheckAt: new Date(+now + (observation === "unknown" ? HOUR / 4 : HOUR)),
+          },
+        });
+        if (result.count && vested) await tx.nameRewardClaim.create({
+          data: { memberNumber: row.number, cycle: row.completedCycles + 1, earnedAt: now },
+        });
+        return result.count;
+      });
+      if (!changed) continue;
       checked++;
       if (vested) earned++;
       if (observation === "unknown") unavailableCount++;
@@ -107,40 +123,44 @@ export async function observeRewards() {
   return { checked, unavailable: unavailableCount, earned };
 }
 
-export async function requestSkin(user: Pick<User,"id" | "steamId">, url: string) {
+export async function requestSkin(user: Pick<User,"id" | "steamId">, url: string, cycle = 1) {
   const trade = parseTradeUrl(url, user.steamId);
-  const result = await db.nameRewardMember.updateMany({ where: { userId: user.id, earnedAt: { not: null }, requestedAt: null }, data: { requestedAt: new Date(), tradeUrlEnc: encrypt(trade), revision: { increment: 1 } } });
-  if (!result.count && !await db.nameRewardMember.count({ where: { userId: user.id, requestedAt: { not: null } } })) throw new HttpError(409, "Complete 168 verified hours to redeem your skin.", "not_earned");
+  const where = { member: { userId: user.id }, cycle };
+  const result = await db.nameRewardClaim.updateMany({
+    where: { ...where, requestedAt: null }, data: { requestedAt: new Date(), tradeUrlEnc: encrypt(trade) },
+  });
+  if (!result.count && !await db.nameRewardClaim.count({ where: { ...where, requestedAt: { not: null } } }))
+    throw new HttpError(409, "Complete the seven-day earning period before requesting its skin.", "not_earned");
 }
 
-export async function revealRewardTrade(actor: Actor, number: number) {
-  const slot = await db.nameRewardMember.findUnique({ where: { number }, select: { requestedAt: true, tradeUrlEnc: true, deliveredAt: true } });
-  if (!slot?.requestedAt || !slot.tradeUrlEnc || slot.deliveredAt) throw new HttpError(409, "No pending delivery for this member.", "not_requested");
-  await audit({ actorId: actor.id, actorRole: actor.role, action: "name_reward.reveal_trade", subjectId: String(number) });
-  return decrypt(slot.tradeUrlEnc);
+export async function revealRewardTrade(actor: Actor, number: number, cycle = 1) {
+  const claim = await db.nameRewardClaim.findUnique({ where: { memberNumber_cycle: { memberNumber: number, cycle } } });
+  if (!claim?.requestedAt || !claim.tradeUrlEnc || claim.deliveredAt) throw new HttpError(409, "No pending delivery for this reward.", "not_requested");
+  await audit({ actorId: actor.id, actorRole: actor.role, action: "name_reward.reveal_trade", subjectId: String(number), after: { cycle } });
+  return decrypt(claim.tradeUrlEnc);
 }
 
 type Delivery = { offerId: string; skin: string; steamPriceCents: number; priceDate: string };
 
-export async function fulfillReward(actor: Actor, number: number, delivery: Delivery) {
+export async function fulfillReward(actor: Actor, number: number, delivery: Delivery, cycle = 1) {
   const priceDate = new Date(delivery.priceDate + "T00:00:00Z");
   const { offerId, skin, steamPriceCents } = delivery;
   try {
     await db.$transaction(async (tx) => {
-      const member = await tx.nameRewardMember.findUnique({ where: { number } });
+      const member = await tx.nameRewardClaim.findUnique({ where: { memberNumber_cycle: { memberNumber: number, cycle } } });
       if (!member?.requestedAt) throw new HttpError(409, "Only a requested reward can be delivered.", "not_requested");
       if (member.deliveredAt && member.offerId === offerId) return;
       if (delivery.priceDate < member.requestedAt.toISOString().slice(0, 10) || priceDate > new Date()) {
         throw new HttpError(400, "Use the day the item was sent, between the request date and today (UTC).", "price_date");
       }
-      const changed = await tx.nameRewardMember.updateMany({ where: { number, deliveredAt: null }, data: {
-        deliveredAt: new Date(), offerId, skin, steamPriceCents, priceDate, tradeUrlEnc: null, revision: { increment: 1 },
+      const changed = await tx.nameRewardClaim.updateMany({ where: { memberNumber: number, cycle, deliveredAt: null }, data: {
+        deliveredAt: new Date(), offerId, skin, steamPriceCents, priceDate, tradeUrlEnc: null,
       } });
       if (!changed.count) {
-        if (await tx.nameRewardMember.count({ where: { number, offerId } })) return;
+        if (await tx.nameRewardClaim.count({ where: { memberNumber: number, cycle, offerId } })) return;
         throw new HttpError(409, "This reward has already been delivered.", "delivered");
       }
-      await audit({ actorId: actor.id, actorRole: actor.role, action: "name_reward.delivered", subjectId: String(number), after: delivery }, tx);
+      await audit({ actorId: actor.id, actorRole: actor.role, action: "name_reward.delivered", subjectId: String(number), after: { ...delivery, cycle } }, tx);
     });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {

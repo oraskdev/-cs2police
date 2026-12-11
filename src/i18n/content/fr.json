@@ -709,9 +709,9 @@
     "name": "Calcul du crédit pour un skin avec CS2Police",
     "title": "Calcul du crédit pour un skin avec CS2Police",
     "h1": "Calcul du crédit pour un skin avec CS2Police",
-    "blurb": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
-    "description": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
-    "summary": "Ajoutez CS2Police.com à votre pseudo Steam. Chaque heure vérifiée rapporte 0,01 USD de crédit pour un skin. Après 168 heures consécutives, vous pouvez utiliser 1,68 USD, une fois par compte.",
+    "blurb": "Gardez CS2Police.com dans votre pseudo Steam pour cumuler 0,01 USD de crédit pour skins par heure vérifiée. Vous pouvez continuer chaque semaine.",
+    "description": "Gardez CS2Police.com dans votre pseudo Steam pour cumuler 0,01 USD de crédit pour skins par heure vérifiée. Vous pouvez continuer chaque semaine.",
+    "summary": "Gardez CS2Police.com dans votre pseudo Steam pour cumuler 0,01 USD de crédit pour skins par heure vérifiée. Vous pouvez continuer chaque semaine. Chaque série de 168 heures vérifiées rapporte 1,68 USD de crédit supplémentaire. La série suivante démarre automatiquement, même si vous attendez la livraison d’un skin.",
     "howTo": [
       "Remplacez les valeurs d’exemple par vos propres données.",
       "Si vous retirez le tag avant la fin des sept jours, le compteur repart à zéro. Consultez les heures vérifiées dans votre tableau de bord."
@@ -738,7 +738,7 @@
     "summary": "Découvrez combien d'heures supplémentaires vérifiées votre nom Steam a besoin pour une peau CS2Police. Utilisez le dernier total vérifié affiché dans votre panneau de récompense.",
     "howTo": [
       "Remplacez les valeurs d’exemple par vos propres données.",
-      "Commencez par le compte de la boîte à feuilles après la récente réinstallation. Un délai complet est de sept jours consécutifs et est capté à une récompense par compte."
+      "Chaque série de 168 heures vérifiées rapporte 1,68 USD de crédit supplémentaire. La série suivante démarre automatiquement, même si vous attendez la livraison d’un skin."
     ]
   },
   "/cs2-skin-order-depth": {

@@ -36,7 +36,7 @@ export async function GET() {
     `- [Report a CS2 player](${o}/report-now): prepare an accurate report and submit it yourself in Steam or in-game`,
     `- [Report shortcut](${o}/rp): open the report flow for any Steam profile straight from its URL`,
     `- [Inventory leaderboard](${o}/inventory-leaderboard): most valuable public CS2 inventories by country and region, valued from public market prices; owners can remove themselves`,
-    `- [Steam name skin rewards](${o}/supporter): one reward per Steam account, worth $1.68 in skin credit after 168 verified hours with CS2Police.com in the display name`,
+    `- [Steam name skin rewards](${o}/supporter): recurring skin rewards worth $1.68 for each 168 verified hours with CS2Police.com in the display name`,
     `- [Widgets](${o}/widgets): free embeddable versions of the tools for other websites`,
     `- [Developer API](${o}/developers): free keyed JSON API for the calculators and references`,
     `- [CS2 report bots explained](${o}/cs2-report-bot): what report bots claim, why they do not work, and the risks`,

@@ -21,7 +21,7 @@ export default async function SupporterPage() {
     <Crumbs items={[{ name: "Home", href: "/" }, { name: "Steam name perks" }]} />
     <h1 className="text-4xl font-bold">CS2 skin rewards for your Steam name</h1>
     <Pilot userId={auth?.user.id} />
-    <Share title="Add CS2Police.com to your Steam name for a one-time CS2 skin reward" path="/supporter" />
+    <Share title="Add CS2Police.com to your Steam name to earn CS2 skins every seven verified days" path="/supporter" />
     <h2 className="text-2xl font-bold">Supporter practice downloads</h2>
     <p>Keep your usual name and add <strong>{SUPPORTER_TAG}</strong> to unlock two downloads. You can claim them without entering a giveaway.</p>
     <ul className="list-disc space-y-2 ps-5">

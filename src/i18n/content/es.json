@@ -709,9 +709,9 @@
     "name": "Calculadora de saldo para skins de CS2Police",
     "title": "Calculadora de saldo para skins de CS2Police",
     "h1": "Calculadora de saldo para skins de CS2Police",
-    "blurb": "Añade CS2Police.com a tu nombre de Steam. Por cada hora verificada acumulas 0,01 USD en saldo para una skin. Tras 168 horas seguidas puedes canjear 1,68 USD, una vez por cuenta.",
-    "description": "Añade CS2Police.com a tu nombre de Steam. Por cada hora verificada acumulas 0,01 USD en saldo para una skin. Tras 168 horas seguidas puedes canjear 1,68 USD, una vez por cuenta.",
-    "summary": "Añade CS2Police.com a tu nombre de Steam. Por cada hora verificada acumulas 0,01 USD en saldo para una skin. Tras 168 horas seguidas puedes canjear 1,68 USD, una vez por cuenta.",
+    "blurb": "Conserva CS2Police.com en tu nombre de Steam para acumular 0,01 USD por hora verificada en saldo para skins. Puedes seguir ganando cada semana.",
+    "description": "Conserva CS2Police.com en tu nombre de Steam para acumular 0,01 USD por hora verificada en saldo para skins. Puedes seguir ganando cada semana.",
+    "summary": "Conserva CS2Police.com en tu nombre de Steam para acumular 0,01 USD por hora verificada en saldo para skins. Puedes seguir ganando cada semana. Cada racha de 168 horas verificadas suma otros 1,68 USD en saldo para skins. La siguiente racha empieza automáticamente, incluso si esperas una entrega.",
     "howTo": [
       "Cambia los valores del ejemplo por tus datos.",
       "Si quitas la etiqueta antes de completar la racha, vuelves a empezar. Consulta las horas verificadas en tu panel."
@@ -738,7 +738,7 @@
     "summary": "Descarga cuántas horas más verificadas su nombre de Steam necesita para una piel CS2Police. Utilice el último total verificado mostrado en su dashboard de recompensa.",
     "howTo": [
       "Cambia los valores del ejemplo por tus datos.",
-      "Comienza desde el cuadro de dashboard después del último reset. Un salario completo es de siete días consecutivos y se capta con una recompensa por cuenta."
+      "Cada racha de 168 horas verificadas suma otros 1,68 USD en saldo para skins. La siguiente racha empieza automáticamente, incluso si esperas una entrega."
     ]
   },
   "/cs2-skin-order-depth": {

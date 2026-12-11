@@ -749,9 +749,9 @@
     "name": "CS2Police: Skin-Guthaben für den Steam-Namen berechnen",
     "title": "CS2Police: Skin-Guthaben für den Steam-Namen berechnen",
     "h1": "CS2Police: Skin-Guthaben für den Steam-Namen berechnen",
-    "blurb": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Nach 168 Stunden in Folge kannst du einmal pro Konto 1,68 USD einlösen.",
-    "description": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Nach 168 Stunden in Folge kannst du einmal pro Konto 1,68 USD einlösen.",
-    "summary": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Nach 168 Stunden in Folge kannst du einmal pro Konto 1,68 USD einlösen.",
+    "blurb": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Du kannst jede Woche weiterverdienen.",
+    "description": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Du kannst jede Woche weiterverdienen.",
+    "summary": "Mit CS2Police.com im Steam-Namen sammelst du pro bestätigter Stunde 0,01 USD Skin-Guthaben. Du kannst jede Woche weiterverdienen. Jede Serie von 168 bestätigten Stunden bringt weitere 1,68 USD Skin-Guthaben. Die nächste Serie startet automatisch, auch während du auf eine Lieferung wartest.",
     "howTo": [
       "Ersetze die Beispielwerte durch deine eigenen Daten.",
       "Entfernst du den Zusatz vor Ablauf der Frist, beginnt die Zählung von vorn. Die bestätigten Stunden stehen in deinem Dashboard."
@@ -778,7 +778,7 @@
     "summary": "Erfahren Sie, wie viele zusätzliche verifizierte Stunden Ihr Steam-Name für eine CS2Police Haut benötigt. Verwenden Sie das letzte verifizierte Gesamt, das in Ihrem Belohnungsschalter angezeigt wird.",
     "howTo": [
       "Ersetze die Beispielwerte durch deine eigenen Daten.",
-      "Start von der Dashboard-Zahl nach dem neuesten Reset. Eine volle Streak beträgt sieben verfolgte Tage und wird mit einer Belohnung pro Rechnung abgeschlossen."
+      "Jede Serie von 168 bestätigten Stunden bringt weitere 1,68 USD Skin-Guthaben. Die nächste Serie startet automatisch, auch während du auf eine Lieferung wartest."
     ]
   },
   "/cs2-skin-order-depth": {

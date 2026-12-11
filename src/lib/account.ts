@@ -173,7 +173,9 @@ export async function exportUserData(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) throw new HttpError(404, "Account not found.", "not_found");
   const nameReward = await db.nameRewardMember.findUnique({ where: { userId }, select: {
-    enrolledAt: true, checkedAt: true, observation: true, progressMs: true, earnedAt: true, requestedAt: true,
+    enrolledAt: true, checkedAt: true, observation: true, progressMs: true, completedCycles: true,
+    claims: { select: { cycle: true, earnedAt: true, requestedAt: true, deliveredAt: true, offerId: true, skin: true, steamPriceCents: true, priceDate: true } },
+    earnedAt: true, requestedAt: true,
     deliveredAt: true, offerId: true, skin: true, steamPriceCents: true, priceDate: true,
   } });
   const inventoryLeaderboard = await db.inventoryLeaderboardEntry.findUnique({ where: { steamId: user.steamId } });
@@ -358,6 +360,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await eraseShares(tx, userId);
     // Team Finder listing, contact requests, blocks, team memberships and unfinished tournaments they organized.
     await eraseCommunity(tx, userId);
+    await tx.nameRewardClaim.updateMany({ where: { member: { userId }, tradeUrlEnc: { not: null } }, data: { tradeUrlEnc: null } });
     await tx.nameRewardMember.updateMany({ where: { userId }, data: { userId: null, tradeUrlEnc: null, nextCheckAt: null, revision: { increment: 1 } } });
     await tx.giveawayEntry.deleteMany({ where: { userId } }); // giveaway entry with its encrypted email and trade link
     // A deleted account must not reappear on the public inventory leaderboard through discovery.

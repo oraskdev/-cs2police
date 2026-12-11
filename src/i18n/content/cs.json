@@ -709,9 +709,9 @@
     "name": "Kalkulačka odměny za CS2Police ve jménu na Steamu",
     "title": "Kalkulačka odměny za CS2Police ve jménu na Steamu",
     "h1": "Kalkulačka odměny za CS2Police ve jménu na Steamu",
-    "blurb": "Přidejte si CS2Police.com do jména na Steamu. Za každou ověřenou hodinu získáte kredit 0,01 USD na skin. Po 168 hodinách v řadě můžete jednou za účet uplatnit 1,68 USD.",
-    "description": "Přidejte si CS2Police.com do jména na Steamu. Za každou ověřenou hodinu získáte kredit 0,01 USD na skin. Po 168 hodinách v řadě můžete jednou za účet uplatnit 1,68 USD.",
-    "summary": "Přidejte si CS2Police.com do jména na Steamu. Za každou ověřenou hodinu získáte kredit 0,01 USD na skin. Po 168 hodinách v řadě můžete jednou za účet uplatnit 1,68 USD.",
+    "blurb": "Nechte si CS2Police.com ve jménu na Steamu a získávejte kredit 0,01 USD na skiny za každou ověřenou hodinu. Pokračovat můžete každý týden.",
+    "description": "Nechte si CS2Police.com ve jménu na Steamu a získávejte kredit 0,01 USD na skiny za každou ověřenou hodinu. Pokračovat můžete každý týden.",
+    "summary": "Nechte si CS2Police.com ve jménu na Steamu a získávejte kredit 0,01 USD na skiny za každou ověřenou hodinu. Pokračovat můžete každý týden. Za každou sérii 168 ověřených hodin získáte dalších 1,68 USD na skiny. Další série začne automaticky, i když ještě čekáte na doručení skinu.",
     "howTo": [
       "Nahraďte příklady vlastními hodnotami.",
       "Pokud značku odeberete před dokončením série, počítadlo se vynuluje. Ověřené hodiny najdete v přehledu účtu."
@@ -738,7 +738,7 @@
     "summary": "Zjistěte, kolik dalších ověřených hodin vaše Steam jméno potřebuje pro kožní CS2Police. Použijte poslední ověřený celek zobrazený ve vaší tabulce odměny.",
     "howTo": [
       "Nahraďte příklady vlastními hodnotami.",
-      "Začněte počítat z desky po nejnovější restart. Celý průvodce je sedm po sobě jdoucích dnů a je vyplacen na jeden odměnu za účet."
+      "Za každou sérii 168 ověřených hodin získáte dalších 1,68 USD na skiny. Další série začne automaticky, i když ještě čekáte na doručení skinu."
     ]
   },
   "/cs2-skin-order-depth": {

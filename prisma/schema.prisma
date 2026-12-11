@@ -1913,6 +1913,8 @@ model NameRewardProgram {
 }
 
 model NameRewardMember {
+  completedCycles Int @default(0)
+  claims          NameRewardClaim[]
   number          Int       @id @default(autoincrement())
   userId          String?   @unique
   user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
@@ -1934,4 +1936,22 @@ model NameRewardMember {
   revision        Int       @default(0)
 
   @@index([nextCheckAt])
+}
+
+model NameRewardClaim {
+  id              Int              @id @default(autoincrement())
+  memberNumber    Int
+  member          NameRewardMember @relation(fields: [memberNumber], references: [number], onDelete: Cascade)
+  cycle           Int
+  earnedAt        DateTime
+  requestedAt     DateTime?
+  tradeUrlEnc     String?
+  deliveredAt     DateTime?
+  offerId         String?          @unique
+  skin            String?
+  steamPriceCents Int?
+  priceDate       DateTime?        @db.Date
+
+  @@unique([memberNumber, cycle])
+  @@index([requestedAt, deliveredAt])
 }

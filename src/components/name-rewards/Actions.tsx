@@ -2,9 +2,9 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
-export function RewardAction({ action, open, number }: {
+export function RewardAction({ action, open, number, cycle }: {
   action: "enroll" | "redeem" | "enrollment" | "trade" | "deliver";
-  open?: boolean; number?: number;
+  open?: boolean; number?: number; cycle?: number;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -15,7 +15,7 @@ export function RewardAction({ action, open, number }: {
     if (busy) return;
     setBusy(true); setMsg(""); setLink("");
     const f = new FormData(e.currentTarget);
-    const data: Record<string, unknown> = { action, number, open };
+    const data: Record<string, unknown> = { action, number, open, cycle };
     for (const [key, value] of f.entries()) {
       if (key === "priceUsd") data.steamPriceCents = Math.round(Number(value) * 100);
       else if (key === "accept" || key === "confirm") data[key] = value === "on";

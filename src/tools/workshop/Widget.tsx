@@ -16,7 +16,7 @@ export function WorkshopWidget({ slug, fields, result, reward }: {
   const value = calculate(slug, fields, entries);
   const label = (english: string) => t("workshop." + english, english);
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 6 });
-  return <div data-workshop={slug} className="grid gap-5">
+  return <div data-workshop={slug} className="grid min-w-0 grid-cols-1 gap-5">
     <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((f, i) => <label key={f.label} className="grid gap-1.5 font-medium text-silver">
         {label(f.label)}
@@ -37,7 +37,7 @@ export function WorkshopWidget({ slug, fields, result, reward }: {
           typeof value === "number" ? format.format(value) : <bdi dir="ltr">{value}</bdi>}
       </output>
     </div>
-    {reward && <Link className="btn btn-primary w-fit" href="/supporter#skin-credit" hrefLang="en">
+    {reward && <Link className="btn btn-primary w-fit max-w-full !whitespace-normal py-2 text-center leading-snug" href="/supporter#skin-credit" hrefLang="en">
       {label("View skin reward details")}{locale !== "en" && " (EN)"}
     </Link>}
   </div>;

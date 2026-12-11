@@ -8,13 +8,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { CONTACT_RETENTION_DAYS, WINNER_RESPONSE_DAYS, publicGiveaway, type PublicGiveaway } from "@/lib/giveaway";
+import { CONTACT_RETENTION_DAYS, WINNER_RESPONSE_DAYS, publicGiveaway } from "@/lib/giveaway";
 import { fmtEnd } from "@/components/giveaway/HomeSection";
 import { DocPage } from "../../privacy/doc";
 
 export const dynamic = "force-dynamic";
 const PATH = "/giveaway/rules";
-export const revalidate = 300;
 
 export const metadata: Metadata = pageMeta({
   title: "Giveaway Official Rules",
@@ -22,12 +21,8 @@ export const metadata: Metadata = pageMeta({
   path: PATH,
 });
 
-async function load(): Promise<PublicGiveaway | null> {
-  return publicGiveaway();
-}
-
 export default async function RulesPage() {
-  const g = await load();
+  const g = await publicGiveaway();
   const tag = g?.bonusNameTag ?? "CS2Police.com";
   const bonus = g?.bonusTickets ?? 5;
   return (

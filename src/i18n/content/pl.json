@@ -709,9 +709,9 @@
     "name": "Kalkulator nagrody za tag CS2Police w nazwie Steam",
     "title": "Kalkulator nagrody za tag CS2Police w nazwie Steam",
     "h1": "Kalkulator nagrody za tag CS2Police w nazwie Steam",
-    "blurb": "Dodaj CS2Police.com do nazwy na Steam. Za każdą potwierdzoną godzinę nalicza się 0,01 USD na skórkę. Po 168 godzinach z rzędu możesz wykorzystać 1,68 USD, raz na konto.",
-    "description": "Dodaj CS2Police.com do nazwy na Steam. Za każdą potwierdzoną godzinę nalicza się 0,01 USD na skórkę. Po 168 godzinach z rzędu możesz wykorzystać 1,68 USD, raz na konto.",
-    "summary": "Dodaj CS2Police.com do nazwy na Steam. Za każdą potwierdzoną godzinę nalicza się 0,01 USD na skórkę. Po 168 godzinach z rzędu możesz wykorzystać 1,68 USD, raz na konto.",
+    "blurb": "Zachowaj CS2Police.com w nazwie na Steam, aby naliczać 0,01 USD na skiny za każdą potwierdzoną godzinę. Możesz zdobywać nagrody co tydzień.",
+    "description": "Zachowaj CS2Police.com w nazwie na Steam, aby naliczać 0,01 USD na skiny za każdą potwierdzoną godzinę. Możesz zdobywać nagrody co tydzień.",
+    "summary": "Zachowaj CS2Police.com w nazwie na Steam, aby naliczać 0,01 USD na skiny za każdą potwierdzoną godzinę. Możesz zdobywać nagrody co tydzień. Każda seria 168 potwierdzonych godzin daje kolejne 1,68 USD na skiny. Następna seria zaczyna się automatycznie, także gdy czekasz na dostawę.",
     "howTo": [
       "Zastąp przykładowe wartości własnymi danymi.",
       "Usunięcie tagu przed końcem serii zeruje licznik. Potwierdzone godziny sprawdzisz w panelu konta."
@@ -738,7 +738,7 @@
     "summary": "Dowiedz się, ile dodatkowych sprawdzonych godzin Twoje imię Steam potrzebuje dla skóry CS2Police. Użyj ostatniego zweryfikowanego sumy wyświetlonej w panelu nagrody.",
     "howTo": [
       "Zastąp przykładowe wartości własnymi danymi.",
-      "Zacznij od liczby tablicy po najnowszym ponownym ustawieniu. Pełna strona wynosi siedem dni z rzędu i jest pobierana w jednym nagrodzie na rachunek."
+      "Każda seria 168 potwierdzonych godzin daje kolejne 1,68 USD na skiny. Następna seria zaczyna się automatycznie, także gdy czekasz na dostawę."
     ]
   },
   "/cs2-skin-order-depth": {

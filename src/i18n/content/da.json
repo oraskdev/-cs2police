@@ -167,9 +167,9 @@
     "name": "Beregn skinbelønningen for CS2Police i dit Steam-navn",
     "title": "Beregn skinbelønningen for CS2Police i dit Steam-navn",
     "h1": "Beregn skinbelønningen for CS2Police i dit Steam-navn",
-    "blurb": "Tilføj CS2Police.com til dit Steam-navn. Hver verificeret time giver 0,01 USD i saldo til et skin. Efter 168 timer i træk kan du indløse 1,68 USD én gang pr. konto.",
-    "description": "Tilføj CS2Police.com til dit Steam-navn. Hver verificeret time giver 0,01 USD i saldo til et skin. Efter 168 timer i træk kan du indløse 1,68 USD én gang pr. konto.",
-    "summary": "Tilføj CS2Police.com til dit Steam-navn. Hver verificeret time giver 0,01 USD i saldo til et skin. Efter 168 timer i træk kan du indløse 1,68 USD én gang pr. konto.",
+    "blurb": "Behold CS2Police.com i dit Steam-navn, og optjen 0,01 USD i skinsaldo pr. verificeret time. Du kan fortsætte med at optjene hver uge.",
+    "description": "Behold CS2Police.com i dit Steam-navn, og optjen 0,01 USD i skinsaldo pr. verificeret time. Du kan fortsætte med at optjene hver uge.",
+    "summary": "Behold CS2Police.com i dit Steam-navn, og optjen 0,01 USD i skinsaldo pr. verificeret time. Du kan fortsætte med at optjene hver uge. Hver periode på 168 verificerede timer giver yderligere 1,68 USD i skinsaldo. Den næste periode starter automatisk, også mens du venter på en levering.",
     "howTo": [
       "Erstat eksempelværdierne med dine egne data.",
       "Hvis du fjerner tagget inden periodens udløb, nulstilles tælleren. Du kan se dine verificerede timer i dit kontrolpanel."
@@ -196,7 +196,7 @@
     "summary": "Udforsk, hvor mange ekstra verifiserede timer dit Steam-navn har brug for en CS2Police hud. Brug det sidste verifiserede samlede vist i din belønningsdashboard.",
     "howTo": [
       "Erstat eksempelværdierne med dine egne data.",
-      "Start fra dashboard-tællingen efter den nyeste reset. En fuld afgift er syv på hinanden følgende dage og er kappet til en belønning pr. konto."
+      "Hver periode på 168 verificerede timer giver yderligere 1,68 USD i skinsaldo. Den næste periode starter automatisk, også mens du venter på en levering."
     ]
   },
   "/cs2-skin-order-depth": {

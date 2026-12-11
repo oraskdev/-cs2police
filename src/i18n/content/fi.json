@@ -709,9 +709,9 @@
     "name": "CS2Police-tunnuksen skinipalkkiolaskuri",
     "title": "CS2Police-tunnuksen skinipalkkiolaskuri",
     "h1": "CS2Police-tunnuksen skinipalkkiolaskuri",
-    "blurb": "Lisää Steam-nimeesi CS2Police.com. Jokainen vahvistettu tunti kerryttää 0,01 USD skinisaldoa. Kun 168 peräkkäistä tuntia täyttyy, voit lunastaa 1,68 USD:n palkkion kerran tiliä kohden.",
-    "description": "Lisää Steam-nimeesi CS2Police.com. Jokainen vahvistettu tunti kerryttää 0,01 USD skinisaldoa. Kun 168 peräkkäistä tuntia täyttyy, voit lunastaa 1,68 USD:n palkkion kerran tiliä kohden.",
-    "summary": "Lisää Steam-nimeesi CS2Police.com. Jokainen vahvistettu tunti kerryttää 0,01 USD skinisaldoa. Kun 168 peräkkäistä tuntia täyttyy, voit lunastaa 1,68 USD:n palkkion kerran tiliä kohden.",
+    "blurb": "Pidä CS2Police.com Steam-nimessäsi ja kerrytä skinisaldoa 0,01 USD jokaiselta vahvistetulta tunnilta. Voit jatkaa ansaitsemista viikosta toiseen.",
+    "description": "Pidä CS2Police.com Steam-nimessäsi ja kerrytä skinisaldoa 0,01 USD jokaiselta vahvistetulta tunnilta. Voit jatkaa ansaitsemista viikosta toiseen.",
+    "summary": "Pidä CS2Police.com Steam-nimessäsi ja kerrytä skinisaldoa 0,01 USD jokaiselta vahvistetulta tunnilta. Voit jatkaa ansaitsemista viikosta toiseen. Jokainen 168 vahvistetun tunnin jakso kerryttää lisää skinisaldoa 1,68 USD. Seuraava jakso alkaa automaattisesti myös silloin, kun odotat skinin toimitusta.",
     "howTo": [
       "Korvaa esimerkkiluvut omilla tiedoillasi.",
       "Jos poistat tunnuksen ennen jakson päättymistä, laskuri nollautuu. Näet vahvistetut tunnit omasta hallintapaneelistasi."
@@ -738,7 +738,7 @@
     "summary": "Selvitä, kuinka monta lisätodistusta tuntia Steam-nimesi tarvitsee CS2Police-laadulle. Käytä viimeistä todennettu kokonaisuus, joka on näytetty palkinnon ohjaamistoiminnassasi.",
     "howTo": [
       "Korvaa esimerkkiluvut omilla tiedoillasi.",
-      "Aloita laskutuslevystä viimeisimmän uudelleen asennuksen jälkeen. Täysi viikko on seitsemän peräkkäistä päivää ja se on maksettu yhdellä palkalla tilillä."
+      "Jokainen 168 vahvistetun tunnin jakso kerryttää lisää skinisaldoa 1,68 USD. Seuraava jakso alkaa automaattisesti myös silloin, kun odotat skinin toimitusta."
     ]
   },
   "/cs2-skin-order-depth": {

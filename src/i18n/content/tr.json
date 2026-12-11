@@ -749,9 +749,9 @@
     "name": "CS2Police Steam adı ödülü hesaplayıcısı",
     "title": "CS2Police Steam adı ödülü hesaplayıcısı",
     "h1": "CS2Police Steam adı ödülü hesaplayıcısı",
-    "blurb": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
-    "description": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
-    "summary": "Steam adınıza CS2Police.com ekleyin. Doğrulanan her saat için kaplama bakiyenize 0,01 USD eklenir. Art arda 168 saat sonunda hesap başına bir kez 1,68 USD değerinde ödül alabilirsiniz.",
+    "blurb": "Steam adında CS2Police.com bulundurarak doğrulanan her saat için 0,01 USD kaplama bakiyesi kazan. Her hafta kazanmaya devam edebilirsin.",
+    "description": "Steam adında CS2Police.com bulundurarak doğrulanan her saat için 0,01 USD kaplama bakiyesi kazan. Her hafta kazanmaya devam edebilirsin.",
+    "summary": "Steam adında CS2Police.com bulundurarak doğrulanan her saat için 0,01 USD kaplama bakiyesi kazan. Her hafta kazanmaya devam edebilirsin. Doğrulanmış 168 saatlik her seri 1,68 USD daha kazandırır. Kaplamanın teslimini beklerken de yeni seri otomatik olarak başlar.",
     "howTo": [
       "Örnek değerleri kendi verilerinizle değiştirin.",
       "Süreyi tamamlamadan etiketi kaldırırsanız sayaç sıfırlanır. Doğrulanan saatleri panelinizden kontrol edin."
@@ -778,7 +778,7 @@
     "summary": "Steam adınızın bir CS2Police cildine ne kadar ekstra doğrulanmış saat gerektiğini öğrenin. Ödül panosunda gösterilen son doğrulanmış toplamı kullanın.",
     "howTo": [
       "Örnek değerleri kendi verilerinizle değiştirin.",
-      "En son yeniden ayarlandıktan sonra sayımdan başlayın. Tam bir çerçeve yedi gün sürer ve hesap başına bir ödül ile kaplanır."
+      "Doğrulanmış 168 saatlik her seri 1,68 USD daha kazandırır. Kaplamanın teslimini beklerken de yeni seri otomatik olarak başlar."
     ]
   },
   "/cs2-skin-order-depth": {

@@ -749,9 +749,9 @@
     "name": "Simulador de créditos para skins da CS2Police",
     "title": "Simulador de créditos para skins da CS2Police",
     "h1": "Simulador de créditos para skins da CS2Police",
-    "blurb": "Use CS2Police.com no seu nome da Steam. Cada hora verificada vale US$ 0,01 em crédito para skin. Após 168 horas seguidas, você pode resgatar US$ 1,68 uma vez por conta.",
-    "description": "Use CS2Police.com no seu nome da Steam. Cada hora verificada vale US$ 0,01 em crédito para skin. Após 168 horas seguidas, você pode resgatar US$ 1,68 uma vez por conta.",
-    "summary": "Use CS2Police.com no seu nome da Steam. Cada hora verificada vale US$ 0,01 em crédito para skin. Após 168 horas seguidas, você pode resgatar US$ 1,68 uma vez por conta.",
+    "blurb": "Mantenha CS2Police.com no seu nome da Steam para ganhar US$ 0,01 por hora verificada em créditos para skins. Continue ganhando a cada semana.",
+    "description": "Mantenha CS2Police.com no seu nome da Steam para ganhar US$ 0,01 por hora verificada em créditos para skins. Continue ganhando a cada semana.",
+    "summary": "Mantenha CS2Police.com no seu nome da Steam para ganhar US$ 0,01 por hora verificada em créditos para skins. Continue ganhando a cada semana. Cada sequência de 168 horas verificadas rende mais US$ 1,68 em créditos. A próxima começa automaticamente, mesmo enquanto você espera a entrega de uma skin.",
     "howTo": [
       "Troque os valores do exemplo pelos seus dados.",
       "Se remover a identificação antes de completar a sequência, a contagem recomeça. Consulte as horas verificadas no seu painel."
@@ -778,7 +778,7 @@
     "summary": "Descubra quantos horas verificadas adicionais o seu nome de Steam precisa para uma pele CS2Police. Use o último total verificado mostrado no seu painel de recompensa.",
     "howTo": [
       "Troque os valores do exemplo pelos seus dados.",
-      "Começa com o computador de painel após a mais recente reinstalação. Um salário completo é de sete dias consecutivos e é capturado com uma recompensa por conta."
+      "Cada sequência de 168 horas verificadas rende mais US$ 1,68 em créditos. A próxima começa automaticamente, mesmo enquanto você espera a entrega de uma skin."
     ]
   },
   "/cs2-skin-order-depth": {

@@ -21,7 +21,7 @@ const META = pageMeta({
   title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
   absoluteTitle: true,
   ogTitle: "CS2 report tools and Steam name skin rewards",
-  description: "Check Steam profiles and VAC bans, prepare a CS2 cheater report, or earn a one-time CS2 skin reward by keeping CS2Police.com in your Steam display name.",
+  description: "Check Steam profiles and VAC bans, prepare a CS2 cheater report, or earn recurring CS2 skin rewards by keeping CS2Police.com in your Steam display name.",
   path: "/",
 });
 

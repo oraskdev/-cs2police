@@ -27,7 +27,7 @@ describe("CS2 comparison tools and command builders", () => {
   it("constrains rewards, sample populations and command values", () => {
     const run = (slug: string, ...values: string[]) => calculate(slug, catalog.find((t) => t.slug === slug)!.fields, values);
     expect(run("passive-income-with-cs2police", "168")).toBe(1.68);
-    expect(run("passive-income-with-cs2police", "169")).toBeNull();
+    expect(run("passive-income-with-cs2police", "336")).toBe(3.36);
     expect(run("passive-income-with-cs2police", "1.5")).toBeNull();
     expect(run("cs2-reward-streak-planner", "7", "1")).toBeNull();
     expect(run("cs2-reward-skin-value-matcher", "1.67", "1.69")).toBe(1.67);
