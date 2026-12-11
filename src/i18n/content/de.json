@@ -1587,7 +1587,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Wie viel ist mein altes CS:GO-Inventar wert?",
-    "description": "Deine CS:GO-Gegenstände wurden auf demselben Steam-Konto in CS2 übernommen. Prüfe ihren geschätzten Wert in US-Dollar über den Profillink oder in deinem CS2Police-Dashboard.",
+    "description": "Finde deine früheren CS:GO-Gegenstände im CS2-Inventar auf Steam und sieh, wie Stückzahlen und fehlende Preise den Schätzwert in US-Dollar beeinflussen.",
     "summary": "Deine CS:GO-Gegenstände wurden auf demselben Steam-Konto in CS2 übernommen. Prüfe ihren geschätzten Wert in US-Dollar über den Profillink oder in deinem CS2Police-Dashboard.",
     "sections": [
       {
@@ -1596,7 +1596,7 @@
       },
       {
         "heading": "Den Schätzwert lesen",
-        "body": "Der Skinport-Preis wird mit der Stückzahl multipliziert. Drei Kisten zu je 2 USD ergeben 6 USD. Achte darauf, wie viele Gegenstände einen Preis haben. Inhalte von Lagereinheiten fehlen. Seltene Muster und angebrachte Sticker können den Verkaufspreis beeinflussen."
+        "body": "Der Skinport-Preis wird mit der Stückzahl multipliziert. Drei Kisten zu je 2 USD ergeben 6 USD. Achte darauf, wie viele Gegenstände einen Preis haben. Inhalte von Lagereinheiten fehlen. Seltene Muster und angebrachte Sticker können den Verkaufspreis beeinflussen. In der Gegenstandsliste siehst du, welche Posten am meisten zum Gesamtwert beitragen."
       }
     ],
     "faq": []

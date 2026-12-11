@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Combien vaut mon ancien inventaire CS:GO ?",
-    "description": "Tes objets CS:GO sont passés sur CS2 avec le même compte Steam. Estime leur valeur en dollars avec le lien du profil ou depuis ton tableau de bord CS2Police.",
+    "description": "Retrouve tes objets CS:GO dans ton inventaire CS2 sur Steam et estime leur valeur en dollars en tenant compte des quantités et des prix disponibles.",
     "summary": "Tes objets CS:GO sont passés sur CS2 avec le même compte Steam. Estime leur valeur en dollars avec le lien du profil ou depuis ton tableau de bord CS2Police.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Lire l’estimation",
-        "body": "Le prix Skinport est multiplié par le nombre d’exemplaires. Trois caisses à 2 USD valent ainsi 6 USD. Vérifie combien d’objets ont un prix. Le contenu des unités de stockage est exclu. Les motifs rares et les autocollants appliqués peuvent influencer le prix de vente."
+        "body": "Le prix Skinport est multiplié par le nombre d’exemplaires. Trois caisses à 2 USD valent ainsi 6 USD. Vérifie combien d’objets ont un prix. Le contenu des unités de stockage est exclu. Les motifs rares et les autocollants appliqués peuvent influencer le prix de vente. La liste des objets te permet de repérer les lots qui contribuent le plus à la valeur totale."
       }
     ],
     "faq": []

@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Jakou hodnotu má můj starý inventář v CS:GO?",
-    "description": "Předměty z CS:GO přešly do CS2 na stejném účtu služby Steam. Odhad v dolarech zjistíte pomocí odkazu na profil nebo na přehledu účtu CS2Police.",
+    "description": "Najděte své staré předměty z CS:GO v inventáři CS2 na Steamu a zjistěte, jak počet kusů a chybějící ceny ovlivňují odhad v dolarech.",
     "summary": "Předměty z CS:GO přešly do CS2 na stejném účtu služby Steam. Odhad v dolarech zjistíte pomocí odkazu na profil nebo na přehledu účtu CS2Police.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Jak číst odhad",
-        "body": "Cena na Skinportu se násobí počtem kusů. Tři bedny po 2 dolarech mají odhadovanou hodnotu 6 dolarů. Zkontrolujte, kolik předmětů má cenu. Obsah skladovacích jednotek se nezapočítává. Vzácné vzory a nalepené samolepky mohou ovlivnit prodejní cenu."
+        "body": "Cena na Skinportu se násobí počtem kusů. Tři bedny po 2 dolarech mají odhadovanou hodnotu 6 dolarů. Zkontrolujte, kolik předmětů má cenu. Obsah skladovacích jednotek se nezapočítává. Vzácné vzory a nalepené samolepky mohou ovlivnit prodejní cenu. V seznamu předmětů uvidíte, které skupiny tvoří největší část celkové hodnoty."
       }
     ],
     "faq": []

@@ -1587,7 +1587,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Eski CS:GO envanterim ne kadar eder?",
-    "description": "CS:GO eşyaların aynı Steam hesabında CS2’ye aktarıldı. Profil bağlantınla veya CS2Police panelinden dolar cinsinden tahmini değeri görebilirsin.",
+    "description": "Eski CS:GO eşyalarını Steam’deki CS2 envanterinde bul. Eşya sayısının ve eksik fiyatların dolar cinsinden değer tahminini nasıl etkilediğini öğren.",
     "summary": "CS:GO eşyaların aynı Steam hesabında CS2’ye aktarıldı. Profil bağlantınla veya CS2Police panelinden dolar cinsinden tahmini değeri görebilirsin.",
     "sections": [
       {
@@ -1596,7 +1596,7 @@
       },
       {
         "heading": "Tahmini değeri oku",
-        "body": "Skinport fiyatı eşya adediyle çarpılır. Tanesi 2 dolar olan üç kasa toplam 6 dolar eder. Kaç eşyanın fiyatlandırıldığını kontrol et. Depolama birimlerinin içeriği hesaba katılmaz. Nadir desenler ve uygulanmış çıkartmalar satış fiyatını etkileyebilir."
+        "body": "Skinport fiyatı eşya adediyle çarpılır. Tanesi 2 dolar olan üç kasa toplam 6 dolar eder. Kaç eşyanın fiyatlandırıldığını kontrol et. Depolama birimlerinin içeriği hesaba katılmaz. Nadir desenler ve uygulanmış çıkartmalar satış fiyatını etkileyebilir. Toplam değerin en büyük kısmını hangi eşya gruplarının oluşturduğunu listeden görebilirsin."
       }
     ],
     "faq": []

@@ -262,7 +262,7 @@ export function InventoryValue() {
           )}
         </div>
       )}
-      <ImportPanel defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
+      <ImportPanel key={p?.steamId ?? "manual"} defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
     </div>
   );
 }
@@ -276,6 +276,7 @@ type ImportPayload = { inventory: InventoryOk; saved: boolean; reason: string | 
 export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string | null; open: boolean }) {
   const id = useId();
   const [sid, setSid] = useState(defaultSteamId ?? "");
+  const [clipboardHelp, setClipboardHelp] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -285,6 +286,7 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   const url = valid ? `https://steamcommunity.com/inventory/${sid.trim()}/730/2?l=english&count=2000` : null;
   async function submit(raw: string) {
     if (!raw.trim() || busy) return;
+    if (new Blob([raw]).size > 12 * 1024 * 1024) { setError("Inventory data exceeds 12 MB."); return; }
     setBusy(true); setError(null); setRes(null);
     try {
       const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: raw });
@@ -303,14 +305,21 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   const p: Payload | null = res ? { steamId: res.inventory.steamId, profile: null, inventory: res.inventory, viewer: { signedIn: res.viewer.signedIn, self: false, leaderboard: null }, history: res.history } : null;
   return (
     <details className="mt-6 rounded-xl border border-line-2 p-4" open={open || undefined}>
-      <summary className="display cursor-pointer font-semibold">Steam not answering? Import your inventory yourself</summary>
+      <summary className="display cursor-pointer font-semibold">Value a copy of the Steam inventory</summary>
       <div className="mt-3 grid gap-3 text-sm text-mute">
-        <p>Steam limits how often our server may read inventories. You can read your own public inventory in your own browser instead and paste it here. We value it with the same cached prices; no password, cookie or login is involved, and we make no request to Steam.</p>
-        <ol className="grid list-decimal gap-1 pl-5">
-          <li><label htmlFor={`${id}-sid`}>Your SteamID64:</label> <input id={`${id}-sid`} className="input mono mt-1 w-full max-w-xs" value={sid} onChange={(e) => setSid(e.target.value)} placeholder="7656119…" inputMode="numeric" maxLength={17} autoComplete="off" /></li>
-          <li>Open {url ? <a href={url} target="_blank" rel="noopener nofollow" className="break-all text-blue-2 underline underline-offset-2">{url}</a> : <span className="mono break-all">https://steamcommunity.com/inventory/&lt;steamid64&gt;/730/2?l=english&amp;count=2000</span>} (your inventory must be public). If the page says <span className="mono">null</span> or shows an error, Steam is limiting your browser too: wait a minute and reload.</li>
-          <li>Copy the whole page (in Firefox use “Raw Data”), or save it as a .json file, then paste or upload it below.</li>
-        </ol>
+        {!defaultSteamId && <label>SteamID64<input className="input mono mt-1" value={sid} onChange={(e) => setSid(e.target.value)} inputMode="numeric" maxLength={17} /></label>}
+        <p>Open the public inventory on Steam, copy the page text, then return here. We’ll price the items with the same Skinport data.</p>
+        <div className="flex flex-wrap gap-2">
+          {url && <a className="btn btn-ghost" href={url} target="_blank" rel="noopener nofollow">1. Open inventory on Steam</a>}
+          <button className="btn btn-primary" type="button" disabled={busy} onClick={async () => {
+            try {
+              const copied = await navigator.clipboard.readText();
+              if (copied.trim()) await submit(copied);
+              else setClipboardHelp(true);
+            } catch { setClipboardHelp(true); }
+          }}>2. Paste and value</button>
+        </div>
+        {clipboardHelp && <p role="status">Paste into the box below or choose the inventory file from your device.</p>}
         <form onSubmit={(e) => { e.preventDefault(); void submit(text); }}>
           <label htmlFor={`${id}-json`} className="label">Inventory JSON</label>
           <textarea id={`${id}-json`} className="input mono h-28 w-full text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder='{"assets":[…],"descriptions":[…],"total_inventory_count":…}' spellCheck={false} />
@@ -410,6 +419,7 @@ export function InventoryLookup() {
           )}
         </div>
       )}
+      {i && !i.ok && i.state === "steam_error" && <ImportPanel key={p?.steamId} defaultSteamId={p?.steamId ?? null} open />}
     </div>
   );
 }

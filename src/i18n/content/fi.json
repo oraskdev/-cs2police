@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Minkä arvoinen vanha CS:GO-tavaraluetteloni on?",
-    "description": "CS:GO-esineesi siirtyivät CS2:een samalla Steam-tilillä. Tarkista arvio dollareina profiililinkillä tai CS2Policen hallintapaneelista.",
+    "description": "Etsi vanhat CS:GO-esineesi Steamin CS2-tavaraluettelosta ja katso, miten kappalemäärät ja puuttuvat hinnat vaikuttavat arvioon dollareina.",
     "summary": "CS:GO-esineesi siirtyivät CS2:een samalla Steam-tilillä. Tarkista arvio dollareina profiililinkillä tai CS2Policen hallintapaneelista.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Näin luet arviota",
-        "body": "Skinportin yksikköhinta kerrotaan kappalemäärällä. Kolme kahden dollarin laatikkoa tekee yhteensä kuusi dollaria. Tarkista, kuinka monelle esineelle löytyi hinta. Säilytysyksiköiden sisältö jää pois. Harvinaiset kuviot ja kiinnitetyt tarrat voivat vaikuttaa myyntihintaan."
+        "body": "Skinportin yksikköhinta kerrotaan kappalemäärällä. Kolme kahden dollarin laatikkoa tekee yhteensä kuusi dollaria. Tarkista, kuinka monelle esineelle löytyi hinta. Säilytysyksiköiden sisältö jää pois. Harvinaiset kuviot ja kiinnitetyt tarrat voivat vaikuttaa myyntihintaan. Esinelistasta näet, mistä esineryhmistä suurin osa arvosta muodostuu."
       }
     ],
     "faq": []

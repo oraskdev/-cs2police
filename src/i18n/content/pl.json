@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Ile jest wart mój stary ekwipunek CS:GO?",
-    "description": "Przedmioty z CS:GO trafiły do CS2 na tym samym koncie Steam. Sprawdź szacunkową wartość w dolarach za pomocą linku do profilu lub w panelu CS2Police.",
+    "description": "Znajdź stare przedmioty z CS:GO w ekwipunku CS2 na Steamie i sprawdź, jak liczba sztuk oraz brakujące ceny wpływają na wycenę w dolarach.",
     "summary": "Przedmioty z CS:GO trafiły do CS2 na tym samym koncie Steam. Sprawdź szacunkową wartość w dolarach za pomocą linku do profilu lub w panelu CS2Police.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Jak odczytać wycenę",
-        "body": "Cena na Skinport jest mnożona przez liczbę sztuk. Trzy skrzynki po 2 USD dają 6 USD. Sprawdź, ile przedmiotów udało się wycenić. Zawartość schowków jest pomijana. Rzadkie wzory i naklejki mogą wpłynąć na cenę sprzedaży."
+        "body": "Cena na Skinport jest mnożona przez liczbę sztuk. Trzy skrzynki po 2 USD dają 6 USD. Sprawdź, ile przedmiotów udało się wycenić. Zawartość schowków jest pomijana. Rzadkie wzory i naklejki mogą wpłynąć na cenę sprzedaży. Na liście przedmiotów zobaczysz, które grupy mają największy udział w łącznej wartości."
       }
     ],
     "faq": []

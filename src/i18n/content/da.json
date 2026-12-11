@@ -1005,7 +1005,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Hvad er min gamle CS:GO-beholdning værd?",
-    "description": "Dine CS:GO-genstande fulgte med over i CS2 på den samme Steam-konto. Se den anslåede værdi i dollar med dit profillink eller på dit CS2Police-kontrolpanel.",
+    "description": "Find dine gamle CS:GO-genstande i CS2 på Steam. Se, hvordan antal og manglende priser påvirker den anslåede værdi i dollar.",
     "summary": "Dine CS:GO-genstande fulgte med over i CS2 på den samme Steam-konto. Se den anslåede værdi i dollar med dit profillink eller på dit CS2Police-kontrolpanel.",
     "sections": [
       {
@@ -1014,7 +1014,7 @@
       },
       {
         "heading": "Sådan læser du vurderingen",
-        "body": "Skinport-prisen ganges med antallet af eksemplarer. Tre kasser til 2 dollar stykket giver 6 dollar. Se, hvor mange genstande der har en pris. Indholdet af opbevaringsenheder tæller ikke med. Sjældne mønstre og påsatte klistermærker kan påvirke salgsprisen."
+        "body": "Skinport-prisen ganges med antallet af eksemplarer. Tre kasser til 2 dollar stykket giver 6 dollar. Se, hvor mange genstande der har en pris. Indholdet af opbevaringsenheder tæller ikke med. Sjældne mønstre og påsatte klistermærker kan påvirke salgsprisen. Genstandslisten viser, hvilke grupper af genstande der tegner sig for den største del af værdien."
       }
     ],
     "faq": []

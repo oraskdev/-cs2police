@@ -1005,7 +1005,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Mennyit ér a régi CS:GO-raktáram?",
-    "description": "A CS:GO-tárgyaid ugyanazon a Steam-fiókon átkerültek a CS2-be. A profilod linkjével vagy a CS2Police irányítópultján megnézheted a becsült értéküket dollárban.",
+    "description": "Keresd meg a régi CS:GO-tárgyaidat a Steam CS2-raktárában, és nézd meg, hogyan hat a darabszám és a hiányzó ár a dollárban becsült értékre.",
     "summary": "A CS:GO-tárgyaid ugyanazon a Steam-fiókon átkerültek a CS2-be. A profilod linkjével vagy a CS2Police irányítópultján megnézheted a becsült értéküket dollárban.",
     "sections": [
       {
@@ -1014,7 +1014,7 @@
       },
       {
         "heading": "A becslés értelmezése",
-        "body": "A Skinport egységárát megszorozzuk a darabszámmal. Három, egyenként 2 dolláros láda összesen 6 dollárt ér. Nézd meg, hány tárgyhoz tartozik ár. A tárolóegységek tartalma nem számít bele. A ritka mintázat és a felragasztott matricák befolyásolhatják az eladási árat."
+        "body": "A Skinport egységárát megszorozzuk a darabszámmal. Három, egyenként 2 dolláros láda összesen 6 dollárt ér. Nézd meg, hány tárgyhoz tartozik ár. A tárolóegységek tartalma nem számít bele. A ritka mintázat és a felragasztott matricák befolyásolhatják az eladási árat. A tárgylistán láthatod, mely tételek adják a becsült érték legnagyobb részét."
       }
     ],
     "faq": []

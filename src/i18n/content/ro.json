@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Cât valorează vechiul meu inventar din CS:GO?",
-    "description": "Obiectele din CS:GO au trecut în CS2 pe același cont Steam. Află valoarea estimată în dolari cu linkul profilului sau din panoul CS2Police.",
+    "description": "Găsește vechile obiecte din CS:GO în inventarul CS2 de pe Steam și află cum influențează cantitățile și prețurile lipsă estimarea în dolari.",
     "summary": "Obiectele din CS:GO au trecut în CS2 pe același cont Steam. Află valoarea estimată în dolari cu linkul profilului sau din panoul CS2Police.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Cum citești estimarea",
-        "body": "Prețul de pe Skinport se înmulțește cu numărul de exemplare. Trei cutii de câte 2 dolari valorează în total 6 dolari. Verifică pentru câte obiecte există un preț. Conținutul unităților de depozitare este exclus. Modelele rare și abțibildurile aplicate pot influența prețul de vânzare."
+        "body": "Prețul de pe Skinport se înmulțește cu numărul de exemplare. Trei cutii de câte 2 dolari valorează în total 6 dolari. Verifică pentru câte obiecte există un preț. Conținutul unităților de depozitare este exclus. Modelele rare și abțibildurile aplicate pot influența prețul de vânzare. În lista de obiecte poți vedea care grupuri reprezintă cea mai mare parte din valoarea totală."
       }
     ],
     "faq": []

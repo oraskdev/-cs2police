@@ -239,6 +239,7 @@ async function fetchViaSteamWebApi(steamId: string, opts: FetchOpts): Promise<Fe
   try {
     res = await providerFetch("steamwebapi", `https://www.steamwebapi.com/steam/api/inventory?${qs}`, { headers: { Accept: "application/json" } }, { timeoutMs: 30_000, retries: 0 });
   } catch (e) {
+    if (was429(e)) pauseSteamWebApi(429);
     console.warn(`inventory.fetch steamwebapi failed: ${String(((e as Error)?.cause as Error | undefined)?.message ?? (e as Error)?.message).replace(/key=[^&\s]+/gi, "key=[redacted]").slice(0, 160)}`);
     return { ok: false, state: "steam_error", rateLimited: was429(e) };
   }
@@ -360,17 +361,28 @@ async function valueInventoryOnce(steamId: string, opts: FetchOpts & { fresh?: b
     if (inv.state !== "steam_error" && cached) await db.inventorySnapshot.deleteMany({ where: { steamId } });
     return { ...err(steamId, inv.state), ...(inv.rateLimited ? { rateLimited: true } : {}) };
   }
+  return savePublicInventory(steamId, inv, ps.asOf);
+}
+
+/** Persist an inventory read directly from Steam by the app or its authenticated operator reader. */
+export async function savePublicInventory(steamId: string, inv: Extract<FetchedInventory, { ok: true }>, priceAsOf: Date, fetchedAt = new Date()): Promise<InventoryOk> {
   recentFailure.delete(steamId);
   const groups = groupItems(inv.assets, inv.descriptions);
   const v = valueItems(groups, await pricesFor(groups.filter((g) => g.marketable && g.marketHashName).map((g) => g.marketHashName!)));
   const data = {
     totalUsdCents: v.totalUsdCents, itemCount: v.itemCount, pricedCount: v.pricedCount, unpricedCount: v.unpricedCount, nonMarketableCount: v.nonMarketableCount,
     topItems: v.topItems as unknown as Prisma.InputJsonValue, byType: v.byType as unknown as Prisma.InputJsonValue, items: v.items.slice(0, 3000) as unknown as Prisma.InputJsonValue,
-    truncated: inv.truncated, fetchedAt: new Date(), source: inv.source, priceAsOf: ps.asOf,
+    truncated: inv.truncated, fetchedAt, source: inv.source, priceAsOf,
   };
-  const saved = await db.inventorySnapshot.upsert({ where: { steamId }, create: { steamId, ...data }, update: data });
-  await recordValuePoint(steamId, { ...v, priceAsOf: ps.asOf }, inv.source, saved.fetchedAt).catch((e) => console.warn(`inventory.history ${String(e).slice(0, 120)}`));
-  return fromSnapshot(saved, false);
+  // A slow read or an operator retry must not replace a newer snapshot.
+  const result = await db.$transaction(async (tx) => {
+    const inserted = await tx.inventorySnapshot.createMany({ data: [{ steamId, ...data }], skipDuplicates: true });
+    const changed = inserted.count || (await tx.inventorySnapshot.updateMany({ where: { steamId, fetchedAt: { lt: fetchedAt } }, data })).count;
+    const saved = await tx.inventorySnapshot.findUniqueOrThrow({ where: { steamId } });
+    return { saved, changed };
+  });
+  if (result.changed) await recordValuePoint(steamId, { ...v, priceAsOf }, inv.source, fetchedAt).catch((e) => console.warn(`inventory.history ${String(e).slice(0, 120)}`));
+  return fromSnapshot(result.saved, !result.changed);
 }
 
 // ——————————————————————————— Manual import (owner-pasted public inventory JSON) ———————————————————————————

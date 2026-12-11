@@ -1547,7 +1547,7 @@
   },
   "/guides/csgo-inventory-worth": {
     "title": "Hoeveel is mijn oude CS:GO-inventaris waard?",
-    "description": "Je CS:GO-voorwerpen zijn op hetzelfde Steam-account overgegaan naar CS2. Bekijk de geschatte waarde in dollars via je profiellink of in je CS2Police-dashboard.",
+    "description": "Vind je oude CS:GO-voorwerpen terug in je CS2-inventaris op Steam en bekijk hoe aantallen en ontbrekende prijzen de schatting in dollars beïnvloeden.",
     "summary": "Je CS:GO-voorwerpen zijn op hetzelfde Steam-account overgegaan naar CS2. Bekijk de geschatte waarde in dollars via je profiellink of in je CS2Police-dashboard.",
     "sections": [
       {
@@ -1556,7 +1556,7 @@
       },
       {
         "heading": "Lees de schatting",
-        "body": "De Skinport-prijs wordt vermenigvuldigd met het aantal exemplaren. Drie kisten van 2 dollar leveren een schatting van 6 dollar op. Bekijk hoeveel voorwerpen een prijs hebben. De inhoud van opslageenheden telt niet mee. Zeldzame patronen en aangebrachte stickers kunnen de verkoopprijs beïnvloeden."
+        "body": "De Skinport-prijs wordt vermenigvuldigd met het aantal exemplaren. Drie kisten van 2 dollar leveren een schatting van 6 dollar op. Bekijk hoeveel voorwerpen een prijs hebben. De inhoud van opslageenheden telt niet mee. Zeldzame patronen en aangebrachte stickers kunnen de verkoopprijs beïnvloeden. In de lijst zie je welke groepen voorwerpen het grootste deel van de geschatte waarde uitmaken."
       }
     ],
     "faq": []

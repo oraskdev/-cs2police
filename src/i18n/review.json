@@ -1,5 +1,5 @@
 {
-  "_comment": "Review status per locale and English page path. machine = machine translation (rendered for humans, noindex, no hreflang, not in sitemaps). reviewed = checked by a fluent human reviewer (indexable). Staff can override this in /admin/translations without a deploy.",
+  "_comment": "Review status per locale and English page path. machine = machine translation (rendered for humans, noindex, no hreflang, not in sitemaps). reviewed = checked by a fluent human reviewer (indexable). Staff can override this in /admin/translations without a deploy. The inventory guide was approved for indexing after an AI editorial review requested by the site owner (2026-12-11); that approval is distinct from human linguistic sign-off.",
   "es": {
     "/": "machine",
     "/report-now": "machine",
@@ -21,7 +21,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "pt": {
     "/": "machine",
@@ -44,7 +45,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "ru": {
     "/": "machine",
@@ -67,7 +69,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "de": {
     "/": "machine",
@@ -90,7 +93,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "fr": {
     "/": "machine",
@@ -113,7 +117,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "tr": {
     "/": "machine",
@@ -136,7 +141,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "pl": {
     "/": "machine",
@@ -159,7 +165,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "uk": {
     "/": "machine",
@@ -182,7 +189,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "zh": {
     "/": "machine",
@@ -205,7 +213,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "he": {
     "/": "machine",
@@ -228,7 +237,8 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "ar": {
     "/": "machine",
@@ -251,30 +261,45 @@
     "/tools/hardware-lab": "machine",
     "/tools/pro-zone": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "bg": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "sv": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "fi": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "el": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "cs": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "it": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "nl": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
   },
   "ro": {
-    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine"
+    "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
+    "/guides/csgo-inventory-worth": "reviewed"
+  },
+  "da": {
+    "/guides/csgo-inventory-worth": "reviewed"
+  },
+  "hu": {
+    "/guides/csgo-inventory-worth": "reviewed"
   }
 }
