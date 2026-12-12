@@ -119,6 +119,17 @@ async function scheduleDiscovery() {
   // Store the one-off request separately from the short-lived job history.
   await db.$transaction(async (tx) => {
     const googleRequested = await tx.setting.findUnique({ where: { key: googleKey } });
+    // During a rolling deploy a previous worker can claim the directory job as a daily
+    // submission and skip it. Recover only that exact no-op once, keeping the unique job ID.
+    if (googleRequested && enabled.some((s) => s.type === "seo.gsc_sitemaps")) {
+      await tx.job.updateMany({
+        where: {
+          idempotencyKey: googleKey, status: "DONE", attempts: 1,
+          result: { path: ["skipped"], equals: "submitted less than a day ago" },
+        },
+        data: { status: "QUEUED", runAt, finishedAt: null, lockedAt: null, lockedBy: null, payload: { directory: true } },
+      });
+    }
     const due = jobs.filter((j) => j.idempotencyKey !== googleKey || !googleRequested);
     if (due.length) await tx.job.createMany({ data: due, skipDuplicates: true });
     if (due.some((j) => j.idempotencyKey === googleKey)) {
