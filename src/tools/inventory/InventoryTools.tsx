@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { LookupPending } from "@/components/LookupPending";
 import { track } from "@/components/client-ui";
 import { ESTIMATE_LABEL, fmtUsd, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
 import { ItemImage as Icon, ItemDetails } from "./ItemDetails";
@@ -72,7 +73,7 @@ function Form({ s, cta }: { s: ReturnType<typeof useInventory>; cta: string }) {
       <label htmlFor={id} className="label">Steam profile, inventory URL or SteamID64</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id={id} onPaste={s.pasteInventory} className="input mono min-w-0 flex-1" value={s.input} onChange={(e) => s.setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!s.error} aria-describedby={`${id}-msg`} maxLength={200} />
-        <button className="btn btn-primary" type="submit" disabled={s.busy || !s.input.trim()}>{s.busy ? "Reading inventory…" : cta}</button>
+        <button className="btn btn-primary" type="submit" disabled={s.busy || !s.input.trim()} aria-busy={s.busy}>{cta}</button>
       </div>
       <p id={`${id}-msg`} className={`mt-2 text-sm ${s.error ? "text-danger" : "text-dim"}`} role={s.error ? "alert" : undefined}>
         {s.error ?? "Only public inventories can be read. A public inventory valued here can appear on the public leaderboard; owners can remove their account at any time. We never ask for a password, a trade link or Steam Guard codes."}
@@ -285,6 +286,7 @@ export function InventoryValue() {
     <div>
       <Form s={s} cta="Check inventory value" />
       <p className="mt-3 text-sm text-mute"><Link className="text-blue-2 underline" href="/dashboard">Check my connected account</Link> · <Link className="text-blue-2 underline" href="/guides/csgo-inventory-worth">How to value an old CS:GO inventory</Link></p>
+      {s.busy && <LookupPending label="Reading inventory…" />}
       {!s.imported && p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
@@ -471,6 +473,7 @@ export function InventoryLookup() {
     <div>
       <Form s={s} cta="Look up inventory" />
       {selected && !s.imported && <ItemDetails item={selected} close={() => select(null)} refresh={openImportPanel} /> }
+      {s.busy && <LookupPending label="Reading inventory…" />}
       {!s.imported && p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (

@@ -8,9 +8,10 @@ import { ServiceWorker } from "@/components/pwa/ServiceWorker";
 import { claritySnippet, googleTagSnippet } from "@/lib/gtag";
 import { HtmlShell, SkipLink } from "@/i18n/HtmlShell";
 
-const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jb = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-jb", display: "swap", preload: false });
+// Keep the first rendered font on slow connections so wrapped text cannot move controls.
+const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "optional" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
+const jb = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-jb", display: "optional", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.origin),

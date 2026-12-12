@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
@@ -41,9 +40,7 @@ export default async function Page() {
       </header>
 
       <div className="mt-8">
-        <Suspense fallback={<p className="text-mute">Loading report…</p>}>
-          <ReportSimulation disclaimerTitle={disclaimerTitle} disclaimerBody={disclaimerBody} />
-        </Suspense>
+        <ReportSimulation disclaimerTitle={disclaimerTitle} disclaimerBody={disclaimerBody} />
       </div>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="reporting-faq">

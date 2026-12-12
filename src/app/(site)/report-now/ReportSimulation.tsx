@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { SteamSummary } from "@/lib/steam/api";
 import { CopyButton, track } from "@/components/client-ui";
@@ -61,8 +61,15 @@ function shareLine(message: string): string {
   return `CS2Police report prepared | Reference: ${ref}${player ? ` | ${player}` : ""}`;
 }
 
+// Keep the cached form and FAQ in the first paint. Only this invisible reader
+// needs the browser's query string, including navigations on the same page.
+function ReportLink({ apply }: { apply: (params: URLSearchParams) => void }) {
+  const params = useSearchParams();
+  useEffect(() => apply(params), [apply, params]);
+  return null;
+}
+
 export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaimerTitle: string; disclaimerBody: string }) {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [profile, setProfile] = useState("");
   const [profilePreview, setProfilePreview] = useState<
@@ -115,17 +122,19 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
   const massStarted = useRef(false);
   const [status, setStatus] = useState<{ type: "idle" | "thinking" | "done" | "error"; message: string }>({ type: "idle", message: "" });
 
-  useEffect(() => {
+  const [resumeCheckout, setResumeCheckout] = useState(false);
+  const applyLink = useCallback((searchParams: URLSearchParams) => {
     const id = searchParams.get("id");
     const preset = searchParams.get("reason");
     if (id) {
-      setProfile(decodeURIComponent(id));
+      setProfile(id); // URLSearchParams already decoded the value.
       previewRequest.current++;
       setProfilePreview(null);
     }
     if (preset && REASONS.some((r) => r.label === preset)) setReason(preset);
     setConsent(readConsent());
-  }, [searchParams]);
+    setResumeCheckout(searchParams.get("mass") === "1" && !!id?.trim());
+  }, []);
 
   async function runReport() {
     setPaying(false);
@@ -215,7 +224,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
   }
 
   useEffect(() => {
-    if (searchParams.get("mass") !== "1" || !profile.trim() || massStarted.current) return;
+    if (!resumeCheckout || !profile.trim() || massStarted.current) return;
     if (!readConsent()) {
       setAsk("mass");
       return;
@@ -224,7 +233,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
     void openInvoice();
     // resume checkout once, after Steam sign-in returns
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, profile]);
+  }, [resumeCheckout, profile]);
 
   const running = status.type === "thinking";
   const progress = running ? Math.min(100, ((phase + 1) / STEPS.length) * 100) : status.type === "done" ? 100 : 0;
@@ -232,6 +241,9 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
 
   return (
     <div className="space-y-6">
+      <Suspense fallback={null}>
+        <ReportLink apply={applyLink} />
+      </Suspense>
       <style>{`
         @keyframes agent-spin { to { transform: rotate(360deg); } }
         @keyframes agent-pulse { 50% { opacity: .45; } }
@@ -287,21 +299,20 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
           disabled={running}
         />
 
-        <div aria-live="polite" aria-atomic="true">
+        <div aria-live="polite" aria-atomic="true" className={currentPreview ? "mt-3" : undefined}>
           {currentPreview?.state === "loading" && (
-            <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-mute">Checking public Steam profile…</div>
+            <div className="grid min-h-52 place-items-center rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-mute sm:min-h-32">Checking public Steam profile…</div>
           )}
           {currentPreview?.state === "error" && (
-            <div className="mt-3 rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-100" role="alert">{currentPreview.message}</div>
+            <div className="grid min-h-52 place-items-center rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-100 sm:min-h-32" role="alert">{currentPreview.message}</div>
           )}
-          {currentPreview?.state === "ready" && currentPreview.featuredProfile && <p className="mt-3 rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm text-emerald-100"><strong>Community-reported former pro-player account</strong></p>}
+          {currentPreview?.state === "ready" && currentPreview.featuredProfile && <p className="mb-3 rounded-lg border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm text-emerald-100"><strong>Community-reported former pro-player account</strong></p>}
           {currentPreview?.state === "ready" && (
-            <div className="agent-in mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-blue-400/25 bg-black/20 p-4">
+            <div className="agent-in grid min-h-52 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border border-blue-400/25 bg-black/20 p-4 sm:min-h-32 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4">
               {/* Steam avatar URLs are validated by the existing Steam lookup service. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {currentPreview.summary.avatar ? <img src={currentPreview.summary.avatar} alt="Steam profile avatar" width={64} height={64} referrerPolicy="no-referrer" className="h-16 w-16 shrink-0 rounded-lg border border-white/10 object-cover" /> : <div className="grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-xl font-bold text-mute" aria-hidden="true">?</div>}
-              <div className="min-w-0 flex-1">
-                <p className="break-words text-base font-bold text-white">{currentPreview.summary.personaName}</p>
+              {currentPreview.summary.avatar ? <img src={currentPreview.summary.avatar} alt="Steam profile avatar" width={64} height={64} referrerPolicy="no-referrer" className="size-12 rounded-lg border border-white/10 object-cover sm:size-16" /> : <div className="grid size-12 place-items-center rounded-lg border border-white/10 bg-white/5 text-xl font-bold text-mute sm:size-16" aria-hidden="true">?</div>}
+              <div className="min-w-0">
+                <p className="wrap-anywhere text-base font-bold text-white">{currentPreview.summary.personaName}</p>
                 <p className="mt-1 break-all font-mono text-xs text-mute">{currentPreview.summary.steamId}</p>
                 <p className="mt-1 text-xs text-[#cdd8ea]">
                   {currentPreview.summary.visibility === 3 ? "Public profile" : "Private or limited profile"}
@@ -309,7 +320,7 @@ export function ReportSimulation({ disclaimerTitle, disclaimerBody }: { disclaim
                 </p>
                 <p className="mt-1 text-xs text-dim">Source: Steam public profile data</p>
               </div>
-              <a href={`https://steamcommunity.com/profiles/${currentPreview.summary.steamId}`} target="_blank" rel="noopener noreferrer nofollow" className="rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold text-blue-200 hover:bg-white/5">Open Steam profile</a>
+              <a href={`https://steamcommunity.com/profiles/${currentPreview.summary.steamId}`} target="_blank" rel="noopener noreferrer nofollow" className="col-span-full inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold text-blue-200 hover:bg-white/5 sm:col-span-1">Open Steam profile</a>
             </div>
           )}
         </div>
