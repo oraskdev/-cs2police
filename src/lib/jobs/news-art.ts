@@ -29,9 +29,16 @@ export async function createDailyArtwork({ slug }: Record<string, unknown>) {
   ].join(" ");
   const response = await providerFetch("openai", "https://api.openai.com/v1/images/generations", {
     method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "gpt-image-1.5", size: "1536x1024", quality: "medium", output_format: "webp", n: 1, prompt }),
+    body: JSON.stringify({ model: "gpt-image-2.6-flare", size: "1536x864", quality: "medium", output_format: "webp", n: 1, prompt }),
   }, { timeoutMs: 180000, retries: 0, respectRetryAfter: true });
-  if (!response.ok) throw new Error("Artwork request failed, HTTP " + response.status);
+  if (!response.ok) {
+    const detail = await response.json().catch(() => null) as { error?: { code?: string } } | null;
+    const code = detail?.error?.code;
+    const safeCodes = ["billing_hard_limit_reached", "insufficient_quota", "model_not_found", "unsupported_parameter",
+      "unsupported_value", "invalid_api_key", "rate_limit_exceeded", "content_policy_violation", "organization_not_verified"];
+    if (code && safeCodes.includes(code)) console.warn("Daily news artwork provider code", code);
+    throw new Error("Artwork request failed, HTTP " + response.status);
+  }
   const data = await response.json() as { data?: { b64_json?: string }[] };
   const encoded = data.data?.[0]?.b64_json;
   if (!encoded) throw new Error("No artwork returned");

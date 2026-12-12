@@ -79,6 +79,9 @@ it("never calls the provider for the archive, supplementary stories or completed
     mocks.lookup.mockResolvedValue({ slug: n.slug });
     await createDailyArtwork(n);
     expect(mocks.api).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(mocks.api.mock.calls[0][2].body)).toMatchObject({
+      model: "gpt-image-2.6-flare", size: "1536x864", output_format: "webp", n: 1,
+    });
   } finally {
     clock.mockRestore();
     vi.unstubAllEnvs();
