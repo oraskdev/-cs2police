@@ -19,6 +19,14 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 const O = "http://localhost:3000";
 
 describe("locale config and URL helpers", () => {
+  it("provides the local archive linked from every translated story", () => {
+    for (const locale of PREFIXED_LOCALES) {
+      if (LOCALIZED_PATHS.some((path) => path.startsWith("/news/") && hasPage(locale, path))) {
+        expect(hasPage(locale, "/news"), locale).toBe(true);
+      }
+    }
+  });
+
   it("detects the locale from public and internal paths", () => {
     expect(localeFromPath("/")).toBe("en");
     expect(localeFromPath("/report-now")).toBe("en");
