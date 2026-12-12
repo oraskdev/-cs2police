@@ -6,16 +6,19 @@ import { HttpError } from "@/lib/session";
 import { body, json } from "@/lib/http";
 import {
   allowedChange,
-  contact,
+  importContact,
   identity,
   initial,
   lead,
 } from "@/lib/outreach/model";
-import directory from "@/lib/outreach/directory.json";
+import {
+  catalogue as directory,
+  classifySaved,
+} from "@/lib/outreach/catalogue";
 
 const catalogue = new Map(
   directory.map((c) => {
-    const l = initial(contact.parse(c));
+    const l = initial(c);
     return [identity(l), l];
   }),
 );
@@ -23,7 +26,7 @@ const batch = z.array(lead).min(1).max(250);
 const schema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("import"),
-    contacts: z.array(contact).min(1).max(250),
+    contacts: z.array(importContact).min(1).max(250),
   }),
   z.object({ action: z.literal("save"), rows: batch }),
   z.object({ action: z.literal("check"), rows: batch }),
@@ -46,7 +49,9 @@ export const POST = adminRoute("finance.manage", async ({ req, auth }) => {
       const saved = new Map(
         existing.map((r) => [
           r.domain,
-          lead.parse({ ...(r.data as object), revision: r.revision }),
+          classifySaved(
+            lead.parse({ ...(r.data as object), revision: r.revision }),
+          ),
         ]),
       );
       const blocked = new Set(

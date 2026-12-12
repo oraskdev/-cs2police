@@ -1,9 +1,9 @@
 import { z } from "zod";
 
+export const skinBetting = "CS skin betting";
 export const categories = [
-  "Gambling",
+  skinBetting,
   "Case opening",
-  "Betting tech",
   "Skins",
   "Trading",
   "Hardware",
@@ -86,7 +86,7 @@ const line = z
   .regex(/^[^\r\n\u2028\u2029]+$/);
 export const contact = z.object({
   name: line,
-  category: z.enum(categories),
+  category: z.enum([...categories, "Gambling", "Betting tech"]),
   source: z
     .string()
     .trim()
@@ -123,12 +123,30 @@ export const lead = contact.extend({
 export type Contact = z.infer<typeof contact>;
 export type Lead = z.infer<typeof lead>;
 export const restricted = (c: Contact) =>
-  ["Gambling", "Case opening", "Betting tech"].includes(c.category);
+  [skinBetting, "Gambling", "Case opening", "Betting tech"].includes(
+    c.category,
+  );
 export const declined = (l: Lead) =>
   ["Lost", "Do not contact"].includes(l.stage);
 export const fresh = (l: Lead) => ["New", "Draft"].includes(l.stage);
 export const replied = (l: Lead) => ["Replied", "Won"].includes(l.stage);
 export const identity = (l: Contact) => domain(l.source);
+// Keep opt-outs and imports keyed to the main site even if a program is hosted on a subdomain.
+export const contactPage = (c: Contact) =>
+  c.source === "https://csgoempire.com/" && c.category === skinBetting
+    ? "https://help.csgoempire.com/en/articles/8154475-how-does-our-referral-system-work"
+    : c.source;
+// Keep previously saved records available for history and suppression checks.
+export const previousBetting = (c: Contact) =>
+  c.category === "Gambling" ||
+  c.category === "Betting tech" ||
+  (c.category === "Case opening" &&
+    ["rustclash.com", "cases.gg"].includes(identity(c)));
+export function matchesCategory(c: Contact, filter: string) {
+  if (previousBetting(c)) return filter === "Previous";
+  return !filter || c.category === filter;
+}
+export const importContact = contact.extend({ category: z.enum(categories) });
 const hooks: Record<Contact["category"], string> = {
   Skins: "as they check their inventory value",
   Trading: "as they compare skin values",
@@ -138,6 +156,7 @@ const hooks: Record<Contact["category"], string> = {
   Hosting: "as they check server status",
   Connectivity: "as they investigate connection issues",
   Other: "as they use our CS2 tools",
+  [skinBetting]: "",
   Gambling: "",
   "Case opening": "",
   "Betting tech": "",
@@ -171,14 +190,18 @@ export function pitch(
   ].includes(placement);
   const idea =
     (audienceVerified ? audienceLine + " " : "") +
-    (restricted(c)
-      ? "We’d be happy to discuss " +
+    (c.category === skinBetting
+      ? "For your CS2 skins campaign, we’d like to discuss " +
         offer +
-        " for suitable audiences and markets."
-      : "We suggest " +
-        offer +
-        (general ? " to reach players " + hooks[c.category] : "") +
-        ".");
+        ". Placements would be limited to adults in permitted markets."
+      : restricted(c)
+        ? "We’d be happy to discuss " +
+          offer +
+          " for suitable audiences and markets."
+        : "We suggest " +
+          offer +
+          (general ? " to reach players " + hooks[c.category] : "") +
+          ".");
   const ask =
     "Would you be open to discussing a placement? If so, which markets and dates are you considering?";
   const values = {
@@ -204,13 +227,16 @@ export function pitch(
   };
 }
 export function initial(c: Contact, audienceVerified = false): Lead {
-  const placement = restricted(c)
-    ? "Launch campaign"
-    : c.category === "Skins" || c.category === "Trading"
+  const placement =
+    c.category === skinBetting
       ? "Inventory bundle"
-      : c.category === "Hardware"
-        ? "Setup tools"
-        : "Section sponsorship";
+      : restricted(c)
+        ? "Launch campaign"
+        : c.category === "Skins" || c.category === "Trading"
+          ? "Inventory bundle"
+          : c.category === "Hardware"
+            ? "Setup tools"
+            : "Section sponsorship";
   return {
     ...c,
     stage: "New",

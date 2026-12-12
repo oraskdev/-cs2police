@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   allowedChange,
+  matchesCategory,
+  previousBetting,
+  skinBetting,
   contact,
   identity,
   initial,
@@ -15,6 +18,7 @@ import {
 import { eml, importRows } from "@/lib/outreach/files";
 import { upgradeOriginal } from "@/lib/outreach/previous";
 import directory from "@/lib/outreach/directory.json";
+import { classifySaved } from "@/lib/outreach/catalogue";
 
 const all = directory.map((d) => lead.parse(initial(contact.parse(d))));
 describe("Partnership drafts", () => {
@@ -35,6 +39,74 @@ describe("Partnership drafts", () => {
       }
     }
   });
+  it("keeps CS skin betting separate from cases, trading and general betting", () => {
+    const bets = all.filter((l) => matchesCategory(l, skinBetting));
+    expect(bets.map(identity)).toEqual(
+      expect.arrayContaining([
+        "clash.gg",
+        "csgoroll.com",
+        "skinrave.gg",
+        "csgofast.com",
+        "csgopositive.com",
+        "csgoempire.com",
+        "500.casino",
+      ]),
+    );
+    expect(all.some(previousBetting)).toBe(false);
+    expect(all.some((l) => l.category === "Case opening")).toBe(true);
+    for (const l of bets) {
+      expect(l.category).toBe(skinBetting);
+      expect(l.placement).toBe("Inventory bundle");
+      expect(l.message).toMatch(/adults in permitted markets/);
+    }
+    for (const category of ["Gambling", "Betting tech"] as const) {
+      const saved = { ...all[0], category, source: "https://book.example" };
+      expect(matchesCategory(saved, "")).toBe(false);
+      expect(matchesCategory(saved, skinBetting)).toBe(false);
+      expect(matchesCategory(saved, "Previous")).toBe(true);
+      expect(() =>
+        importRows(
+          "website,category\nexample.org," + category,
+          skinBetting,
+          all,
+        ),
+      ).toThrow();
+    }
+    expect(importRows("a.example", skinBetting, all).rows[0].category).toBe(
+      skinBetting,
+    );
+  });
+  it("reclassifies saved skin sites without changing drafts, opt-outs or revisions", () => {
+    const original = all.find((l) => identity(l) === "clash.gg")!;
+    const saved = {
+      ...original,
+      category: "Case opening" as const,
+      stage: "Do not contact" as const,
+      message: "An existing custom draft",
+      revision: 7,
+    };
+    expect(classifySaved(saved)).toEqual({ ...saved, category: skinBetting });
+    expect(
+      classifySaved({ ...saved, source: "https://skin.club" }).category,
+    ).toBe("Case opening");
+  });
+  it("updates only unedited, unsent templates for reclassified skin sites", () => {
+    const c = contact.parse({
+      ...all.find((l) => identity(l) === "clash.gg"),
+      category: "Case opening",
+    });
+    const prior = initial(c);
+    const next = classifySaved(prior);
+    expect(next.message).toContain("adults in permitted markets");
+    expect(next.placement).toBe(prior.placement);
+    expect(classifySaved({ ...prior, message: "Custom pitch" }).message).toBe(
+      "Custom pitch",
+    );
+    expect(classifySaved({ ...prior, stage: "Contacted" }).message).toBe(
+      prior.message,
+    );
+    expect(importRows("csgoempire.com", skinBetting, all).skipped).toBe(1);
+  });
   it("supports every placement in the price-free partner guide", () => {
     expect(packages).toEqual(
       expect.arrayContaining([
@@ -47,7 +119,7 @@ describe("Partnership drafts", () => {
       ]),
     );
     for (const placement of packages) {
-      for (const category of ["Trading", "Gambling"] as const) {
+      for (const category of ["Trading", skinBetting, "Gambling"] as const) {
         const l = { ...all[0], category, placement };
         const draft = lead.parse({ ...l, ...pitch(l, placement) });
         expect(draft.message).toContain(placementOffers[placement]);

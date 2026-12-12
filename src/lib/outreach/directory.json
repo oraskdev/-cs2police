@@ -1,142 +1,51 @@
 [
   {
-    "name": "Betfair",
-    "category": "Gambling",
+    "name": "CSGOPOSITIVE",
+    "category": "CS skin betting",
+    "channel": "Business",
+    "source": "https://csgopositive.com/en/contacts/",
+    "email": "info@csgopositive.com"
+  },
+  {
+    "name": "Clash.gg",
+    "category": "CS skin betting",
+    "channel": "Affiliate",
+    "source": "https://clash.gg/affiliate-program",
+    "email": "affiliates@clash.gg"
+  },
+  {
+    "name": "CSGORoll",
+    "category": "CS skin betting",
+    "channel": "Affiliate",
+    "source": "https://www.csgoroll.com/affiliates/",
+    "email": ""
+  },
+  {
+    "name": "SkinRave",
+    "category": "CS skin betting",
+    "channel": "Affiliate",
+    "source": "https://skinrave.gg/en/affiliates",
+    "email": ""
+  },
+  {
+    "name": "CSGOFast",
+    "category": "CS skin betting",
     "channel": "Partnership",
-    "source": "https://partnerships.betfair.com/",
-    "email": "contact.partnerships@ppb.com"
-  },
-  {
-    "name": "Shuffle",
-    "category": "Gambling",
-    "channel": "Partnership",
-    "source": "https://shuffle.com/affiliate",
-    "email": "partnerships@shuffle.com"
-  },
-  {
-    "name": "GGBET",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://ggbetpartners.com/contacts",
-    "email": "affiliates@gg.bet"
-  },
-  {
-    "name": "LeoVegas",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.leovegasaffiliates.com/",
-    "email": "affiliateteam@leovegas.com"
-  },
-  {
-    "name": "Cloudbet",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.cloudbet.com/en/affiliates/",
-    "email": "affiliates@cloudbet.com"
-  },
-  {
-    "name": "DraftKings",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.draftkings.com/affiliates",
+    "source": "https://csgofast.com/account/referral/campaigns",
     "email": ""
   },
   {
-    "name": "BetMGM",
-    "category": "Gambling",
+    "name": "CSGOEmpire",
+    "category": "CS skin betting",
     "channel": "Affiliate",
-    "source": "https://www.betmgmpartners.com/index.do?lang=us",
+    "source": "https://csgoempire.com/",
     "email": ""
   },
   {
-    "name": "Betsson Group",
-    "category": "Gambling",
+    "name": "500 Casino",
+    "category": "CS skin betting",
     "channel": "Affiliate",
-    "source": "https://www.betssongroupaffiliates.com/",
-    "email": ""
-  },
-  {
-    "name": "Entain",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.entainpartners.com/",
-    "email": ""
-  },
-  {
-    "name": "888",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://affiliates.888.com/publishers-contact-us.htm",
-    "email": ""
-  },
-  {
-    "name": "William Hill",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://affiliates.williamhill.com/",
-    "email": ""
-  },
-  {
-    "name": "10bet",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.10betaffiliates.com/",
-    "email": ""
-  },
-  {
-    "name": "VBET",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.vbetaffiliates.com/",
-    "email": ""
-  },
-  {
-    "name": "Super Partners",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.superpartners.com/",
-    "email": ""
-  },
-  {
-    "name": "Betfred",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.betfredaffiliates.com/",
-    "email": ""
-  },
-  {
-    "name": "bet365",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://www.bet365partners.com/en",
-    "email": ""
-  },
-  {
-    "name": "Stake",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://stake.com/affiliate/overview",
-    "email": ""
-  },
-  {
-    "name": "1xPartners",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://1xpartners.com/",
-    "email": ""
-  },
-  {
-    "name": "BetWinner",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://betwinneraffiliates.com/en",
-    "email": ""
-  },
-  {
-    "name": "MelBet",
-    "category": "Gambling",
-    "channel": "Affiliate",
-    "source": "https://melbetpartners.com/",
+    "source": "https://500.casino/affiliates",
     "email": ""
   },
   {
@@ -147,101 +56,10 @@
     "email": "partner@skin.club"
   },
   {
-    "name": "Clash.gg",
-    "category": "Case opening",
-    "channel": "Affiliate",
-    "source": "https://clash.gg/affiliate-program",
-    "email": "affiliates@clash.gg"
-  },
-  {
-    "name": "CSGORoll",
-    "category": "Case opening",
-    "channel": "Affiliate",
-    "source": "https://www.csgoroll.com/affiliates/",
-    "email": ""
-  },
-  {
-    "name": "Cases.gg",
-    "category": "Case opening",
-    "channel": "Affiliate",
-    "source": "https://cases.gg/affiliate-program",
-    "email": ""
-  },
-  {
-    "name": "SkinRave",
-    "category": "Case opening",
-    "channel": "Affiliate",
-    "source": "https://skinrave.gg/en/affiliates",
-    "email": ""
-  },
-  {
     "name": "CaseHug",
     "category": "Case opening",
     "channel": "Affiliate",
     "source": "https://casehug.com/affiliate",
-    "email": ""
-  },
-  {
-    "name": "RustClash",
-    "category": "Case opening",
-    "channel": "Affiliate",
-    "source": "https://rustclash.com/affiliate-program",
-    "email": ""
-  },
-  {
-    "name": "Oddin.gg",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://oddin.gg/",
-    "email": "partnerships@oddin.gg"
-  },
-  {
-    "name": "BETER",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://beter.co/clients-and-partners/",
-    "email": "info@beter.co"
-  },
-  {
-    "name": "BETBY",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://www.betby.com/about/",
-    "email": "info@betby.com"
-  },
-  {
-    "name": "Kambi",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://www.kambi.com/contact-us/",
-    "email": ""
-  },
-  {
-    "name": "Sportradar",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://sportradar.com/contact/",
-    "email": ""
-  },
-  {
-    "name": "BetConstruct",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://www.betconstruct.com/contact-sales",
-    "email": ""
-  },
-  {
-    "name": "Esports Entertainment Group",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://esportsentertainmentgroup.com/contact-us/",
-    "email": ""
-  },
-  {
-    "name": "Gaming1",
-    "category": "Betting tech",
-    "channel": "Business",
-    "source": "https://www.gaming1.com/en/contact",
     "email": ""
   },
   {

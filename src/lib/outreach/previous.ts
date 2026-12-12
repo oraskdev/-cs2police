@@ -16,6 +16,7 @@ const hooks: Record<Contact["category"], string> = {
   Hosting: "when teams check server status",
   Connectivity: "when players investigate connection issues",
   Other: "when players use our CS2 tools",
+  "CS skin betting": "",
   Gambling: "",
   "Case opening": "",
   "Betting tech": "",

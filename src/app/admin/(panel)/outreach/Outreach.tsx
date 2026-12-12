@@ -4,6 +4,10 @@ import { useAdminApi } from "@/components/admin/adminFetch";
 import {
   allowedChange,
   categories,
+  contactPage,
+  matchesCategory,
+  previousBetting,
+  skinBetting,
   channels,
   declined,
   deck,
@@ -29,9 +33,15 @@ const btn = "btn btn-ghost btn-sm",
   primary = "btn btn-primary btn-sm";
 const options = (a: readonly string[]) =>
   a.map((s) => <option key={s}>{s}</option>);
-type Props = { initialRows: Lead[]; today: string; audienceVerified: boolean };
+type Props = {
+  skinOnly: boolean;
+  initialRows: Lead[];
+  today: string;
+  audienceVerified: boolean;
+};
 export default function Outreach({
   initialRows,
+  skinOnly,
   today,
   audienceVerified,
 }: Props) {
@@ -42,13 +52,13 @@ export default function Outreach({
   );
   const [selected, select] = useState(identity(initialRows[0]));
   const [q, search] = useState(""),
-    [cat, filter] = useState(""),
+    [cat, filter] = useState(skinOnly ? skinBetting : ""),
     [stage, status] = useState(""),
     [route, channel] = useState("");
   const [notice, tell] = useState(""),
     [busy, lock] = useState(false);
   const [uploadCategory, chooseCategory] =
-      useState<Contact["category"]>("Gambling"),
+      useState<Contact["category"]>(skinBetting),
     [csv, setCSV] = useState("");
   const [body, setBody] = useState(templates.Standard),
     [title, setTitle] = useState(defaultSubject);
@@ -73,7 +83,7 @@ export default function Outreach({
   });
   function matches(l: Lead) {
     return (
-      (!cat || (cat === "Restricted" ? restricted(l) : cat === l.category)) &&
+      matchesCategory(l, cat) &&
       (!stage || (stage === "Due" ? due(l) : stage === l.stage)) &&
       (!route ||
         (route === "Email"
@@ -98,9 +108,14 @@ export default function Outreach({
     !blocked.has(l.email.toLowerCase()) &&
     saved.get(identity(l))?.stage !== "Do not contact";
   const batch = list.filter(
-    (l) => fresh(l) && canUse(l) && fresh(saved.get(identity(l))!),
+    (l) =>
+      !previousBetting(l) &&
+      fresh(l) &&
+      canUse(l) &&
+      fresh(saved.get(identity(l))!),
   );
-  const count = rows.filter(restricted).length;
+  const current = rows.filter((l) => !previousBetting(l));
+  const count = current.filter((l) => l.category === skinBetting).length;
   function replace(changes: Lead[]) {
     const map = new Map(changes.map((l) => [identity(l), l]));
     setRows((prev) => prev.map((l) => map.get(identity(l)) ?? l));
@@ -181,7 +196,7 @@ export default function Outreach({
       new Map([...saved, ...added.map((l) => [identity(l), l] as const)]),
     );
     setRows([...added, ...rows]);
-    filter("");
+    filter(added.every((l) => l.category === skinBetting) ? skinBetting : "");
     status("");
     channel("");
     search("");
@@ -240,10 +255,10 @@ export default function Outreach({
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {(
           [
-            ["Websites", rows.length],
-            ["Betting & cases", count],
-            ["Reply received", rows.filter(replied).length],
-            ["Follow-ups due", rows.filter(due).length],
+            ["Websites", current.length],
+            [skinBetting, count],
+            ["Reply received", current.filter(replied).length],
+            ["Follow-ups due", current.filter(due).length],
           ] as const
         ).map(([name, n]) => (
           <div key={name} className="panel p-3">
@@ -253,6 +268,19 @@ export default function Outreach({
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
+        <button
+          className={btn}
+          disabled={busy}
+          onClick={() => {
+            filter(skinBetting);
+            search("");
+            status("");
+            channel("");
+            tell("");
+          }}
+        >
+          Show CS skin betting ({count})
+        </button>
         <a href={deck} target="_blank" rel="noreferrer" className={btn}>
           View placement guide (PDF)
         </a>
@@ -288,7 +316,8 @@ export default function Outreach({
             <p>
               Up to 250 new websites per import. Use one domain per line or a
               CSV with name,website,email,category. Email and category are
-              optional. Use published business contacts only.
+              optional. Use “CS skin betting” for sites that take CS skins. Use
+              published business contacts only.
             </p>
             <label className="label">
               Default category
@@ -354,8 +383,10 @@ export default function Outreach({
               onChange={(e) => filter(e.target.value)}
             >
               <option value="">All categories</option>
-              <option value="Restricted">Betting & cases</option>
               {options(categories)}
+              {rows.length > current.length && (
+                <option value="Previous">Previous betting list</option>
+              )}
             </select>
             <select
               aria-label="Contact route"
@@ -376,6 +407,19 @@ export default function Outreach({
               {options(["Due", ...stages])}
             </select>
           </div>
+          {cat === skinBetting && (
+            <p className="text-mute">
+              CS2 skin betting only. Case opening and skin trading have separate
+              filters. Website-only entries link to a program or contact page.
+              Confirm an advertising contact before sending.
+            </p>
+          )}
+          {cat === "Previous" && (
+            <p className="text-mute">
+              Previously saved records. Excluded from active lists and bulk
+              exports.
+            </p>
+          )}
           <details>
             <summary className="cursor-pointer font-bold">
               Campaign wording · customize the filtered list
@@ -523,7 +567,7 @@ export default function Outreach({
                   className="text-blue-2 underline"
                   target="_blank"
                   rel="noreferrer"
-                  href={active.source}
+                  href={contactPage(active)}
                 >
                   Open {identity(active)}
                 </a>

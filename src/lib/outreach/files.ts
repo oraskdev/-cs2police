@@ -1,6 +1,13 @@
 import { parse } from "papaparse";
 import { strToU8, zipSync } from "fflate";
-import { contact, deck, identity, type Contact, type Lead } from "./model";
+import {
+  importContact,
+  contactPage,
+  deck,
+  identity,
+  type Contact,
+  type Lead,
+} from "./model";
 
 export function importRows(
   text: string,
@@ -34,7 +41,7 @@ export function importRows(
     );
     const raw = c.website || c.source || c.url;
     const source = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
-    const test = contact.safeParse({
+    const test = importContact.safeParse({
       name: c.name || raw,
       source,
       email: c.email ?? "",
@@ -166,7 +173,7 @@ export async function exportDrafts(
   for (const l of rows) {
     const path = l.category + "/" + identity(l);
     data[path + ".txt"] = strToU8(
-      [l.name, l.source, l.email, l.subject, "", l.message].join("\r\n"),
+      [l.name, contactPage(l), l.email, l.subject, "", l.message].join("\r\n"),
     );
     if (l.email) data[path + ".eml"] = strToU8(eml(l, files));
   }
