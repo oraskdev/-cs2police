@@ -54,6 +54,8 @@ export type InventoryOk = {
   /** The price list was more than 6 hours old when this inventory was valued. */
   pricesStale: boolean;
   fromCache: boolean;
+  /** Source was unavailable. Items are from fetchedAt, even when repriced. */
+  refreshFailed?: boolean;
 };
 
 export type InventoryErrorState = "private" | "steam_error" | "empty" | "no_prices";

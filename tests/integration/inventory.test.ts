@@ -14,7 +14,7 @@ import { breakerReport, resetProviderBreaker } from "@/lib/usage";
 import { HttpError } from "@/lib/session";
 import { priceStatus, pricesFor, refreshPrices, upsertPrices } from "@/lib/prices";
 import {
-  REMOVAL_SUBJECT_PREFIX, addSeeds, applyListing, boardIndex, discoverInventories, enqueueSeed, excludeAccount, getBoard, indexableBoardPaths, inventoryAdminStats, leaderboardStatus,
+  fallbackEstimate, REMOVAL_SUBJECT_PREFIX, addSeeds, applyListing, boardIndex, discoverInventories, enqueueSeed, excludeAccount, getBoard, indexableBoardPaths, inventoryAdminStats, leaderboardStatus,
   loadCrawlState, recordLookup, refreshLeaderboard, removeSelf, requestRemoval, resolveBoard, restoreSelf, setEntryHidden, unexcludeAccount, valueInventory, type AdminActor,
 } from "@/lib/inventory";
 import { deleteAccount } from "@/lib/account";
@@ -170,6 +170,20 @@ describe("valueInventory", () => {
     const snap = await db.inventorySnapshot.findUnique({ where: { steamId: sid(1) } });
     expect(snap).toMatchObject({ totalUsdCents: 5972, itemCount: 9, pricedCount: 6, unpricedCount: 2, nonMarketableCount: 1, source: "steam_api" });
     expect((snap!.topItems as unknown[]).length).toBe(3);
+  });
+
+  it("reprices stored items during downtime without claiming a live read or listing it", async () => {
+    const id=sid(97);
+    world.inv.set(id,"public");
+    await valueInventory(id,{pageDelayMs:0});
+    const snapshot=await db.inventorySnapshot.findUniqueOrThrow({where:{steamId:id}});
+    const old={...snapshot,priceAsOf:new Date(0),fetchedAt:new Date(10000),totalUsdCents:1};
+    const newer=new Date();
+    const next=await fallbackEstimate(old,newer);
+    expect(next).toMatchObject({refreshFailed:true,fromCache:true,totalUsdCents:snapshot.totalUsdCents,priceAsOf:newer.toISOString(),fetchedAt:old.fetchedAt.toISOString()});
+    expect(await applyListing(id,summary(id),next)).toBe("unknown");
+    expect(await fallbackEstimate({...old,items:[]},newer)).toMatchObject({totalUsdCents:1,priceAsOf:old.priceAsOf.toISOString()});
+    expect(await db.inventorySnapshot.findUnique({where:{steamId:id}})).toEqual(snapshot);
   });
 
   it("falls back to the community endpoint when the official API returns nothing", async () => {

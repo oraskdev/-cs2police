@@ -446,14 +446,18 @@ export const steamTools: ToolMeta[] = [
     department: "skin-intelligence",
     blurb: "Estimate what a public CS2 inventory is worth, in USD, from Skinport prices.",
     keywords: ["cs2 inventory value", "cs2 inventory value checker", "cs2 inventory worth", "csgo inventory value", "cs2 skin value calculator", "steam inventory value cs2"],
-    summary: "Paste a Steam profile link or SteamID64 and get an estimated value for that account’s public CS2 inventory in US dollars. The estimate is the sum of Skinport listing prices for every marketable item that has a price. Items that cannot be sold, and items Skinport does not list, are counted and shown separately and add nothing to the total. If Steam does not return the inventory, you see that instead of a value.",
+    summary: "Paste a Steam profile link or SteamID64 and get an estimated value for that account’s public CS2 inventory in US dollars. The estimate is the sum of Skinport listing prices for every marketable item that has a price. Items that cannot be sold, and items Skinport does not list, are counted and shown separately and add nothing to the total. If Steam limits requests, you can import its public inventory file or check the date of a saved estimate.",
     howTo: [
-      "Paste a Steam profile URL, a custom URL or a SteamID64 and select Check inventory value.",
+      "Paste a Steam profile or inventory link, custom URL name or SteamID64 and select Check inventory value.",
       "Read the total, then the counts: how many items were priced, how many have no price and how many are not marketable.",
       "Check the most valuable items and the breakdown by type to see where the value sits.",
       "Note the two timestamps under the result: when the inventory was read and how old the price list is.",
     ],
     sections: [
+      { heading: "How to check your inventory when Steam limits requests", body: [
+        "Open the Steam data page from the checker. Select all the text, copy it, then return here and choose Paste and value. If the browser downloads a file, choose Upload .json. You can also paste the inventory data in the main search field.",
+        "The estimate covers only items Steam returned. Check the priced count before using a partial result. Imported inventories stay off the public leaderboard.",
+      ] },
       { heading: "How the value is calculated", body: [
         "We read the inventory for Counter-Strike 2 (Steam app 730) and group identical items. For each marketable item we look up its market name in the Skinport price list and multiply the price by the number of copies you hold. The total is the sum of those lines. All arithmetic is done in whole cents, so nothing is lost to rounding along the way.",
         "The price used is Skinport’s suggested price for the item. When Skinport publishes no suggested price, we use its current lowest listing price instead. When Skinport has neither, the item is counted as “no price” and contributes nothing. We never substitute a guess, an average of similar items or an old price.",
@@ -466,7 +470,7 @@ export const steamTools: ToolMeta[] = [
       ] },
       { heading: "When no value is shown", body: [
         "Steam only returns an inventory when both the profile and the inventory are set to Public in the account’s privacy settings. When Steam answers with nothing, or refuses the request, the result says “This inventory is private or Steam is not returning it right now”. We do not show $0 in that case, because an inventory we cannot read is not an inventory worth nothing.",
-        "Steam also limits how often inventories can be read. Results are cached for six hours per account to stay inside those limits, and the time of the read is always displayed. If Steam is not responding and we hold an earlier result, that result is shown with its original timestamp.",
+        "Steam also limits how often inventories can be read. Results are cached for six hours per account to stay inside those limits, and the time of the read is always displayed. When Steam cannot refresh a saved list, the estimate uses the last known items. The item date stays visible even when we have newer prices.",
         "The price list is refreshed from Skinport every 30 minutes by a background job. If the list is more than six hours old when an inventory is valued, the result is marked as stale and shows the date of the prices.",
       ] },
       { heading: "The public leaderboard and how to stay off it", body: [
@@ -487,7 +491,7 @@ export const steamTools: ToolMeta[] = [
     ],
     sources: [{ label: "IEconService — Steam Web API documentation (Valve)", url: "https://partner.steamgames.com/doc/webapi/IEconService" }, { label: "Skinport API documentation", url: "https://docs.skinport.com/" }, STEAM_API],
     dataDeps: ["Steam Web API: IEconService/GetInventoryItemsWithDescriptions (appid 730), Steam Community inventory endpoint as fallback; cached 6 hours per account", "Skinport public items API (USD), refreshed every 30 minutes by a background worker"],
-    updated: U,
+    updated: "2026-12-12",
     related: ["cs2-inventory-lookup", "cs2-float-calculator", "steam-profile-checker", "steamid-finder", "steamid-converter"],
     status: "live",
     tests: ["tests/unit/core/inventory.test.ts", "tests/integration/inventory.test.ts"],
@@ -504,12 +508,16 @@ export const steamTools: ToolMeta[] = [
     keywords: ["cs2 inventory lookup", "cs2 inventory viewer", "view cs2 inventory", "csgo inventory lookup", "steam inventory lookup cs2", "cs2 inventory checker"],
     summary: "Paste a Steam profile link or SteamID64 to list every item in that account’s public CS2 inventory. Each row shows the item, its type, how many copies there are, the Skinport listing price for one and the line total in USD. You can sort by any column, filter by type and search by name. Items without a price are listed and labelled, not hidden.",
     howTo: [
-      "Paste a Steam profile URL, a custom URL or a SteamID64 and select Look up inventory.",
+      "Paste a Steam profile or inventory link, custom URL name or SteamID64 and select Look up inventory.",
       "Use the column headers to sort by item, type, count, price each or total.",
       "Pick a type to narrow the list, or type part of a name in the search box.",
       "Check the line above the table: it shows how many items match and their combined priced value.",
     ],
     sections: [
+      { heading: "How to check your inventory when Steam limits requests", body: [
+        "Open the Steam data page from the checker. Select all the text, copy it, then return here and choose Paste and value. If the browser downloads a file, choose Upload .json. You can also paste the inventory data in the main search field.",
+        "The estimate covers only items Steam returned. Check the priced count before using a partial result. Imported inventories stay off the public leaderboard.",
+      ] },
       { heading: "What the list contains", body: [
         "The list is the CS2 inventory (Steam app 730) as Steam returns it, with identical items grouped into one row and a count. The type column comes from Steam’s own item tags, for example Rifle, Pistol, Knife, Gloves, Container, Sticker or Agent.",
         "Each marketable item is matched by its market name against the Skinport price list. “Price each” is Skinport’s suggested price, or its lowest current listing when there is no suggested price. “Total” is that price multiplied by the count. Where Skinport lists the item, its name links to the Skinport page.",
@@ -534,7 +542,7 @@ export const steamTools: ToolMeta[] = [
     ],
     sources: [{ label: "IEconService — Steam Web API documentation (Valve)", url: "https://partner.steamgames.com/doc/webapi/IEconService" }, { label: "Skinport API documentation", url: "https://docs.skinport.com/" }, STEAM_API],
     dataDeps: ["Steam Web API: IEconService/GetInventoryItemsWithDescriptions (appid 730), Steam Community inventory endpoint as fallback; cached 6 hours per account", "Skinport public items API (USD), refreshed every 30 minutes by a background worker"],
-    updated: U,
+    updated: "2026-12-12",
     related: ["cs2-inventory-value", "cs2-float-calculator", "steam-profile-checker", "steamid-finder", "steam-vanity-url-resolver"],
     status: "live",
     tests: ["tests/unit/core/inventory.test.ts", "tests/integration/inventory.test.ts"],

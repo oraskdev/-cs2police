@@ -5,9 +5,13 @@ import {
   identity,
   initial,
   lead,
-  restricted,
+  refreshDraft,
+  audienceLine,
+  templates,
+  pitch,
 } from "@/lib/outreach/model";
 import { eml, importRows } from "@/lib/outreach/files";
+import { upgradeOriginal } from "@/lib/outreach/previous";
 import directory from "@/lib/outreach/directory.json";
 
 const all = directory.map((d) => lead.parse(initial(contact.parse(d))));
@@ -19,11 +23,29 @@ describe("Partnership drafts", () => {
     for (const l of all) {
       expect(l.message).toContain(l.name);
       expect(allowedChange(l)).toBe("");
-      if (restricted(l)) {
-        expect(l.message).toContain("eligibility enquiry only");
-        expect(l.message).not.toContain("We propose");
+      for (const copy of Object.values(templates)) {
+        const { subject, message } = pitch(l, l.placement, copy);
+        expect(subject).toMatch(/first advertisers|founding advertising/i);
+        expect(message).toMatch(/founding/i);
+        expect(message).not.toMatch(
+          /eligibil|verified|qualify|50,000|#1|\{[a-z]+\}/i,
+        );
       }
     }
+  });
+  it("uses the member claim only with supporting data and protects edited pitches", () => {
+    const sample = all[0];
+    expect(refreshDraft(sample, true).message).toContain(audienceLine);
+    expect(refreshDraft(refreshDraft(sample, true), false).message).toBe(
+      sample.message,
+    );
+    const edited = {
+      ...sample,
+      subject: "Custom",
+      message: "Manually drafted message",
+    };
+    expect(upgradeOriginal(edited, true)).toEqual(edited);
+    expect(refreshDraft(edited, true)).toEqual(edited);
   });
   it("handles CSV, categories, bare domains, website and mailbox duplicates", () => {
     const data =

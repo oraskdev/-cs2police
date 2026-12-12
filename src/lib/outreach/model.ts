@@ -89,61 +89,60 @@ export const fresh = (l: Lead) => ["New", "Draft"].includes(l.stage);
 export const replied = (l: Lead) => ["Replied", "Won"].includes(l.stage);
 export const identity = (l: Contact) => domain(l.source);
 const hooks: Record<Contact["category"], string> = {
-  Skins: "when players check their inventory value",
-  Trading: "when players compare skin values",
-  Hardware: "when players fine-tune mouse sensitivity and crosshair settings",
-  Esports: "when fans look up pro settings",
-  Gaming: "when players explore our CS2 tools",
-  Hosting: "when teams check server status",
-  Connectivity: "when players investigate connection issues",
-  Other: "when players use our CS2 tools",
+  Skins: "as they check their inventory value",
+  Trading: "as they compare skin values",
+  Hardware: "as they fine-tune mouse sensitivity and crosshair settings",
+  Esports: "as they look up pro settings",
+  Gaming: "as they explore our CS2 tools",
+  Hosting: "as they check server status",
+  Connectivity: "as they investigate connection issues",
+  Other: "as they use our CS2 tools",
   Gambling: "",
   "Case opening": "",
   "Betting tech": "",
 };
 export const templates = {
   Standard:
-    "Hi {name} team,\n\nI’m reaching out from CS2Police.com, an independent site for Counter-Strike 2 players. {idea}\n\n{ask}",
-  Short: "Hi {name} team,\n\nI’m with CS2Police.com. {idea}\n\n{ask}",
+    "Hi {name} team,\n\nFor the first time, CS2Police.com is opening its site to advertisers. We’d like to invite {name} to be one of our founding advertising partners.\n\nPlayers find us through Google and ChatGPT to check inventory values, compare settings and prepare CS2 reports. {idea}\n\nFounding partners get early access to placements, introductory terms and first consideration for future campaigns.\n\n{ask}",
+  Short:
+    "Hi {name} team,\n\nWe’re opening advertising on CS2Police.com for the first time. Would {name} like to be one of our founding partners?\n\n{idea} Founding partners get early access and introductory terms.\n\n{ask}",
   "Follow-up":
-    "Hi {name} team,\n\nFollowing up on my CS2Police.com enquiry. {ask}",
+    "Hi {name} team,\n\nI’m following up on our invitation to join CS2Police.com as a founding advertising partner. {idea}\n\n{ask}",
 };
 export const signOff =
-  "\n\nBest,\nCS2Police Team\nhttps://cs2police.com\n\nIf you’d prefer no further contact, please let us know.";
-export const defaultSubject = "CS2Police × {name} | {topic}";
+  "\n\nBest,\nCS2Police Partnerships Team\nhttps://cs2police.com\n\nIf you’d prefer no further contact, please let us know.";
+export const defaultSubject =
+  "An invitation for {name} to be one of CS2Police’s first advertisers";
+export const audienceLine =
+  "Over 50,000 player accounts have registered on CS2Police.";
 export function pitch(
   c: Contact,
   placement: Lead["placement"],
   body: string = templates.Standard,
   title = defaultSubject,
+  audienceVerified = false,
 ) {
-  const review = restricted(c);
-  const idea = review
-    ? "We’re reviewing which publishers qualify for your program. Our public tools are open to visitors of different ages. We have no verified adult-only placement available."
-    : "We’d like to feature " +
-      c.name +
-      " " +
-      hooks[c.category] +
-      ". " +
-      {
-        "Tool banner":
-          "We propose a labelled banner below a relevant tool result with a tracked link to your page.",
-        "Section sponsorship":
-          "We propose a labelled sponsorship on a directory section and selected related tools.",
-        "Launch campaign":
-          "We propose a coordinated launch across the homepage, directory and selected tools with two creative variants.",
-      }[placement];
-  const ask = review
-    ? "Could you share the licensed markets, age-verification requirements and publisher restrictions for your program? This is an eligibility enquiry only."
-    : c.channel === "Affiliate" || c.channel === "Creator"
-      ? "Does your program accept independent websites for paid placements alongside your existing program?"
-      : "Who handles paid placements at " +
-        c.name +
-        "? We’d be happy to discuss your target markets and campaign dates.";
+  const offer = {
+    "Tool banner":
+      "a labelled banner below a tool result on mobile and desktop",
+    "Section sponsorship":
+      "a sponsored section in the tools directory with matching placements on related pages",
+    "Launch campaign":
+      "a launch campaign across the homepage, directory and selected tools with two creative variants",
+  }[placement];
+  const idea =
+    (audienceVerified ? audienceLine + " " : "") +
+    (restricted(c)
+      ? "We’d be happy to discuss " +
+        offer +
+        " for suitable audiences and markets."
+      : "We suggest " + offer + " to reach players " + hooks[c.category] + ".");
+  const ask =
+    "Would you be open to discussing a placement? If so, which markets and dates are you considering?";
   const values = {
     name: c.name,
     category: c.category,
-    topic: review ? "Publisher eligibility" : placement,
+    topic: "Founding advertising partnership",
     idea,
     ask,
     package: placement,
@@ -153,9 +152,16 @@ export function pitch(
       /\{(name|category|topic|idea|ask|package)\}/g,
       (_, k: keyof typeof values) => values[k],
     );
-  return { subject: render(title), message: render(body) + signOff };
+  const subject = render(title);
+  return {
+    subject:
+      title === defaultSubject && subject.length > 150
+        ? "Become a founding advertising partner of CS2Police"
+        : subject,
+    message: render(body) + signOff,
+  };
 }
-export function initial(c: Contact): Lead {
+export function initial(c: Contact, audienceVerified = false): Lead {
   const placement = restricted(c)
     ? "Launch campaign"
     : c.category === "Skins" || c.category === "Trading"
@@ -165,12 +171,37 @@ export function initial(c: Contact): Lead {
     ...c,
     stage: "New",
     placement,
-    ...pitch(c, placement),
+    ...pitch(
+      c,
+      placement,
+      templates.Standard,
+      defaultSubject,
+      audienceVerified,
+    ),
     revision: 0,
     quote: "",
     followUp: "",
     notes: "",
   };
+}
+// Only refresh unchanged, unsent generated copy. Preserve manually edited pitches and all tracking fields.
+export function refreshDraft(l: Lead, audienceVerified: boolean): Lead {
+  if (!fresh(l)) return l;
+  for (const template of Object.values(templates)) {
+    const current = pitch(
+      l,
+      l.placement,
+      template,
+      defaultSubject,
+      !audienceVerified,
+    );
+    if (l.message === current.message && l.subject === current.subject)
+      return {
+        ...l,
+        ...pitch(l, l.placement, template, defaultSubject, audienceVerified),
+      };
+  }
+  return l;
 }
 export function allowedChange(l: Lead, previous?: Lead) {
   if (previous?.stage === "Do not contact" && l.stage !== "Do not contact")

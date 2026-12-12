@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { track } from "@/components/client-ui";
 import { ESTIMATE_LABEL, fmtUsd, type InventoryErr, type InventoryItem, type InventoryOk, type InventoryResult } from "./shared";
 import { ItemImage as Icon, ItemDetails } from "./ItemDetails";
+import { inventoryCopy } from "./input";
 import { ValueChart } from "@/components/skins/ValueChart";
 
 type HistoryPoint = { at: string; totalUsdCents: number; itemCount: number; pricedCount: number; source: string };
@@ -35,10 +36,21 @@ function useInventory(tool: string) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<Payload | null>(null);
+  const [imported, setImported] = useState(false);
+  const importer = useRef<((raw: string) => void) | null>(null);
+  function pasteInventory(event: React.ClipboardEvent<HTMLInputElement>) {
+    const raw = event.clipboardData.getData("text");
+    if (!/^\s*(?:Pretty[- ]print\s*)?(?:\{|\[\s*\{)/i.test(raw)) return;
+    event.preventDefault();
+    if (busy || !importer.current) return;
+    setError(null);
+    openImportPanel();
+    importer.current(raw);
+  }
 
   async function run(value: string) {
     if (!value.trim() || busy) return;
-    setBusy(true); setError(null); setData(null);
+    setBusy(true); setError(null); setData(null); setImported(false);
     const r = await fetchInventory(value.trim());
     setBusy(false);
     if (r.ok) { setData(r.data); if (r.data.inventory.ok) track("tool_complete", tool); } else setError(r.error);
@@ -50,21 +62,22 @@ function useInventory(tool: string) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { input, setInput, busy, error, data, setData, run };
+  return { input, setInput, busy, error, data, setData, run, importer, pasteInventory, imported, setImported };
 }
 
 function Form({ s, cta }: { s: ReturnType<typeof useInventory>; cta: string }) {
   const id = useId();
   return (
     <form onSubmit={(e) => { e.preventDefault(); void s.run(s.input); }} noValidate>
-      <label htmlFor={id} className="label">Steam profile URL, custom URL or SteamID64</label>
+      <label htmlFor={id} className="label">Steam profile, inventory URL or SteamID64</label>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <input id={id} className="input mono min-w-0 flex-1" value={s.input} onChange={(e) => s.setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!s.error} aria-describedby={`${id}-msg`} maxLength={200} />
+        <input id={id} onPaste={s.pasteInventory} className="input mono min-w-0 flex-1" value={s.input} onChange={(e) => s.setInput(e.target.value)} placeholder="https://steamcommunity.com/profiles/7656119…" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!s.error} aria-describedby={`${id}-msg`} maxLength={200} />
         <button className="btn btn-primary" type="submit" disabled={s.busy || !s.input.trim()}>{s.busy ? "Reading inventory…" : cta}</button>
       </div>
       <p id={`${id}-msg`} className={`mt-2 text-sm ${s.error ? "text-danger" : "text-dim"}`} role={s.error ? "alert" : undefined}>
         {s.error ?? "Only public inventories can be read. A public inventory valued here can appear on the public leaderboard; owners can remove their account at any time. We never ask for a password, a trade link or Steam Guard codes."}
       </p>
+      <button type="button" className="mt-2 text-sm text-blue-2 underline" onClick={openImportPanel}>Value a Steam file or paste inventory data</button>
     </form>
   );
 }
@@ -92,7 +105,7 @@ function ErrorState({ p }: { p: Payload & { inventory: InventoryErr } }) {
       <p className="mt-1 text-sm text-mute">{i.state === "steam_error"
         ? (i.rateLimited ? "Steam is limiting automatic requests from CS2Police." : "CS2Police could not fetch this inventory from Steam.")
         : i.message}</p>
-      {i.state === "steam_error" && <button type="button" className="btn btn-primary mt-3" onClick={openImportPanel}>Value through my browser</button>}
+
       {i.state === "private" && <p className="mt-2 text-sm text-mute">If this is your account: on Steam open Edit Profile, then Privacy Settings, and set both “My profile” and “Inventory” to Public. Changes can take a few minutes to reach Steam’s API.</p>}
       <p className="mt-2 text-xs text-dim">SteamID: <span className="mono break-all">{p.steamId}</span></p>
     </div>
@@ -114,7 +127,7 @@ function Who({ p }: { p: Payload }) {
 function Notes({ i }: { i: InventoryOk }) {
   return (
     <>
-      {i.pricesStale && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">Prices are stale: the price list used here was last updated {fmtWhen(i.priceAsOf)}, more than 6 hours before this inventory was valued.</p>}
+      {i.pricesStale && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">The price list is more than six hours old. Last update {fmtWhen(i.priceAsOf)}.</p>}
       {i.truncated && <p role="status" className="mt-4 rounded-lg border border-[#7a5b10] bg-[rgba(251,191,36,.07)] p-3 text-sm text-[#fde68a]">Steam returned a partial inventory. The estimate covers the items included in this response.</p>}
       <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex flex-wrap gap-x-2"><dt className="text-dim">Inventory fetched</dt><dd className="text-silver">{fmtWhen(i.fetchedAt)}{i.fromCache ? " (cached)" : ""}</dd></div>
@@ -198,6 +211,14 @@ function openImportPanel() {
   }
 }
 
+function SnapshotNote({ i }: { i: InventoryOk }) {
+  if (!i.refreshFailed) return null;
+  return <div role="status" className="mt-3 rounded-xl border border-amber-400/40 p-3 text-sm text-amber-200">
+    Steam could not refresh this account. The estimate uses items from {fmtWhen(i.fetchedAt)} and prices from {fmtWhen(i.priceAsOf)}.
+    <button className="mt-2 block text-blue-2 underline" type="button" onClick={openImportPanel}>Value a newer copy from Steam</button>
+  </div>;
+}
+
 function ValueSummary({ p, i }: { p: Payload; i: InventoryOk }) {
   const [selected, select] = useState<InventoryItem | null>(null);
   const top = i.items.filter(item => item.status === "priced").slice(0, 12);
@@ -205,9 +226,10 @@ function ValueSummary({ p, i }: { p: Payload; i: InventoryOk }) {
   return (
     <>
       {i.source === "import" ? <p className="badge">Imported by you</p> : <Who p={p} />}
+      <SnapshotNote i={i} />
       <div className="mt-5 rounded-xl border border-[#2f5fae] bg-[rgba(66,141,255,.08)] p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-dim">Total estimated value</p>
-        <p className="mono mt-1 break-words text-3xl font-bold text-silver sm:text-4xl">{fmtUsd(i.totalUsdCents)}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-dim">{i.truncated ? "Partial estimated value" : "Total estimated value"}</p>
+        <p className="mono mt-1 break-words text-3xl font-bold text-silver sm:text-4xl">{i.pricedCount ? fmtUsd(i.totalUsdCents) : "No priced items"}</p>
         <p className="mt-1 text-xs text-mute">USD, sum of {i.pricedCount.toLocaleString("en-US")} priced item{i.pricedCount === 1 ? "" : "s"}</p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -263,7 +285,7 @@ export function InventoryValue() {
     <div>
       <Form s={s} cta="Check inventory value" />
       <p className="mt-3 text-sm text-mute"><Link className="text-blue-2 underline" href="/dashboard">Check my connected account</Link> · <Link className="text-blue-2 underline" href="/guides/csgo-inventory-worth">How to value an old CS:GO inventory</Link></p>
-      {p && i && (
+      {!s.imported && p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
             <div className="rise">
@@ -273,7 +295,7 @@ export function InventoryValue() {
           )}
         </div>
       )}
-      <ImportPanel key={p?.steamId ?? "manual"} defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
+      <ImportPanel onResult={s.setImported} importer={s.importer} key={p?.steamId ?? "manual"} defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
     </div>
   );
 }
@@ -284,8 +306,10 @@ type ImportPayload = { inventory: InventoryOk; saved: boolean; reason: string | 
  * Manual import: the visitor opens their own public inventory JSON on steamcommunity.com in their own browser and
  * pastes it (or uploads the saved file). Nothing is fetched from Steam by us.
  */
-export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string | null; open: boolean }) {
+export function ImportPanel({ defaultSteamId, open, importer, onResult }: { onResult: (ok: boolean) => void; defaultSteamId: string | null; open: boolean; importer: React.MutableRefObject<((raw: string) => void) | null> }) {
   const id = useId();
+  const resultPanel = useRef<HTMLDivElement>(null);
+  const helperPending = useRef(false);
   const [sid, setSid] = useState(defaultSteamId ?? "");
   const [clipboardHelp, setClipboardHelp] = useState(false);
   const [text, setText] = useState("");
@@ -298,17 +322,45 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   const [reading, setReading] = useState(false);
   const [allItems, showAllItems] = useState(false);
   const [selectedItem, selectItem] = useState<InventoryItem | null>(null);
-  useEffect(() => { setHasHelper(document.documentElement.dataset.cs2pInventory === "1"); }, []);
+  useEffect(() => {
+    const detect = () => setHasHelper(document.documentElement.dataset.cs2pInventory === "1");
+    detect();
+    const observer = new MutationObserver(detect);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-cs2p-inventory"] });
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!reading) return;
+    const timer = window.setTimeout(() => {
+      helperPending.current = false;
+      setReading(false);
+      setError("The helper did not answer. Open Steam below and copy the inventory instead.");
+    }, 85000);
+    return () => clearTimeout(timer);
+  }, [reading]);
+  useEffect(() => {
+    if (res) resultPanel.current?.scrollIntoView({ block: "start" });
+  }, [res]);
+  useEffect(() => {
+    importer.current = (raw) => { void submit(raw); };
+    return () => { importer.current = null; };
+  });
   const valid = /^7656119\d{10}$/.test(sid.trim());
   const url = valid ? `https://steamcommunity.com/inventory/${sid.trim()}/730/2?l=english&count=2000` : null;
   async function submit(raw: string) {
     if (!raw.trim() || busy) return;
     if (new Blob([raw]).size > 12 * 1024 * 1024) { setError("Inventory data exceeds 12 MB."); return; }
-    setBusy(true); setError(null); setRes(null);
+    const copy = inventoryCopy(raw);
+    if (!copy) {
+      setError("No complete CS2 inventory found. Open the Steam data page, select all and copy it, or upload the downloaded JSON file.");
+      setClipboardHelp(true);
+      return;
+    }
+    setBusy(true); setError(null); setRes(null); onResult(false); showAllItems(false); selectItem(null);
     try {
-      const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8", ...(valid ? { "x-inventory-account": sid.trim() } : {}) }, body: raw });
+      const r = await fetch("/api/inventory/import", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8", ...(valid ? { "x-inventory-account": sid.trim() } : {}) }, body: copy });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) { setRes(j as ImportPayload); track("tool_complete", "cs2-inventory-import"); } else setError(j.error ?? "Import failed.");
+      if (r.ok && j.inventory?.ok) { setRes(j as ImportPayload); onResult(true); track("tool_complete", "cs2-inventory-import"); } else setError(j.error ?? "Import failed.");
     } catch { setError("Network error. Nothing was imported."); }
     setBusy(false);
   }
@@ -316,6 +368,7 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
     const button = helper.current;
     if (!button) return;
     const receive = (event: Event) => {
+      helperPending.current = false;
       setReading(false);
       try {
         const result = JSON.parse((event as CustomEvent<string>).detail);
@@ -335,14 +388,14 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
   }
   const p: Payload | null = res ? { steamId: res.inventory.steamId, profile: null, inventory: res.inventory, viewer: { signedIn: res.viewer.signedIn, self: false, leaderboard: null }, history: res.history } : null;
   return (
-    <details data-inventory-import className="mt-6 rounded-xl border border-line-2 p-4" open={open || undefined}>
-      <summary className="display cursor-pointer font-semibold">Value a copy of the Steam inventory</summary>
+    <details data-inventory-import className="mt-4 scroll-mt-28 rounded-xl border border-line-2 p-4" open={open || undefined}>
+      <summary className="display cursor-pointer font-semibold">{res ? "Imported inventory" : open ? "Get your estimate from Steam data" : "Value a copy of the Steam inventory"}</summary>
       <div className="mt-3 grid gap-3 text-sm text-mute">
         {!defaultSteamId && <label>SteamID64<input className="input mono mt-1" value={sid} onChange={(e) => setSid(e.target.value)} inputMode="numeric" maxLength={17} /></label>}
-        {hasHelper && valid && <button ref={helper} data-read-steam-inventory={sid.trim()} type="button" className="btn btn-primary" disabled={busy || reading} onClick={() => { setReading(true); setError(null); }}>{reading ? "Reading Steam…" : "Read with my Chrome helper"}</button>}
-        <p>Open the public inventory on Steam, copy the page text, then return here. We’ll price the items with the same Skinport data.</p>
+        {hasHelper && valid && <button ref={helper} data-read-steam-inventory={sid.trim()} type="button" className="btn btn-primary" disabled={busy || reading} onClick={() => { helperPending.current = true; setTimeout(() => { if (helperPending.current) setReading(true); }, 0); setError(null); }}>{reading ? "Reading Steam…" : "Read with my Chrome helper"}</button>}
+        <p>{url ? "Open Steam below. Select all the text on the data page, copy it, then return and tap Paste and value. If Steam downloads a file, use Upload instead." : "Enter a SteamID64 above to open Steam’s public data page, or upload a saved inventory file."}</p>
         <div className="flex flex-wrap gap-2">
-          {url && <a className="btn btn-ghost" href={url} target="_blank" rel="noopener nofollow">1. Open inventory on Steam</a>}
+          {url && <a className="btn btn-primary" href={url} target="_blank" rel="noopener nofollow">1. Open inventory on Steam</a>}
           <button className="btn btn-primary" type="button" disabled={busy} onClick={async () => {
             try {
               const copied = await navigator.clipboard.readText();
@@ -352,21 +405,25 @@ export function ImportPanel({ defaultSteamId, open }: { defaultSteamId: string |
           }}>2. Paste and value</button>
         </div>
         {!hasHelper && <p className="text-xs">On desktop Chrome, the <Link className="text-blue-2 underline" href="/chrome-extension">inventory helper</Link> can read directly from Steam.</p>}
+        {busy && <p role="status">Matching your items to Skinport prices…</p>}
+        {error && <p role="alert" className="text-danger">{error}</p>}
         {clipboardHelp && <p role="status">Paste into the box below or choose the inventory file from your device.</p>}
         <form onSubmit={(e) => { e.preventDefault(); void submit(text); }}>
-          <label htmlFor={`${id}-json`} className="label">Inventory JSON</label>
-          <textarea id={`${id}-json`} className="input mono h-28 w-full text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder='{"assets":[…],"descriptions":[…],"total_inventory_count":…}' spellCheck={false} />
+          <label htmlFor={`${id}-json`} className="label">Inventory JSON · large pastes are priced automatically</label>
+          <textarea id={`${id}-json`} className="input mono h-28 w-full text-xs" value={text} onPaste={(e) => {
+            const raw = e.clipboardData.getData("text");
+            if (raw.length > 200_000) { e.preventDefault(); void submit(raw); }
+          }} onChange={(e) => setText(e.target.value)} placeholder='{"assets":[…],"descriptions":[…],"total_inventory_count":…}' spellCheck={false} />
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>{busy ? "Valuing…" : "Value pasted JSON"}</button>
-            <label className="btn btn-ghost cursor-pointer">Upload .json<input type="file" accept="application/json,.json,.txt" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} /></label>
+            <label className="btn btn-ghost cursor-pointer">Upload .json<input type="file" accept="application/json,.json,.txt" className="sr-only" onChange={(e) => {void onFile(e.target.files?.[0]); e.target.value="";}} /></label>
           </div>
         </form>
         <p className="text-xs text-dim">Signed in with Steam: the valuation is saved to your private value history (only you see imported points). Not signed in: a one-off valuation, nothing is stored. Imported values never appear on the public leaderboard, because we cannot verify a pasted file. Limit 12 MB.</p>
-        {error && <p role="alert" className="text-danger">{error}</p>}
       </div>
       {p && res && (
-        <div className="mt-5 border-t border-line pt-5" aria-live="polite">
-          <p role="status" className={`mb-3 rounded-lg border p-3 text-sm ${res.saved ? "border-line-2 text-silver" : "border-[#7a5b10] bg-[rgba(251,191,36,.07)] text-[#fde68a]"}`}>{res.saved ? "Saved to your private value history (labelled “imported by you”)." : res.reason}</p>
+        <div ref={resultPanel} className="mt-5 scroll-mt-28 border-t border-line pt-5" aria-live="polite">
+          <p role="status" className="mb-2 text-sm text-mute">{res.saved ? "Saved to your private history." : res.viewer.signedIn ? res.reason : "One-time estimate · visible only to you"}</p>
           <ValueSummary p={p} i={res.inventory} />
           <button type="button" className="btn btn-ghost mt-4" aria-expanded={allItems} onClick={() => showAllItems(!allItems)}>{allItems ? "Hide full item list" : "See every imported item"}</button>
           {allItems && <ul className="mt-3 grid gap-2 sm:grid-cols-2">{res.inventory.items.map(item => <li key={(item.marketHashName ?? item.name) + item.status}><button type="button" aria-haspopup="dialog" className="flex items-center gap-2 text-left text-blue-2" onClick={() => selectItem(item)}><Icon icon={item.icon} size={36} />{item.marketHashName ?? item.name}</button></li>)}</ul>}
@@ -413,15 +470,16 @@ export function InventoryLookup() {
   return (
     <div>
       <Form s={s} cta="Look up inventory" />
-      {selected && <ItemDetails item={selected} close={() => select(null)} refresh={openImportPanel} /> }
-      {p && i && (
+      {selected && !s.imported && <ItemDetails item={selected} close={() => select(null)} refresh={openImportPanel} /> }
+      {!s.imported && p && i && (
         <div className="mt-6 border-t border-line pt-6" aria-live="polite">
           {!i.ok ? <ErrorState p={{ ...p, inventory: i }} /> : (
             <div className="rise">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Who p={p} />
-                <p className="text-sm text-mute"><span className="mono text-silver">{i.itemCount.toLocaleString("en-US")}</span> items · <span className="mono text-silver">{fmtUsd(i.totalUsdCents)}</span> estimated</p>
+                <p className="text-sm text-mute"><span className="mono text-silver">{i.itemCount.toLocaleString("en-US")}</span> items · <span className="mono text-silver">{i.pricedCount ? fmtUsd(i.totalUsdCents) : "No priced items"}</span> {i.truncated ? "partial estimate" : "estimated"}</p>
               </div>
+              <SnapshotNote i={i} />
               <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
                 <div><label className="label" htmlFor={`${fid}-q`}>Search items</label><input id={`${fid}-q`} type="search" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Item name" maxLength={80} /></div>
                 <div><label className="label" htmlFor={`${fid}-t`}>Type</label><select id={`${fid}-t`} className="select" value={type} onChange={(e) => setType(e.target.value)}><option value="">All types</option>{types.map((t) => <option key={t} value={t}>{t}</option>)}</select></div>
@@ -456,7 +514,7 @@ export function InventoryLookup() {
           )}
         </div>
       )}
-      {p && <ImportPanel key={p.steamId} defaultSteamId={p.steamId} open={!!i && !i.ok && i.state === "steam_error"} />}
+      <ImportPanel onResult={s.setImported} importer={s.importer} key={p?.steamId ?? "manual"} defaultSteamId={p?.steamId ?? null} open={!!i && !i.ok && i.state === "steam_error"} />
     </div>
   );
 }

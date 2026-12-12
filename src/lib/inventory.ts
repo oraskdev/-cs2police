@@ -314,8 +314,20 @@ function fromSnapshot(s: InventorySnapshot, fromCache: boolean): InventoryOk {
     ok: true, steamId: s.steamId, totalUsdCents: s.totalUsdCents, itemCount: s.itemCount, pricedCount: s.pricedCount, unpricedCount: s.unpricedCount, nonMarketableCount: s.nonMarketableCount,
     topItems: s.topItems as unknown as TopItem[], byType: s.byType as unknown as TypeBreakdown[], items: s.items as unknown as InventoryItem[], truncated: s.truncated,
     fetchedAt: s.fetchedAt.toISOString(), source: s.source === "community" || s.source === "steamwebapi" || s.source === "import" ? s.source : "steam_api", priceAsOf: s.priceAsOf.toISOString(),
-    pricesStale: s.fetchedAt.getTime() - s.priceAsOf.getTime() > PRICE_STALE_MS, fromCache,
+    pricesStale: Date.now() - s.priceAsOf.getTime() > PRICE_STALE_MS, fromCache,
   };
+}
+
+/** Reprice the last known item list during an outage. Never change its check date or save it as a new reading. */
+export async function fallbackEstimate(snapshot: InventorySnapshot, asOf: Date | null): Promise<InventoryOk> {
+  const saved = { ...fromSnapshot(snapshot, true), refreshFailed: true };
+  if (!asOf || asOf <= snapshot.priceAsOf || !Array.isArray(saved.items)) return saved;
+  // Snapshots cap item groups. Recalculating an incomplete stored list would silently lose value.
+  if (saved.items.reduce((n, item) => n + item.count, 0) !== saved.itemCount) return saved;
+  const prices = await pricesFor(saved.items.flatMap(item => item.marketable && item.marketHashName ? [item.marketHashName] : []));
+  const estimate = valueItems(saved.items, prices);
+  if (estimate.pricedCount < saved.pricedCount) return saved;
+  return { ...saved, ...estimate, priceAsOf: asOf.toISOString(), pricesStale: Date.now() - asOf.getTime() > PRICE_STALE_MS };
 }
 
 /**
@@ -363,11 +375,11 @@ async function valueInventoryOnce(steamId: string, opts: FetchOpts & { fresh?: b
   const cached = await db.inventorySnapshot.findUnique({ where: { steamId } });
   if (cached && !opts.fresh && Date.now() - cached.fetchedAt.getTime() < SNAPSHOT_TTL_MS) return fromSnapshot(cached, true);
   const ps = await priceStatus();
-  if (!ps.asOf || (await db.itemPrice.count()) === 0) return cached && !opts.strict ? fromSnapshot(cached, true) : err(steamId, "no_prices");
+  if (!ps.asOf || (await db.itemPrice.count()) === 0) return cached && !opts.strict ? fallbackEstimate(cached, null) : err(steamId, "no_prices");
   // Background jobs (strict) always ask Steam; visitors get the recent failure instead of a new request.
   const failed = opts.strict ? undefined : recentFailure.get(steamId);
   if (failed && failed.until > Date.now()) {
-    if (failed.state === "steam_error" && cached) return fromSnapshot(cached, true);
+    if (failed.state === "steam_error" && cached) return fallbackEstimate(cached, ps.asOf);
     return { ...err(steamId, failed.state), ...(failed.rateLimited ? { rateLimited: true } : {}) };
   }
   const inv = await fetchInventory(steamId, opts);
@@ -375,7 +387,7 @@ async function valueInventoryOnce(steamId: string, opts: FetchOpts & { fresh?: b
     recentFailure.set(steamId, { until: Date.now() + FAILURE_TTL_MS[inv.state], state: inv.state, rateLimited: inv.rateLimited });
     if (recentFailure.size > 5000) recentFailure.delete(recentFailure.keys().next().value!);
     // Steam trouble: an older valuation, clearly dated, is better than nothing. Private or empty: the old one is dropped.
-    if (inv.state === "steam_error" && cached && !opts.strict) return fromSnapshot(cached, true);
+    if (inv.state === "steam_error" && cached && !opts.strict) return fallbackEstimate(cached, ps.asOf);
     if (inv.state !== "steam_error" && cached) await db.inventorySnapshot.deleteMany({ where: { steamId } });
     return { ...err(steamId, inv.state), ...(inv.rateLimited ? { rateLimited: true } : {}) };
   }
@@ -529,6 +541,7 @@ export async function applyListing(steamId: string, summary: SteamSummary | null
     return "unknown";
   }
   const now = new Date();
+  if (inv.refreshFailed) return "unknown";
   if (inv.totalUsdCents < (await getSetting("inventory.min_value_cents"))) {
     await dropListing(steamId);
     await db.inventoryLeaderboardEntry.updateMany({ where: { steamId }, data: { checkedAt: now } });

@@ -27,8 +27,12 @@ const btn = "btn btn-ghost btn-sm",
   primary = "btn btn-primary btn-sm";
 const options = (a: readonly string[]) =>
   a.map((s) => <option key={s}>{s}</option>);
-type Props = { initialRows: Lead[]; today: string };
-export default function Outreach({ initialRows, today }: Props) {
+type Props = { initialRows: Lead[]; today: string; audienceVerified: boolean };
+export default function Outreach({
+  initialRows,
+  today,
+  audienceVerified,
+}: Props) {
   const { call, dialog } = useAdminApi();
   const [rows, setRows] = useState(initialRows);
   const [saved, setSaved] = useState(
@@ -166,7 +170,10 @@ export default function Outreach({ initialRows, today }: Props) {
     )
       return "Cancelled.";
     await post({ action: "import", contacts });
-    const added = contacts.map((c) => ({ ...initial(c), revision: 1 }));
+    const added = contacts.map((c) => ({
+      ...initial(c, audienceVerified),
+      revision: 1,
+    }));
     setSaved(
       new Map([...saved, ...added.map((l) => [identity(l), l] as const)]),
     );
@@ -209,7 +216,10 @@ export default function Outreach({ initialRows, today }: Props) {
     )
       return;
     replace(
-      group.map((l) => ({ ...l, ...pitch(l, l.placement, body, title) })),
+      group.map((l) => ({
+        ...l,
+        ...pitch(l, l.placement, body, title, audienceVerified),
+      })),
     );
     tell("Applied locally. Review and save the drafts.");
   }
@@ -222,7 +232,7 @@ export default function Outreach({ initialRows, today }: Props) {
         {(
           [
             ["Websites", rows.length],
-            ["Restricted review", count],
+            ["Betting & cases", count],
             ["Reply received", rows.filter(replied).length],
             ["Follow-ups due", rows.filter(due).length],
           ] as const
@@ -258,7 +268,7 @@ export default function Outreach({ initialRows, today }: Props) {
         role="status"
       >
         {notice ||
-          "Drafts only. Review each recipient and their contact policy before sending."}
+          "Founding partner campaign · review each draft before sending."}
       </div>
       <fieldset disabled={busy} className="min-w-0 space-y-3">
         <details className="panel p-4">
@@ -335,7 +345,7 @@ export default function Outreach({ initialRows, today }: Props) {
               onChange={(e) => filter(e.target.value)}
             >
               <option value="">All categories</option>
-              <option value="Restricted">All restricted categories</option>
+              <option value="Restricted">Betting & cases</option>
               {options(categories)}
             </select>
             <select
@@ -365,8 +375,8 @@ export default function Outreach({ initialRows, today }: Props) {
               <p className="text-mute">
                 Choose a starting point or edit freely. Use{" "}
                 {"{name}, {category}, {topic}, {package}, {idea}, {ask}"}. The
-                last two adapt to restricted categories. A signature and opt-out
-                line are added automatically.
+                message adapts to the company and package. A signature and
+                opt-out line are added automatically.
               </p>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(templates).map(([k, v]) => (
@@ -491,13 +501,10 @@ export default function Outreach({ initialRows, today }: Props) {
                 </a>
               </p>
               {restricted(active) && (
-                <div className="rounded-lg border border-amber-400/40 p-3 text-amber-200">
-                  Eligibility enquiries only. No verified adult-only placement.
-                  Check operator licence, geography, age controls and creative
-                  rules before discussing a promotion.
+                <div className="text-xs text-mute">
                   <details className="mt-2">
                     <summary className="cursor-pointer">
-                      Market checks · December 2026
+                      Internal market checks · excluded from drafts
                     </summary>
                     <ul className="mt-2 list-disc space-y-2 pl-4">
                       <li>
@@ -545,8 +552,7 @@ export default function Outreach({ initialRows, today }: Props) {
               {active.channel === "Affiliate" ||
               active.channel === "Creator" ? (
                 <p className="text-mute">
-                  Application program. Confirm publisher eligibility and whether
-                  they buy placements.
+                  Application program · paid placements unconfirmed.
                 </p>
               ) : null}
               <label className="label">
@@ -584,26 +590,33 @@ export default function Outreach({ initialRows, today }: Props) {
                   />
                 </label>
               </div>
-              {!restricted(active) && (
-                <label className="label">
-                  Package · resets message to standard copy
-                  <select
-                    className="select"
-                    value={active.placement}
-                    onChange={(e) => {
-                      const placement = e.target.value as Lead["placement"];
-                      if (
-                        confirm(
-                          "Replace this draft with the standard package wording?",
-                        )
+              <label className="label">
+                Package · resets message to standard copy
+                <select
+                  className="select"
+                  value={active.placement}
+                  onChange={(e) => {
+                    const placement = e.target.value as Lead["placement"];
+                    if (
+                      confirm(
+                        "Replace this draft with the standard package wording?",
                       )
-                        update({ placement, ...pitch(active, placement) });
-                    }}
-                  >
-                    {options(packages)}
-                  </select>
-                </label>
-              )}
+                    )
+                      update({
+                        placement,
+                        ...pitch(
+                          active,
+                          placement,
+                          templates.Standard,
+                          defaultSubject,
+                          audienceVerified,
+                        ),
+                      });
+                  }}
+                >
+                  {options(packages)}
+                </select>
+              </label>
               <label className="label">
                 Subject
                 <input

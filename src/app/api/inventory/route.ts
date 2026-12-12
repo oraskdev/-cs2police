@@ -4,6 +4,7 @@ import { body, fail, json, route } from "@/lib/http";
 import { rateLimit } from "@/lib/ratelimit";
 import { ipHash } from "@/lib/crypto";
 import { flag, getSetting } from "@/lib/settings";
+import { inventoryAccount } from "@/tools/inventory/input";
 import { lookup } from "@/lib/lookup";
 import { getAuth } from "@/lib/session";
 import { leaderboardStatus, recordLookup, valueHistory, valueInventory } from "@/lib/inventory";
@@ -18,7 +19,7 @@ export const POST = route(async (req) => {
   const rl = await rateLimit(`inventory:${ipHash(ip)}`, perMin, 60);
   if (!rl.ok) return fail(429, "Too many lookups. Please wait a minute and try again.", "rate_limited");
   const b = await body(req, S);
-  const r = await lookup(b.input, { allowBareVanity: true });
+  const r = await lookup(inventoryAccount(b.input), { allowBareVanity: true });
   if (!r.ok) return fail(r.status, r.error);
   const inventory = await valueInventory(r.steamId);
   const s = r.profile.summary;

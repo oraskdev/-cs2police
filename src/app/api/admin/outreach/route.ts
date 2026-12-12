@@ -36,7 +36,8 @@ const conflict = () =>
   );
 export const POST = adminRoute("finance.manage", async ({ req, auth }) => {
   const b = await body(req, schema);
-  const rows = b.action === "import" ? b.contacts.map(initial) : b.rows;
+  const rows =
+    b.action === "import" ? b.contacts.map((c) => initial(c)) : b.rows;
   const keys = rows.map(identity);
   if (new Set(keys).size !== keys.length) throw conflict();
   await db.$transaction(
