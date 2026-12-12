@@ -188,7 +188,9 @@ describe("inventory tools in the registry", () => {
       expect(t.howTo.length).toBeGreaterThanOrEqual(3);
       expect(t.sections.length).toBeGreaterThanOrEqual(3);
       expect(t.faq.length).toBeGreaterThanOrEqual(4);
-      expect(t.updated).toBe("2026-12-06");
+      expect(t.updated).toBe("2026-12-12");
+      expect(t.howTo[0]).toContain("inventory link");
+      expect(JSON.stringify(t.sections)).toContain("Paste and value");
       expect(t.sources.map((s) => s.url)).toEqual(expect.arrayContaining(["https://partner.steamgames.com/doc/webapi/IEconService", "https://docs.skinport.com/"]));
       expect(t.tests).toContain("tests/unit/core/inventory.test.ts");
       for (const r of t.related) expect(getTool(r)?.status, r).toBe("live");
