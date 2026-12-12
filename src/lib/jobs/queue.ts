@@ -115,6 +115,20 @@ async function scheduleDiscovery() {
   if (!enabled.length) return;
   const job = await enqueue("seo.indexnow", {}, { runAt, idempotencyKey: `discovery:site:${env.commit}` });
   console.info("Search discovery schedule", JSON.stringify({ queued: !!job, enabled: enabled.map((s) => s.type) }));
+  if (enabled.some((s) => s.type === "seo.gsc_sitemaps")) {
+    // A worker draining the previous release can treat a change batch as a daily job.
+    // Recover only a proven no-op, keeping its original payload and idempotency key.
+    const batches = { type: "seo.gsc_sitemaps", idempotencyKey: { startsWith: "discovery:", endsWith: ":google" } };
+    const recovered = await db.job.updateMany({
+      where: { ...batches, status: "DONE", attempts: 1, result: { path: ["skipped"], equals: "submitted less than a day ago" } },
+      data: { status: "QUEUED", runAt, finishedAt: null, lockedAt: null, lockedBy: null },
+    });
+    const recent = await db.job.findFirst({
+      where: batches, orderBy: { createdAt: "desc" },
+      select: { status: true, finishedAt: true, attempts: true, result: true },
+    });
+    console.info("Search discovery Google job", JSON.stringify({ recovered: recovered.count, recent }));
+  }
 }
 
 let started = false;

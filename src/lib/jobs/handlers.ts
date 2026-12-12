@@ -21,7 +21,7 @@ import { observeRewards } from "../name-rewards";
 import { refreshDailySearchSummary } from "../admin/daily-search";
 import { discoverSite } from "./site-discovery";
 import { isSitemapName } from "../sitemap";
-import { submitSitemaps } from "../admin/gsc";
+import { lastSubmit, submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
 import { cleanupDemos, processDemo } from "../demo/service";
 import { runBriefingJob, runMatchReminderJob, runTrainingReminderJob } from "../notify/jobs";
@@ -218,7 +218,10 @@ export const handlers: Record<string, Handler> = {
     const sections = Array.isArray(payload.sections) ? payload.sections.filter((s): s is string => typeof s === "string" && isSitemapName(s)) : undefined;
     const completed = Array.isArray(payload.completed) ? payload.completed.filter((s): s is string => typeof s === "string") : [];
     const r = await submitSitemaps(payload.directory === true ? "manual" : "auto", sections ?? (payload.directory === true), completed);
-    if ("skipped" in r) return r;
+    if ("skipped" in r) {
+      if (sections) console.warn("Search discovery Google skipped", r.skipped);
+      return r;
+    }
     const accepted = r.submitted.map((s) => new URL(s).pathname);
     console.info("Search discovery Google", JSON.stringify({ submitted: accepted, failed: r.failed.map((x) => new URL(x.path).pathname) }));
     if (r.failed.length && sections) {
@@ -236,6 +239,11 @@ export const handlers: Record<string, Handler> = {
     const urls = Array.isArray(payload.changed) ? payload.changed.filter((u): u is string => typeof u === "string") : [];
     const r = await runAudit({ targets: [...new Set([env.origin + "/", env.origin + "/tools", ...urls])] });
     console.info("Search discovery live audit", JSON.stringify(r));
+    // Confirm the persisted result even if the provider request ran on a different worker.
+    const receipt = await lastSubmit();
+    if (receipt) console.info("Search discovery Google receipt", JSON.stringify({
+      at: receipt.at, submitted: receipt.submitted.map((p) => new URL(p).pathname), failed: receipt.failed.length,
+    }));
     return r;
   },
   "rewards.names": observeRewards,
