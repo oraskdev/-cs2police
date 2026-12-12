@@ -1031,5 +1031,12 @@
     "explainer": "Magyarázat",
     "published": "Megjelent",
     "empty": "Ezen a nyelven még nem jelent meg cikk."
+  },
+  "/tools": {
+    "title": "Ingyenes CS2-eszközök a Steamhez és a játék beállításaihoz",
+    "description": "Ellenőrizd a Steam-profilokat, a VAC-tiltásokat és a raktárad értékét. Váltsd át az egérérzékenységet, tervezz célkeresztet, és készíts CS2-konfigurációt.",
+    "eyebrow": "Eszköztár",
+    "h1": "Ingyenes CS2-eszközök",
+    "intro": "Itt {n} eszközt találsz a Counter-Strike 2-höz, nyolc kategóriába rendezve. Használatukhoz nincs szükség fiókra. Minden eszköznél megnézheted a számítási módszert vagy az adatforrást és a legutóbbi ellenőrzés időpontját."
   }
 }

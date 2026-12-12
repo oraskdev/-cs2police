@@ -44,6 +44,10 @@ export async function runOne(handlers: Record<string, Handler>): Promise<boolean
   } catch (e) {
     const msg = (e instanceof Error ? e.message : String(e)).slice(0, 500);
     const dead = job.attempts >= job.maxAttempts;
+    if (job.idempotencyKey?.startsWith("discovery:")) {
+      const reason = msg.match(/(?:HTTP [45]\d\d|P\d{4}|timeout|permission|rate limit)/i)?.[0] ?? "submission failed";
+      console.warn("Search discovery retry", JSON.stringify({ type: job.type, attempts: job.attempts, dead, reason }));
+    }
     // Exponential backoff; after maxAttempts the job moves to the dead-letter state for manual retry.
     await db.job.update({ where: { id: job.id }, data: { status: dead ? "DEAD" : "QUEUED", lastError: msg, runAt: new Date(Date.now() + Math.min(3600, 30 * 2 ** job.attempts) * 1000), finishedAt: dead ? new Date() : null } });
     if (dead) void logError("job_dead", `${job.type}: ${msg}`);
@@ -103,19 +107,29 @@ export async function ensureSchedules() {
 
 // Wait for the new release to serve traffic. Retain the regular schedules for admin changes.
 async function scheduleDiscovery() {
-  if (!process.env.RENDER_GIT_COMMIT) return;
+  if (env.commit === "dev") return;
   const runAt = new Date(Date.now() + 90_000);
   const enabled = await db.jobSchedule.findMany({
     where: { enabled: true, type: { in: ["seo.indexnow", "seo.gsc_sitemaps"] } }, select: { type: true },
   });
-  for (const { type } of enabled) {
-    if (type === "seo.indexnow") {
-      await enqueue(type, {}, { runAt, idempotencyKey: `discovery:${type}:${env.commit}` });
-    } else {
-      // One owner-requested submission of the reorganized maps. Google's normal daily job continues.
-      await enqueue(type, { directory: true }, { runAt, idempotencyKey: "discovery:google:canonical-directory-v1" });
+  const googleKey = "discovery:google:canonical-directory-v1";
+  const jobs = enabled.map(({ type }) => type === "seo.indexnow"
+    ? { type, payload: {}, runAt, idempotencyKey: `discovery:${type}:${env.commit}` }
+    : { type, payload: { directory: true }, runAt, idempotencyKey: googleKey });
+  // Store the one-off request separately from the short-lived job history.
+  await db.$transaction(async (tx) => {
+    const googleRequested = await tx.setting.findUnique({ where: { key: googleKey } });
+    const due = jobs.filter((j) => j.idempotencyKey !== googleKey || !googleRequested);
+    if (due.length) await tx.job.createMany({ data: due, skipDuplicates: true });
+    if (due.some((j) => j.idempotencyKey === googleKey)) {
+      await tx.setting.upsert({ where: { key: googleKey }, create: { key: googleKey, value: true }, update: {} });
     }
-  }
+  });
+  const recent = await db.job.findMany({
+    where: { idempotencyKey: { startsWith: "discovery:" } }, orderBy: { createdAt: "desc" }, take: 4,
+    select: { type: true, status: true, attempts: true, result: true },
+  });
+  console.log("Search discovery schedule", JSON.stringify({ enabled: enabled.map((s) => s.type), recent }));
 }
 
 let started = false;

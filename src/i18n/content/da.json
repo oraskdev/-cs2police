@@ -1031,5 +1031,12 @@
     "explainer": "Forklaring",
     "published": "Udgivet",
     "empty": "Der er endnu ingen artikler på dette sprog."
+  },
+  "/tools": {
+    "title": "Gratis CS2-værktøjer til Steam, sigtekorn og indstillinger",
+    "description": "Tjek Steam-profiler, VAC-udelukkelser og værdien af dit inventar. Omregn musefølsomhed, tilpas dit sigtekorn, og lav en konfiguration til CS2.",
+    "eyebrow": "Værktøjsoversigt",
+    "h1": "Gratis CS2-værktøjer",
+    "intro": "Find {n} værktøjer til Counter-Strike 2 fordelt på otte kategorier. Du kan bruge dem uden en konto. Hvert værktøj viser sin beregningsmetode eller datakilde og datoen for seneste gennemgang."
   }
 }

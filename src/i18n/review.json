@@ -320,11 +320,13 @@
   "da": {
     "/guides/csgo-inventory-worth": "reviewed",
     "/news/after-singapore-quarterfinals-furia-the-one": "machine",
-    "/news": "machine"
+    "/news": "machine",
+    "/tools": "machine"
   },
   "hu": {
     "/guides/csgo-inventory-worth": "reviewed",
     "/news/after-singapore-quarterfinals-furia-the-one": "machine",
-    "/news": "machine"
+    "/news": "machine",
+    "/tools": "machine"
   }
 }
