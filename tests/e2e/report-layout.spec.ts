@@ -72,3 +72,27 @@ for (const [path, endpoint, action] of [
     await expect(submit).toBeEnabled();
   });
 }
+
+test("the server status panel keeps the guide below the fold while data loads", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/api/steam/status", async (route) => {
+    await pending;
+    await route.fulfill({ json: {
+      available: true,
+      ts: new Date().toISOString(),
+      status: { services: {}, matchmaking: null, datacenters: Array.from({ length: 20 }, (_, i) => ({
+        name: "Example " + i, capacity: "normal", load: "low",
+      })) },
+    } });
+  });
+  await page.goto("/status", { waitUntil: "domcontentloaded" });
+  const guide = page.locator("main article.prose-cs").first();
+  await expect(page.getByText("Loading the latest status from Steam…")).toBeVisible();
+  await expect(guide).toBeAttached();
+  await expect(guide).not.toBeInViewport();
+  release();
+  await expect(page.getByRole("table", { name: "Valve datacenter capacity and load" })).toBeVisible();
+  await expect(guide).not.toBeInViewport();
+});

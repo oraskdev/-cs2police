@@ -5,6 +5,10 @@ type Item = { title: string; url: string; publishedAt: string | null; summary: s
 type Data = { available: boolean; lastChecked: string | null; items: Item[] };
 
 export default function PatchTracker() {
+  return <div className="live-tool-list"><PatchTrackerContent /></div>;
+}
+
+function PatchTrackerContent() {
   const [d, setD] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [only, setOnly] = useState(false);

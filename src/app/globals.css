@@ -51,6 +51,11 @@ p { text-wrap: pretty; }
 .cut-sm { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
 
 .panel { background: linear-gradient(180deg, rgba(26, 44, 71, 0.72), rgba(20, 34, 56, 0.92)); border: 1px solid var(--color-line); border-radius: 14px; }
+/* Automatically loaded tables and feeds reserve just the visible part of the list.
+   The real results can grow beyond this size without an internal scrollbar. */
+.live-tool-list { min-height: clamp(14rem, 100svh - 32rem, 42rem); }
+.live-tool-list > p:only-child { padding-block: 1rem; text-align: center; }
+
 .panel-hover { transition: border-color .18s ease, transform .18s ease, background .18s ease; }
 .panel-hover:hover { border-color: var(--color-blue); transform: translateY(-2px); }
 

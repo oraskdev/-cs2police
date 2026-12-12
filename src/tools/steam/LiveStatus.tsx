@@ -22,6 +22,10 @@ function useJson<T>(url: string, everyMs: number): { data: T | null; failed: boo
 }
 
 export function ServerStatus() {
+  return <div className="live-tool-list"><ServerStatusContent /></div>;
+}
+
+function ServerStatusContent() {
   const { data, failed } = useJson<Status>("/api/steam/status", 60_000);
   if (failed) return <p role="alert" className="text-danger">Could not reach our status endpoint. Check your connection.</p>;
   if (!data) return <p className="text-mute" role="status">Loading the latest status from Steam…</p>;
@@ -87,6 +91,10 @@ function Spark({ points }: { points: { ts: string; value: number }[] }) {
 }
 
 export function PlayerCount() {
+  return <div className="min-h-[23rem] sm:min-h-[19rem]"><PlayerCountContent /></div>;
+}
+
+function PlayerCountContent() {
   const { data, failed } = useJson<Players>("/api/steam/players", 120_000);
   if (failed) return <p role="alert" className="text-danger">Could not reach our player-count endpoint.</p>;
   if (!data) return <p className="text-mute" role="status">Loading the current player count from Steam…</p>;

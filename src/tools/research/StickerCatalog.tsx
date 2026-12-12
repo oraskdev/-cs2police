@@ -9,6 +9,10 @@ const SLUG = "cs2-sticker-catalog";
 const nf = new Intl.NumberFormat("en-US");
 
 export default function StickerCatalog() {
+  return <div className="live-tool-list"><StickerCatalogContent /></div>;
+}
+
+function StickerCatalogContent() {
   const uid = useId();
   const [data, setData] = useState<StickerDataset | null>(null);
   const [failed, setFailed] = useState(false);

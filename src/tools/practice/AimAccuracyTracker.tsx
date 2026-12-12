@@ -90,6 +90,10 @@ function ProgressChart({ title, unit, values, dates, decimals = 0, note }: { tit
 }
 
 export default function AimAccuracyTracker() {
+  return <div className="min-h-80 sm:min-h-[17rem]"><AimAccuracyTrackerContent /></div>;
+}
+
+function AimAccuracyTrackerContent() {
   const [sessions, setSessions] = useState<AimSession[] | null>(null);
   const [mode, setMode] = useState<AimMode | "all">("all");
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);

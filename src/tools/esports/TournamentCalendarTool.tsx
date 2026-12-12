@@ -7,6 +7,10 @@ type Data = CalendarData & { available: boolean; lastRefreshed?: string | null }
 
 /** Reads the cached calendar (/api/esports/tournaments, database only) that also powers /esports/tournaments. */
 export default function TournamentCalendarTool() {
+  return <div className="live-tool-list"><TournamentCalendarToolContent /></div>;
+}
+
+function TournamentCalendarToolContent() {
   const [d, setD] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => { fetch("/api/esports/tournaments").then((r) => r.json()).then(setD).catch(() => setFailed(true)); }, []);

@@ -8,6 +8,10 @@ type Change = { steamId: string; observedAt: string; changes: Record<string, { f
 const LABEL: Record<string, string> = { vac: "VAC bans", game: "Game bans", community: "Community ban", economy: "Economy ban" };
 
 export default function BanTracker() {
+  return <div className="min-h-48 sm:min-h-24 lg:min-h-16"><BanTrackerContent /></div>;
+}
+
+function BanTrackerContent() {
   const me = useMe();
   const [items, setItems] = useState<Item[] | null>(null);
   const [changes, setChanges] = useState<Change[]>([]);

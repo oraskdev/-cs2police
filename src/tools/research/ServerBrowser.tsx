@@ -8,6 +8,10 @@ type Resp = { available: boolean; reason?: string; message?: string; servers: Se
 type Form = { map: string; name: string; region: string; notFull: boolean; notEmpty: boolean; secure: boolean };
 
 export default function ServerBrowser() {
+  return <div className="live-tool-list"><ServerBrowserContent /></div>;
+}
+
+function ServerBrowserContent() {
   const uid = useId();
   const [form, setForm] = useState<Form>({ map: "", name: "", region: "", notFull: true, notEmpty: true, secure: true });
   const [resp, setResp] = useState<Resp | null>(null);
