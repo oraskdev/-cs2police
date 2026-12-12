@@ -5,6 +5,7 @@ import { dailyArtEligible } from "@/lib/news-edition";
 import { newsImage, newsLd, newsMeta } from "@/lib/news-media";
 import { urlsetXml } from "@/lib/sitemap";
 import { createDailyArtwork } from "@/lib/jobs/news-art";
+import { GET } from "@/app/news-art/[slug]/route";
 import archive from "@/generated/news-archive.json";
 
 const mocks = vi.hoisted(() => ({
@@ -86,4 +87,26 @@ it("never calls the provider for the archive, supplementary stories or completed
     clock.mockRestore();
     vi.unstubAllEnvs();
   }
+});
+
+it("serves a story chart and its thumbnail when generation fails, without scheduling new work", async () => {
+  const slug = "after-singapore-quarterfinals-furia-the-one";
+  const chart = await readFile("public/news-images/editorial/" + slug + ".webp");
+  const event = await readFile("public/news-images/fallback-event.webp");
+  const get = async (name: string, thumb = false) => {
+    const req = new Request("https://example.org/news-art/" + name + ".webp" + (thumb ? "?thumb=1" : ""));
+    return GET(req, { params: Promise.resolve({ slug: name + ".webp" }) });
+  };
+  const bytes = async (name: string, thumb = false) => Buffer.from(await (await get(name, thumb)).arrayBuffer());
+  mocks.api.mockClear();
+  mocks.article.mockResolvedValue({ status: "PUBLISHED", category: "tournament-news" });
+  mocks.lookup.mockResolvedValue(null);
+  expect((await bytes(slug)).equals(chart)).toBe(true);
+  expect((await bytes(slug, true)).equals(await sharp(chart).resize(480, 270).webp({ quality: 81 }).toBuffer())).toBe(true);
+  expect((await bytes("no-chart")).equals(event)).toBe(true);
+  mocks.lookup.mockResolvedValue({ webp: event });
+  expect((await bytes(slug)).equals(event)).toBe(true);
+  mocks.article.mockResolvedValue({ status: "DRAFT" });
+  expect((await get(slug)).status).toBe(404);
+  expect(mocks.api).not.toHaveBeenCalled();
 });
