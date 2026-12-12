@@ -8,7 +8,7 @@ import { ToolCard } from "@/components/ToolCard";
 import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, getDepartment, toolsInDepartment } from "@/tools/departments";
 import { UNAVAILABLE_TOOLS } from "@/tools/registry";
-import { visibleTools } from "../visible";
+import { visibleTools } from "@/lib/visible-tools";
 import { withAlternates } from "@/lib/i18n-seo";
 
 export const dynamicParams = false;

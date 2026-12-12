@@ -9,7 +9,7 @@ import { ToolCard } from "@/components/ToolCard";
 import { SectionHead } from "@/components/ui";
 import { HomeReward } from "@/components/name-rewards/HomeReward";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
-import { LIVE_TOOLS, getTool } from "@/tools/registry";
+import { visibleTools } from "@/lib/visible-tools";
 import { playerCount } from "@/lib/metrics";
 import { getGuide } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = pageLocale((await params).locale, PATH);
   if (!locale) return {};
   const c = pageContent(locale, PATH, HOME_EN);
-  return localizedMeta({ locale, path: PATH, title: c.title, description: c.description, ogTitle: c.ogTitle, absoluteTitle: true });
+  const count = new Intl.NumberFormat(LOCALE_INFO[locale].htmlLang).format((await visibleTools()).length);
+  const label = getT(locale)("dir.toolCount", "Tools: {n}", { n: count });
+  return localizedMeta({ locale, path: PATH, title: c.title, description: `${label}. ${c.description}`, ogTitle: c.ogTitle, absoluteTitle: true });
 }
 
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
@@ -40,9 +42,9 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
   const c = pageContent(locale, PATH, HOME_EN);
   const L = linker(locale);
   const nf = new Intl.NumberFormat(LOCALE_INFO[locale].htmlLang);
-  const [players, giveaway] = await Promise.all([playerCount().catch(() => null), promoGiveaway()]);
+  const [tools, players, giveaway] = await Promise.all([visibleTools(), playerCount().catch(() => null), promoGiveaway()]);
   const t = getT(locale);
-  const popular = POPULAR.map(getTool).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
+  const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = LOCALIZED_GUIDES.flatMap((slug) => {
     const path = `/guides/${slug}`;
     const guide = getGuide(slug);
@@ -92,7 +94,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
         <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-4">
           {[
             { k: c.figures.players, v: players ? nf.format(players.value) : c.figures.unavailable, s: players ? c.figures.playersSource : c.figures.playersMissing, href: "/cs2-player-count" },
-            { k: c.figures.tools, v: nf.format(LIVE_TOOLS.length), s: c.figures.toolsSub, href: L("/tools") },
+            { k: c.figures.tools, v: nf.format(tools.length), s: c.figures.toolsSub, href: L("/tools") },
             { k: c.figures.commands, v: nf.format(COMMANDS.length), s: c.figures.commandsSub, href: "/commands" },
             { k: c.figures.maps, v: nf.format(MAPS.length), s: c.figures.mapsSub, href: "/maps" },
           ].map((x) => (
@@ -107,7 +109,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
 
       <div className="container-x">
         <section className="pt-16" aria-labelledby="popular-h">
-          <SectionHead eyebrow={c.popular.eyebrow} title={c.popular.title} lead={c.popular.lead} action={<Link href={L("/tools")} className="btn btn-ghost">{c.popular.all.replace("{n}", nf.format(LIVE_TOOLS.length))}</Link>} />
+          <SectionHead eyebrow={c.popular.eyebrow} title={c.popular.title} lead={c.popular.lead} action={<Link href={L("/tools")} className="btn btn-ghost">{c.popular.all.replace("{n}", nf.format(tools.length))}</Link>} />
           <h2 id="popular-h" className="sr-only">{c.popular.eyebrow}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{popular.map((t) => <ToolCard key={t.slug} {...localizedCard(locale, t)} />)}</div>
         </section>

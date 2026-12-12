@@ -8,7 +8,7 @@ import { ToolCard } from "@/components/ToolCard";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, getDepartment, toolsInDepartment } from "@/tools/departments";
-import { visibleTools } from "@/app/(site)/tools/visible";
+import { visibleTools } from "@/lib/visible-tools";
 import { departmentSource } from "@/i18n/sources";
 import { deptLabel, hasPage, linker, localizedCard, pageContent } from "@/i18n/content";
 import { getT } from "@/i18n/messages";

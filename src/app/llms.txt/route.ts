@@ -1,6 +1,6 @@
 import { env } from "@/lib/env";
-import { LIVE_TOOLS as BASE_TOOLS } from "@/tools/registry";
-import { enabledModuleTools } from "@/lib/faceit";
+import { visibleTools } from "@/lib/visible-tools";
+import { toolPath } from "@/tools/path";
 import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { MAPS } from "@/content/maps";
@@ -9,12 +9,12 @@ import { reviewedPages } from "@/lib/i18n-review";
 import { LOCALE_INFO, PREFIXED_LOCALES } from "@/i18n/config";
 import { localizedPath } from "@/i18n/pages";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 /** /llms.txt — an optional discovery aid for AI assistants. An experiment, not a ranking mechanism. */
 export async function GET() {
   // Optional-module tools are listed only while their module is switched on.
-  const LIVE_TOOLS = [...BASE_TOOLS, ...(await enabledModuleTools())];
+  const tools = await visibleTools();
   const o = env.origin;
   // Other languages are listed only once a person has reviewed the translation (machine translations are noindex).
   const reviewed = await reviewedPages().catch(() => []);
@@ -40,12 +40,12 @@ export async function GET() {
     `- [Widgets](${o}/widgets): free embeddable versions of the tools for other websites`,
     `- [Developer API](${o}/developers): free keyed JSON API for the calculators and references`,
     `- [CS2 report bots explained](${o}/cs2-report-bot): what report bots claim, why they do not work, and the risks`,
-    `- [All tools](${o}/tools): directory of ${LIVE_TOOLS.length} working tools`,
+    `- [All tools](${o}/tools): directory of ${tools.length} working tools`,
     `- [Console commands](${o}/commands): ${COMMANDS.length} CS2 commands verified for the current game`,
     `- [Map callouts](${o}/maps): ${MAPS.length} maps with original schematics`,
     `- [About & methodology](${o}/about): data sources, verification and editorial standards`,
     "",
-    ...DEPARTMENTS.flatMap((d) => [`## Tools: ${d.name}`, `${d.tagline} Overview: ${o}${departmentPath(d.slug)}`, ...LIVE_TOOLS.filter((t) => t.department === d.slug).map((t) => `- [${t.name}](${o}/${t.slug}): ${t.blurb}`), ""]),
+    ...DEPARTMENTS.flatMap((d) => [`## Tools: ${d.name}`, `${d.tagline} Overview: ${o}${departmentPath(d.slug)}`, ...tools.filter((t) => t.department === d.slug).map((t) => `- [${t.name}](${o}${toolPath(t.slug)}): ${t.blurb}`), ""]),
     ...(languages.length ? ["## Other languages", "Human-reviewed translations of selected pages. The English pages are the reference version.", ...languages, ""] : []),
     "## Guides",
     ...GUIDES.map((g) => `- [${g.title}](${o}/guides/${g.slug}): ${g.description}`),
@@ -55,5 +55,5 @@ export async function GET() {
     `- [News RSS](${o}/news/rss.xml)`,
     "",
   ];
-  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" } });
 }

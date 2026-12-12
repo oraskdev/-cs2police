@@ -1,3 +1,4 @@
+import { toolPath } from "@/tools/path";
 import Link from "next/link";
 import type { ToolMeta } from "@/tools/types";
 import { DEPARTMENT_LABEL } from "@/tools/types";
@@ -9,7 +10,7 @@ import { FavoriteButton } from "./favorites/FavoriteButton";
 export function ToolCard({ t, compact = false, star = true, href, lang, deptLabel }: { t: Pick<ToolMeta, "slug" | "name" | "blurb" | "department">; compact?: boolean; star?: boolean; href?: string; lang?: string; deptLabel?: string }) {
   return (
     <div className="relative h-full min-w-0">
-      <Link href={href ?? `/${t.slug}`} prefetch={false} className={`panel panel-hover ${t.slug === "passive-income-with-cs2police" ? "skin-reward-panel " : ""}group flex h-full min-w-0 gap-3.5 p-4${star ? " pe-12" : ""}`} style={deptStyle(t.department)} data-tool-card={t.slug}>
+      <Link href={href ?? toolPath(t.slug)} prefetch={false} className={`panel panel-hover ${t.slug === "passive-income-with-cs2police" ? "skin-reward-panel " : ""}group flex h-full min-w-0 gap-3.5 p-4${star ? " pe-12" : ""}`} style={deptStyle(t.department)} data-tool-card={t.slug}>
         <IconTile department={t.department} slug={t.slug} />
         <span className="flex min-w-0 flex-col">
           {!compact && <span className="eyebrow dept-label !text-[.65rem]">{deptLabel ?? DEPARTMENT_LABEL[t.department]}</span>}

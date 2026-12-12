@@ -160,7 +160,7 @@ function sitemapTargets(existing: SitemapInfo[]): string[] {
 }
 
 /** Submits (or resubmits) our sitemaps. `auto` runs at most once per ~day. Never throws for Google errors. */
-export async function submitSitemaps(trigger: "auto" | "manual"): Promise<{ skipped: string } | SubmitRecord> {
+export async function submitSitemaps(trigger: "auto" | "manual", directory = false): Promise<{ skipped: string } | SubmitRecord> {
   const sa = await loadServiceAccount().catch(() => null);
   if (!sa) return { skipped: "Search Console is not configured" };
   if (trigger === "auto") {
@@ -168,9 +168,11 @@ export async function submitSitemaps(trigger: "auto" | "manual"): Promise<{ skip
     if (last && Date.now() - Date.parse(last.at) < 23 * 3600_000) return { skipped: "submitted less than a day ago" };
   }
   const siteUrl = gscSiteUrl();
-  const existing = await listSitemaps(sa, siteUrl).catch(() => [] as SitemapInfo[]);
+  const targets = directory
+    ? ["/sitemap.xml", "/sitemaps/pages.xml", "/sitemaps/tools.xml"].map((path) => env.origin + path)
+    : sitemapTargets(await listSitemaps(sa, siteUrl).catch(() => [] as SitemapInfo[]));
   const rec: SubmitRecord = { at: new Date().toISOString(), trigger, submitted: [], failed: [] };
-  for (const path of sitemapTargets(existing)) {
+  for (const path of targets) {
     try { await call(sa, "PUT", `${site(siteUrl)}/sitemaps/${encodeURIComponent(path)}`); rec.submitted.push(path); }
     catch (e) { rec.failed.push({ path, error: message(e) }); }
   }

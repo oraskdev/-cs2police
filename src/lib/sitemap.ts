@@ -1,8 +1,7 @@
 import { newsImage } from "./news-media";
-import { enabledModuleTools } from "./faceit";
+import { toolDiscovery } from "./tool-discovery";
 import { env } from "./env";
 import { db } from "./db";
-import { LIVE_TOOLS } from "@/tools/registry";
 import { DEPARTMENTS, departmentPath } from "@/tools/departments";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
@@ -20,7 +19,6 @@ import { localizedPath } from "@/i18n/pages";
 
 export type SitemapUrl = { loc: string; lastmod?: string; image?: string; news?: { title: string; published: string } };
 const LAUNCH = "2026-12-06";
-const DEPARTMENTS_UPDATED = "2026-12-09";
 const MAP_TRAINING_UPDATED = "2026-12-09";
 
 /** Child sitemaps. Only canonical, indexable, 200-status URLs are ever listed. */
@@ -43,7 +41,7 @@ export function isSitemapName(name: string): boolean {
 }
 
 const STATIC_PAGES: [string, string][] = [
-  ["/", "2026-12-09"], ["/report-now", "2026-12-09"], ["/tools", "2026-12-09"], ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
+  ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
   ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
   ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
   ["/training", "2026-12-09"],
@@ -60,13 +58,17 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
     return all.slice((n - 1) * CATALOG_CHUNK, n * CATALOG_CHUNK).map((x) => ({ loc: `${o}/${chunk[1]}/${x.slug}`, lastmod: x.lastmod }));
   }
   switch (name) {
-    case "pages":
+    case "pages": {
+      const { snapshot } = await toolDiscovery();
       return [
+        ...["/", "/tools"].map((path) => ({ loc: o + path, lastmod: snapshot[path].lastmod })),
+        // The report form also exists independently of the optional directory listing.
+        ...(!snapshot["/report-now"] ? [{ loc: o + "/report-now", lastmod: "2026-12-09" }] : []),
         { loc: `${o}/supporter` },
         { loc: `${o}/chrome-extension` },
         ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d })),
         // Tool department landing pages (/tools/{department}).
-        ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: DEPARTMENTS_UPDATED })),
+        ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: snapshot[departmentPath(d.slug)].lastmod })),
         // Inventory leaderboards are listed only while they are indexable (enough opted-in entries, tools switched on).
         ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
         // The public roadmap is listed only once it has at least one approved item (an empty roadmap is noindex).
@@ -74,9 +76,12 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
         // Skin and sticker hubs, once the catalogue has indexable reference pages.
         ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins` }] : []), ...(c.sticker.length ? [{ loc: `${o}/stickers` }] : [])]).catch(() => [])),
       ];
+    }
     case "tools": {
-      const overrides = await getSetting("tools.overrides");
-      return [...LIVE_TOOLS, ...(await enabledModuleTools())].filter((t) => t.slug !== "report-cs2-player" && !overrides[t.slug]?.disabled).map((t) => ({ loc: `${o}/${t.slug}`, lastmod: t.updated }));
+      const { snapshot } = await toolDiscovery();
+      return Object.entries(snapshot)
+        .filter(([path]) => path !== "/" && path !== "/tools" && !path.startsWith("/tools/"))
+        .map(([path, entry]) => ({ loc: o + path, lastmod: entry.lastmod }));
     }
     case "guides":
       return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated }));

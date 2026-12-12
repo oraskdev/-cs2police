@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Job, Prisma } from "@prisma/client";
 import { db } from "../db";
 import { flag } from "../settings";
+import { env } from "../env";
 import { logError } from "../usage";
 
 export type Handler = (payload: Record<string, unknown>, job: Job) => Promise<Record<string, unknown> | void>;
@@ -100,6 +101,23 @@ export async function ensureSchedules() {
   }
 }
 
+// Wait for the new release to serve traffic. Retain the regular schedules for admin changes.
+async function scheduleDiscovery() {
+  if (!process.env.RENDER_GIT_COMMIT) return;
+  const runAt = new Date(Date.now() + 90_000);
+  const enabled = await db.jobSchedule.findMany({
+    where: { enabled: true, type: { in: ["seo.indexnow", "seo.gsc_sitemaps"] } }, select: { type: true },
+  });
+  for (const { type } of enabled) {
+    if (type === "seo.indexnow") {
+      await enqueue(type, {}, { runAt, idempotencyKey: `discovery:${type}:${env.commit}` });
+    } else {
+      // One owner-requested submission of the reorganized maps. Google's normal daily job continues.
+      await enqueue(type, { directory: true }, { runAt, idempotencyKey: "discovery:google:canonical-directory-v1" });
+    }
+  }
+}
+
 let started = false;
 /** Polling loop. Honors the global pause switch; safe to run in several processes at once. */
 export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: number } = {}) {
@@ -112,7 +130,7 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
   const timer = setInterval(() => { void beat().catch(() => {}); }, 20_000);
   timer.unref?.();
   const loop = async () => {
-    try { await ensureSchedules(); } catch {}
+    try { await ensureSchedules(); await scheduleDiscovery(); } catch { console.warn("Could not initialize worker schedules"); }
     while (!stopping) {
       try {
         if (!(await flag("flag.jobs_paused"))) {

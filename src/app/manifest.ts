@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
+import { visibleTools } from "@/lib/visible-tools";
 
-export default function manifest(): MetadataRoute.Manifest {
+export const revalidate = 300;
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const tools = await visibleTools();
   return {
     name: "CS2Police — Play Fair. Fight Cheaters.",
     short_name: "CS2Police",
-    description: "Independent CS2 community toolkit: profile and VAC checks, report preparation and 50+ free tools.",
+    description: `${tools.length} free CS2 tools for Steam profile checks, VAC bans, reports and game settings.`,
     start_url: "/?utm_source=pwa&utm_medium=app",
     scope: "/",
     display: "standalone",

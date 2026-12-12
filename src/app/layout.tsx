@@ -15,7 +15,7 @@ const jb = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable
 export const metadata: Metadata = {
   metadataBase: new URL(env.origin),
   title: { default: `${SITE_NAME} — ${TAGLINE}`, template: `%s | ${SITE_NAME}` },
-  description: "Independent CS2 community toolkit: check Steam profiles and VAC bans, prepare a proper cheater report, and tune your settings with 50+ free tools.",
+  description: "Independent CS2 community toolkit: check Steam profiles and VAC bans, prepare a proper cheater report, and tune your settings with free CS2 tools.",
   applicationName: SITE_NAME,
   icons: { icon: { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" } },
   manifest: "/manifest.webmanifest",

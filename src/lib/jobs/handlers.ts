@@ -19,6 +19,7 @@ import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { observeRewards } from "../name-rewards";
 import { refreshDailySearchSummary } from "../admin/daily-search";
+import { toolDiscovery, DISCOVERY_KEY } from "../tool-discovery";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
 import { cleanupDemos, processDemo } from "../demo/service";
@@ -214,22 +215,41 @@ export const handlers: Record<string, Handler> = {
   "seo.indexnow": async () => {
     const key = env.indexNowKey;
     if (!key) return { skipped: "INDEXNOW_KEY not configured" };
+    const at = new Date();
+    const tools = await toolDiscovery();
     const last = await db.setting.findUnique({ where: { key: "seo.indexnow.last" } });
     const since = last ? new Date((last.value as { at: string }).at) : new Date(Date.now() - 86400_000);
-    const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since } }, select: { type: true, slug: true }, take: 500 });
-    const urls = changed.map((c) => `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`);
+    const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since, lte: at } }, select: { type: true, slug: true }, take: 500 });
+    const urls = [...new Set([
+      ...tools.changed.map((path) => env.origin + path),
+      ...changed.map((c) => `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`),
+    ])];
     if (urls.length) {
       const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/indexnow-key.txt`, urlList: urls }) }, { retries: 1 });
-      if (res.status >= 400) { void logError("provider", `indexnow HTTP ${res.status}`); throw new Error(`IndexNow HTTP ${res.status}`); }
+      console.info("Search discovery IndexNow", JSON.stringify({ status: res.status, total: urls.length, toolPages: tools.changed.length }));
+      if (!res.ok) { void logError("provider", `indexnow HTTP ${res.status}`); throw new Error(`IndexNow HTTP ${res.status}`); }
     }
-    await db.setting.upsert({ where: { key: "seo.indexnow.last" }, create: { key: "seo.indexnow.last", value: { at: new Date().toISOString(), submitted: urls.length } }, update: { value: { at: new Date().toISOString(), submitted: urls.length } } });
-    return { submitted: urls.length };
+    // Only advance the change baseline after an accepted submission. Retry failures intact.
+    const keyLast = "seo.indexnow.last";
+    const value = { at: at.toISOString(), submitted: urls.length };
+    await db.$transaction([
+      db.setting.upsert({ where: { key: keyLast }, create: { key: keyLast, value }, update: { value } }),
+      db.setting.upsert({ where: { key: DISCOVERY_KEY }, create: { key: DISCOVERY_KEY, value: tools.snapshot }, update: { value: tools.snapshot } }),
+    ]);
+    return { submitted: urls.length, toolPages: tools.changed.length };
   },
 
-  /** Daily sitemap resubmission to Google Search Console; skipped when not configured or already done today. */
-  "seo.gsc_sitemaps": async () => {
-    const r = await submitSitemaps("auto");
-    if ("skipped" in r) return r;
+  /** Daily Google submission, or the explicit request for the refreshed directory. */
+  "seo.gsc_sitemaps": async (payload) => {
+    const directory = payload?.directory === true;
+    const r = await submitSitemaps(directory ? "manual" : "auto", directory);
+    if ("skipped" in r) {
+      if (directory) console.warn("Search discovery Google", r.skipped);
+      return r;
+    }
+    if (directory) console.info("Search discovery Google", JSON.stringify({
+      submitted: r.submitted.map((s) => new URL(s).pathname), failed: r.failed.map((x) => new URL(x.path).pathname),
+    }));
     if (r.failed.length && !r.submitted.length) throw new Error(r.failed[0].error);
     return { submitted: r.submitted.length, failed: r.failed.length };
   },

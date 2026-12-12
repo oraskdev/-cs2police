@@ -13,6 +13,6 @@ export const PATCH = adminRoute<{ slug: string }>("tools.manage", async ({ auth,
   // The shared form control sends 0 for an empty number field: treat 0 / NaN as "clear".
   const patch = { ...b, ...(b.featuredOrder !== undefined ? { featuredOrder: b.featuredOrder && Number.isFinite(b.featuredOrder) ? b.featuredOrder : null } : {}) };
   const override = await setToolOverride(params.slug, patch, actorOf(auth, log), reason?.trim() || undefined);
-  for (const p of [`/${params.slug}`, "/tools", "/"]) revalidatePath(p);
+  for (const p of [`/${params.slug}`, "/tools", "/", "/sitemap.xml", "/sitemaps/pages.xml", "/sitemaps/tools.xml", "/llms.txt", "/manifest.webmanifest"]) revalidatePath(p);
   return json({ slug: params.slug, override });
 });

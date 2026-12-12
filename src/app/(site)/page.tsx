@@ -6,7 +6,7 @@ import { HeroForm } from "@/components/HeroForm";
 import { ToolCard } from "@/components/ToolCard";
 import { SectionHead } from "@/components/ui";
 import { HomeReward } from "@/components/name-rewards/HomeReward";
-import { LIVE_TOOLS, getTool } from "@/tools/registry";
+import { visibleTools } from "@/lib/visible-tools";
 import { playerCount } from "@/lib/metrics";
 import { publishedNews } from "@/lib/content";
 import { GUIDES } from "@/content/guides";
@@ -18,16 +18,16 @@ import { withAlternates } from "@/lib/i18n-seo";
 
 export const revalidate = 300;
 
-const META = pageMeta({
-  title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
-  absoluteTitle: true,
-  ogTitle: "CS2 report tools and Steam name skin rewards",
-  description: "Check Steam profiles and VAC bans, prepare a CS2 cheater report, or earn recurring CS2 skin rewards by keeping CS2Police.com in your Steam display name.",
-  path: "/",
-});
-
-// Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
-export const generateMetadata = () => withAlternates(META, "/");
+export async function generateMetadata() {
+  const count = (await visibleTools()).length;
+  return withAlternates(pageMeta({
+    title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
+    absoluteTitle: true,
+    ogTitle: "CS2 report tools and Steam name skin rewards",
+    description: `Use ${count} free CS2 tools to check Steam profiles and VAC bans or prepare a cheater report. Earn recurring skin rewards with CS2Police.com in your Steam name.`,
+    path: "/",
+  }), "/");
+}
 
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
 
@@ -45,8 +45,8 @@ const FAQ = [
 const nf = new Intl.NumberFormat("en-US");
 
 export default async function Home() {
-  const [players, news] = await Promise.all([playerCount().catch(() => null), publishedNews(3)]);
-  const popular = POPULAR.map(getTool).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
+  const [tools, players, news] = await Promise.all([visibleTools(), playerCount().catch(() => null), publishedNews(3)]);
+  const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = GUIDES.slice(0, 6);
   return (
     <>
@@ -91,7 +91,7 @@ export default async function Home() {
         <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-3 xl:grid-cols-5">
           {[
             { k: "CS2 players online now", v: players ? nf.format(players.value) : "Unavailable", s: players ? "Steam Web API, refreshed every 5 min" : "Steam did not return a count", href: "/cs2-player-count" },
-            { k: "Working free tools", v: String(LIVE_TOOLS.length), s: "Each with tests and sources", href: "/tools" },
+            { k: "Working free tools", v: String(tools.length), s: "Each with tests and sources", href: "/tools" },
             { k: "Console commands documented", v: String(COMMANDS.length), s: "Verified for CS2", href: "/commands" },
             { k: "Maps with callouts", v: String(MAPS.length), s: "Original schematics", href: "/maps" },
           ].map((x) => (
@@ -107,7 +107,7 @@ export default async function Home() {
 
       <div className="container-x">
         <section className="pt-16" aria-labelledby="popular-h">
-          <SectionHead eyebrow="Popular utilities" title="Tools players use every day" lead="Every tool is free, works without an account, and states its formula or data source." action={<Link href="/tools" className="btn btn-ghost">All {LIVE_TOOLS.length} tools</Link>} />
+          <SectionHead eyebrow="Popular utilities" title="Tools players use every day" lead="Every tool is free, works without an account, and states its formula or data source." action={<Link href="/tools" className="btn btn-ghost">All {tools.length} tools</Link>} />
           <h2 id="popular-h" className="sr-only">Popular utilities</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{popular.map((t) => <ToolCard key={t.slug} t={t} />)}</div>
         </section>

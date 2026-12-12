@@ -5,17 +5,20 @@ import { JsonLd } from "@/components/JsonLd";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, toolsInDepartment } from "@/tools/departments";
-import { visibleTools } from "./visible";
+import { visibleTools } from "@/lib/visible-tools";
 import { withAlternates } from "@/lib/i18n-seo";
 
 export const revalidate = 300;
 
 // Reviewed translations join the hreflang cluster (spec section 30); unchanged while none are reviewed.
-export const generateMetadata = () => withAlternates(pageMeta({
-  title: "Free CS2 Tools: Calculators, Checkers & Config Builders",
-  description: "Browse every free CS2Police tool: Steam and VAC checkers, sensitivity converters, crosshair and config generators, economy calculators and practice tools.",
-  path: "/tools",
-}), "/tools");
+export async function generateMetadata() {
+  const count = (await visibleTools()).length;
+  return withAlternates(pageMeta({
+    title: `${count} Free CS2 Tools, Checkers & Calculators`,
+    description: `Browse ${count} free CS2 tools. Check Steam profiles, VAC bans and inventory value, convert sensitivity, design a crosshair or build a config without signing in.`,
+    path: "/tools",
+  }), "/tools");
+}
 
 export default async function ToolsPage() {
   const all = await visibleTools();

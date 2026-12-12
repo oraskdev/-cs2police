@@ -7,7 +7,7 @@ import { ToolDirectory } from "@/components/ToolDirectory";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { IconTile, deptStyle } from "@/components/icons/ToolIcon";
 import { DEPARTMENTS, departmentPath, toolsInDepartment } from "@/tools/departments";
-import { visibleTools } from "@/app/(site)/tools/visible";
+import { visibleTools } from "@/lib/visible-tools";
 import { TOOLS_EN } from "@/i18n/sources/home";
 import { departmentSource } from "@/i18n/sources";
 import { hasPage, linker, localizedCard, pageContent } from "@/i18n/content";
@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = pageLocale((await params).locale, PATH);
   if (!locale) return {};
   const c = pageContent(locale, PATH, TOOLS_EN);
-  return localizedMeta({ locale, path: PATH, title: c.title, description: c.description });
+  const count = new Intl.NumberFormat(LOCALE_INFO[locale].htmlLang).format((await visibleTools()).length);
+  const label = getT(locale)("dir.toolCount", "Tools: {n}", { n: count });
+  return localizedMeta({ locale, path: PATH, title: c.title, description: `${label}. ${c.description}` });
 }
 
 export default async function LocalizedToolsPage({ params }: { params: Promise<{ locale: string }> }) {

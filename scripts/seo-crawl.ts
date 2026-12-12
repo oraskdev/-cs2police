@@ -57,12 +57,17 @@ async function main() {
   if (!idx.includes("<sitemapindex")) err("sitemap.xml is not a sitemap index");
   const children = locs(idx);
   const urls: string[] = [];
+  let toolUrls: string[] = [];
   const perMap: Record<string, number> = {};
   for (const c of children) {
     const r = await get(toLocal(c));
     const x = await r.text();
     if (r.status !== 200 || !x.includes("<urlset")) { err(`child sitemap ${c}: invalid (status ${r.status})`); continue; }
     const l = locs(x);
+    if (c.endsWith("/tools.xml")) {
+      toolUrls = l;
+      if ((x.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length !== l.length) err("Tools sitemap needs a modification date per URL");
+    }
     perMap[c.split("/").pop()!] = l.length;
     if (l.length > 50000) err(`child sitemap ${c}: more than 50,000 URLs`);
     urls.push(...l);
@@ -85,6 +90,17 @@ async function main() {
     const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
     const metas = [...html.matchAll(/<meta\s[^>]*>/g)].map((m) => m[0]);
     const desc = decode(attr(metas.find((m) => /name="description"/.test(m)) ?? "", "content") ?? "");
+    if ((path === "/" || path === "/tools") && (!toolUrls.length || !desc.includes(String(toolUrls.length)))) {
+      err(`${path}: metadata must reflect the canonical tool count (${toolUrls.length})`);
+    }
+    if (path === "/tools") {
+      const cards = [...html.matchAll(/<a\s[^>]*data-tool-card="[^"]+"[^>]*>([\s\S]*?)<\/a>/g)];
+      const hrefs = new Set(cards.map(([card]) => CANON + attr(card, "href")));
+      if (toolUrls.length !== cards.length || toolUrls.some((url) => !hrefs.has(url))) err("Directory links differ from the tools sitemap");
+      for (const [card, content] of cards) {
+        if ((content.match(/<span[^>]*>[^<>]+<\/span>/g) ?? []).length < 2) err(`Missing static tool name or description: ${attr(card, "href")}`);
+      }
+    }
     const robotsMeta = attr(metas.find((m) => /name="robots"/.test(m)) ?? "", "content") ?? "";
     const links = [...html.matchAll(/<link\s[^>]*>/g)].map((m) => m[0]);
     const canonical = attr(links.find((m) => /rel="canonical"/.test(m)) ?? "", "href");
