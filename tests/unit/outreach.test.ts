@@ -9,6 +9,8 @@ import {
   audienceLine,
   templates,
   pitch,
+  packages,
+  placementOffers,
 } from "@/lib/outreach/model";
 import { eml, importRows } from "@/lib/outreach/files";
 import { upgradeOriginal } from "@/lib/outreach/previous";
@@ -32,6 +34,38 @@ describe("Partnership drafts", () => {
         );
       }
     }
+  });
+  it("supports every placement in the price-free partner guide", () => {
+    expect(packages).toEqual(
+      expect.arrayContaining([
+        "Sitewide exposure",
+        "Sticky header",
+        "Pop-up banner",
+        "VAC Ban Checker",
+        "CS2 Inventory Lookup",
+        "CS2 Inventory Value Checker",
+      ]),
+    );
+    for (const placement of packages) {
+      for (const category of ["Trading", "Gambling"] as const) {
+        const l = { ...all[0], category, placement };
+        const draft = lead.parse({ ...l, ...pitch(l, placement) });
+        expect(draft.message).toContain(placementOffers[placement]);
+        expect(allowedChange(draft)).toBe("");
+        expect(upgradeOriginal(draft, false)).toEqual(draft);
+        expect(pitch(l, placement, "{package} / {idea}").message).toContain(
+          placement + " / ",
+        );
+      }
+    }
+  });
+  it("suggests the inventory and setup packages for relevant new prospects", () => {
+    expect(initial({ ...all[0], category: "Skins" }).placement).toBe(
+      "Inventory bundle",
+    );
+    expect(initial({ ...all[0], category: "Hardware" }).placement).toBe(
+      "Setup tools",
+    );
   });
   it("uses the member claim only with supporting data and protects edited pitches", () => {
     const sample = all[0];

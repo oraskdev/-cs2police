@@ -33,7 +33,48 @@ export const packages = [
   "Tool banner",
   "Section sponsorship",
   "Launch campaign",
+  "Sitewide exposure",
+  "Sticky header",
+  "Pop-up banner",
+  "Homepage feature",
+  "VAC Ban Checker",
+  "CS2 Inventory Lookup",
+  "CS2 Inventory Value Checker",
+  "Steam Profile Checker",
+  "Inventory bundle",
+  "Setup tools",
+  "Guides and news",
 ] as const;
+export type Placement = (typeof packages)[number];
+export const placementOffers: Record<Placement, string> = {
+  "Tool banner": "a labelled banner below a tool result on mobile and desktop",
+  "Section sponsorship":
+    "a sponsored section in the tools directory with matching placements on related pages",
+  "Launch campaign":
+    "a launch campaign across the homepage, directory and selected tools with two creative variants",
+  "Sitewide exposure":
+    "sitewide exposure through a rotating banner across the homepage, tools, guides and news on eligible pages",
+  "Sticky header":
+    "a sticky header strip that keeps your logo and link visible as visitors scroll on eligible pages",
+  "Pop-up banner":
+    "a dismissible pop-up banner after a completed tool interaction, shown at most once per session",
+  "Homepage feature":
+    "a featured banner below the homepage introduction with a direct link to your campaign",
+  "VAC Ban Checker":
+    "a sponsored banner below VAC Ban Checker results, separate from the account’s ban status",
+  "CS2 Inventory Lookup":
+    "a banner above the item list in CS2 Inventory Lookup, where players browse skins and compare items",
+  "CS2 Inventory Value Checker":
+    "a banner below the total estimate in the CS2 Inventory Value Checker",
+  "Steam Profile Checker":
+    "a sponsor panel below the Steam Profile Checker summary, separate from all account assessments",
+  "Inventory bundle":
+    "paired placements in CS2 Inventory Lookup and the CS2 Inventory Value Checker, with a separate tracking link for each",
+  "Setup tools":
+    "a joint sponsorship of the Crosshair Generator and Sensitivity Converter for players tuning their setup",
+  "Guides and news":
+    "labelled banners at natural breaks in relevant CS2 guides and news articles",
+};
 export const deck = "/cs2police-partnerships.pdf";
 export const domain = (url: string) =>
   new URL(url).hostname.toLowerCase().replace(/^www\./, "");
@@ -122,21 +163,22 @@ export function pitch(
   title = defaultSubject,
   audienceVerified = false,
 ) {
-  const offer = {
-    "Tool banner":
-      "a labelled banner below a tool result on mobile and desktop",
-    "Section sponsorship":
-      "a sponsored section in the tools directory with matching placements on related pages",
-    "Launch campaign":
-      "a launch campaign across the homepage, directory and selected tools with two creative variants",
-  }[placement];
+  const offer = placementOffers[placement];
+  const general = [
+    "Tool banner",
+    "Section sponsorship",
+    "Launch campaign",
+  ].includes(placement);
   const idea =
     (audienceVerified ? audienceLine + " " : "") +
     (restricted(c)
       ? "We’d be happy to discuss " +
         offer +
         " for suitable audiences and markets."
-      : "We suggest " + offer + " to reach players " + hooks[c.category] + ".");
+      : "We suggest " +
+        offer +
+        (general ? " to reach players " + hooks[c.category] : "") +
+        ".");
   const ask =
     "Would you be open to discussing a placement? If so, which markets and dates are you considering?";
   const values = {
@@ -165,8 +207,10 @@ export function initial(c: Contact, audienceVerified = false): Lead {
   const placement = restricted(c)
     ? "Launch campaign"
     : c.category === "Skins" || c.category === "Trading"
-      ? "Tool banner"
-      : "Section sponsorship";
+      ? "Inventory bundle"
+      : c.category === "Hardware"
+        ? "Setup tools"
+        : "Section sponsorship";
   return {
     ...c,
     stage: "New",

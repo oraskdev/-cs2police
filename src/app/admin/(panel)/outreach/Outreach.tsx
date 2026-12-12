@@ -13,6 +13,8 @@ import {
   initial,
   lead,
   packages,
+  placementOffers,
+  type Placement,
   pitch,
   replied,
   restricted,
@@ -50,6 +52,7 @@ export default function Outreach({
     [csv, setCSV] = useState("");
   const [body, setBody] = useState(templates.Standard),
     [title, setTitle] = useState(defaultSubject);
+  const [campaignPackage, setCampaignPackage] = useState<Placement | "">("");
   const [include, attach] = useState(true),
     [files, setFiles] = useState<File[]>([]);
   const dirty = rows.filter((l) => saved.get(identity(l)) !== l);
@@ -211,15 +214,21 @@ export default function Outreach({
       !confirm(
         "Replace the subject and message for " +
           group.length +
-          " prospect(s)? Review edits before saving.",
+          " prospect(s)" +
+          (campaignPackage ? " and select “" + campaignPackage + "”" : "") +
+          "? Review edits before saving.",
       )
     )
       return;
     replace(
-      group.map((l) => ({
-        ...l,
-        ...pitch(l, l.placement, body, title, audienceVerified),
-      })),
+      group.map((l) => {
+        const placement = campaignPackage || l.placement;
+        return {
+          ...l,
+          placement,
+          ...pitch(l, placement, body, title, audienceVerified),
+        };
+      }),
     );
     tell("Applied locally. Review and save the drafts.");
   }
@@ -245,7 +254,7 @@ export default function Outreach({
       </div>
       <div className="flex flex-wrap gap-2">
         <a href={deck} target="_blank" rel="noreferrer" className={btn}>
-          View placement PDF
+          View placement guide (PDF)
         </a>
         <a
           target="_blank"
@@ -378,6 +387,25 @@ export default function Outreach({
                 message adapts to the company and package. A signature and
                 opt-out line are added automatically.
               </p>
+              <label className="label">
+                Campaign package
+                <select
+                  className="select"
+                  aria-label="Campaign package"
+                  value={campaignPackage}
+                  onChange={(e) =>
+                    setCampaignPackage(e.target.value as Placement | "")
+                  }
+                >
+                  <option value="">Keep each prospect’s package</option>
+                  {options(packages)}
+                </select>
+              </label>
+              {campaignPackage && (
+                <p className="text-mute">
+                  The pitch will propose {placementOffers[campaignPackage]}.
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 {Object.entries(templates).map(([k, v]) => (
                   <button className={btn} key={k} onClick={() => setBody(v)}>
@@ -427,7 +455,7 @@ export default function Outreach({
                   checked={include}
                   onChange={(e) => attach(e.target.checked)}
                 />
-                Attach price-free placement PDF
+                Attach placement guide (4 pages, no prices)
               </label>
               <label className="label">
                 Extra PDFs or images · local to this tab, up to 5 MB total
@@ -594,6 +622,7 @@ export default function Outreach({
                 Package · resets message to standard copy
                 <select
                   className="select"
+                  aria-label="Prospect package"
                   value={active.placement}
                   onChange={(e) => {
                     const placement = e.target.value as Lead["placement"];

@@ -32,7 +32,7 @@ const signOff =
 const defaultSubject = "CS2Police × {name} | {topic}";
 function pitch(
   c: Contact,
-  placement: Lead["placement"],
+  placement: "Tool banner" | "Section sponsorship" | "Launch campaign",
   body: string = templates.Standard,
   title = defaultSubject,
 ) {
@@ -77,6 +77,13 @@ function pitch(
 
 export function upgradeOriginal(l: Lead, verified: boolean) {
   if (!fresh(l)) return l;
+  // These are the only package names the original composer could generate.
+  if (
+    l.placement !== "Tool banner" &&
+    l.placement !== "Section sponsorship" &&
+    l.placement !== "Launch campaign"
+  )
+    return l;
   for (const k of Object.keys(templates) as (keyof typeof templates)[]) {
     const old = pitch(l, l.placement, templates[k]);
     if (l.subject === old.subject && l.message === old.message)
