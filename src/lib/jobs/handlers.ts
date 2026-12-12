@@ -28,7 +28,18 @@ import { pruneDispatches } from "../notify/dispatch";
 const h = (s: string) => createHash("sha256").update(s).digest("hex");
 
 export const handlers: Record<string, Handler> = {
-  "news.illustrate": async (payload) => (await import("./news-art")).createDailyArtwork(payload),
+  "news.illustrate": async (payload, job) => {
+    try {
+      return await (await import("./news-art")).createDailyArtwork(payload);
+    } catch (error) {
+      // Only record the terminal outcome and HTTP status, never the response or credentials.
+      if (job.attempts >= job.maxAttempts) {
+        const status = error instanceof Error ? error.message.match(/^Artwork request failed, HTTP (\d{3})$/)?.[1] : undefined;
+        console.warn("Daily news artwork failed", JSON.stringify({ jobId: job.id, status: status ?? "unknown" }));
+      }
+      throw error;
+    }
+  },
   "metrics.players": async () => {
     const n = await fetchCs2PlayerCount();
     if (n === null) throw new Error("Steam returned no player count");
