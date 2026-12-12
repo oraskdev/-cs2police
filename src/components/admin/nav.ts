@@ -12,6 +12,7 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/configs", label: "Config library", perm: "feedback.read", group: "Safety" },
   { href: "/admin/monitoring", label: "Ban monitoring", perm: "monitoring.read", group: "Safety" },
   { href: "/admin/finance", label: "Finance", perm: "finance.read", group: "Commerce" },
+  { href: "/admin/outreach", label: "Outreach", perm: "finance.manage", group: "Commerce" },
   { href: "/admin/finance/orders", label: "Orders", perm: "finance.read", group: "Commerce" },
   { href: "/admin/finance/webhooks", label: "Webhooks", perm: "finance.read", group: "Commerce" },
   { href: "/admin/analytics", label: "Analytics", perm: "analytics.read", group: "Growth" },

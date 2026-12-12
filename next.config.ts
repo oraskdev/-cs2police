@@ -17,6 +17,7 @@ const config: NextConfig = {
   ...(process.env.RENDER_GIT_COMMIT ? { deploymentId: process.env.RENDER_GIT_COMMIT.slice(0, 12) } : {}),
   async headers() {
     return [
+      { source: "/cs2police-partnerships.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
       // Build assets are public and immutable: let replay tools (Clarity's player) and other origins load fonts and CSS.
       { source: "/_next/static/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },

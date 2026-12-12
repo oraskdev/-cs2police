@@ -1963,3 +1963,11 @@ model NewsImage {
   webp      Bytes
   createdAt DateTime @default(now())
 }
+
+/// Admin-only proposals. The official directory is read-only until an administrator saves a draft.
+model OutreachLead {
+  domain    String   @id
+  data      Json
+  revision  Int      @default(1)
+  updatedAt DateTime @updatedAt
+}
