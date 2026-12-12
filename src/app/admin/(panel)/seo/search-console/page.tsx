@@ -188,7 +188,7 @@ export default async function SearchConsolePage() {
           {last ? (
             <p className="text-sm text-mute">Last {last.trigger === "auto" ? "automatic" : "manual"} submission {fmtDT(last.at)}: {last.submitted.length} submitted{last.failed.length ? <>, <span className="text-danger">{last.failed.length} failed ({last.failed.map((f) => f.error).join("; ")})</span></> : null}.</p>
           ) : <p className="text-sm text-mute">No submission recorded yet.</p>}
-          <Note>The <code className="mono">seo.gsc_sitemaps</code> job runs daily on the existing job worker and submits at most once every 23 hours; it is skipped while Search Console is not configured.{can(user.role, "jobs.read") && <> <Link className="text-blue-2 hover:underline" href="/admin/jobs?type=seo.gsc_sitemaps">Open jobs &amp; workers →</Link></>}</Note>
+          <Note>The <code className="mono">seo.gsc_sitemaps</code> job sends the sitemap index and changed sections after a release or hourly scan. A daily fallback runs when Search Console is configured.{can(user.role, "jobs.read") && <> <Link className="text-blue-2 hover:underline" href="/admin/jobs?type=seo.gsc_sitemaps">Open jobs &amp; workers →</Link></>}</Note>
         </Card>
       </div>
     </>

@@ -36,7 +36,7 @@ const pathOf = (url: string) => { try { return new URL(url).pathname || "/"; } c
 /** Syncs SeoUrlStatus with every URL our sitemaps list. URLs that left the sitemaps are kept but marked. */
 export async function syncUrls(): Promise<{ total: number; added: number; removed: number }> {
   const urls = new Set<string>();
-  for (const name of await sitemapChildren()) for (const u of await sitemapUrls(name).catch(() => [])) urls.add(u.loc);
+  for (const name of await sitemapChildren()) for (const u of await sitemapUrls(name)) urls.add(u.loc);
   const existing = await db.seoUrlStatus.findMany({ select: { url: true, inSitemap: true } });
   const known = new Set(existing.map((e) => e.url));
   const important = new Set(IMPORTANT_PATHS.map((p) => `${env.origin}${p === "/" ? "/" : p}`));
@@ -76,16 +76,21 @@ export function pickForInspection(rows: Pickable[], now: number, n: number): str
     .map((x) => x.r.url);
 }
 
-export async function runInspection(opts: { limit?: number; delayMs?: number } = {}): Promise<Record<string, unknown>> {
+export async function runInspection(opts: { limit?: number; delayMs?: number; release?: boolean } = {}): Promise<Record<string, unknown>> {
   const c = await gscClient();
   if (!c) return { skipped: "Search Console is not configured" };
   await syncUrls();
   const rows = await db.seoUrlStatus.findMany({ select: { url: true, important: true, verdict: true, inspectedAt: true, inSitemap: true } });
-  const pick = pickForInspection(rows, Date.now(), opts.limit ?? 30);
+  const pick = opts.release
+    ? rows.filter((r) => r.inSitemap && (r.url === env.origin + "/" || r.url === env.origin + "/tools")).map((r) => r.url)
+    : pickForInspection(rows, Date.now(), opts.limit ?? 30);
   const out = { inspected: 0, indexed: 0, notIndexed: 0, errors: 0, stopped: "" };
   for (const url of pick) {
     try {
       const r = await inspectUrl(c, url);
+      if (opts.release) console.info("Search discovery inspection", JSON.stringify({
+        path: pathOf(url), verdict: r?.verdict, lastCrawl: r?.lastCrawlTime, fetch: r?.pageFetchState,
+      }));
       out.inspected++;
       if (r?.verdict === "PASS") out.indexed++; else out.notIndexed++;
       await db.seoUrlStatus.update({
@@ -145,11 +150,11 @@ export function auditHtml(html: string): PageAudit {
   return { title: title ? decode(title) : null, description: description ? decode(description) : null, h1Count, noindex, canonical, links: mainLinks(html) };
 }
 
-export async function runAudit(opts: { limit?: number; concurrency?: number; maxAgeMs?: number } = {}): Promise<Record<string, unknown>> {
+export async function runAudit(opts: { limit?: number; concurrency?: number; maxAgeMs?: number; targets?: string[] } = {}): Promise<Record<string, unknown>> {
   await syncUrls();
   const cutoff = new Date(Date.now() - (opts.maxAgeMs ?? 12 * 3600_000));
-  const due = await db.seoUrlStatus.findMany({ where: { inSitemap: true, OR: [{ auditedAt: null }, { auditedAt: { lt: cutoff } }] }, orderBy: [{ important: "desc" }, { auditedAt: { sort: "asc", nulls: "first" } }], take: opts.limit ?? 600, select: { url: true, path: true } });
-  const out = { audited: 0, failed: 0 };
+  const due = await db.seoUrlStatus.findMany({ where: { inSitemap: true, ...(opts.targets ? { url: { in: opts.targets } } : { OR: [{ auditedAt: null }, { auditedAt: { lt: cutoff } }] }) }, orderBy: [{ important: "desc" }, { auditedAt: { sort: "asc", nulls: "first" } }], take: opts.limit ?? 600, select: { url: true, path: true } });
+  const out = { audited: 0, failed: 0, issues: 0 };
   const queue = [...due];
   const worker = async () => {
     for (let row = queue.shift(); row; row = queue.shift()) {
@@ -159,8 +164,12 @@ export async function runAudit(opts: { limit?: number; concurrency?: number; max
       try {
         const res = await fetch(target, { redirect: "manual", headers: { "User-Agent": "CS2PoliceSEOAudit/1.0 (+https://cs2police.com)" }, signal: AbortSignal.timeout(20_000), cache: "no-store" });
         status = res.status;
-        if (res.ok) a = auditHtml(await res.text());
+        if (res.ok) {
+          a = auditHtml(await res.text());
+          if (/noindex/i.test(res.headers.get("x-robots-tag") ?? "")) a.noindex = true;
+        }
       } catch { out.failed++; }
+      if (!a || status !== 200 || a.noindex || !a.title || !a.description || a.h1Count !== 1 || a.canonical?.replace(/\/$/, "") !== target.replace(/\/$/, "")) out.issues++;
       await db.seoUrlStatus.update({ where: { url: row.url }, data: { httpStatus: status || null, title: a?.title?.slice(0, 300) ?? null, description: a?.description?.slice(0, 500) ?? null, h1Count: a?.h1Count ?? null, noindex: a?.noindex ?? null, canonical: a?.canonical?.slice(0, 500) ?? null, ...(a ? { links: a.links } : {}), auditedAt: new Date() } });
       out.audited++;
     }

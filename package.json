@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && tsx scripts/seo-overrides-export.ts && tsx scripts/tool-revisions.ts && next build",
+    "build": "prisma generate && tsx scripts/seo-overrides-export.ts && tsx scripts/tool-revisions.ts && tsx scripts/page-revisions.ts && next build",
     "start": "next start -p ${PORT:-3000}",
     "start:prod": "prisma migrate deploy && tsx scripts/publish-news-editions.ts && next start -p ${PORT:-3000}",
     "worker": "tsx worker/index.ts",

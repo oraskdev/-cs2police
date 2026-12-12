@@ -76,8 +76,8 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "retention.cleanup", intervalSec: 86400, description: "Apply data-retention rules (evidence, analytics, caches)" },
   { type: "content.outdated", intervalSec: 86400, description: "Flag content and tool data that needs re-review" },
   { type: "alerts.check", intervalSec: 900, description: "Check error-rate thresholds and route alerts" },
-  { type: "seo.indexnow", intervalSec: 3600, description: "Submit changed public URLs to IndexNow (if configured)" },
-  { type: "seo.gsc_sitemaps", intervalSec: 86400, description: "Resubmit our sitemaps to Google Search Console, at most once a day (if configured)" },
+  { type: "seo.indexnow", intervalSec: 3600, description: "Check public sitemaps hourly for edits and notify search engines" },
+  { type: "seo.gsc_sitemaps", intervalSec: 86400, description: "Submit changed sitemaps to Google Search Console with a daily fallback" },
   { type: "prices.refresh", intervalSec: 1800, description: "Refresh CS2 item prices from the Skinport public price list" },
   { type: "inventory.leaderboard_refresh", intervalSec: 3600, description: "Re-value listed inventory leaderboard accounts (oldest first) and drop private or below-minimum ones" },
   { type: "esports.matches", intervalSec: 1800, description: "Refresh live, upcoming and recent pro CS2 matches from PandaScore (cached for the /esports pages)" },
@@ -112,35 +112,9 @@ async function scheduleDiscovery() {
   const enabled = await db.jobSchedule.findMany({
     where: { enabled: true, type: { in: ["seo.indexnow", "seo.gsc_sitemaps"] } }, select: { type: true },
   });
-  const googleKey = "discovery:google:canonical-directory-v1";
-  const jobs = enabled.map(({ type }) => type === "seo.indexnow"
-    ? { type, payload: {}, runAt, idempotencyKey: `discovery:${type}:${env.commit}` }
-    : { type, payload: { directory: true }, runAt, idempotencyKey: googleKey });
-  // Store the one-off request separately from the short-lived job history.
-  await db.$transaction(async (tx) => {
-    const googleRequested = await tx.setting.findUnique({ where: { key: googleKey } });
-    // During a rolling deploy a previous worker can claim the directory job as a daily
-    // submission and skip it. Recover only that exact no-op once, keeping the unique job ID.
-    if (googleRequested && enabled.some((s) => s.type === "seo.gsc_sitemaps")) {
-      await tx.job.updateMany({
-        where: {
-          idempotencyKey: googleKey, status: "DONE", attempts: 1,
-          result: { path: ["skipped"], equals: "submitted less than a day ago" },
-        },
-        data: { status: "QUEUED", runAt, finishedAt: null, lockedAt: null, lockedBy: null, payload: { directory: true } },
-      });
-    }
-    const due = jobs.filter((j) => j.idempotencyKey !== googleKey || !googleRequested);
-    if (due.length) await tx.job.createMany({ data: due, skipDuplicates: true });
-    if (due.some((j) => j.idempotencyKey === googleKey)) {
-      await tx.setting.upsert({ where: { key: googleKey }, create: { key: googleKey, value: true }, update: {} });
-    }
-  });
-  const recent = await db.job.findMany({
-    where: { idempotencyKey: { startsWith: "discovery:" } }, orderBy: { createdAt: "desc" }, take: 4,
-    select: { type: true, status: true, attempts: true, result: true },
-  });
-  console.log("Search discovery schedule", JSON.stringify({ enabled: enabled.map((s) => s.type), recent }));
+  if (!enabled.length) return;
+  const job = await enqueue("seo.indexnow", {}, { runAt, idempotencyKey: `discovery:site:${env.commit}` });
+  console.info("Search discovery schedule", JSON.stringify({ queued: !!job, enabled: enabled.map((s) => s.type) }));
 }
 
 let started = false;

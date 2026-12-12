@@ -95,7 +95,7 @@ const TTL = 15_000;
 async function load(): Promise<Map<string, unknown>> {
   if (cache && Date.now() - cache.at < TTL) return cache.map;
   try {
-    const rows = await db.setting.findMany();
+    const rows = await db.setting.findMany({ where: { key: { in: Object.keys(SETTING_DEFAULTS) } } });
     cache = { at: Date.now(), map: new Map(rows.map((r) => [r.key, r.value as unknown])) };
   } catch {
     // Database unavailable (e.g. during static build): fall back to defaults.

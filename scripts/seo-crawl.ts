@@ -6,6 +6,7 @@
  * Writes a machine-readable report to docs/seo-crawl-report.json.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
+import templates from "../src/generated/page-revisions.json";
 import { LOCALE_INFO, localeFromPath } from "../src/i18n/config";
 
 const chineseWords = new Intl.Segmenter("zh-Hans", { granularity: "word" });
@@ -50,6 +51,17 @@ async function main() {
   for (const p of ["/admin", "/dashboard", "/api/"]) if (!robots.includes(`Disallow: ${p}`)) err(`robots.txt: ${p} not disallowed`);
   if (/Disallow:\s*\/\s*$/m.test(robots)) err("robots.txt blocks the whole site");
 
+  const aiRules = robots.split(/\r?\n\r?\n/).find((group) => /^User-Agent: OAI-SearchBot$/im.test(group));
+  if (!aiRules || !/^Allow: \/$/im.test(aiRules) || /^Disallow: \/brand/im.test(aiRules)) err("OAI-SearchBot must have access to public pages and icons");
+  const icon = await get("/brand/icon-192.png", { headers: { "User-Agent": "Googlebot-Image/1.0" } });
+  const bytes = Buffer.from(await icon.arrayBuffer());
+  if (icon.status !== 200 || !icon.headers.get("content-type")?.startsWith("image/png") || /noindex/i.test(icon.headers.get("x-robots-tag") ?? "") ||
+      bytes.length < 24 || bytes.toString("hex", 0, 8) !== "89504e470d0a1a0a" || bytes.readUInt32BE(16) !== 192 || bytes.readUInt32BE(20) !== 192) {
+    err("Googlebot-Image cannot fetch the 192px CS2Police favicon");
+  }
+  const fallback = await get("/favicon.ico");
+  if (fallback.status !== 200 || (await fallback.arrayBuffer()).byteLength < 22) err("Missing root favicon fallback");
+
   // sitemap index + children
   const idxRes = await get("/sitemap.xml");
   if (idxRes.status !== 200 || !/xml/.test(idxRes.headers.get("content-type") ?? "")) err(`sitemap.xml: status ${idxRes.status} / type ${idxRes.headers.get("content-type")}`);
@@ -64,6 +76,10 @@ async function main() {
     const x = await r.text();
     if (r.status !== 200 || !x.includes("<urlset")) { err(`child sitemap ${c}: invalid (status ${r.status})`); continue; }
     const l = locs(x);
+    for (const [, day] of x.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) ||
+          new Date(day).toISOString().slice(0,10) !== day || day > new Date().toISOString().slice(0,10)) err("Invalid lastmod in " + c);
+    }
     if (c.endsWith("/tools.xml")) {
       toolUrls = l;
       if ((x.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? []).length !== l.length) err("Tools sitemap needs a modification date per URL");
@@ -74,6 +90,18 @@ async function main() {
   }
   if (new Set(urls).size !== urls.length) err("sitemaps contain duplicate URLs");
   for (const u of urls) if (!u.startsWith(CANON + "/") && u !== CANON) err(`sitemap URL not on canonical origin: ${u}`);
+
+  // Routes with content thresholds, gated experiences, or intentionally non-indexed pages.
+  const conditional = new Set(["/briefing", "/chrome-extension/connect", "/configs", "/esports", "/esports/tournaments",
+    "/favorites", "/feedback", "/inventory-leaderboard", "/pro-settings", "/roadmap", "/search", "/signin", "/skins", "/stickers",
+    "/c/[shareId]", "/lookup/[steamid]", "/share/[token]", "/news/[slug]", "/configs/[slug]", "/inventory-leaderboard/[code]",
+    "/esports/schedule/[country]", "/esports/teams/[slug]", "/esports/tournaments/[slug]", "/skins/[slug]", "/stickers/[slug]"]);
+  const inventory = urls.map((u) => u.slice(CANON.length));
+  for (const pattern of Object.keys(templates)) {
+    if (pattern.startsWith("/[locale]") || conditional.has(pattern)) continue;
+    const matches = new RegExp("^" + pattern.replace(/\[[^\]]+\]/g, "[^/]+") + "$");
+    if (!inventory.some((path) => matches.test(path))) err("New route needs sitemap coverage or an explicit exclusion: " + pattern);
+  }
 
   // every sitemap URL
   const titles = new Map<string, string>(), descs = new Map<string, string>();
@@ -87,6 +115,7 @@ async function main() {
     if (/noindex/i.test(r.headers.get("x-robots-tag") ?? "")) err(`${path}: X-Robots-Tag noindex on a sitemap URL`);
     const html = await r.text();
     const head = html.slice(0, html.indexOf("</head>") + 7);
+    if (path === "/" && !/<link[^>]+rel="icon"[^>]+href="\/brand\/icon-192\.png"/i.test(head)) err("Homepage lost its stable favicon link");
     const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
     const metas = [...html.matchAll(/<meta\s[^>]*>/g)].map((m) => m[0]);
     const desc = decode(attr(metas.find((m) => /name="description"/.test(m)) ?? "", "content") ?? "");

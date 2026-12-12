@@ -53,6 +53,12 @@ describe("Search Console service (mocked Google)", () => {
     expect(await submitSitemaps("manual")).toMatchObject({ trigger: "manual" });
   });
 
+  it("submits only affected files despite the fallback cooldown and skips accepted files on retries", async () => {
+    const { submitSitemaps } = await import("@/lib/admin/gsc");
+    const result = await submitSitemaps("auto", ["pages","news","news"], ["/sitemap.xml","/sitemaps/pages.xml"]);
+    expect(result).toMatchObject({ submitted: ["http://localhost:3000/sitemaps/news.xml"], failed: [] });
+  });
+
   it("reports not configured without a key", async () => {
     const saved = process.env.GSC_SERVICE_ACCOUNT_JSON;
     process.env.GSC_SERVICE_ACCOUNT_JSON = "";

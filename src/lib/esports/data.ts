@@ -1,3 +1,5 @@
+import regions from "./regions.json";
+import { digest } from "../page-revisions";
 import type { EsportsMatch, EsportsTeam, EsportsTournament } from "@prisma/client";
 import { db } from "../db";
 import { readStatus } from "./sync";
@@ -143,23 +145,41 @@ export async function teamDetail(slug: string, now = new Date()) {
 }
 
 /** Indexable detail paths only (for the esports sitemap). */
-export async function indexableEsportsPaths(): Promise<{ path: string; lastmod: string }[]> {
-  const [tours, counts, teams, teamMatchCounts] = await Promise.all([
-    db.esportsTournament.findMany({ select: { id: true, slug: true, teams: true, updatedAt: true }, take: 20000 }),
-    db.esportsMatch.groupBy({ by: ["tournamentId"], _count: { _all: true }, where: { tournamentId: { not: null } } }),
-    db.esportsTeam.findMany({ select: { id: true, slug: true, updatedAt: true }, take: 20000 }),
-    db.$queryRaw<{ id: number; n: bigint }[]>`SELECT unnest("teamIds") AS id, count(*) AS n FROM "EsportsMatch" GROUP BY 1`,
-  ]);
-  const byTour = new Map(counts.map((c) => [c.tournamentId, c._count._all]));
-  const byTeam = new Map(teamMatchCounts.map((r) => [Number(r.id), Number(r.n)]));
-  const day = (d: Date) => d.toISOString().slice(0, 10);
-  const out: { path: string; lastmod: string }[] = [];
-  if (tours.length || teams.length) {
-    const latest = [...tours, ...teams].reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), new Date(0));
-    out.push({ path: "/esports", lastmod: day(latest) }, { path: "/esports/tournaments", lastmod: day(latest) });
+export async function indexableEsportsPaths() {
+  const tours = await db.esportsTournament.findMany({ omit: { fetchedAt: true, updatedAt: true }, orderBy: { id: "asc" }, take: 20000 });
+  const teams = await db.esportsTeam.findMany({ omit: { fetchedAt: true, updatedAt: true }, orderBy: { id: "asc" }, take: 20000 });
+  // Polling timestamps alone are not edits. Include the scores and schedule on every affected detail page.
+  const matches = await db.esportsMatch.findMany({ select: {
+    id: true, status: true, tournamentId: true, teamIds: true, results: true, scheduledAt: true, winnerId: true, modifiedAt: true,
+  }, orderBy: { id: "asc" } });
+  const byTour = new Map<number,string[]>(), byTeam = new Map<number,string[]>();
+  function add(map: Map<number,string[]>, id: number, value: string) {
+    const items = map.get(id) ?? [];
+    items.push(value);
+    map.set(id, items);
   }
-  for (const t of tours) if (tournamentIndexable(t, byTour.get(t.id) ?? 0)) out.push({ path: `/esports/tournaments/${t.slug}`, lastmod: day(t.updatedAt) });
-  for (const t of teams) if (teamIndexable(byTeam.get(t.id) ?? 0)) out.push({ path: `/esports/teams/${t.slug}`, lastmod: day(t.updatedAt) });
+  for (const m of matches) {
+    const hash = digest(m);
+    if (m.tournamentId) add(byTour, m.tournamentId, hash);
+    for (const id of m.teamIds) add(byTeam, id, hash);
+  }
+  const out: { path: string; lastmod?: string; revision: string }[] = [];
+  if (matches.length) {
+    const now = Date.now();
+    const upcoming = matches.filter((m) => ["not_started","postponed"].includes(m.status) && m.scheduledAt &&
+      m.scheduledAt.getTime() >= now - UPCOMING_GRACE_MS && m.scheduledAt.getTime() <= now + 21 * 86400000);
+    out.push({ path: "/esports", revision: digest([matches, upcoming]) });
+    if (upcoming.length) for (const r of regions.filter((v) => v.locale === "en")) {
+      out.push({ path: "/esports/schedule/" + r.slug, revision: digest([r, upcoming]) });
+    }
+  }
+  if (tours.length) out.push({ path: "/esports/tournaments", revision: digest(tours) });
+  for (const t of tours) if (tournamentIndexable(t, byTour.get(t.id)?.length ?? 0)) out.push({
+    path: `/esports/tournaments/${t.slug}`, lastmod: t.modifiedAt?.toISOString().slice(0,10), revision: digest([t, byTour.get(t.id)]),
+  });
+  for (const t of teams) if (teamIndexable(byTeam.get(t.id)?.length ?? 0)) out.push({
+    path: `/esports/teams/${t.slug}`, lastmod: t.modifiedAt?.toISOString().slice(0,10), revision: digest([t, byTeam.get(t.id)]),
+  });
   return out;
 }
 

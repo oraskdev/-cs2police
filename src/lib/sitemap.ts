@@ -1,3 +1,5 @@
+import { CONTENT } from "@/i18n/content";
+import { revise, revisionKey, type Revisions, type SourceUrl } from "./page-revisions";
 import { newsImage } from "./news-media";
 import { toolDiscovery } from "./tool-discovery";
 import { env } from "./env";
@@ -31,7 +33,7 @@ const CHUNK_RE = /^(skins|stickers)-([1-9]\d{0,3})$/;
 
 /** Every child sitemap that currently exists: the fixed sections plus one per catalogue chunk with at least one URL. */
 export async function sitemapChildren(): Promise<string[]> {
-  const cat = await indexableCatalog().catch(() => ({ skin: [], sticker: [] }));
+  const cat = await indexableCatalog();
   const chunks = (prefix: string, n: number) => Array.from({ length: Math.ceil(n / CATALOG_CHUNK) }, (_, i) => `${prefix}-${i + 1}`);
   return [...SITEMAP_NAMES, ...chunks("skins", cat.skin.length), ...chunks("stickers", cat.sticker.length)];
 }
@@ -48,43 +50,60 @@ const STATIC_PAGES: [string, string][] = [
   ["/match-prep", "2026-12-09"],
 ];
 
-export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUrl[]> {
+/** Every provider uses the same eligibility and canonical URL rules as the public XML. */
+async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDiscovery>>): Promise<(SitemapUrl & SourceUrl)[]> {
   const o = env.origin;
   const chunk = CHUNK_RE.exec(name);
   if (chunk) {
     const kind = chunk[1] === "skins" ? "skin" : "sticker";
     const n = Number(chunk[2]);
-    const all = (await indexableCatalog().catch(() => ({ skin: [], sticker: [] })))[kind];
-    return all.slice((n - 1) * CATALOG_CHUNK, n * CATALOG_CHUNK).map((x) => ({ loc: `${o}/${chunk[1]}/${x.slug}`, lastmod: x.lastmod }));
+    const all = (await indexableCatalog())[kind];
+    return all.slice((n - 1) * CATALOG_CHUNK, n * CATALOG_CHUNK).map((x) => ({ loc: `${o}/${chunk[1]}/${x.slug}`, lastmod: x.lastmod, revision: x.revision }));
   }
   switch (name) {
     case "pages": {
-      const { snapshot } = await toolDiscovery();
+      const { snapshot } = tools ?? await toolDiscovery();
+      const news = await db.contentItem.findMany({
+        where: { type: "NEWS", status: "PUBLISHED", locale: "en" }, orderBy: [{ publishedAt: "desc" }, { slug: "asc" }],
+        select: { slug: true, updatedAt: true }, take: 61,
+      });
+      const giveaway = await db.giveaway.findFirst({
+        where: { status: { not: "DRAFT" } }, orderBy: { createdAt: "desc" },
+        select: { title: true, prizeText: true, winnersCount: true, startsAt: true, endsAt: true, status: true, bonusNameTag: true, bonusTickets: true, rulesExtra: true },
+      });
+      const promo = giveaway ? [giveaway, giveaway.startsAt <= new Date(), giveaway.endsAt <= new Date()] : null;
+      const hubs: Record<string, unknown> = {
+        "/news": news, "/guides": GUIDES, "/maps": MAPS, "/commands": COMMANDS,
+        "/giveaway": promo, "/giveaway/rules": promo,
+      };
+      const revisions: Record<string, unknown> = {
+        "/": [snapshot["/"].digest, news.slice(0, 3), promo, GUIDES.slice(0, 6)], "/tools": snapshot["/tools"].digest,
+      };
       return [
-        ...["/", "/tools"].map((path) => ({ loc: o + path, lastmod: snapshot[path].lastmod })),
+        ...["/", "/tools"].map((path) => ({ loc: o + path, lastmod: snapshot[path].lastmod, revision: revisions[path] })),
         // The report form also exists independently of the optional directory listing.
         ...(!snapshot["/report-now"] ? [{ loc: o + "/report-now", lastmod: "2026-12-09" }] : []),
         { loc: `${o}/supporter` },
         { loc: `${o}/chrome-extension` },
-        ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d })),
+        ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d, revision: hubs[p] })),
         // Tool department landing pages (/tools/{department}).
-        ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: snapshot[departmentPath(d.slug)].lastmod })),
+        ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: snapshot[departmentPath(d.slug)].lastmod, revision: snapshot[departmentPath(d.slug)].digest })),
         // Inventory leaderboards are listed only while they are indexable (enough opted-in entries, tools switched on).
-        ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths().catch(() => []) : []).map((p) => ({ loc: `${o}${p}` })),
+        ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths() : []).map((p) => ({ loc: `${o}${p}` })),
         // The public roadmap is listed only once it has at least one approved item (an empty roadmap is noindex).
-        ...(await lastRoadmapUpdate().then((d) => (d ? [{ loc: `${o}/roadmap`, lastmod: d.toISOString().slice(0, 10) }] : [])).catch(() => [])),
+        ...(await lastRoadmapUpdate().then((d) => (d ? [{ loc: `${o}/roadmap`, lastmod: d.toISOString().slice(0, 10), revision: d }] : []))),
         // Skin and sticker hubs, once the catalogue has indexable reference pages.
-        ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins` }] : []), ...(c.sticker.length ? [{ loc: `${o}/stickers` }] : [])]).catch(() => [])),
+        ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins`, revision: c.skin.length }] : []), ...(c.sticker.length ? [{ loc: `${o}/stickers`, revision: c.sticker.length }] : [])])),
       ];
     }
     case "tools": {
-      const { snapshot } = await toolDiscovery();
+      const { snapshot } = tools ?? await toolDiscovery();
       return Object.entries(snapshot)
         .filter(([path]) => path !== "/" && path !== "/tools" && !path.startsWith("/tools/"))
-        .map(([path, entry]) => ({ loc: o + path, lastmod: entry.lastmod }));
+        .map(([path, entry]) => ({ loc: o + path, lastmod: entry.lastmod, revision: entry.digest }));
     }
     case "guides":
-      return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated }));
+      return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated, revision: g }));
     case "news": {
       const rows = await db.contentItem.findMany({
         where: { type: "NEWS", status: "PUBLISHED", noindex: false, locale: "en" },
@@ -92,49 +111,62 @@ export async function sitemapUrls(name: SitemapName | string): Promise<SitemapUr
         orderBy: { publishedAt: "desc" }, take: 45000,
       });
       return rows.filter((r) => !r.canonicalOverride || r.canonicalOverride === `/news/${r.slug}`).map((r) => ({
-        loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10),
+        loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10), revision: r.updatedAt,
         image: o + newsImage(r.slug),
         news: { title: r.title, published: (r.publishedAt ?? r.createdAt).toISOString() },
       }));
     }
     case "maps":
       return [
-        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}`, lastmod: m.updated })),
-        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}/training`, lastmod: MAP_TRAINING_UPDATED })),
+        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}`, lastmod: m.updated, revision: m })),
+        ...MAPS.map((m) => ({ loc: `${o}/maps/${m.slug}/training`, lastmod: MAP_TRAINING_UPDATED, revision: m })),
       ];
     // Weapon reference: the index plus one page per firearm, all from game-file data.
     case "weapons":
-      return [{ loc: `${o}/weapons`, lastmod: WEAPONS_UPDATED }, ...WEAPONS.map((w) => ({ loc: `${o}/weapons/${w.slug}`, lastmod: WEAPONS_UPDATED }))];
+      return [{ loc: `${o}/weapons`, revision: WEAPONS, lastmod: WEAPONS_UPDATED }, ...WEAPONS.map((w) => ({ loc: `${o}/weapons/${w.slug}`, revision: w, lastmod: WEAPONS_UPDATED }))];
     // Only lineups with complete data and an author instruction get a page (see src/content/lineups/pages.ts).
     case "lineups":
       return [
-        { loc: `${o}/lineups`, lastmod: LINEUP_PAGES_UPDATED },
-        ...LINEUP_PAGE_MAPS.map((m) => ({ loc: `${o}/lineups/${m}`, lastmod: LINEUP_PAGES_UPDATED })),
-        ...PAGE_LINEUPS.map((l) => ({ loc: `${o}${lineupPath(l)}`, lastmod: LINEUP_PAGES_UPDATED })),
+        { loc: `${o}/lineups`, revision: PAGE_LINEUPS, lastmod: LINEUP_PAGES_UPDATED },
+        ...LINEUP_PAGE_MAPS.map((m) => ({ loc: `${o}/lineups/${m}`, revision: PAGE_LINEUPS.filter((l) => l.map === m), lastmod: LINEUP_PAGES_UPDATED })),
+        ...PAGE_LINEUPS.map((l) => ({ loc: `${o}${lineupPath(l)}`, revision: l, lastmod: LINEUP_PAGES_UPDATED })),
       ];
     case "commands":
-      return COMMANDS.map((c) => ({ loc: `${o}/commands/${c.slug}`, lastmod: c.updated }));
+      return COMMANDS.map((c) => ({ loc: `${o}/commands/${c.slug}`, lastmod: c.updated, revision: c }));
     // Esports hub and detail pages with enough cached PandaScore data; thin pages are noindex and left out.
     case "esports":
-      return (await indexableEsportsPaths().catch(() => [])).map((p) => ({ loc: `${o}${p.path}`, lastmod: p.lastmod }));
+      return (await indexableEsportsPaths()).map((p) => ({ loc: `${o}${p.path}`, lastmod: p.lastmod, revision: p.revision }));
     // Community config library: approved configs with a useful description or a drawable crosshair. The /configs index
     // itself is listed only once it has enough of them (below that it is noindex).
     case "configs": {
-      const rows = await indexableConfigs().catch(() => []);
+      const rows = await indexableConfigs();
       return [
-        ...(rows.length >= LIBRARY_INDEX_MIN ? [{ loc: `${o}/configs`, lastmod: rows.map((r) => r.lastmod).sort().at(-1) }] : []),
-        ...rows.map((r) => ({ loc: `${o}/configs/${r.slug}`, lastmod: r.lastmod })),
+        ...(rows.length >= LIBRARY_INDEX_MIN ? [{ loc: `${o}/configs`, revision: rows, lastmod: rows.map((r) => r.lastmod).sort().at(-1) }] : []),
+        ...rows.map((r) => ({ loc: `${o}/configs/${r.slug}`, lastmod: r.lastmod, revision: r.revision })),
       ];
     }
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
     // Localized pages (spec section 30): only translations a person has reviewed. Machine translations are noindex.
     case "languages":
-      return (await reviewedPages().catch(() => [])).map((p) => ({ loc: `${o}${localizedPath(p.locale, p.path)}`, ...(p.updatedAt ? { lastmod: p.updatedAt.toISOString().slice(0, 10) } : {}) }));
+      return (await reviewedPages()).map((p) => ({ loc: `${o}${localizedPath(p.locale, p.path)}`, revision: [CONTENT[p.locale][p.path], p.updatedAt], ...(p.updatedAt ? { lastmod: p.updatedAt.toISOString().slice(0, 10) } : {}) }));
     case "settings":
       return [];
     default:
       return [];
   }
+}
+
+export async function sitemapSection(name: string, tools?: Awaited<ReturnType<typeof toolDiscovery>>, today = new Date().toISOString().slice(0, 10)) {
+  const rows = await sources(name, tools);
+  if (rows.length > 45000) throw new Error("Split oversized sitemap: " + name);
+  const prior = await db.setting.findUnique({ where: { key: revisionKey(name) } });
+  const previous = (prior?.value ?? null) as Revisions | null;
+  const result = revise(name, rows, env.origin, previous, today);
+  return { ...result, initial: !previous };
+}
+
+export async function sitemapUrls(name: string): Promise<SitemapUrl[]> {
+  return (await sitemapSection(name)).urls;
 }
 
 export function urlsetXml(urls: SitemapUrl[], now = Date.now()): string {

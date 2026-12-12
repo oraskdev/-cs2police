@@ -138,19 +138,19 @@ async function pricedBases(): Promise<Set<string>> {
   return new Set(rows.map((r) => baseOf(r.marketHashName)));
 }
 
-let indexCache: { at: number; data: Record<CatalogKind, { slug: string; lastmod: string }[]> } | null = null;
+let indexCache: { at: number; data: Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]> } | null = null;
 
 /** Indexable detail paths per kind (cached ten minutes; sitemaps call it several times). */
-export async function indexableCatalog(): Promise<Record<CatalogKind, { slug: string; lastmod: string }[]>> {
+export async function indexableCatalog(): Promise<Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]>> {
   if (indexCache && Date.now() - indexCache.at < 600_000) return indexCache.data;
   const [items, priced] = await Promise.all([
     db.skinCatalogItem.findMany({ select: { slug: true, kind: true, marketBase: true, image: true, collections: true, crates: true, minFloat: true, maxFloat: true, updatedAt: true }, orderBy: { slug: "asc" } }),
     pricedBases(),
   ]);
-  const data: Record<CatalogKind, { slug: string; lastmod: string }[]> = { skin: [], sticker: [] };
+  const data: Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]> = { skin: [], sticker: [] };
   for (const i of items) {
     if (i.kind !== "skin" && i.kind !== "sticker") continue;
-    if (isIndexable(i, priced.has(i.marketBase))) data[i.kind].push({ slug: i.slug.replace(/^sticker:/, ""), lastmod: i.updatedAt.toISOString().slice(0, 10) });
+    if (isIndexable(i, priced.has(i.marketBase))) data[i.kind].push({ slug: i.slug.replace(/^sticker:/, ""), lastmod: i.updatedAt.toISOString().slice(0, 10), revision: i.updatedAt.toISOString() });
   }
   indexCache = { at: Date.now(), data };
   return data;

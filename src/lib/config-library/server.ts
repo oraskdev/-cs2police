@@ -315,9 +315,9 @@ export async function resolveReport(actor: ModActor, id: string, action: "resolv
 
 /* ───────────────────────────── Sitemap, export, deletion ───────────────────────────── */
 
-export async function indexableConfigs(): Promise<{ slug: string; lastmod: string }[]> {
+export async function indexableConfigs(): Promise<{ slug: string; lastmod: string; revision: string }[]> {
   const rows = await db.libraryConfig.findMany({ where: { status: "approved" }, select: { slug: true, status: true, description: true, hasCrosshair: true, updatedAt: true }, orderBy: { approvedAt: "desc" }, take: 45000 });
-  return rows.filter(isIndexable).map((r) => ({ slug: r.slug, lastmod: r.updatedAt.toISOString().slice(0, 10) }));
+  return rows.filter(isIndexable).map((r) => ({ slug: r.slug, lastmod: r.updatedAt.toISOString().slice(0, 10), revision: r.updatedAt.toISOString() }));
 }
 
 /** The library index is indexable only once it lists enough real, indexable configs. */

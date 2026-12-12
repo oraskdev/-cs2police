@@ -19,7 +19,8 @@ import { discoverInventories, refreshLeaderboard } from "../inventory";
 import { syncMatches, syncTeams, syncTournaments } from "../esports/sync";
 import { observeRewards } from "../name-rewards";
 import { refreshDailySearchSummary } from "../admin/daily-search";
-import { toolDiscovery, DISCOVERY_KEY } from "../tool-discovery";
+import { discoverSite } from "./site-discovery";
+import { isSitemapName } from "../sitemap";
 import { submitSitemaps } from "../admin/gsc";
 import { runAudit, runAutopilot, runInspection } from "../seo-autopilot";
 import { cleanupDemos, processDemo } from "../demo/service";
@@ -211,51 +212,32 @@ export const handlers: Record<string, Handler> = {
     return { errors, alerted };
   },
 
-  /** IndexNow for supported engines only, and only for changed public URLs. */
-  "seo.indexnow": async () => {
-    const key = env.indexNowKey;
-    if (!key) return { skipped: "INDEXNOW_KEY not configured" };
-    const at = new Date();
-    const tools = await toolDiscovery();
-    const last = await db.setting.findUnique({ where: { key: "seo.indexnow.last" } });
-    const since = last ? new Date((last.value as { at: string }).at) : new Date(Date.now() - 86400_000);
-    const changed = await db.contentItem.findMany({ where: { status: "PUBLISHED", noindex: false, updatedAt: { gt: since, lte: at } }, select: { type: true, slug: true }, take: 500 });
-    const urls = [...new Set([
-      ...tools.changed.map((path) => env.origin + path),
-      ...changed.map((c) => `${env.origin}/${c.type === "NEWS" ? "news" : "guides"}/${c.slug}`),
-    ])];
-    if (urls.length) {
-      const res = await providerFetch("indexnow", "https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(env.origin).host, key, keyLocation: `${env.origin}/indexnow-key.txt`, urlList: urls }) }, { retries: 1 });
-      console.info("Search discovery IndexNow", JSON.stringify({ status: res.status, total: urls.length, toolPages: tools.changed.length }));
-      if (!res.ok) { void logError("provider", `indexnow HTTP ${res.status}`); throw new Error(`IndexNow HTTP ${res.status}`); }
-    }
-    // Only advance the change baseline after an accepted submission. Retry failures intact.
-    const keyLast = "seo.indexnow.last";
-    const value = { at: at.toISOString(), submitted: urls.length };
-    await db.$transaction([
-      db.setting.upsert({ where: { key: keyLast }, create: { key: keyLast, value }, update: { value } }),
-      db.setting.upsert({ where: { key: DISCOVERY_KEY }, create: { key: DISCOVERY_KEY, value: tools.snapshot }, update: { value: tools.snapshot } }),
-    ]);
-    return { submitted: urls.length, toolPages: tools.changed.length };
-  },
+  "seo.indexnow": async (_, job) => discoverSite(job),
 
-  /** Daily Google submission, or the explicit request for the refreshed directory. */
-  "seo.gsc_sitemaps": async (payload) => {
-    const directory = payload?.directory === true;
-    const r = await submitSitemaps(directory ? "manual" : "auto", directory);
-    if ("skipped" in r) {
-      if (directory) console.warn("Search discovery Google", r.skipped);
-      return r;
+  "seo.gsc_sitemaps": async (payload, job) => {
+    const sections = Array.isArray(payload.sections) ? payload.sections.filter((s): s is string => typeof s === "string" && isSitemapName(s)) : undefined;
+    const completed = Array.isArray(payload.completed) ? payload.completed.filter((s): s is string => typeof s === "string") : [];
+    const r = await submitSitemaps(payload.directory === true ? "manual" : "auto", sections ?? (payload.directory === true), completed);
+    if ("skipped" in r) return r;
+    const accepted = r.submitted.map((s) => new URL(s).pathname);
+    console.info("Search discovery Google", JSON.stringify({ submitted: accepted, failed: r.failed.map((x) => new URL(x.path).pathname) }));
+    if (r.failed.length && sections) {
+      // Preserve partial success so retries only submit outstanding sitemap files.
+      if (accepted.length) await db.job.update({ where: { id: job.id }, data: { payload: { sections, completed: [...completed, ...accepted] } } });
+      throw new Error(r.failed[0].error);
     }
-    if (directory) console.info("Search discovery Google", JSON.stringify({
-      submitted: r.submitted.map((s) => new URL(s).pathname), failed: r.failed.map((x) => new URL(x.path).pathname),
-    }));
     if (r.failed.length && !r.submitted.length) throw new Error(r.failed[0].error);
-    return { submitted: r.submitted.length, failed: r.failed.length };
+    return { submitted: r.submitted.length + completed.length, failed: r.failed.length };
   },
 
-  "seo.inspect": async (payload) => runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
-  "seo.audit": async () => runAudit(),
+  "seo.inspect": async (payload) => payload.release ? runInspection({ release: true }) : runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
+  "seo.audit": async (payload) => {
+    if (!payload.release) return runAudit();
+    const urls = Array.isArray(payload.changed) ? payload.changed.filter((u): u is string => typeof u === "string") : [];
+    const r = await runAudit({ targets: [...new Set([env.origin + "/", env.origin + "/tools", ...urls])] });
+    console.info("Search discovery live audit", JSON.stringify(r));
+    return r;
+  },
   "rewards.names": observeRewards,
   "seo.daily_search": refreshDailySearchSummary,
   "seo.autopilot": async () => runAutopilot() as unknown as Record<string, unknown>,
