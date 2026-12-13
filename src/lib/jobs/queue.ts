@@ -25,7 +25,13 @@ async function claim(): Promise<Job | null> {
     UPDATE "Job" SET "status" = 'RUNNING', "lockedAt" = now(), "lockedBy" = ${WORKER_ID}, "attempts" = "attempts" + 1
     WHERE "id" = (
       SELECT "id" FROM "Job"
-      WHERE ("status" = 'QUEUED' AND "runAt" <= now())
+      WHERE ("status" = 'QUEUED' AND "runAt" <= now()
+        -- A draining worker knows only the preceding catalog. Reserve the scan for the
+        -- release that scheduled it, then allow takeover after a rollback or failed boot.
+        AND ("type" <> 'seo.indexnow' OR "idempotencyKey" IS NULL
+          OR "idempotencyKey" NOT LIKE 'discovery:site:%'
+          OR "idempotencyKey" = ${"discovery:site:" + env.commit}
+          OR "runAt" <= (now() AT TIME ZONE 'UTC') - interval '5 minutes'))
          OR ("status" = 'RUNNING' AND "lockedAt" < now() - interval '15 minutes')
       ORDER BY "runAt" ASC LIMIT 1 FOR UPDATE SKIP LOCKED
     )
@@ -108,7 +114,8 @@ export async function ensureSchedules() {
 // Wait for the new release to serve traffic. Retain the regular schedules for admin changes.
 async function scheduleDiscovery() {
   if (env.commit === "dev") return;
-  const runAt = new Date(Date.now() + 90_000);
+  // Old instances have still been polling 90 seconds after the new worker starts.
+  const runAt = new Date(Date.now() + 180_000);
   const enabled = await db.jobSchedule.findMany({
     where: { enabled: true, type: { in: ["seo.indexnow", "seo.gsc_sitemaps"] } }, select: { type: true },
   });

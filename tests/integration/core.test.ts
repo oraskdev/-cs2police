@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { User } from "@prisma/client";
 import { db } from "@/lib/db";
+import { env } from "@/lib/env";
 import { signIpn, type ProviderPayment } from "@/lib/payments/nowpayments";
 import { handleIpn } from "@/lib/payments/orders";
 import { createCase, getOwnCase, viewCase } from "@/lib/cases";
@@ -225,6 +226,33 @@ describe("Steam OpenID assertion verification", () => {
 });
 
 describe("job queue", () => {
+  it("reserves the initial release scan for its own worker and permits delayed recovery", async () => {
+    const other = await enqueue("seo.indexnow", {}, {
+      idempotencyKey: "discovery:site:" + TAG, runAt: new Date(Date.now() - 30_000),
+    });
+    const regular = await enqueue("seo.indexnow", {}, {
+      idempotencyKey: "sched:seo.indexnow:" + TAG, runAt: new Date(Date.now() - 20_000),
+    });
+    const own = await enqueue("seo.indexnow", {}, {
+      idempotencyKey: "discovery:site:" + env.commit, runAt: new Date(Date.now() - 25_000),
+    });
+    const ids = [other!.id, regular!.id, own!.id];
+    const seen: string[] = [];
+    const handlers = { "seo.indexnow": async (_: unknown, job: { id: string }) => { seen.push(job.id); } };
+    try {
+      for (let i = 0; i < 50 && !seen.includes(regular!.id); i++) await runOne(handlers);
+      expect(seen).toContain(regular!.id);
+      expect(seen).toContain(own!.id);
+      expect(seen).not.toContain(other!.id);
+      await db.job.update({ where: { id: other!.id }, data: { runAt: new Date(Date.now() - 360_000) } });
+      for (let i = 0; i < 50 && !seen.includes(other!.id); i++) await runOne(handlers);
+      expect(seen).toContain(other!.id);
+    } finally {
+      await db.job.deleteMany({ where: { id: { in: ids } } });
+    }
+  });
+
+
   it("runs a job once, honours idempotency keys, retries with backoff and dead-letters", async () => {
     const type = `test.${TAG}.ok`, bad = `test.${TAG}.bad`;
     let ran = 0;
