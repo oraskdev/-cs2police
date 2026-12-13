@@ -10,6 +10,7 @@ import catalogEn from "../catalog/en.json";
 import december10 from "../../../content/news/2026-12-10.json";
 import december11 from "../../../content/news/2026-12-11.json";
 import december12 from "../../../content/news/2026-12-12.json";
+import december13 from "../../../content/news/2026-12-13.json";
 import vacInventories from "../../../content/news/2026-12-11-vac-inventories.json";
 import { getTool } from "@/tools/registry";
 import { getDepartment } from "@/tools/departments";
@@ -55,7 +56,7 @@ export const NEWS_INDEX = {
   published: "Published",
   empty: "There are no published articles in this language yet.",
 };
-const newsEditions = [...december10, ...december11, ...december12, ...vacInventories];
+const newsEditions = [...december10, ...december11, ...december12, ...december13, ...vacInventories];
 
 export function newsSource(slug: string) {
   const item = newsEditions.find((article) => article.slug === slug);
