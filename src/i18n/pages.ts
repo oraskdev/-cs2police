@@ -8,7 +8,7 @@ import { DEPARTMENT_SLUGS } from "@/tools/types";
 import { DEFAULT_LOCALE, PREFIXED_LOCALES, localeFromPath, stripLocale, type Locale } from "./config";
 
 /** Tool pages with a localized UI (their interface is mostly labels, so a translation is complete and useful). */
-export const LOCALIZED_TOOLS = ["steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands", ...workshopSlugs] as const;
+export const LOCALIZED_TOOLS = ["cs2-skin-viewer", "steam-profile-checker", "vac-ban-checker", "cs2-sensitivity-converter", "edpi-calculator", "cs2-crosshair-generator", "steamid-converter", "steamid-finder", "cs2-console-commands", ...workshopSlugs] as const;
 export type LocalizedTool = (typeof LOCALIZED_TOOLS)[number];
 
 export const LOCALIZED_GUIDES = ["how-to-report-a-cheater-in-cs2", "vac-ban-vs-game-ban", "cs2-ranks-explained", "cs2-sub-tick-explained", "change-mouse-dpi-keep-cs2-sensitivity", "steam-profile-url-vs-trade-link", "csgo-inventory-worth"] as const;

@@ -21,6 +21,7 @@ for (const name of readdirSync("src/tools/groups").filter((f) => f.endsWith(".co
     revisions[slug] = hash(file("groups/" + path + ".tsx"));
   }
 }
+revisions["cs2-skin-viewer"] = hash(revisions["cs2-skin-viewer"], file("viewer/model.ts"), file("viewer/viewer.module.css"), file("viewer/copy.ts"), readFileSync("src/tools/research/data/viewer.json.gz").toString("base64"));
 revisions["report-cs2-player"] = hash(file("../app/(site)/report-now/page.tsx"));
 for (const tool of LIVE_TOOLS) {
   if (!revisions[tool.slug]) console.warn("No component revision for", tool.slug, "using metadata and review date");

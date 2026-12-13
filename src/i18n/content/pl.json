@@ -1570,5 +1570,18 @@
     "title": "Jak Mirage rozstrzygnęła pierwszy mecz NAVI z ekipą FURIA w Singapurze",
     "description": "Po zsumowaniu rund na Ancient i Inferno zespoły dzieliła tylko jedna runda. Na samym Mirage przewaga ekipy FURIA wyniosła aż jedenaście rund.",
     "body": "W zapowiedzi z 13 grudnia NAVI wróciło do spotkania z ekipą FURIA w fazie 3 turnieju PGL Major Singapore 2026. Brazylijczycy wygrali serię 2–1. Dopiero ostatnia mapa przyniosła wyraźną przewagę jednej ze stron.\n\n## Jedna runda różnicy\n\nNAVI wygrało na Ancient 13–11. FURIA odpowiedziała zwycięstwem 13–10 na Inferno. Obie drużyny miały po jednej mapie, a w sumie rund FURIA prowadziła zaledwie 24–23.\n\nNa Mirage FURIA zwyciężyła 13–2. Łączny wynik wzrósł do 37–25. Aż jedenaście z dwunastu rund przewagi pochodziło z decydującej mapy. Skrót skupiony na końcówce serii łatwo mógłby zatrzeć obraz wyrównanej walki na początku.\n\n## Inny przebieg półfinału\n\nJak podaje [Valve w podsumowaniu półfinałów](https://store.steampowered.com/news/app/730/view/687524885344290194), NAVI pokonało G2 Esports na Mirage 13–9 i zamknęło serię na Dust II. Warto porównać początek każdej połowy na obu nagraniach z Mirage. Kiedy NAVI musiało zmienić plan i ilu graczy miało wtedy do dyspozycji?\n\n[Valve potwierdziło finał do trzech wygranych map](https://store.steampowered.com/news/app/730/view/687524885344290194). Dwie wygrane mapy, które wystarczyły wcześniej, w finale zostawiłyby Brazylijczyków o jedno zwycięstwo od tytułu."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Podgląd skinów CS2",
+    "title": "Podgląd skinów CS2 – Obejrzyj w CS2",
+    "h1": "Podgląd skinów CS2",
+    "description": "Wybierz skina, poziom zużycia lub fazę. Zmień skina lub zużycie po prawej i przeciągnij linię podziału. Obejrzyj w CS2.",
+    "blurb": "Wybierz skina, poziom zużycia lub fazę.",
+    "summary": "Wybierz skina, poziom zużycia lub fazę. Zmień skina lub zużycie po prawej i przeciągnij linię podziału.",
+    "howTo": [
+      "Wybierz skina, poziom zużycia lub fazę.",
+      "Zmień skina lub zużycie po prawej i przeciągnij linię podziału.",
+      "Steam może powtarzać obraz dla różnych poziomów zużycia. Dokładny wzór i zużycie sprawdzisz w CS2. Przeciągnij naklejki, aby zaplanować układ. Gra używa domyślnych pozycji."
+    ]
   }
 }

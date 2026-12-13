@@ -1570,5 +1570,18 @@
     "title": "Comment Mirage a départagé NAVI et FURIA à Singapour",
     "description": "Un seul round séparait les deux équipes au cumul d’Ancient et d’Inferno. Sur Mirage, FURIA a creusé un écart de onze rounds.",
     "body": "Le 13 décembre, NAVI est revenu sur sa rencontre avec FURIA lors de la phase 3 du PGL Major Singapore 2026. Les Brésiliens ont remporté la série 2–1. Pour comprendre où ils ont fait la différence, il faut séparer les deux premières cartes de la troisième.\n\n## Deux débuts serrés\n\nNAVI a gagné Ancient 13–11 avant la réponse de FURIA sur Inferno, 13–10. À une carte partout, FURIA menait d’un seul round au cumul, 24–23.\n\nPuis FURIA a remporté Mirage 13–2. Sur les douze rounds d’écart au total de 37–25, onze viennent donc de la carte décisive. Un montage des meilleures actions de Mirage rendrait bien mal compte de la difficulté des deux premières manches.\n\n## Un autre Mirage en demi-finale\n\nDans son [résumé des demi-finales](https://store.steampowered.com/news/app/730/view/687524885344290194), Valve rappelle que NAVI a battu G2 Esports 13–9 sur Mirage avant de conclure sur Dust II. Comparez le début de chaque moitié de carte dans les deux rencontres. Quand NAVI doit-il changer de plan et combien de joueurs lui reste-t-il alors ?\n\n[Valve a confirmé une finale au meilleur des cinq cartes](https://store.steampowered.com/news/app/730/view/687524885344290194). Avec les deux cartes qui lui avaient suffi en phase 3, FURIA serait encore à une victoire du titre."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Aperçu des skins CS2",
+    "title": "Aperçu des skins CS2 – Inspecter dans CS2",
+    "h1": "Aperçu des skins CS2",
+    "description": "Choisissez un skin, un degré d’usure ou une phase. Modifiez le skin ou l’usure à droite et faites glisser la séparation. Inspecter dans CS2.",
+    "blurb": "Choisissez un skin, un degré d’usure ou une phase.",
+    "summary": "Choisissez un skin, un degré d’usure ou une phase. Modifiez le skin ou l’usure à droite et faites glisser la séparation.",
+    "howTo": [
+      "Choisissez un skin, un degré d’usure ou une phase.",
+      "Modifiez le skin ou l’usure à droite et faites glisser la séparation.",
+      "Steam peut afficher la même image pour plusieurs états. Vérifiez le float et le motif dans CS2. Déplacez les stickers pour tester une disposition. Le jeu utilise les positions par défaut."
+    ]
   }
 }

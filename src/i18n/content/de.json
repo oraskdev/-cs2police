@@ -1610,5 +1610,18 @@
     "title": "Wie Mirage das erste Duell von NAVI und FURIA in Singapur entschied",
     "description": "Auf Ancient und Inferno zusammen trennte die Teams nur eine Runde. Auf Mirage allein spielte FURIA elf Runden Vorsprung heraus.",
     "body": "Am 13. Dezember blickte NAVI auf das Duell mit FURIA in Phase 3 des PGL Major Singapore 2026 zurück. Das brasilianische Team gewann die Serie mit 2–1. Wie knapp es zunächst zuging, zeigt ein Blick auf die einzelnen Karten.\n\n## Eine Runde Unterschied\n\nNAVI gewann Ancient mit 13–11, FURIA holte Inferno mit 13–10. Beide hatten eine Karte gewonnen. Zählt man die Runden zusammen, lag FURIA mit 24–23 vorn.\n\nAuf Mirage setzte sich FURIA dann mit 13–2 durch. Elf der zwölf Runden Vorsprung im Gesamtergebnis von 37–25 stammten damit von der Entscheidungskarte. Wer nur die Höhepunkte von Mirage sieht, verpasst die engen Duelle auf den ersten beiden Karten.\n\n## Ein zweiter Blick auf Mirage\n\nLaut [Valves Halbfinalbericht](https://store.steampowered.com/news/app/730/view/687524885344290194) gewann NAVI gegen G2 Esports auf Mirage mit 13–9 und entschied die Serie auf Dust II. Beim Vergleich der beiden Aufzeichnungen lohnt es sich, auf den Beginn jeder Hälfte zu achten. Wann musste NAVI den Plan ändern und wie viele Spieler waren da noch im Spiel?\n\nFür das Finale [bestätigte Valve das Best-of-Five-Format](https://store.steampowered.com/news/app/730/view/687524885344290194). Mit den beiden Kartensiegen aus dem ersten Duell hätte FURIA noch einen weiteren Sieg zum Titel gebraucht."
+  },
+  "/cs2-skin-viewer": {
+    "name": "CS2-Skin-Vorschau",
+    "title": "CS2-Skin-Vorschau – In CS2 ansehen",
+    "h1": "CS2-Skin-Vorschau",
+    "description": "Wähle einen Skin, einen Abnutzungsgrad oder eine Phase. Ändere rechts Skin oder Abnutzung und verschiebe die Trennlinie. In CS2 ansehen.",
+    "blurb": "Wähle einen Skin, einen Abnutzungsgrad oder eine Phase.",
+    "summary": "Wähle einen Skin, einen Abnutzungsgrad oder eine Phase. Ändere rechts Skin oder Abnutzung und verschiebe die Trennlinie.",
+    "howTo": [
+      "Wähle einen Skin, einen Abnutzungsgrad oder eine Phase.",
+      "Ändere rechts Skin oder Abnutzung und verschiebe die Trennlinie.",
+      "Steam kann für mehrere Abnutzungsgrade dasselbe Bild anzeigen. Prüfe Float und Seed in CS2. Ziehe Sticker zur Vorschau auf das Bild. Im Spiel gelten die Standardpositionen."
+    ]
   }
 }

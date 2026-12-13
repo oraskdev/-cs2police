@@ -1570,5 +1570,18 @@
     "title": "Hoe Mirage het eerste duel tussen NAVI en FURIA in Singapore besliste",
     "description": "Op Ancient en Inferno samen scheelde het maar één ronde. Op Mirage alleen al won FURIA elf rondes meer dan NAVI.",
     "body": "Op 13 december blikte NAVI terug op de ontmoeting met FURIA in fase 3 van PGL Major Singapore 2026. De Brazilianen wonnen de serie met 2–1. Het verschil tussen beide teams werd pas op de laatste map echt groot.\n\n## Eén ronde verschil\n\nNAVI won Ancient met 13–11 en FURIA antwoordde met 13–10 op Inferno. Beide teams hadden een map gewonnen. Bij elkaar opgeteld stond FURIA in rondes met slechts 24–23 voor.\n\nDaarna won FURIA Mirage met 13–2. Het totaal kwam daarmee op 37–25. Elf van de twaalf rondes voorsprong kwamen van de beslissende map. Wie alleen de hoogtepunten van Mirage bekijkt, mist hoe spannend de eerste twee maps waren.\n\n## Mirage in de halve finale\n\nVolgens [het verslag van Valve](https://store.steampowered.com/news/app/730/view/687524885344290194) won NAVI in de halve finale met 13–9 van G2 Esports op Mirage en maakte het de serie af op Dust II. Vergelijk het begin van elke helft in de twee opnames van Mirage. Wanneer moest NAVI het plan wijzigen en hoeveel spelers waren er toen nog over?\n\n[Valve bevestigde een finale over maximaal vijf maps](https://store.steampowered.com/news/app/730/view/687524885344290194). Met de twee gewonnen maps van de eerste ontmoeting zou FURIA in de finale nog één overwinning nodig hebben voor de titel."
+  },
+  "/cs2-skin-viewer": {
+    "name": "CS2-skins bekijken",
+    "title": "CS2-skins bekijken – Inspecteren in CS2",
+    "h1": "CS2-skins bekijken",
+    "description": "Kies een skin, slijtagegraad of fase. Wijzig rechts de skin of slijtage en versleep de scheidingslijn. Inspecteren in CS2.",
+    "blurb": "Kies een skin, slijtagegraad of fase.",
+    "summary": "Kies een skin, slijtagegraad of fase. Wijzig rechts de skin of slijtage en versleep de scheidingslijn.",
+    "howTo": [
+      "Kies een skin, slijtagegraad of fase.",
+      "Wijzig rechts de skin of slijtage en versleep de scheidingslijn.",
+      "Steam kan dezelfde afbeelding tonen voor meerdere slijtagegraden. Bekijk de exacte slijtage en het patroon in CS2. Versleep stickers om de indeling te testen. De game gebruikt standaardposities."
+    ]
   }
 }

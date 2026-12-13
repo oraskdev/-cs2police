@@ -1570,5 +1570,18 @@
     "title": "Jak Mirage rozhodla první duel NAVI a FURIA v Singapuru",
     "description": "Na Ancientu a Infernu dohromady dělilo týmy jediné kolo. Na samotné Mirage získala FURIA náskok jedenácti kol.",
     "body": "V článku ze 13. prosince se NAVI vrátili k zápasu s týmem FURIA ve fázi 3 turnaje PGL Major Singapore 2026. Brazilci zvítězili v sérii 2–1. Rozdíl mezi oběma týmy narostl až na rozhodující mapě.\n\n## Jediné kolo rozdílu\n\nNAVI vyhráli Ancient 13–11. FURIA odpověděla vítězstvím 13–10 na mapě Inferno. Každý tým měl jednu mapu a v součtu kol vedla FURIA jen těsně 24–23.\n\nPak FURIA ovládla Mirage výsledkem 13–2. Celkové skóre se posunulo na 37–25. Z dvanácti kol náskoku jich jedenáct připadlo na poslední mapu. Kdo uvidí jen sestřih z Mirage, těžko si představí, jak vyrovnané byly úvodní dvě mapy.\n\n## Jiná Mirage v semifinále\n\nPodle [shrnutí od Valve](https://store.steampowered.com/news/app/730/view/687524885344290194) porazili NAVI na Mirage tým G2 Esports 13–9 a semifinále uzavřeli na Dust II. Porovnejte začátek každé poloviny v obou záznamech z Mirage. Kdy museli NAVI změnit plán a kolik hráčů jim tou dobou ještě zbývalo?\n\n[Valve potvrdilo finále na tři vítězné mapy](https://store.steampowered.com/news/app/730/view/687524885344290194). Dvě výhry, které Brazilcům stačily v prvním utkání, by je ve finále nechaly jednu mapu od titulu."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Prohlížeč skinů CS2",
+    "title": "Prohlížeč skinů CS2 – Prohlédnout v CS2",
+    "h1": "Prohlížeč skinů CS2",
+    "description": "Vyber skin, stupeň opotřebení nebo fázi. Změň vpravo skin nebo opotřebení a přetáhni dělicí čáru. Prohlédnout v CS2.",
+    "blurb": "Vyber skin, stupeň opotřebení nebo fázi.",
+    "summary": "Vyber skin, stupeň opotřebení nebo fázi. Změň vpravo skin nebo opotřebení a přetáhni dělicí čáru.",
+    "howTo": [
+      "Vyber skin, stupeň opotřebení nebo fázi.",
+      "Změň vpravo skin nebo opotřebení a přetáhni dělicí čáru.",
+      "Steam může zobrazit stejný obrázek pro různé stupně opotřebení. Přesné opotřebení a vzor zkontroluj v CS2. Přetahováním samolepek si vyzkoušej rozložení. Hra používá výchozí pozice."
+    ]
   }
 }

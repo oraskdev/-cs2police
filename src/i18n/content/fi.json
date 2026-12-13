@@ -1570,5 +1570,18 @@
     "title": "Näin Mirage ratkaisi NAVIn ja FURIAn ensikohtaamisen Singaporessa",
     "description": "Ancientissa ja Infernossa joukkueiden eroksi jäi yhteensä yksi kierros. Pelkästään Miragessa FURIA voitti yksitoista kierrosta enemmän.",
     "body": "NAVI palasi 13. joulukuuta ennakossaan otteluun, jonka se pelasi FURIAa vastaan PGL Major Singapore 2026 -turnauksen vaiheessa 3. Brasilialaisjoukkue voitti ottelun kartoin 2–1. Ero kasvoi suureksi vasta viimeisessä kartassa.\n\n## Yksi kierros kahdessa kartassa\n\nNAVI vei Ancientin 13–11. FURIA vastasi voittamalla Infernon 13–10. Molemmilla oli yksi karttavoitto, ja kierroksissa FURIA johti niukasti 24–23.\n\nSitten FURIA voitti Miragen 13–2. Kierrosten yhteistulos oli 37–25. Ratkaisukartassa syntyi siis yksitoista kierrosta kahdentoista kierroksen erosta. Pelkistä Miragen huippuhetkistä olisi vaikea päätellä, kuinka tiukkoja kaksi ensimmäistä karttaa olivat.\n\n## Mirage välierässä\n\n[Valven välieräkoosteen](https://store.steampowered.com/news/app/730/view/687524885344290194) mukaan NAVI voitti G2 Esportsin Miragessa 13–9 ja ratkaisi ottelun Dust II:ssa. Kun katsot molemmat Mirage-tallenteet, vertaa kummankin puoliajan alkua. Missä vaiheessa NAVI joutui muuttamaan suunnitelmaansa ja kuinka monta pelaajaa sillä oli silloin jäljellä?\n\n[Valve vahvisti finaalin pelimuodoksi paras viidestä](https://store.steampowered.com/news/app/730/view/687524885344290194). Kaksi karttavoittoa riitti FURIAlle ensimmäisessä ottelussa. Finaalissa samalla tuloksella mestaruuteen olisi vielä yhden karttavoiton matka."
+  },
+  "/cs2-skin-viewer": {
+    "name": "CS2-skinien esikatselu",
+    "title": "CS2-skinien esikatselu – Tarkastele CS2:ssa",
+    "h1": "CS2-skinien esikatselu",
+    "description": "Valitse skini, kulumaluokka tai vaihe. Vaihda skiniä tai kulumaa oikealla ja vedä jakajaa. Tarkastele CS2:ssa.",
+    "blurb": "Valitse skini, kulumaluokka tai vaihe.",
+    "summary": "Valitse skini, kulumaluokka tai vaihe. Vaihda skiniä tai kulumaa oikealla ja vedä jakajaa.",
+    "howTo": [
+      "Valitse skini, kulumaluokka tai vaihe.",
+      "Vaihda skiniä tai kulumaa oikealla ja vedä jakajaa.",
+      "Steam voi käyttää samaa kuvaa eri kulumaluokissa. Tarkista tarkka kuluma ja kuvio CS2:ssa. Kokeile asettelua tarroja vetämällä. Peli käyttää oletuspaikkoja."
+    ]
   }
 }

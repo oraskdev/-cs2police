@@ -1043,5 +1043,18 @@
     "title": "Sådan afgjorde Mirage det første møde mellem NAVI og FURIA i Singapore",
     "description": "På Ancient og Inferno tilsammen var der kun én runde mellem holdene. Alene på Mirage vandt FURIA elleve runder mere end NAVI.",
     "body": "Den 13. december så NAVI tilbage på mødet med FURIA i fase 3 af PGL Major Singapore 2026. Brasilianerne vandt serien med 2–1. Først på det sidste kort blev forskellen mellem holdene for alvor stor.\n\n## Én runde til forskel\n\nNAVI vandt Ancient med 13–11. FURIA svarede igen med 13–10 på Inferno. Begge hold havde vundet et kort, og i det samlede antal runder var FURIA kun lige foran med 24–23.\n\nSå vandt FURIA Mirage med 13–2. Det samlede resultat i runder blev 37–25. Elleve af de tolv runders forspring kom på det afgørende kort. Hvis man kun ser højdepunkterne fra Mirage, overser man let, hvor tæt de første to kort blev spillet.\n\n## Mirage i semifinalen\n\nIfølge [Valves gennemgang af semifinalerne](https://store.steampowered.com/news/app/730/view/687524885344290194) slog NAVI G2 Esports med 13–9 på Mirage og afgjorde serien på Dust II. Sammenlign starten af hver halvleg i de to optagelser fra Mirage. Hvornår måtte NAVI ændre sin plan, og hvor mange spillere var der tilbage på det tidspunkt?\n\n[Valve bekræftede en finale i bedst af fem](https://store.steampowered.com/news/app/730/view/687524885344290194). Med de to sejre fra det første møde ville FURIA stadig mangle et enkelt kort for at vinde titlen."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Forhåndsvis CS2-skins",
+    "title": "Forhåndsvis CS2-skins – Undersøg i CS2",
+    "h1": "Forhåndsvis CS2-skins",
+    "description": "Vælg et skin, en slidgrad eller en fase. Skift skin eller slid til højre, og træk i skillelinjen. Undersøg i CS2.",
+    "blurb": "Vælg et skin, en slidgrad eller en fase.",
+    "summary": "Vælg et skin, en slidgrad eller en fase. Skift skin eller slid til højre, og træk i skillelinjen.",
+    "howTo": [
+      "Vælg et skin, en slidgrad eller en fase.",
+      "Skift skin eller slid til højre, og træk i skillelinjen.",
+      "Steam kan vise samme billede ved flere slidgrader. Se det præcise slid og mønster i CS2. Træk klistermærkerne for at prøve placeringen. Spillet bruger standardplaceringerne."
+    ]
   }
 }

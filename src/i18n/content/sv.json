@@ -1570,5 +1570,18 @@
     "title": "Så avgjorde Mirage första mötet mellan NAVI och FURIA i Singapore",
     "description": "På Ancient och Inferno tillsammans skilde det en enda runda mellan lagen. Enbart på Mirage vann FURIA elva rundor fler än NAVI.",
     "body": "I sin förhandstext den 13 december återvände NAVI till mötet med FURIA i fas 3 av PGL Major Singapore 2026. Brasilianarna vann serien med 2–1. Det var först på den sista kartan som avståndet mellan lagen växte på allvar.\n\n## En enda runda\n\nNAVI vann Ancient med 13–11 och FURIA svarade med 13–10 på Inferno. Lagen hade tagit varsin karta. Räknar man ihop rundorna ledde FURIA med knappa 24–23.\n\nSedan vann FURIA Mirage med 13–2. Det gav totalt 37–25 i rundor. Elva av de tolv rundornas försprång kom på den avgörande kartan. Den som bara ser höjdpunkterna från Mirage missar hur jämnt det var i början av serien.\n\n## Ett annat Mirage i semifinalen\n\nEnligt [Valves sammanfattning](https://store.steampowered.com/news/app/730/view/687524885344290194) slog NAVI G2 Esports med 13–9 på Mirage och avgjorde semifinalen på Dust II. Jämför inledningen av varje halvlek i de båda inspelningarna från Mirage. När behövde NAVI ändra sin plan och hur många spelare fanns då kvar?\n\n[Valve bekräftade att finalen spelas i bäst av fem](https://store.steampowered.com/news/app/730/view/687524885344290194). De två kartsegrar som räckte för FURIA i det första mötet skulle lämna laget en karta från titeln i finalen."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Förhandsvisa CS2-skins",
+    "title": "Förhandsvisa CS2-skins – Granska i CS2",
+    "h1": "Förhandsvisa CS2-skins",
+    "description": "Välj ett skin, en slitagegrad eller en fas. Ändra skin eller slitage till höger och dra i avdelaren. Granska i CS2.",
+    "blurb": "Välj ett skin, en slitagegrad eller en fas.",
+    "summary": "Välj ett skin, en slitagegrad eller en fas. Ändra skin eller slitage till höger och dra i avdelaren.",
+    "howTo": [
+      "Välj ett skin, en slitagegrad eller en fas.",
+      "Ändra skin eller slitage till höger och dra i avdelaren.",
+      "Steam kan visa samma bild för flera slitagegrader. Granska exakt slitage och mönster i CS2. Dra klistermärkena för att testa placeringen. Spelet använder standardplatserna."
+    ]
   }
 }

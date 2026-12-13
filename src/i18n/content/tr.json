@@ -1615,5 +1615,18 @@
     "title": "Singapur’daki ilk NAVI ve FURIA maçını Mirage nasıl belirledi?",
     "description": "Ancient ve Inferno toplamında takımları tek bir raund ayırıyordu. FURIA, Mirage’da tek başına on bir raundluk fark yarattı.",
     "body": "NAVI, 13 Aralık’ta PGL Major Singapore 2026 turnuvasının 3. aşamasında FURIA ile oynadığı karşılaşmaya döndü. Brezilya ekibi seriyi 2–1 kazandı. İlk iki haritadaki dengeli oyun son haritada yerini büyük bir farka bıraktı.\n\n## İlk iki haritada tek raund fark\n\nNAVI, Ancient’ı 13–11 kazandı. FURIA, Inferno’da 13–10 ile karşılık verdi. İki takımın da birer haritası vardı. Raundlar toplandığında FURIA yalnızca 24–23 öndeydi.\n\nMirage’da FURIA rakibini 13–2 geçti. Toplam skor 37–25 oldu. Aradaki on iki raundun on biri son haritadan geldi. Sadece Mirage’ın önemli anlarını izleyen biri ilk iki haritadaki çekişmeyi kaçırabilir.\n\n## Yarı finalde farklı bir Mirage\n\n[Valve’ın yarı final özetine](https://store.steampowered.com/news/app/730/view/687524885344290194) göre NAVI, G2 Esports karşısında Mirage’ı 13–9 kazandı ve seriyi Dust II’de bitirdi. İki maçın tekrarında her devrenin başına bakın. NAVI ne zaman plan değiştirmek zorunda kaldı? O anda kaç oyuncusu hayattaydı?\n\n[Valve finalin beş harita üzerinden oynanacağını doğruladı](https://store.steampowered.com/news/app/730/view/687524885344290194). İlk karşılaşmayı kazandıran iki harita, finalde FURIA’yı şampiyonluğun bir harita uzağında bırakırdı."
+  },
+  "/cs2-skin-viewer": {
+    "name": "CS2 kaplama görüntüleyici",
+    "title": "CS2 kaplama görüntüleyici – CS2’de incele",
+    "h1": "CS2 kaplama görüntüleyici",
+    "description": "Bir kaplama, aşınma seviyesi veya faz seçin. Sağdaki kaplamayı veya aşınmayı değiştirip ayırıcıyı sürükleyin. CS2’de incele.",
+    "blurb": "Bir kaplama, aşınma seviyesi veya faz seçin.",
+    "summary": "Bir kaplama, aşınma seviyesi veya faz seçin. Sağdaki kaplamayı veya aşınmayı değiştirip ayırıcıyı sürükleyin.",
+    "howTo": [
+      "Bir kaplama, aşınma seviyesi veya faz seçin.",
+      "Sağdaki kaplamayı veya aşınmayı değiştirip ayırıcıyı sürükleyin.",
+      "Steam farklı aşınma seviyeleri için aynı görseli kullanabilir. Tam aşınmayı ve deseni CS2’de inceleyin. Düzeni denemek için çıkartmaları sürükleyin. Oyun varsayılan konumları kullanır."
+    ]
   }
 }

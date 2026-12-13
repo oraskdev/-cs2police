@@ -1570,5 +1570,18 @@
     "title": "Come Mirage ha deciso il primo duello fra NAVI e FURIA a Singapore",
     "description": "Sommando i round di Ancient e Inferno le due squadre erano separate da un solo punto. Su Mirage il vantaggio di FURIA è salito a undici round.",
     "body": "Il 13 dicembre NAVI ha ripercorso la partita contro FURIA nella fase 3 del PGL Major Singapore 2026. I brasiliani hanno vinto la serie per 2–1. Il divario fra le due squadre si è aperto solo sulla mappa decisiva.\n\n## Un round di scarto\n\nNAVI ha vinto Ancient per 13–11 e FURIA ha risposto con un 13–10 su Inferno. Le squadre avevano conquistato una mappa a testa e nel totale dei round FURIA conduceva di misura per 24–23.\n\nPoi FURIA ha vinto Mirage per 13–2. Il totale dei round è salito a 37–25. Undici dei dodici round di vantaggio sono arrivati sull’ultima mappa. Guardando solo le azioni più belle di Mirage si rischia di perdere di vista l’equilibrio delle prime due mappe.\n\n## Un’altra Mirage in semifinale\n\nNel [resoconto delle semifinali](https://store.steampowered.com/news/app/730/view/687524885344290194), Valve ricorda che NAVI ha battuto G2 Esports per 13–9 su Mirage prima di chiudere su Dust II. Confrontate l’inizio di ciascuna metà nelle due registrazioni di Mirage. Quando ha dovuto cambiare piano NAVI e quanti giocatori erano ancora in gioco?\n\n[Valve ha confermato la finale al meglio delle cinque mappe](https://store.steampowered.com/news/app/730/view/687524885344290194). Con le due vittorie della prima sfida, a FURIA sarebbe mancata ancora una mappa per il titolo."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Anteprima skin CS2",
+    "title": "Anteprima skin CS2 – Ispeziona in CS2",
+    "h1": "Anteprima skin CS2",
+    "description": "Scegli una skin, un livello di usura o una fase. Cambia skin o usura a destra e trascina il divisore. Ispeziona in CS2.",
+    "blurb": "Scegli una skin, un livello di usura o una fase.",
+    "summary": "Scegli una skin, un livello di usura o una fase. Cambia skin o usura a destra e trascina il divisore.",
+    "howTo": [
+      "Scegli una skin, un livello di usura o una fase.",
+      "Cambia skin o usura a destra e trascina il divisore.",
+      "Steam può usare la stessa immagine per più livelli di usura. Verifica usura e motivo esatti in CS2. Trascina gli adesivi per provare la disposizione. Il gioco usa le posizioni predefinite."
+    ]
   }
 }

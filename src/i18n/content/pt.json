@@ -1615,5 +1615,18 @@
     "title": "Como Mirage decidiu o primeiro NAVI x FURIA em Singapura",
     "description": "A diferença entre as equipes foi de apenas um round na soma de Ancient e Inferno. Em Mirage, a vantagem da FURIA chegou a onze.",
     "body": "Um round separou FURIA e NAVI na soma dos dois primeiros mapas do confronto na fase 3 do PGL Major Singapore 2026. Em 13 de dezembro, a NAVI relembrou a série que terminou em 2–1 para os brasileiros.\n\n## O peso de Mirage\n\nA NAVI venceu Ancient por 13–11. A FURIA respondeu com um 13–10 em Inferno. Cada equipe tinha um mapa e, na soma dos rounds, a FURIA liderava por 24–23.\n\nVeio então o 13–2 da FURIA em Mirage. Dos doze rounds de vantagem no placar agregado de 37–25, onze vieram do último mapa. Quem assistir apenas aos melhores momentos do desempate terá uma ideia bem diferente do equilíbrio da série.\n\n## Outra referência para a NAVI\n\nSegundo o [resumo das semifinais da Valve](https://store.steampowered.com/news/app/730/view/687524885344290194), a NAVI bateu a G2 Esports por 13–9 em Mirage e fechou a série em Dust II. Vale comparar o início de cada metade em Mirage nas duas partidas. Observe quando a NAVI precisou mudar de plano e quantos jogadores ainda estavam vivos.\n\nHá ainda uma diferença de formato. A [Valve confirmou uma final em melhor de cinco](https://store.steampowered.com/news/app/730/view/687524885344290194). As duas vitórias em mapas que bastaram à FURIA na primeira série deixariam a equipe a uma vitória do título."
+  },
+  "/cs2-skin-viewer": {
+    "name": "Visualizador de skins do CS2",
+    "title": "Visualizador de skins do CS2 – Inspecionar no CS2",
+    "h1": "Visualizador de skins do CS2",
+    "description": "Escolha uma skin, um nível de desgaste ou uma fase. Mude a skin ou o desgaste à direita e arraste a divisória. Inspecionar no CS2.",
+    "blurb": "Escolha uma skin, um nível de desgaste ou uma fase.",
+    "summary": "Escolha uma skin, um nível de desgaste ou uma fase. Mude a skin ou o desgaste à direita e arraste a divisória.",
+    "howTo": [
+      "Escolha uma skin, um nível de desgaste ou uma fase.",
+      "Mude a skin ou o desgaste à direita e arraste a divisória.",
+      "A Steam pode repetir imagens entre níveis de desgaste. Confira o float e o padrão exatos no CS2. Arraste os adesivos para testar combinações. O jogo usa as posições padrão."
+    ]
   }
 }

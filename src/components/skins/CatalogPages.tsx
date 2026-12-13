@@ -1,3 +1,4 @@
+import { viewerCopy } from "@/tools/viewer/copy";
 import type { Locale } from "@/i18n/config";
 import { CATALOG_COPY } from "@/i18n/catalog";
 import { localizedPath } from "@/i18n/pages";
@@ -46,6 +47,7 @@ export async function Hub({ kind, filters, locale = "en" }: { kind: CatalogKind;
           ? "Every Counter-Strike 2 weapon skin, knife and glove finish with its rarity, the collection or case it comes from, its float (wear) range and the current Skinport price for each wear. Search or filter, then open an item for the details and its price history."
           : "Every CS2 sticker with its rarity, tournament and capsule, and the current Skinport price where it is traded. Search or filter, then open a sticker for details and price history."}
       </p>
+      <Link prefetch={false} className="btn btn-primary mt-4" href={localizedPath(locale, "/cs2-skin-viewer")}>{viewerCopy[locale].title} →</Link>
       <form className="mt-5 grid gap-2 sm:grid-cols-[minmax(0,1fr)_200px_200px_auto] sm:items-end" method="get" action={K.base} role="search">
         <div><label className="label" htmlFor="hub-q">{copy.search}</label><input id="hub-q" name="q" type="search" className="input w-full" defaultValue={filters.q ?? ""} placeholder={kind === "skin" ? "AK-47 | Redline" : "Katowice 2014"} maxLength={80} /></div>
         <div><label className="label" htmlFor="hub-r">{copy.rarity}</label><select id="hub-r" name="rarity" className="select w-full" defaultValue={filters.rarity ?? ""}><option value="">{copy.all}</option>{facets.rarities.map((r) => <option key={r}>{r}</option>)}</select></div>
@@ -138,6 +140,8 @@ export async function Detail({ d, locale = "en" }: { d: DetailData; locale?: Loc
       <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
         <div className="panel grid place-items-center p-4">
           {i.image ? <img src={thumb(i.image, 360)!} alt={display} width={320} height={240} className="h-auto max-h-64 w-full object-contain" /> : <p className="text-sm text-mute">{copy.noImage}</p>}
+          {(i.kind === "skin" || (i.image && i.defIndex != null)) && <Link prefetch={false} className="btn btn-primary mt-2"
+            href={localizedPath(locale,"/cs2-skin-viewer") + (i.kind === "skin" ? "#skin=" + i.slug : "#sticker=" + i.defIndex)}>{viewerCopy[locale].title} →</Link>}
         </div>
         <div className="min-w-0">
           <p className="eyebrow">CS2 · {i.kind === "skin" ? copy.skin : copy.sticker}</p>
