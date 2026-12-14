@@ -712,3 +712,13 @@ audited.
 Since 2026-12-06 the admin panel no longer forces an authenticator. Turn it on for your account at
 `/admin/account` → "Two-factor authentication". Once on, a code is asked at every sign-in and before sensitive
 actions. Leaving it off means the password is the only protection for the whole panel.
+
+## Giveaway winners and Steam trade links
+
+Under **Giveaways**, filter entries to winners after the draw. Contact each winner within seven days of the draw. Adding a link at signup has no effect on a player's odds.
+
+1. Choose **Email winner** once. Sending requires Resend and `flag.email_notifications`. If sending fails, check the provider before retrying. If you send the message yourself, use **Record manual email** immediately after sending. It records the current time without sending another message.
+2. A winner with a saved link can receive the prize without replying. Otherwise, the winner has 24 hours from the notification to add a valid link at https://cs2police.com/giveaway#enter or reply to the email. Include both options and the deadline in manual messages.
+3. For email replies, verify the sender against the entry and use **Record email reply**. Enter the mailbox arrival time in UTC, for example `2026-12-25T18:35:10Z`. The app checks the link against the winning Steam account. A timely reply can be recorded after the deadline.
+4. Refresh the list after expiry. Check the inbox, including spam, before using **Redraw one** for a missing link. The replacement gets their own notification and deadline. The app closes late online claims automatically. A staff member confirms the redraw.
+5. Mark the prize delivered after sending it. Steam delivery problems have a separate seven-day window from the first delivery attempt. Keep trade links and email addresses out of notes and audit reasons.

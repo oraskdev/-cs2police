@@ -362,7 +362,7 @@
   "gw.edit": "Actualización de correo electrónico o enlace comercial",
   "gw.keep": "Mantenga mi entrada",
   "gw.withdraw": "Retirar mi entrada",
-  "gw.preSign": "Inscribirse, entréis tu correo electrónico y el enlace de comercio de Steam. El correo electrónico nos permite contactar con los ganadores y el enlace comercial nos permite entregar el premio.",
+  "gw.preSign": "Participa con Steam y tu correo electrónico. Si ganas y no has añadido el enlace de intercambio, envíalo en las 24 horas siguientes a nuestro correo o perderás el premio.",
   "gw.signinHelp": "La inscripción se realiza en el sitio web de Steam. Sólo recibimos su SteamID público. Nunca vemos o pedimos su contraseña o códigos de Steam Guard.",
   "gw.rules": "Reglas oficiales",
   "gw.eligible": "Tengo al menos 18 años, he alcanzado la mayoría de edad donde vivo y la ley me permite participar.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Bases oficiales en inglés",
   "gw.disqualified": "Esta entrada ha sido descualificada. Contacta con el soporte si crees que es un error.",
   "gw.contact": "Apoyo de contacto",
-  "gw.winner": "¡Tú has ganado! Te enviamos un correo electrónico dentro de 7 días de la entrega. Responde en 7 días y mantenga su enlace comercial en funcionamiento.",
+  "gw.winner": "¡Has ganado! Consulta tu correo para ver los detalles de entrega.",
   "gw.entered": "Su entrada está confirmada.",
   "gw.bonusActive": "Actividad (+{tickets})",
   "gw.keepTag": "Mantenga {tag} en su nombre de Steam hasta el dibujo. Los nombres se revisan de nuevo en el dibujo.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "ganancias",
   "workshop.Wins above baseline": "Ganando sobre la base",
   "gw.participation": "Participación registrada",
-  "gw.channels": "Sitio web y redes sociales"
+  "gw.channels": "Sitio web y redes sociales",
+  "gw.optionalLink": "Enlace de intercambio de Steam (opcional)",
+  "gw.savedLink": "Enlace guardado. Si ganas, no tendrás que responder.",
+  "gw.claim": "Añade tu enlace aquí o responde a nuestro correo en un plazo de 24 horas para conservar el premio.",
+  "gw.expired": "El plazo de 24 horas para reclamar el premio ha terminado.",
+  "gw.checkWinner": "Inicia sesión con Steam para ver tu premio"
 }

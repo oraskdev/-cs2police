@@ -74,3 +74,25 @@ export function notificationEmailPayload(to: string, subject: string, text: stri
     headers: { "List-Unsubscribe": `<${unsub.oneClickUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };
 }
+
+/** One staff-initiated, transactional winner notice. Retries reuse the same provider key. */
+export async function sendWinnerNotice(to: string, entryId: string, wonAt: Date, hasLink: boolean): Promise<boolean> {
+  if (!env.resendApiKey || !(await flag("flag.email_notifications"))) return false;
+  const text = [
+    "You won a CS2Police giveaway prize!",
+    hasLink ? "Your Steam trade link is already saved. No reply is needed. Keep your link working for delivery."
+      : "Within 24 hours of this email, sign in at https://cs2police.com/giveaway#enter to add your Steam trade link or reply with the link for the winning Steam account. If we do not receive a valid link in time, you lose the prize and we draw another winner.",
+    "Never send a password, Steam Guard code, payment or item. We will never ask for any of these.",
+    "Official rules https://cs2police.com/giveaway/rules",
+  ].join("\n\n");
+  try {
+    const res = await providerFetch("resend", "https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json",
+        "Idempotency-Key": `giveaway-${entryId}-${wonAt.getTime()}` },
+      body: JSON.stringify({ from: env.emailFrom, to: [to], reply_to: "contact@cs2police.com",
+        subject: hasLink ? "You won a CS2Police giveaway prize" : "You won a CS2Police prize – claim within 24 hours", text }),
+    }, { retries: 1 });
+    return res.ok && !!(await res.json() as { id?: string }).id;
+  } catch { return false; }
+}

@@ -1056,5 +1056,9 @@
       "Skift skin eller slid til højre, og træk i skillelinjen.",
       "Steam kan vise samme billede ved flere slidgrader. Se det præcise slid og mønster i CS2. Træk klistermærkerne for at prøve placeringen. Spillet bruger standardplaceringerne."
     ]
+  },
+  "/giveaway": {
+    "title": "CS2-konkurrence",
+    "description": "Deltag gratis i CS2Polices lodtrækning med din Steam-konto. Se præmier, betingelser og tilmeldingsfrist, inden du deltager."
   }
 }

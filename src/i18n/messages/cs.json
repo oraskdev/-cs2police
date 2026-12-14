@@ -362,7 +362,7 @@
   "gw.edit": "Aktualizace e-mailu nebo obchodní link",
   "gw.keep": "Udržujte svůj vstup",
   "gw.withdraw": "Odstranit můj vstup",
-  "gw.preSign": "Přihlaste se, pak zadáte e-mail a Steam obchodní odkaz. E-mail nám umožňuje kontaktovat vítěze a obchodní odkaz nám umožňuje doručit cenu.",
+  "gw.preSign": "Zapoj se přes Steam a zadej e-mail. Pokud vyhraješ bez odkazu na výměnu, pošli ho do 24 hodin od našeho e-mailu, jinak o výhru přijdeš.",
   "gw.signinHelp": "Přihláška se odehrává na vlastní webové stránce Steam. Dostáváme pouze vaše veřejné SteamID. Nikdy nevidíme nebo žádáme o vaše heslo nebo Steam Guard kódy.",
   "gw.rules": "Oficiální pravidla",
   "gw.eligible": "Je mi alespoň 18 let, podle zákonů v místě bydliště jsem plnoletý a mám právo se zúčastnit.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Oficiální pravidla v angličtině",
   "gw.disqualified": "Tento vstup byl diskvalifikován. Kontaktujte podporu, pokud si myslíte, že je to chyba.",
   "gw.contact": "Kontaktní podpora",
-  "gw.winner": "Vy jste vyhrál! Pošleme vám e-mail do 7 dnů od vyřazení. Odpovězte do 7 dnů a udržujte svůj obchodní odkaz v provozu.",
+  "gw.winner": "Vyhráváš! Podrobnosti o doručení najdeš v e-mailu.",
   "gw.entered": "Váš vstup je potvrzen.",
   "gw.bonusActive": "Aktivní (+{tickets})",
   "gw.keepTag": "Držte {tag} Vaše jméno Steam až do výkresu. Jména jsou opět zkontrolována na natáčení.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Vítězství",
   "workshop.Wins above baseline": "Vítězství nad bazénem",
   "gw.participation": "Hlášený počet účastí",
-  "gw.channels": "Web a sociální sítě"
+  "gw.channels": "Web a sociální sítě",
+  "gw.optionalLink": "Odkaz na výměnu na Steamu (nepovinný)",
+  "gw.savedLink": "Odkaz uložen. V případě výhry nemusíš odpovídat.",
+  "gw.claim": "Přidej odkaz zde nebo odpověz na náš e-mail do 24 hodin, abys o výhru nepřišel.",
+  "gw.expired": "Lhůta 24 hodin pro vyzvednutí výhry uplynula.",
+  "gw.checkWinner": "Přihlas se přes Steam a zkontroluj výhru"
 }

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 type Entry = {
   tickets: number; bonusTickets: number; bonusCheckedAt: string | null; personaChecked: string;
   email: string | null; tradeUrl: string | null; marketingOptIn: boolean; createdAt: string;
+  claimBy: string | null; canClaim: boolean;
   disqualified: boolean; won: boolean; winnerRank: number | null;
 };
 type Me = { signedIn: boolean; name?: string; entry: Entry | null; ineligible: string | null };
@@ -51,8 +52,24 @@ function TradeLinkHelp() {
   );
 }
 
+function LinkPolicy() {
+  const t = useT();
+  return <p className="text-sm leading-relaxed text-mute">{t("gw.preSign", "Enter with Steam and email. If you skip the trade link and win, send it within 24 hours of our email or lose the prize.")}</p>;
+}
+
+function TradeInput({ value, set, id, required = false }: { value: string; set: (v: string) => void; id: string; required?: boolean }) {
+  const t = useT();
+  return <div className="space-y-2">
+    <label className="label" htmlFor={id}>{t("gw.trade", "Steam trade link")}</label>
+    <input id={id} dir="ltr" data-clarity-mask="true" className="input mono text-sm" type="url" inputMode="url" autoComplete="off" spellCheck={false} required={required} onInvalid={e => e.currentTarget.closest("details")?.setAttribute("open", "")} maxLength={200} value={value} onChange={e => set(e.target.value)} placeholder="https://steamcommunity.com/tradeoffer/new/?partner=…&token=…" />
+    <TradeLinkHelp />
+    <p className="text-xs leading-relaxed text-dim">{t("gw.tradeSafety", "A trade link only lets us send you a trade offer. It cannot be used to sign in to your account or take items. We will never ask for your Steam password, Steam Guard codes or an API key, and you never have to send us an item.")}</p>
+  </div>;
+}
+
 function ContactFields({ email, setEmail, tradeUrl, setTradeUrl, idp }: { email: string; setEmail: (v: string) => void; tradeUrl: string; setTradeUrl: (v: string) => void; idp: string }) {
   const t = useT();
+  const [initiallyOpen] = useState(!!tradeUrl);
   return (
     <>
       <div>
@@ -60,10 +77,12 @@ function ContactFields({ email, setEmail, tradeUrl, setTradeUrl, idp }: { email:
         <input id={`${idp}-email`} data-clarity-mask="true" className="input" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
         <p className="hint">{t("gw.emailHelp", "Only used to contact you if you win.")}</p>
       </div>
-      <div>
-        <label className="label" htmlFor={`${idp}-trade`}>{t("gw.trade", "Steam trade link")}</label>
-        <input id={`${idp}-trade`} data-clarity-mask="true" className="input mono text-sm" type="url" inputMode="url" autoComplete="off" spellCheck={false} required maxLength={200} value={tradeUrl} onChange={(e) => setTradeUrl(e.target.value)} placeholder="https://steamcommunity.com/tradeoffer/new/?partner=…&token=…" />
-        <TradeLinkHelp />
+      <div className="space-y-2">
+        <LinkPolicy />
+        <details className="rounded-xl border border-line bg-ink-2 px-3 py-2" open={initiallyOpen}>
+          <summary className="cursor-pointer py-1 text-sm font-semibold text-blue-2">{t("gw.optionalLink", "Steam trade link (optional)")}</summary>
+          <div className="pt-2"><TradeInput id={`${idp}-trade`} value={tradeUrl} set={setTradeUrl} /></div>
+        </details>
       </div>
     </>
   );
@@ -92,6 +111,13 @@ export function EntryPanel(props: Props) {
   }, [props.endsAt]);
   const p = { ...props, open: props.open && !ended };
   const [me, setMe] = useState<Me | null>(null);
+  const [expired, setExpired] = useState(false);
+  const claimBy = me?.entry?.claimBy;
+  useEffect(() => {
+    if (!claimBy) return;
+    const timer = setTimeout(() => setExpired(true), Math.max(0, Date.parse(claimBy) - Date.now()));
+    return () => clearTimeout(timer);
+  }, [claimBy]);
   const [attempt, setAttempt] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
@@ -179,7 +205,25 @@ export function EntryPanel(props: Props) {
         {en.disqualified ? (
           <p role="alert" className="rounded-xl border border-[#7a2d3a] bg-[rgba(255,107,107,.08)] px-4 py-3 text-sm text-[#ffd4d4]">{t("gw.disqualified", "This entry has been disqualified. Contact support if you think this is a mistake.")} <Link className="underline underline-offset-2" href="/contact">{t("gw.contact", "Contact support")}</Link>.</p>
         ) : en.won ? (
-          <p className="rounded-xl border border-[#1f6b3d] bg-[rgba(74,222,128,.07)] px-4 py-3 text-sm text-[#bbf7d0]">{t("gw.winner", "You won! We will email you within 7 days of the draw. Reply within 7 days and keep your trade link working.")} {en.winnerRank && <span>#{en.winnerRank}</span>}</p>
+          <div className="space-y-3">
+            <p className="rounded-xl border border-[#1f6b3d] bg-[rgba(74,222,128,.07)] px-4 py-3 text-sm text-[#bbf7d0]">{t("gw.winner", "You won! Check your email for delivery details.")} {en.winnerRank && <span>#{en.winnerRank}</span>}</p>
+            {en.canClaim && (expired ? <p role="alert" className="text-sm text-mute">{t("gw.expired", "The 24-hour claim window has ended.")} <Link href="/contact" className="underline">{t("gw.contact", "Contact support")}</Link></p> : (
+              <form className="space-y-3" onSubmit={e => {
+                e.preventDefault();
+                void run("claim", async () => {
+                  const r = await api<{ entry: Entry }>("/api/giveaway/entry/claim", "POST", { tradeUrl });
+                  if (!r.ok) return setMsg({ ok: false, text: r.error });
+                  adopt(r.data.entry);
+                  setMsg({ ok: true, text: t("gw.updated", "Your details were updated.") });
+                });
+              }}>
+                <p className="text-sm">{t("gw.claim", "Add your link here or reply to our email within 24 hours to keep your prize.")}</p>
+                {en.claimBy && <time className="block font-bold text-blue-2" dateTime={en.claimBy}>{new Date(en.claimBy).toISOString().slice(0,19).replace("T", " ")} UTC</time>}
+                <TradeInput id="gw-claim" value={tradeUrl} set={setTradeUrl} required />
+                <button className="btn btn-primary w-full" disabled={busy !== null}>{t("gw.save", "Save changes")}</button>
+              </form>
+            ))}
+          </div>
         ) : (
           <p className="text-sm text-[#cdd8ea]">{t("gw.entered", "Your entry is confirmed.")} {me.name && <strong>{me.name}</strong>}</p>
         )}
@@ -187,7 +231,9 @@ export function EntryPanel(props: Props) {
           <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">{t("gw.tickets", "Your tickets")}</dt><dd className="mono mt-1 text-3xl font-bold text-silver">{en.tickets}</dd></div>
           <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">{t("gw.nameBonus", "Name bonus")}</dt><dd className="mt-1 text-sm font-semibold">{en.bonusTickets > 0 ? <span className="text-ok">{t("gw.bonusActive", "Active (+{tickets})", { tickets: en.bonusTickets })}</span> : <span className="text-mute">{t("gw.inactive", "Not active")}</span>}</dd></div>
         </dl>
-        {p.bonusTickets > 0 && !en.disqualified && (
+        {en.tradeUrl && !en.disqualified && <p className="text-sm text-ok">{t("gw.savedLink", "Trade link saved. No reply needed if you win.")}</p>}
+        {!en.tradeUrl && !en.won && !en.disqualified && <LinkPolicy />}
+        {p.bonusTickets > 0 && !en.disqualified && !en.won && (
           <div className="text-sm text-mute">
             {en.bonusTickets > 0
               ? <p>{t("gw.keepTag", "Keep {tag} in your Steam name until the draw. Names are checked again at the draw.", { tag: p.bonusNameTag })}</p>
@@ -218,11 +264,11 @@ export function EntryPanel(props: Props) {
       </div>
     );
   } else if (!p.open) {
-    content = <><p className="text-sm text-[#cdd8ea]">{closedText}</p>{note}</>;
+    content = <div className="space-y-3"><p className="text-sm text-[#cdd8ea]">{closedText}</p>{p.status === "DRAWN" && !me.signedIn && <SteamButton label={t("gw.checkWinner", "Sign in with Steam to check your prize")} />}{note}</div>;
   } else if (!me.signedIn) {
     content = (
       <div className="space-y-3">
-        <p className="text-sm text-mute">{t("gw.preSign", "Sign in, then enter your email and Steam trade link. The email lets us contact winners and the trade link lets us deliver the prize.")}</p>
+        <LinkPolicy />
         <SteamButton label={t("gw.signIn", "Sign in with Steam to enter")} />
         <p className="text-sm text-mute">{t("gw.signinHelp", "Sign-in happens on Steam’s own website. We receive only your public SteamID. We never see or ask for your password or Steam Guard codes.")}</p>
       </div>
@@ -241,7 +287,6 @@ export function EntryPanel(props: Props) {
         </div>
         {note}
         <button className="btn btn-primary w-full !min-h-12 text-base" disabled={busy !== null}>{busy === "enter" ? t("gw.entering", "Entering…") : t("gw.enter", "Enter the giveaway")}</button>
-        <p className="text-xs leading-relaxed text-dim">{t("gw.tradeSafety", "A trade link only lets us send you a trade offer. It cannot be used to sign in to your account or take items. We will never ask for your Steam password, Steam Guard codes or an API key, and you never have to send us an item.")}</p>
       </form>
     );
   }

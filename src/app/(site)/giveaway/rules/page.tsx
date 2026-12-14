@@ -55,7 +55,7 @@ export default async function RulesPage() {
         <h2>5. How to enter</h2>
         <ol>
           <li>Sign in with Steam on the <Link href="/giveaway">giveaway page</Link>. Sign-in happens on Steam’s own website; we receive only your public SteamID.</li>
-          <li>Enter your email address and the Steam trade link of the account you signed in with. A trade link that belongs to a different Steam account is rejected.</li>
+          <li>Enter your email address. You may also add your Steam trade link now or wait until you win. Your choice has no effect on your odds. A trade link that belongs to a different Steam account is rejected.</li>
           <li>Confirm that you accept these rules and that you meet the age and lawfulness conditions.</li>
         </ol>
         <p><strong>One entry per person and per Steam account.</strong> You can update your email and trade link until entries close, and you can withdraw your entry on the giveaway page at any time before you win.</p>
@@ -84,7 +84,9 @@ export default async function RulesPage() {
         <h2>9. Contacting winners</h2>
         <ul>
           <li>We contact each winner by email, at the address given in the entry, within 7 days of the draw.</li>
-          <li>A winner has <strong>{WINNER_RESPONSE_DAYS} days</strong> from our email to reply. If a winner does not reply in time, cannot be reached, declines the prize or turns out not to be eligible, that prize is forfeited and <strong>a replacement winner is drawn at random</strong> from the remaining eligible entries.</li>
+          <li>If you already supplied your trade link, you do not have to reply. Keep the link valid for delivery.</li>
+          <li>If you win without a saved link, you have <strong>24 hours from the time we send your winner email</strong> to add a valid link on the <Link className="underline" href="/giveaway#enter">giveaway page</Link> or reply to that email with your link. Use the same Steam account you entered with. The deadline is shown in UTC on your signed-in entry. We count email replies by the time they arrive.</li>
+          <li>If a required link is missing at the deadline, or the winner declines or turns out to be ineligible, the prize is forfeited and <strong>a replacement winner is drawn at random</strong> from the remaining eligible entries.</li>
           <li>We will never ask for your Steam password, Steam Guard codes, an API key, a payment, or for you to send an item first.</li>
         </ul>
 
@@ -112,7 +114,7 @@ export default async function RulesPage() {
 
         <h2>13. Your data</h2>
         <ul>
-          <li><strong>What we collect:</strong> your SteamID and Steam display name, your email address, your Steam trade link, your answers to the confirmations, the time of entry and a keyed hash of your IP address.</li>
+          <li><strong>What we collect:</strong> your SteamID and Steam display name, your email address, your Steam trade link if supplied, your answers to the confirmations, the time of entry and a keyed hash of your IP address.</li>
           <li><strong>Why:</strong> the email address is used to contact winners; the trade link is used to deliver the prize; the SteamID, display name and IP hash are used to run the giveaway fairly (one entry per person, the name bonus, the draw).</li>
           <li><strong>How it is stored:</strong> the email address and trade link are stored encrypted and are visible only to the CS2Police staff who run the giveaway. Each time staff view or export them it is recorded in our audit log.</li>
           <li><strong>How long:</strong> the email address and trade link are <strong>deleted {CONTACT_RETENTION_DAYS} days after the giveaway ends</strong>. The only exception is the email address of entrants who ticked the separate, optional box to receive CS2Police email: it is kept for that purpose until they unsubscribe or ask us to delete it.</li>

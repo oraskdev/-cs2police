@@ -1,5 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { sendWinnerNotice } from "@/lib/email";
+vi.mock("@/lib/email", () => ({ sendWinnerNotice: vi.fn(async () => false) }));
+
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": "203.0.113.20" }), cookies: async () => ({ get: () => undefined, set: () => {}, delete: () => {} }) }));
 
 /** Synthetic Steam display names, keyed by SteamID64. `steamDown` simulates an outage. */
@@ -18,7 +21,7 @@ import { HttpError } from "@/lib/session";
 import { decrypt } from "@/lib/crypto";
 import { steamId64ToAccountId } from "@/lib/steam/ids";
 import {
-  ENTRY_SCHEMA, closeGiveaway, disqualifyEntry, drawWinners, ensureDefaultGiveaway, enterGiveaway, exportEntries, giveawayStats, hasBonusTag, isOpen,
+  claimPrize, notifyWinner, recordWinnerReply, claimDeadline, ENTRY_SCHEMA, closeGiveaway, disqualifyEntry, drawWinners, ensureDefaultGiveaway, enterGiveaway, exportEntries, giveawayStats, hasBonusTag, isOpen,
   listEntries, markDelivered, parseTradeUrl, publicGiveaway, purgeGiveawayContactData, recheckBonus, redrawOne, reinstateEntry, revealContact, ticketsOf, updateEntry,
   updateGiveaway, viewOwnEntry, weightedDraw, withdrawEntry, type Actor,
 } from "@/lib/giveaway";
@@ -451,5 +454,89 @@ describe("giveaway: draw", () => {
     // The recent giveaway is untouched, and a second run is a no-op.
     expect((await db.giveawayEntry.findUniqueOrThrow({ where: { id: enc.id } })).tradeUrlEnc).toBe(enc.tradeUrlEnc);
     expect(await purgeGiveawayContactData()).toEqual({ tradeLinks: 0, emails: 0 });
+  });
+});
+
+describe("optional giveaway trade links", () => {
+  beforeEach(wipe);
+  it("accepts omitted and blank links, preserves a link on email-only edits and checks ownership", async () => {
+    await mkGiveaway();
+    const u = await mkUser(71);
+    const { entry } = await enter(u,71,{ tradeUrl: undefined });
+    expect(viewOwnEntry(entry).tradeUrl).toBeNull();
+    expect((await enter(await mkUser(72),72,{ tradeUrl:"  " })).created).toBe(true);
+    await rejects(claimPrize(u,tradeUrl(u.steamId)),409,"not_claimable");
+    await updateEntry(u,{ email:emailOf(71), tradeUrl:tradeUrl(u.steamId) });
+    expect(viewOwnEntry(await updateEntry(u,{email:emailOf(71)})).tradeUrl).toBe(tradeUrl(u.steamId));
+    expect((await updateEntry(u,{email:emailOf(71),tradeUrl:""})).tradeUrlEnc).toBe("");
+  });
+
+  it("emails a winner who already provided a link without imposing a reply deadline", async () => {
+    const g = await mkGiveaway({ winnersCount: 1 });
+    const u = await mkUser(79);
+    const { entry } = await enter(u, 79);
+    await closeGiveaway(ADMIN, g.id, R);
+    await drawWinners(ADMIN, g.id, R);
+    vi.mocked(sendWinnerNotice).mockResolvedValueOnce(true);
+    await notifyWinner(ADMIN, entry.id, false);
+    expect(sendWinnerNotice).toHaveBeenCalledWith(emailOf(79), entry.id, expect.any(Date), true);
+    const e = await db.giveawayEntry.findUniqueOrThrow({ where: { id: entry.id } });
+    expect(e.winnerNotifiedAt).toBeInstanceOf(Date);
+    expect(claimDeadline(e)).toBeNull();
+    await markDelivered(ADMIN, entry.id, "Sent");
+  });
+
+  it("does not start a deadline until notification, allows one matching link after closing, and protects against stale redraws", async () => {
+    const g = await mkGiveaway({winnersCount:1});
+    const u = await mkUser(73);
+    const {entry} = await enter(u,73,{tradeUrl:""});
+    await closeGiveaway(ADMIN,g.id,R);
+    await drawWinners(ADMIN,g.id,R);
+    await rejects(markDelivered(ADMIN,entry.id,""),409,"missing_link");
+    await rejects(redrawOne(ADMIN,g.id,entry.id,R),409,"claim_pending");
+    await rejects(notifyWinner({...ADMIN,role:"USER"},entry.id,true),403,"forbidden");
+    await rejects(notifyWinner(ADMIN,entry.id,false),503,"notice_failed");
+    const reload = () => db.giveawayEntry.findUniqueOrThrow({where:{id:entry.id}});
+    expect(claimDeadline(await reload())).toBeNull();
+    await notifyWinner(ADMIN,entry.id,true);
+    const notified = await reload();
+    expect(claimDeadline(notified)!.getTime()-notified.winnerNotifiedAt!.getTime()).toBe(86400000);
+    await rejects(notifyWinner(ADMIN,entry.id,true),409,"notice_unavailable");
+    await rejects(redrawOne(ADMIN,g.id,entry.id,R),409,"claim_pending");
+    await rejects(claimPrize(u,tradeUrl(SID(74))),400,"trade_url_mismatch");
+    const attempts = await Promise.allSettled([claimPrize(u,tradeUrl(u.steamId)),claimPrize(u,tradeUrl(u.steamId))]);
+    expect(attempts.filter(x=>x.status==="fulfilled")).toHaveLength(1);
+    expect(viewOwnEntry(await reload())).toMatchObject({tradeUrl:tradeUrl(u.steamId),claimBy:null,canClaim:false});
+    await rejects(redrawOne(ADMIN,g.id,entry.id,R,true),409,"claim_changed");
+    await markDelivered(ADMIN,entry.id,"Sent");
+    expect(await auditText(entry.id)).not.toContain("token=");
+  });
+
+  it("enforces the reply deadline and accepts a verified timely email processed later", async () => {
+    const g=await mkGiveaway({winnersCount:1});
+    const u=await mkUser(75);
+    const {entry}=await enter(u,75,{tradeUrl:""});
+    await closeGiveaway(ADMIN,g.id,R);
+    await drawWinners(ADMIN,g.id,R);
+    const start=Date.now()-25*3600000;
+    await db.giveawayEntry.update({where:{id:entry.id},data:{winnerNotifiedAt:new Date(start)}});
+    const url=tradeUrl(u.steamId);
+    await rejects(claimPrize(u,url),409,"claim_expired");
+    await rejects(recordWinnerReply(ADMIN,entry.id,url,new Date(start+86400000)),409,"claim_expired");
+    await rejects(recordWinnerReply(ADMIN,entry.id,tradeUrl(SID(76)),new Date(start+1000)),400,"trade_url_mismatch");
+    await recordWinnerReply(ADMIN,entry.id,url,new Date(start+86399999));
+    expect((await revealContact(ADMIN,entry.id,R)).tradeUrl).toBe(url);
+    expect(await auditText(entry.id)).not.toContain("tradeoffer");
+  });
+
+  it("gives a replacement their own window", async () => {
+    const g=await mkGiveaway({winnersCount:1});
+    for (const n of [77,78]) await enter(await mkUser(n),n,{tradeUrl:""});
+    await closeGiveaway(ADMIN,g.id,R);
+    await drawWinners(ADMIN,g.id,R);
+    const old=await db.giveawayEntry.findFirstOrThrow({where:{giveawayId:g.id,winnerRank:1}});
+    await db.giveawayEntry.update({where:{id:old.id},data:{winnerNotifiedAt:new Date(Date.now()-86400010)}});
+    const r=await redrawOne(ADMIN,g.id,old.id,R,true);
+    expect(await db.giveawayEntry.findUniqueOrThrow({where:{id:r.newWinnerEntryId}})).toMatchObject({winnerRank:1,winnerNotifiedAt:null});
   });
 });

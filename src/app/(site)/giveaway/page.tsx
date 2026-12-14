@@ -4,7 +4,7 @@ import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
-import { publicGiveaway, type PublicGiveaway, WINNER_RESPONSE_DAYS } from "@/lib/giveaway";
+import { publicGiveaway, type PublicGiveaway } from "@/lib/giveaway";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { Countdown } from "@/components/giveaway/Countdown";
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withAlternates(pageMeta({
     title: g ? (/giveaway/i.test(g.title) ? g.title : `${g.title}: Free CS2 Giveaway`) : "CS2Police Giveaway",
     description: g
-      ? `Free CS2Police giveaway: ${g.winnersCount} winners, drawn at random. Sign in with Steam, add your email and trade link. No purchase necessary. Ends ${fmtEnd(g.endsAt)}.`
+      ? `Free CS2Police giveaway: ${g.winnersCount} winners, drawn at random. Enter with Steam and email. Trade link optional. No purchase needed. Ends ${fmtEnd(g.endsAt)}.`
       : "CS2Police giveaways: free to enter with a Steam sign-in, winners drawn at random, official rules published. No giveaway is open right now.",
     path: PATH,
   }), PATH);
@@ -31,12 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
 function faq(g: PublicGiveaway) {
   return [
     { q: "When does it end?", a: `Entries close on ${fmtEnd(g.endsAt)}. All times on this page are in UTC. After that the page shows that entries are closed, and the winners are announced here once they have been drawn.` },
-    { q: "Is it really free?", a: "Yes. There is nothing to buy and no payment of any kind. You need a Steam account, an email address and your Steam trade link." },
+    { q: "Is it really free?", a: "Yes. There is nothing to buy and no payment of any kind. Enter with your Steam account and email. Adding your Steam trade link is optional and does not change your odds." },
     { q: "Why do you need my trade link?", a: "The prize is sent as a Steam trade offer, and a trade link is how Steam lets someone send you an offer without being on your friends list. A trade link cannot be used to sign in to your account or to take items: every trade still needs your own confirmation. We never ask for your Steam password, Steam Guard codes or an API key, and winners never have to send us an item." },
     { q: "Where do I find my trade link?", a: "In Steam, open Inventory, then Trade Offers, then “Who can send me trade offers”. The link is under “Third-party sites”. It must be the link of the Steam account you signed in with here; a link that belongs to another account is rejected." },
     ...(g.bonusTickets > 0 ? [{ q: `How do the ${g.bonusTickets} extra tickets work?`, a: `Everyone who enters gets 1 ticket. If your Steam display name contains “${g.bonusNameTag}” (upper or lower case does not matter) you get ${g.bonusTickets} more, ${1 + g.bonusTickets} in total. Change your name in Steam, then press “Re-check my name” on this page. The name must still contain it when the winners are drawn: names are checked again at the draw, and an entry without it counts as 1 ticket.` }] : []),
     { q: "How are winners chosen?", a: `After entries close, ${g.winnersCount} different winners are drawn at random by our server using a cryptographically secure random number generator. Each ticket has the same chance, and one account can win only once.` },
-    { q: "How will I know if I won?", a: `We email winners within 7 days of the draw at the address they entered, and winners’ Steam display names and avatars are published on this page. A winner who does not reply within ${WINNER_RESPONSE_DAYS} days is replaced by a new random draw.` },
+    { q: "How will I know if I won?", a: `We email winners within 7 days of the draw at the address they entered, and winners’ Steam display names and avatars are published on this page. If your trade link is already saved, no reply is needed. Otherwise, add it here or reply with it within 24 hours of our email. If you miss the deadline, we draw a replacement.` },
     { q: "Can I change my details or leave?", a: "Yes. Until entries close you can update your email and trade link on this page. You can withdraw at any time before you win, which deletes your entry together with your email and trade link." },
     { q: "Is this run by Valve or Steam?", a: "No. This giveaway is organised by CS2Police.com alone. It is not sponsored, endorsed or administered by Valve Corporation or Steam." },
   ];
@@ -117,7 +117,7 @@ export default async function GiveawayPage() {
             <ol className="mt-5 grid gap-4 md:grid-cols-3">
               {[
                 ["01", "Sign in with Steam", "Sign-in happens on Steam’s own website. We receive only your public SteamID, never your password."],
-                ["02", "Add email and trade link", "Your email is how we contact winners. Your trade link is how the prize is sent. Both are stored encrypted."],
+                ["02", "Enter your email", "Add your trade link now or skip it. If you win without a saved link, send it within 24 hours of our email or lose the prize."],
                 ["03", "Wait for the draw", `After entries close, ${g.winnersCount} winners are drawn at random and emailed within 7 days.`],
               ].map(([n, t, d]) => (
                 <li key={n} className="panel relative overflow-hidden p-5">
@@ -160,7 +160,7 @@ export default async function GiveawayPage() {
                   ))}
                 </ol>
               )}
-              <p className="mt-3 text-sm text-mute">Drawn {g.drawnAt ? <time dateTime={g.drawnAt}>{fmtEnd(g.drawnAt)}</time> : null}. Winners are contacted by email. A winner who does not reply within {WINNER_RESPONSE_DAYS} days is replaced by a new random draw, so this list can change.</p>
+              <p className="mt-3 text-sm text-mute">Drawn {g.drawnAt ? <time dateTime={g.drawnAt}>{fmtEnd(g.drawnAt)}</time> : null}. Winners are contacted by email. Winners without a saved trade link have 24 hours from our email to provide it or a replacement is drawn.</p>
             </section>
           )}
 

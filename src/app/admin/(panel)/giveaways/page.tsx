@@ -105,6 +105,8 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
               {list.rows.map((e) => {
                 const eapi = `/api/admin/giveaways/entries/${e.id}`;
                 const winner = !!e.wonAt;
+                const pending = winner && !e.hasLink && !e.deliveredAt;
+                const expired = pending && !!e.claimBy && e.claimBy <= now;
                 return (
                   <tr key={e.id}>
                     <td className="min-w-[160px]"><Link className="font-semibold text-blue-2 hover:underline" href={`/admin/users/${e.userId}`}>{e.persona}</Link>{e.userState && e.userState !== "ACTIVE" ? <span className="badge badge-warn ml-2">{e.userState}</span> : null}{e.marketingOptIn ? <span className="mt-0.5 block text-xs text-dim">Marketing email: opted in</span> : null}</td>
@@ -114,6 +116,11 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
                     <td className="mono whitespace-nowrap text-xs text-mute">{fmtDT(e.createdAt)}</td>
                     <td className="min-w-[150px]">
                       {e.disqualifiedAt ? <><span className="badge badge-danger">Disqualified</span><span className="mt-1 block max-w-[240px] text-xs text-dim">{e.disqualifiedReason}</span></> : winner ? <span className="badge badge-ok">Winner #{e.winnerRank}</span> : <span className="badge">Entered</span>}
+                      <span className="mt-1 block text-xs text-mute">{e.hasLink ? "Trade link saved" : "No trade link"}</span>
+                      {winner && !e.deliveredAt && <span className="mt-1 block text-xs">
+                        {e.notifiedAt ? <>Emailed {fmtDT(e.notifiedAt)}</> : "Email the winner"}
+                        {e.claimBy && <strong className={expired ? "block text-danger" : "block text-blue-2"}>{expired ? "Expired" : "Link due"} {fmtDT(e.claimBy)}</strong>}
+                      </span>}
                       {e.deliveredAt ? <span className="mt-1 block text-xs text-mute">Delivered {fmtDT(e.deliveredAt)}{e.deliveryNote ? ` · ${e.deliveryNote}` : ""}</span> : null}
                     </td>
                     <td className="whitespace-nowrap">{e.sharedIp > 1 ? <span className="badge badge-warn" title="Entries in this giveaway from the same hashed IP address">{e.sharedIp} entries</span> : <span className="text-dim">—</span>}</td>
@@ -124,8 +131,21 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
                           {e.disqualifiedAt
                             ? <ActionButton small label="Reinstate" url={`${eapi}/reinstate`} reason confirm="Puts this entry back into the giveaway. It does not restore a winner position." />
                             : !winner && <ActionButton small tone="danger" label="Disqualify" url={`${eapi}/disqualify`} reason confirm="Excludes this entry from the draw. The entrant sees that the entry is disqualified." />}
-                          {winner && !e.disqualifiedAt && <ActionButton small label={e.deliveredAt ? "Edit delivery note" : "Mark delivered"} url={`${eapi}/delivered`} confirm="Records that the prize was sent. Do not put a trade link or an email address in the note." fields={[{ name: "note", label: "Delivery note (optional)", placeholder: e.deliveryNote ?? "e.g. Trade offer accepted" }]} successText="Marked as delivered" />}
-                          {winner && !e.deliveredAt && <ActionButton small tone="danger" label="Redraw one" url={`${api}/redraw`} payload={{ entryId: e.id }} reason confirm={`Removes this entry as winner #${e.winnerRank}, disqualifies it with your reason, and draws one replacement at random (weighted by tickets) from the remaining eligible entries. Use it for a winner who is disqualified or did not respond in time.`} successText="Replacement drawn" />}
+                          {winner && !e.deliveredAt && !e.notifiedAt && <>
+                            <ActionButton small tone="primary" label="Email winner" url={`${eapi}/notice`} payload={{ mode: "send" }}
+                              confirm={pending ? "Send the winner email now? The 24-hour link deadline starts when the provider accepts the email." : "Send the winner email now? The link is already saved and no reply is required."}
+                              successText="Winner email accepted" />
+                            <ActionButton small label="Record manual email" url={`${eapi}/notice`} payload={{ mode: "manual" }}
+                              confirm="Only confirm if you just sent the winner an email yourself. This records the notice now and starts the 24-hour window for a missing link. It sends no email."
+                              successText="Email recorded" />
+                          </>}
+                          {pending && e.notifiedAt && <ActionButton small label="Record email reply" url={`${eapi}/notice`} payload={{ mode: "reply" }}
+                            fields={[{ name: "tradeUrl", type: "password", required: true, label: "Winner’s Steam trade link" },
+                              { name: "received", required: true, label: "Time reply arrived (UTC)", placeholder: "2027-01-01T14:30:00Z" }]}
+                            confirm="Verify the reply came from the entry email. Use the original mailbox timestamp, even if you are processing it after the deadline."
+                            successText="Trade link saved" />}
+                          {winner && (e.hasLink || e.deliveredAt) && !e.disqualifiedAt && <ActionButton small label={e.deliveredAt ? "Edit delivery note" : "Mark delivered"} url={`${eapi}/delivered`} confirm="Records that the prize was sent. Do not put a trade link or an email address in the note." fields={[{ name: "note", label: "Delivery note (optional)", placeholder: e.deliveryNote ?? "e.g. Trade offer accepted" }]} successText="Marked as delivered" />}
+                          {winner && !e.deliveredAt && (!pending || expired) && <ActionButton small tone="danger" label="Redraw one" url={`${api}/redraw`} payload={{ entryId: e.id, expired }} reason confirm={`Check the inbox for on-time replies before proceeding. Removes this entry as winner #${e.winnerRank}, disqualifies it with your reason, and draws one replacement at random (weighted by tickets) from the remaining eligible entries. Use it for a winner who is disqualified or did not respond in time.`} successText="Replacement drawn" />}
                         </span>
                       ) : <span className="text-xs text-dim">View only</span>}
                     </td>

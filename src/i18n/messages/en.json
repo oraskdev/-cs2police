@@ -362,7 +362,7 @@
   "gw.edit": "Update email or trade link",
   "gw.keep": "Keep my entry",
   "gw.withdraw": "Withdraw my entry",
-  "gw.preSign": "Sign in, then enter your email and Steam trade link. The email lets us contact winners and the trade link lets us deliver the prize.",
+  "gw.preSign": "Enter with Steam and email. If you skip the trade link and win, send it within 24 hours of our email or lose the prize.",
   "gw.signinHelp": "Sign-in happens on Steam’s own website. We receive only your public SteamID. We never see or ask for your password or Steam Guard codes.",
   "gw.rules": "official rules",
   "gw.eligible": "I am 18 or older (or the age of majority where I live), and entering this giveaway is lawful where I live.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Official rules (English)",
   "gw.disqualified": "This entry has been disqualified. Contact support if you think this is a mistake.",
   "gw.contact": "Contact support",
-  "gw.winner": "You won! We will email you within 7 days of the draw. Reply within 7 days and keep your trade link working.",
+  "gw.winner": "You won! Check your email for delivery details.",
   "gw.entered": "Your entry is confirmed.",
   "gw.bonusActive": "Active (+{tickets})",
   "gw.keepTag": "Keep {tag} in your Steam name until the draw. Names are checked again at the draw.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Wins",
   "workshop.Wins above baseline": "Wins above baseline",
   "gw.participation": "Reported participation",
-  "gw.channels": "Website and social channels"
+  "gw.channels": "Website and social channels",
+  "gw.optionalLink": "Steam trade link (optional)",
+  "gw.savedLink": "Trade link saved. No reply needed if you win.",
+  "gw.claim": "Add your link here or reply to our email within 24 hours to keep your prize.",
+  "gw.expired": "The 24-hour claim window has ended.",
+  "gw.checkWinner": "Sign in with Steam to check your prize"
 }

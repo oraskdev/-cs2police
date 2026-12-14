@@ -109,7 +109,7 @@ export function RevealContact({ entryId }: { entryId: string }) {
       <span className="block max-w-xs rounded-lg border border-line-2 bg-ink-2 p-2 text-xs">
         <span className="block text-dim">Email</span><span className="mono block break-all text-silver">{contact.email ?? "Erased (retention rule)"}</span>
         <span className="mt-1 block text-dim">Trade link</span>
-        {contact.tradeUrl ? <a className="mono block break-all text-blue-2 hover:underline" href={contact.tradeUrl} target="_blank" rel="noopener noreferrer">{contact.tradeUrl}</a> : <span className="mono block text-silver">Erased (retention rule)</span>}
+        {contact.tradeUrl ? <a className="mono block break-all text-blue-2 hover:underline" href={contact.tradeUrl} target="_blank" rel="noopener noreferrer">{contact.tradeUrl}</a> : <span className="mono block text-silver">No link on file</span>}
         <span className="mt-1 block text-dim">Marketing email: {contact.marketingOptIn ? "opted in" : "no"}</span>
         <button type="button" className="mt-1 text-blue-2 underline" onClick={() => setContact(null)}>Hide</button>
       </span>

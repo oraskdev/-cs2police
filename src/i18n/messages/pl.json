@@ -362,7 +362,7 @@
   "gw.edit": "Aktualizacja e-mail lub link handlowy",
   "gw.keep": "Trzymaj się mojego wejścia",
   "gw.withdraw": "Odwołuj mój wejście",
-  "gw.preSign": "Zarejestruj się, a następnie wprowadź swój e-mail i link handlowy Steam. E-mail pozwala nam na kontakt z zwycięzcami, a link handlowy pozwala nam dostarczyć nagrodę.",
+  "gw.preSign": "Weź udział przez Steam i podaj e-mail. Jeśli wygrasz bez podania linku do wymiany, prześlij go w ciągu 24 godzin od naszej wiadomości lub stracisz nagrodę.",
   "gw.signinHelp": "Rejestracja odbywa się na własnej stronie internetowej Steam. Otrzymujemy tylko Twój publiczny SteamID. Nigdy nie widzimy ani nie poprosimy o hasło lub kody Steam Guard.",
   "gw.rules": "Oficjalne zasady",
   "gw.eligible": "Mam co najmniej 18 lat, przysługuje mi pełnoletność w miejscu zamieszkania i lokalne prawo pozwala mi na udział.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Oficjalny regulamin po angielsku",
   "gw.disqualified": "Ten wpis został zlikwidowany. Skontaktuj się z wsparciem, jeśli uważasz, że jest to błąd.",
   "gw.contact": "Kontakt wsparcie",
-  "gw.winner": "Wy wygraliście ! Wyślemy Ci wiadomość w ciągu 7 dni od otrzymania. Odpowiedz w ciągu 7 dni i utrzymaj swój link handlowy w pracy.",
+  "gw.winner": "Wygrana! Sprawdź szczegóły dostawy w wiadomości e-mail.",
   "gw.entered": "Twój wstęp jest potwierdzony.",
   "gw.bonusActive": "Aktywny (+{tickets})",
   "gw.keepTag": "Trzymaj {tag} w Twoim imieniu Steam aż do wydania. Nazwy są ponownie sprawdzane na wykresie.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Zwycięzcy",
   "workshop.Wins above baseline": "Zwycięstwo nad bazyną",
   "gw.participation": "Zgłoszony udział",
-  "gw.channels": "Strona i media społecznościowe"
+  "gw.channels": "Strona i media społecznościowe",
+  "gw.optionalLink": "Link do wymiany Steam (opcjonalnie)",
+  "gw.savedLink": "Link zapisany. W razie wygranej nie musisz odpowiadać.",
+  "gw.claim": "Dodaj link tutaj lub odpowiedz na nasz e-mail w ciągu 24 godzin, aby zachować nagrodę.",
+  "gw.expired": "Minął 24-godzinny termin odbioru nagrody.",
+  "gw.checkWinner": "Zaloguj się przez Steam, aby sprawdzić nagrodę"
 }

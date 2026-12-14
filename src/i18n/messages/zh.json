@@ -362,7 +362,7 @@
   "gw.edit": "更新电子邮件或商业链接",
   "gw.keep": "保持我的入口",
   "gw.withdraw": "撤回我的入口",
-  "gw.preSign": "登录,然后输入您的电子邮件和Steam交易链接。 电子邮件允许我们联系获奖者,交易链接允许我们交付奖项。",
+  "gw.preSign": "使用 Steam 和电子邮箱参加。如果中奖时未提供交易链接，请在我们发出邮件后的 24 小时内提交，否则将失去领奖资格。",
   "gw.signinHelp": "登录是在Steam自己的网站上进行的。 我们只收到您的公共 SteamID。 我们永远不会看到或要求您的密码或 Steam Guard 代码。",
   "gw.rules": "官方规则",
   "gw.eligible": "我已年满 18 周岁，且已达到居住地规定的成年年龄，当地法律允许我参加本次抽奖。",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "官方规则（英文）",
   "gw.disqualified": "此入口已被排除。 联系支持,如果您认为这是一个错误。",
   "gw.contact": "联系支持",
-  "gw.winner": "你赢了! 我们将在提交后7天内发送电子邮件。 7天内回复,保持您的交易链接工作。",
+  "gw.winner": "你中奖了！请查看邮件了解奖品发放详情。",
   "gw.entered": "您的入口已确认。",
   "gw.bonusActive": "活跃 (+{tickets})",
   "gw.keepTag": "保持 {tag} 在您的 Steam 名称中,直到绘图。 名称在图中再次被检查。",
@@ -653,5 +653,10 @@
   "workshop.Wins": "胜利",
   "workshop.Wins above baseline": "胜利在基线上",
   "gw.participation": "已报告的参与数",
-  "gw.channels": "网站及社交平台"
+  "gw.channels": "网站及社交平台",
+  "gw.optionalLink": "Steam 交易链接（选填）",
+  "gw.savedLink": "交易链接已保存。中奖后无需回复。",
+  "gw.claim": "请在 24 小时内在此添加交易链接或回复我们的邮件，以保留领奖资格。",
+  "gw.expired": "24 小时领奖期限已过。",
+  "gw.checkWinner": "通过 Steam 登录查看奖品"
 }

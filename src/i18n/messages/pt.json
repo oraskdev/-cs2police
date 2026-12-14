@@ -362,7 +362,7 @@
   "gw.edit": "Atualização de e-mail ou link comercial",
   "gw.keep": "Mantenha a minha entrada",
   "gw.withdraw": "Retirar minha entrada",
-  "gw.preSign": "Inscreva-se e, em seguida, entre o seu email e o link de comércio do Steam. O e-mail nos permite entrar em contato com os vencedores e o link de negociação nos permite entregar o prêmio.",
+  "gw.preSign": "Participe com Steam e e-mail. Se ganhar sem ter informado o link de troca, envie-o em até 24 horas após nosso e-mail ou perderá o prêmio.",
   "gw.signinHelp": "A inscrição ocorre no próprio site da Steam. Só recebemos o seu SteamID público. Nunca vemos ou pedimos sua senha ou códigos do Steam Guard.",
   "gw.rules": "Regras oficiais",
   "gw.eligible": "Tenho pelo menos 18 anos, atingi a maioridade onde moro e posso participar legalmente.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Regulamento oficial em inglês",
   "gw.disqualified": "Esta entrada foi desqualificada. Contacte o suporte se você acha que é um erro.",
   "gw.contact": "Contato de apoio",
-  "gw.winner": "Você ganhou! Nós enviaremos um e-mail para você no prazo de 7 dias após o desenho. Responda dentro de 7 dias e mantenha seu link comercial em funcionamento.",
+  "gw.winner": "Você ganhou! Confira os detalhes da entrega no seu e-mail.",
   "gw.entered": "Sua entrada é confirmada.",
   "gw.bonusActive": "Atividade (+{tickets})",
   "gw.keepTag": "Mantenha {tag} Em seu nome Steam até o desenho. Os nomes são verificados novamente no desenho.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Vencedor",
   "workshop.Wins above baseline": "Venceu acima da base",
   "gw.participation": "Participação informada",
-  "gw.channels": "Site e redes sociais"
+  "gw.channels": "Site e redes sociais",
+  "gw.optionalLink": "Link de troca da Steam (opcional)",
+  "gw.savedLink": "Link salvo. Se ganhar, não precisa responder.",
+  "gw.claim": "Adicione o link aqui ou responda ao nosso e-mail em até 24 horas para garantir seu prêmio.",
+  "gw.expired": "O prazo de 24 horas para resgatar o prêmio terminou.",
+  "gw.checkWinner": "Entre com a Steam para conferir seu prêmio"
 }

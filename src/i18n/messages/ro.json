@@ -362,7 +362,7 @@
   "gw.edit": "Actualizarea e-mailului sau a link-ului comercial",
   "gw.keep": "păstrați intrarea mea",
   "gw.withdraw": "Retragerea intrării mele",
-  "gw.preSign": "Înregistrați-vă, apoi introduceți e-mailul și link-ul de tranzacționare Steam. E-mailul ne permite să contactăm câștigătorii și link-ul de tranzacționare ne permite să livrăm premiul.",
+  "gw.preSign": "Înscrie-te cu Steam și e-mail. Dacă ai câștigat fără să adaugi linkul de schimb, trimite-l în 24 de ore de la e-mailul nostru sau vei pierde premiul.",
   "gw.signinHelp": "Înregistrarea se întâmplă pe site-ul propriu al Steam. Noi primim doar SteamID-ul dvs. public. Niciodată nu văd sau nu solicităm parola sau codurile Steam Guard.",
   "gw.rules": "Reguli oficiale",
   "gw.eligible": "Am cel puțin 18 ani, am împlinit vârsta majoratului în locul în care locuiesc și legea locală îmi permite să particip.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Regulament oficial în engleză",
   "gw.disqualified": "Această intrare a fost descalificată. Contactați sprijinul dacă credeți că este o greșeală.",
   "gw.contact": "Contacte suport",
-  "gw.winner": "Ai câștigat! Vă vom trimite un e-mail în termen de 7 zile de la lansare. Răspundeți în 7 zile și păstrați link-ul dvs. de tranzacționare funcțional.",
+  "gw.winner": "Ai câștigat! Verifică e-mailul pentru detalii despre livrare.",
   "gw.entered": "Intrarea ta este confirmată.",
   "gw.bonusActive": "Activă (+{tickets})",
   "gw.keepTag": "păstrați {tag} în numele tău Steam până la desen. Numele se verifică din nou la desen.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "câștigă",
   "workshop.Wins above baseline": "Câștigă deasupra bazinei",
   "gw.participation": "Participări raportate",
-  "gw.channels": "Site și rețele sociale"
+  "gw.channels": "Site și rețele sociale",
+  "gw.optionalLink": "Link de schimb Steam (opțional)",
+  "gw.savedLink": "Link salvat. Dacă vei câștiga, nu trebuie să răspunzi.",
+  "gw.claim": "Adaugă linkul aici sau răspunde la e-mailul nostru în 24 de ore pentru a păstra premiul.",
+  "gw.expired": "Termenul de 24 de ore pentru revendicarea premiului a expirat.",
+  "gw.checkWinner": "Conectează-te prin Steam pentru a verifica premiul"
 }

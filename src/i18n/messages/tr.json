@@ -362,7 +362,7 @@
   "gw.edit": "E-posta veya ticaret bağlantısı güncelleştirme",
   "gw.keep": "Girişimi tutun",
   "gw.withdraw": "Girişimi İptal Et",
-  "gw.preSign": "Kayıt olun, sonra e-posta ve Steam ticaret bağlantısını girin. E-posta kazananlarla iletişime geçmemizi sağlar ve ticaret bağlantısı ödülün teslim edilmesini sağlar.",
+  "gw.preSign": "Steam ve e-posta adresinle katıl. Takas bağlantısı eklemeden kazanırsan e-postamızdan sonraki 24 saat içinde bağlantını gönder, aksi hâlde ödülü kaybedersin.",
   "gw.signinHelp": "Kendi Steam web sitesinde giriş yapılır. Sadece kamu SteamID'inizi alıyoruz. Hiçbir zaman şifrenizi veya Steam Guard kodlarınızı görmeyeceğiz veya isteyemeyiz.",
   "gw.rules": "Resmi Kurallar",
   "gw.eligible": "En az 18 yaşındayım, yaşadığım yerde reşitim ve yerel yasalar çekilişe katılmama izin veriyor.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "İngilizce resmî kurallar",
   "gw.disqualified": "Bu giriş ayrımcılığa uğradı. Bu bir hata olduğunu düşündüğünüzde destekle iletişime geçin.",
   "gw.contact": "İletişim Destek",
-  "gw.winner": "Sen kazandın ! 7 gün içinde size e-posta göndereceğiz. 7 gün içinde cevap verin ve ticaret bağlantınızı çalıştırın.",
+  "gw.winner": "Kazandın! Teslimat ayrıntıları için e-postanı kontrol et.",
   "gw.entered": "Girişiniz onaylanmıştır.",
   "gw.bonusActive": "Aktif +{tickets})",
   "gw.keepTag": "tutun {tag} Steam adınızda çekim yapana kadar. İsimler yeniden çekimlerde kontrol ediliyor.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Kazanmak",
   "workshop.Wins above baseline": "Baseline üstünde kazananlar",
   "gw.participation": "Bildirilen katılım",
-  "gw.channels": "Site ve sosyal medya"
+  "gw.channels": "Site ve sosyal medya",
+  "gw.optionalLink": "Steam takas bağlantısı (isteğe bağlı)",
+  "gw.savedLink": "Bağlantı kaydedildi. Kazanırsan yanıt vermen gerekmez.",
+  "gw.claim": "Ödülünü kaybetmemek için bağlantını buraya ekle veya 24 saat içinde e-postamızı yanıtla.",
+  "gw.expired": "Ödülü talep etmek için tanınan 24 saat doldu.",
+  "gw.checkWinner": "Ödülünü kontrol etmek için Steam ile giriş yap"
 }

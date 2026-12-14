@@ -362,7 +362,7 @@
   "gw.edit": "Uppdatera e-post eller handelslänk",
   "gw.keep": "Håll min entré",
   "gw.withdraw": "Avlägsna min entré",
-  "gw.preSign": "Registrera dig och skriv sedan in din e-post och Steam handels länk. E-postmeddelandet låter oss kontakta vinnarna och handelslänken låter oss leverera priset.",
+  "gw.preSign": "Delta med Steam och e-post. Om du vinner utan att ha angett en byteslänk måste du skicka den inom 24 timmar från vårt mejl, annars förlorar du priset.",
   "gw.signinHelp": "Sign-in sker på Steams egen hemsida. Vi får endast din offentliga SteamID. Vi ser aldrig eller ber om ditt lösenord eller Steam Guard-koder.",
   "gw.rules": "Officiella regler",
   "gw.eligible": "Jag är minst 18 år, är myndig där jag bor och får enligt lokal lag delta i utlottningen.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Officiella regler på engelska",
   "gw.disqualified": "Denna inmatning har diskvalificerats. Kontakta support om du tror att det är ett misstag.",
   "gw.contact": "Kontaktstöd",
-  "gw.winner": "Du vann det! Vi kommer att skicka e-post till dig inom 7 dagar från uttaget. Svar inom 7 dagar och håll din handelslänk i drift.",
+  "gw.winner": "Du vann! Se leveransuppgifterna i din e-post.",
   "gw.entered": "Ditt inträde bekräftas.",
   "gw.bonusActive": "Aktivt (+{tickets})",
   "gw.keepTag": "Håll {tag} i ditt Steam-namn tills dragningen. Namnen kontrolleras igen vid dragningen.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Vinnare",
   "workshop.Wins above baseline": "Vinnare över baseline",
   "gw.participation": "Rapporterat deltagande",
-  "gw.channels": "Webbplats och sociala medier"
+  "gw.channels": "Webbplats och sociala medier",
+  "gw.optionalLink": "Byteslänk på Steam (valfritt)",
+  "gw.savedLink": "Länken är sparad. Du behöver inte svara om du vinner.",
+  "gw.claim": "Lägg till länken här eller svara på vårt mejl inom 24 timmar för att behålla priset.",
+  "gw.expired": "Tiden på 24 timmar för att göra anspråk på priset har gått ut.",
+  "gw.checkWinner": "Logga in med Steam för att se ditt pris"
 }

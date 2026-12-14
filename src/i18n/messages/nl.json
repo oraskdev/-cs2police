@@ -362,7 +362,7 @@
   "gw.edit": "Update e-mail of handelslink",
   "gw.keep": "Houd mijn ingang",
   "gw.withdraw": "Verwijder mijn ingang",
-  "gw.preSign": "Meld je aan en voer dan je e-mail en Steam trading link in. De e-mail laat ons contact opnemen met de winnaars en de handelslink laat ons de prijs leveren.",
+  "gw.preSign": "Doe mee met Steam en e-mail. Win je zonder ruillink, stuur die dan binnen 24 uur na onze e-mail op, anders vervalt je prijs.",
   "gw.signinHelp": "Sign-in gebeurt op de eigen website van Steam. Wij ontvangen alleen uw openbare SteamID. We zien of vragen nooit om uw wachtwoord of Steam Guard codes.",
   "gw.rules": "Officiële regels",
   "gw.eligible": "Ik ben minstens 18 jaar, ben meerderjarig waar ik woon en mag volgens de plaatselijke wet meedoen.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Officiële voorwaarden in het Engels",
   "gw.disqualified": "Deze ingang is gediskvalificeren. Neem contact op met de ondersteuning als u denkt dat dit een fout is.",
   "gw.contact": "Contact ondersteuning",
-  "gw.winner": "Jij hebt gewonnen! We zullen u binnen 7 dagen na de aflevering een e-mail sturen. Reageer binnen 7 dagen en houd je handelsverbinding in werking.",
+  "gw.winner": "Je hebt gewonnen! Bekijk je e-mail voor de leveringsgegevens.",
   "gw.entered": "Uw ingang is bevestigd.",
   "gw.bonusActive": "Actief (+{tickets})",
   "gw.keepTag": "houden {tag} in uw Steam naam tot de draai. De namen worden opnieuw gecontroleerd bij de draai.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Winnaar",
   "workshop.Wins above baseline": "Winnaar boven baseline",
   "gw.participation": "Gemelde deelnames",
-  "gw.channels": "Website en sociale media"
+  "gw.channels": "Website en sociale media",
+  "gw.optionalLink": "Steam-ruillink (optioneel)",
+  "gw.savedLink": "Link opgeslagen. Als je wint, hoef je niet te antwoorden.",
+  "gw.claim": "Voeg je link hier toe of beantwoord onze e-mail binnen 24 uur om je prijs te behouden.",
+  "gw.expired": "De termijn van 24 uur om je prijs te claimen is verstreken.",
+  "gw.checkWinner": "Log in met Steam om je prijs te bekijken"
 }

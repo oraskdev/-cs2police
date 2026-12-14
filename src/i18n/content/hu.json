@@ -1056,5 +1056,9 @@
       "Módosítsd a jobb oldali skint vagy a kopást, és húzd el az elválasztót.",
       "A Steam több kopási szinthez is használhatja ugyanazt a képet. A pontos kopást és mintát a CS2-ben ellenőrizheted. Húzd a matricákat a kívánt helyre. A játék az alapértelmezett helyeket használja."
     ]
+  },
+  "/giveaway": {
+    "title": "CS2-nyereményjáték",
+    "description": "Vegyél részt a CS2Police ingyenes nyereményjátékán a Steam-fiókoddal. Nevezés előtt nézd meg a nyereményeket, a feltételeket és a határidőt."
   }
 }

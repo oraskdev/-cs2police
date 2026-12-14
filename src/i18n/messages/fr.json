@@ -362,7 +362,7 @@
   "gw.edit": "Mise à jour de l'e-mail ou du lien commercial",
   "gw.keep": "Gardez votre entrée",
   "gw.withdraw": "Retirer mon entrée",
-  "gw.preSign": "Inscrivez-vous, puis entrez votre email et le lien de trading Steam. L'e-mail nous permet de contacter les gagnants et le lien commercial nous permet de livrer le prix.",
+  "gw.preSign": "Participez avec Steam et votre adresse e-mail. Si vous gagnez sans avoir fourni de lien d’échange, envoyez-le dans les 24 heures suivant notre e-mail sous peine de perdre votre lot.",
   "gw.signinHelp": "L’inscription se fait sur le site Web de Steam. Nous ne recevons que votre SteamID public. Nous ne voyons jamais ou ne demandons pas votre mot de passe ou vos codes Steam Guard.",
   "gw.rules": "Règles officielles",
   "gw.eligible": "J’ai au moins 18 ans, j’ai atteint la majorité dans mon pays de résidence et la loi m’autorise à participer.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Règlement officiel en anglais",
   "gw.disqualified": "Cette entrée a été disqualifiée. Contactez le support si vous pensez que c'est une erreur.",
   "gw.contact": "Contact de soutien",
-  "gw.winner": "Vous avez gagné ! Nous vous enverrons dans les 7 jours suivant la date d'enregistrement. Répondez dans les 7 jours et maintenez votre lien commercial en fonctionnement.",
+  "gw.winner": "Vous avez gagné ! Consultez votre messagerie pour les détails de livraison.",
   "gw.entered": "Votre entrée est confirmée.",
   "gw.bonusActive": "Activité +{tickets})",
   "gw.keepTag": "Gardez {tag} dans votre nom Steam jusqu'à la mise en scène. Les noms sont à nouveau vérifiés au dessin.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Les vainqueurs",
   "workshop.Wins above baseline": "La victoire au-dessus de la base",
   "gw.participation": "Participations déclarées",
-  "gw.channels": "Site et réseaux sociaux"
+  "gw.channels": "Site et réseaux sociaux",
+  "gw.optionalLink": "Lien d’échange Steam (facultatif)",
+  "gw.savedLink": "Lien enregistré. Si vous gagnez, aucune réponse n’est nécessaire.",
+  "gw.claim": "Ajoutez votre lien ici ou répondez à notre e-mail dans les 24 heures pour conserver votre lot.",
+  "gw.expired": "Le délai de 24 heures pour réclamer votre lot a expiré.",
+  "gw.checkWinner": "Se connecter avec Steam pour voir le lot"
 }

@@ -19,7 +19,7 @@ export async function GiveawayHomeSection() {
           <h2 id="gw-home-h" className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">{g.title}</h2>
           <p className="mt-3 max-w-xl leading-relaxed text-[#cdd8ea]">{g.prizeText}</p>
           <ul className="mt-4 grid gap-2 text-sm text-mute">
-            <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />Sign in with Steam, add your email and trade link. No purchase needed.</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />Enter free with Steam and email. Your trade link is optional.</li>
             {g.bonusTickets > 0 && <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" /><span>Put <strong className="text-silver">{g.bonusNameTag}</strong> in your Steam name for {g.bonusTickets} extra tickets.</span></li>}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-3">

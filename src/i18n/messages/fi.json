@@ -362,7 +362,7 @@
   "gw.edit": "Päivitä sähköpostia tai kaupankäynnin linkkiä",
   "gw.keep": "Pidä sisäänkäynti",
   "gw.withdraw": "Poista sisäänpääsy",
-  "gw.preSign": "Rekisteröidy ja kirjoita sitten sähköpostisi ja Steam-kaupankäynnin linkki. Sähköposti antaa meille mahdollisuuden ottaa yhteyttä voittajiin ja kaupankäynnin linkki antaa meille mahdollisuuden toimittaa palkinnon.",
+  "gw.preSign": "Osallistu Steam-tilillä ja sähköpostilla. Jos voitat ilman vaihtolinkkiä, lähetä se 24 tunnin kuluessa sähköpostistamme tai menetät palkinnon.",
   "gw.signinHelp": "Rekisteröinti tapahtuu Steamin omalla verkkosivustolla. Saamme vain julkisen SteamID:n. Emme koskaan näe tai pyydä salasanan tai Steam Guard-koodeja.",
   "gw.rules": "Viralliset säännöt",
   "gw.eligible": "Olen vähintään 18-vuotias, asuinpaikkani lain mukaan täysi-ikäinen ja saan osallistua arvontaan.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Viralliset säännöt englanniksi",
   "gw.disqualified": "Tämä kirja on diskvalifittu. Ota yhteyttä tukeen, jos uskot, että tämä on virhe.",
   "gw.contact": "Yhteydenotto tukeminen",
-  "gw.winner": "Olet voittanut! Lähetämme sinulle sähköpostia 7 päivän kuluessa kuormauksesta. Vastaa 7 päivän kuluessa ja pidä liiketoimintaviestisi toiminnassa.",
+  "gw.winner": "Voitit! Katso toimitustiedot sähköpostistasi.",
   "gw.entered": "Sisäänpääsy on vahvistettu.",
   "gw.bonusActive": "Aktiivinen (+{tickets})",
   "gw.keepTag": "Pidä {tag} Steam-nimessäsi kunnes piirustus on tehty. Nimiä tarkastetaan uudelleen levyissä.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "voitto",
   "workshop.Wins above baseline": "Voittoa yli baselin",
   "gw.participation": "Ilmoitetut osallistumiset",
-  "gw.channels": "Sivusto ja sosiaalinen media"
+  "gw.channels": "Sivusto ja sosiaalinen media",
+  "gw.optionalLink": "Steam-vaihtolinkki (valinnainen)",
+  "gw.savedLink": "Linkki tallennettu. Jos voitat, sinun ei tarvitse vastata.",
+  "gw.claim": "Lisää linkki tähän tai vastaa sähköpostiimme 24 tunnin kuluessa, jotta et menetä palkintoa.",
+  "gw.expired": "Palkinnon lunastusaika (24 tuntia) on päättynyt.",
+  "gw.checkWinner": "Kirjaudu Steamilla tarkistaaksesi palkintosi"
 }

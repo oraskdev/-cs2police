@@ -701,6 +701,7 @@ model GiveawayEntry {
   disqualifiedAt     DateTime?
   disqualifiedReason String?
   wonAt              DateTime?
+  winnerNotifiedAt   DateTime?
   winnerRank         Int?
   deliveredAt        DateTime?
   deliveryNote       String?

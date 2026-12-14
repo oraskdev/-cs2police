@@ -362,7 +362,7 @@
   "gw.edit": "E-Mail oder Handelslink aktualisieren",
   "gw.keep": "Halten Sie mein Eingang",
   "gw.withdraw": "Entfernen Sie mein Eingang",
-  "gw.preSign": "Melden Sie sich an, geben Sie dann Ihre E-Mail und Steam-Handelslink ein. Die E-Mail ermöglicht es uns, die Gewinner zu kontaktieren und der Handelslink ermöglicht es uns, den Preis zu liefern.",
+  "gw.preSign": "Nimm mit Steam und E-Mail-Adresse teil. Wenn du ohne Handelslink gewinnst, sende ihn uns innerhalb von 24 Stunden nach unserer E-Mail, sonst verfällt dein Gewinn.",
   "gw.signinHelp": "Die Anmeldung erfolgt auf der eigenen Website von Steam. Wir erhalten nur Ihre öffentliche SteamID. Wir sehen oder bitten niemals um Ihr Passwort oder Steam Guard-Codes.",
   "gw.rules": "Offizielle Regeln",
   "gw.eligible": "Ich bin mindestens 18 Jahre alt, an meinem Wohnort volljährig und darf dort rechtmäßig teilnehmen.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Offizielle Teilnahmebedingungen auf Englisch",
   "gw.disqualified": "Dieser Beitrag wurde disqualifiziert. Kontaktieren Sie die Unterstützung, wenn Sie denken, dass dies ein Fehler ist.",
   "gw.contact": "Kontaktunterstützung",
-  "gw.winner": "Sie haben gewonnen! Wir werden Sie innerhalb von 7 Tagen nach dem Entwurf anmelden. Reagieren Sie innerhalb von 7 Tagen und halten Sie Ihren Handelslink in Betrieb.",
+  "gw.winner": "Du hast gewonnen! Details zur Zustellung findest du in deiner E-Mail.",
   "gw.entered": "Ihr Eintritt wird bestätigt.",
   "gw.bonusActive": "Aktivität (+{tickets})",
   "gw.keepTag": "halten {tag} in Ihrem Steam-Name bis zum Zeichnen. Die Namen werden wieder bei der Zeichnung überprüft.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Gewinner",
   "workshop.Wins above baseline": "Sieg über Baseline",
   "gw.participation": "Gemeldete Teilnahmen",
-  "gw.channels": "Website und soziale Medien"
+  "gw.channels": "Website und soziale Medien",
+  "gw.optionalLink": "Steam-Handelslink (optional)",
+  "gw.savedLink": "Link gespeichert. Wenn du gewinnst, musst du nicht antworten.",
+  "gw.claim": "Trage deinen Link hier ein oder antworte innerhalb von 24 Stunden auf unsere E-Mail, damit dein Gewinn nicht verfällt.",
+  "gw.expired": "Die Frist von 24 Stunden ist abgelaufen.",
+  "gw.checkWinner": "Mit Steam anmelden und Gewinn prüfen"
 }

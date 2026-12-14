@@ -362,7 +362,7 @@
   "gw.edit": "Aggiornare e-mail o link commerciali",
   "gw.keep": "Mantenere il mio ingresso",
   "gw.withdraw": "Rimuovere il mio ingresso",
-  "gw.preSign": "Iscriviti, quindi inserisci il tuo e-mail e il link di trading Steam. L'e-mail ci permette di contattare i vincitori e il link commerciale ci permette di consegnare il premio.",
+  "gw.preSign": "Partecipa con Steam ed email. Se vinci senza aver fornito il link di scambio, invialo entro 24 ore dalla nostra email o perderai il premio.",
   "gw.signinHelp": "La registrazione avviene sul proprio sito web di Steam. Riceviamo solo il tuo SteamID pubblico. Non vediamo mai o chiediamo il tuo password o i codici di Steam Guard.",
   "gw.rules": "Regole ufficiali",
   "gw.eligible": "Ho almeno 18 anni, ho raggiunto la maggiore età nel mio luogo di residenza e la legge locale mi consente di partecipare.",
@@ -401,7 +401,7 @@
   "gw.rulesEnglish": "Regolamento ufficiale in inglese",
   "gw.disqualified": "Questa entrata è stata disqualificata. Contatta il supporto se pensi che sia un errore.",
   "gw.contact": "Contatto di supporto",
-  "gw.winner": "Tu hai vinto! Vi invieremo un messaggio entro 7 giorni dalla data di ritiro. Rispondi entro 7 giorni e mantenere il tuo link commerciale in funzione.",
+  "gw.winner": "Hai vinto! Controlla la tua email per i dettagli della consegna.",
   "gw.entered": "Il tuo ingresso è confermato.",
   "gw.bonusActive": "Attività (+{tickets})",
   "gw.keepTag": "Mantenere {tag} nel tuo nome di Steam fino al ritratto. I nomi sono controllati di nuovo al disegno.",
@@ -653,5 +653,10 @@
   "workshop.Wins": "Vincitore",
   "workshop.Wins above baseline": "Vincere sopra la basilica",
   "gw.participation": "Partecipazioni dichiarate",
-  "gw.channels": "Sito e social network"
+  "gw.channels": "Sito e social network",
+  "gw.optionalLink": "Link di scambio di Steam (facoltativo)",
+  "gw.savedLink": "Link salvato. Se vinci non devi rispondere.",
+  "gw.claim": "Aggiungi qui il link o rispondi alla nostra email entro 24 ore per conservare il premio.",
+  "gw.expired": "Il termine di 24 ore per richiedere il premio è scaduto.",
+  "gw.checkWinner": "Accedi con Steam per controllare il premio"
 }

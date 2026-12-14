@@ -1,3 +1,4 @@
+import { sendWinnerNotice } from "./email";
 import { giveawayMilestone } from "./giveaway-milestone";
 import { getSetting } from "./settings";
 import { randomInt } from "node:crypto";
@@ -159,7 +160,7 @@ export async function liveGiveawayForPromo(): Promise<Pick<PublicGiveaway, "id" 
 
 export const ENTRY_SCHEMA = z.object({
   email: z.string().trim().toLowerCase().max(254).email("Enter a valid email address."),
-  tradeUrl: z.string().trim().max(200),
+  tradeUrl: z.string().trim().max(200).optional(),
   acceptRules: z.literal(true, { message: "You must accept the official rules." }),
   confirmEligible: z.literal(true, { message: "You must confirm that you are old enough and that entering is lawful where you live." }),
   marketingOptIn: z.boolean().optional().default(false),
@@ -168,7 +169,7 @@ export type EntryInput = z.infer<typeof ENTRY_SCHEMA>;
 
 export const ENTRY_UPDATE_SCHEMA = z.object({
   email: z.string().trim().toLowerCase().max(254).email("Enter a valid email address."),
-  tradeUrl: z.string().trim().max(200),
+  tradeUrl: z.string().trim().max(200).optional(),
   marketingOptIn: z.boolean().optional(),
 }).strict();
 export type EntryUpdateInput = z.infer<typeof ENTRY_UPDATE_SCHEMA>;
@@ -176,6 +177,7 @@ export type EntryUpdateInput = z.infer<typeof ENTRY_UPDATE_SCHEMA>;
 export type OwnEntryView = {
   tickets: number; bonusTickets: number; bonusCheckedAt: string | null; personaChecked: string;
   email: string | null; tradeUrl: string | null; marketingOptIn: boolean; createdAt: string;
+  claimBy: string | null; canClaim: boolean;
   disqualified: boolean; won: boolean; winnerRank: number | null;
 };
 
@@ -188,6 +190,8 @@ export function viewOwnEntry(e: GiveawayEntry): OwnEntryView {
   return {
     tickets: ticketsOf(e), bonusTickets: e.bonusTickets, bonusCheckedAt: e.bonusCheckedAt?.toISOString() ?? null, personaChecked: e.personaAtEntry,
     email: open(e.emailEnc), tradeUrl: open(e.tradeUrlEnc), marketingOptIn: e.marketingOptIn, createdAt: e.createdAt.toISOString(),
+    canClaim: !!e.wonAt && !e.disqualifiedAt && !e.deliveredAt && !e.tradeUrlEnc && !!e.emailEnc,
+    claimBy: claimDeadline(e)?.toISOString() ?? null,
     disqualified: !!e.disqualifiedAt, won: !!e.wonAt && !e.disqualifiedAt, winnerRank: e.wonAt && !e.disqualifiedAt ? e.winnerRank : null,
   };
 }
@@ -228,7 +232,7 @@ export async function enterGiveaway(user: User, input: EntryInput, ipHashed: str
   const bad = ineligibleReason(user);
   if (bad) throw new HttpError(bad.status, bad.message, bad.code);
   const g = await openGiveawayOrThrow();
-  const tradeUrl = parseTradeUrl(input.tradeUrl, user.steamId);
+  const tradeUrl = input.tradeUrl?.trim() ? parseTradeUrl(input.tradeUrl, user.steamId) : "";
 
   const existing = await db.giveawayEntry.findUnique({ where: { giveawayId_userId: { giveawayId: g.id, userId: user.id } } });
   if (existing) return { entry: existing, created: false };
@@ -240,7 +244,7 @@ export async function enterGiveaway(user: User, input: EntryInput, ipHashed: str
   try {
     const entry = await db.giveawayEntry.create({
       data: {
-        giveawayId: g.id, userId: user.id, emailEnc: encrypt(input.email), tradeUrlEnc: encrypt(tradeUrl), marketingOptIn: input.marketingOptIn === true,
+        giveawayId: g.id, userId: user.id, emailEnc: encrypt(input.email), tradeUrlEnc: tradeUrl ? encrypt(tradeUrl) : "", marketingOptIn: input.marketingOptIn === true,
         bonusTickets: persona !== null && hasBonusTag(persona, g.bonusNameTag) ? g.bonusTickets : 0,
         bonusCheckedAt: persona !== null ? new Date() : null,
         personaAtEntry: (persona ?? user.personaName).slice(0, 64), ipHash: ipHashed,
@@ -266,10 +270,16 @@ async function ownEditableEntry(user: User): Promise<{ g: Giveaway; entry: Givea
 /** Email, trade link and the marketing choice can be changed until entries close. */
 export async function updateEntry(user: User, input: EntryUpdateInput): Promise<GiveawayEntry> {
   const { entry } = await ownEditableEntry(user);
-  const tradeUrl = parseTradeUrl(input.tradeUrl, user.steamId);
+  const tradeUrl = input.tradeUrl?.trim() ? parseTradeUrl(input.tradeUrl, user.steamId) : "";
   const rl = await rateLimit(`gw:update:u:${user.id}`, 10, 3600);
   if (!rl.ok) throw new HttpError(429, "Too many changes. Please try again in an hour.", "rate_limited");
-  return db.giveawayEntry.update({ where: { id: entry.id }, data: { emailEnc: encrypt(input.email), tradeUrlEnc: encrypt(tradeUrl), ...(input.marketingOptIn === undefined ? {} : { marketingOptIn: input.marketingOptIn }) } });
+  const changed = await db.giveawayEntry.updateMany({
+    where: { id: entry.id, wonAt: null, disqualifiedAt: null, giveaway: { status: "LIVE", endsAt: { gt: new Date() } } },
+    data: { emailEnc: encrypt(input.email), tradeUrlEnc: input.tradeUrl === undefined ? undefined : tradeUrl ? encrypt(tradeUrl) : "",
+      ...(input.marketingOptIn === undefined ? {} : { marketingOptIn: input.marketingOptIn }) },
+  });
+  if (!changed.count) throw new HttpError(409, "The entry is no longer editable.", "closed");
+  return db.giveawayEntry.findUniqueOrThrow({ where: { id: entry.id } });
 }
 
 /** "Re-check my name": reads the live Steam display name and sets the bonus accordingly. */
@@ -294,7 +304,8 @@ export async function withdrawEntry(user: Pick<User, "id">): Promise<void> {
   if (!entry) throw new HttpError(404, "You have not entered this giveaway.", "not_found");
   if (entry.disqualifiedAt) throw new HttpError(409, "This entry has been disqualified and cannot be withdrawn here. Contact support.", "disqualified");
   if (entry.wonAt) throw new HttpError(409, "This entry won a prize. Contact support to decline it.", "winner");
-  await db.giveawayEntry.delete({ where: { id: entry.id } });
+  const removed = await db.giveawayEntry.deleteMany({ where: { id: entry.id, wonAt: null, disqualifiedAt: null } });
+  if (!removed.count) throw new HttpError(409, "This entry changed. Please refresh.", "entry_changed");
 }
 
 /* ───────────────────────────── Staff actions ───────────────────────────── */
@@ -310,6 +321,79 @@ function reasonOf(reason: string | undefined | null): string {
   return r.slice(0, 500);
 }
 const logAs = (actor: Actor) => ({ actorId: actor.id, actorRole: actor.role, ipHash: actor.ipHash ?? null });
+
+export const CLAIM_HOURS = 24;
+const claimWindowMs = CLAIM_HOURS * 3600_000;
+
+export function claimDeadline(e: Pick<GiveawayEntry, "wonAt" | "winnerNotifiedAt" | "tradeUrlEnc" | "deliveredAt">) {
+  return e.wonAt && e.winnerNotifiedAt && !e.tradeUrlEnc && !e.deliveredAt
+    ? new Date(e.winnerNotifiedAt.getTime() + claimWindowMs) : null;
+}
+
+/** Start the clock only on successful dispatch or staff confirmation of an actual manual email. */
+export async function notifyWinner(actor: Actor, id: string, manual: boolean) {
+  assertCan(actor, "giveaway.manage");
+  const e = await loadEntry(id);
+  const email = open(e.emailEnc);
+  if (!e.wonAt || e.disqualifiedAt || e.deliveredAt || !email || e.winnerNotifiedAt) {
+    throw new HttpError(409, "Winner notification unavailable or already recorded.", "notice_unavailable");
+  }
+  if (!manual) {
+    const sent = await sendWinnerNotice(email, e.id, e.wonAt, !!e.tradeUrlEnc);
+    if (!sent) throw new HttpError(503, "Email was not confirmed. No clock started. Check the email provider before retrying or contacting the winner manually.", "notice_failed");
+  }
+  const now = new Date();
+  await db.$transaction(async tx => {
+    const result = await tx.giveawayEntry.updateMany({
+      where: { id, wonAt: e.wonAt, disqualifiedAt: null, deliveredAt: null, winnerNotifiedAt: null },
+      data: { winnerNotifiedAt: now },
+    });
+    if (!result.count) throw new HttpError(409, "This winner has changed or was already notified.", "notice_unavailable");
+    await audit({ ...logAs(actor), action: "giveaway.winner.notified", subjectType: "GiveawayEntry", subjectId: id,
+      after: { manual, notifiedAt: now.toISOString() } }, tx);
+  });
+}
+
+/** One-time collection, even after the draw. Staff can record a verified email reply received before expiry. */
+async function saveWinnerLink(e: GiveawayEntry, user: User, raw: string, received: Date, actor?: Actor) {
+  const now = new Date();
+  if (!e.wonAt || e.userId !== user.id || e.disqualifiedAt || e.deliveredAt || e.tradeUrlEnc || !e.emailEnc || ineligibleReason(user)) {
+    throw new HttpError(409, "This entry is not awaiting a trade link.", "not_claimable");
+  }
+  if (actor && (!e.winnerNotifiedAt || received < e.winnerNotifiedAt || received > now || !Number.isFinite(received.getTime()))) {
+    throw new HttpError(400, "Check the reply time against the winner email.", "reply_time");
+  }
+  const deadline = claimDeadline(e);
+  if (deadline && received >= deadline) throw new HttpError(409, "The 24-hour claim window has ended.", "claim_expired");
+  const link = parseTradeUrl(raw, user.steamId);
+  return db.$transaction(async tx => {
+    const result = await tx.giveawayEntry.updateMany({
+      where: { id: e.id, userId: user.id, wonAt: e.wonAt, winnerNotifiedAt: e.winnerNotifiedAt,
+        disqualifiedAt: null, deliveredAt: null, tradeUrlEnc: "", emailEnc: { not: "" }, giveaway: { status: "DRAWN" } },
+      data: { tradeUrlEnc: encrypt(link) },
+    });
+    if (!result.count) throw new HttpError(409, "Entry changed. Refresh the page.", "claim_changed");
+    if (actor) await audit({ ...logAs(actor), action: "giveaway.winner.reply", subjectType: "GiveawayEntry", subjectId: e.id,
+      after: { receivedAt: received.toISOString() } }, tx);
+    return tx.giveawayEntry.findUniqueOrThrow({ where: { id: e.id } });
+  });
+}
+
+export async function claimPrize(user: User, tradeUrl: string) {
+  const received = new Date();
+  const rl = await rateLimit(`gw:claim:u:${user.id}`, 10, 3600);
+  if (!rl.ok) throw new HttpError(429, "Too many attempts. Please try again later.", "rate_limited");
+  const own = await ownEntry(user);
+  if (!own?.entry) throw new HttpError(404, "No giveaway entry found.", "not_found");
+  return saveWinnerLink(own.entry, user, tradeUrl, received);
+}
+
+export async function recordWinnerReply(actor: Actor, id: string, tradeUrl: string, received: Date) {
+  assertCan(actor, "giveaway.manage");
+  const e = await loadEntry(id);
+  const user = await db.user.findUniqueOrThrow({ where: { id: e.userId } });
+  await saveWinnerLink(e, user, tradeUrl, received, actor);
+}
 
 async function loadGiveaway(id: string): Promise<Giveaway> {
   const g = await db.giveaway.findUnique({ where: { id } });
@@ -457,7 +541,7 @@ export async function drawWinners(actor: Actor, id: string, reason: string): Pro
  * Replaces one winner (disqualified or unresponsive) with one newly drawn entry that takes the same rank.
  * The replaced entry is disqualified with the given reason if it was not already.
  */
-export async function redrawOne(actor: Actor, giveawayId: string, winnerEntryId: string, reason: string): Promise<{ replacedEntryId: string; newWinnerEntryId: string; rank: number }> {
+export async function redrawOne(actor: Actor, giveawayId: string, winnerEntryId: string, reason: string, expired = false): Promise<{ replacedEntryId: string; newWinnerEntryId: string; rank: number }> {
   assertCan(actor, "giveaway.manage");
   const why = reasonOf(reason);
   const g = await loadGiveaway(giveawayId);
@@ -465,13 +549,17 @@ export async function redrawOne(actor: Actor, giveawayId: string, winnerEntryId:
   const old = await loadEntry(winnerEntryId);
   if (old.giveawayId !== giveawayId || !old.wonAt || !old.winnerRank) throw new HttpError(409, "That entry is not a current winner of this giveaway.", "not_winner");
   if (old.deliveredAt) throw new HttpError(409, "The prize for this winner is already marked as delivered.", "delivered");
+  if (expired && old.tradeUrlEnc) throw new HttpError(409, "Trade link received. Refresh before continuing.", "claim_changed");
+  if (!old.tradeUrlEnc && !old.disqualifiedAt && old.emailEnc && (claimDeadline(old)?.getTime() ?? Infinity) > Date.now()) {
+    throw new HttpError(409, "Notify this winner and allow 24 hours for the link before replacing them.", "claim_pending");
+  }
   await reverifyBonuses(giveawayId);
 
   return db.$transaction(async (tx) => {
     const now = new Date();
     const released = await tx.giveawayEntry.updateMany({
-      where: { id: old.id, wonAt: { not: null }, deliveredAt: null },
-      data: { wonAt: null, winnerRank: null, ...(old.disqualifiedAt ? {} : { disqualifiedAt: now, disqualifiedReason: `Replaced as winner: ${why}`.slice(0, 500) }) },
+      where: { id: old.id, wonAt: old.wonAt, deliveredAt: null, tradeUrlEnc: old.tradeUrlEnc, winnerNotifiedAt: old.winnerNotifiedAt },
+      data: { wonAt: null, winnerRank: null, winnerNotifiedAt: null, ...(old.disqualifiedAt ? {} : { disqualifiedAt: now, disqualifiedReason: `Replaced as winner: ${why}`.slice(0, 500) }) },
     });
     if (released.count !== 1) throw new HttpError(409, "That entry is not a current winner of this giveaway.", "not_winner");
     const pool = await eligibleEntries(tx, giveawayId);
@@ -512,11 +600,12 @@ export async function markDelivered(actor: Actor, entryId: string, note: string 
   assertCan(actor, "giveaway.manage");
   const e = await loadEntry(entryId);
   if (!e.wonAt || e.disqualifiedAt) throw new HttpError(409, "Only a current winner can be marked as delivered.", "not_winner");
+  if (!e.tradeUrlEnc && !e.deliveredAt) throw new HttpError(409, "A trade link is required for delivery.", "missing_link");
   // The note is staff free text: refuse anything that looks like a trade link or an email so contact data stays encrypted.
   const clean = (note ?? "").trim().slice(0, 300);
   if (/tradeoffer|token=|@/i.test(clean)) throw new HttpError(400, "Do not put a trade link or an email address in the delivery note.", "validation");
   return db.$transaction(async (tx) => {
-    const after = await tx.giveawayEntry.update({ where: { id: entryId }, data: { deliveredAt: e.deliveredAt ?? new Date(), deliveryNote: clean || null } });
+    const after = await tx.giveawayEntry.update({ where: { id: entryId, wonAt: e.wonAt, disqualifiedAt: null }, data: { deliveredAt: e.deliveredAt ?? new Date(), deliveryNote: clean || null } });
     await audit({ ...logAs(actor), action: "giveaway.entry.delivered", subjectType: "GiveawayEntry", subjectId: entryId, after: { giveawayId: e.giveawayId, userId: e.userId, rank: e.winnerRank, hasNote: !!clean } }, tx);
     return after;
   });
@@ -559,6 +648,7 @@ export function startOfUtcDay(d = new Date()): Date {
 export type EntryRow = {
   id: string; userId: string; steamId: string | null; persona: string; userState: string | null;
   tickets: number; bonusTickets: number; bonusCheckedAt: Date | null; createdAt: Date; marketingOptIn: boolean;
+  hasLink: boolean; notifiedAt: Date | null; claimBy: Date | null;
   disqualifiedAt: Date | null; disqualifiedReason: string | null; wonAt: Date | null; winnerRank: number | null; deliveredAt: Date | null; deliveryNote: string | null;
   /** How many entries in this giveaway (including this one) came from the same hashed IP address. */
   sharedIp: number;
@@ -582,6 +672,7 @@ export async function listEntries(giveawayId: string, f: EntryFilters, page: { s
       return {
         id: e.id, userId: e.userId, steamId: u?.steamId ?? null, persona: u && u.state !== "DELETED" ? u.personaName : e.personaAtEntry, userState: u?.state ?? null,
         tickets: ticketsOf(e), bonusTickets: e.bonusTickets, bonusCheckedAt: e.bonusCheckedAt, createdAt: e.createdAt, marketingOptIn: e.marketingOptIn,
+        hasLink: !!e.tradeUrlEnc, notifiedAt: e.winnerNotifiedAt, claimBy: claimDeadline(e),
         disqualifiedAt: e.disqualifiedAt, disqualifiedReason: e.disqualifiedReason, wonAt: e.wonAt, winnerRank: e.winnerRank, deliveredAt: e.deliveredAt, deliveryNote: e.deliveryNote,
         sharedIp: e.ipHash ? sharedBy.get(e.ipHash) ?? 1 : 1,
       };
@@ -636,7 +727,7 @@ export async function purgeGiveawayContactData(now = new Date()): Promise<{ trad
   const old = (await db.giveaway.findMany({ where: { endsAt: { lt: cutoff } }, select: { id: true } })).map((g) => g.id);
   if (!old.length) return { tradeLinks: 0, emails: 0 };
   const [t, e] = await Promise.all([
-    db.giveawayEntry.updateMany({ where: { giveawayId: { in: old }, tradeUrlEnc: { not: "" } }, data: { tradeUrlEnc: "", ipHash: null } }),
+    db.giveawayEntry.updateMany({ where: { giveawayId: { in: old }, OR: [{ tradeUrlEnc: { not: "" } }, { ipHash: { not: null } }] }, data: { tradeUrlEnc: "", ipHash: null } }),
     db.giveawayEntry.updateMany({ where: { giveawayId: { in: old }, marketingOptIn: false, emailEnc: { not: "" } }, data: { emailEnc: "" } }),
   ]);
   return { tradeLinks: t.count, emails: e.count };
