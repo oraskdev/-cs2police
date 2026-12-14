@@ -1060,5 +1060,10 @@
   "/giveaway": {
     "title": "CS2-nyereményjáték",
     "description": "Vegyél részt a CS2Police ingyenes nyereményjátékán a Steam-fiókoddal. Nevezés előtt nézd meg a nyereményeket, a feltételeket és a határidőt."
+  },
+  "/news/a-singapore-major-title-for-furia-against-navi": {
+    "title": "A FURIA 3–1-re verte a NAVI-t a szingapúri Major döntőjében",
+    "description": "A NAVI az Infernón még szépített, de a FURIA 13–4-re nyert a Cache-en. Így alakult a négy pálya eredménye és a két csapat útja a döntőig.",
+    "body": "December 13-án a FURIA nyerte a PGL Major Singapore 2026 tornát. A brazil csapat 3–1-re győzte le a NAVI-t a három megnyert pályáig tartó döntőben. Az Infernón elszenvedett vereség után a Cache-en aratta a sorozat legnagyobb különbségű győzelmét.\n\n- FURIA — FalleN, YEKINDAR, yuurih, KSCERATO, molodoy\n- NAVI — Aleksib, b1t, iM, w0nderful, Makazze\n\n## Így dőlt el a cím\n\n[A NAVI mérkőzéslapja](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2790) szerint a FURIA előbb a Dust2-n nyert 13–5-re, majd az Ancienten 13–7-re. A NAVI-nak innen három pályát kellett volna nyernie egymás után. Az első lépés sikerült, az Infernón 13–8-ra győzött. Ez volt az egyetlen pálya, ahol a FURIA tíz körnél kevesebbet nyert.\n\nA Cache-en a FURIA 13–4-re győzött. A kilenckörös különbség meghaladta a Dust2-n elért nyolc és az Ancienten szerzett hat körös előnyt. A FURIA összesen 47 kört nyert, a NAVI pedig 29-et.\n\n## Második találkozó Szingapúrban\n\nA harmadik szakaszban december 3-án a FURIA már legyőzte a NAVI-t 2–1-re. A FURIA mindhárom sorozatát megnyerte, a NAVI-nak öt mérkőzés kellett a továbbjutáshoz.\n\nA FURIA a negyeddöntőben a Spirit ellen 2–1-re, az elődöntőben a The One ellen 2–0-ra nyert. A NAVI a FUT és a G2 ellen is 2–0-ra győzött. A Dust2 volt az első elveszített pályája az egyenes kieséses szakaszban.\n\nA NAVI közlése szerint a második helyért 170 000 amerikai dollárt kapott a csapat. A játékosok a 2027-es visszatérés előtt pihenőt tartanak."
   }
 }
