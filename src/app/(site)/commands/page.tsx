@@ -59,6 +59,13 @@ export default function CommandsIndexPage() {
             Typing a setting&apos;s name with no value prints its current value. Typing <code>find</code> followed by a word lists every command that mentions it, which is the quickest way to check whether a name from an old guide still exists.
           </p>
 
+          <h2>Lobby, match and practice commands</h2>
+          <p>Moving over from a CS:GO lobby? Invite your friends through Play. To change match rules, start a private practice session or use a server you control. The lobby leader cannot change Valve matchmaking rules.</p>
+          <ul>
+            <li>Start a private match with <Link href="/commands/mp-warmup-end">mp_warmup_end</Link>. Use <Link href="/commands/mp-restartgame">mp_restartgame</Link> when you want to reset the score.</li>
+            <li>Set up a <Link href="/guides/how-to-play-cs2-workshop-maps">Workshop practice map</Link>, then <Link href="/commands/bot-kick">clear bots</Link> or <Link href="/commands/bot-mimic">mirror your inputs</Link>.</li>
+            <li>In a live match, adjust your own <Link href="/commands/player-ping">team ping bind</Link> or <Link href="/commands/viewmodel-offset-x">viewmodel position</Link> without changing the server.</li>
+          </ul>
           <h2>What changed from CS:GO</h2>
           <p>Counter-Strike 2 kept the console but not every command. These are the changes that catch most people out when they paste an old config:</p>
           <ul>

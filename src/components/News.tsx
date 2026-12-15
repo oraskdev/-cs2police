@@ -1,3 +1,5 @@
+import { evidence } from "@/lib/fair-play";
+import { screenshotCredit } from "./NewsEvidence";
 import Link from "next/link";
 import Image from "next/image";
 import { newsImage, NEWS_AUTHOR, type Story } from "@/lib/news-media";
@@ -17,6 +19,7 @@ function Stamp({ date, lang }: { date: Date; lang: string }) {
 }
 
 export function NewsHeader({ item, lang = "en", label = "Published" }: { item: Story; lang?: string; label?: string }) {
+  const source = evidence(item.slug);
   const published = item.publishedAt ?? item.createdAt;
   return <>
     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
@@ -24,17 +27,25 @@ export function NewsHeader({ item, lang = "en", label = "Published" }: { item: S
       <span>{label} <Stamp date={published} lang={lang} /></span>
       {lang === "en" && +item.updatedAt - +published >= 60000 && <span>Updated <Stamp date={item.updatedAt} lang={lang} /></span>}
     </div>
-    <figure className="relative mt-5 overflow-hidden rounded-xl border border-line">
+    {source ? <figure className="mt-5 overflow-hidden rounded-xl border border-line">
+      <div className="relative">
+        <Image unoptimized loading="eager" fetchPriority="high" src={newsImage(item.slug)} alt={screenshotCredit(lang) + " " + source.domain}
+          width={source.image === "de" ? 944 : 1180} height={source.image === "de" ? 668 : 780}
+          className="h-auto w-full" />
+        <Image unoptimized src="/brand/mark.svg" alt="" width={36} height={36} className="absolute bottom-3 right-3 rounded-lg bg-black/80 p-1" />
+      </div>
+      <figcaption className="p-3 text-sm text-mute">{screenshotCredit(lang)} <bdi>{source.domain}</bdi> · 2026-12-15</figcaption>
+    </figure> : <figure className="relative mt-5 overflow-hidden rounded-xl border border-line">
       <Image unoptimized loading="eager" fetchPriority="high" width={1280} height={720} src={newsImage(item.slug)} alt="" className="h-auto w-full" />
       <figcaption className="absolute bottom-[4%] left-[2%] rounded bg-black/75 px-2 py-1 text-xs text-white">{illustrationLabel[lang.split("-")[0]] ?? illustrationLabel.en}</figcaption>
-    </figure>
+    </figure>}
   </>;
 }
 
 export function NewsCard({ item, href, lang = "en" }: { item: Story; href: string; lang?: string }) {
   const category = item.category === "explainer" ? "Explainer" : item.category === "analysis" ? "Analysis" : "";
   return <Link href={href} prefetch={false} className="panel panel-hover flex h-full min-w-0 flex-col overflow-hidden">
-    <Image unoptimized loading="lazy" src={newsImage(item.slug, true)} alt="" width={480} height={270} className="h-auto w-full" />
+    <Image unoptimized loading="lazy" src={newsImage(item.slug, true)} alt="" width={480} height={270} className="aspect-video w-full object-cover object-top" />
     <div className="flex grow flex-col p-5">
       {lang === "en" && category && <span className="eyebrow mb-2">{category}</span>}
       <h2 className="display text-lg font-semibold leading-snug">{item.title}</h2>

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { db } from "@/lib/db";
 import { FollowButton } from "@/components/esports/FollowButton";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { cache } from "react";
-import { pageMeta, breadcrumbLd } from "@/lib/seo";
+import { detailTitle, pageMeta, breadcrumbLd } from "@/lib/seo";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { MatchList } from "@/components/esports/MatchList";
@@ -23,9 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = await load((await params).slug);
   if (!d) return { title: "Page not found", robots: { index: false, follow: false } };
   const title = tournamentTitle(d.t);
-  const year = d.t.beginAt ? ` ${d.t.beginAt.getUTCFullYear()}` : "";
+  const year = d.t.beginAt && !title.includes(String(d.t.beginAt.getUTCFullYear())) ? ` ${d.t.beginAt.getUTCFullYear()}` : "";
   const desc = `${title}${year}: CS2 tournament dates${d.t.tier ? `, ${TIER_LABEL[d.t.tier] ?? d.t.tier}` : ""}${d.t.prizepool ? ", prize pool" : ""}, teams, match schedule and results. Data from PandaScore.`;
-  return pageMeta({ title: `${title}: CS2 Schedule & Results`, description: desc.slice(0, 160), path: `/esports/tournaments/${d.t.slug}`, noindex: !d.indexable });
+  return pageMeta({ title: detailTitle(title, ": CS2 Schedule & Results", ": CS2 Results", " – CS2"), description: desc.slice(0, 160), path: `/esports/tournaments/${d.t.slug}`, noindex: !d.indexable });
 }
 
 export default async function TournamentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,7 +35,14 @@ export default async function TournamentPage({ params }: { params: Promise<{ slu
   const { t, matches, teams, winner } = d;
   const path = `/esports/tournaments/${t.slug}`;
   const title = tournamentTitle(t);
-  const status = await readStatus("tournaments");
+  const [status, more] = await Promise.all([
+    readStatus("tournaments"),
+    t.leagueName ? db.esportsTournament.findMany({
+      where: { leagueName: t.leagueName, slug: { not: t.slug } }, take: 4,
+      orderBy: [{ beginAt: "desc" }, { slug: "asc" }],
+      select: { name: true, slug: true, leagueName: true, serieName: true },
+    }).catch(() => []) : [],
+  ]);
   const upcoming = matches.filter((m) => m.status === "not_started" || m.status === "running" || m.status === "postponed");
   const done = matches.filter((m) => m.status === "finished" || m.status === "canceled").reverse();
   const facts: [string, React.ReactNode][] = [
@@ -79,6 +87,10 @@ export default async function TournamentPage({ params }: { params: Promise<{ slu
         <h2 className="text-2xl font-bold">Results</h2>
         <div className="panel mt-3 px-4 py-1"><MatchList matches={done} showTournament={false} empty="No results are stored for this tournament yet." /></div>
       </section>
+      {more.length > 0 && <nav aria-label="Related tournaments" className="mt-8">
+        <h2 className="text-xl font-bold">More from {t.leagueName}</h2>
+        <ul>{more.map((x) => <li key={x.slug}><Link prefetch={false} href={"/esports/tournaments/" + x.slug} className="inline-flex min-h-11 items-center text-blue-2 hover:underline">{tournamentTitle(x)}</Link></li>)}</ul>
+      </nav>}
       <EsportsCredit status={status} />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Esports", path: "/esports" }, { name: "Tournaments", path: "/esports/tournaments" }, { name: t.name, path }])} />
       {ld.map((x, i) => <JsonLd key={i} data={x} />)}

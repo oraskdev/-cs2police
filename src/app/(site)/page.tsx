@@ -21,7 +21,7 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const count = (await visibleTools()).length;
   return withAlternates(pageMeta({
-    title: `${SITE_NAME} — Free CS2 Report Tool & Steam Profile Checker`,
+    title: `${SITE_NAME} — CS2 Mass Report, Free Tools & Steam Checks`,
     absoluteTitle: true,
     ogTitle: "CS2 report tools and Steam name skin rewards",
     description: `Use ${count} free CS2 tools to check Steam profiles and VAC bans or prepare a cheater report. Earn recurring skin rewards with CS2Police.com in your Steam name.`,
@@ -32,8 +32,8 @@ export async function generateMetadata() {
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
 
 const FAQ = [
-  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) is the stronger option: twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
-  { q: "Why is a mass report the best way to punish a cheater?", a: "One report is a single note. A mass report repeats the same case twenty times, five at a time, so the report is harder to ignore. It also saves the case and watches the account for 90 days. You get a notification if a ban shows up on the public Steam record. Only Valve issues the ban." },
+  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) includes twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
+  { q: "Can a CS2 mass report guarantee a ban?", a: "No. Only Valve can issue a VAC ban. Report counts alone do not prove misconduct, and a later public ban does not establish which report led to it." },
   { q: "Will I be told if they get banned?", a: "Yes, on a paid mass report. We re-check the public ban record for 90 days and notify you if a VAC ban, game ban or community ban appears. A single free report does not include that follow-up." },
   { q: "How do Steam name rewards work?", a: "Enroll with CS2Police.com in your Steam display name. CS2Police checks your name automatically, even when the game is closed. Each verified hour earns $0.01 in skin credit. After 168 verified hours, you can redeem $1.68 in credit for a CS2 skin sent through Steam. Keep the tag to start earning toward the next reward after each completed cycle. A confirmed missing tag resets unfinished progress." },
   { q: "Is CS2Police affiliated with Valve, Steam or the police?", a: "No. It is an independent community service. The name is a nod to fair play, not a claim of authority." },
@@ -118,7 +118,7 @@ export default async function Home() {
           <ol className="grid gap-4 md:grid-cols-3">
             {[
               ["01", "Verify the account", "Paste a profile link or SteamID. We confirm the account through the official Steam Web API and show its public ban record."],
-              ["02", "File the report", "Report Now sends one report. Mass Report is the stronger option: twenty reports on the same player, five at a time, for $2.99."],
+              ["02", "File the report", "Report Now sends one report. Mass Report includes twenty reports on the same player, five at a time, for $2.99."],
               ["03", "We follow the ban", "A paid mass report saves the case to your account. We watch the public ban record for 90 days and notify you if a ban appears."],
             ].map(([n, t, d]) => (
               <li key={n} className="panel relative overflow-hidden p-6">
@@ -133,7 +133,7 @@ export default async function Home() {
         </section>
 
         <section className="pt-20" aria-labelledby="mass-h">
-          <SectionHead eyebrow="Mass Report" title="The best option when a cheater needs to be punished" lead="One report is a single note. A mass report repeats it, saves the case, and stays on the account until a ban shows up or 90 days pass." />
+          <SectionHead eyebrow="Mass Report" title="What does a CS2 mass report include?" lead="Compare the free report with the paid case and 90-day follow-up. Report volume cannot guarantee a ban." />
           <h2 id="mass-h" className="sr-only">Why mass report</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {[
@@ -182,7 +182,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow">FAQ</p>
               <h2 id="faq-h" className="mt-2 text-2xl font-bold md:text-3xl">Straight answers</h2>
-              <p className="mt-3 text-mute">One report records what you saw. A mass report is how you push a cheater harder and get told if a ban lands.</p>
+              <p className="mt-3 text-mute">One report records what you saw. Mass Report includes a saved case and 90 days of public ban checks.</p>
             </div>
             <div>
               {FAQ.map((f) => (

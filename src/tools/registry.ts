@@ -1,3 +1,4 @@
+import { contextLinks } from "./context-links";
 import { viewer } from "./groups/viewer.meta";
 import { workshopTools } from "./workshop/meta";
 import type { ToolMeta, ToolCategory } from "./types";
@@ -14,7 +15,10 @@ import { researchTools } from "./groups/research.meta";
 import { trainingTools } from "./groups/training.meta";
 
 /** Single source of truth for every tool page. Group files own their own metadata. */
-export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools, ...expansionTools, ...researchTools, viewer, ...trainingTools, ...workshopTools].map(withFreeKeywords);
+export const ALL_TOOLS: ToolMeta[] = [...steamTools, ...sensTools, ...configTools, ...gameplayTools, ...practiceTools, ...dataTools, ...faceitTools, ...expansionTools, ...researchTools, viewer, ...trainingTools, ...workshopTools].map(withFreeKeywords).map((tool) => {
+  const links = contextLinks[tool.slug];
+  return links ? { ...tool, related: [...new Set([...tool.related, ...links])] } : tool;
+});
 
 const bySlug = new Map(ALL_TOOLS.map((t) => [t.slug, t]));
 if (bySlug.size !== ALL_TOOLS.length) {

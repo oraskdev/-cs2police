@@ -2,10 +2,10 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "nvidia-reflex-and-amd-anti-lag-in-cs2",
-  title: "NVIDIA Reflex and AMD Anti-Lag 2 in CS2: What to Enable",
-  description: "NVIDIA Reflex and AMD Anti-Lag 2 in CS2: what each latency setting does, when to enable it, how it pairs with V-Sync and G-Sync, and the 2023 ban story.",
+  title: "CS2 Reflex 2, NVIDIA Low Latency and AMD Anti-Lag 2",
+  description: "Looking for Reflex 2 in CS2? Find the NVIDIA Reflex Low Latency and AMD Anti-Lag 2 settings and decide when to use Enabled or Enabled + Boost.",
   category: "optimization",
-  summary: "NVIDIA Reflex Low Latency and AMD Anti-Lag 2 are in-game settings under Settings > Video > Advanced Video that reduce the delay between your input and the frame that shows it. Enabling the one that matches your graphics card is safe and is what Valve's own guidance assumes. The VAC bans of October 2023 were caused by AMD's earlier driver-level Anti-Lag+, which was withdrawn; Anti-Lag 2 is a different, game-integrated feature that Valve added on 22 May 2024.",
+  summary: "If you’re looking for NVIDIA Reflex 2 in CS2, check the exact label under Settings > Video > Advanced Video. The NVIDIA Reflex Low Latency control manages the render queue. Selecting Enabled + Boost alone does not confirm that Reflex 2 Frame Warp is active. On supported AMD cards, look for AMD Anti-Lag 2.",
   body: `## What these settings are for
 
 Between a mouse click and the picture changing on your monitor, several things happen in sequence: the game reads the input, the CPU simulates and prepares a frame, the graphics card renders it, and the display shows it. The total is usually called system latency.
@@ -92,5 +92,5 @@ For the wider picture of frame caps and video options, continue with [best CS2 s
   relatedTools: ["cs2-frame-time-calculator", "cs2-fps-optimizer", "cs2-hardware-settings-advisor", "reaction-time-test"],
   relatedGuides: ["best-cs2-settings-for-fps", "cs2-video-settings-explained", "how-to-show-fps-and-network-stats-in-cs2"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-15",
 };

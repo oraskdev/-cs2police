@@ -2,8 +2,8 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "cs2-sub-tick-explained",
-  title: "How CS2 Sub-Tick Works on 64-Tick Servers",
-  description: "What happens between server ticks when you move, fire or throw a grenade? See how CS2 timestamps inputs and which settings affect what you feel in a match.",
+  title: "CS2 Subtick Explained – Input Timing on 64-Tick Servers",
+  description: "CS2 timestamps inputs between ticks. Learn why a 64-tick server can record when you clicked and how latency affects the replay you see.",
   category: "optimization",
   summary: "CS2 servers still simulate the game 64 times per second, but each of your inputs is sent with a precise timestamp, so the server knows the exact moment within a tick that you moved, shot or threw a grenade. Valve's stated goal is that tick rate no longer matters for moving, shooting or throwing. There is no sub-tick setting to enable and no 128-tick option on official servers; what you can control is your frame rate and your connection quality.",
   body: `## Ticks, briefly
@@ -101,5 +101,5 @@ Third-party platforms and community servers operate their own servers with their
   relatedTools: ["cs2-frame-time-calculator", "cs2-round-timers", "cs2-console-commands", "reaction-time-test"],
   relatedGuides: ["how-to-show-fps-and-network-stats-in-cs2", "cs2-launch-options-that-still-work", "cs2-utility-basics"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-15",
 };

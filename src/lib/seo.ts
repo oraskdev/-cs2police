@@ -15,6 +15,11 @@ export function abs(path: string): string {
 
 type PageSeo = { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article"; publishedTime?: string; modifiedTime?: string; ogTitle?: string; absoluteTitle?: boolean };
 
+/** Keep identifying names intact. Prefer the most informative suffix that fits. */
+export function detailTitle(name: string, ...suffixes: string[]): string {
+  return suffixes.map((suffix) => name + suffix).find((title) => title.length <= 65) ?? name;
+}
+
 /** Uniform metadata: self-referencing canonical, OG/Twitter cards with a unique generated preview image. */
 export function pageMeta(input: PageSeo): Metadata {
   const o = input.noindex ? undefined : OVERRIDES[input.path];
@@ -22,7 +27,7 @@ export function pageMeta(input: PageSeo): Metadata {
   const url = abs(p.path);
   const og = `${ORIGIN}/og?title=${encodeURIComponent(p.ogTitle ?? p.title)}`;
   return {
-    title: p.absoluteTitle ? { absolute: p.title } : p.title,
+    title: p.absoluteTitle || p.title.length + SITE_NAME.length + 3 > 65 ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: { canonical: url, languages: { en: url, "x-default": url } },
     robots: p.noindex ? { index: false, follow: false, nocache: true } : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },

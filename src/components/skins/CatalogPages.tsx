@@ -8,7 +8,7 @@ import type { SkinCatalogItem } from "@prisma/client";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
-import { hubFacets, isIndexable, itemPath, searchCatalog, variantPrices, type CatalogKind, type HubFilters, type VariantPrice } from "@/lib/skins/catalog";
+import { hubFacets, nearbyItems, isIndexable, itemPath, searchCatalog, variantPrices, type CatalogKind, type HubFilters, type VariantPrice } from "@/lib/skins/catalog";
 import { MIN_CHART_DAYS, historyDayCounts, priceHistory } from "@/lib/skins/history";
 import { priceStatus } from "@/lib/prices";
 import { thumb } from "@/tools/research/shared";
@@ -101,9 +101,17 @@ export function describeItem(d: DetailData): string {
   const i = d.item;
   const low = d.variants.filter((v) => v.cents !== null).sort((a, b) => a.cents! - b.cents!)[0];
   const price = low ? ` Current Skinport price from ${usd(low.cents!)}.` : "";
-  if (i.kind === "sticker") return `${i.name.replace(/^Sticker \| /, "")}: ${i.rarity ?? ""} CS2 sticker${i.tournament ? ` from ${i.tournament}` : ""}${i.crates[0] ? ` (${i.crates[0]})` : ""}.${price}`.slice(0, 160);
-  const src = [...i.collections, ...i.crates][0];
-  return `${i.name}: ${i.rarity ?? ""} ${i.category?.toLowerCase() ?? "skin"}${src ? ` from ${src}` : ""}${i.minFloat !== null && i.maxFloat !== null ? `, float ${i.minFloat}–${i.maxFloat}` : ""}.${price}`.slice(0, 160);
+  const sticker = i.kind === "sticker";
+  const name = i.name.replace(/^Sticker \| /, "");
+  const category = sticker ? "CS2 sticker" : i.category?.toLowerCase() ?? "skin";
+  const base = name + " – " + [i.rarity, category].filter(Boolean).join(" ");
+  const source = sticker ? i.tournament ?? i.crates[0] : i.collections[0] ?? i.crates[0];
+  const range = !sticker && i.minFloat !== null && i.maxFloat !== null ? ", float " + i.minFloat + "–" + i.maxFloat : "";
+  const variants = [source && " from " + source + range, range, ""];
+  const text = variants.filter((part) => part != null).map((part) => base + part + "." + price)
+    .find((line) => line.length <= 165) ?? name + " – " + category + ".";
+  if (text.length >= 100) return text;
+  return text + (sticker ? " Check the artwork and compare similar stickers before buying." : " Compare available variants and check the item artwork.");
 }
 
 export async function Detail({ d, locale = "en" }: { d: DetailData; locale?: Locale }) {
@@ -111,6 +119,7 @@ export async function Detail({ d, locale = "en" }: { d: DetailData; locale?: Loc
   const i = d.item;
   const K = { base: localizedPath(locale, KIND[i.kind as CatalogKind].base), plural: i.kind === "skin" ? copy.skins : copy.stickers };
   const ps = await priceStatus();
+  const related = d.indexable && locale === "en" ? await nearbyItems(i).catch(() => []) : [];
   const display = i.kind === "sticker" ? i.name.replace(/^Sticker \| /, "") : i.name;
   const priced = d.variants.filter((v) => v.cents !== null || v.minCents !== null);
   const facts: [string, React.ReactNode][] = [];
@@ -187,6 +196,12 @@ export async function Detail({ d, locale = "en" }: { d: DetailData; locale?: Loc
         ) : <p className="mt-2 text-mute">{locale === "en" ? <>We record one price per day for items above a minimum price and for any item someone follows (add it to your wishlist to start its history). A chart appears here once at least {MIN_CHART_DAYS} days have been recorded.</> : interpolate(copy.noHistory, { days: MIN_CHART_DAYS })}</p>}
       </section>
 
+      {related.length > 0 && <nav aria-label="Compare items" className="mt-8">
+        <h2 className="text-xl font-bold">Compare similar {K.plural.toLowerCase()}</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">{related.map((x) => (
+          <li key={x.slug}><Link prefetch={false} className="panel panel-hover block p-3 text-blue-2" href={itemPath({ kind: i.kind, slug: x.slug })}>{x.name}</Link></li>
+        ))}</ul>
+      </nav>}
       <section className="mt-8 flex flex-wrap gap-2">
         <Link href="/skins/portfolio#wishlist" className="btn btn-ghost" rel="nofollow">{copy.wishlist}</Link>
         <Link href={K.base} className="btn btn-ghost">{locale === "en" ? `All ${K.plural.toLowerCase()}` : copy.allItems}</Link>

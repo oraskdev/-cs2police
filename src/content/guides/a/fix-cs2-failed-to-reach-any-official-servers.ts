@@ -2,8 +2,8 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "fix-cs2-failed-to-reach-any-official-servers",
-  title: "Fix CS2 Failed to Reach Any Official Servers Error Safely",
-  description: "CS2 says it failed to reach any official servers or hangs on connecting to the CS2 network? Check service status first, then Steam, VPN, firewall and router.",
+  title: "CS2 Matchmaking Failed to Reach Any Official Servers",
+  description: "Check Steam server status before changing network settings. Follow these steps to isolate CS2 matchmaking errors on your PC, router or connection.",
   category: "troubleshooting",
   summary: "This error means your game could not get a response from Valve's matchmaking network. First check whether the service itself is down, because then no local fix will help. If the service is up, restart Steam, turn off any VPN or proxy, let your firewall re-learn Steam and CS2, and restart your router before looking at ports or your ISP.",
   body: [
@@ -117,5 +117,5 @@ export const guide: Guide = {
   relatedTools: ["status", "cs2-player-count", "cs2-error-code-finder"],
   relatedGuides: ["fix-cs2-packet-loss-and-high-ping", "fix-vac-was-unable-to-verify-your-game-session", "how-to-verify-cs2-game-files-and-clean-reinstall"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-15",
 };

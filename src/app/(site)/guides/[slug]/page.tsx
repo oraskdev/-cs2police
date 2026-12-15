@@ -1,3 +1,4 @@
+import { neighbours } from "@/lib/neighbours";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -25,7 +26,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = getGuide((await params).slug);
   if (!g) notFound();
   const tools = g.relatedTools.map(getTool).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
-  const related = g.relatedGuides.map(getGuide).filter((x): x is NonNullable<typeof x> => !!x);
+  const nearby = neighbours(GUIDES.filter((x) => x.category === g.category), (x) => x.slug === g.slug);
+  const related = [...new Set([...g.relatedGuides, ...nearby.map((x) => x.slug)])].map(getGuide).filter((x): x is NonNullable<typeof x> => !!x);
   const path = `/guides/${g.slug}`;
   return (
     <div className="container-x pb-8 pt-6 md:pt-10">

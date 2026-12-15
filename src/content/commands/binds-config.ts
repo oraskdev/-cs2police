@@ -271,7 +271,7 @@ export const bindsConfigCommands = define("binds-config", [
   {
     name: "player_ping",
     type: "command",
-    summary: "player_ping places a ping marker at the spot you are looking at, visible to your team; it is bound to Mouse3 by default.",
+    summary: "player_ping marks a spot for teammates in CS2. Use bind mouse3 player_ping to restore the default ping or replace mouse3 with another key.",
     details: [
       "A ping is a quick, silent way to point at something: a position to watch, a dropped weapon, the spot where you saw an enemy. The command creates the marker where your crosshair is aimed. Valve's default layout assigns it to the middle mouse button.",
       "Pings work best alongside a short voice or radio call, since the marker shows where but not what. They are especially useful when playing with people who do not share your language or your names for map locations. If the middle mouse button is awkward to press during a fight, or you use it for something else, move the command to a key you can reach easily. If you find other players' pings noisy, the game has a setting to quieten them; you do not need to unbind your own.",

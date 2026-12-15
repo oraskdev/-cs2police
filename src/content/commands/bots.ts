@@ -152,7 +152,7 @@ export const botCommands = define("bots", [
     values: "0 off; otherwise the index of the player whose inputs the bots copy (1 is normally the host)",
     cheats: true,
     server: true,
-    summary: "bot_mimic 1 makes bots copy your own inputs, moving, jumping and firing as you do, on a server with sv_cheats 1.",
+    summary: "bot_mimic 1 copies the inputs of player 1, usually the host. Use sv_cheats 1 on a private CS2 practice server and bot_mimic 0 to stop.",
     details: [
       "When enabled, bots stop acting on their own and replay the player's input: walk forward and they walk forward, crouch and they crouch, fire and they fire. The game describes it as the bot using the user commands of a player chosen by index, which is why the usual value is 1: on a local game that is you.",
       "It is a positioning tool. To get a bot into an exact pose, such as crouched behind a box, jumping at a doorway or standing on a ledge, turn mimic on, perform the movement yourself and then turn it off and freeze the bot with bot_stop. This is how players set up targets for one-way smoke tests and for checking which parts of a model are visible from an angle. Because the bot fires when you fire, stand somewhere safe or enable god mode first.",

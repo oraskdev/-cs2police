@@ -42,7 +42,7 @@ describe("GUIDES_C", () => {
       expect(CATEGORIES.has(g.category)).toBe(true);
       expect(g.summary.length).toBeGreaterThan(80);
       expect(g.published).toBe("2026-12-09");
-      expect(g.updated).toBe("2026-12-09");
+      expect(g.updated).toBe(g.slug === "how-to-play-cs2-workshop-maps" ? "2026-12-15" : "2026-12-09");
     });
 
     it("has a body of at least 550 words with sections, no H1 and no HTML", () => {

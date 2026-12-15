@@ -6,7 +6,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-premier-rating-calculator",
     "name": "CS2 Premier Rating Calculator",
     "cat": "gameplay",
-    "summary": "Project a Premier rating from your current rating and the win/loss amounts shown by the game.",
+    "summary": "Project your CS2 Premier rating using the gains and losses shown before a match. Compare a winning streak with a mixed run of results.",
     "mode": "calc",
     "fields": [
       {
@@ -142,7 +142,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-kd-calculator",
     "name": "CS2 K/D Ratio Calculator",
     "cat": "gameplay",
-    "summary": "Calculate kills per death and kill differential from your own match or season totals.",
+    "summary": "Calculate your CS2 kill-to-death ratio and kill differential from scoreboard totals. Check what happens when you finish with zero deaths.",
     "mode": "calc",
     "fields": [
       {
@@ -166,7 +166,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-adr-calculator",
     "name": "CS2 ADR Calculator",
     "cat": "gameplay",
-    "summary": "Calculate average damage per round using match damage and rounds played.",
+    "summary": "Calculate CS2 average damage per round from enemy damage and rounds played. Compare your ADR across maps of different lengths.",
     "mode": "calc",
     "fields": [
       {
@@ -190,7 +190,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-kast-calculator",
     "name": "CS2 KAST Calculator",
     "cat": "gameplay",
-    "summary": "Calculate the percentage of rounds with a kill, assist, survival or traded death.",
+    "summary": "Calculate CS2 KAST from the rounds with a kill, assist, survival or trade. See how many rounds missed all four conditions.",
     "mode": "calc",
     "fields": [
       {
@@ -214,7 +214,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-headshot-percentage-calculator",
     "name": "CS2 Headshot Percentage Calculator",
     "cat": "gameplay",
-    "summary": "Calculate the share of kills that were headshot kills.",
+    "summary": "Find your CS2 headshot percentage from headshot kills and total kills. See the remaining kill count and compare two sessions.",
     "mode": "calc",
     "fields": [
       {
@@ -238,7 +238,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-win-rate-calculator",
     "name": "CS2 Win Rate Calculator",
     "cat": "gameplay",
-    "summary": "Calculate match win rate including draws and see how many results are in your sample.",
+    "summary": "Enter wins, losses and draws to check your CS2 win rate. See the full match count and how tied games change your percentage.",
     "mode": "calc",
     "fields": [
       {
@@ -328,7 +328,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "steam-market-fee-calculator",
     "name": "Steam Market Fee Calculator",
     "cat": "economy",
-    "summary": "Estimate the Steam buyer fee, publisher fee and total from a seller-receives amount.",
+    "summary": "Estimate the Steam Community Market buyer total from your seller amount. See Steam and publisher fees separately, including minimum fees.",
     "mode": "calc",
     "fields": [
       {
@@ -363,7 +363,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-skin-wear-checker",
     "name": "CS2 Skin Wear Eligibility Checker",
     "cat": "economy",
-    "summary": "Check which exterior grades can exist within a particular skin's minimum and maximum float range.",
+    "summary": "Check which CS2 exteriors are possible for a skin float range. Test the boundaries between Factory New, Minimal Wear and other grades.",
     "mode": "calc",
     "fields": [
       {
@@ -391,7 +391,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-skin-portfolio-profit-calculator",
     "name": "CS2 Skin Portfolio Profit Calculator",
     "cat": "economy",
-    "summary": "Calculate net proceeds and realized or hypothetical profit from your entered purchase and sale amounts.",
+    "summary": "Estimate net proceeds, profit or loss and return on a CS2 skin after marketplace fees, purchase price and extra costs.",
     "mode": "calc",
     "fields": [
       {
@@ -438,7 +438,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-loadout-budget-builder",
     "name": "CS2 Skin Loadout Budget Builder",
     "cat": "economy",
-    "summary": "Build a custom cosmetic shopping list with your own quoted prices and see whether it fits your budget.",
+    "summary": "Build a CS2 cosmetic loadout with your own item prices. Track the total in dollars and see how much of your budget remains.",
     "mode": "records",
     "recordType": "budget",
     "formula": "Sum of entered item prices; remaining budget = budget \u2212 sum."
@@ -472,7 +472,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-bottleneck-calculator",
     "name": "CS2 CPU vs GPU Frame-Time Estimator",
     "cat": "config",
-    "summary": "Compare measured CPU and GPU frame times to see which is the slower stage in your benchmark.",
+    "summary": "Compare CPU and GPU frame times from a CS2 benchmark. Estimate the slower stage, frame-time gap and theoretical FPS ceiling.",
     "mode": "calc",
     "fields": [
       {
@@ -513,7 +513,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-refresh-rate-test",
     "name": "CS2 Refresh Rate Test",
     "cat": "config",
-    "summary": "Estimate browser animation refresh frequency from requestAnimationFrame intervals.",
+    "summary": "Measure how often your browser draws frames. Compare the observed refresh rate and median frame interval with your monitor settings.",
     "mode": "browser",
     "testType": "refresh",
     "formula": "Median frame interval converted to frames per second. Browser throttling and display settings affect the result."
@@ -531,7 +531,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "mouse-click-speed-test",
     "name": "Mouse Click Speed Test",
     "cat": "gameplay",
-    "summary": "Measure clicks per second in a timed five-second browser test.",
+    "summary": "Measure clicks per second in a five-second browser test. Check the total click count and compare repeated trials on the same mouse.",
     "mode": "browser",
     "testType": "click",
     "formula": "Count physical pointer-down events during five seconds and divide by five."
@@ -549,7 +549,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-fps-cap-calculator",
     "name": "CS2 FPS Cap Calculator",
     "cat": "config",
-    "summary": "Compare your measured FPS to a chosen cap and display refresh rate, then calculate the frame-time budget.",
+    "summary": "Compare your measured CS2 FPS with a proposed frame cap. See how the frame budget in milliseconds compares with one monitor refresh.",
     "mode": "calc",
     "fields": [
       {
@@ -621,7 +621,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-weapon-comparison",
     "name": "CS2 Weapon Comparison",
     "cat": "gameplay",
-    "summary": "Compare two in-game buy-menu items by price, category and side using the existing reviewed CS2 price data.",
+    "summary": "Compare two CS2 buy-menu entries by in-game price, category and team. See how the difference affects the credits left for the round.",
     "mode": "weapons",
     "formula": "Uses the repository's existing CS2 buy-menu price table. Damage and recoil are not included.",
     "source": [
@@ -642,7 +642,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "cs2-practice-routine-generator",
     "name": "CS2 Daily Practice Routine Generator",
     "cat": "gameplay",
-    "summary": "Choose your time budget and focus area to generate a structured practice session.",
+    "summary": "Build a timed CS2 practice plan for your available minutes. Divide a session into warmup, a focused drill and a short review.",
     "mode": "routine",
     "formula": "Allocates a user-selected number of minutes among warm-up, drills and review."
   },
@@ -677,7 +677,7 @@ export const EXPANSION: ExpansionSpec[] = [
     "slug": "steam-level-xp-calculator",
     "name": "Steam Level XP Calculator",
     "cat": "steam",
-    "summary": "Calculate XP needed between two Steam levels using the standard level-band progression.",
+    "summary": "Estimate the XP needed to move between two Steam levels, including changes in the XP cost when you enter the next ten-level band.",
     "mode": "calc",
     "fields": [
       {

@@ -153,7 +153,7 @@ export const COMMAND_INDEX: CommandSearchItem[] = [
   "slug": "viewmodel-offset-x",
   "category": "viewmodel",
   "type": "cvar",
-  "summary": "viewmodel_offset_x moves your weapon model left or right on screen, from -2 to 2.5; the default is 1.",
+  "summary": "viewmodel_offset_x in CS2 moves the on-screen model horizontally. Try 2.5 for the outer limit or enter 1 to reset. The range is -2 to 2.5.",
   "defaultValue": "1",
   "requiresCheats": false
  },
@@ -759,7 +759,7 @@ export const COMMAND_INDEX: CommandSearchItem[] = [
   "slug": "player-ping",
   "category": "binds-config",
   "type": "command",
-  "summary": "player_ping places a ping marker at the spot you are looking at, visible to your team; it is bound to Mouse3 by default.",
+  "summary": "player_ping marks a spot for teammates in CS2. Use bind mouse3 player_ping to restore the default ping or replace mouse3 with another key.",
   "requiresCheats": false
  },
  {
@@ -1072,7 +1072,7 @@ export const COMMAND_INDEX: CommandSearchItem[] = [
   "slug": "bot-mimic",
   "category": "bots",
   "type": "cvar",
-  "summary": "bot_mimic 1 makes bots copy your own inputs, moving, jumping and firing as you do, on a server with sv_cheats 1.",
+  "summary": "bot_mimic 1 copies the inputs of player 1, usually the host. Use sv_cheats 1 on a private CS2 practice server and bot_mimic 0 to stop.",
   "defaultValue": "0",
   "requiresCheats": true
  },

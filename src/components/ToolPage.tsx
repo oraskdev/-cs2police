@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { ToolMeta } from "@/tools/types";
 import { DEPARTMENT_LABEL } from "@/tools/types";
 import { departmentPath } from "@/tools/departments";
+import { reading } from "./tool-reading";
 import { relatedTools } from "@/tools/registry";
 import Link from "next/link";
 import { freeToolDescription } from "@/tools/free-seo";
@@ -128,6 +129,14 @@ export function ToolPage({ tool, children, notice, locale = "en", before }: { to
         </aside>
       </div>
 
+      {en && live && reading[tool.slug] && (
+        <nav className="panel mt-8 p-5" aria-label="Further reading">
+          <h2 className="text-lg font-semibold">Guides and references</h2>
+          <ul className="mt-2">{reading[tool.slug].map(([href, label]) => (
+            <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-10 items-center text-blue-2 hover:underline">{label}</Link></li>
+          ))}</ul>
+        </nav>
+      )}
       {related.length > 0 && (
         <section className="mt-14" aria-labelledby="related-h">
           <h2 id="related-h" className="text-2xl font-bold">{t("tool.related", "Related tools")}</h2>

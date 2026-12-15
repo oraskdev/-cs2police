@@ -1,0 +1,141 @@
+{
+  "cs2-premier-rating-calculator": [
+    "Write down both numbers from the Premier screen before you play. If a win adds 120 and a loss costs 160, splitting two matches leaves you 40 points down. Even a perfectly even record can move your rating. Update the assumptions whenever the game displays new stakes, especially around a promotion."
+  ],
+  "faceit-elo-calculator": [
+    "Use a recent change from a match with comparable team ratings. An underdog win may be worth more than a win against a weaker side. A one-point change can also cross a level boundary. Keep both the numerical Elo and the badge when comparing two possible runs."
+  ],
+  "cs2-rank-comparison": [
+    "Enter the same two players in the same order on both platforms. A positive gap means the second player leads on that ladder. If the signs disagree, look at the dates and number of recent games on each platform. There is no single exchange rate between Premier and FACEIT."
+  ],
+  "cs2-kd-calculator": [
+    "Combine two maps by adding kills and deaths first. A 10 to 5 map followed by a 10 to 15 map produces 20 kills and 20 deaths overall. Averaging the individual ratios gives too much weight to the shorter sample. Compare the differential as well as the ratio. An unbeaten opening stretch can leave the deaths field at zero. Use the kill count and differential until there is a denominator for the ratio."
+  ],
+  "cs2-adr-calculator": [
+    "Read damage dealt to opponents from a consistent source and include overtime rounds. Suppose you finish one map with 800 damage in ten rounds and the next with 1200 in twenty. The combined figure is 2000 divided by thirty, about 66.7 ADR. Simply averaging the two map averages would give 70. If your source only gives rounded averages, recover the original damage totals before combining the results."
+  ],
+  "cs2-kast-calculator": [
+    "Make one mark for each round where any condition was met. A kill and an assist followed by survival still contribute just one mark. Two demo services can use different trade windows, so keep the same rule for the entire sample. Review rounds without a mark to understand where support was missing."
+  ],
+  "cs2-headshot-percentage-calculator": [
+    "Use kills finished with a headshot, excluding ordinary hits that dealt damage without ending the engagement. A round with no kills adds nothing to either count. Compare samples with similar roles. A change in the types of encounters can alter this percentage even when accuracy stays steady. With only four kills, one more headshot in place of a regular kill changes the figure by twenty-five percentage points."
+  ],
+  "cs2-win-rate-calculator": [
+    "Consider ten matches with five wins, three losses and two draws. The overall rate is half, while a calculation based only on decisive games would give five out of eight. Check the treatment of ties when comparing this result with a leaderboard and keep remakes outside the sample."
+  ],
+  "cs2-match-statistics-dashboard": [
+    "Give each match a short label containing the map and queue. Enter the final scoreboard totals once, including overtime. If you enter one half separately and later add the complete result, the early rounds will have double weight. Review the dated entries before interpreting a sudden jump.",
+    "Suppose the first match shows 900 damage over 15 rounds and the next shows 2100 over 25 rounds. The dashboard should show 3000 damage over 40 rounds, or 75 ADR. The longer second game contributes more of the sample. Compare this with the two individual figures of 60 and 84. Their simple average is 72 and answers a different question about a typical match."
+  ],
+  "cs2-skin-price-comparison": [
+    "Match the full item name, wear and edition before comparing quotes. A small saving disappears if one listing includes fees and another adds them later. Keep cash prices and Steam Wallet prices separate, since a wallet balance cannot necessarily be withdrawn at the displayed value.",
+    "Suppose a listing at $21 adds $2 at checkout, while a second listing at $22 includes its fees. Enter 23 and 22. The second offer is cheaper by a dollar. Now compare the cached reference separately. A gap may reflect the time of collection, item specifics or the difference between an asking price and a completed sale. Check the exact listing again before treating that gap as a saving."
+  ],
+  "cs2-trade-up-calculator": [
+    "Keep a record of what you paid for each input, including items already in your inventory. Divide the total by the number of inputs to find a weighted average. Reaching the break-even price requires a buyer at that price. The calculation says nothing about the chance of any particular output."
+  ],
+  "steam-market-fee-calculator": [
+    "Start with what the seller receives. On very low prices the minimum charge can make the effective percentage surprisingly large. Compare a single inexpensive listing with several sales of the same item. Each sale can incur its own rounding, so multiplying a fee percentage by the combined total may understate the charge."
+  ],
+  "cs2-skin-wear-checker": [
+    "Use the published minimum and maximum of the same finish. If both values sit on one side of a wear boundary, the adjoining grade may be impossible. Check a narrow interval around 0.07 to see where Factory New gives way to Minimal Wear. Availability within a grade says nothing about how common it is."
+  ],
+  "cs2-skin-portfolio-profit-calculator": [
+    "Record acquisition fees as costs only if they were excluded from the purchase amount. Enter the gross sale figure when also entering a selling fee. Subtracting the fee twice understates proceeds. A quoted price gives a hypothetical outcome until a sale actually clears and you know the final charges."
+  ],
+  "cs2-skin-price-history": [
+    "Use the exact same market name for every observation in a series. Record prices at a regular time and stick with one currency. A single unusually low listing can disappear quickly. Note whether the value is a completed sale, a median or the lowest current offer.",
+    "Imagine recording $40 on Monday, $30 on Wednesday and $42 on Friday. The first-to-last change is positive even though the middle observation fell sharply. Look at the shape of the chart before describing a trend. If Wednesday’s figure came from a different exterior, remove that observation and replace it only when you have a matching quote. Missing days should remain gaps in your notes."
+  ],
+  "cs2-loadout-budget-builder": [
+    "Set an overall limit before adding items. Include all fees in each quote and enter separate copies as separate purchases. If your list includes alternatives for a single slot, remove the option you would skip before interpreting the remaining budget.",
+    "With a budget of $60, three items priced at $22, $18 and $15 leave $5. A fourth at $8 would exceed the limit by $3. Try replacing the $22 item with a $17 alternative first. The revised list costs $58 including the fourth item. Check prices again when you are ready to use the list. An old estimate can be misleading on a thinly traded item."
+  ],
+  "cs2-hardware-fps-estimator": [
+    "Benchmark a repeatable scene before entering the percentage you want to test. Try both a modest gain and a small loss. Improving from 100 to 120 FPS saves more time per frame than improving from 200 to 220 FPS. Use the resulting interval when comparing the change with your display."
+  ],
+  "cs2-bottleneck-calculator": [
+    "Measure both stages in milliseconds during the same portion of a replay. Lower the resolution without changing the route, then measure again. A shorter GPU time with little change to total frame time suggests a limit elsewhere. Frame caps and background tasks can also affect the result."
+  ],
+  "cs2-ping-test": [
+    "Run the test on your usual connection, then repeat when other devices are quiet. Keep the same browser and device. The round trip here includes server processing and browser scheduling, so treat a high result as a reason to compare conditions before changing any network settings.",
+    "Imagine five readings close to 30 milliseconds and one near 300. The median can still look excellent. The range shows that at least one request took much longer. Repeat the test on a wired connection if possible, recording the time and concurrent uploads. If the same spike appears in game telemetry, save both timestamps. The paths to this site and your match server may be completely different."
+  ],
+  "cs2-packet-loss-test": [
+    "A failed web request can result from a slow server, a timeout or a temporary connection problem. One failure among six requests is too small a sample to describe the loss rate of an entire match. Keep a separate record of actual in-game telemetry.",
+    "Try a quiet connection first. Then repeat while another device is uploading a large file. If all web requests finish but the slowest one takes much longer, investigate delay under load. If requests fail even on a quiet wired connection, compare another device before blaming the router. A clean run here can coexist with loss on a particular route to a game server."
+  ],
+  "cs2-refresh-rate-test": [
+    "Place this window entirely on the monitor you want to test. Select the intended refresh mode in your system settings and keep the tab visible. Power saving and background tabs can reduce the rate at which a browser draws frames. Check the selected mode again after reconnecting a display.",
+    "An interval close to 16.7 milliseconds corresponds to roughly 60 updates per second. Near 6.9 milliseconds it is about 144. If the system reports 144 Hz and you repeatedly observe 60, check whether you moved the window between screens or started a screen recording. Repeat on the same display with other tabs quiet before drawing a conclusion about the panel."
+  ],
+  "mouse-polling-rate-test": [
+    "Move continuously inside the test area using a comfortable sweeping motion. A stationary mouse may send very few events. Pauses can dominate the interval between samples. If the pointer reaches the edge of the pad, repeat with shorter movements that keep the pointer inside the active area.",
+    "At an observed interval of two milliseconds, the browser received roughly 500 events per second. A device set to a higher rate can still produce that result if the browser batches events. Compare two runs with different settings in the same browser. Then repeat in another browser. A difference between browsers with identical hardware suggests the delivery path influences the reading."
+  ],
+  "mouse-click-speed-test": [
+    "Use a comfortable grip and count only deliberate presses. Stop if your hand feels strained. Keep the same button and posture across attempts. A short burst can produce a high number that is hard to sustain, so use a few spaced trials to establish a typical pace.",
+    "Thirty recorded presses in exactly five seconds corresponds to six clicks per second. A slight delay in ending the test can change the displayed decimal. If you suspect unwanted double clicks, slow down and compare the displayed total against ten carefully separated presses. Repeat with another button. A high score on its own cannot distinguish deliberate speed from an extra event."
+  ],
+  "gaming-keyboard-response-test": [
+    "Click the test area to give it focus. Tap one key at a time and check the label before trying a combination. Avoid browser shortcuts and never type a password into a key tester. Holding a key can trigger automatic repeats, which this test ignores.",
+    "Tap two letters slowly in alternation, then repeat at a comfortable typing speed. The interval should reflect the pace of your fingers. If one key disappears only when you hold another, check whether the browser or operating system reserves that shortcut. Repeat in a plain text editor with harmless letters. Measuring true input latency requires a separate reference for the instant a physical switch closes."
+  ],
+  "cs2-fps-cap-calculator": [
+    "Run the same sequence without a restrictive cap and record a representative frame rate. Try a target below it and one above it. A higher target only allows extra frames if the system can already deliver them. Compare slow frames in a busy scene before settling on a limit."
+  ],
+  "cs2-network-troubleshooting": [
+    "Start by writing down when the problem began and whether other players reported it at the same time. Test one change at a time. Mark a step only after checking its effect. If a step is irrelevant to your setup, leave it unchecked and keep a note about why.",
+    "Suppose every device has a slow connection during a cloud backup. Pause that upload briefly and repeat the same test. If the delay disappears, schedule the backup outside your matches. If only one game server remains slow, compare the region and time of day. A public service incident may resolve without local changes. Keep the original settings available so you can undo tests that made no difference."
+  ],
+  "cs2-weapon-damage-calculator": [
+    "Use the numbers shown in a CS2 replay from the same version of the game. This is a simplified arithmetic exercise for comparing a scoreboard with a fixed-value model. Actual game events may have different values on successive ticks. A disagreement with a demo is a reason to inspect the event log."
+  ],
+  "cs2-weapon-comparison": [
+    "Compare two entries available to your side for a particular in-game round. Use the price difference when checking your team budget. The table covers the game economy. It cannot tell you which option will produce a better result in a match.",
+    "Imagine two menu choices separated by 300 credits. If you have 100 credits left after the more expensive option, the cheaper selection would leave 400 under the same conditions. Compare that remainder with the next item on your planned list. Repeat with the current in-game menu after an update, especially when reviewing a recording from an older patch. A historical price difference can change the conclusion."
+  ],
+  "cs2-counter-strafe-trainer": [
+    "Give the test area focus before alternating A and D. Release one key before pressing the other and keep the rhythm comfortable. The browser records the timing of key events. A repeatable transition is a useful benchmark even if a single attempt has a much shorter gap.",
+    "Try ten slow transitions followed by ten at your normal pace. Note the number recognized in each run and the median gap. If your fingers overlap the keys, the recorded sequence can change. Return to the slower rhythm and check the count again. In the game, movement also depends on the state of the character and the timing of the simulation. A short keyboard interval alone cannot confirm a successful stop."
+  ],
+  "cs2-practice-routine-generator": [
+    "Pick one focus before choosing the length of the session. Allow extra time outside the plan for loading a map and taking breaks. Keep one exercise unchanged over several sessions so you can tell whether a new routine is helping.",
+    "For a short session, use the warmup to check comfortable movement and visibility. Spend the main block repeating the same exercise and record your first and last scores. During review, choose one specific mistake to revisit tomorrow. If the last block feels rushed, reserve extra review time before the next session. Doubling a session without any breaks can make the final score a measure of fatigue."
+  ],
+  "steam-scam-link-checker": [
+    "Paste only a public address. Remove any private invitation token or personal data first. Do not follow a suspicious link to obtain a longer version. The visible text of a message can differ from its destination. A familiar image, spelling or profile picture does not establish who sent it.",
+    "Imagine a stranger sends a link promising a tournament slot. Even a genuine community page can contain a user-written message leading elsewhere. Close the conversation and open Steam through your own saved shortcut. Check the invitation independently with the organizer. If you already entered a password, use official account support from a trusted device. Avoid sharing verification codes with anyone offering to help in chat."
+  ],
+  "steam-profile-link-validator": [
+    "Copy the public link from the player’s profile, excluding tracking information. A visible display name can be shared by many people and can change. A custom address also has a different role from a numeric identifier. Confirm the identity independently before associating a link with match notes.",
+    "Two players may use identical avatars and names. Start from the match roster and compare its profile destination with the public link you intend to check. A valid format only establishes that the address follows a recognized pattern. If the page is private, leave missing details unknown. If you cannot match the identity, keep the note with the match recording instead of attaching it to a guessed account."
+  ],
+  "steam-account-age-calculator": [
+    "Use a confirmed creation date. A first achievement or the earliest visible comment may be much later than registration. If the profile hides the date, record it as unknown. The age of an account is different from the number of days its owner has played a particular game.",
+    "Two accounts created on the same date can have very different play histories. One might have been unused for years. Another may have accumulated most of its activity recently. Compare the UTC date with the day shown on your device if the total appears one day off. When a birthday falls around a leap year, count elapsed days instead of multiplying the number of years by 365."
+  ],
+  "steam-level-xp-calculator": [
+    "Check whether the starting level is already partially complete. A move from level nine to eleven crosses a cost boundary, so multiplying both levels by the cost of the first gives too small a total. Subtract any progress already earned toward the next level from the full requirement."
+  ],
+  "steam-profile-preview": [
+    "Try a short display name and one clear sentence before adding extra details. Check how initials look when an avatar is absent. Leave out personal contact details, account identifiers and trade links. The preview is a draft and has no permission to update your public profile.",
+    "Compare a short name with a longer version that includes a team tag. On a narrow display, check whether the part teammates recognize still appears first. Try the same bio against two accent colours. If the lettering becomes difficult to read, use a simpler background. Save a copy of the text somewhere private before deciding whether to edit the real profile through Steam."
+  ],
+  "steam-account-security-checklist": [
+    "Start from the official Steam client on a device you trust. Check that you still control the linked email account before relying on recovery options. Keep backup codes private. No checklist can confirm that another device is free of unwanted software or that a third party never accessed the account.",
+    "If an unexpected login notification appears, verify it through Steam directly instead of using a link in the message. Review authorized devices and account activity. Secure the email account as well, since it may be used for recovery. If access is already lost, use the official recovery process. Tick a step only after completing it. A full checklist records what you reviewed, without certifying the account."
+  ],
+  "cs2-report-evidence-organizer": [
+    "Create a separate note for each incident. Include the map, round and approximate point on the replay clock. Describe what you saw and what you could hear. Leave out personal details, speculation and any claim about software you could not observe. Keep the exported file private.",
+    "A useful entry might say that a player changed direction before an opponent appeared in round eight. Add that teammate voice was missing and footsteps were audible. A second viewer can now check both the observation and a reasonable alternative explanation. Save the original recording alongside the note. If you use the official reporting tools later, select the category supported by the evidence and avoid organizing repeated reports."
+  ],
+  "cs2-demo-timeline-viewer": [
+    "Choose an extracted Source 2 demo file and keep the original unchanged. The reader examines the beginning of the file. A short list of commands is expected even for a long match. File offsets describe locations in stored data, while ticks describe positions on a simulation timeline.",
+    "If two commands share a tick but have different offsets, they can represent separate records in the same time step. A large jump in the offset may reflect a bigger record. It does not imply a long pause in the match. For an incident late in the game, open the full recording in the game viewer. Failure to find it in this short preview says nothing about whether it happened."
+  ],
+  "cs2-cooldown-calculator": [
+    "Record the start time and duration exactly as shown in the game. The start input uses local time, so confirm the device time zone before calculating. If the game shows only the remaining duration, use the time of that observation as the starting point for the remaining hours.",
+    "A delay of six hours starting at nine in the evening normally ends at three the following morning. A clock change during the night can alter the local hour displayed for the same elapsed duration. Check the date as well as the time before planning a session. If the game later updates the restriction, use the new notice. A local estimate cannot shorten a cooldown or override an account restriction."
+  ]
+}

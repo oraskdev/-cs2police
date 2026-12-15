@@ -21,6 +21,9 @@ const TITLE_MAX = 58;
 
 /** Unique <title> (without brand suffix): the longest variant that fits in 60 characters. */
 export function commandTitle(c: Pick<CommandEntry, "name" | "category" | "type">): string {
+  if (c.name === "bot_mimic") return "bot_mimic in CS2 – Copy Player Inputs and Reset Bots";
+  if (c.name === "player_ping") return "player_ping in CS2 – How to Bind and Use Team Pings";
+  if (c.name === "viewmodel_offset_x") return "viewmodel_offset_x in CS2 – Default, Range and 2.5";
   const kind = c.type === "cvar" ? "Setting" : "Command";
   const variants = [
     `${c.name}: CS2 ${TITLE_NOUN[c.category]} ${kind} Explained`,

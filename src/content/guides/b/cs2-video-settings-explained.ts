@@ -2,10 +2,10 @@ import type { Guide } from "../types";
 
 export const guide: Guide = {
   slug: "cs2-video-settings-explained",
-  title: "CS2 Video Settings Explained: Every Advanced Option",
-  description: "Every CS2 video setting explained in plain language: what each Advanced Video option does, the values it offers and what changing it costs.",
+  title: "CS2 Video Settings for FPS, Visibility and Input Lag",
+  description: "Start with refresh rate, shadows and anti-aliasing. See which CS2 video settings to test first and how to compare FPS and visibility on the same map.",
   category: "settings",
-  summary: "CS2 splits its display options between the Video tab (display mode, aspect ratio, resolution, refresh rate, brightness) and Advanced Video (frame pacing plus a dozen quality options). This page walks through every one as it exists in the December 2026 build, with the values the menu offers and what Valve's own tooltip says it does.",
+  summary: "Check your display mode, resolution and refresh rate first. Then replay the same scene with one change at a time. Compare frame times as well as FPS, and check that distant players and shadows remain visible before keeping a lower preset.",
   body: `## How this list was checked
 
 Setting names drift between patches, and many guides still describe CS:GO's menu. The names and values on this page were read from the settings menu files of the live build dated 30 November 2026, and the descriptions paraphrase the tooltips Valve ships with the game. If a later update adds or renames an option, the in-game tooltip is the authority.
@@ -89,5 +89,5 @@ That depends on your hardware, so we keep it separate: [best CS2 settings for FP
   relatedTools: ["cs2-hardware-settings-advisor", "cs2-fps-optimizer", "cs2-resolution-calculator", "cs2-stretched-resolution-calculator"],
   relatedGuides: ["best-cs2-settings-for-fps", "cs2-stretched-resolution-guide", "nvidia-reflex-and-amd-anti-lag-in-cs2"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-15",
 };

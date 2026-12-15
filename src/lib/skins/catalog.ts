@@ -1,3 +1,4 @@
+import { neighbours } from "@/lib/neighbours";
 /**
  * Skin and sticker reference catalogue. Source: the vendored ByMykel/CSGO-API snapshot (MIT; generated from CS2 game
  * files), imported into SkinCatalogItem by the `catalog.import` job with a dataset version. No network access at run
@@ -138,20 +139,42 @@ async function pricedBases(): Promise<Set<string>> {
   return new Set(rows.map((r) => baseOf(r.marketHashName)));
 }
 
+type CatalogueRow = { slug: string; name: string };
+let relatedItems = new Map<string, CatalogueRow[]>();
+let loading: ReturnType<typeof loadIndex> | undefined;
+export async function nearbyItems(item: SkinCatalogItem) {
+  await indexableCatalog();
+  return neighbours(relatedItems.get(item.slug) ?? [], (row) => row.slug === item.slug, 4);
+}
+
 let indexCache: { at: number; data: Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]> } | null = null;
 
 /** Indexable detail paths per kind (cached ten minutes; sitemaps call it several times). */
 export async function indexableCatalog(): Promise<Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]>> {
   if (indexCache && Date.now() - indexCache.at < 600_000) return indexCache.data;
+  loading ??= loadIndex().finally(() => { loading = undefined; });
+  return loading;
+}
+
+async function loadIndex() {
+  const groups = new Map<string, CatalogueRow[]>();
+  const related = new Map<string, CatalogueRow[]>();
   const [items, priced] = await Promise.all([
-    db.skinCatalogItem.findMany({ select: { slug: true, kind: true, marketBase: true, image: true, collections: true, crates: true, minFloat: true, maxFloat: true, updatedAt: true }, orderBy: { slug: "asc" } }),
+    db.skinCatalogItem.findMany({ select: { slug: true, name: true, tournament: true, weapon: true, kind: true, marketBase: true, image: true, collections: true, crates: true, minFloat: true, maxFloat: true, updatedAt: true }, orderBy: { slug: "asc" } }),
     pricedBases(),
   ]);
   const data: Record<CatalogKind, { slug: string; lastmod: string; revision: string }[]> = { skin: [], sticker: [] };
   for (const i of items) {
     if (i.kind !== "skin" && i.kind !== "sticker") continue;
-    if (isIndexable(i, priced.has(i.marketBase))) data[i.kind].push({ slug: i.slug.replace(/^sticker:/, ""), lastmod: i.updatedAt.toISOString().slice(0, 10), revision: i.updatedAt.toISOString() });
+    if (!isIndexable(i, priced.has(i.marketBase))) continue;
+    const key = i.kind + ":" + (i.kind === "skin" ? i.weapon : i.tournament ?? i.crates[0]);
+    const group = groups.get(key) ?? [];
+    group.push({ name: i.name, slug: i.slug });
+    groups.set(key, group);
+    related.set(i.slug, group);
+    data[i.kind].push({ slug: i.slug.replace(/^sticker:/, ""), lastmod: i.updatedAt.toISOString().slice(0, 10), revision: i.updatedAt.toISOString() });
   }
+  relatedItems = related;
   indexCache = { at: Date.now(), data };
   return data;
 }

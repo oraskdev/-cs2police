@@ -36,7 +36,10 @@ export default async function LineupPage({ params }: { params: Promise<{ map: st
   const mapName = LINEUP_MAP_NAME[l.map as LineupMap];
   const hasMapPage = !!getMap(l.map);
   const proj = projection(LINEUPS.filter((x) => x.map === l.map));
-  const siblings = pageLineupsFor(l.map).filter((x) => x.id !== l.id);
+  // Rotate through the map instead of pointing every detail page at the first entries.
+  const entries = pageLineupsFor(l.map);
+  const index = entries.findIndex((x) => x.id === l.id);
+  const siblings = [...entries.slice(index + 1), ...entries.slice(0, index)];
   const sameTarget = siblings.filter((x) => Math.hypot(x.land[0] - l.land[0], x.land[1] - l.land[1]) < 300).slice(0, 6);
   const sameType = siblings.filter((x) => x.type === l.type && !sameTarget.includes(x)).slice(0, 8);
   const cmd = setposCommand(l);

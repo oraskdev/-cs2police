@@ -70,7 +70,7 @@ describe("GUIDES_B", () => {
       expect(CATEGORIES.has(g.category)).toBe(true);
       expect(g.summary.length).toBeGreaterThan(80);
       expect(g.published).toBe("2026-12-06");
-      expect(g.updated).toBe("2026-12-06");
+      expect(g.updated).toBe(["cs2-video-settings-explained", "nvidia-reflex-and-amd-anti-lag-in-cs2", "cs2-sub-tick-explained", "cs2-ranks-explained"].includes(g.slug) ? "2026-12-15" : "2026-12-06");
     });
 
     it("has a body of at least 550 words with no H1 and no HTML", () => {

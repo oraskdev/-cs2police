@@ -3,11 +3,17 @@ import { S } from "./sources";
 
 export const guide: Guide = {
   slug: "how-to-play-cs2-workshop-maps",
-  title: "How to Play CS2 Workshop Maps for Aim and Utility Practice",
-  description: "Subscribe to Steam Workshop maps, start them from the Workshop Maps tab in CS2's Play menu, fix maps that do not appear, and use them safely for practice.",
+  title: "CS2 Workshop Maps and Practice Commands for CS:GO Players",
+  description: "Open a Workshop map in CS2, remove bots, end warmup and restart practice. Learn which old CS:GO console commands need a private server.",
   category: "gameplay",
   summary: "Subscribe to a map on the Counter-Strike 2 Steam Workshop, let Steam download it, then open Play in CS2 and choose the Workshop Maps tab. The map runs on a local server you host, so practice commands work there. If a map does not show up, check the subscription and the download, and refresh the map list.",
-  body: `## What Workshop maps are good for
+  body: `## Practice commands for a private Workshop map
+
+Start the map and wait for its setup to finish. If it uses bots as targets, leave them in place. Otherwise run bot_kick to clear them. Use mp_warmup_end to exit warmup, then mp_restartgame 1 to begin a fresh game after one second. Restarting clears the current score.
+
+These are server commands. Use them on a local practice server you control. A Workshop map can also reset its own rules between drills, so try its built-in controls before pasting an old CS:GO practice config.
+
+## What Workshop maps are good for
 
 The Steam Workshop for Counter-Strike 2 hosts community-made maps: aim maps, prefire and movement courses, utility practice maps and remakes of classic layouts. They are free and run on a server on your own PC, so you can practise without matchmaking, cooldowns or other players.
 
@@ -63,5 +69,5 @@ Workshop maps are downloaded through Steam and run in the game like any other ma
   relatedTools: ["cs2-practice-config-generator", "cs2-practice-routine-generator", "cs2-aim-trainer", "cs2-console-commands"],
   relatedGuides: ["how-to-practice-in-cs2", "how-to-enable-the-cs2-console", "cs2-utility-basics"],
   published: "2026-12-09",
-  updated: "2026-12-09",
+  updated: "2026-12-15",
 };

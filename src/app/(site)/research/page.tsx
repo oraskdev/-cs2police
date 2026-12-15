@@ -12,13 +12,29 @@ export const metadata = pageMeta({ title: "CS2Police Research: Aggregate Data & 
 const MIN_N = 50;
 const nf = new Intl.NumberFormat("en-US");
 
+// Keep one slow aggregate from taking the entire research page offline.
+async function bounded<T>(query: PromiseLike<T>): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      query,
+      new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), 3000); }),
+    ]);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default async function Research() {
-  const [hist, reasons, total] = await Promise.all([
-    playerHistory(24 * 7),
-    db.case.groupBy({ by: ["reason"], _count: true }).catch(() => []),
-    db.case.count().catch(() => 0),
+  const [hist, groups] = await Promise.all([
+    bounded(playerHistory(24 * 7)),
+    bounded(db.case.groupBy({ by: ["reason"], _count: true })),
   ]);
-  const vals = hist.map((h) => h.value);
+  const reasons = groups ?? [];
+  const total = reasons.reduce((sum, group) => sum + group._count, 0);
+  const vals = (hist ?? []).map((h) => h.value).filter(Number.isFinite);
   const enoughCases = total >= MIN_N;
   const label: Record<string, string> = { aim_hacking: "Aim hacking", wall_hacking: "Wall hacking", other_hacking: "Other hacking", griefing: "Griefing", abusive_comms: "Abusive communications or profile" };
   return (
@@ -32,7 +48,7 @@ export default async function Research() {
 
       <section className="mt-10" aria-labelledby="r-players">
         <h2 id="r-players" className="text-2xl font-bold">CS2 concurrent players — last 7 days of our samples</h2>
-        {vals.length >= 12 ? (
+        {!hist ? <p className="mt-4 text-mute">Player samples are temporarily unavailable. Please try again later.</p> : vals.length >= 12 ? (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label="Samples" value={nf.format(vals.length)} sub="One sample roughly every 5–10 minutes" />
             <Stat label="Lowest sample" value={nf.format(Math.min(...vals))} />
@@ -47,7 +63,7 @@ export default async function Research() {
 
       <section className="mt-12" aria-labelledby="r-reasons">
         <h2 id="r-reasons" className="text-2xl font-bold">What players prepare reports about</h2>
-        {enoughCases ? (
+        {groups === null ? <p className="mt-4 text-mute">Case statistics are temporarily unavailable. Please try again later.</p> : enoughCases ? (
           <div className="table-wrap mt-4 max-w-xl">
             <table className="table">
               <caption className="sr-only">Share of prepared cases by reason category</caption>

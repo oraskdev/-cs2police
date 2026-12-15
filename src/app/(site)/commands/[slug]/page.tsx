@@ -1,3 +1,4 @@
+import { neighbours } from "@/lib/neighbours";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -77,7 +78,8 @@ export default async function CommandPage({ params }: { params: Promise<{ slug: 
   if (!c) notFound();
 
   const cat = categoryInfo(c.category);
-  const related = relatedCommands(c);
+  const nearby = neighbours(COMMANDS.filter((x) => x.category === c.category), (x) => x.slug === c.slug);
+  const related = [...new Set([...relatedCommands(c), ...nearby])];
   const tools = [...cat.tools, { slug: "cs2-console-commands", label: "CS2 Console Command Search" }]
     .map((t) => ({ ...t, meta: getTool(t.slug) }))
     .filter((t) => t.meta?.status === "live");

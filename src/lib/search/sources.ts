@@ -31,7 +31,7 @@ export function keywordString(title: string, terms: string[], max = 24): string 
 
 const doc = (d: SearchDoc): SearchDoc => {
   const o: SearchDoc = { id: d.id, type: d.type, title: d.title, url: d.url };
-  if (d.desc) o.desc = clip(d.desc);
+  if (d.desc) o.desc = clip(d.desc, 72);
   if (d.kw) o.kw = d.kw;
   if (d.ref) o.ref = d.ref;
   return o;

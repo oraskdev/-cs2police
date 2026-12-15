@@ -23,7 +23,7 @@ export const viewmodelCommands = define("viewmodel", [
     type: "cvar",
     def: "1",
     values: "-2 to 2.5",
-    summary: "viewmodel_offset_x moves your weapon model left or right on screen, from -2 to 2.5; the default is 1.",
+    summary: "viewmodel_offset_x in CS2 moves the on-screen model horizontally. Try 2.5 for the outer limit or enter 1 to reset. The range is -2 to 2.5.",
     details: [
       "The x offset slides the weapon sideways. Higher values push it away from the centre of the screen towards the edge on your weapon-hand side; lower values bring it in towards the middle. The allowed range is asymmetric, -2 to 2.5, and the game ignores anything outside it.",
       "Moving the weapon outwards frees up the centre of the screen, which is why 2.5 is such a common choice among players who want a clear view around the crosshair. Bringing it inwards gives a more central look that some players prefer for consistency with other shooters. The offset is purely visual: bullets always leave from the centre of your view regardless of where the model is drawn, and recoil is unaffected. It works together with the y and z offsets and with viewmodel_fov.",
@@ -31,6 +31,7 @@ export const viewmodelCommands = define("viewmodel", [
     examples: [
       ["viewmodel_offset_x 2.5", "Push the weapon as far to the side as the game allows."],
       ["viewmodel_offset_x 1", "Default sideways position."],
+      ["viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5", "Classic CS2 viewmodel combination. Save your current settings before comparing all four changes."],
     ],
     related: ["viewmodel_offset_y", "viewmodel_offset_z", "viewmodel_fov", "cl_prefer_lefthanded"],
   },

@@ -1,3 +1,4 @@
+import { NewsEvidence } from "@/components/NewsEvidence";
 import { NewsHeader } from "@/components/News";
 import { newsMeta, newsLd } from "@/lib/news-media";
 import { JsonLd } from "@/components/JsonLd";
@@ -45,6 +46,7 @@ export default async function Article({ params }: Params) {
     <JsonLd data={newsLd(story, `/${locale}${path}`, LOCALE_INFO[locale].htmlLang)} />
     <TranslationNotice locale={locale} path={path} />
     <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(text.body) }} />
+    <NewsEvidence slug={item.slug} locale={locale} />
     {item.sourceUrl && <p className="mt-6">{copy.source} · <a href={item.sourceUrl} rel="noopener nofollow" className="text-blue-2 underline">{item.sourceName}</a></p>}
   </article>;
 }
