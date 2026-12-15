@@ -5,6 +5,8 @@ import { detailTitle, pageMeta } from "@/lib/seo";
 import { neighbours } from "@/lib/neighbours";
 import { LIVE_TOOLS, relatedTools } from "@/tools/registry";
 import { newsImage } from "@/lib/news-media";
+import { PREFIXED_LOCALES } from "@/i18n/config";
+import { hasPage, pageContent } from "@/i18n/content";
 import { newsSource } from "@/i18n/sources";
 import { evidence } from "@/lib/fair-play";
 import review from "@/i18n/review.json";
@@ -45,8 +47,25 @@ it("keeps vendor screenshots attributed, cross-linked and separate from generate
     expect(evidence(source.related)?.related).toBe(article.slug);
     expect(existsSync("public" + newsImage(article.slug))).toBe(true);
     for (const key of [source.pricing, source.note]) expect(existsSync("public/news-evidence/" + key + ".png")).toBe(true);
-    for (const locale of ["de","es","pt","fr","ru","he","sv","pl","tr"] as const) {
-      expect((review[locale] as Record<string, string>)["/news/" + article.slug]).toBe("machine");
+  }
+});
+
+it("provides both fair-play analyses with the original advertised prices in every language", () => {
+  for (const article of edition) {
+    const path = "/news/" + article.slug;
+    const source = newsSource(article.slug)!;
+    const prices = new Set(source.body.match(/\d+\.\d{2}/g));
+    for (const locale of PREFIXED_LOCALES) {
+      expect(hasPage(locale, path), locale + path).toBe(true);
+      const text = pageContent(locale, path, source);
+      for (const key of ["title", "description", "body"] as const) {
+        expect(text[key].trim()).not.toBe("");
+        expect(text[key]).not.toBe(source[key]);
+      }
+      expect(text.body).toContain(evidence(article.slug)!.domain);
+      const amounts = text.body.replaceAll(",", ".").match(/\d+\.\d{2}/g);
+      expect(new Set(amounts), locale + path).toEqual(prices);
+      expect(["machine", "reviewed"]).toContain((review[locale] as Record<string, string>)[path]);
     }
   }
 });
