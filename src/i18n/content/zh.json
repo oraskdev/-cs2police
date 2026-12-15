@@ -1588,5 +1588,10 @@
     "title": "FURIA 以 3–1 击败 NAVI，夺得新加坡 Major 冠军",
     "description": "NAVI 在 Inferno 扳回一图后，FURIA 以 13–4 拿下 Cache，锁定新加坡 Major 冠军。回顾决赛四张地图的比分以及两支队伍晋级决赛的历程。",
     "body": "12 月 13 日，FURIA 在 PGL Major Singapore 2026 决赛中以 3–1 击败 NAVI，捧起冠军奖杯。这场决赛采用五图三胜制。巴西战队在 Inferno 失利后，在 Cache 打出了本场决赛最大的单图分差。\n\n- FURIA — FalleN, YEKINDAR, yuurih, KSCERATO, molodoy\n- NAVI — Aleksib, b1t, iM, w0nderful, Makazze\n\n## 四张地图的战况\n\n根据 [NAVI 的比赛记录](https://navi.gg/en/tournaments/pgl-major-singapore-2026/match/s-2790)，FURIA 先以 13–5 拿下 Dust2，又以 13–7 赢下 Ancient。此时 NAVI 必须连赢三图才能夺冠。他们在 Inferno 以 13–8 取胜，迈出了第一步。这也是决赛中 FURIA 唯一一张得分未上双的地图。\n\n第四张地图 Cache 上，FURIA 以 13–4 结束比赛。九个回合的分差超过了 Dust2 的八个回合和 Ancient 的六个回合。四图合计，FURIA 赢下 47 个回合，NAVI 赢下 29 个回合。\n\n## 两队在新加坡的第二次交手\n\n12 月 3 日，FURIA 已经在第三阶段以 2–1 击败过 NAVI。FURIA 三战全胜晋级，NAVI 则打满五场才拿到淘汰赛席位。\n\n四分之一决赛中，FURIA 以 2–1 淘汰 Spirit，随后在半决赛以 2–0 战胜 The One。NAVI 分别以 2–0 击败 FUT 和 G2。决赛首图 Dust2 是 NAVI 在本届淘汰赛输掉的第一张地图。\n\nNAVI 宣布，亚军奖金为 170,000 美元。队伍将休整一段时间，于 2027 年回归。"
+  },
+  "/news/fnatic-acquisition-anna-baumann-cs2-roster-december-2026": {
+    "title": "Fnatic 易主，Anna Baumann 出任首席执行官",
+    "description": "Fnatic 表示，收购交易让旗下战队得以继续参赛。结合 Valve 在收购消息公布前一周发布的全球邀请排名，看看为什么判断 CS2 参赛资格时要核对五名选手的名字。",
+    "body": "Fnatic 于 2026 年 12 月 14 日宣布，收购方包括 Bootstrap Europe、Dave Harris、Karl Flores 和俱乐部创始人 Sam Mathews。各方在公司进入破产管理程序前就已谈妥出售条件。Anna Baumann 出任首席执行官。\n\nFnatic 表示，这笔交易让旗下战队得以继续参赛。公告没有宣布 CS2 首发阵容发生变动。Patrik Sättermon 继续负责竞技战略，Jakob Lund Kristensen 出任首席商务官。\n\n## 排名表上有哪些选手？\n\n在 [Valve 于本月 7 日发布的全球邀请排名](https://github.com/ValveSoftware/counter-strike_regional_standings/blob/5b543948dac4603bf1609cdf3c3a99ae45b438a2/invitation/2026/standings_global_2026_12_07.md)中，Fnatic 以 1478 分位列第 22 名。名单中的五名选手如下。\n\n- cairne, fEAR, jackasmo, jambo, mazay\n\n这份排名比收购消息早一周公布。根据 [Valve 的赛事规则](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/621b7d91b0a236044aed62a357fddc863dfaea49/tournament-operation-requirements.md)，五名特定选手共同构成一套阵容，无论他们效力于哪家俱乐部。因此，在赛事方公布邀请名单后，需要将受邀选手与主办方采用的那一期排名逐一核对。仅凭收购消息还无法确定战队是否获得某项赛事的席位。"
   }
 }
