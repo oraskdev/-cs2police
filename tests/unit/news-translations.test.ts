@@ -46,3 +46,14 @@ it("round trips all paragraphs, headings, numbers, names and links, rejecting in
     expect(() => restore(units)).toThrow();
   }
 });
+
+it("uses contextual retries without losing or changing repeated values", () => {
+  for (const item of edition) {
+    const { input, restore } = prepareTranslation(item, "es", true);
+    const { units } = JSON.parse(input);
+    const changed = Object.fromEntries(Object.entries(units).map(([k, v]) => [k, "Texto " + v]));
+    expect(restore(changed).body.replaceAll("Texto ", "")).toBe(item.body);
+    expect(() => restore({ ...changed, s2: changed.s2 + "{{Valve}}" })).toThrow();
+    expect(() => restore({ ...changed, s2: changed.s2 + "{{999}}" })).toThrow();
+  }
+});
