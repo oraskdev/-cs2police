@@ -1,3 +1,5 @@
+import { NewsLanguages } from "@/components/NewsLanguages";
+import { translatedStories } from "@/lib/news-translations";
 import { NewsEvidence } from "@/components/NewsEvidence";
 import { NewsHeader } from "@/components/News";
 import { newsMeta, newsLd } from "@/lib/news-media";
@@ -7,22 +9,22 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getNews, renderMarkdown } from "@/lib/content";
 import { pageContent } from "@/i18n/content";
-import { LOCALE_INFO } from "@/i18n/config";
-import { NEWS_INDEX, newsSource } from "@/i18n/sources";
-import { requirePage } from "@/i18n/route";
+import { LOCALE_INFO, isPrefixedLocale } from "@/i18n/config";
+import { NEWS_INDEX } from "@/i18n/sources";
 import { localizedMeta } from "@/lib/i18n-seo";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
-export const revalidate = 300;
+export const revalidate = 60;
 
 const load = cache(async (language: string, slug: string) => {
   const path = `/news/${slug}`;
-  const locale = requirePage(language, path);
+  if (!isPrefixedLocale(language)) notFound();
   const item = await getNews(slug);
-  const source = newsSource(slug);
-  if (!item || !source || item.outdatedFlag || item.body !== source.body || item.title !== source.title || item.description !== source.description) notFound();
-  return { locale, item, path, text: pageContent(locale, path, source) };
+  if (!item || item.outdatedFlag) notFound();
+  const text = (await translatedStories(language, [item])).get(slug);
+  if (!text) notFound();
+  return { locale: language, item, path, text };
 });
 
 export async function generateMetadata({ params }: Params) {
@@ -42,6 +44,7 @@ export default async function Article({ params }: Params) {
     {item.category === "explainer" && <p className="eyebrow mt-6">{copy.explainer}</p>}
     <h1 className="mt-3 text-4xl font-bold">{text.title}</h1>
     <p className="mt-4 text-lg">{text.description}</p>
+    <NewsLanguages item={item} locale={locale} />
     <NewsHeader item={story} lang={LOCALE_INFO[locale].htmlLang} label={copy.published} />
     <JsonLd data={newsLd(story, `/${locale}${path}`, LOCALE_INFO[locale].htmlLang)} />
     <TranslationNotice locale={locale} path={path} />

@@ -1,0 +1,48 @@
+import { expect, it, vi } from "vitest";
+import { prepareTranslation } from "@/lib/jobs/news-translate";
+import { queueDailyTranslations, storyHash } from "@/lib/news-translations";
+import { PREFIXED_LOCALES } from "@/i18n/config";
+import edition from "../../content/news/2026-12-16.json";
+
+const mocks = vi.hoisted(() => ({ findMany: vi.fn(), createMany: vi.fn() }));
+vi.mock("@/lib/db", () => ({ db: { contentItem: { findMany: mocks.findMany }, newsTranslation: { createMany: mocks.createMany } } }));
+
+it("queues the whole edition except existing translations, including on a repeated import", async () => {
+  mocks.findMany.mockResolvedValue(edition);
+  mocks.createMany.mockResolvedValue({ count: 0 });
+  for (let n = 0; n < 2; n++) await queueDailyTranslations("2026-12-16.json", edition);
+  const [first, second] = mocks.createMany.mock.calls;
+  expect(first).toEqual(second);
+  expect(first[0].skipDuplicates).toBe(true);
+  expect(first[0].data).toHaveLength(14 * 21);
+  for (const item of edition.slice(1)) for (const locale of PREFIXED_LOCALES) {
+    expect(first[0].data).toContainEqual({ slug: item.slug, locale, sourceHash: storyHash(item) });
+  }
+});
+
+it("automatically includes future lead and non-lead stories, skips edits and non-daily files", async () => {
+  const stories = edition.map(a => ({ ...a, slug: "future-" + a.slug }));
+  mocks.findMany.mockResolvedValue(stories);
+  mocks.createMany.mockClear();
+  await queueDailyTranslations("2026-12-15.json", stories);
+  await queueDailyTranslations("2026-12-17-extra.json", stories);
+  expect(mocks.createMany).not.toHaveBeenCalled();
+  await queueDailyTranslations("2026-12-17.json", stories);
+  expect(mocks.createMany.mock.calls[0][0].data).toHaveLength(315);
+  await queueDailyTranslations("2026-12-17.json", [{ ...stories[0], title: "Edit" }]);
+  expect(mocks.createMany.mock.calls[1][0].data).toHaveLength(0);
+});
+
+it("round trips all paragraphs, headings, numbers, names and links, rejecting incomplete responses", () => {
+  for (const item of edition) {
+    const { input, restore } = prepareTranslation(item, "es");
+    const { units } = JSON.parse(input);
+    const changed = Object.fromEntries(Object.entries(units).map(([k, v]) => [k, "Texto " + v]));
+    const result = restore(changed);
+    expect(result.body.replaceAll("Texto ", "")).toBe(item.body);
+    expect(() => restore({ ...changed, s2: "" })).toThrow();
+    expect(() => restore({ ...changed, s2: changed.s2 + " 100" })).toThrow();
+    expect(() => restore({ ...changed, s2: changed.s2 + "@P33@" })).toThrow();
+    expect(() => restore(units)).toThrow();
+  }
+});

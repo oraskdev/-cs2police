@@ -1,3 +1,4 @@
+import { readyNews } from "../news-translations";
 /**
  * Admin view and actions for translations (spec section 30): coverage per locale and page, review status, and
  * marking a translation reviewed (indexable) or back to machine (noindex). Permissions are checked by the route.
@@ -29,14 +30,18 @@ export type TranslationRow = {
 
 export async function translationOverview() {
   const map = await reviewMap();
+  const live = await readyNews();
+  const generated = new Set(live.map(t => t.locale + " /news/" + t.slug));
+  const paths = [...new Set([...LOCALIZED_PATHS, ...live.map(t => "/news/" + t.slug)])];
   const enKeys = Object.keys(MESSAGES.en);
   const rows: TranslationRow[] = PREFIXED_LOCALES.flatMap((locale) =>
-    LOCALIZED_PATHS.map((path) => {
+    paths.map((path) => {
+      const ready = generated.has(locale + " " + path);
       const cov = pageCoverage(locale, path);
       const e = map.get(`${locale} ${path}`);
       return {
-        locale, path, url: localizedPath(locale, path), exists: hasPage(locale, path),
-        coverage: cov ? percent(cov) : null, missing: cov?.missing.slice(0, 8) ?? [],
+        locale, path, url: localizedPath(locale, path), exists: ready || hasPage(locale, path),
+        coverage: ready ? 100 : cov ? percent(cov) : null, missing: cov?.missing.slice(0, 8) ?? [],
         status: e?.status ?? "machine", source: e?.source ?? "manifest", manifest: manifestStatus(locale, path),
         reviewerName: e?.reviewerName ?? null, updatedAt: e?.updatedAt ?? null, note: e?.note ?? null,
       };
@@ -67,9 +72,10 @@ type Actor = { id: string; name: string; log: (a: Omit<AuditInput, "actorId" | "
 /** Change a page's review status. Only an existing, fully translated page can be marked reviewed. */
 export async function markTranslation(input: z.infer<typeof MarkSchema>, actor: Actor) {
   if (!isPrefixedLocale(input.locale)) throw new HttpError(400, "Unknown locale.", "bad_locale");
-  if (!isLocalizedPath(input.path)) throw new HttpError(400, "That page is not part of the localized set.", "bad_path");
+  const ready = input.path.startsWith("/news/") && (await readyNews(input.locale, [input.path.slice(6)])).length > 0;
+  if (!ready && !isLocalizedPath(input.path)) throw new HttpError(400, "That page is not part of the localized set.", "bad_path");
   const locale = input.locale;
-  if (input.status === "reviewed") {
+  if (!ready && input.status === "reviewed") {
     if (!hasPage(locale, input.path)) throw new HttpError(409, "There is no translation of this page to review yet.", "missing_translation");
     const cov = pageCoverage(locale, input.path);
     if (!cov || cov.translated < cov.total) throw new HttpError(409, `The translation is incomplete (${cov ? percent(cov) : 0}% translated). Complete it before marking it reviewed.`, "incomplete_translation");

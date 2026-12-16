@@ -1972,3 +1972,22 @@ model OutreachLead {
   revision  Int      @default(1)
   updatedAt DateTime @updatedAt
 }
+
+/// One durable translation job per daily article and language. READY rows are
+/// machine translations until a reviewer approves the matching public page.
+model NewsTranslation {
+  slug       String
+  locale     String
+  sourceHash String
+  status     String    @default("PENDING")
+  attempts   Int       @default(0)
+  runAt      DateTime  @default(now())
+  title      String?
+  description String?
+  body       String?
+  lastError  String?
+  readyAt    DateTime?
+
+  @@id([slug, locale])
+  @@index([status, runAt])
+}

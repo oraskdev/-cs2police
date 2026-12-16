@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { LOCALES, LOCALE_COOKIE, LOCALE_INFO, isLocale, localeFromPath, stripLocale, type Locale } from "@/i18n/config";
 import { localizedPath, switchHref } from "@/i18n/pages";
 import { useT } from "@/i18n/client";
@@ -26,9 +26,31 @@ function targetHref(path: string, locale: Locale, available: Available) {
   return switchHref(path, locale, { [locale]: available.common.concat(available.extra[locale] ?? []) });
 }
 
-export function LanguageSwitcher({ available }: { available: Available }) {
-  const path = usePathname() || "/";
-  const current = localeFromPath(path);
+// The shared footer survives client navigation. Read only the active story's
+// server-rendered list, without shipping an ever-growing archive to every page.
+function subscribeStory(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.getElementById("main") ?? document.body, { childList: true, subtree: true });
+  return () => observer.disconnect();
+}
+function readStory() {
+  const el = document.querySelector<HTMLElement>("[data-news-languages]");
+  return el ? el.dataset.story + " " + el.dataset.newsLanguages : "";
+}
+const empty = () => "";
+const idle = () => empty;
+function useStory(path: string) {
+  const en = stripLocale(path);
+  const enabled = en.startsWith("/news/");
+  const value = useSyncExternalStore(enabled ? subscribeStory : idle, enabled ? readStory : empty, empty);
+  return value.startsWith(en + " ") ? value.split(" ").slice(1) : [];
+}
+
+export function LanguageSwitcher({ available, story }: { available: Available; story?: { path: string; locale: Locale } }) {
+  const currentPath = usePathname() || "/";
+  const path = story?.path ?? currentPath;
+  const current = story?.locale ?? localeFromPath(path);
+  const active = useStory(story ? "/" : currentPath);
   const t = useT();
   return (
     <nav aria-label={t("lang.switcher", "Language")} className="flex flex-wrap items-center gap-x-1 gap-y-1">
@@ -38,12 +60,13 @@ export function LanguageSwitcher({ available }: { available: Available }) {
       </span>
       <ul className="flex flex-wrap gap-x-1 gap-y-1">
         {LOCALES.map((l) => {
+          if (story && l !== "en" && !available.extra[l]) return null;
           const info = LOCALE_INFO[l];
           const on = l === current;
           return (
             <li key={l}>
               <a
-                href={targetHref(path, l, available)}
+                href={active.includes(l) ? localizedPath(l, stripLocale(path)) : targetHref(path, l, available)}
                 hrefLang={info.hreflang}
                 lang={info.htmlLang}
                 aria-current={on ? "true" : undefined}
@@ -67,6 +90,7 @@ export function LanguageSwitcher({ available }: { available: Available }) {
 export function LanguageSuggestion({ available }: { available: Available }) {
   const path = usePathname() || "/";
   const current = localeFromPath(path);
+  const active = useStory(path).join(" ");
   const [target, setTarget] = useState<Locale | null>(null);
   useEffect(() => {
     try {
@@ -75,12 +99,12 @@ export function LanguageSuggestion({ available }: { available: Available }) {
       if (!wanted || wanted === current || !isLocale(wanted)) return;
       // Only suggest where a translation of this page exists (or from the English home page).
       const en = stripLocale(path);
-      if (wanted !== "en" && !available.common.includes(en) && !available.extra[wanted]?.includes(en)) return;
+      if (wanted !== "en" && !active.split(" ").includes(wanted) && !available.common.includes(en) && !available.extra[wanted]?.includes(en)) return;
       setTarget(wanted);
     } catch {
       // Storage or cookies blocked: no suggestion.
     }
-  }, [path, current, available]);
+  }, [path, current, available, active]);
   if (!target) return null;
   const info = LOCALE_INFO[target];
   const dismiss = () => {

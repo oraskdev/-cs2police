@@ -1,3 +1,4 @@
+import { NewsLanguages } from "@/components/NewsLanguages";
 import Link from "next/link";
 import { NewsEvidence } from "@/components/NewsEvidence";
 import { NewsHeader } from "@/components/News";
@@ -26,7 +27,7 @@ const snippets: Record<string, { title: string; description?: string }> = {
   "cs2-startup-crash-audio-device-override-check": { title: "CS2 Startup Crash – Check the Audio Device Override" },
 };
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const n = await getNews((await params).slug);
@@ -64,6 +65,7 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
           <p className="eyebrow">{n.category === "explainer" ? "Explainer" : n.category === "analysis" ? "Analysis" : "News"}</p>
           <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.5rem]">{n.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{n.description}</p>
+          <NewsLanguages item={n} />
           <NewsHeader item={n} />
           {n.sourceUrl && <p className="mt-3 text-sm text-dim">Source: <a className="text-blue-2 underline underline-offset-2" href={n.sourceUrl} rel="noopener nofollow" target="_blank">{n.sourceName ?? "official post"}</a></p>}
         </header>

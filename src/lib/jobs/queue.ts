@@ -1,3 +1,4 @@
+import { startNewsTranslations } from "./news-translate";
 import { randomUUID } from "node:crypto";
 import type { Job, Prisma } from "@prisma/client";
 import { db } from "../db";
@@ -145,6 +146,7 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
   started = true;
   const pollMs = opts.pollMs ?? 5000;
   let stopping = false;
+  startNewsTranslations(() => stopping);
   const beat = () => db.setting.upsert({ where: { key: "worker.heartbeat" }, create: { key: "worker.heartbeat", value: { at: new Date().toISOString(), id: WORKER_ID } }, update: { value: { at: new Date().toISOString(), id: WORKER_ID } } });
   // A long job (an inventory crawl pauses between accounts) must not make a live worker look dead: beat on a timer too.
   const timer = setInterval(() => { void beat().catch(() => {}); }, 20_000);

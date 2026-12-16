@@ -1,3 +1,4 @@
+import { queueDailyTranslations } from "../src/lib/news-translations";
 import { dailyArtEligible } from "../src/lib/news-edition";
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
@@ -64,6 +65,7 @@ async function main() {
         })) });
       }
     });
+    await queueDailyTranslations(file, articles).catch(() => console.warn("Daily translation scheduling failed", file));
     if (dailyArtEligible(file, new Date())) {
       await reportArtwork(articles.map((item) => item.slug)).catch(() => console.warn("Daily news artwork status unavailable"));
     }
