@@ -180,11 +180,9 @@ async function translate(job: NewsTranslation) {
       : attempts === 4 ? anchoredTranslation(item, locale) : directTranslation(item, locale);
     const response = await providerFetch("openai-news", "https://api.openai.com/v1/responses", {
       method: "POST", headers: { Authorization: "Bearer " + env.openaiApiKey, "Content-Type": "application/json" },
-      body: JSON.stringify({ ...(attempts === 3 || attempts === 9
-          ? { model: "gpt-5-mini", reasoning: { effort: "low" } }
-          : { model: attempts >= 5 ? "gpt-4.1" : "gpt-4.1-mini" }),
+      body: JSON.stringify({ model: attempts >= 3 && attempts !== 11 ? "gpt-4.1" : "gpt-4.1-mini",
         store: false, max_output_tokens: 6500,
-        instructions: instructions + (job.lastError && attempts !== 4 && attempts !== 9 ? " Check the previous validation failure carefully: " + job.lastError : ""),
+        instructions: instructions + (job.lastError && !job.lastError.startsWith("HTTP") && attempts !== 4 ? " Check the previous validation failure carefully: " + job.lastError : ""),
         input, text: { format } }),
     }, { timeoutMs: 90000, retries: 0, respectRetryAfter: true });
     if (!response.ok) throw new Error("HTTP " + response.status);
@@ -198,9 +196,9 @@ async function translate(job: NewsTranslation) {
     const message = err instanceof Error ? err.message : "";
     const reason = /^(HTTP \d{3}|missing text or token s\d+|unexpected markup or number s\d+|incomplete unit s\d+|wrong language script|changed links|English fallback|empty translation)$/.test(message) ? message : "translation unavailable";
     const validation = !reason.startsWith("HTTP") && reason !== "translation unavailable";
-    const retry = attempts < 5 || (attempts === 9);
+    const retry = attempts < 5 || (attempts === 10 && validation);
     await db.newsTranslation.updateMany({ where, data: {
-      lastError: reason, status: retry ? "PENDING" : "FAILED", runAt: new Date(Date.now() + (validation ? 30000 : 15000 * 2 ** attempts)),
+      lastError: reason, status: retry ? "PENDING" : "FAILED", runAt: new Date(Date.now() + (validation ? 30000 : 15000 * 2 ** Math.min(attempts, 4))),
     } });
     console.warn("Daily translation retry", locale, slug, attempts, reason);
   }
@@ -221,8 +219,8 @@ export function startNewsTranslations(stopping: () => boolean) {
             "runAt" = (now() AT TIME ZONE 'UTC') + interval '3 minutes'
           WHERE (slug, locale) IN (
             SELECT slug, locale FROM "NewsTranslation"
-            WHERE (status IN ('PENDING','RUNNING') OR (status = 'FAILED' AND attempts = 8))
-              AND "runAt" <= now() AT TIME ZONE 'UTC'
+            WHERE (status IN ('PENDING','RUNNING') AND "runAt" <= now() AT TIME ZONE 'UTC')
+              OR (status = 'PENDING' AND attempts = 9 AND "lastError" = 'HTTP 404')
             ORDER BY "runAt", slug, locale LIMIT ${10 - active} FOR UPDATE SKIP LOCKED
           ) RETURNING *`;
         if (!jobs.length && !active) delay = 30000;
