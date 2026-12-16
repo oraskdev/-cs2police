@@ -13,6 +13,7 @@ import december12 from "../../../content/news/2026-12-12.json";
 import december13 from "../../../content/news/2026-12-13.json";
 import december14 from "../../../content/news/2026-12-14.json";
 import december15 from "../../../content/news/2026-12-15.json";
+import december16 from "../../../content/news/2026-12-16.json";
 import fairPlay from "../../../content/news/2026-12-15-fair-play.json";
 import vacInventories from "../../../content/news/2026-12-11-vac-inventories.json";
 import { getTool } from "@/tools/registry";
@@ -59,7 +60,7 @@ export const NEWS_INDEX = {
   published: "Published",
   empty: "There are no published articles in this language yet.",
 };
-const newsEditions = [...december10, ...december11, ...december12, ...december13, ...december14, ...december15, ...fairPlay, ...vacInventories];
+const newsEditions = [...december10, ...december11, ...december12, ...december13, ...december14, ...december15, ...december16, ...fairPlay, ...vacInventories];
 
 export function newsSource(slug: string) {
   const item = newsEditions.find((article) => article.slug === slug);
