@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { anchoredTranslation, prepareTranslation } from "@/lib/jobs/news-translate";
+import { directTranslation, anchoredTranslation, prepareTranslation } from "@/lib/jobs/news-translate";
 import { queueDailyTranslations, storyHash } from "@/lib/news-translations";
 import { PREFIXED_LOCALES } from "@/i18n/config";
 import edition from "../../content/news/2026-12-16.json";
@@ -68,5 +68,16 @@ it("reassembles protected values locally even on the last fallback", () => {
     expect(Object.keys(answer)).toEqual(format.schema.required);
     expect(restore(answer).body.replaceAll("Texto ", "")).toBe(item.body);
     expect(() => restore({ ...answer, t0: "invalid 123" })).toThrow();
+  }
+});
+
+it("checks uninterrupted translations for numeric, entity and source drift", () => {
+  for (const item of edition) {
+    const { input, restore } = directTranslation(item, "es");
+    const { units } = JSON.parse(input);
+    const changed = Object.fromEntries(Object.entries(units).map(([k, v]) => [k, "Texto " + v]));
+    expect(restore(changed).body.replaceAll("Texto ", "")).toBe(item.body);
+    expect(() => restore({ ...changed, s2: changed.s2 + " 100" })).toThrow();
+    expect(() => restore({ ...changed, s2: changed.s2 + " [link](https://example.org)" })).toThrow();
   }
 });
