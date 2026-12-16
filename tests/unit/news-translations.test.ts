@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { prepareTranslation } from "@/lib/jobs/news-translate";
+import { anchoredTranslation, prepareTranslation } from "@/lib/jobs/news-translate";
 import { queueDailyTranslations, storyHash } from "@/lib/news-translations";
 import { PREFIXED_LOCALES } from "@/i18n/config";
 import edition from "../../content/news/2026-12-16.json";
@@ -55,5 +55,18 @@ it("uses contextual retries without losing or changing repeated values", () => {
     expect(restore(changed).body.replaceAll("Texto ", "")).toBe(item.body);
     expect(() => restore({ ...changed, s2: changed.s2 + "{{Valve}}" })).toThrow();
     expect(() => restore({ ...changed, s2: changed.s2 + "{{999}}" })).toThrow();
+  }
+});
+
+it("reassembles protected values locally even on the last fallback", () => {
+  for (const item of edition) {
+    const { input, restore, format } = anchoredTranslation(item, "es");
+    const answer: Record<string, string> = {};
+    for (const line of JSON.parse(input)) {
+      for (const [, id, value] of line.matchAll(/<(t\d+)>(.*?)<\/\1>/gs)) answer[id] = "Texto " + value;
+    }
+    expect(Object.keys(answer)).toEqual(format.schema.required);
+    expect(restore(answer).body.replaceAll("Texto ", "")).toBe(item.body);
+    expect(() => restore({ ...answer, t0: "invalid 123" })).toThrow();
   }
 });
