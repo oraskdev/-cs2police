@@ -9,7 +9,7 @@ import { readyNews } from "./news-translations";
 import { db } from "./db";
 import manifest from "@/i18n/review.json";
 import { PREFIXED_LOCALES, isPrefixedLocale, type PrefixedLocale } from "@/i18n/config";
-import { LOCALIZED_PATHS, isLocalizedPath } from "@/i18n/pages";
+import { LOCALIZED_PATHS } from "@/i18n/pages";
 import { hasPage } from "@/i18n/content";
 
 export const REVIEW_STATUSES = ["machine", "reviewed"] as const;
@@ -37,12 +37,12 @@ export async function reviewMap(): Promise<Map<string, ReviewEntry>> {
   const map = new Map<string, ReviewEntry>();
   for (const l of PREFIXED_LOCALES) for (const p of LOCALIZED_PATHS) map.set(key(l, p), { status: manifestStatus(l, p), source: "manifest" });
   const rows = await db.translationReview.findMany().catch(() => null);
-  const dynamic = (rows ?? []).filter(r => !isLocalizedPath(r.path) && r.path.startsWith("/news/"));
+  const dynamic = (rows ?? []).filter(r => r.path.startsWith("/news/") && isPrefixedLocale(r.locale) && !hasPage(r.locale, r.path));
   const ready = new Map((await readyNews(undefined, dynamic.map(r => r.path.slice(6))).catch(() => []))
     .map(r => [key(r.locale, "/news/" + r.slug), r.readyAt]));
   for (const r of rows ?? []) {
     const generated = ready.get(key(r.locale, r.path));
-    if (!isPrefixedLocale(r.locale) || (!isLocalizedPath(r.path) && (!generated || generated > r.updatedAt))) continue;
+    if (!isPrefixedLocale(r.locale) || (!hasPage(r.locale, r.path) && (!generated || generated > r.updatedAt))) continue;
     map.set(key(r.locale, r.path), { status: r.status === "reviewed" ? "reviewed" : "machine", source: "database", note: r.note, reviewerName: r.reviewerName, updatedAt: r.updatedAt });
   }
   // A failed read is not cached for long, so a database blip does not hide approvals for 30 seconds.
@@ -57,7 +57,7 @@ export async function reviewStatus(locale: PrefixedLocale, path: string): Promis
 /** Locales in which this English page has a reviewed (indexable) translation that exists. */
 export async function reviewedLocales(path: string): Promise<PrefixedLocale[]> {
   const map = await reviewMap();
-  return PREFIXED_LOCALES.filter((l) => map.get(key(l, path))?.status === "reviewed" && (hasPage(l, path) || (!isLocalizedPath(path) && path.startsWith("/news/"))));
+  return PREFIXED_LOCALES.filter((l) => map.get(key(l, path))?.status === "reviewed" && (hasPage(l, path) || path.startsWith("/news/")));
 }
 
 /** Every reviewed (locale, path) pair: the languages sitemap and llms.txt. */
@@ -65,7 +65,7 @@ export async function reviewedPages(): Promise<{ locale: PrefixedLocale; path: s
   const map = await reviewMap();
   const dynamic = Array.from(map.entries()).flatMap(([id, entry]) => {
     const [locale, path] = id.split(" ");
-    if (entry.status !== "reviewed" || !isPrefixedLocale(locale) || !path?.startsWith("/news/") || isLocalizedPath(path)) return [];
+    if (entry.status !== "reviewed" || !isPrefixedLocale(locale) || !path?.startsWith("/news/") || hasPage(locale, path)) return [];
     return [{ locale, path, updatedAt: entry.updatedAt ?? null }];
   });
   return dynamic.concat(PREFIXED_LOCALES.flatMap((locale) => LOCALIZED_PATHS.filter((p) => map.get(key(locale, p))?.status === "reviewed" && hasPage(locale, p)).map((path) => ({ locale, path, updatedAt: map.get(key(locale, path))?.updatedAt ?? null }))));

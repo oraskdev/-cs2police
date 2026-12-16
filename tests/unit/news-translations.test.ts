@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { directTranslation, anchoredTranslation, prepareTranslation } from "@/lib/jobs/news-translate";
-import { queueDailyTranslations, storyHash } from "@/lib/news-translations";
+import { dictionaryStory, queueDailyTranslations, storyHash } from "@/lib/news-translations";
 import { PREFIXED_LOCALES } from "@/i18n/config";
 import edition from "../../content/news/2026-12-16.json";
 
@@ -14,10 +14,13 @@ it("queues the whole edition except existing translations, including on a repeat
   const [first, second] = mocks.createMany.mock.calls;
   expect(first).toEqual(second);
   expect(first[0].skipDuplicates).toBe(true);
-  expect(first[0].data).toHaveLength(14 * 21);
-  for (const item of edition.slice(1)) for (const locale of PREFIXED_LOCALES) {
+  let fromDictionary = 0;
+  for (const item of edition) for (const locale of PREFIXED_LOCALES) {
+    if (dictionaryStory(item, locale)) { fromDictionary++; continue; }
     expect(first[0].data).toContainEqual({ slug: item.slug, locale, sourceHash: storyHash(item) });
   }
+  expect(fromDictionary).toBeGreaterThanOrEqual(36);
+  expect(first[0].data).toHaveLength(315 - fromDictionary);
 });
 
 it("automatically includes future lead and non-lead stories, skips edits and non-daily files", async () => {
