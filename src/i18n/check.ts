@@ -1,3 +1,4 @@
+import { predictionText } from "./predictions";
 /**
  * Translation completeness checks (spec section 30), shared by scripts/i18n-check.ts (CI) and the unit tests.
  * Node-only: reads the source tree. Not imported by the application.
@@ -79,6 +80,7 @@ export function checkTranslations(): string[] {
   // 3. Page content: every translated page is complete, with no stale keys; placeholders kept.
   for (const l of PREFIXED_LOCALES) {
     const content = readJson<Record<string, unknown>>(path.join(CONTENT_DIR, `${l}.json`));
+    content["/cs2-predictions"] = predictionText[l];
     for (const [p, tr] of Object.entries(content)) {
       if (!LOCALIZED_PATHS.includes(p)) { problems.push(`content/${l}.json has an unknown page "${p}"`); continue; }
       const src = englishSource(p);
@@ -105,6 +107,7 @@ export function coverageReport(): Record<string, { pages: number; total: number 
   const out: Record<string, { pages: number; total: number }> = {};
   for (const l of PREFIXED_LOCALES) {
     const content = readJson<Record<string, unknown>>(path.join(CONTENT_DIR, `${l}.json`));
+    content["/cs2-predictions"] = predictionText[l];
     out[l] = { pages: LOCALIZED_PATHS.filter((p) => content[p] != null).length, total: LOCALIZED_PATHS.length };
   }
   return out;

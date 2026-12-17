@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { neighbours } from "@/lib/neighbours";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,6 +54,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         </article>
         <aside className="space-y-6">
+      <PredictionLink topic={g.slug} />
           <div className="panel p-5"><Share title={g.title} path={path} /></div>
           {related.length > 0 && (
             <div className="panel p-5">

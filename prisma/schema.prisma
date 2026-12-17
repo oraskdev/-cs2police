@@ -32,6 +32,7 @@ model User {
   profileUrl         String?
   email              String?
   emailVerifiedAt    DateTime?
+  emailLogin         String? @unique
   role               Role      @default(USER)
   state              UserState @default(ACTIVE)
   suspendedReason    String?
@@ -88,6 +89,7 @@ model User {
   pushSubscriptions      PushSubscription[]
   notificationDispatches NotificationDispatch[]
   esportsFollows         EsportsFollow[]
+  predictionReads PredictionRead[]
   libraryConfigs         LibraryConfig[]
   libraryRatings         LibraryRating[]
   libraryFavorites       LibraryFavorite[]
@@ -1990,4 +1992,25 @@ model NewsTranslation {
 
   @@id([slug, locale])
   @@index([status, runAt])
+}
+
+/// Snapshot of a successfully unlocked, pre-match forecast. One unlock per account and fixture.
+model PredictionRead {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchId String
+  openedAt DateTime @default(now())
+  forecast Json
+
+  @@id([userId, matchId])
+  @@index([userId, openedAt])
+}
+
+model EmailLoginCode {
+  id String @id
+  digest String
+  expiresAt DateTime
+  attempts Int @default(0)
+
+  @@index([expiresAt])
 }

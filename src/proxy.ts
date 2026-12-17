@@ -95,7 +95,9 @@ export async function proxy(req: NextRequest) {
   const embed = path.startsWith("/embed/");
   // Pages that show a live preview of an embeddable tool may frame our own /embed/* documents, nothing else.
   const previews = /^\/(widgets|dashboard|admin\/widgets)(\/|$)/.test(path);
-  const csp = previews ? CSP.replace("frame-src 'none'", "frame-src 'self'") : CSP;
+  const predictions = /^\/(?:[a-z]{2}\/)?cs2-predictions$/.test(path);
+  const csp = predictions ? CSP.replace("frame-src 'none'", "frame-src https://guessfc.app/api/partner/v1/esports/embed/")
+    .replace("img-src 'self'", "img-src 'self' https://cdn-api.pandascore.co") : previews ? CSP.replace("frame-src 'none'", "frame-src 'self'") : CSP;
   res.headers.set("Content-Security-Policy", embed ? csp + "; frame-ancestors *" : csp + "; frame-ancestors 'none'");
   if (!embed) res.headers.set("X-Frame-Options", "DENY");
   res.headers.set("X-Content-Type-Options", "nosniff");

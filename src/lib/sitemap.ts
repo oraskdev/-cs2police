@@ -1,3 +1,6 @@
+import { predictionText } from "@/i18n/predictions";
+import { fixtures } from "./predictions/fixtures";
+import { enabled, salesEnabled } from "./predictions/guessfc";
 import { CONTENT } from "@/i18n/content";
 import { revise, revisionKey, type Revisions, type SourceUrl } from "./page-revisions";
 import { newsImage } from "./news-media";
@@ -44,7 +47,7 @@ export function isSitemapName(name: string): boolean {
 
 const STATIC_PAGES: [string, string][] = [
   ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
-  ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", LAUNCH], ["/terms", LAUNCH], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", LAUNCH], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
+  ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", "2026-12-17"], ["/terms", "2026-12-17"], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", "2026-12-17"], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
   ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
   ["/training", "2026-12-09"],
   ["/match-prep", "2026-12-09"],
@@ -83,6 +86,7 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         ...["/", "/tools"].map((path) => ({ loc: o + path, lastmod: snapshot[path].lastmod, revision: revisions[path] })),
         // The report form also exists independently of the optional directory listing.
         ...(!snapshot["/report-now"] ? [{ loc: o + "/report-now", lastmod: "2026-12-09" }] : []),
+        { loc: `${o}/cs2-predictions`, lastmod: "2026-12-17", revision: [predictionText.en, enabled(), salesEnabled(), (await fixtures()).map(m=>[m.id,m.date,m.event,m.format,m.teams])] },
         { loc: `${o}/supporter` },
         { loc: `${o}/chrome-extension` },
         ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d, revision: hubs[p] })),

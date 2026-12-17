@@ -70,9 +70,11 @@ export function newsSource(slug: string) {
 }
 
 /** English source for a localized page path (null if the path is not a localized page). */
+import { predictionText } from "../predictions";
 export function englishSource(path: string): unknown {
   if (path === "/") return HOME_EN;
   if (path === "/report-now") return REPORT_EN;
+  if (path === "/cs2-predictions") return predictionText.en;
   if (path === "/giveaway") return { title: "CS2 giveaway", description: "Enter the free CS2Police prize draw with your Steam account. Check the prizes, eligibility and closing time before entering." };
   if (path === "/skins") return { title: catalogEn.skinTitle, description: catalogEn.skinIntro };
   if (path === "/stickers") return { title: catalogEn.stickerTitle, description: catalogEn.stickerIntro };

@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 /** Shared shell for the static company and legal documents. */
 export const UPDATED_ISO = "2026-12-06";
-const modifiedDate = (path: string) => path === "/about" ? "2026-12-11" : UPDATED_ISO;
+const modifiedDate = (path: string) => ["/privacy","/terms","/refund-policy"].includes(path) ? "2026-12-17" : path === "/about" ? "2026-12-11" : UPDATED_ISO;
 
 export function docMeta(p: { title: string; description: string; path: string }) {
   return pageMeta({ ...p, type: "article", publishedTime: UPDATED_ISO, modifiedTime: modifiedDate(p.path) });

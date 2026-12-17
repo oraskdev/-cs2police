@@ -33,6 +33,7 @@ export async function GET() {
     "- Tools state their formulas and sources and the date last reviewed. Unavailable data is shown as unavailable, never estimated.",
     "",
     "## Core pages",
+    `- [Free CS2 esports predictions](${o}/cs2-predictions): Compare Counter-Strike 2 fixtures and team form. Email or Steam accounts can unlock one free GuessFC win probability estimate per UTC day. Availability depends on recent results. Premium includes 20 per day for $29.99 USD per prepaid month. Ultimate has no daily limit for $49.99 USD per prepaid month. Forecasts are estimates and outcomes are uncertain.`,
     `- [Report a CS2 player](${o}/report-now): prepare an accurate report and submit it yourself in Steam or in-game`,
     `- [Report shortcut](${o}/rp): open the report flow for any Steam profile straight from its URL`,
     `- [Inventory leaderboard](${o}/inventory-leaderboard): most valuable public CS2 inventories by country and region, valued from public market prices; owners can remove themselves`,

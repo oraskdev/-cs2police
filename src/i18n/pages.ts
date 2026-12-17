@@ -18,6 +18,7 @@ export const LOCALIZED_PATHS: string[] = [
   "/",
   "/report-now",
   "/giveaway",
+  "/cs2-predictions",
   "/skins",
   "/stickers",
   "/news",

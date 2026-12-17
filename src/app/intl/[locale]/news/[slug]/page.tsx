@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { NewsLanguages } from "@/components/NewsLanguages";
 import { translatedStories } from "@/lib/news-translations";
 import { NewsEvidence } from "@/components/NewsEvidence";
@@ -50,6 +51,7 @@ export default async function Article({ params }: Params) {
     <TranslationNotice locale={locale} path={path} />
     <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(text.body) }} />
     <NewsEvidence slug={item.slug} locale={locale} />
+      <PredictionLink locale={locale} topic={item.slug+" "+item.title} />
     {item.sourceUrl && <p className="mt-6">{copy.source} · <a href={item.sourceUrl} rel="noopener nofollow" className="text-blue-2 underline">{item.sourceName}</a></p>}
   </article>;
 }

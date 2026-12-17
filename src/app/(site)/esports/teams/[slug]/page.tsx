@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { cache } from "react";
@@ -45,6 +46,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         </div>
         <FollowButton kind="team" id={team.id} name={team.name} />
       </header>
+      <PredictionLink />
       {!d.indexable && <div className="mt-6"><Notice title="Limited data so far">No matches are stored for this team yet. This page fills in automatically when fixtures are published.</Notice></div>}
 
       <section className="mt-8">

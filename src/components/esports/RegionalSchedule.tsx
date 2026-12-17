@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -31,6 +32,7 @@ export async function RegionalSchedule({ locale, country }: { locale: string; co
   return <article className="container-x py-10">
     <h1 className="text-3xl font-bold">{r.title}</h1>
     <p className="mt-4 max-w-3xl text-mute">{r.intro}</p>
+      <PredictionLink locale={isPrefixedLocale(locale)?locale:"en"} />
     {upcoming.length ? <div className="mt-6 overflow-x-auto"><table className="w-full text-start">
       <thead><tr><th scope="col" className="p-2 text-start">CS2</th>{r.zones.map((zone) => <th scope="col" key={zone} className="p-2 text-start">{zone.split("/").pop()?.replaceAll("_", " ")}</th>)}</tr></thead>
       <tbody>{upcoming.map((m) => <tr className="border-t border-line" key={m.id}><th scope="row" className="p-2 text-start">

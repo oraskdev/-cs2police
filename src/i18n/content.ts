@@ -35,6 +35,9 @@ import { overlay, type Coverage } from "./overlay";
 type ContentFile = Record<string, unknown>;
 export const CONTENT: Record<PrefixedLocale, ContentFile> = { es, pt, ru, de, fr, tr, pl, uk, zh, he, ar, bg, fi, el, sv, it, nl, cs, ro, da, hu };
 
+import { predictionText } from "./predictions";
+for (const l of PREFIXED_LOCALES) CONTENT[l]["/cs2-predictions"] = predictionText[l];
+
 export function hasPage(locale: PrefixedLocale, path: string): boolean {
   return LOCALIZED_PATHS.includes(path) && CONTENT[locale]?.[path] != null && englishSource(path) != null;
 }

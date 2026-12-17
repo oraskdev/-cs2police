@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { NewsLanguages } from "@/components/NewsLanguages";
 import Link from "next/link";
 import { NewsEvidence } from "@/components/NewsEvidence";
@@ -72,6 +73,7 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
         {n.outdatedFlag && <div className="mt-5"><Notice tone="warn" title="This article may be out of date">{n.outdatedFlag}. Check the original source for the latest information.</Notice></div>}
         <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(n.body) }} />
         <NewsEvidence slug={n.slug} />
+      <PredictionLink topic={n.slug+" "+n.title} />
         {n.aiGenerated && <p className="mt-8 rounded-xl border border-line p-4 text-sm text-mute">This article was prepared with AI assistance. The source above provides additional context for the article.</p>}
         {corrections.length > 0 && (
           <section className="mt-8">

@@ -1,4 +1,6 @@
 import type { Prisma, Role, User, UserState } from "@prisma/client";
+import { grantDays, passes } from "../predictions/plan";
+import { lockAccount, nextStart } from "../predictions/access";
 import { db } from "../db";
 import { audit } from "../audit";
 import { can, ROLE_RANK, type Permission } from "../rbac";
@@ -287,6 +289,7 @@ export async function assignRole(actor: Actor, id: string, role: Role, reason: s
   // There is exactly one way to become owner: the OWNER_STEAM_ID bootstrap at sign-in. It is never assignable.
   if (role === "OWNER") throw new HttpError(403, "The owner role cannot be assigned. It is set only through the OWNER_STEAM_ID configuration.", "owner_not_assignable");
   const u = await load(id);
+  if (u.steamId.startsWith("email:")) throw new HttpError(403,"Email prediction accounts cannot be staff.");
   if (u.id === actor.id) throw new HttpError(403, "You cannot change your own role.", "self");
   assertActOn(actor, u);
   if (u.role === role) throw new HttpError(409, `This account already has the role ${role}.`, "already");
@@ -298,6 +301,25 @@ export async function assignRole(actor: Actor, id: string, role: Role, reason: s
     const s = await tx.session.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "role changed" } });
     await audit({ ...logAs(actor), action: "user.role_assign", subjectType: "User", subjectId: id, before: { role: u.role }, after: { role, sessionsRevoked: s.count }, reason: why }, tx);
     return { role, sessionsRevoked: s.count };
+  });
+}
+
+export async function grantPredictions(actor:Actor,id:string,plan:keyof typeof passes,days:number,reason:string) {
+  assertCan(actor,"users.entitle");
+  const why=reasonOf(reason);
+  if (!grantDays.some(d=>d===days) || !Object.hasOwn(passes,plan)) throw new HttpError(400,"Invalid plan or duration");
+  return db.$transaction(async tx=>{
+    await lockAccount(tx,id);
+    const target=await tx.user.findUnique({where:{id}});
+    if(!target || target.state!=="ACTIVE") throw new HttpError(409,"Select an active member");
+    assertActOn(actor,target,{allowSelf:true});
+    const startsAt=await nextStart(tx,id,new Date());
+    const expiresAt=new Date(+startsAt+days*DAY);
+    const e=await tx.entitlement.create({data:{userId:id,product:passes[plan],source:"ADMIN_GRANT",
+      grantedById:actor.id,reason:why,startsAt,expiresAt}});
+    const after={entitlementId:e.id,plan,days,startsAt:startsAt.toISOString(),expiresAt:expiresAt.toISOString()};
+    await audit({...logAs(actor),action:"entitlement.grant",subjectType:"User",subjectId:id,after,reason:why},tx);
+    return after;
   });
 }
 
@@ -427,6 +449,7 @@ export async function exportUserData(actor: Actor, id: string) {
     },
     cases: cases.map((c) => ({ publicId: c.publicId, targetSteamId: c.targetSteamId, targetName: c.targetName, reason: c.reason, status: c.status, enhanced: c.enhanced, hasStoredEvidence: !!(c.evidenceEnc || c.evidenceItemsEnc), createdAt: c.createdAt, submittedMarkedAt: c.submittedMarkedAt, archivedAt: c.archivedAt, removedAt: c.removedAt })),
     orders: orders.map((o) => ({ publicId: o.publicId, product: o.product, priceUsdCents: o.priceUsdCents, status: o.status, payCurrency: o.payCurrency, createdAt: o.createdAt, confirmedAt: o.confirmedAt })),
+    predictions: await db.predictionRead.findMany({where:{userId:id},select:{matchId:true,openedAt:true,forecast:true}}),
     entitlements: entitlements.map((e) => ({ product: e.product, source: e.source, startsAt: e.startsAt, expiresAt: e.expiresAt, revokedAt: e.revokedAt })),
     watchlist: watchlist.map((w) => ({ targetSteamId: w.targetSteamId, targetName: w.targetName, source: w.source, notify: w.notify, createdAt: w.createdAt, expiresAt: w.expiresAt })),
     notifications: notifications.map((n) => ({ type: n.type, channel: n.channel, subject: n.subject, body: n.body, status: n.status, createdAt: n.createdAt, readAt: n.readAt })),
@@ -500,12 +523,13 @@ export async function deleteUser(actor: Actor, id: string, reason: string) {
     await tx.translationReview.updateMany({ where: { reviewerId: id }, data: { reviewerId: null, reviewerName: null } }); // reviewer attribution on translation approvals
     // Support history: contact address and the user's own message text are removed; staff replies stay for the record.
     await tx.ticketMessage.updateMany({ where: { ticket: { userId: id }, fromStaff: false }, data: { body: "[removed: account deleted]" } });
+    await tx.predictionRead.deleteMany({ where: {userId:id} });
     await tx.ticket.updateMany({ where: { userId: id }, data: { email: null } });
     const entitlements = await tx.entitlement.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: now, revokedById: actor.id, revokeReason: "account deleted" } });
     await tx.user.update({
       where: { id },
       data: {
-        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailVerifiedAt: null, role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
+        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailLogin: null, emailVerifiedAt: null, role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
         utmSource: null, utmMedium: null, utmCampaign: null, riskFlags: [], consent: {}, notifyPrefs: {}, totpSecretEnc: null, totpEnabledAt: null,
       },
     });

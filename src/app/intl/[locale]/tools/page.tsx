@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default async function LocalizedToolsPage({ params }: { params: Promise<{
         <p className="mt-4 text-lg text-[#cdd8ea]">{c.intro.replace("{n}", nf.format(tools.length))}</p>
         <TranslationNotice locale={locale} path={PATH} />
       </header>
+      <PredictionLink locale={locale} />
 
       <section className="mt-8" aria-labelledby="depts-h">
         <h2 id="depts-h" className="sr-only">{t("dir.departments", "Tool departments")}</h2>

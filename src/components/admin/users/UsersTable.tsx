@@ -141,7 +141,7 @@ export function UsersTable({ rows, canBulk, showSpend }: { rows: UserRow[]; canB
                     <span className="break-words">{u.personaName}</span>
                   </Link>
                 </th>
-                <td className="mono text-xs">{u.steamId}</td>
+                <td className="mono text-xs">{u.steamId.startsWith("email:") ? "Email account" : u.steamId}</td>
                 <td>{u.role === "USER" ? <span className="text-mute">User</span> : <span className="badge badge-blue">{u.role.replace("_", " ")}</span>}</td>
                 <td><span className={`badge ${u.state === "ACTIVE" ? "badge-ok" : u.state === "SUSPENDED" ? "badge-danger" : ""}`}>{u.state}</span></td>
                 <td className="mono whitespace-nowrap text-xs">{day(u.createdAt)}</td>

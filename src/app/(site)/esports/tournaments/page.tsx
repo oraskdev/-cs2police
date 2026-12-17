@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default async function TournamentsPage() {
         <p className="mt-4 text-lg text-[#cdd8ea]">Professional Counter-Strike 2 tournaments that are running now, starting in the next six months or finished in the last 60 days. Dates are shown in your own time zone. Tier and prize pool are listed only when the data provider supplies them.</p>
         <p className="mt-3 text-sm"><Link href="/esports" className="text-blue-2 underline underline-offset-4">Match schedule and results</Link></p>
       </header>
+      <PredictionLink />
       <div className="mt-6">
         {!d || !d.hasAnyData
           ? <p role="status" data-testid="esports-empty" className="panel p-6 text-mute">{EMPTY_SCHEDULE}</p>

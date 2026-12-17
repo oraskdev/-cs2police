@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { NewsCard } from "@/components/News";
 import { LOCALE_INFO } from "@/i18n/config";
@@ -47,6 +48,7 @@ export default async function NewsIndex({ params, searchParams }: Params) {
     <h1 className="text-4xl font-bold">{copy.title}</h1>
     <p className="mt-4 max-w-3xl text-mute">{copy.description}</p>
     <TranslationNotice locale={locale} path="/news" />
+      <PredictionLink locale={locale} />
     <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {articles.map(({ item, path, text }) => <li key={path}>
         <NewsCard href={`/${locale}${path}`} item={{ ...item, title: text.title, description: text.description }} lang={LOCALE_INFO[locale].htmlLang} />

@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { NewsCard } from "@/components/News";
 import { notFound } from "next/navigation";
 import { withAlternates } from "@/lib/i18n-seo";
@@ -37,6 +38,7 @@ export default async function NewsIndex({ searchParams }: Props) {
         <p className="mt-4 text-lg text-[#cdd8ea]">Follow Counter-Strike 2 tournaments and updates, or read an explainer on how a change affects your next match. Each article links to its source.</p>
         <p className="mt-3 flex flex-wrap gap-3 text-sm"><Link href="/patch-tracker" className="text-blue-2 underline underline-offset-4">Patch tracker (raw official posts)</Link><a href="/news/rss.xml" className="text-blue-2 underline underline-offset-4">RSS feed</a></p>
       </header>
+      <PredictionLink />
       {items.length === 0 ? (
         <p className="panel mt-8 p-6 text-mute">No reviewed articles have been published yet. We do not publish unreviewed or invented news. Until then, the <Link href="/patch-tracker" className="text-blue-2 underline underline-offset-4">patch tracker</Link> lists Valve’s official posts as they appear.</p>
       ) : (

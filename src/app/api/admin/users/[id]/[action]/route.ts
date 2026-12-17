@@ -4,7 +4,7 @@ import { adminRoute } from "@/lib/admin";
 import { body, fail, json } from "@/lib/http";
 import type { Permission } from "@/lib/rbac";
 import {
-  actorFromAuth, addNote, addRiskFlag, assignRole, deleteUser, grantPremium, resolveRiskFlag, revokePremium, revokeSessions,
+  actorFromAuth, addNote, addRiskFlag, assignRole, deleteUser, grantPredictions, grantPremium, resolveRiskFlag, revokePremium, revokeSessions,
   sendNotice, setRestriction, suspendUser, unsuspendUser, ROLES, type Actor,
 } from "@/lib/admin/users";
 
@@ -28,6 +28,10 @@ const ACTIONS: Record<string, { perm: Permission; run: Run }> = {
   // ?sid=<sessionId> revokes one session; without it, all of the user's sessions.
   sessions: { perm: "users.moderate", run: async ({ actor, id, req, q }) => revokeSessions(actor, id, (await body(req, Reason)).reason, q.get("sid") ?? undefined) },
   role: { perm: "roles.assign", run: async ({ actor, id, req }) => { const b = await body(req, Reason.extend({ role: z.enum(ROLES as [string, ...string[]]) })); return assignRole(actor, id, b.role as (typeof ROLES)[number], b.reason); } },
+  "prediction-grant": { perm: "users.entitle", run: async ({actor,id,req}) => {
+    const b=await body(req,Reason.extend({plan:z.enum(["Premium","Ultimate"]),days:z.enum(["1","7","30","365"])}).strict());
+    return grantPredictions(actor,id,b.plan==="Ultimate"?"ultimate":"premium",Number(b.days),b.reason);
+  }},
   "entitlement-grant": { perm: "users.entitle", run: async ({ actor, id, req }) => { const b = await body(req, Reason.extend({ casePublicId: z.string().max(40).optional() })); return grantPremium(actor, id, b.reason, b.casePublicId || null); } },
   // ?eid=<entitlementId>
   "entitlement-revoke": { perm: "users.entitle", run: async ({ actor, id, req, q }) => revokePremium(actor, id, q.get("eid") ?? "", (await body(req, Reason)).reason) },

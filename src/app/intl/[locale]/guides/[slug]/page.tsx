@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -80,6 +81,7 @@ export default async function LocalizedGuidePage({ params }: { params: Promise<{
             <ul className="prose-cs mt-2" lang="en">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a></li>)}</ul>
           </section>
         </article>
+      <PredictionLink locale={locale} topic={g.slug} />
       </div>
       {tools.length > 0 && (
         <section className="mt-14" aria-labelledby="gt-h">

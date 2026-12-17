@@ -27,8 +27,9 @@ export default function Page() {
 
         <h2>3. Accounts and sign-in</h2>
         <ul>
-          <li>Most tools need no account. Private cases, the watchlist, saved configurations and purchases need you to sign in with Steam.</li>
-          <li>Sign-in happens on Steam’s own website. We receive your SteamID only. We will never ask for your Steam password, Steam Guard codes, API key or trade link — anyone who does is not us.</li>
+          <li>Most tools need no account. Private cases, the watchlist, saved configurations and Enhanced Report purchases need you to sign in with Steam.</li>
+          <li>To use predictions you can create a separate account with an email verification code or sign in with Steam.</li>
+          <li>Steam sign-in happens on Steam’s own website. We receive your SteamID only. We will never ask for your Steam password, Steam Guard codes, API key or trade link — anyone who does is not us.</li>
           <li>You are responsible for activity from your account. You can review and revoke signed-in browsers in your dashboard.</li>
           <li>You must be old enough to hold a Steam account under Steam’s rules and must follow the Steam Subscriber Agreement when you use Steam.</li>
         </ul>
@@ -54,6 +55,9 @@ export default function Page() {
           <li>Paid features may be switched off at any time; while checkout is off, no order can be created and nothing can be charged.</li>
         </ul>
 
+        <h3>CS2 match predictions</h3>
+        <p>Free accounts can open one new prediction per UTC day. Premium costs US$29.99 for 20 per day. Ultimate costs US$49.99 with no daily limit on available forecasts. Both plans last one prepaid month. Renewals and plan changes start when existing access expires. There are no automatic charges.</p>
+        <p>Availability depends on the match schedule and team history. GuessFC probabilities are estimates for information and entertainment. They offer no guarantee of a result or financial return.</p>
         <h2>7. Data from Steam and third parties</h2>
         <p>Profile, ban and status information is shown as provided by Steam’s official Web API at the time of the request. It can be incomplete, delayed, cached or unavailable, and Steam does not disclose which game a ban applies to or why. When a data source is unavailable we say so rather than guess. Links to other sites are provided for convenience; we are not responsible for their content.</p>
 

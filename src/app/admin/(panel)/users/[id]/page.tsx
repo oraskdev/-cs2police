@@ -91,8 +91,8 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
             {u.restrictCheckout && <span className="badge badge-warn">Checkout restricted</span>}
             {isSelf && <span className="badge">This is you</span>}
           </p>
-          <p className="mono mt-2 break-all text-sm text-mute">SteamID64 {u.steamId}</p>
-          {deleted
+          <p className="mono mt-2 break-all text-sm text-mute">{u.emailLogin ? "Email sign-in" : "SteamID64 "+u.steamId}</p>
+          {u.emailLogin ? null : deleted
             ? <p className="mt-1 text-sm text-mute">Profile link removed on deletion.</p>
             : <p className="mt-1 text-sm"><a className="text-blue-2 underline underline-offset-2" href={`https://steamcommunity.com/profiles/${u.steamId}`} target="_blank" rel="noopener noreferrer nofollow">Open Steam profile (external site)</a></p>}
           {u.state === "SUSPENDED" && <p className="mt-1 text-sm text-warn">Suspended: {u.suspendedReason ?? "no reason recorded"}. The user can appeal through the contact page (support category “appeal”).</p>}
@@ -162,7 +162,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
           </div>
         </Card>
 
-        <Card title="Premium entitlement" actions={<span className={`badge ${activeEnt > 0 ? "badge-blue" : ""}`}>{activeEnt > 0 ? `${activeEnt} active` : "None active"}</span>}>
+        <Card title="Subscriptions and Enhanced Reports" actions={<span className={`badge ${activeEnt > 0 ? "badge-blue" : ""}`}>{activeEnt > 0 ? `${activeEnt} active` : "None active"}</span>}>
           {entitlements.length === 0 ? <Empty>No entitlements have ever been granted to this account.</Empty> : (
             <div className="table-wrap">
               <table className="table">
@@ -170,13 +170,13 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
                 <thead><tr><th scope="col">Product</th><th scope="col">Source</th><th scope="col">Starts</th><th scope="col">Expires</th><th scope="col">State</th><th scope="col">Action</th></tr></thead>
                 <tbody>
                   {entitlements.map((e) => {
-                    const st = e.revokedAt ? "Revoked" : e.expiresAt && e.expiresAt <= now ? "Expired" : "Active";
+                    const st = e.revokedAt ? "Revoked" : e.expiresAt && e.expiresAt <= now ? "Expired" : e.startsAt > now ? "Scheduled" : "Active";
                     return (
                       <tr key={e.id}>
-                        <td>{e.product}</td><td>{e.source}{e.reason ? <span className="block text-xs text-dim">{e.reason}</span> : null}</td>
+                        <td>{e.product==="guessfc_month"?"Premium predictions":e.product==="guessfc_ultimate_month"?"Ultimate predictions":e.product}</td><td>{e.source}{e.reason ? <span className="block text-xs text-dim">{e.reason}</span> : null}</td>
                         <td className="mono whitespace-nowrap text-xs">{fmtD(e.startsAt)}</td><td className="mono whitespace-nowrap text-xs">{e.expiresAt ? fmtD(e.expiresAt) : "No expiry"}</td>
                         <td><span className={`badge ${st === "Active" ? "badge-ok" : st === "Revoked" ? "badge-danger" : ""}`}>{st}</span>{e.revokeReason ? <span className="block text-xs text-dim">{e.revokeReason}</span> : null}</td>
-                        <td>{st === "Active" ? <ActionButton label="Revoke" url={`${api("entitlement-revoke")}?eid=${e.id}`} reason small tone="danger" confirm="Revoke this entitlement? If it is tied to a case, that case loses its Enhanced Report." disabled={!P.entitle || (!!block && !isSelf && !deleted)} disabledReason={need(P.entitle, "users.entitle")} /> : <span className="text-dim">—</span>}</td>
+                        <td>{st === "Active" || st === "Scheduled" ? <ActionButton label="Revoke" url={`${api("entitlement-revoke")}?eid=${e.id}`} reason small tone="danger" confirm="Revoke this entitlement? If it is tied to a case, that case loses its Enhanced Report." disabled={!P.entitle || (!!block && !isSelf && !deleted)} disabledReason={need(P.entitle, "users.entitle")} /> : <span className="text-dim">—</span>}</td>
                       </tr>
                     );
                   })}
@@ -184,9 +184,15 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
               </table>
             </div>
           )}
-          <div className="mt-3">
+          <div className="mt-3 space-y-3">
+            <ActionButton label="Grant free predictions" url={api("prediction-grant")} reason small tone="primary"
+              confirm="No payment. Starts now or at the end of existing prediction access. Each day lasts 24 hours."
+              fields={[{name:"plan",label:"Prediction plan",type:"select",options:["Premium","Ultimate"],required:true},
+                {name:"days",label:"Days",type:"select",options:["1","7","30","365"],required:true}]}
+              disabled={!P.entitle || u.state!=="ACTIVE" || (!!block && !isSelf)}
+              disabledReason={need(P.entitle,"users.entitle")} successText="Free prediction access granted."/>
             <ActionButton
-              label="Grant premium" url={api("entitlement-grant")} reason small tone="primary"
+              label="Grant Enhanced Report" url={api("entitlement-grant")} reason small tone="primary"
               confirm="Grant an Enhanced Report entitlement without payment. Optionally tie it to one of this user's cases (leave empty for an account-level grant)."
               fields={P.cases && grantable.length > 0 ? [{ name: "casePublicId", label: "Tie to case (optional)", type: "select", options: grantable }] : []}
               disabled={!P.entitle || deleted || (!!block && !isSelf)}

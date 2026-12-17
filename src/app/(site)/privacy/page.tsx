@@ -18,7 +18,7 @@ export default async function Page() {
   const googleTag = !!env.gtmId;
   return (
     <DocPage path={PATH} crumb="Privacy notice" eyebrow="Legal" h1="Privacy notice" legal
-      lead={<p>CS2Police collects as little as it can. Every free tool works without an account. If you sign in, we receive your public SteamID from Steam — never your password. Your cases are private, your notes are encrypted, our own analytics use no cookies, and you can export or delete your data yourself from the dashboard.</p>}>
+      lead={<p>CS2Police collects as little as it can. Most free tools work without an account. If you sign in with Steam, we receive your public SteamID from Steam — never your password. Your cases are private, your notes are encrypted, our own analytics use no cookies, and you can export or delete your data yourself from the dashboard.</p>}>
       <article className="prose-cs">
         <h2 className="!mt-0">Who we are</h2>
         <p>CS2Police (“we”, “us”) is an independent community project that runs CS2Police.com. We are not affiliated with Valve Corporation, Steam or any law-enforcement body. You can reach us through the <Link href="/contact">contact form</Link> (category “Privacy” for privacy questions).</p>
@@ -40,6 +40,9 @@ export default async function Page() {
           <li><strong>Abuse prevention.</strong> Rate limits use a keyed hash of your IP address that expires with the limit window (minutes to a day).</li>
         </ul>
 
+        <h3>Email sign-in and predictions</h3>
+        <p>For a separate prediction account we verify and store your email address. Resend delivers a single-use code. We store a keyed digest and limit requests. We use the same session records described below. An email sign-in cannot open a Steam account.</p>
+        <p>We save the match, forecast, language and time you opened it for your history and daily allowance until account deletion. Our server requests fixtures and predictions from GuessFC without sending your account details. Your browser may contact the team image provider or GuessFC when it displays team logos or the embedded panel, disclosing your IP address.</p>
         <h3>If you sign in with Steam</h3>
         <p>Sign-in happens on Steam’s own website. Steam tells us one thing: your SteamID. We never see or ask for your Steam password, Steam Guard codes or cookies. We then store:</p>
         <ul>
@@ -50,7 +53,7 @@ export default async function Page() {
         </ul>
 
         <h3>Optional email address</h3>
-        <p>You never need an email address. If you add one, we store it and whether it has been verified, and use it only for notifications you switch on and for replies to support requests. All notification preferences are off by default and we do not send marketing email.</p>
+        <p>For Steam accounts email is optional. If you add one, we store it and whether it has been verified, and use it only for notifications you switch on and for replies to support requests. All notification preferences are off by default and we do not send marketing email.</p>
 
         <h3>Private cases</h3>
         <ul>
@@ -77,6 +80,7 @@ export default async function Page() {
         <table>
           <thead><tr><th>Cookie</th><th>Purpose</th><th>Lifetime</th></tr></thead>
           <tbody>
+            <tr><td><code>cs2p_email_login</code></td><td>Links a one-time code to the requesting browser.</td><td>10 minutes</td></tr>
             <tr><td><code>cs2p_session</code></td><td>Strictly necessary. Keeps you signed in. HttpOnly, SameSite=Lax.</td><td>Up to 30 days (12 hours for staff)</td></tr>
             <tr><td><code>cs2p_oid</code></td><td>Strictly necessary. Protects the Steam sign-in round trip from forgery.</td><td>10 minutes</td></tr>
             <tr><td><code>cs2p_acq</code></td><td>Carries the campaign tags from the link you arrived through across the sign-in round trip. Set only when you start a sign-in and such tags exist.</td><td>10 minutes</td></tr>

@@ -40,13 +40,13 @@ export async function createSession(user: User): Promise<void> {
   (await cookies()).set(SESSION_COOKIE, token, cookieOptions(Math.floor(ttlMs / 1000)));
 }
 
-export async function getAuth(): Promise<Auth | null> {
+export async function getMember(): Promise<Auth | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token || token.length < 20) return null;
   const session = await db.session.findUnique({ where: { tokenHash: sha256(token) }, include: { user: true } });
   if (!session || session.revokedAt || session.expiresAt < new Date()) return null;
   const { user, ...rest } = session;
-  if (user.state !== "ACTIVE") return null;
+  if (user.state !== "ACTIVE" || (user.steamId.startsWith("email:") && (!user.emailLogin || user.role !== "USER"))) return null;
   if (Date.now() - session.lastSeenAt.getTime() > 5 * 60_000) {
     const now = new Date();
     await Promise.all([
@@ -55,6 +55,18 @@ export async function getAuth(): Promise<Auth | null> {
     ]).catch(() => {});
   }
   return { user, session: rest as Session };
+}
+
+// Email members can use predictions and their own receipts, never Steam or staff capabilities.
+export async function getAuth(): Promise<Auth | null> {
+  const a = await getMember();
+  return a?.user.steamId.startsWith("email:") ? null : a;
+}
+
+export async function requireMember(): Promise<Auth> {
+  const a = await getMember();
+  if (!a) throw new HttpError(401, "Please sign in.", "unauthenticated");
+  return a;
 }
 
 export async function destroySession(): Promise<void> {

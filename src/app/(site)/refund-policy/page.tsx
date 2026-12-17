@@ -4,8 +4,8 @@ import { DocPage, docMeta } from "../privacy/doc";
 
 const PATH = "/refund-policy";
 export const metadata = docMeta({
-  title: "Payments and Refunds Policy for the Enhanced Report",
-  description: "How paying for the CS2Police Enhanced Report works: one-time price, crypto invoices via NOWPayments, delivery, underpayments, overpayments and refunds.",
+  title: "Payments and refunds for reports and CS2 prediction passes",
+  description: "How CS2Police reports and prediction passes work, including prices, crypto invoices via NOWPayments, delivery, underpayments, overpayments and refunds.",
   path: PATH,
 });
 export const revalidate = 3600;
@@ -15,14 +15,15 @@ export default async function Page() {
   const price = `$${(cents / 100).toFixed(2)}`;
   return (
     <DocPage path={PATH} crumb="Payments & refunds" eyebrow="Legal" h1="Payments and refunds policy" legal
-      lead={<p>CS2Police sells one thing: the optional Enhanced Report, a one-time {price} purchase for a single case, paid in cryptocurrency through a hosted invoice at NOWPayments. This page explains delivery, what happens with underpayments and overpayments, and when and how refunds are made.</p>}>
+      lead={<p>CS2Police offers Enhanced Reports and prepaid prediction passes. NOWPayments hosts the crypto checkout. This page explains delivery, what happens with underpayments and overpayments, and when and how refunds are made.</p>}>
       <article className="prose-cs">
         <h2 className="!mt-0">What you are buying</h2>
         <ul>
           <li><strong>One Enhanced Report for one case</strong>, priced at {price} USD. It is a one-time payment — no subscription, no renewal, no stored payment method.</li>
           <li>It includes a deeper public-account report, an optional evidence organiser, a downloadable private case summary and {days} days of private monitoring of the account’s public ban record with opt-in notifications.</li>
           <li><strong>A paid mass report saves the case and watches the public ban record for 90 days.</strong> We notify you if a ban appears. Only Valve issues the ban.</li>
-          <li>Every other tool on CS2Police is free.</li>
+          <li>Prediction passes cost US$29.99 for Premium (20 predictions per UTC day) or US$49.99 for Ultimate (unlimited available predictions). Each confirmed payment adds one calendar month after any existing access. Renewal is manual. No payment method is stored. Forecast availability varies with match schedules and team history.</li>
+          <li>If access is missing, contact support with your order ID. Refunding a pass revokes the period associated with that payment.</li>
         </ul>
 
         <h2>How payment works</h2>

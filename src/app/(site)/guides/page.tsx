@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
@@ -17,6 +18,7 @@ export default function GuidesIndex() {
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">CS2 guides</h1>
         <p className="mt-4 text-lg text-[#cdd8ea]">{GUIDES.length} guides written for players, each with its sources listed and the date it was last reviewed. We say so when something is not publicly known.</p>
       </header>
+      <PredictionLink />
       <nav aria-label="Guide categories" className="mt-6 flex flex-wrap gap-2">{cats.map((c) => <a key={c} href={`#${c}`} className="btn btn-ghost btn-sm">{GUIDE_CATEGORY_LABEL[c]}</a>)}</nav>
       {cats.map((c) => (
         <section key={c} id={c} className="mt-10 scroll-mt-24" aria-labelledby={`h-${c}`}>

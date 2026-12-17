@@ -238,7 +238,7 @@ export async function exportUserData(userId: string) {
       ],
     },
     profile: {
-      id: user.id, steamId: user.steamId, personaName: user.personaName, avatarUrl: user.avatarUrl, profileUrl: user.profileUrl,
+      id: user.id, steamId: user.emailLogin ? null : user.steamId, personaName: user.personaName, avatarUrl: user.avatarUrl, profileUrl: user.profileUrl,
       email: user.email, emailVerifiedAt: iso(user.emailVerifiedAt), role: user.role, state: user.state,
       restrictReporting: user.restrictReporting, restrictCheckout: user.restrictCheckout, accountFlags: user.riskFlags,
       locale: user.locale, country: user.country,
@@ -258,6 +258,7 @@ export async function exportUserData(userId: string) {
     favorites: favorites.map((f) => ({ kind: f.kind, ref: f.ref, position: f.position, createdAt: iso(f.createdAt) })),
     watchlist: watchlist.map((w) => ({ targetSteamId: w.targetSteamId, targetName: w.targetName, source: w.source, notify: w.notify, lastBans: w.lastBans, lastCheckedAt: iso(w.lastCheckedAt), expiresAt: iso(w.expiresAt), createdAt: iso(w.createdAt) })),
     orders: orders.map((o) => ({ publicId: o.publicId, product: o.product, case: o.caseId ? casePublicId.get(o.caseId) ?? null : null, priceUsd: (o.priceUsdCents / 100).toFixed(2), status: o.status, payCurrency: o.payCurrency, payAmount: num(o.payAmount), actuallyPaid: num(o.actuallyPaid), transactionId: o.txId, createdAt: iso(o.createdAt), confirmedAt: iso(o.confirmedAt) })),
+    predictions: await db.predictionRead.findMany({ where: { userId }, select: { matchId: true, forecast: true, openedAt: true } }),
     entitlements: entitlements.map((e) => ({ product: e.product, source: e.source, case: e.caseId ? casePublicId.get(e.caseId) ?? null : null, reason: e.reason, startsAt: iso(e.startsAt), expiresAt: iso(e.expiresAt), revokedAt: iso(e.revokedAt), revokeReason: e.revokeReason })),
     notifications: notifications.map((n) => ({ type: n.type, channel: n.channel, subject: n.subject, body: n.body, status: n.status, createdAt: iso(n.createdAt), sentAt: iso(n.sentAt), readAt: iso(n.readAt) })),
     tickets: tickets.map((t) => ({ reference: t.publicId, category: t.category, subject: t.subject, status: t.status, email: t.email, createdAt: iso(t.createdAt), updatedAt: iso(t.updatedAt), messages: t.messages.map((m) => ({ fromStaff: m.fromStaff, body: m.body, createdAt: iso(m.createdAt) })) })),
@@ -376,6 +377,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     const notifications = await tx.notification.deleteMany({ where: { userId } });
     await tx.emailVerification.deleteMany({ where: { userId } });
     // Widgets (their load counts cascade) and developer API keys go with the account.
+    await tx.predictionRead.deleteMany({ where: { userId } });
     await tx.widget.deleteMany({ where: { userId } });
     await tx.apiKey.deleteMany({ where: { userId } });
     // Training Academy history, achievements and leaderboard opt-in go with the account.
@@ -399,7 +401,7 @@ export async function deleteAccount(userId: string, opts: DeleteAccountOptions =
     await tx.user.update({
       where: { id: userId },
       data: {
-        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailVerifiedAt: null, role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
+        personaName: "Deleted user", avatarUrl: null, profileUrl: null, email: null, emailLogin: null, emailVerifiedAt: null, role: "USER", state: "DELETED", deletedAt: now, suspendedReason: null,
         utmSource: null, utmMedium: null, utmCampaign: null, riskFlags: [], consent: {}, notifyPrefs: {}, totpSecretEnc: null, totpEnabledAt: null,
       },
     });

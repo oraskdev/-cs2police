@@ -165,6 +165,15 @@ export default async function Home() {
           </section>
         )}
 
+        <section className="panel mt-12 flex flex-wrap items-center justify-between gap-5 p-6" aria-labelledby="predictions-h">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Esports · GuessFC</p>
+            <h2 id="predictions-h" className="mt-2 text-2xl font-bold">Free CS2 match predictions</h2>
+            <p className="mt-2 text-mute">Compare team form and pick one upcoming match each day for a free win probability estimate. Sign in with email or Steam.</p>
+          </div>
+          <Link className="btn btn-primary" prefetch={false} href="/cs2-predictions">See upcoming matches</Link>
+        </section>
+
         <section className="pt-20" aria-labelledby="news-h">
           <SectionHead eyebrow="News" title="CS2 updates, explained" action={<Link href="/news" className="btn btn-ghost">All news</Link>} />
           <h2 id="news-h" className="sr-only">News</h2>

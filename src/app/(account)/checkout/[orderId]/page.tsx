@@ -1,3 +1,4 @@
+import { isPass, HUB } from "@/lib/predictions/plan";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageUser } from "@/lib/guard";
@@ -22,7 +23,13 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
   if (!o) notFound();
   const c = o.caseId ? await db.case.findFirst({ where: { id: o.caseId, reporterId: user.id, removedAt: null } }) : null;
 
-  const st = ORDER_STATUS[o.status];
+  const pass = isPass(o.product);
+  const st = { ...ORDER_STATUS[o.status] };
+  if (pass && o.status === "CONFIRMED") {
+    st.label = "Paid";
+    st.detail = "Your prepaid month has been credited. See your prediction dashboard for access dates.";
+  }
+  if (pass && o.status === "REFUNDED") st.detail = "This payment was refunded and its prediction pass was revoked.";
   const paid = o.status === "CONFIRMED";
   // Only link out to the payment provider's own hosted invoice.
   const invoice = st.payable && o.invoiceUrl && /^https:\/\/(sandbox\.)?nowpayments\.io\//.test(o.invoiceUrl) ? o.invoiceUrl : null;
@@ -60,7 +67,8 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
               </div>
             )}
             {paid && c && !c.enhanced && <p className="mt-4 text-sm text-mute">Enhanced Report access for this case is no longer active. Contact support if you think this is a mistake.</p>}
-            {paid && !c && <p className="mt-4 text-sm text-mute">The case this order was bought for no longer exists, so there is no report to open.</p>}
+            {pass && <Link className="btn btn-primary mt-4" href={HUB}>View predictions</Link>}
+            {paid && !pass && !c && <p className="mt-4 text-sm text-mute">The case this order was bought for no longer exists, so there is no report to open.</p>}
             {invoice && (
               <div className="mt-5">
                 <a href={invoice} className="btn btn-primary" rel="noopener nofollow">{o.status === "PARTIALLY_PAID" ? "Open invoice to complete the payment" : "Open invoice to pay"}</a>
@@ -99,7 +107,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
             <p className="mt-3 text-sm"><Link className="text-blue-2 underline underline-offset-2" href="/refund-policy">Payments & refunds policy</Link></p>
           </div>
           <Notice>Confirmation times depend on the network. If a payment you sent is not shown here after a few hours, contact support with the order ID and the transaction ID from your wallet.</Notice>
-          <Notice tone="warn">An Enhanced Report does not increase the chance of a ban. Valve alone decides the outcome of any report.</Notice>
+          {!pass && <Notice tone="warn">An Enhanced Report does not increase the chance of a ban. Valve alone decides the outcome of any report.</Notice>}
         </aside>
       </div>
     </div>

@@ -16,4 +16,4 @@ export const ORDER_STATUS: Record<OrderStatus, OrderStatusInfo> = {
   REFUNDED: { label: "Refunded", detail: "This order was refunded through the payment provider and the Enhanced Report access was withdrawn.", tone: "", pending: false, payable: false },
 };
 
-export const PRODUCT_LABEL: Record<string, string> = { enhanced_report: "Enhanced Report (one-time)" };
+export const PRODUCT_LABEL: Record<string, string> = { guessfc_ultimate_month: "GuessFC Ultimate (one prepaid month)", guessfc_month: "GuessFC Premium (one prepaid month)", enhanced_report: "Enhanced Report (one-time)" };

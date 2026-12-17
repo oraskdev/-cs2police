@@ -371,6 +371,7 @@ export async function recordRefundCompleted(orderId: string, actor: Actor, reaso
 export async function grantOrderEntitlement(orderId: string, actor: Actor, reason: string | undefined | null) {
   const why = requireReason(reason);
   const order = await loadOrder(orderId);
+  if(order.product.startsWith("guessfc_")) throw new HttpError(409,"Grant predictions from the user's subscriptions panel.","conflict");
   const user = await db.user.findUnique({ where: { id: order.userId }, select: { state: true } });
   if (!user || user.state === "DELETED") throw new HttpError(409, "The order's user account no longer exists.", "conflict");
   const caseExists = order.caseId ? (await db.case.count({ where: { id: order.caseId, reporterId: order.userId } })) > 0 : false;

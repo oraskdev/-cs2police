@@ -1,3 +1,4 @@
+import { predictionText } from "@/i18n/predictions";
 import Link from "next/link";
 import { Mark, Wordmark } from "./Logo";
 import { ToolIcon } from "./ToolIcon";
@@ -36,6 +37,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
               <div key={c.title}>
                 <h2 className="text-xs font-bold uppercase tracking-widest text-dim" style={{ fontFamily: "var(--font-mono)" }}>{t(`footer.col:${c.title}`, c.title)}</h2>
                 <ul className="mt-3 grid gap-0.5">
+                  {c.title === "Learn" && <li><Link href={L("/cs2-predictions")} prefetch={false} className="flex min-h-9 items-center gap-2 py-1 text-sm text-blue-2"><ToolIcon slug="esports" small />{predictionText[locale].title}</Link></li>}
                   {c.links.map(([href, label]) => (
                     <li key={href}><Link href={L(href)} prefetch={false} className="flex min-h-9 items-center gap-2 py-1 text-sm text-mute hover:text-blue-2">
                       <ToolIcon slug={href.slice(1)} small />

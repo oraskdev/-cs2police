@@ -1,3 +1,4 @@
+import { PredictionLink } from "@/components/predictions/PredictionLink";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { FollowButton } from "@/components/esports/FollowButton";
@@ -64,6 +65,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ slu
         </div>
         <FollowButton kind="tournament" id={t.id} name={t.name} />
       </header>
+      <PredictionLink />
       <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map(([k, v]) => (
           <div key={k} className="panel p-4"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">{k}</dt><dd className="mt-1 text-silver">{v}</dd></div>

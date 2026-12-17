@@ -72,6 +72,20 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const tab: Tab = TABS.some(([k]) => k === sp.tab) ? (sp.tab as Tab) : "profile";
   const { user, session } = await pageUser(tab === "profile" ? "/dashboard" : `/dashboard?tab=${tab}`);
+  if (user.emailLogin) return <div className="container-x space-y-6 py-10">
+    <div className="panel space-y-4 p-6">
+      <h1 className="text-3xl font-bold">My predictions</h1>
+      <p className="break-all text-mute">{user.email}</p>
+      <Link href="/cs2-predictions#plans" className="btn btn-primary">My plan and forecasts</Link>
+      <SignOutButton />
+    </div>
+    <PaymentsTab userId={user.id}/>
+    <div className="panel space-y-4 p-6">
+      <a className="btn btn-ghost" href="/api/account/export" download rel="nofollow">Download my data (JSON)</a>
+      <p>Deleting your account removes access to your passes and predictions. Payment records are retained.</p>
+      <DeleteAccount phrase={DELETE_CONFIRM_PHRASE}/>
+    </div>
+  </div>;
   const unread = await db.notification.count({ where: { userId: user.id, readAt: null } });
 
   return (
@@ -82,6 +96,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <div className="min-w-0">
             <p className="eyebrow">Your account</p>
             <h1 className="truncate text-2xl font-bold md:text-3xl">{user.personaName}</h1>
+            <Link href="/cs2-predictions" className="text-sm text-blue-2 underline">Match predictions · GuessFC</Link>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -252,7 +267,7 @@ async function PaymentsTab({ userId }: { userId: string }) {
   const orders = await db.order.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 100 });
   return (
     <Section id="py-h" title="Payment receipts and transaction history" lead="Every order on your account. A pending order is not a paid order: only “Paid” means the payment was confirmed on-chain and delivered.">
-      {orders.length === 0 ? <Empty>You have no orders. CS2Police’s tools are free; the only paid item is the optional one-time Enhanced Report for a case.</Empty> : (
+      {orders.length === 0 ? <Empty>You have no orders.</Empty> : (
         <>
           <div className="table-wrap">
             <table className="table">
@@ -268,7 +283,7 @@ async function PaymentsTab({ userId }: { userId: string }) {
                       <td className="min-w-[10rem]">{PRODUCT_LABEL[o.product] ?? o.product}</td>
                       <td className="mono whitespace-nowrap">${(o.priceUsdCents / 100).toFixed(2)} USD</td>
                       <td className="mono uppercase">{o.payCurrency ?? "—"}</td>
-                      <td className="min-w-[13rem]"><span className={`badge !whitespace-normal ${st.tone}`}>{st.label}</span></td>
+                      <td className="min-w-[13rem]"><span className={`badge !whitespace-normal ${st.tone}`}>{o.product.startsWith("guessfc_") && o.status === "CONFIRMED" ? "Paid" : st.label}</span></td>
                     </tr>
                   );
                 })}

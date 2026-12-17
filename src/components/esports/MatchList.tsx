@@ -34,6 +34,7 @@ function MatchRow({ m, showTournament }: { m: MatchView; showTournament: boolean
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 text-xs text-dim">
           <span className={`badge ${st.cls}`}>{m.status === "running" && <span className="live-dot mr-1" aria-hidden="true" />}{st.label}</span>
+          {m.status === "not_started" && m.opponents.length === 2 && <Link className="text-xs text-blue-2 underline" href={`/cs2-predictions#match-${m.id}`} prefetch={false}>CS2 match preview</Link>}
           <LocalTime iso={m.at} className="mono" />
           {m.bestOf ? <span>Best of {m.bestOf}</span> : null}
           {m.tournament.tier && <span>{TIER_LABEL[m.tournament.tier] ?? m.tournament.tier}</span>}

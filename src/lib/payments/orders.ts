@@ -1,3 +1,6 @@
+import { PASS, ULTIMATE, isPass, passPrice, type Pass, passPeriod } from "../predictions/plan";
+import { lockAccount, nextStart } from "../predictions/access";
+import { canSell, schedule } from "../predictions/guessfc";
 import type { Order, OrderStatus, User, Prisma } from "@prisma/client";
 import { db } from "../db";
 import { env } from "../env";
@@ -16,8 +19,8 @@ let minCache: { at: number; list: { currency: string; minUsd: number; ok: boolea
  * Currencies offered at checkout = configured list ∩ those whose current provider minimum is
  * safely below the server-side price. Options that cannot process the price are disabled, never re-priced.
  */
-export async function checkoutOptions(): Promise<{ enabled: boolean; reason?: string; priceCents: number; currencies: { currency: string; minUsd: number; ok: boolean }[] }> {
-  const priceCents = await getSetting("price.enhanced_report_cents");
+export async function checkoutOptions(product: typeof PRODUCT | Pass = PRODUCT): Promise<{ enabled: boolean; reason?: string; priceCents: number; currencies: { currency: string; minUsd: number; ok: boolean }[] }> {
+  const priceCents = isPass(product) ? passPrice(product) : await getSetting("price.enhanced_report_cents");
   if (!(await flag("flag.premium_checkout"))) return { enabled: false, reason: "Premium checkout is switched off.", priceCents, currencies: [] };
   if (!env.nowpaymentsApiKey || !env.nowpaymentsIpnSecret) return { enabled: false, reason: "Payment provider is not configured.", priceCents, currencies: [] };
   if (!minCache || Date.now() - minCache.at > 10 * 60_000) {
@@ -53,6 +56,41 @@ export async function createOrder(user: User, casePublicId: string): Promise<Ord
     await db.order.update({ where: { id: order.id }, data: { status: "FAILED", reconcileNote: "Invoice creation failed at provider" } });
     throw new HttpError(502, "The payment provider did not create an invoice. You have not been charged.", "provider_error");
   }
+}
+
+/** Hosted, opt-in crypto renewal. Never create a charge or store a wallet mandate. */
+export async function predictionOrder(user: User, product: Pass = PASS) {
+  const price = passPrice(product);
+  if (user.restrictCheckout || !await canSell(await schedule()) || !(await checkoutOptions(product)).enabled)
+    throw new HttpError(403, "Checkout unavailable", "offline");
+  if (!(await rateLimit("order:"+user.id, 10, 3600)).ok) throw new HttpError(429, "Please wait", "rate_limited");
+  const order = await db.$transaction(async tx => {
+    await lockAccount(tx, user.id);
+    const pending = await tx.order.findFirst({ where: {
+      userId: user.id, product, OR: [
+        { status: { in: ["WAITING", "CONFIRMING", "PARTIALLY_PAID"] } },
+        { status: { in: ["CREATED", "INVOICED"] }, createdAt: { gt: new Date(Date.now()-3600000) } },
+      ],
+    }, orderBy: { createdAt: "desc" } });
+    if (pending) {
+      if (pending.status === "CREATED") throw new HttpError(409,"Invoice pending","pending");
+      return pending;
+    }
+    return tx.order.create({ data: { publicId: publicId("ORD"), userId: user.id, product,
+      priceUsdCents: price, channel: user.acquisitionChannel, country: user.country } });
+  });
+  if (order.status !== "CREATED") return order;
+  let invoice;
+  try {
+    invoice = await createInvoice({ priceUsd: price / 100, orderId: order.publicId,
+      description: "CS2Police GuessFC " + (product === ULTIMATE ? "Ultimate" : "Premium") + " predictions, one prepaid month" });
+  } catch {
+    await db.order.updateMany({ where: { id: order.id, status: "CREATED" }, data: { status: "FAILED" } });
+    throw new HttpError(502, "Invoice unavailable", "offline");
+  }
+  await db.order.updateMany({ where: { id: order.id, status: "CREATED" },
+    data: { status: "INVOICED", providerInvoiceId: invoice.id, invoiceUrl: invoice.invoiceUrl } });
+  return db.order.findUniqueOrThrow({ where: { id: order.id } });
 }
 
 const STATUS_MAP: Record<string, OrderStatus> = {
@@ -123,7 +161,11 @@ export async function handleIpn(raw: unknown, signature: string | null, confirm:
   if (next === "CONFIRMED") {
     // Defence in depth: never fulfil on the webhook alone — ask the provider directly.
     const live = await confirm(String(p.payment_id));
-    if (!live || live.payment_status !== "finished" || String(live.order_id) !== order.publicId || Number(live.price_amount) !== order.priceUsdCents / 100) {
+    const passMismatch = isPass(order.product) && (!live || String(live.payment_id) !== String(p.payment_id) ||
+      live.price_currency?.toLowerCase() !== "usd" || !live.pay_currency || live.pay_currency.toLowerCase() !== paidCurrency ||
+      (live.invoice_id != null && String(live.invoice_id) !== order.providerInvoiceId) ||
+      !(Number(live.pay_amount) > 0 && Number(live.actually_paid) >= Number(live.pay_amount)));
+    if (passMismatch || !live || live.payment_status !== "finished" || String(live.order_id) !== order.publicId || Number(live.price_amount) !== order.priceUsdCents / 100) {
       await db.order.update({ where: { id: order.id }, data: { ...base, status: "CONFIRMING", reconcileNote: "Webhook said finished but provider confirmation did not match yet." } });
       return done("awaiting_provider_confirmation", 202);
     }
@@ -154,6 +196,21 @@ export async function fulfil(orderId: string, extra: Prisma.OrderUpdateInput = {
   const days = await getSetting("premium.monitoring_days");
   await db.$transaction(async (tx) => {
     const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
+    if (isPass(order.product)) {
+      if (order.priceUsdCents !== passPrice(order.product) || order.caseId) throw new Error("Invalid prediction order");
+      await lockAccount(tx, order.userId);
+      const now = new Date();
+      const changed = await tx.order.updateMany({ where: { id: order.id, confirmedAt: null,
+        status: { notIn: ["REFUND_REQUESTED","REFUNDED"] } }, data: { status: "CONFIRMED", confirmedAt: now } });
+      if (!changed.count) return;
+      await tx.order.update({ where: { id: order.id }, data: extra });
+      const period = passPeriod(now, await nextStart(tx,order.userId,now));
+      await tx.entitlement.create({ data: { userId: order.userId, product: order.product, source: "ORDER", orderId, ...period } });
+      await audit({ action: "order.fulfilled", subjectType: "Order", subjectId: orderId,
+        after: { product: order.product, expiresAt: period.expiresAt.toISOString() }, reason: "payment confirmed" }, tx);
+      return;
+    }
+    if (order.product !== PRODUCT) throw new Error("Unknown product");
     const already = await tx.entitlement.findUnique({ where: { orderId_product: { orderId, product: PRODUCT } } });
     await tx.order.update({ where: { id: orderId }, data: { ...extra, status: "CONFIRMED", confirmedAt: order.confirmedAt ?? new Date() } });
     if (already) return;
