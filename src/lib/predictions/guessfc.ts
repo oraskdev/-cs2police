@@ -8,8 +8,32 @@ const team = z.object({
   name: z.string().min(1).max(120),
   image: z.string().nullish(),
 });
+const game = z.object({ slug: z.literal("cs2") });
+const scope = {
+  // Current fixtures inherit the top-level CS2 game. Reject contradictory row metadata.
+  game: z.union([game, z.literal("cs2")]).optional(),
+  sport: z.enum(["esports", "cs2"]).optional(),
+  gameSlug: z.literal("cs2").optional(),
+};
+const side = z.object({
+  name: team.shape.name, rank: z.number().int().positive().nullish(), rating: z.number().finite(),
+  mapRecord: z.string().regex(/^\d{1,6}-\d{1,6}$/).nullish(),
+  winRate10: pct.nullish(), strengthOfSchedule: z.number().finite().nullish(),
+  streak: z.string().regex(/^\d{1,5}[WLD]$/).nullish(),
+});
+const insights = z.object({
+  sides: z.tuple([side, side]).nullish().catch(null),
+  headToHead: z.object({ played: z.int().positive(), winsA: z.int().nonnegative(), winsB: z.int().nonnegative() })
+    .refine(h => h.winsA + h.winsB <= h.played).nullish().catch(null),
+  commonOpponents: z.array(z.object({
+    name: team.shape.name, teamA: z.string().max(24).nullable(), teamB: z.string().max(24).nullable(),
+  })).max(24).catch([]),
+  paths: z.array(z.string().max(600)).max(4).catch([]),
+  chances: z.object({ sweepA: pct, sweepB: pct, decider: pct, upset: pct }).nullish().catch(null),
+});
 const fixture = z
   .object({
+    ...scope,
     matchId: z.number().int().positive().max(2147483647),
     beginAt: z.string().datetime({ offset: true }),
     status: z.literal("upcoming"),
@@ -18,7 +42,6 @@ const fixture = z
     format: z.string().max(16).nullable(),
   })
   .refine((m) => m.teams[0].id !== m.teams[1].id);
-const game = z.object({ slug: z.literal("cs2") });
 const response = z.object({
   version: z.literal("v1"),
   game,
@@ -27,6 +50,9 @@ const response = z.object({
   predictedScore: score.nullish(),
   scorelines: z.array(score.extend({ pct })).max(20).nullish(),
   keyFactors: z.array(z.string().max(600)).max(12).nullish(),
+  confidence: z.enum(["Strong", "Lean", "Toss-up"]).nullish().catch(null),
+  confidenceScore: pct.nullish().catch(null),
+  insights: insights.nullish().catch(null),
   disclaimer: z.string().min(1).max(600),
 });
 export type Fixture = z.infer<typeof fixture>;
@@ -58,7 +84,7 @@ async function request(path: string) {
 }
 
 export function parseFixtures(raw: unknown) {
-  const data = z.object({ game, matches: z.array(z.unknown()) }).parse(raw);
+  const data = z.object({ ...scope, game, matches: z.array(z.unknown()) }).parse(raw);
   const known = new Set<number>();
   return data.matches
     .flatMap((row) => {
@@ -101,6 +127,14 @@ export function validateForecast(raw: unknown, m: Fixture, now: Date) {
     predictedScore: d.predictedScore ?? null,
     scorelines: d.scorelines ?? [],
     factors: d.keyFactors ?? [],
+    confidence: d.confidence ?? null,
+    confidenceScore: d.confidenceScore ?? null,
+    // The comparison has to follow the same team order as the stored prediction.
+    sides: d.insights?.sides?.every((s,i) => s.name === f.teams[i].name) ? d.insights.sides : null,
+    headToHead: d.insights?.headToHead ?? null,
+    commonOpponents: d.insights?.commonOpponents.slice(0, 5) ?? [],
+    paths: d.insights?.paths ?? [],
+    chances: /^Bo[3579]$/i.test(f.format ?? "") ? d.insights?.chances ?? null : null,
     disclaimer: d.disclaimer,
   };
 }
@@ -186,5 +220,5 @@ export async function fetchForecast(id: number, premium: boolean) {
   const d = await lookup(m);
   if (!d || Date.parse(d.beginAt) <= Date.now() || (premium && !hasDetails(d)))
     throw new HttpError(409, "Prediction unavailable", "unavailable");
-  return premium ? d : { ...d, perMap: null, scorelines: [], factors: [] };
+  return premium ? d : { ...d, perMap: null, scorelines: [], factors: [], chances: null, paths: [] };
 }

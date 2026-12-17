@@ -43,6 +43,10 @@ const TIERS = ["s", "a", "b", "c", "d", "unranked"] as const;
 const tier = z.string().nullish().transform((v) => (v && (TIERS as readonly string[]).includes(v.toLowerCase()) ? v.toLowerCase() : null));
 
 export const MatchSchema = z.object({
+  sport: z.enum(["esports", "cs2"]).optional(),
+  // The /csgo endpoint is already filtered to cs-2. Enforce provided game labels too.
+  videogame: z.object({ slug: z.enum(["cs-go", "csgo", "cs2", "cs-2", "counter-strike"]).optional() }).nullish(),
+  videogame_title: z.union([z.object({ slug: z.enum(["cs-2", "cs2"]) }), z.enum(["cs-2", "cs2"])]).nullish(),
   id: z.number().int().positive(),
   name: str,
   slug,
@@ -62,7 +66,7 @@ export const MatchSchema = z.object({
   tournament: z.object({ id: z.number().int().positive(), name: optStr, slug, tier }).nullish(),
   league: z.object({ id: z.number().int(), name: optStr, slug }).nullish(),
   serie: z.object({ id: z.number().int(), full_name: optStr, name: optStr }).nullish(),
-});
+}).transform(({ videogame: _game, videogame_title: _title, sport: _sport, ...match }) => match);
 export type PsMatch = z.output<typeof MatchSchema>;
 
 export const TournamentSchema = z.object({

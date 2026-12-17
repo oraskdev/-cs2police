@@ -48,19 +48,44 @@ export async function fixtures(matches?: Fixture[]) {
           winnerId: { not: null },
           endAt: { lte: now, gte: new Date(+now - 30 * 86400_000) },
         },
-        select: { teamIds: true, winnerId: true },
+        select: { teamIds: true, winnerId: true, opponents: true, results: true, endAt: true },
         orderBy: { endAt: "desc" },
       })
     : [];
-  return games.map((m) => ({
+  // One shared query for the entire slate. Keep both scores in the perspective
+  // of the team being displayed, even when PandaScore reverses its team order.
+  const byTeam = new Map<number, { win: boolean; opponent: string; at: string; score: string | null }[]>();
+  for (const row of recent) {
+    if (!row.endAt || !row.winnerId || !row.teamIds.includes(row.winnerId) || row.teamIds.length !== 2) continue;
+    const teams = Array.isArray(row.opponents) ? row.opponents : [];
+    const scores = Array.isArray(row.results) ? row.results : [];
+    const points = (id: number) => {
+      const entry = scores.find(r => r && typeof r === "object" && !Array.isArray(r) && r.teamId === id);
+      return entry && typeof entry === "object" && !Array.isArray(entry) && typeof entry.score === "number"
+        ? entry.score : null;
+    };
+    for (const id of row.teamIds) {
+      const list = byTeam.get(id) ?? [];
+      if (list.length >= 5) continue;
+      const other = row.teamIds.find(x => x !== id);
+      if (!other) continue;
+      const opponent = teams.find(t => t && typeof t === "object" && !Array.isArray(t) && t.id === other);
+      const a = points(id), b = points(other);
+      list.push({
+        at: row.endAt.toISOString(), win: row.winnerId === id,
+        opponent: opponent && typeof opponent === "object" && !Array.isArray(opponent) &&
+          typeof opponent.name === "string" ? opponent.name : "—",
+        score: a === null || b === null ? null : a + "–" + b,
+      });
+      byTeam.set(id, list);
+    }
+  }
+  return games.map(m => ({
     ...m,
-    teams: m.teams.map((t) => ({
-      ...t,
-      form: recent
-        .filter((r) => r.teamIds.includes(t.id))
-        .slice(0, 5)
-        .map((r) => r.winnerId === t.id),
-    })),
+    teams: m.teams.map(t => {
+      const series = byTeam.get(t.id) ?? [];
+      return { ...t, series, form: series.map(r => r.win) };
+    }),
   }));
 }
 

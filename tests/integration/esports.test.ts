@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { fixtures } from "@/lib/predictions/fixtures";
 import { toViews } from "@/lib/esports/data";
 import { db } from "@/lib/db";
 import { breakerReport } from "@/lib/usage";
@@ -184,6 +185,24 @@ describe("esports sync jobs", () => {
 
 describe("esports pages data and indexability", () => {
   beforeEach(async () => { await syncMatches(); await syncTournaments(); await syncTeams(); });
+
+  it("shows each team's own score first and ignores forfeits in the public match comparison", async () => {
+    const where = { id: 9907003 };
+    await db.esportsMatch.update({ where, data: {
+      endAt: new Date(Date.now() - 3600000),
+      results: [{ teamId: T3.id, score: 1 }, { teamId: T1.id, score: 2 }],
+    } });
+    const comparison = async () => (await fixtures([{
+      matchId: 9907999, beginAt: new Date(Date.now() + 3600000).toISOString(),
+      teams: [{ id: "t" + T3.id, name: T3.name }, { id: "t" + T1.id, name: T1.name }],
+      competition: "Fixture", format: "Bo3", status: "upcoming",
+    }]))[0].teams;
+    const [first, second] = await comparison();
+    expect(first.series).toMatchObject([{ opponent: T1.name, score: "1–2", win: false }]);
+    expect(second.series).toMatchObject([{ opponent: T3.name, score: "2–1", win: true }]);
+    await db.esportsMatch.update({ where, data: { forfeit: true } });
+    expect((await comparison()).every(team => !team.series.length)).toBe(true);
+  });
 
   it("links only future fixtures inside the prediction window, even while a delayed game is still scheduled", async () => {
     const where = { id: MATCH_UPCOMING.id };

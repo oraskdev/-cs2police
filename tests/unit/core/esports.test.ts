@@ -27,6 +27,18 @@ describe("PandaScore response parsing", () => {
     expect(parseMatches(MATCHES_PAST)!.ok[0].winner_id).toBe(T1.id);
   });
 
+  it("excludes football and other games in a mixed CS2 response", () => {
+    const parsed = parseMatches([
+      { ...MATCH_UPCOMING, sport: "football" },
+      { ...MATCH_UPCOMING, videogame: { slug: "dota-2" } },
+      { ...MATCH_UPCOMING, videogame_title: { slug: "cs-go" } },
+      { ...MATCH_UPCOMING, videogame_title: { slug: "cs-2" } },
+    ])!;
+    expect(parsed.dropped).toBe(3);
+    expect(parsed.ok).toHaveLength(1);
+    expect(parsed.ok[0]).not.toHaveProperty("videogame_title");
+  });
+
   it("rejects non-array bodies (error objects) instead of treating them as empty", () => {
     expect(parseMatches({ error: "Forbidden", message: "Access denied" })).toBeNull();
     expect(parseTournaments(null)).toBeNull();

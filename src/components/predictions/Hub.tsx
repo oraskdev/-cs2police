@@ -1,3 +1,4 @@
+import { MatchDetail, RecentResults } from "./MatchDetail";
 import { MatchSignal } from "./MatchSignal";
 import { TeamMark } from "./TeamMark";
 import s from "./signal.module.css";
@@ -47,14 +48,7 @@ function Pick({ read, locale, panel = false }: { read: Read; locale: Locale; pan
           style={{ width: first + "%" }}
         />
       </div>
-      {read.perMap !== null && (
-        <p className="text-sm">
-          {t.map}{" "}
-          <bdi dir="ltr">
-            {read.perMap}% · {100 - read.perMap}%
-          </bdi>
-        </p>
-      )}
+      <MatchDetail read={read} locale={locale} />
       {!!read.scorelines.length && (
         <div>
           <p className="text-sm text-mute">{t.scores}</p>
@@ -69,7 +63,7 @@ function Pick({ read, locale, panel = false }: { read: Read; locale: Locale; pan
       )}
       {read.factors.length > 0 && (
         <details>
-          <summary className="cursor-pointer text-sm text-blue-2">GuessFC (EN)</summary>
+          <summary className="cursor-pointer text-sm text-blue-2">{t.factors} (EN)</summary>
           <ul lang="en" dir="ltr" className="list-disc space-y-1 ps-4 text-sm text-mute">
             {read.factors.map((s, i) => (
               <li key={i}>{s}</li>
@@ -77,8 +71,8 @@ function Pick({ read, locale, panel = false }: { read: Read; locale: Locale; pan
           </ul>
         </details>
       )}
-      <p className="text-sm text-mute">{t.warning}</p>
-      {read.disclaimer !== t.warning && (
+      {locale !== "en" && <p className="text-sm text-mute">{t.warning}</p>}
+      {(locale === "en" || read.disclaimer !== t.warning) && (
         <p lang="en" dir="ltr" className="text-xs text-mute">
           {read.disclaimer}
         </p>
@@ -151,7 +145,7 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
         <div className="min-w-0">
           <p className="eyebrow" dir="ltr">
             CS2Police ×{" "}
-            <a href="https://guessfc.app" rel="noopener">
+            <a href="https://guessfc.app/esports/cs2" rel="noopener">
               GuessFC
             </a>
           </p>
@@ -215,10 +209,10 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
                   <div className="flex flex-wrap justify-between gap-2 text-xs text-mute">
                     <time dateTime={g.date}>{date(g.date)}</time>
                     <span dir="auto">
-                      {g.event} {g.format && <bdi className="text-blue-2">{g.format}</bdi>}
+                      <bdi className="font-bold text-cyan-200">CS2</bdi> · {g.event} {g.format && <bdi className="text-blue-2">{g.format}</bdi>}
                     </span>
                   </div>
-                  <h3 className="my-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                  <h3 dir="ltr" className="my-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                     {g.teams.map((team, i) => (
                       <span key={i} className="contents">
                         {i === 1 && <span className="mono text-xs text-dim">VS</span>}
@@ -247,6 +241,7 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
                       </span>
                     ))}
                   </h3>
+                  <RecentResults game={g} locale={locale} />
                   {read ? (
                     <Pick read={read} locale={locale} panel />
                   ) : (

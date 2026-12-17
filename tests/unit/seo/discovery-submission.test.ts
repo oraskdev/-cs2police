@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/db", () => ({ db: {
   setting: { findUnique: mocks.read, upsert: mocks.upsert },
   contentItem: { findMany: mocks.items },
+  esportsTournament: { findMany: async () => [] },
+  esportsTeam: { findMany: async () => [] },
+  esportsMatch: { findMany: async () => [] },
   giveaway: { findFirst: async () => null },
   seoUrlStatus: { updateMany: vi.fn() },
   job: { create: mocks.jobs, update: mocks.updated },

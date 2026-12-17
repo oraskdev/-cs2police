@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { allowance, personal, unlock } from "@/lib/predictions/access";
-import { enabled, salesEnabled, validateForecast, type Fixture } from "@/lib/predictions/guessfc";
+import { enabled, salesEnabled, parseFixtures, validateForecast, type Fixture } from "@/lib/predictions/guessfc";
 import { requestCode, verifyCode } from "@/lib/email-login";
 import { grantPredictions, revokePremium } from "@/lib/admin/users";
 import { PASS, ULTIMATE, passPeriod, utcStart } from "@/lib/predictions/plan";
@@ -35,6 +35,17 @@ const forecast = {
   mapChance: { teamA: 60, teamB: 40 },
   disclaimer: "Test",
   keyFactors: ["Sample"],
+  predictedScore: { teamA: 2, teamB: 1, label: "2-1" },
+  confidenceScore: 51,
+  confidence: "Lean",
+  insights: {
+    sides: [{ name: "Red", rank: 4, rating: 1540, mapRecord: "14-8", winRate10: 60 },
+            { name: "Blue", rank: 8, rating: 1480, mapRecord: "10-9", winRate10: 40 }],
+    headToHead: { played: 3, winsA: 1, winsB: 2 },
+    chances: { sweepA: 36, sweepB: 16, decider: 48, upset: 38 },
+    paths: ["One", "Two"],
+    commonOpponents: [{ name: "Green", teamA: "W 2-1", teamB: "L 0-2" }],
+  },
   scorelines: [{ teamA: 2, teamB: 1, pct: 24 }],
 };
 let sentCode = "";
@@ -112,6 +123,11 @@ it("concurrent free opens consume one slot, hide premium fields, allow rereads a
   const data = await personal(user.id);
   expect(data.remaining).toBe(0);
   expect(data.history[0]).toMatchObject({ perMap: null, factors: [], scorelines: [] });
+  expect(data.history[0]).toMatchObject({
+    predictedScore: {teamA:2,teamB:1}, confidenceScore:51, sides: forecast.insights.sides,
+    headToHead:forecast.insights.headToHead, commonOpponents:forecast.insights.commonOpponents,
+    paths:[], chances:null,
+  });
   const calls = api.mock.calls.length;
   await unlock(user.id, data.history[0].matchId, "de");
   expect(api).toHaveBeenCalledTimes(calls);
@@ -145,7 +161,9 @@ it("checks provider payment, grants one month once, extends on renewal and revok
     ids.find((i) => i !== first.history[0].matchId)!,
     "de",
   );
-  expect((await personal(user.id)).history[0].factors).toEqual(["Sample"]);
+  expect((await personal(user.id)).history[0]).toMatchObject({
+    factors:["Sample"], paths:forecast.insights.paths, chances:forecast.insights.chances, perMap:60,
+  });
   const second = await create();
   await Promise.all([fulfil(second.id), fulfil(second.id)]);
   expect((await personal(user.id)).expiresAt).toEqual(
@@ -229,4 +247,20 @@ it("binds codes to browser and email, consumes once, keeps Steam accounts separa
   } finally {
     await db.user.delete({ where: { id: member.id } });
   }
+});
+
+it("rejects football fixtures in mixed responses, even when the envelope says CS2", () => {
+  const football = { ...fixture, matchId: 555, game: {slug: "football"} };
+  expect(() => parseFixtures({game:football.game, matches:[fixture]})).toThrow();
+  expect(parseFixtures({game, matches:[football, {...fixture, sport:"soccer"},fixture]})).toEqual([fixture]);
+  expect(() => validateForecast({...forecast, sport:"football"}, fixture, now)).toThrow();
+});
+it("handles older and partial feeds without inventing results or reversing teams", () => {
+  const legacy = validateForecast({...forecast, insights:undefined, confidenceScore:undefined}, fixture, now);
+  expect(legacy).toMatchObject({ confidenceScore:null, sides:null, chances:null, paths:[] });
+  const partial = validateForecast({...forecast, format:"Bo1", insights:{
+    ...forecast.insights, sides:[...forecast.insights.sides].reverse(),
+    headToHead:{played:0,winsA:0,winsB:0}
+  }}, fixture, now);
+  expect(partial).toMatchObject({ sides:null,headToHead:null,chances:null,confidenceScore:51 });
 });
