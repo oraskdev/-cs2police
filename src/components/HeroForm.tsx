@@ -1,12 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { localizedPath } from "@/i18n/pages";
 
 /** The one above-the-fold action: paste a profile, start a report (or just check the player). */
-export function HeroForm({ showRewardLink = false }: { showRewardLink?: boolean }) {
+export function HeroForm() {
   const router = useRouter();
   const [v, setV] = useState("");
   const [preview, setPreview] = useState<{ name: string; avatar: string | null; steamId: string } | null>(null);
@@ -52,10 +51,10 @@ export function HeroForm({ showRewardLink = false }: { showRewardLink?: boolean 
     >
       <div className="cut bg-ink-2 p-4 md:p-5">
         <label htmlFor="hero-in" className="eyebrow block">{t("hero.label", "Steam profile URL or SteamID")}</label>
-        <div className={showRewardLink ? "mt-2 grid grid-cols-2 gap-2 lg:flex lg:flex-wrap" : "mt-2 flex flex-col gap-2 md:flex-row"}>
+        <div className="mt-2 flex flex-col gap-2 md:flex-row">
           <input
             id="hero-in"
-            className="input mono col-span-2 !min-h-[52px] min-w-0 flex-1 !text-base"
+            className="input mono !min-h-[52px] min-w-0 flex-1 !text-base"
             value={v}
             onChange={(e) => setV(e.target.value)}
             placeholder="steamcommunity.com/profiles/7656119…"
@@ -68,8 +67,7 @@ export function HeroForm({ showRewardLink = false }: { showRewardLink?: boolean 
           <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base" disabled={loading}>
             {loading ? t("hero.loading", "Looking up…") : t("hero.prepare", "Prepare report")}
           </button>
-          {showRewardLink && <Link className="btn skin-reward-button !min-h-[52px] lg:hidden" href="/supporter#skin-credit" hrefLang="en">{t("homeReward.short", "Skin reward")}</Link>}
-          <button type="button" className="btn btn-ghost col-span-2 !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
+          <button type="button" className="btn btn-ghost !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
             {t("hero.check", "Check player")}
           </button>
         </div>

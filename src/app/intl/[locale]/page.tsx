@@ -1,3 +1,4 @@
+import { HomeCoverage } from "@/components/HomeCoverage";
 import { promoGiveaway } from "@/components/giveaway/GiveawayBar";
 import { getT } from "@/i18n/messages";
 import Link from "next/link";
@@ -67,7 +68,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
               {c.h1a}<br /><span className="text-blue">{c.h1b}</span>
             </h1>
             <p className="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-[#cdd8ea]">{c.lead}</p>
-            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm showRewardLink /></div>
+            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
           </div>
           <HomeReward locale={locale} />
           <div className="lg:col-start-1">
@@ -88,6 +89,8 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
           </div>
         </div>
       </section>
+
+      <HomeCoverage locale={locale} />
 
       {/* Real numbers only (the same live sources as the English page). */}
       <section className="border-b border-line bg-ink-2" aria-label={c.figures.label}>

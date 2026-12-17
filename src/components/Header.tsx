@@ -13,6 +13,7 @@ export const NAV = [
   { href: "/vac-ban-checker", label: "VAC Checker" },
   { href: "/tools", label: "Tools" },
   { href: "/esports", label: "Esports" },
+  { href: "/cs2-predictions", label: "Predictions" },
   { href: "/news", label: "News" },
   { href: "/guides", label: "Guides" },
 ];
@@ -25,23 +26,23 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
   const nav = NAV.map((n) => ({ href: L(n.href), label: t(`nav:${n.href}`, n.label) }));
   return (
     <header className={`sticky top-0 z-40 border-b border-line bg-ink${festive ? " festive-header" : ""}`}>
-      <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href={L("/")} className="flex min-h-11 min-w-0 shrink items-center gap-2.5" aria-label={t("header.home", "CS2Police home")}>
+      <div className="container-x flex h-16 items-center justify-between gap-2">
+        <Link href={L("/")} className="flex min-h-11 shrink-0 items-center gap-2.5" aria-label={t("header.home", "CS2Police home")}>
           <Mark size={34} hat={festive} />
           <Wordmark className="text-xl" />
         </Link>
-        <nav aria-label={t("header.primary", "Primary")} className="hidden lg:block">
+        <nav aria-label={t("header.primary", "Primary")} className="hidden min-[72rem]:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="flex min-h-11 items-center rounded-lg px-3 text-[.93rem] font-medium text-mute transition-colors hover:bg-[rgba(66,141,255,.1)] hover:text-silver">{n.label}</Link>
+                <Link href={n.href} prefetch={n.href.endsWith("/cs2-predictions") ? false : null} className={`flex min-h-11 items-center rounded-lg px-1.5 text-sm font-medium leading-tight transition-colors hover:bg-[rgba(66,141,255,.1)] hover:text-silver xl:px-2 ${n.href.endsWith("/cs2-predictions") ? "bg-cyan-400/10 text-cyan-200" : "text-mute"}`}>{n.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <SiteSearch />
-          <div className="hidden min-h-9 w-[168px] items-center justify-end lg:flex"><HeaderAuth /></div>
+          <div className="hidden min-h-9 w-[168px] items-center justify-end min-[72rem]:flex"><HeaderAuth /></div>
           <MobileMenu nav={nav} />
         </div>
       </div>

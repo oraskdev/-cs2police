@@ -20,6 +20,18 @@ test.describe("public site", () => {
     await expect(page).toHaveTitle(/CS2Police/);
     await expect(page.getByText("Play Fair. Fight Cheaters.").first()).toBeVisible();
     await expect(page.locator("#hero-in")).toBeVisible();
+    const reportForm = page.locator("form").filter({ has: page.locator("#hero-in") });
+    await expect(reportForm.getByRole("button")).toHaveText(["Prepare report", "Check player"]);
+    await expect(reportForm.locator('a[href^="/supporter"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "View reward details" })).toBeVisible();
+    await expect(page.locator('header a[href="/cs2-predictions"]')).toBeVisible();
+    if (await page.locator("#gw-home-h").count()) {
+      await expect(page.locator('[aria-labelledby="gw-home-h"] + div > section[aria-labelledby="news-h"]')).toBeVisible();
+    }
+    await expect(page.locator('section[aria-labelledby="news-h"] + section[aria-labelledby="predictions-h"] a[href="/cs2-predictions"]')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('button[aria-controls="mobile-nav"]').click();
+    await expect(page.locator('#mobile-nav a[href="/cs2-predictions"]')).toHaveText("Predictions");
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/^https?:\/\/[^/]+\/?$/);
     expect(errors, errors.join("\n")).toEqual([]);
   });

@@ -53,7 +53,7 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   return (
-    <div className="lg:hidden">
+    <div className="min-[72rem]:hidden">
       <button ref={btn} type="button" className="btn btn-ghost btn-sm !min-h-11 !px-3" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
         <span className="sr-only">{open ? t("menu.close", "Close menu") : t("menu.open", "Open menu")}</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -61,12 +61,12 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
         </svg>
       </button>
       {open && (
-        <div id="mobile-nav" className="absolute inset-x-0 top-16 border-b border-line bg-ink-2 shadow-2xl">
+        <div id="mobile-nav" className="max-h-[75dvh] overflow-y-auto absolute inset-x-0 top-16 border-b border-line bg-ink-2 shadow-2xl">
           <nav aria-label={t("menu.mobile", "Mobile")} className="container-x py-3">
             <ul className="grid gap-1">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-silver hover:bg-[rgba(66,141,255,.1)]">{n.label}</Link>
+                  <Link href={n.href} prefetch={n.href.endsWith("/cs2-predictions") ? false : null} className={`flex min-h-12 items-center rounded-lg px-3 text-base font-medium hover:bg-[rgba(66,141,255,.1)] ${n.href.endsWith("/cs2-predictions") ? "bg-cyan-400/10 text-cyan-200" : "text-silver"}`}>{n.label}</Link>
                 </li>
               ))}
               <li>

@@ -194,13 +194,7 @@ body { overflow-wrap: break-word; }
   border-color: #bd9253;
   box-shadow: 0 0 24px #f4b34f24, inset 0 1px #ffdba54a;
 }
-.skin-reward-button {
-  color: #ffe6b6;
-  background: #34291c;
-  border: 1px solid #d4a557;
-  box-shadow: 0 0 13px #edb6553b;
-}
-.skin-reward-button:focus-visible, .skin-reward-panel a:focus-visible {
+.skin-reward-panel a:focus-visible {
   outline: 3px solid #ffe2a8;
   outline-offset: 3px;
 }

@@ -1,4 +1,4 @@
-import { NewsCard } from "@/components/News";
+import { HomeCoverage } from "@/components/HomeCoverage";
 import Link from "next/link";
 import { pageMeta, organizationLd, websiteLd, faqLd, SITE_NAME, TAGLINE } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -8,7 +8,6 @@ import { SectionHead } from "@/components/ui";
 import { HomeReward } from "@/components/name-rewards/HomeReward";
 import { visibleTools } from "@/lib/visible-tools";
 import { playerCount } from "@/lib/metrics";
-import { publishedNews } from "@/lib/content";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
@@ -45,7 +44,7 @@ const FAQ = [
 const nf = new Intl.NumberFormat("en-US");
 
 export default async function Home() {
-  const [tools, players, news] = await Promise.all([visibleTools(), playerCount().catch(() => null), publishedNews(3)]);
+  const [tools, players] = await Promise.all([visibleTools(), playerCount().catch(() => null)]);
   const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = GUIDES.slice(0, 6);
   return (
@@ -63,7 +62,7 @@ export default async function Home() {
             <p className="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-[#cdd8ea]">
               Paste a Steam profile or SteamID. Check VAC and game bans, then file the report.
             </p>
-            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm showRewardLink /></div>
+            <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
           </div>
           <HomeReward />
           <div className="lg:col-start-1">
@@ -85,6 +84,7 @@ export default async function Home() {
 
       {/* Giveaway promotion: renders nothing unless a giveaway is open for entries */}
       <GiveawayHomeSection />
+      <HomeCoverage />
 
       {/* Real numbers only */}
       <section className="border-b border-line bg-ink-2" aria-label="Live figures">
@@ -164,27 +164,6 @@ export default async function Home() {
             </div>
           </section>
         )}
-
-        <section className="panel mt-12 flex flex-wrap items-center justify-between gap-5 p-6" aria-labelledby="predictions-h">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Esports · GuessFC</p>
-            <h2 id="predictions-h" className="mt-2 text-2xl font-bold">Free CS2 match predictions</h2>
-            <p className="mt-2 text-mute">Compare team form and pick one upcoming match each day for a free win probability estimate. Sign in with email or Steam.</p>
-          </div>
-          <Link className="btn btn-primary" prefetch={false} href="/cs2-predictions">See upcoming matches</Link>
-        </section>
-
-        <section className="pt-20" aria-labelledby="news-h">
-          <SectionHead eyebrow="News" title="CS2 updates, explained" action={<Link href="/news" className="btn btn-ghost">All news</Link>} />
-          <h2 id="news-h" className="sr-only">News</h2>
-          {news.length > 0 ? (
-            <div className="grid gap-3 md:grid-cols-3">
-              {news.map((n) => <NewsCard key={n.id} href={`/news/${n.slug}`} item={n} />)}
-            </div>
-          ) : (
-            <p className="panel p-5 text-mute">No reviewed articles have been published yet. Official patch notes are tracked in the <Link className="text-blue-2 underline underline-offset-4" href="/patch-tracker">patch tracker</Link> as soon as Valve posts them.</p>
-          )}
-        </section>
 
         <section className="pt-20" aria-labelledby="faq-h">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.6fr]">
