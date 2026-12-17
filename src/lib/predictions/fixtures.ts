@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { toView } from "@/lib/esports/data";
+import { previewWindow, toView } from "@/lib/esports/data";
 import { ready, schedule, type Fixture, type Forecast } from "./guessfc";
 
 function logo(url?: string | null) {
@@ -8,11 +8,7 @@ function logo(url?: string | null) {
 
 export async function fixtures(matches?: Fixture[]) {
   const now = new Date();
-  const next = await db.esportsMatch.findMany({
-    where: { status: "not_started", scheduledAt: { gt: now, lte: new Date(+now + 21 * 86400_000) } },
-    orderBy: [{ scheduledAt: "asc" }, { id: "asc" }],
-    take: 150,
-  });
+  const next = await db.esportsMatch.findMany(previewWindow(now));
   const upcoming = matches ?? (await schedule());
   const covered = new Set(upcoming.map((m) => m.matchId));
   const others = next.filter(

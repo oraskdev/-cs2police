@@ -12,6 +12,7 @@ export type Stream = { url: string; language: string | null; main: boolean };
 
 /** Serializable match for client components. Dates are ISO strings. */
 export type MatchView = {
+  predictionPreview?: boolean;
   id: number;
   name: string;
   status: string;
@@ -50,17 +51,35 @@ export function toView(m: EsportsMatch, teamSlugs: Map<number, string> = new Map
   };
 }
 
+// The schedule keeps delayed games for six hours. Forecasts close at the scheduled start.
+// Share the same ordered window with the hub so every preview has a real destination.
+export function previewWindow(now: Date) {
+  return {
+    where: { status: "not_started", scheduledAt: { gt: now, lte: new Date(+now + 21 * 86400_000) } },
+    orderBy: [{ scheduledAt: "asc" as const }, { id: "asc" as const }],
+    take: 150,
+  };
+}
+
 /** Resolves stored team/tournament slugs so match rows link only to pages that exist. */
 export async function toViews(rows: EsportsMatch[]): Promise<MatchView[]> {
   const teamIds = [...new Set(rows.flatMap((r) => r.teamIds))];
   const tIds = [...new Set(rows.map((r) => r.tournamentId).filter((v): v is number => v !== null))];
-  const [teams, tours] = await Promise.all([
+  const now = new Date();
+  const [previews, teams, tours] = await Promise.all([
+    rows.some(m => m.status === "not_started" && m.scheduledAt && m.scheduledAt > now)
+      ? db.esportsMatch.findMany({ ...previewWindow(now), select: { id: true } }) : [],
     teamIds.length ? db.esportsTeam.findMany({ where: { id: { in: teamIds } }, select: { id: true, slug: true } }) : [],
     tIds.length ? db.esportsTournament.findMany({ where: { id: { in: tIds } }, select: { id: true, slug: true } }) : [],
   ]);
   const ts = new Map(teams.map((t) => [t.id, t.slug]));
   const tt = new Map(tours.map((t) => [t.id, t.slug]));
-  return rows.map((r) => toView(r, ts, tt));
+  const eligible = new Set(previews.map(m => m.id));
+  return rows.map((r) => {
+    const view = toView(r, ts, tt);
+    if (eligible.has(r.id) && r.teamIds.length === 2 && view.opponents.length === 2) view.predictionPreview = true;
+    return view;
+  });
 }
 
 // ——— Indexability: only detail pages with enough real data are indexed and listed in the sitemap. ———

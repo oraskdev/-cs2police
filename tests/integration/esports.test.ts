@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { toViews } from "@/lib/esports/data";
 import { db } from "@/lib/db";
 import { breakerReport } from "@/lib/usage";
 import { readStatus, syncMatches, syncTeams, syncTournaments } from "@/lib/esports/sync";
@@ -183,6 +184,15 @@ describe("esports sync jobs", () => {
 
 describe("esports pages data and indexability", () => {
   beforeEach(async () => { await syncMatches(); await syncTournaments(); await syncTeams(); });
+
+  it("links only future fixtures inside the prediction window, even while a delayed game is still scheduled", async () => {
+    const where = { id: MATCH_UPCOMING.id };
+    for (const [hours, expected] of [[-1, false], [1, true], [24 * 22, false]] as const) {
+      const match = await db.esportsMatch.update({ where, data: { scheduledAt: new Date(Date.now() + hours * 3600000) } });
+      const [view] = await toViews([match]);
+      expect(!!view.predictionPreview).toBe(expected);
+    }
+  });
 
   it("splits live, upcoming and recent from the stored rows", async () => {
     const d = await hubData(NOW);

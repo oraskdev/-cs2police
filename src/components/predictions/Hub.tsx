@@ -1,3 +1,6 @@
+import { MatchSignal } from "./MatchSignal";
+import { TeamMark } from "./TeamMark";
+import s from "./signal.module.css";
 import { EmailLogin } from "./EmailLogin";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,7 +42,10 @@ function Pick({ read, locale, panel = false }: { read: Read; locale: Locale; pan
         </bdi>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-amber-400" dir="ltr">
-        <div className="h-full bg-blue-400" style={{ width: first + "%" }} />
+        <div
+          className={s.bar + " h-full bg-gradient-to-r from-blue-500 to-cyan-300"}
+          style={{ width: first + "%" }}
+        />
       </div>
       {read.perMap !== null && (
         <p className="text-sm">
@@ -117,7 +123,10 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
     getMember(),
     live && (await flag("flag.premium_checkout")) && canSell(matches),
   ]);
-  const [games, me] = await Promise.all([fixtures(matches).catch(() => null), auth ? personal(auth.user.id) : null]);
+  const [games, me] = await Promise.all([
+    fixtures(matches).catch(() => null),
+    auth ? personal(auth.user.id) : null,
+  ]);
   const reads = me?.history.length ? await results(me.history) : [];
   games?.sort(
     (a, b) =>
@@ -130,43 +139,52 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
   const date = (iso: string) =>
     new Date(iso).toLocaleString(language, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
   const price = new Intl.NumberFormat(language, { style: "currency", currency: "USD" });
+  const featured = games?.find((g) => g.available) ?? games?.[0];
   const quota = me?.unlimited
     ? "Ultimate · " + t.unlimited
     : me
       ? (me.premium ? "Premium" : t.free) + " · " + me.remaining + " / " + me.limit
       : "";
   return (
-    <div className="container-x pb-12 pt-6 md:pt-10">
-      <header
-        id="join"
-        className="scroll-mt-24 relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#182c4d] to-[#0d1626] p-5 sm:p-8"
-      >
-        <p className="eyebrow" dir="ltr">
-          CS2Police ×{" "}
-          <a href="https://guessfc.app" rel="noopener">
-            GuessFC
-          </a>
-        </p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-bold md:text-5xl">{t.title}</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-7 text-silver">{t.intro}</p>
-        {!me && (
-          <a
-            className="btn btn-primary mt-4"
-            rel="nofollow"
-            href={"/api/auth/steam/login?next=" + encodeURIComponent(path)}
-          >
-            {t.login}
-          </a>
-        )}
-        {!me && <EmailLogin locale={locale} t={t} />}
-        {me && (
-          <p className="mt-3 text-blue-2">
-            {t.remaining} <b>{quota}</b>
+    <div className={s.page + " container-x pb-12 pt-6 md:pt-10"}>
+      <header id="join" className={s.hero + " scroll-mt-24"}>
+        <div className="min-w-0">
+          <p className="eyebrow" dir="ltr">
+            CS2Police ×{" "}
+            <a href="https://guessfc.app" rel="noopener">
+              GuessFC
+            </a>
           </p>
+          <h1 className="mt-3 max-w-4xl text-3xl font-bold md:text-5xl">{t.title}</h1>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-silver">{t.intro}</p>
+          {!me && (
+            <div className={s.join + " mt-6"}>
+              <a
+                className="btn btn-primary"
+                rel="nofollow"
+                href={"/api/auth/steam/login?next=" + encodeURIComponent(path)}
+              >
+                {t.login}
+              </a>
+              <EmailLogin locale={locale} t={t} />
+            </div>
+          )}
+          {me && (
+            <p className="mt-3 text-blue-2">
+              {t.remaining} <b>{quota}</b>
+            </p>
+          )}
+          {!live && <p className="mt-4 text-sm font-semibold text-amber-200">{t.soon}</p>}
+        </div>
+        {featured && (
+          <MatchSignal
+            game={featured}
+            label={featured.available ? t.ready : t.fixtures}
+            date={date(featured.date)}
+          />
         )}
-        {!live && <p className="mt-4 text-sm font-semibold text-amber-200">{t.soon}</p>}
       </header>
-      <div className="mt-7 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-7 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="min-w-0">
           <h2 className="text-2xl font-bold">{t.fixtures}</h2>
           <p className="mt-2 text-sm text-mute">
@@ -192,7 +210,7 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
                   }
                   id={"match-" + g.id}
                   key={g.id}
-                  className="panel scroll-mt-24 p-4 target:border-blue-400 sm:p-5"
+                  className={s.match + " panel scroll-mt-24 p-4 sm:p-5"}
                 >
                   <div className="flex flex-wrap justify-between gap-2 text-xs text-mute">
                     <time dateTime={g.date}>{date(g.date)}</time>
@@ -205,17 +223,9 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
                       <span key={i} className="contents">
                         {i === 1 && <span className="mono text-xs text-dim">VS</span>}
                         <span className={"min-w-0 " + (i ? "text-end" : "")}>
-                          {team.image && (
-                            <img
-                              alt=""
-                              width="32"
-                              height="32"
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                              className={"mb-2 size-8 object-contain " + (i ? "ms-auto" : "")}
-                              src={team.image}
-                            />
-                          )}
+                          <span className={s.mark + " block " + (i ? "ms-auto" : "")}>
+                            <TeamMark name={team.name} image={team.image} />
+                          </span>
                           <bdi className="text-lg font-bold [overflow-wrap:anywhere]">{team.name}</bdi>
                           <span className={"mt-2 flex gap-1 " + (i ? "justify-end" : "")}>
                             {team.form.map((win, j) => (
@@ -246,8 +256,12 @@ export async function PredictionHub({ locale }: { locale: Locale }) {
                     ) : me && me.remaining !== 0 ? (
                       <Action locale={locale} matchId={g.id} label={t.unlock} error={t.waiting} />
                     ) : !me ? (
-                      <a rel="nofollow" className="text-sm text-blue-2 underline" href="#join">
-                        {g.available ? t.ready : t.login}
+                      <a
+                        rel="nofollow"
+                        className={g.available ? s.ready : "text-sm text-blue-2 underline"}
+                        href="#join"
+                      >
+                        {g.available ? t.ready : t.unlock} <span aria-hidden="true">↑</span>
                       </a>
                     ) : (
                       <a className="text-blue-2 underline" href="#plans">
