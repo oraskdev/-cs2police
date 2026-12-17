@@ -5,7 +5,9 @@ import { cache } from "react";
 import { hubData, PANDASCORE_CREDIT } from "@/lib/esports/data";
 import regions from "@/lib/esports/regions.json";
 import { LOCALE_INFO, isPrefixedLocale } from "@/i18n/config";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { matchLd } from "@/lib/esports/ld";
+import { abs, pageMeta } from "@/lib/seo";
 
 const load = cache(() => hubData().catch(() => null));
 type Region = typeof regions[number];
@@ -30,6 +32,11 @@ export async function RegionalSchedule({ locale, country }: { locale: string; co
   const upcoming = (data?.upcoming ?? []).filter((m) => m.at);
   const clocks = r.zones.map((timeZone) => new Intl.DateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }));
   return <article className="container-x py-10">
+    <JsonLd data={{
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      name: r.title, description: r.intro, inLanguage: locale, url: abs(regionPath(r)),
+      about: upcoming.map(m => matchLd(m)).filter(Boolean),
+    }} />
     <h1 className="text-3xl font-bold">{r.title}</h1>
     <p className="mt-4 max-w-3xl text-mute">{r.intro}</p>
       <PredictionLink locale={isPrefixedLocale(locale)?locale:"en"} />
