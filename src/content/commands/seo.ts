@@ -22,7 +22,10 @@ const TITLE_MAX = 58;
 /** Unique <title> (without brand suffix): the longest variant that fits in 60 characters. */
 export function commandTitle(c: Pick<CommandEntry, "name" | "category" | "type">): string {
   if (c.name === "bot_mimic") return "bot_mimic in CS2 – Copy Player Inputs and Reset Bots";
-  if (c.name === "player_ping") return "player_ping in CS2 – How to Bind and Use Team Pings";
+  // Titles below match what people search for these commands (Search Console, December 2026).
+  if (c.name === "player_ping") return "player_ping: How to Ping in CS2 and Bind the Ping Key";
+  if (c.name === "+jump") return "+jump: CS2 Jump Bind for Space or the Mouse Wheel";
+  if (c.name === "noclip") return "noclip in CS2: How to Fly and Bind Noclip (sv_cheats)";
   if (c.name === "viewmodel_offset_x") return "viewmodel_offset_x in CS2 – Default, Range and 2.5";
   const kind = c.type === "cvar" ? "Setting" : "Command";
   const variants = [

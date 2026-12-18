@@ -332,7 +332,8 @@ describe("skin and sticker reference pages in the sitemaps", () => {
       expect((await sitemapUrls("skins-1")).map((u) => u.loc)).toEqual(["http://localhost:3000/skins/ak-47-redline"]);
       expect(await sitemapUrls("skins-2")).toEqual([]);
       expect((await sitemapUrls("pages")).map((u) => new URL(u.loc).pathname)).toContain("/skins");
-      expect((await sitemapUrls("pages")).map((u) => new URL(u.loc).pathname)).not.toContain("/stickers");
+      // The sticker hub is listed once the catalogue is imported, even while sticker detail pages are noindex.
+      expect((await sitemapUrls("pages")).map((u) => new URL(u.loc).pathname)).toContain("/stickers");
     } finally {
       await db.skinCatalogItem.deleteMany({});
       if (backup.length) await db.skinCatalogItem.createMany({ data: backup });

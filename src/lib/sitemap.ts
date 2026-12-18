@@ -96,8 +96,9 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         ...((await getSetting("flag.inventory_lookup")) ? await indexableBoardPaths() : []).map((p) => ({ loc: `${o}${p}` })),
         // The public roadmap is listed only once it has at least one approved item (an empty roadmap is noindex).
         ...(await lastRoadmapUpdate().then((d) => (d ? [{ loc: `${o}/roadmap`, lastmod: d.toISOString().slice(0, 10), revision: d }] : []))),
-        // Skin and sticker hubs, once the catalogue has indexable reference pages.
-        ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins`, revision: c.skin.length }] : []), ...(c.sticker.length ? [{ loc: `${o}/stickers`, revision: c.sticker.length }] : [])])),
+        // Skin and sticker hubs, once the catalogue is imported. The sticker hub stays listed while its detail pages
+        // are noindex (INDEX_STICKER_DETAILS): the searchable list itself is a useful page.
+        ...(await indexableCatalog().then((c) => [...(c.skin.length ? [{ loc: `${o}/skins`, revision: c.skin.length }] : []), ...(c.sticker.length || c.skin.length ? [{ loc: `${o}/stickers`, revision: c.sticker.length || c.skin.length }] : [])])),
       ];
     }
     case "tools": {

@@ -121,16 +121,18 @@ describe("stored rows and views", () => {
 });
 
 describe("indexability", () => {
-  it("indexes a tournament only with at least two matches or two teams", () => {
+  // Thresholds raised on purpose (thin-page cleanup): a tournament needs six matches and a team five before indexing.
+  it("indexes a tournament only with at least six matches", () => {
     expect(tournamentIndexable({ teams: [] }, 0)).toBe(false);
-    expect(tournamentIndexable({ teams: [{ id: 1 }] }, 1)).toBe(false);
-    expect(tournamentIndexable({ teams: [] }, 2)).toBe(true);
-    expect(tournamentIndexable({ teams: [{ id: 1 }, { id: 2 }] }, 0)).toBe(true);
-    expect(tournamentIndexable({ teams: null }, 1)).toBe(false);
+    expect(tournamentIndexable({ teams: [{ id: 1 }, { id: 2 }] }, 0)).toBe(false); // teams alone are not enough
+    expect(tournamentIndexable({ teams: [] }, 5)).toBe(false);
+    expect(tournamentIndexable({ teams: [] }, 6)).toBe(true);
+    expect(tournamentIndexable({ teams: null }, 6)).toBe(true);
   });
-  it("indexes a team only with at least one match", () => {
-    expect(teamIndexable(0)).toBe(false);
-    expect(teamIndexable(1)).toBe(true);
+  it("indexes a team only with at least five matches", () => {
+    expect(teamIndexable(1)).toBe(false);
+    expect(teamIndexable(4)).toBe(false);
+    expect(teamIndexable(5)).toBe(true);
   });
 });
 

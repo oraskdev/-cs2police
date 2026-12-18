@@ -84,12 +84,13 @@ export async function toViews(rows: EsportsMatch[]): Promise<MatchView[]> {
 
 // ——— Indexability: only detail pages with enough real data are indexed and listed in the sitemap. ———
 
-export const MIN_TOURNAMENT_MATCHES = 2;
-export const MIN_TOURNAMENT_TEAMS = 2;
-export const MIN_TEAM_MATCHES = 1;
+// Pages with one or two matches were ~190-word shells (422 of them earned two search impressions), so a page is indexed
+// only once it has a real schedule or results to show. A team list without matches is not enough on its own.
+export const MIN_TOURNAMENT_MATCHES = 6;
+export const MIN_TEAM_MATCHES = 5;
 
-export function tournamentIndexable(t: { teams: unknown }, matchCount: number): boolean {
-  return matchCount >= MIN_TOURNAMENT_MATCHES || arr(t.teams).length >= MIN_TOURNAMENT_TEAMS;
+export function tournamentIndexable(_t: { teams: unknown }, matchCount: number): boolean {
+  return matchCount >= MIN_TOURNAMENT_MATCHES;
 }
 export function teamIndexable(matchCount: number): boolean {
   return matchCount >= MIN_TEAM_MATCHES;

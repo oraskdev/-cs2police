@@ -4,7 +4,7 @@ import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { holdingPL, pctChange, steamFeesFromBuyerPrice, steamFeesFromReceived, summarise } from "@/lib/skins/fees";
 import { decide, evaluate, ALERT_COOLDOWN_MS } from "@/lib/skins/alerts";
-import { baseOf, catalogRows, isIndexable, pageExists, skinVariants, slugify } from "@/lib/skins/catalog";
+import { INDEX_STICKER_DETAILS, baseOf, catalogRows, isIndexable, pageExists, skinVariants, slugify } from "@/lib/skins/catalog";
 import { parseImport, IMPORT_MAX_BYTES } from "@/lib/inventory";
 import { buildSkinDataset, validateSkinDataset } from "@/tools/research/bymykel";
 import type { SkinDataset, StickerDataset } from "@/tools/research/shared";
@@ -104,7 +104,9 @@ describe("catalogue helpers", () => {
     expect(isIndexable({ ...skin, image: null }, true)).toBe(false);
     const sticker = { kind: "sticker", image: "https://cdn.steamstatic.com/apps/730/icons/x.png", collections: [], crates: ["Capsule"], minFloat: null, maxFloat: null };
     expect(isIndexable(sticker, false)).toBe(false); // a sticker without a price is noindex
-    expect(isIndexable(sticker, true)).toBe(true);
+    // Sticker detail pages are noindex for now (thin-page cleanup, see INDEX_STICKER_DETAILS), even with a price.
+    expect(isIndexable(sticker, true)).toBe(INDEX_STICKER_DETAILS);
+    expect(INDEX_STICKER_DETAILS).toBe(false);
     expect(pageExists({ ...sticker, image: null }, false)).toBe(false); // nothing to show: 404
   });
   it("the vendored skin snapshot matches its pinned version and validates", () => {

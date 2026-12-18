@@ -8,7 +8,7 @@ export const guide: Guide = {
   summary: "Premier is CS2's main ranked mode. It requires Prime status, uses the Active Duty map pool, and gives you a single number called CS Rating once you have won ten matches. Since September 2026 the map is no longer chosen by bans: the two teams pick four maps between them and the game selects one at random. Valve has not published the rating formula, so any site that claims to calculate exact point gains is estimating.",
   body: `## What Premier is
 
-CS2 has two ranked five-against-five modes. **Competitive** lets you queue for individual maps and gives you a separate skill group on each. **Premier** is the mode Valve presents as the main competitive experience: one rating for everything, the same map pool as professional play, and a map selection phase before each match.
+CS2 has two ranked five-against-five modes. **Competitive** lets you queue for individual maps and gives you a separate [skill group](/guides/cs2-ranks-explained) on each. **Premier** is the mode Valve presents as the main competitive experience: one rating for everything, the same map pool as professional play, and a map selection phase before each match.
 
 Requirements and format:
 

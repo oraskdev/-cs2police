@@ -41,6 +41,7 @@ export async function Hub({ kind, filters, locale = "en" }: { kind: CatalogKind;
   return (
     <div className="container-x pb-10 pt-6 md:pt-10">
       <Crumbs items={[{ name: copy.home, href: localizedPath(locale, "/") }, { name: copy.tools, href: localizedPath(locale, "/tools/skin-intelligence") }, { name: K.plural }]} />
+      <JsonLd data={breadcrumbLd([{ name: copy.home, path: localizedPath(locale, "/") }, { name: copy.tools, path: localizedPath(locale, "/tools/skin-intelligence") }, { name: K.plural, path: K.base }])} />
       <h1 className="mt-4 text-3xl font-bold md:text-[2.4rem]">{locale === "en" ? `CS2 ${K.plural.toLowerCase()} reference` : kind === "skin" ? copy.skinTitle : copy.stickerTitle}</h1>
       <p className="mt-2 max-w-3xl text-mute">
         {locale !== "en" ? (kind === "skin" ? copy.skinIntro : copy.stickerIntro) : kind === "skin"

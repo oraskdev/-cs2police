@@ -127,9 +127,17 @@ export function pageExists(i: RuleItem, priced: boolean): boolean {
   return !!i.image || priced;
 }
 
+/**
+ * Sticker detail pages stay available to visitors but are kept out of search indexes and the sitemap. They are short
+ * catalogue entries (about 190 words: name, rarity, capsule, price), and in Search Console the ~10,700 of them earned
+ * one impression in total. On a young domain that many template pages mostly spend crawl budget and can lower how the
+ * site as a whole is judged. Turn this back on once sticker pages carry more unique content.
+ */
+export const INDEX_STICKER_DETAILS = false;
+
 export function isIndexable(i: RuleItem, priced: boolean): boolean {
   if (!i.image) return false;
-  if (i.kind === "sticker") return priced;
+  if (i.kind === "sticker") return INDEX_STICKER_DETAILS && priced;
   return priced || ((i.collections.length > 0 || i.crates.length > 0) && i.minFloat !== null && i.maxFloat !== null);
 }
 

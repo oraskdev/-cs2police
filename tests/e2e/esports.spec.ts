@@ -27,7 +27,11 @@ function seed() {
   sql(`INSERT INTO "EsportsMatch" ("id","name","status","scheduledAt","beginAt","numberOfGames","matchType","tournamentId","tournamentSlug","tournamentName","leagueName","serieName","tier","opponents","results","winnerId","streams","teamIds","fetchedAt","updatedAt") VALUES
     ${m(9907001, "not_started", "now() + interval '1 day'", [])},
     ${m(9907002, "running", "now() - interval '1 hour'", [{ teamId: WOLVES.id, score: 1 }, { teamId: RAVENS.id, score: 0 }])},
-    ${m(9907003, "finished", "now() - interval '1 day'", [{ teamId: WOLVES.id, score: 2 }, { teamId: RAVENS.id, score: 1 }], String(WOLVES.id))}`);
+    ${m(9907003, "finished", "now() - interval '1 day'", [{ teamId: WOLVES.id, score: 2 }, { teamId: RAVENS.id, score: 1 }], String(WOLVES.id))},
+    ${/* Detail pages are indexed from six matches (tournament) and five (team): three more finished results. */ ""}
+    ${m(9907004, "finished", "now() - interval '2 days'", [{ teamId: WOLVES.id, score: 2 }, { teamId: RAVENS.id, score: 0 }], String(WOLVES.id))},
+    ${m(9907005, "finished", "now() - interval '3 days'", [{ teamId: WOLVES.id, score: 1 }, { teamId: RAVENS.id, score: 2 }], String(RAVENS.id))},
+    ${m(9907006, "finished", "now() - interval '4 days'", [{ teamId: WOLVES.id, score: 2 }, { teamId: RAVENS.id, score: 1 }], String(WOLVES.id))}`);
 }
 
 function watchErrors(page: Page) {

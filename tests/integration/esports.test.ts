@@ -228,6 +228,17 @@ describe("esports pages data and indexability", () => {
   });
 
   it("indexes only detail pages with enough data and lists only those in the sitemap", async () => {
+    // The fixtures alone are thin (a few matches): with the raised thresholds they are noindex and not in the sitemap.
+    expect((await tournamentDetail("cs-go-fixture-league-season-1-2026-playoffs"))!.indexable).toBe(false);
+    expect((await teamDetail("fixture-comets"))!.indexable).toBe(false);
+    expect((await sitemapUrls("esports")).map((u) => new URL(u.loc).pathname)).not.toContain("/esports/teams/fixture-comets");
+    // Enough finished matches (six in the tournament, five or more per team) make them indexable.
+    const pairs: [number, number][] = [[9900001, 9900002], [9900002, 9900003], [9900001, 9900003], [9900001, 9900002], [9900002, 9900003], [9900001, 9900003], [9900001, 9900002], [9900002, 9900003], [9900001, 9900003]];
+    await db.esportsMatch.createMany({ data: pairs.map(([a, b], i) => ({
+      id: 9907100 + i, name: `Fixture extra ${i}`, status: "finished", scheduledAt: new Date(NOW.getTime() - (i + 2) * 86400_000),
+      tournamentId: 9906001, tournamentSlug: "cs-go-fixture-league-season-1-2026-playoffs", teamIds: [a, b], winnerId: a,
+      opponents: [{ id: a }, { id: b }], results: [{ teamId: a, score: 2 }, { teamId: b, score: 1 }], fetchedAt: new Date(),
+    })) });
     expect((await tournamentDetail("cs-go-fixture-league-season-1-2026-playoffs"))!.indexable).toBe(true);
     expect((await tournamentDetail("cs-go-fixture-cup-2027-closed-qualifier"))!.indexable).toBe(false);
     expect((await teamDetail("fixture-wolves"))!.indexable).toBe(true);
