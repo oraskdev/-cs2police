@@ -740,5 +740,187 @@
     "channel": "Affiliate",
     "source": "https://fastestvpn.com/affiliate-program",
     "email": ""
+  },
+  {
+    "name": "SteelSeries",
+    "category": "Hardware",
+    "channel": "Affiliate",
+    "source": "https://steelseries.com/affiliates",
+    "email": ""
+  },
+  {
+    "name": "Logitech G",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.logitechg.com/",
+    "email": ""
+  },
+  {
+    "name": "HyperX",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://hyperx.com/",
+    "email": ""
+  },
+  {
+    "name": "Finalmouse",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://finalmouse.com/",
+    "email": ""
+  },
+  {
+    "name": "Wooting",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://wooting.io/",
+    "email": ""
+  },
+  {
+    "name": "ASUS ROG",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://rog.asus.com/",
+    "email": ""
+  },
+  {
+    "name": "Secretlab",
+    "category": "Hardware",
+    "channel": "Affiliate",
+    "source": "https://secretlab.co/pages/affiliates",
+    "email": ""
+  },
+  {
+    "name": "NZXT",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://nzxt.com/",
+    "email": ""
+  },
+  {
+    "name": "Ninjutso",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://ninjutso.com/",
+    "email": ""
+  },
+  {
+    "name": "Elgato",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.elgato.com/",
+    "email": ""
+  },
+  {
+    "name": "Creative Sound Blaster",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://us.creative.com/",
+    "email": ""
+  },
+  {
+    "name": "beyerdynamic",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.beyerdynamic.com/",
+    "email": ""
+  },
+  {
+    "name": "Turtle Beach",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.turtlebeach.com/",
+    "email": ""
+  },
+  {
+    "name": "Cooler Master",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.coolermaster.com/",
+    "email": ""
+  },
+  {
+    "name": "Vertagear",
+    "category": "Hardware",
+    "channel": "Unverified",
+    "source": "https://www.vertagear.com/",
+    "email": ""
+  },
+  {
+    "name": "Refrag",
+    "category": "Gaming",
+    "channel": "Unverified",
+    "source": "https://refrag.gg/",
+    "email": ""
+  },
+  {
+    "name": "Leetify",
+    "category": "Gaming",
+    "channel": "Unverified",
+    "source": "https://leetify.com/",
+    "email": ""
+  },
+  {
+    "name": "Aimlabs",
+    "category": "Gaming",
+    "channel": "Unverified",
+    "source": "https://aimlab.gg/",
+    "email": ""
+  },
+  {
+    "name": "KovaaK's",
+    "category": "Gaming",
+    "channel": "Unverified",
+    "source": "https://www.kovaaks.com/",
+    "email": ""
+  },
+  {
+    "name": "Dust2.us",
+    "category": "Esports",
+    "channel": "Unverified",
+    "source": "https://www.dust2.us/",
+    "email": ""
+  },
+  {
+    "name": "Skinport",
+    "category": "Skins",
+    "channel": "Affiliate",
+    "source": "https://skinport.com/affiliates",
+    "email": ""
+  },
+  {
+    "name": "CSFloat",
+    "category": "Skins",
+    "channel": "Unverified",
+    "source": "https://csfloat.com/",
+    "email": ""
+  },
+  {
+    "name": "BitSkins",
+    "category": "Skins",
+    "channel": "Unverified",
+    "source": "https://bitskins.com/",
+    "email": ""
+  },
+  {
+    "name": "SkinBaron",
+    "category": "Skins",
+    "channel": "Unverified",
+    "source": "https://skinbaron.de/",
+    "email": ""
+  },
+  {
+    "name": "Market.CSGO",
+    "category": "Skins",
+    "channel": "Unverified",
+    "source": "https://market.csgo.com/",
+    "email": ""
+  },
+  {
+    "name": "Skinflow",
+    "category": "Trading",
+    "channel": "Unverified",
+    "source": "https://skinflow.gg/",
+    "email": ""
   }
 ]

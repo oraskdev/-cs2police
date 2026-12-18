@@ -715,6 +715,24 @@ export default function Outreach({
                 >
                   {active.email ? "Download email draft" : "Download form kit"}
                 </button>
+                {active.email && (
+                  <button
+                    className={btn}
+                    disabled={!canUse(active)}
+                    title="Opens your own email program with this draft filled in. Nothing is sent until you press Send there."
+                    onClick={() =>
+                      run(async () => {
+                        const [l] = validate([active]);
+                        // Same opt-out and do-not-contact checks as the other draft actions.
+                        await post({ action: "check", rows: [l] });
+                        window.location.href = `mailto:${l.email}?subject=${encodeURIComponent(l.subject)}&body=${encodeURIComponent(l.message)}`;
+                        return "Opened in your email app. Review and send it there, then set the stage to Contacted.";
+                      })
+                    }
+                  >
+                    Open in email app
+                  </button>
+                )}
                 <button
                   className={btn}
                   disabled={!canUse(active)}
@@ -768,7 +786,7 @@ export default function Outreach({
         </div>
       </fieldset>
       <p className="text-xs text-mute">
-        Directory sources checked 12 December 2026. Published addresses are not
+        Directory sources checked 12 December 2026; additions checked 18 December 2026. Published addresses are not
         delivery tests or permission to send. Respect opt-outs and each
         program’s terms. Imported sites are unverified.
       </p>
