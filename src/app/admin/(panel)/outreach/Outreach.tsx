@@ -38,14 +38,19 @@ type Props = {
   initialRows: Lead[];
   today: string;
   audienceVerified: boolean;
+  replyDefault: string;
 };
 export default function Outreach({
   initialRows,
   skinOnly,
   today,
   audienceVerified,
+  replyDefault,
 }: Props) {
   const { call, dialog } = useAdminApi();
+  const [replyTo, setReplyTo] = useState(replyDefault);
+  // Accept "Name <me@site.com>", "mailto:me@site.com" or stray spaces: only the address itself is used.
+  const replyAddress = (replyTo.match(/[^\s<>,;:"']+@[^\s<>,;:"']+\.[A-Za-z]{2,}/)?.[0] ?? "").replace(/\.+$/, "");
   const [rows, setRows] = useState(initialRows);
   const [saved, setSaved] = useState(
     () => new Map(initialRows.map((l) => [identity(l), l])),
@@ -213,12 +218,10 @@ export default function Outreach({
   const mailable = batch.filter((l) => l.email).slice(0, 250);
   async function sendAll() {
     const checked = validate(mailable);
-    const replyTo = window.prompt(
-      "Send " + checked.length + " emails now from the site's address?\n\nReplies should go to (your email):",
-      localStorage.getItem("outreach.replyTo") ?? "",
-    )?.trim();
-    if (!replyTo) return "Nothing was sent.";
-    localStorage.setItem("outreach.replyTo", replyTo);
+    if (!replyAddress) throw new Error("Enter your own email address in the “Replies go to” box first.");
+    if (!confirm("Send " + checked.length + " emails now? Replies will go to " + replyAddress + "."))
+      return "Nothing was sent.";
+    const replyTo = replyAddress;
     const res = await call<{ results: { domain: string; status: string; detail?: string; lead?: Lead }[] }>(
       "/api/admin/outreach", "POST", { action: "send", rows: checked, replyTo },
     );
@@ -323,10 +326,23 @@ export default function Outreach({
         >
           Save all changes ({dirty.length})
         </button>
+        <label className="flex items-center gap-2 text-sm">
+          Replies go to
+          <input
+            className="input w-64"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            aria-label="Address that receives replies"
+            value={replyTo}
+            onChange={(e) => setReplyTo(e.target.value)}
+          />
+        </label>
         <button
           className={primary}
-          disabled={busy || !mailable.length || dirty.length > 0}
-          title={dirty.length ? "Save your changes first." : "Sends every unsent draft in the current list that has an email address."}
+          disabled={busy || !mailable.length || dirty.length > 0 || !replyAddress}
+          title={dirty.length ? "Save your changes first." : !replyAddress ? "Enter the address that should receive replies." : "Sends every unsent draft in the current list that has an email address."}
           onClick={() => run(sendAll)}
         >
           Email all unsent ({mailable.length})

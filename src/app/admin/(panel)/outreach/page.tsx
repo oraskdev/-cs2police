@@ -14,7 +14,7 @@ export default async function OutreachPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  await adminPage("finance.manage");
+  const auth = await adminPage("finance.manage");
   const verified = await db.user
     .count({
       where: {
@@ -57,6 +57,7 @@ export default async function OutreachPage({
         initialRows={[...rows.values()]}
         skinOnly={(await searchParams).category === "skin-betting"}
         audienceVerified={verified}
+        replyDefault={auth.user.email ?? ""}
         today={new Date().toISOString().slice(0, 10)}
       />
     </>

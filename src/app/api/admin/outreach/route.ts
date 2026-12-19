@@ -34,7 +34,7 @@ const schema = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("save"), rows: batch }),
   z.object({ action: z.literal("check"), rows: batch }),
-  z.object({ action: z.literal("send"), rows: batch, replyTo: z.email().max(254) }),
+  z.object({ action: z.literal("send"), rows: batch, replyTo: z.string().trim().max(254).pipe(z.email("Enter a valid email address for replies.")) }),
 ]);
 const SEND_GAP_MS = 700; // stays under the provider's two-requests-a-second limit
 const followUpDate = () => new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10);
