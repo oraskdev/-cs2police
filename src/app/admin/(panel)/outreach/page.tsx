@@ -4,6 +4,7 @@ import { PageHead } from "@/components/admin/ui";
 import { upgradeOriginal } from "@/lib/outreach/previous";
 import { initial, lead, identity, refreshDraft } from "@/lib/outreach/model";
 import { catalogue, classifySaved } from "@/lib/outreach/catalogue";
+import { OUTREACH_ADDRESS } from "@/lib/email";
 import Outreach from "./Outreach";
 export const metadata = {
   title: "Partnership outreach",
@@ -14,7 +15,7 @@ export default async function OutreachPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  const auth = await adminPage("finance.manage");
+  await adminPage("finance.manage");
   const verified = await db.user
     .count({
       where: {
@@ -57,7 +58,7 @@ export default async function OutreachPage({
         initialRows={[...rows.values()]}
         skinOnly={(await searchParams).category === "skin-betting"}
         audienceVerified={verified}
-        replyDefault={auth.user.email ?? ""}
+        replyDefault={OUTREACH_ADDRESS}
         today={new Date().toISOString().slice(0, 10)}
       />
     </>

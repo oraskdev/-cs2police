@@ -102,6 +102,10 @@ export async function sendWinnerNotice(to: string, entryId: string, wonAt: Date,
  * account footer, replies go to the address the administrator chose. Needs RESEND_API_KEY only (it is not an account
  * notification, so the notifications flag does not apply). The opt-out line is part of the draft itself.
  */
+/** Partnership mail is sent from, and by default answered at, the partnerships mailbox, never a personal address. */
+export const OUTREACH_ADDRESS = "partners@cs2police.com";
+const OUTREACH_FROM = `CS2Police Partnerships <${OUTREACH_ADDRESS}>`;
+
 export async function sendOutreachEmail(to: string, subject: string, text: string, replyTo: string): Promise<EmailResult> {
   if (!env.resendApiKey) return { status: "SKIPPED", detail: "RESEND_API_KEY not configured" };
   try {
@@ -110,7 +114,7 @@ export async function sendOutreachEmail(to: string, subject: string, text: strin
     const res = await providerFetch("resend", "https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.emailFrom, to: [to], reply_to: replyTo, subject, text, html }),
+      body: JSON.stringify({ from: OUTREACH_FROM, to: [to], reply_to: replyTo, subject, text, html }),
     }, { retries: 1 });
     if (!res.ok) return { status: "FAILED", detail: `resend HTTP ${res.status}` };
     return { status: "SENT" };

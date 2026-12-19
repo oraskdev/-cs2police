@@ -222,11 +222,20 @@ export default function Outreach({
     if (!confirm("Send " + checked.length + " emails now? Replies will go to " + replyAddress + "."))
       return "Nothing was sent.";
     const replyTo = replyAddress;
-    const res = await call<{ results: { domain: string; status: string; detail?: string; lead?: Lead }[] }>(
-      "/api/admin/outreach", "POST", { action: "send", rows: checked, replyTo },
-    );
-    if (!res.ok) throw new Error(res.error);
-    const results = res.data.results;
+    // Sent in groups of 20 so each request finishes well inside the browser's time limit.
+    const results: { domain: string; status: string; detail?: string; lead?: Lead }[] = [];
+    for (let i = 0; i < checked.length; i += 20) {
+      tell("Sending " + Math.min(i + 20, checked.length) + " of " + checked.length + "…");
+      const res = await call<{ results: typeof results }>(
+        "/api/admin/outreach", "POST", { action: "send", rows: checked.slice(i, i + 20), replyTo },
+      );
+      if (!res.ok) {
+        if (!results.length) throw new Error(res.error);
+        results.push({ domain: "remaining " + (checked.length - i), status: "FAILED", detail: res.error });
+        break;
+      }
+      results.push(...res.data.results);
+    }
     const changed = results.flatMap((r) => (r.lead ? [r.lead] : []));
     replace(changed);
     setSaved((prev) => { const m = new Map(prev); for (const l of changed) m.set(identity(l), l); return m; });
