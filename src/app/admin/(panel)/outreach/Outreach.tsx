@@ -818,7 +818,7 @@ export default function Outreach({
         </div>
       </fieldset>
       <p className="text-xs text-mute">
-        Directory sources checked 12 December 2026; additions checked 18 December 2026. Published addresses are not
+        Directory sources checked 12 December 2026; additions checked 18 December 2026; published addresses added 19 December 2026. Published addresses are not
         delivery tests or permission to send. Respect opt-outs and each
         program’s terms. Imported sites are unverified.
       </p>
