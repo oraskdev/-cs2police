@@ -16,4 +16,10 @@ export const steamComponents: Record<string, ToolComponent> = {
   "cs2-inventory-value": dynamic(() => import("../inventory/InventoryTools").then((m) => m.InventoryValue)),
   "cs2-inventory-lookup": dynamic(() => import("../inventory/InventoryTools").then((m) => m.InventoryLookup)),
   "cs2-tournament-calendar": dynamic(() => import("../esports/TournamentCalendarTool")),
+  "cs2-map-rank-checker": dynamic(() => import("../steam/RankTools").then((m) => m.MapRankChecker)),
+  "cs2-premier-rating-checker": dynamic(() => import("../steam/RankTools").then((m) => m.PremierRatingChecker)),
+  "cs2-wingman-rank-checker": dynamic(() => import("../steam/RankTools").then((m) => m.WingmanRankChecker)),
+  "cs2-win-rate-checker": dynamic(() => import("../steam/RankTools").then((m) => m.WinRateChecker)),
+  "cs2-aim-stats-checker": dynamic(() => import("../steam/RankTools").then((m) => m.AimStatsChecker)),
+  "cs2-player-rank-compare": dynamic(() => import("../steam/RankTools").then((m) => m.RankComparison)),
 };

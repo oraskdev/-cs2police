@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ProfileResult } from "@/lib/steam/api";
 import type { Datum, PlayerInsights } from "@/lib/steam/insights";
 import type { LeetifyProfile, LeetifyResult } from "@/lib/leetify";
+import { mapLabel, rankName } from "@/lib/steam/ranks";
 import { formatEffect, NOT_ENOUGH_DATA, TRUST_DISCLAIMER, TRUST_METHOD, TRUST_NAME, type TrustBand, type TrustResult } from "@/lib/trust-score";
 
 const nf = new Intl.NumberFormat("en-GB");
@@ -184,13 +185,10 @@ export function Cs2Stats({ x }: { x: PlayerInsights }) {
 
 /* ───────────────────────────── Match performance (Leetify) ───────────────────────────── */
 
-const CS2_RANKS = ["Silver I", "Silver II", "Silver III", "Silver IV", "Silver Elite", "Silver Elite Master", "Gold Nova I", "Gold Nova II", "Gold Nova III", "Gold Nova Master", "Master Guardian I", "Master Guardian II", "Master Guardian Elite", "Distinguished Master Guardian", "Legendary Eagle", "Legendary Eagle Master", "Supreme Master First Class", "Global Elite"];
-const rankName = (r: number) => CS2_RANKS[r - 1] ?? `Rank ${r}`;
-const mapLabel = (m: string) => { const t = m.replace(/^(de|cs|ar)_/, ""); return t.charAt(0).toUpperCase() + t.slice(1); };
 const OUTCOME = { win: { text: "Win", cls: "badge-ok" }, loss: { text: "Loss", cls: "badge-danger" }, tie: { text: "Tie", cls: "" } } as const;
 const linkCls = "font-bold underline underline-offset-2 text-silver hover:text-blue-2";
 
-function LeetifyAttribution({ profileUrl }: { profileUrl?: string }) {
+export function LeetifyAttribution({ profileUrl }: { profileUrl?: string }) {
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
       {/* Official, unmodified "Data provided by Leetify" badge, as Leetify's API guidelines require. */}

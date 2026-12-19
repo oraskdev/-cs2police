@@ -23,6 +23,9 @@ const changes: Record<string, string> = {
   "/cs2-inventory-value": "2026-12-11",
   "/cs2-inventory-lookup": "2026-12-11",
 };
+for (const slug of ["cs2-map-rank-checker", "cs2-premier-rating-checker", "cs2-wingman-rank-checker", "cs2-win-rate-checker", "cs2-aim-stats-checker", "cs2-player-rank-compare"]) {
+  changes["/" + slug] = "2026-12-19";
+}
 for (const slug of ["steam-profile-checker", "vac-ban-checker", "steam-game-ban-checker", "steamid-finder", "steam-vanity-url-resolver"]) {
   changes["/" + slug] = "2026-12-10";
 }
