@@ -210,6 +210,30 @@ export default function Outreach({
       " duplicates. Check their contact details before use."
     );
   }
+  const mailable = batch.filter((l) => l.email).slice(0, 250);
+  async function sendAll() {
+    const checked = validate(mailable);
+    const replyTo = window.prompt(
+      "Send " + checked.length + " emails now from the site's address?\n\nReplies should go to (your email):",
+      localStorage.getItem("outreach.replyTo") ?? "",
+    )?.trim();
+    if (!replyTo) return "Nothing was sent.";
+    localStorage.setItem("outreach.replyTo", replyTo);
+    const res = await call<{ results: { domain: string; status: string; detail?: string; lead?: Lead }[] }>(
+      "/api/admin/outreach", "POST", { action: "send", rows: checked, replyTo },
+    );
+    if (!res.ok) throw new Error(res.error);
+    const results = res.data.results;
+    const changed = results.flatMap((r) => (r.lead ? [r.lead] : []));
+    replace(changed);
+    setSaved((prev) => { const m = new Map(prev); for (const l of changed) m.set(identity(l), l); return m; });
+    const sent = results.filter((r) => r.status === "SENT").length;
+    const failed = results.filter((r) => r.status !== "SENT");
+    return (
+      "Sent " + sent + " of " + results.length + ". Sent prospects are marked Contacted with a follow-up in 7 days." +
+      (failed.length ? " Not sent: " + failed.map((r) => r.domain + " (" + (r.detail ?? r.status) + ")").join(", ") + "." : "")
+    );
+  }
   async function download(group: Lead[]) {
     const checked = validate(group);
     if (!checked.every(canUse))
@@ -298,6 +322,14 @@ export default function Outreach({
           onClick={() => run(() => save(dirty))}
         >
           Save all changes ({dirty.length})
+        </button>
+        <button
+          className={primary}
+          disabled={busy || !mailable.length || dirty.length > 0}
+          title={dirty.length ? "Save your changes first." : "Sends every unsent draft in the current list that has an email address."}
+          onClick={() => run(sendAll)}
+        >
+          Email all unsent ({mailable.length})
         </button>
       </div>
       <div
