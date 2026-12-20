@@ -659,5 +659,9 @@
   "gw.savedLink": "הקישור נשמר. במקרה של זכייה אין צורך להשיב.",
   "gw.claim": "כדי לשמור על הזכייה, יש להוסיף כאן את הקישור או להשיב לדוא״ל שלנו תוך 24 שעות.",
   "gw.expired": "חלפו 24 השעות שניתנו למימוש הזכייה.",
-  "gw.checkWinner": "כניסה דרך Steam לבדיקת הזכייה"
+  "gw.checkWinner": "כניסה דרך Steam לבדיקת הזכייה",
+  "nav:/cs2-map-rank-checker": "בדיקת דרגה",
+  "footer:/cs2-map-rank-checker": "בודק דרגה לפי מפה",
+  "footer:/cs2-premier-rating-checker": "בודק דירוג Premier",
+  "footer:/cs2-player-rank-compare": "השוואת שני שחקנים"
 }

@@ -659,5 +659,9 @@
   "gw.savedLink": "Bağlantı kaydedildi. Kazanırsan yanıt vermen gerekmez.",
   "gw.claim": "Ödülünü kaybetmemek için bağlantını buraya ekle veya 24 saat içinde e-postamızı yanıtla.",
   "gw.expired": "Ödülü talep etmek için tanınan 24 saat doldu.",
-  "gw.checkWinner": "Ödülünü kontrol etmek için Steam ile giriş yap"
+  "gw.checkWinner": "Ödülünü kontrol etmek için Steam ile giriş yap",
+  "nav:/cs2-map-rank-checker": "Rütbe Kontrolü",
+  "footer:/cs2-map-rank-checker": "Harita rütbesi denetleyici",
+  "footer:/cs2-premier-rating-checker": "Premier puanı denetleyici",
+  "footer:/cs2-player-rank-compare": "İki oyuncuyu karşılaştır"
 }

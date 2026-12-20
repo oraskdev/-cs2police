@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/report-now", label: "Report" },
   { href: "/steam-profile-checker", label: "Player Check" },
   { href: "/vac-ban-checker", label: "VAC Checker" },
+  { href: "/cs2-map-rank-checker", label: "Rank Check" },
   { href: "/tools", label: "Tools" },
   { href: "/esports", label: "Esports" },
   { href: "/cs2-predictions", label: "Predictions" },

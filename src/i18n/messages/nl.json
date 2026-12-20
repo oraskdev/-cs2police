@@ -659,5 +659,9 @@
   "gw.savedLink": "Link opgeslagen. Als je wint, hoef je niet te antwoorden.",
   "gw.claim": "Voeg je link hier toe of beantwoord onze e-mail binnen 24 uur om je prijs te behouden.",
   "gw.expired": "De termijn van 24 uur om je prijs te claimen is verstreken.",
-  "gw.checkWinner": "Log in met Steam om je prijs te bekijken"
+  "gw.checkWinner": "Log in met Steam om je prijs te bekijken",
+  "nav:/cs2-map-rank-checker": "Rankcheck",
+  "footer:/cs2-map-rank-checker": "Rank per map checken",
+  "footer:/cs2-premier-rating-checker": "Premier-rating checken",
+  "footer:/cs2-player-rank-compare": "Twee spelers vergelijken"
 }

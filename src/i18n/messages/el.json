@@ -659,5 +659,9 @@
   "gw.savedLink": "Ο σύνδεσμος αποθηκεύτηκε. Αν κερδίσεις, δεν χρειάζεται να απαντήσεις.",
   "gw.claim": "Πρόσθεσε τον σύνδεσμο εδώ ή απάντησε στο email μας εντός 24 ωρών για να κρατήσεις το δώρο.",
   "gw.expired": "Η προθεσμία των 24 ωρών για τη διεκδίκηση του δώρου έληξε.",
-  "gw.checkWinner": "Συνδέσου μέσω Steam για να δεις το δώρο σου"
+  "gw.checkWinner": "Συνδέσου μέσω Steam για να δεις το δώρο σου",
+  "nav:/cs2-map-rank-checker": "Έλεγχος rank",
+  "footer:/cs2-map-rank-checker": "Έλεγχος rank ανά χάρτη",
+  "footer:/cs2-premier-rating-checker": "Έλεγχος Premier rating",
+  "footer:/cs2-player-rank-compare": "Σύγκριση δύο παικτών"
 }

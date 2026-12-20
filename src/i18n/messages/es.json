@@ -659,5 +659,9 @@
   "gw.savedLink": "Enlace guardado. Si ganas, no tendrás que responder.",
   "gw.claim": "Añade tu enlace aquí o responde a nuestro correo en un plazo de 24 horas para conservar el premio.",
   "gw.expired": "El plazo de 24 horas para reclamar el premio ha terminado.",
-  "gw.checkWinner": "Inicia sesión con Steam para ver tu premio"
+  "gw.checkWinner": "Inicia sesión con Steam para ver tu premio",
+  "nav:/cs2-map-rank-checker": "Rangos",
+  "footer:/cs2-map-rank-checker": "Comprobador de rango por mapa",
+  "footer:/cs2-premier-rating-checker": "Comprobador de rating Premier",
+  "footer:/cs2-player-rank-compare": "Comparar dos jugadores"
 }

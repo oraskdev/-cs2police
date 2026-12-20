@@ -659,5 +659,9 @@
   "gw.savedLink": "Odkaz uložen. V případě výhry nemusíš odpovídat.",
   "gw.claim": "Přidej odkaz zde nebo odpověz na náš e-mail do 24 hodin, abys o výhru nepřišel.",
   "gw.expired": "Lhůta 24 hodin pro vyzvednutí výhry uplynula.",
-  "gw.checkWinner": "Přihlas se přes Steam a zkontroluj výhru"
+  "gw.checkWinner": "Přihlas se přes Steam a zkontroluj výhru",
+  "nav:/cs2-map-rank-checker": "Ranky",
+  "footer:/cs2-map-rank-checker": "Kontrola ranku podle mapy",
+  "footer:/cs2-premier-rating-checker": "Kontrola Premier ratingu",
+  "footer:/cs2-player-rank-compare": "Porovnat dva hráče"
 }

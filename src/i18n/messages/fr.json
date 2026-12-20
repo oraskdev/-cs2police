@@ -659,5 +659,9 @@
   "gw.savedLink": "Lien enregistré. Si vous gagnez, aucune réponse n’est nécessaire.",
   "gw.claim": "Ajoutez votre lien ici ou répondez à notre e-mail dans les 24 heures pour conserver votre lot.",
   "gw.expired": "Le délai de 24 heures pour réclamer votre lot a expiré.",
-  "gw.checkWinner": "Se connecter avec Steam pour voir le lot"
+  "gw.checkWinner": "Se connecter avec Steam pour voir le lot",
+  "nav:/cs2-map-rank-checker": "Rangs",
+  "footer:/cs2-map-rank-checker": "Vérificateur de rang par carte",
+  "footer:/cs2-premier-rating-checker": "Vérificateur de rating Premier",
+  "footer:/cs2-player-rank-compare": "Comparer deux joueurs"
 }

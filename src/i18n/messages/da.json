@@ -659,5 +659,9 @@
   "gw.savedLink": "Linket er gemt. Du behøver ikke at svare, hvis du vinder.",
   "gw.claim": "Tilføj dit link her, eller svar på vores mail inden for 24 timer for at beholde præmien.",
   "gw.expired": "Fristen på 24 timer for at gøre krav på præmien er udløbet.",
-  "gw.checkWinner": "Log ind med Steam for at se din præmie"
+  "gw.checkWinner": "Log ind med Steam for at se din præmie",
+  "nav:/cs2-map-rank-checker": "Ranktjek",
+  "footer:/cs2-map-rank-checker": "Ranktjek pr. bane",
+  "footer:/cs2-premier-rating-checker": "Premier-ratingtjek",
+  "footer:/cs2-player-rank-compare": "Sammenlign to spillere"
 }

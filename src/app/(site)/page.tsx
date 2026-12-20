@@ -30,6 +30,8 @@ export async function generateMetadata() {
 
 const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "cs2-crosshair-generator", "cs2-sensitivity-converter", "cs2-console-commands", "status", "cs2-economy-calculator"];
 
+const RANK_TOOLS = ["cs2-map-rank-checker", "cs2-premier-rating-checker", "cs2-wingman-rank-checker", "cs2-win-rate-checker", "cs2-aim-stats-checker", "cs2-player-rank-compare"];
+
 const FAQ = [
   { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) includes twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
   { q: "Can a CS2 mass report guarantee a ban?", a: "No. Only Valve can issue a VAC ban. Report counts alone do not prove misconduct, and a later public ban does not establish which report led to it." },
@@ -45,6 +47,7 @@ const nf = new Intl.NumberFormat("en-US");
 
 export default async function Home() {
   const [tools, players] = await Promise.all([visibleTools(), playerCount().catch(() => null)]);
+  const rankTools = RANK_TOOLS.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = GUIDES.slice(0, 6);
   return (
@@ -111,6 +114,14 @@ export default async function Home() {
           <h2 id="popular-h" className="sr-only">Popular utilities</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{popular.map((t) => <ToolCard key={t.slug} t={t} />)}</div>
         </section>
+
+        {rankTools.length > 0 && (
+          <section className="pt-16" aria-labelledby="ranks-h">
+            <SectionHead eyebrow="Rank & stats checks" title="Look up any player’s CS2 ranks" lead="Paste a Steam profile to see the rank on every map, Premier rating, Wingman rank, win rate and aim stats, or compare two players. Ranks come from public Leetify profiles; players without one show no data." action={<Link href="/cs2-map-rank-checker" className="btn btn-ghost">Check map ranks</Link>} />
+            <h2 id="ranks-h" className="sr-only">Rank and stats checks</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rankTools.map((t) => <ToolCard key={t.slug} t={t} />)}</div>
+          </section>
+        )}
 
         <section className="pt-20" aria-labelledby="how-h">
           <SectionHead eyebrow="How it works" title="From suspicion to a proper report in three steps" />

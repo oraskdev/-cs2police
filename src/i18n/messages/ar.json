@@ -659,5 +659,9 @@
   "gw.savedLink": "تم حفظ الرابط. لا يلزم الرد إذا فزت.",
   "gw.claim": "أضف رابطك هنا أو رد على رسالتنا خلال 24 ساعة للاحتفاظ بالجائزة.",
   "gw.expired": "انتهت مهلة المطالبة بالجائزة البالغة 24 ساعة.",
-  "gw.checkWinner": "سجّل الدخول عبر Steam للتحقق من جائزتك"
+  "gw.checkWinner": "سجّل الدخول عبر Steam للتحقق من جائزتك",
+  "nav:/cs2-map-rank-checker": "فحص الرتبة",
+  "footer:/cs2-map-rank-checker": "فاحص الرتبة لكل خريطة",
+  "footer:/cs2-premier-rating-checker": "فاحص تقييم Premier",
+  "footer:/cs2-player-rank-compare": "مقارنة لاعبَين"
 }

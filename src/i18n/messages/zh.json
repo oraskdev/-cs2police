@@ -659,5 +659,9 @@
   "gw.savedLink": "交易链接已保存。中奖后无需回复。",
   "gw.claim": "请在 24 小时内在此添加交易链接或回复我们的邮件，以保留领奖资格。",
   "gw.expired": "24 小时领奖期限已过。",
-  "gw.checkWinner": "通过 Steam 登录查看奖品"
+  "gw.checkWinner": "通过 Steam 登录查看奖品",
+  "nav:/cs2-map-rank-checker": "段位查询",
+  "footer:/cs2-map-rank-checker": "各地图段位查询",
+  "footer:/cs2-premier-rating-checker": "Premier 评分查询",
+  "footer:/cs2-player-rank-compare": "对比两名玩家"
 }

@@ -659,5 +659,9 @@
   "gw.savedLink": "Linkki tallennettu. Jos voitat, sinun ei tarvitse vastata.",
   "gw.claim": "Lisää linkki tähän tai vastaa sähköpostiimme 24 tunnin kuluessa, jotta et menetä palkintoa.",
   "gw.expired": "Palkinnon lunastusaika (24 tuntia) on päättynyt.",
-  "gw.checkWinner": "Kirjaudu Steamilla tarkistaaksesi palkintosi"
+  "gw.checkWinner": "Kirjaudu Steamilla tarkistaaksesi palkintosi",
+  "nav:/cs2-map-rank-checker": "Rankit",
+  "footer:/cs2-map-rank-checker": "Karttakohtainen rankin tarkistus",
+  "footer:/cs2-premier-rating-checker": "Premier-ratingin tarkistus",
+  "footer:/cs2-player-rank-compare": "Vertaa kahta pelaajaa"
 }

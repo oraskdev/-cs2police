@@ -659,5 +659,9 @@
   "gw.savedLink": "Trade link saved. No reply needed if you win.",
   "gw.claim": "Add your link here or reply to our email within 24 hours to keep your prize.",
   "gw.expired": "The 24-hour claim window has ended.",
-  "gw.checkWinner": "Sign in with Steam to check your prize"
+  "gw.checkWinner": "Sign in with Steam to check your prize",
+  "nav:/cs2-map-rank-checker": "Rank Check",
+  "footer:/cs2-map-rank-checker": "Map rank checker",
+  "footer:/cs2-premier-rating-checker": "Premier rating checker",
+  "footer:/cs2-player-rank-compare": "Compare two players"
 }

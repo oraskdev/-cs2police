@@ -659,5 +659,9 @@
   "gw.savedLink": "Link salvat. Dacă vei câștiga, nu trebuie să răspunzi.",
   "gw.claim": "Adaugă linkul aici sau răspunde la e-mailul nostru în 24 de ore pentru a păstra premiul.",
   "gw.expired": "Termenul de 24 de ore pentru revendicarea premiului a expirat.",
-  "gw.checkWinner": "Conectează-te prin Steam pentru a verifica premiul"
+  "gw.checkWinner": "Conectează-te prin Steam pentru a verifica premiul",
+  "nav:/cs2-map-rank-checker": "Ranguri",
+  "footer:/cs2-map-rank-checker": "Verificare rang pe hărți",
+  "footer:/cs2-premier-rating-checker": "Verificare rating Premier",
+  "footer:/cs2-player-rank-compare": "Compară doi jucători"
 }

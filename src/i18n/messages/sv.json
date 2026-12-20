@@ -659,5 +659,9 @@
   "gw.savedLink": "Länken är sparad. Du behöver inte svara om du vinner.",
   "gw.claim": "Lägg till länken här eller svara på vårt mejl inom 24 timmar för att behålla priset.",
   "gw.expired": "Tiden på 24 timmar för att göra anspråk på priset har gått ut.",
-  "gw.checkWinner": "Logga in med Steam för att se ditt pris"
+  "gw.checkWinner": "Logga in med Steam för att se ditt pris",
+  "nav:/cs2-map-rank-checker": "Rankkoll",
+  "footer:/cs2-map-rank-checker": "Rankkoll per karta",
+  "footer:/cs2-premier-rating-checker": "Premier-ratingkoll",
+  "footer:/cs2-player-rank-compare": "Jämför två spelare"
 }

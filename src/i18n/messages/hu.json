@@ -659,5 +659,9 @@
   "gw.savedLink": "A linket mentettük. Ha nyersz, nem kell válaszolnod.",
   "gw.claim": "Add meg itt a linket, vagy válaszolj az e-mailünkre 24 órán belül, hogy megtarthasd a nyereményt.",
   "gw.expired": "Lejárt a nyeremény igénylésére biztosított 24 óra.",
-  "gw.checkWinner": "Jelentkezz be a Steamen a nyeremény megtekintéséhez"
+  "gw.checkWinner": "Jelentkezz be a Steamen a nyeremény megtekintéséhez",
+  "nav:/cs2-map-rank-checker": "Rangok",
+  "footer:/cs2-map-rank-checker": "Pályánkénti rang ellenőrző",
+  "footer:/cs2-premier-rating-checker": "Premier rating ellenőrző",
+  "footer:/cs2-player-rank-compare": "Két játékos összehasonlítása"
 }

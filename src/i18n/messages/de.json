@@ -659,5 +659,9 @@
   "gw.savedLink": "Link gespeichert. Wenn du gewinnst, musst du nicht antworten.",
   "gw.claim": "Trage deinen Link hier ein oder antworte innerhalb von 24 Stunden auf unsere E-Mail, damit dein Gewinn nicht verfällt.",
   "gw.expired": "Die Frist von 24 Stunden ist abgelaufen.",
-  "gw.checkWinner": "Mit Steam anmelden und Gewinn prüfen"
+  "gw.checkWinner": "Mit Steam anmelden und Gewinn prüfen",
+  "nav:/cs2-map-rank-checker": "Rang-Check",
+  "footer:/cs2-map-rank-checker": "Rang pro Karte prüfen",
+  "footer:/cs2-premier-rating-checker": "Premier-Rating prüfen",
+  "footer:/cs2-player-rank-compare": "Zwei Spieler vergleichen"
 }

@@ -659,5 +659,9 @@
   "gw.savedLink": "Линкът е запазен. Ако спечелиш, не е нужно да отговаряш.",
   "gw.claim": "Добави линка тук или отговори на имейла ни до 24 часа, за да запазиш наградата.",
   "gw.expired": "24-часовият срок за заявяване на наградата изтече.",
-  "gw.checkWinner": "Влез със Steam, за да провериш наградата"
+  "gw.checkWinner": "Влез със Steam, за да провериш наградата",
+  "nav:/cs2-map-rank-checker": "Рангове",
+  "footer:/cs2-map-rank-checker": "Проверка на ранг по карти",
+  "footer:/cs2-premier-rating-checker": "Проверка на Premier рейтинг",
+  "footer:/cs2-player-rank-compare": "Сравни двама играчи"
 }
