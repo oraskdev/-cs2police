@@ -1,5 +1,5 @@
 /** Read-only production check. Run after the translation queue drains. */
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { strict as assert } from "node:assert";
 import { LOCALES, LOCALE_INFO } from "../src/i18n/config";
 import { localizedPath } from "../src/i18n/pages";
@@ -14,8 +14,9 @@ async function get(path: string) {
 }
 async function main() {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(day));
+  const files = (await readdir("content/news")).filter(file => file.slice(0, 10) === day && /^-supplement-[1-9]\d*\.json$/.test(file.slice(10)));
   const stories: { slug: string; title: string; description: string; body: string; sourceUrl: string }[] =
-    JSON.parse(await readFile("content/news/" + day + ".json", "utf8"));
+    (await Promise.all([day + ".json", ...files].map(async file => JSON.parse(await readFile("content/news/" + file, "utf8"))))).flat();
   const queue = [...LOCALES];
   let passed = 0;
   const failures: string[] = [];

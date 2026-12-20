@@ -19,10 +19,10 @@ export function dictionaryStory(item: Original, locale: PrefixedLocale) {
   return pageContent(locale, path, source);
 }
 
-// Only exact daily editions, including the initial launch edition on redeploy.
+// Daily editions and their numbered recovery supplements, including the initial launch edition on redeploy.
 // English CMS edits are authoritative. Never translate a replaced source or a draft.
 export async function queueDailyTranslations(file: string, articles: Original[]) {
-  if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file) || file < "2026-12-16.json") return;
+  if (!/^\d{4}-\d{2}-\d{2}(?:-supplement-[1-9]\d*)?\.json$/.test(file) || file < "2026-12-16.json") return;
   const originals = await db.contentItem.findMany({
     where: { type: "NEWS", locale: "en", status: "PUBLISHED", outdatedFlag: null,
       slug: { in: articles.map(a => a.slug) }, provenance: { path: ["edition"], equals: file } },
