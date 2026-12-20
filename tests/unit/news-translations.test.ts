@@ -84,3 +84,12 @@ it("checks uninterrupted translations for numeric, entity and source drift", () 
     expect(() => restore({ ...changed, s2: changed.s2 + " [link](https://example.org)" })).toThrow();
   }
 });
+
+it("keeps mixed-case player and fantasy handles intact in news translations", () => {
+  const story = { title: "Fantasy rankings", description: "Final results", body: "ZywOo and marcelolsm2" };
+  const { restore } = directTranslation(story, "es");
+  const result = { s0: "Clasificación de fantasía", s1: "Resultados finales", s2: "ZywOo y marcelolsm2" };
+  expect(restore(result).body).toBe(result.s2);
+  expect(() => restore({ ...result, s2: "Zywoo y marcelolsm2" })).toThrow();
+  expect(() => restore({ ...result, s2: "ZywOo y otro2" })).toThrow();
+});

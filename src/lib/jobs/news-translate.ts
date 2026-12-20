@@ -8,7 +8,7 @@ import { storyHash, type StoryText } from "../news-translations";
 
 // Keep exact values, URLs, code, team handles and named entities out of the
 // translated prose. The glossary gives the translator grammatical context.
-const literal = /https?:\/\/[^\s)]+|`[^`\n]+`|\b(?:M4A1-S|M4A4|Instance\.\w+|Counter-Strike|Steam Cloud|Steam|Valve|HLTV|Workshop|Retakes|IEM Beijing|Singapore Major|ICE BSD City|WEC26|Marsborne|Voca|voca|Chicken Coop Esports|LAG Gaming|Overtake Sector|Imperial|Turma do Pagode|Premier Open|Steppe Arena|[A-Z][A-Z\d]{1,})\b|[$€£]?\d+(?:[.,:–-]\d+)*%?/g;
+const literal = /https?:\/\/[^\s)]+|`[^`\n]+`|\b(?:M4A1-S|M4A4|Instance\.\w+|Counter-Strike|Steam Cloud|Steam|Valve|HLTV|Workshop|Retakes|IEM Beijing|Singapore Major|ICE BSD City|WEC26|ZywOo|marcelolsm2|ptRlicious|PanDaMon1uM|NartOutHere|LucyLuce|hawka|molodoy|DirectX|Marsborne|Voca|voca|Chicken Coop Esports|LAG Gaming|Overtake Sector|Imperial|Turma do Pagode|Premier Open|Steppe Arena|[A-Z][A-Z\d]{1,})\b|[$€£]?\d+(?:[.,:–-]\d+)*%?/g;
 const token = /@P\d+@/g;
 // Repeated mentions of the same amount or name are interchangeable, but
 // each paragraph must preserve the exact multiset, including repetitions.
