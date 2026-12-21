@@ -32,7 +32,8 @@
     "/news/cscheat-win-cs2-cheating-team-trust": "machine",
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
-    "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine"
+    "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "pt": {
     "/": "machine",
@@ -68,7 +69,8 @@
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/news/hltv-player-comparison-rating-3-form-filters": "machine",
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
-    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine"
+    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "ru": {
     "/": "machine",
@@ -109,7 +111,9 @@
     "/news/hltv-awards-2026-full-ranking-panel-ballots": "machine",
     "/news/cs2-workshop-custom-hud-layout-buttons": "machine",
     "/news/cs2-rush-end-room-countdown-convoy": "machine",
-    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine"
+    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "de": {
     "/": "machine",
@@ -146,7 +150,8 @@
     "/news/esl-team-selected-seeding-iem-votes-2027": "machine",
     "/news/iesf-banten-united-states-both-counter-strike-opening-results": "machine",
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
-    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine"
+    "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "fr": {
     "/": "machine",
@@ -182,7 +187,8 @@
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
-    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine"
+    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "tr": {
     "/": "machine",
@@ -242,7 +248,15 @@
     "/news/cs2-rush-end-room-countdown-convoy": "machine",
     "/news/esl-challenger-league-53-europe-final-thirteen-cup-winners": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
-    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine"
+    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine",
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
+    "/news/cache-window-grating-bullet-block-test-cs2": "machine",
+    "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
+    "/news/cs2-vrs-invite-declined-next-roster-open-qualifier": "machine"
   },
   "pl": {
     "/": "machine",
@@ -281,7 +295,8 @@
     "/news/hltv-fantasy-fall-season-singapore-podium-2026": "machine",
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/news/january-cs2-armory-last-chance-collections": "machine",
-    "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine"
+    "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "uk": {
     "/": "machine",
@@ -321,7 +336,10 @@
     "/news/iesf-banten-united-states-both-counter-strike-opening-results": "machine",
     "/news/big-saw-stockholm-dust-comeback-series-review": "machine",
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
-    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine"
+    "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
   },
   "zh": {
     "/": "machine",
@@ -367,7 +385,12 @@
     "/news/esl-challenger-league-53-open-signups-vrs-cutoff": "machine",
     "/news/esl-pro-league-26-asia-oceania-ecl-53-qualification": "machine",
     "/news/january-cs2-armory-last-chance-collections": "machine",
-    "/news/service-medal-2027-cs2-january-profile-reset": "machine"
+    "/news/service-medal-2027-cs2-january-profile-reset": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/cache-window-grating-bullet-block-test-cs2": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine"
   },
   "he": {
     "/": "machine",
@@ -402,7 +425,13 @@
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/news/premier-season-five-coin-win-target-january": "machine",
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
-    "/news/esl-challenger-league-53-europe-final-thirteen-cup-winners": "machine"
+    "/news/esl-challenger-league-53-europe-final-thirteen-cup-winners": "machine",
+    "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
+    "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine"
   },
   "ar": {
     "/": "machine",
@@ -442,7 +471,11 @@
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/news/esl-pro-league-26-asia-oceania-ecl-53-qualification": "machine",
-    "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine"
+    "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/cache-window-grating-bullet-block-test-cs2": "machine"
   },
   "bg": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -460,7 +493,9 @@
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "sv": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -481,7 +516,9 @@
     "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
     "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
   },
   "fi": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -498,7 +535,10 @@
     "/news/iesf-banten-women-cs2-groups-indonesia-day-two": "machine",
     "/news/esl-challenger-league-53-europe-final-thirteen-cup-winners": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
   },
   "el": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -515,7 +555,8 @@
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "cs": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -535,7 +576,8 @@
     "/news/hltv-fantasy-fall-season-singapore-podium-2026": "machine",
     "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "it": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -549,7 +591,8 @@
     "/news/cscheat-win-cs2-cheating-team-trust": "machine",
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "nl": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -566,7 +609,8 @@
     "/news/esl-team-selected-seeding-iem-votes-2027": "machine",
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "ro": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -581,7 +625,8 @@
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "da": {
     "/guides/csgo-inventory-worth": "reviewed",
@@ -598,7 +643,8 @@
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   },
   "hu": {
     "/guides/csgo-inventory-worth": "reviewed",
@@ -620,6 +666,7 @@
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
     "/report-now": "machine",
-    "/": "machine"
+    "/": "machine",
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
   }
 }
