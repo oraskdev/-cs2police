@@ -1,8 +1,9 @@
-import { afterAll, expect, it } from "vitest";
+import { afterAll, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { clearReviewCache, reviewEntry, reviewedLocales, setReviewStatus } from "@/lib/i18n-review";
 import { storyHash, translatedStories } from "@/lib/news-translations";
-import { scheduleReviews } from "@/lib/jobs/news-review";
+import * as usage from "@/lib/usage";
+import { scheduleReviews, startEditorialReviews } from "@/lib/jobs/news-review";
 import { sitemapUrls } from "@/lib/sitemap";
 
 const slug = "test-daily-review";
@@ -48,4 +49,39 @@ it("binds automatic approval, sitemap presence and corrections to the exact copi
   expect(await listed()).toHaveLength(1);
   await setReviewStatus({ path, locale, reviewerId: "test", reviewerName: "Tester", status: "machine" });
   expect(await listed()).toHaveLength(0);
+});
+
+it("revises only first-pass holds, leaving unrepaired and staff decisions off the sitemap", async () => {
+  await clean();
+  await db.contentItem.create({ data: { ...source, type: "NEWS", status: "PUBLISHED", provenance: { edition: file } } });
+  for (const language of ["es", "de", "fr", "it"]) {
+    await db.newsTranslation.create({ data: { ...draft, slug, locale: language, readyAt: new Date(), status: "READY", sourceHash: storyHash(source) } });
+  }
+  await scheduleReviews(file, [source]);
+  await db.newsLanguageReview.updateMany({ where: { slug }, data: { status: "HELD", attempts: 1, note: "editor hold" } });
+  await db.newsLanguageReview.updateMany({ where: { slug, locale: "fr" }, data: { note: "revision: editor hold" } });
+  await setReviewStatus({ path, locale: "it", reviewerId: "test", reviewerName: "Tester", status: "machine" });
+  vi.stubEnv("OPENAI_API_KEY", "synthetic");
+  const fetch = vi.spyOn(usage, "providerFetch").mockImplementation(async (_provider, _url, request) => {
+    const input = JSON.parse(String(request?.body));
+    const changes = input.instructions.includes("Spanish") ? [{ unit: 0, replacement: corrected.title }] : [];
+    const text = JSON.stringify({ changes, decision: "approve" });
+    return Response.json({ output: [{ content: [{ type: "output_text", text }] }] });
+  });
+  let stop = false;
+  try {
+    startEditorialReviews(() => stop);
+    await vi.waitFor(async () => {
+      expect(await db.newsLanguageReview.count({ where: { slug, status: "APPROVED" } })).toBe(1);
+      expect(await db.newsLanguageReview.count({ where: { slug, status: "HELD" } })).toBe(2);
+      expect(await db.newsLanguageReview.count({ where: { slug, status: "STAFF" } })).toBe(1);
+    }, { timeout: 8000 });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(await reviewedLocales(path)).toEqual(["es"]);
+    expect((await translatedStories(locale, [source])).get(slug)).toEqual(corrected);
+  } finally {
+    stop = true;
+    fetch.mockRestore();
+    vi.unstubAllEnvs();
+  }
 });
