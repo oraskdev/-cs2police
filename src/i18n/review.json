@@ -256,7 +256,9 @@
     "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
     "/news/cache-window-grating-bullet-block-test-cs2": "machine",
     "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
-    "/news/cs2-vrs-invite-declined-next-roster-open-qualifier": "machine"
+    "/news/cs2-vrs-invite-declined-next-roster-open-qualifier": "machine",
+    "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
+    "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine"
   },
   "pl": {
     "/": "machine",
@@ -390,7 +392,11 @@
     "/news/cache-window-grating-bullet-block-test-cs2": "machine",
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
     "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
-    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine"
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
+    "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
+    "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine",
+    "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine"
   },
   "he": {
     "/": "machine",
