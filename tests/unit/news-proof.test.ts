@@ -25,3 +25,12 @@ it("limits automated reviews to the requested daily editions and supplements", (
   expect(eligibleEdition("2027-01-03-supplement-1.json")).toBe(true);
   expect(eligibleEdition("2027-01-03-extra.json")).toBe(false);
 });
+
+it("binds Chinese numeric dates to the specific English month and day while protecting game values", () => {
+  const en = { ...source, body: "On May 18, Valve set the default to 2." };
+  const verify = (body: string) => checkedCopy(en, { title: "叠人时的射击精度", description: "射击精度规则", body }, "zh", { decision: "approve", changes: [] });
+  expect(verify("Valve 于 5 月 18 日将默认值设为 2。")).toBeTruthy();
+  expect(() => verify("Valve 于 6 月 18 日将默认值设为 2。")).toThrow();
+  expect(() => verify("Valve 于 5 月 2 日将默认值设为 18。")).toThrow();
+  expect(() => verify("Valve 于 5 月 18 日将默认值设为 3。")).toThrow();
+});
