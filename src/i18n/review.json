@@ -1,5 +1,5 @@
 {
-  "_comment": "Review status per locale and English page path. machine = machine translation (rendered for humans, noindex, no hreflang, not in sitemaps). reviewed = checked by a fluent human reviewer (indexable). Staff can override this in /admin/translations without a deploy. The inventory guide was approved for indexing after an AI editorial review requested by the site owner (2026-12-11); that approval is distinct from human linguistic sign-off.",
+  "_comment": "Review status per locale and English page path. machine = machine translation (noindex by default). Eligible daily news can receive separate automated editorial approval tied to the exact source and draft while keeping the machine notice. reviewed = checked by a fluent human reviewer (indexable). Staff can override this in /admin/translations without a deploy. The inventory guide was approved for indexing after an AI editorial review requested by the site owner (2026-12-11); that approval is distinct from human linguistic sign-off.",
   "es": {
     "/": "machine",
     "/report-now": "machine",
@@ -70,7 +70,8 @@
     "/news/hltv-player-comparison-rating-3-form-filters": "machine",
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine"
   },
   "ru": {
     "/": "machine",
@@ -258,7 +259,10 @@
     "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
     "/news/cs2-vrs-invite-declined-next-roster-open-qualifier": "machine",
     "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
-    "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine"
+    "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine",
+    "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine",
+    "/news/cs2-major-best-of-one-last-ban-starting-side": "machine",
+    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine"
   },
   "pl": {
     "/": "machine",
@@ -341,7 +345,8 @@
     "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
-    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/cs2-major-best-of-one-last-ban-starting-side": "machine"
   },
   "zh": {
     "/": "machine",
@@ -396,7 +401,8 @@
     "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
     "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
     "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine",
-    "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine"
+    "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine",
+    "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine"
   },
   "he": {
     "/": "machine",
@@ -437,7 +443,8 @@
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
     "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
-    "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine"
+    "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
+    "/news/cache-window-grating-bullet-block-test-cs2": "machine"
   },
   "ar": {
     "/": "machine",
@@ -524,7 +531,8 @@
     "/report-now": "machine",
     "/": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
-    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine"
   },
   "fi": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -544,7 +552,9 @@
     "/": "machine",
     "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
-    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
+    "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
+    "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine"
   },
   "el": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -583,7 +593,8 @@
     "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
     "/report-now": "machine",
     "/": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine"
   },
   "it": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -632,7 +643,8 @@
     "/news/valve-cs2-tournament-announcement-invite-date-calendar": "machine",
     "/report-now": "machine",
     "/": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine"
   },
   "da": {
     "/guides/csgo-inventory-worth": "reviewed",
