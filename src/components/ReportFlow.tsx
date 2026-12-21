@@ -116,7 +116,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
             onChange={e => { setInput(e.target.value); setProfile(null); setConfirmed(false); resetResult(); }} />
           <button className="btn btn-primary" disabled={!input.trim()}>{w.check}{checking && "…"}</button>
         </form>
-        <div className={checking || profile ? "mt-4 min-h-32 sm:min-h-24" : ""} aria-live="polite">
+        <div className={checking || profile ? "mt-4 min-h-44 sm:min-h-32" : ""} aria-live="polite">
         {checking && <p role="status">{w.check}…</p>}
         {profile && <label className="flex cursor-pointer flex-wrap items-center gap-3 rounded-lg border border-line p-3">
           <input type="checkbox" checked={confirmed} onChange={e => { setConfirmed(e.target.checked); resetResult(); }} />
