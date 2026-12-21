@@ -6,7 +6,7 @@
     "eyebrow": "Juega limpio. Combate a los tramposos.",
     "h1a": "Reporta a un",
     "h1b": "tramposo de CS2.",
-    "lead": "Pega un perfil de Steam o un SteamID. Comprueba los baneos VAC y de juego y luego envía el reporte.",
+    "lead": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos.",
     "popularSearches": "Búsquedas populares",
     "links": {
       "reportTool": "Herramienta de reportes de CS2",
@@ -16,8 +16,8 @@
       "guide": "Cómo reportar a un tramposo en CS2"
     },
     "bullets": [
-      "El reporte masivo guarda el caso",
-      "Seguimiento de baneos durante 90 días",
+      "Preparar borrador",
+      "Guardar caso gratis",
       "Nunca pedimos tu contraseña de Steam",
       "No reportes a tus amigos en broma"
     ],
@@ -50,36 +50,36 @@
           "d": "Pega un enlace de perfil o un SteamID. Confirmamos la cuenta mediante la Steam Web API oficial y mostramos su registro público de baneos."
         },
         {
-          "t": "3. Envía el reporte tú mismo",
-          "d": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos."
+          "t": "Preparar borrador",
+          "d": "2. Elige lo que viste"
         },
         {
-          "t": "Seguimos el baneo",
-          "d": "Un reporte masivo de pago guarda el caso en tu cuenta. Vigilamos el registro público de baneos durante 90 días y te avisamos si aparece un baneo."
+          "t": "Envía el reporte tú mismo",
+          "d": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos."
         }
       ],
-      "note": "El Reporte masivo es la opción que debes usar cuando quieres que el caso se guarde y que el baneo se siga durante 90 días.",
+      "note": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos.",
       "noteLink": "Abrir la página de reportes"
     },
     "mass": {
-      "eyebrow": "Reporte masivo",
-      "title": "Reporte masivo y seguimiento del caso",
-      "lead": "El Reporte masivo de pago, los casos guardados y el seguimiento de baneos durante 90 días se ofrecen por ahora en la página de reportes en inglés.",
+      "eyebrow": "Enhanced Report",
+      "title": "Herramienta de reportes de CS2",
+      "lead": "Inicia sesión para guardar el caso privado gratis. Enhanced Report es de pago e incluye un resumen descargable y el seguimiento del historial público de baneos de Steam.",
       "cards": [
         {
-          "t": "3. Envía el reporte tú mismo",
-          "d": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos."
+          "t": "Comprobar perfil",
+          "d": "Pega el enlace del perfil de Steam o el SteamID y comprueba que el avatar y el nombre coinciden con el jugador que viste."
         },
         {
-          "t": "El caso queda en tu cuenta",
-          "d": "Al iniciar un reporte masivo se guardan el jugador, el SteamID y el motivo. Puedes volver a consultarlo más tarde."
+          "t": "Preparar borrador",
+          "d": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos."
         },
         {
-          "t": "Seguimiento de baneos durante 90 días",
-          "d": "Tras el pago, volvemos a comprobar el registro público de baneos de Steam durante 90 días y te avisamos si aparece un baneo VAC, de juego o de comunidad."
+          "t": "Enhanced Report",
+          "d": "Los cambios aparecen en tu panel. Para recibir correos, verifica tu dirección y activa las alertas. Un cambio no demuestra la causa."
         }
       ],
-      "cta": "Reportar"
+      "cta": "Preparar borrador"
     },
     "guides": {
       "eyebrow": "Guías",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "Preguntas frecuentes",
       "title": "Respuestas claras",
-      "lead": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos."
+      "lead": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos."
     },
     "faq": [
       {
         "q": "¿CS2Police es un bot de reportes?",
-        "a": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos."
+        "a": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos."
       },
       {
         "q": "¿La herramienta de reportes de CS2 es gratuita?",
-        "a": "Las comprobaciones públicas de perfiles y la interfaz de preparación de reportes son gratuitas. Puedes enviar el reporte gratis tú mismo desde la interfaz oficial de reportes de Steam o del juego. Los servicios de pago opcionales son aparte, y una referencia generada localmente no confirma un envío a Steam."
+        "a": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos. Inicia sesión para guardar el caso privado gratis. Enhanced Report es de pago e incluye un resumen descargable y el seguimiento del historial público de baneos de Steam."
       },
       {
         "q": "¿Me avisarán si lo banean?",
-        "a": "Sí, con un reporte masivo de pago. Volvemos a comprobar el registro público de baneos durante 90 días y te avisamos si aparece un baneo VAC, un baneo de juego o un baneo de comunidad. Un único reporte gratuito no incluye ese seguimiento."
+        "a": "Inicia sesión para guardar el caso privado gratis. Enhanced Report es de pago e incluye un resumen descargable y el seguimiento del historial público de baneos de Steam. Los cambios aparecen en tu panel. Para recibir correos, verifica tu dirección y activa las alertas. Un cambio no demuestra la causa."
       },
       {
         "q": "¿CS2Police está relacionado con Valve, Steam o la policía?",
@@ -129,7 +129,7 @@
     "crumb": "Reportar",
     "eyebrow": "Herramienta gratuita para preparar reportes de CS2",
     "h1": "Reporta a un jugador de CS2",
-    "lead": "Elige al jugador, indica lo que viste y envía el reporte. El Reporte masivo es la opción más fuerte cuando quieres que el caso se guarde y que el baneo se siga durante 90 días.",
+    "lead": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos.",
     "step1": "1. Encuentra al jugador",
     "step1Lead": "Pega el enlace del perfil de Steam o el SteamID y comprueba que el avatar y el nombre coinciden con el jugador que viste.",
     "step2": "2. Elige lo que viste",
@@ -172,9 +172,9 @@
       "Escribe el nombre del juego, describe lo que pasó (mapa, fecha, rondas) y envía."
     ],
     "honesty": "CS2Police nunca envía reportes por ti y no puede garantizar ningún resultado. Solo Valve decide los baneos.",
-    "massTitle": "Reporte masivo y seguimiento del caso",
-    "massBody": "El Reporte masivo de pago, los casos guardados y el seguimiento de baneos durante 90 días se ofrecen por ahora en la página de reportes en inglés.",
-    "massCta": "Abrir la página de reportes en inglés",
+    "massTitle": "Enhanced Report",
+    "massBody": "Inicia sesión para guardar el caso privado gratis. Enhanced Report es de pago e incluye un resumen descargable y el seguimiento del historial público de baneos de Steam.",
+    "massCta": "Preparar borrador",
     "faqTitle": "Reportes en CS2: preguntas frecuentes",
     "faqIntro": "Un reporte preciso para jugadores de Counter-Strike 2 y del antiguo CS:GO empieza por la cuenta de Steam correcta y una descripción objetiva de lo ocurrido. Sigue {guide} para los pasos oficiales de envío o lee {bots}.",
     "faqGuideLink": "la guía para reportar tramposos en CS2",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "¿La herramienta de reportes de CS2 es gratuita?",
-        "a": "Las comprobaciones públicas de perfiles y la interfaz de preparación de reportes son gratuitas. Puedes enviar el reporte gratis tú mismo desde la interfaz oficial de reportes de Steam o del juego. Los servicios de pago opcionales son aparte, y una referencia generada localmente no confirma un envío a Steam."
+        "a": "Prepara un borrador privado gratis. Envía tú el reporte en Steam o CS2. CS2Police nunca envía reportes ni garantiza baneos. Inicia sesión para guardar el caso privado gratis. Enhanced Report es de pago e incluye un resumen descargable y el seguimiento del historial público de baneos de Steam."
       },
       {
         "q": "¿Cómo reporto a un jugador de CS2?",

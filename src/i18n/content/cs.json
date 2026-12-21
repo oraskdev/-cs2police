@@ -6,7 +6,7 @@
     "eyebrow": "Nástroje pro CS2",
     "h1a": "Ověřte profil",
     "h1b": "hráče CS2",
-    "lead": "Vložte odkaz na profil služby Steam nebo SteamID a podívejte se na veřejné údaje účtu a záznamy o zákazech.",
+    "lead": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní.",
     "popularSearches": "Populární vyhledávání",
     "links": {
       "reportTool": "Připravit hlášení",
@@ -16,8 +16,8 @@
       "guide": "Jak zveřejnit podvodník v CS2"
     },
     "bullets": [
-      "Případ zachránil na masové zprávě",
-      "90 dní zákaz sledování",
+      "Připravit návrh",
+      "Uložit případ zdarma",
       "Žádná hesla Steam - nikdy",
       "Nepoznámte přátele s vtipem"
     ],
@@ -50,36 +50,36 @@
           "d": "Připojte se na profilový odkaz nebo SteamID. potvrzujeme účet prostřednictvím oficiálního API Steam Web a zobrazíme jeho veřejný záznam zakázání."
         },
         {
-          "t": "3. předložíte zprávu sami",
-          "d": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+          "t": "Připravit návrh",
+          "d": "2.Vyberte to, co jste viděli"
         },
         {
-          "t": "Sledujeme zákaz",
-          "d": "Platená masová zpráva ukládá případ na váš účet. sledujeme veřejný záznam zákazu po dobu 90 dnů a oznámíme vám, pokud se objeví zákaz."
+          "t": "předložíte zprávu sami",
+          "d": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
         }
       ],
-      "note": "Ověřte údaje a odešlete hlášení přímo ve službě Steam nebo ve hře.",
+      "note": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní.",
       "noteLink": "Připravit hlášení"
     },
     "mass": {
-      "eyebrow": "Masová zpráva",
-      "title": "Množství zpráv a případové sledování",
-      "lead": "Platené masové zprávy, zachráněné případy a 90-denní zákaz sledování jsou v současnosti k dispozici na anglické stránce zprávy.",
+      "eyebrow": "Enhanced Report",
+      "title": "Připravit hlášení",
+      "lead": "Po přihlášení uložíte soukromý případ zdarma. Placený Enhanced Report nabízí souhrn ke stažení a sleduje veřejné záznamy o zákazech na Steamu.",
       "cards": [
         {
-          "t": "3. předložíte zprávu sami",
-          "d": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+          "t": "Ověřit profil",
+          "d": "Uložte Steam profilový odkaz nebo SteamID a zkontrolujte, zda avatar a jméno odpovídá hráči, který jste viděli."
         },
         {
-          "t": "Případ zůstává na vašem účtu",
-          "d": "Hráč, SteamID a důvod jsou uloženy, když začnete masovou zprávu."
+          "t": "Připravit návrh",
+          "d": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní."
         },
         {
-          "t": "90 dní zákaz sledování",
-          "d": "Po zaplacení zkontrolujeme veřejný záznam o zakázce Steam po dobu 90 dnů a oznámíme vám, zda se objeví zákaz VAC, hry nebo komunity."
+          "t": "Enhanced Report",
+          "d": "Změny najdete na přehledu. E-mail vyžaduje ověřenou adresu a zapnutá upozornění. Změna nedokazuje příčinu."
         }
       ],
-      "cta": "Reportážní agent"
+      "cta": "Připravit návrh"
     },
     "guides": {
       "eyebrow": "Příručky",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Přesné odpovědi",
-      "lead": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+      "lead": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní."
     },
     "faq": [
       {
         "q": "Je CS2Police reportovací bot?",
-        "a": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky."
+        "a": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní."
       },
       {
         "q": "Je nástroj CS2 reporting zdarma?",
-        "a": "Veřejné profilové kontroly a rozhraní přípravy zpráv jsou zdarma.Můžete si bezplatně předložit zprávu prostřednictvím oficiálního rozhraní Steam nebo v hře.Vybratelné placené služby jsou odděleny a místně generovaná reference neprověří předložení Steam."
+        "a": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní. Po přihlášení uložíte soukromý případ zdarma. Placený Enhanced Report nabízí souhrn ke stažení a sleduje veřejné záznamy o zákazech na Steamu."
       },
       {
         "q": "Budu se ptát, jestli je zakázáno?",
-        "a": "Ano, na platené masové zprávě. znovu zkontrolujeme záznam veřejné zakázky po dobu 90 dnů a oznámíme vám, zda se objeví zákaz VAC, zákaz her nebo zákaz komunity."
+        "a": "Po přihlášení uložíte soukromý případ zdarma. Placený Enhanced Report nabízí souhrn ke stažení a sleduje veřejné záznamy o zákazech na Steamu. Změny najdete na přehledu. E-mail vyžaduje ověřenou adresu a zapnutá upozornění. Změna nedokazuje příčinu."
       },
       {
         "q": "Je CS2Police affiliate s Valve, Steam nebo policií?",
@@ -129,7 +129,7 @@
     "crumb": "Reportážní agent",
     "eyebrow": "Bezplatné CS2 reportovací přípravné nástroje",
     "h1": "Zobrazit hru CS2",
-    "lead": "Vyberte si hráče, vyberte to, co jste viděli, a přihlaste zprávu. Masová zpráva je silnější volba, když chcete případ zachráněn a 90-denní zákaz sledování.",
+    "lead": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní.",
     "step1": "1. najít hráče",
     "step1Lead": "Uložte Steam profilový odkaz nebo SteamID a zkontrolujte, zda avatar a jméno odpovídá hráči, který jste viděli.",
     "step2": "2.Vyberte to, co jste viděli",
@@ -172,9 +172,9 @@
       "Jmenujte hru, popište to, co se stalo (map, datum, kola) a předložit."
     ],
     "honesty": "CS2Police vám nikdy nepředloží zprávy a nemůže slíbit žádné výsledky.",
-    "massTitle": "Množství zpráv a případové sledování",
-    "massBody": "Platené masové zprávy, zachráněné případy a 90-denní zákaz sledování jsou v současnosti k dispozici na anglické stránce zprávy.",
-    "massCta": "Otevřete anglickou zprávu",
+    "massTitle": "Enhanced Report",
+    "massBody": "Po přihlášení uložíte soukromý případ zdarma. Placený Enhanced Report nabízí souhrn ke stažení a sleduje veřejné záznamy o zákazech na Steamu.",
+    "massCta": "Připravit návrh",
     "faqTitle": "CS2 reporting: Časté otázky",
     "faqIntro": "Pro Counter-Strike 2 a bývalé hráče CS:GO začíná přesná zpráva správným účtem Steam a skutečným popisem toho, co se stalo. {guide} pro oficiální podání kroků, nebo číst {bots}.",
     "faqGuideLink": "CS2 Cheater reporting průvodce",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Je nástroj CS2 reporting zdarma?",
-        "a": "Veřejné profilové kontroly a rozhraní přípravy zpráv jsou zdarma.Můžete si bezplatně předložit zprávu prostřednictvím oficiálního rozhraní Steam nebo v hře.Vybratelné placené služby jsou odděleny a místně generovaná reference neprověří předložení Steam."
+        "a": "Připravte si zdarma soukromý návrh. Hlášení odešlete sami přes Steam nebo v CS2. CS2Police hlášení neposílá ani nezaručuje zákaz hraní. Po přihlášení uložíte soukromý případ zdarma. Placený Enhanced Report nabízí souhrn ke stažení a sleduje veřejné záznamy o zákazech na Steamu."
       },
       {
         "q": "Jak si přihlásit hráče CS2?",

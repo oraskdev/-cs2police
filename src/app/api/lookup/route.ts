@@ -14,9 +14,9 @@ export const POST = route(async (req) => {
   const rl = await rateLimit(`lookup:${ipHash(ip)}`, perMin, 60);
   if (!rl.ok) return fail(429, "Too many lookups. Please wait a minute and try again.", "rate_limited");
   const b = await body(req, S);
-  const r = await lookup(b.input, { allowBareVanity: b.bareVanity, insights: true });
+  const r = await lookup(b.input, { allowBareVanity: b.bareVanity, insights: b.purpose !== "report_resolution" });
   if (!r.ok) return fail(r.status, r.error);
   const featuredProfile = !!r.profile.summary && await isTrackedProfile(r.steamId);
   if (featuredProfile && b.purpose !== "report_resolution") await recordTrackedLookup(req.headers);
-  return json({ ...r, profile: { ...r.profile, featuredProfile } });
+  return json(r);
 });

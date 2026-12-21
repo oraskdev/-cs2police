@@ -20,21 +20,21 @@ beforeAll(async () => {
   const pv = (visitorHash: string, min: number, path: string, extra: Record<string, unknown> = {}) => ({ visitorHash: TAG + visitorHash, ts: at(min), path, ...extra });
   await db.pageView.createMany({
     data: [
-      pv("a", 0, "/report-cs2-player", { referrerHost: "www.google.com", device: "desktop" }),
+      pv("a", 0, "/report-now", { referrerHost: "www.google.com", device: "desktop" }),
       pv("a", 10, "/edpi-calculator", { device: "desktop" }),
       pv("a", 100, "/edpi-calculator", { device: "desktop" }), // > 30 min gap → second session
-      pv("b", 5, "/report-cs2-player", { utmSource: "newsletter", utmMedium: "email", utmCampaign: "launch", device: "mobile" }),
-      pv("bot", 6, "/report-cs2-player", { isBot: true }),
+      pv("b", 5, "/report-now", { utmSource: "newsletter", utmMedium: "email", utmCampaign: "launch", device: "mobile" }),
+      pv("bot", 6, "/report-now", { isBot: true }),
       pv("bot", 7, "/edpi-calculator", { isBot: true }),
-      pv("staff", 8, "/report-cs2-player", { isStaff: true }),
+      pv("staff", 8, "/report-now", { isStaff: true }),
     ],
   });
   await db.event.createMany({
     data: [
-      { name: "report_profile_found", tool: "report-cs2-player", visitorHash: TAG + "a", ts: at(1) },
-      { name: "report_profile_found", tool: "report-cs2-player", visitorHash: TAG + "b", ts: at(6) },
-      { name: "report_profile_found", tool: "report-cs2-player", visitorHash: TAG + "staff", ts: at(9) },
-      { name: "case_prepared", tool: "report-cs2-player", visitorHash: TAG + "a", ts: at(2) },
+      { name: "report_profile_found", tool: "report-now", visitorHash: TAG + "a", ts: at(1) },
+      { name: "report_profile_found", tool: "report-now", visitorHash: TAG + "b", ts: at(6) },
+      { name: "report_profile_found", tool: "report-now", visitorHash: TAG + "staff", ts: at(9) },
+      { name: "report_draft_ready", tool: "report-now", visitorHash: TAG + "a", ts: at(2) },
       { name: "tool_complete", tool: "edpi-calculator", visitorHash: TAG + "a", ts: at(11) },
     ],
   });
@@ -63,13 +63,13 @@ describe("admin analytics aggregation", () => {
   it("breaks down pages and reports unavailable (not zero) for countries with no data", async () => {
     const pages = await breakdown("pages", WIN, DEF, 1, 25);
     expect(pages.rows.find((r) => r.key === "/edpi-calculator")).toMatchObject({ views: 2, visitors: 1 });
-    expect(pages.rows.find((r) => r.key === "/report-cs2-player")).toMatchObject({ views: 2, visitors: 2 });
+    expect(pages.rows.find((r) => r.key === "/report-now")).toMatchObject({ views: 2, visitors: 2 });
     expect(pages.total).toBe(2);
     const countries = await breakdown("countries", WIN, DEF, 1, 25);
     expect(countries.unavailable).toBeTruthy();
     expect(countries.rows).toHaveLength(0);
     const landing = await breakdown("landing", WIN, DEF, 1, 25);
-    expect(landing.rows).toEqual([{ key: "/report-cs2-player", entries: 2 }]);
+    expect(landing.rows).toEqual([{ key: "/report-now", entries: 2 }]);
   });
 
   it("classifies channels from each visitor's first view", async () => {

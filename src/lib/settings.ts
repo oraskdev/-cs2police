@@ -73,7 +73,7 @@ export const SETTING_DEFAULTS = {
   "brand.contact_email": "support@cs2police.com",
   "nav.announcement": "",
   "copy.report_disclaimer_title": "Before you report",
-  "copy.report_disclaimer_body": "This tool is intended for reporting genuine rule violations only. Do not submit a report unless you believe the player broke the rules. Do not use it as a joke, and do not mass-report friends. False or abusive reports can result in bans.\n\nA paid mass report saves the case and watches the public Steam ban record for 90 days. We notify you if a ban appears. Only Valve issues the ban.",
+  "copy.report_disclaimer_body": "This tool is intended for reporting genuine rule violations only. Do not submit a report unless you believe the player broke the rules. Do not use it as a joke, and do not mass-report friends. False or abusive reports can result in bans.\n\nSave a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records.",
   // Tool registry overrides: { [slug]: { disabled?: boolean, notice?: string, featuredOrder?: number } }
   "tools.overrides": {},
   // Alerts

@@ -21,8 +21,8 @@ export function generateMetadata() {
   return pageMeta({
     title: s.prefix ? `Add "${s.prefix}" to Any Steam Link to Report a CS2 Player` : "Report a Steam Profile From Its Link: URL Shortcut",
     description: s.prefix
-      ? `Type ${s.prefix} before steamcommunity.com in any Steam profile link to open a ready-made CS2 report for that player on CS2Police. Free, no install.`
-      : `Swap steamcommunity.com for ${s.main} in any Steam profile link to open a ready-made CS2 report for that player. Free, no install.`,
+      ? `Type ${s.prefix} before steamcommunity.com in any Steam profile link to open a CS2 report form for that player on CS2Police. Free, no install.`
+      : `Swap steamcommunity.com for ${s.main} in any Steam profile link to open a CS2 report form for that player. Free, no install.`,
     path: PATH,
   });
 }
@@ -31,7 +31,7 @@ export default function ShortcutPage() {
   const s = shortcut();
   const how = s.prefix ? `type ${s.prefix} in front of steamcommunity.com` : `replace steamcommunity.com with ${s.main}`;
   const faq = [
-    { q: "What does the shortcut do?", a: `It opens the CS2Police report page with that Steam profile already loaded. You pick the reason, press Report on Steam, and finish the report in Steam yourself.` },
+    { q: "What does the shortcut do?", a: `It opens the CS2Police report page with the profile link filled in. Check the account, choose a reason and prepare your private draft. You submit the report yourself in Steam or CS2.` },
     { q: "Does it submit a report for me?", a: "No. Steam only accepts reports from your own account. CS2Police prepares the report text and opens the player's official Steam profile; you press Submit there. No outcome is promised." },
     { q: "Is it safe? Will it ask for my Steam password?", a: `The shortcut never asks for a password, Steam Guard code or trade link. The address only redirects to the report page on ${s.main}. If you choose to save a case, sign-in happens on Steam's own website.` },
     { q: "Which links work?", a: "Any Steam Community profile link: steamcommunity.com/id/name or steamcommunity.com/profiles/ followed by the 17-digit SteamID64." },
@@ -44,7 +44,7 @@ export default function ShortcutPage() {
       <header className="mt-5 max-w-3xl">
         <p className="eyebrow">Fastest way to report</p>
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">{s.prefix ? <>Add <span className="text-blue-2">{s.prefix}</span> to any Steam link to report a player</> : "Report a player straight from their Steam link"}</h1>
-        <p className="mt-4 text-lg text-[#cdd8ea]">Looking at a cheater’s Steam profile? In the address bar, {how} and press Enter. The report for that player opens on CS2Police, ready to finish in two clicks.</p>
+        <p className="mt-4 text-lg text-[#cdd8ea]">Looking at a cheater’s Steam profile? In the address bar, {how} and press Enter. The report for that player opens on CS2Police, ready for you to verify the account.</p>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -57,14 +57,14 @@ export default function ShortcutPage() {
           <ol className="mt-5 list-decimal space-y-2 pl-5 text-[#cdd8ea] marker:text-blue-2">
             <li>Open the player’s Steam profile in your browser.</li>
             <li>Click the address bar and {how}.</li>
-            <li>Press Enter. Choose the reason and press <strong>Report on Steam</strong>.</li>
+            <li>Press Enter. Confirm the account, choose a reason and prepare the draft. Select <strong>Open Steam profile</strong>.</li>
           </ol>
         </div>
         <ShortcutDemo host={s.host} prefix={s.prefix} />
       </div>
 
       <div className="mt-6 max-w-3xl">
-        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>. Report Now files one report. Mass Report saves the case and watches the public ban record for 90 days, then notifies you if a ban appears.</Notice>
+        <Notice title="What happens next">The shortcut loads the player on our <Link className="text-blue-2 underline underline-offset-2" href="/report-now">report page</Link>. Submit your own report on Steam. Save a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records.</Notice>
       </div>
 
       <section className="mt-10 max-w-3xl" aria-labelledby="sc-also">

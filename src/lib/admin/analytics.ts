@@ -200,17 +200,21 @@ async function eventVisitors(name: string, w: Win, o: Opts): Promise<number> {
 }
 
 export async function reportFunnel(w: Win, o: Opts): Promise<FunnelRow[]> {
-  const [views, found, prepared, submitted] = await Promise.all([
-    db.$queryRaw<{ n: number }[]>`SELECT count(DISTINCT "visitorHash")::int AS n FROM "PageView" WHERE "path" = '/report-cs2-player' AND ${pvWhere(w, o)}`,
+  const [views, found, prepared, opened, saved, confirmed] = await Promise.all([
+    db.$queryRaw<{ n: number }[]>`SELECT count(DISTINCT "visitorHash")::int AS n FROM "PageView" WHERE "path" ~ '^(/[a-z]{2})?/report-now$' AND ${pvWhere(w, o)}`,
     eventVisitors("report_profile_found", w, o),
-    eventVisitors("case_prepared", w, o),
-    db.case.count({ where: { submittedMarkedAt: { gte: w.start, lt: w.end } } }),
+    eventVisitors("report_draft_ready", w, o),
+    eventVisitors("report_steam_open", w, o),
+    db.case.count({ where: { createdAt: { gte: w.start, lt: w.end } } }),
+    db.order.count({ where: { product: "enhanced_report", confirmedAt: { gte: w.start, lt: w.end } } }),
   ]);
   return funnel([
-    { label: "Visited /report-cs2-player", count: views[0]?.n ?? 0, note: "distinct visitors (per day)" },
-    { label: "Profile found", count: found, note: "event report_profile_found, distinct visitors" },
-    { label: "Case prepared", count: prepared, note: "event case_prepared, distinct visitors" },
-    { label: "Marked as submitted", count: submitted, note: "saved cases the user marked submitted in the period" },
+    { label: "Report page", count: views[0]?.n ?? 0, note: "distinct visitors across languages" },
+    { label: "Profile verified", count: found, note: "distinct visitors" },
+    { label: "Draft ready", count: prepared, note: "distinct visitors" },
+    { label: "Steam profile link opened", count: opened, note: "handoff clicks only" },
+    { label: "New private cases", count: saved, note: "all cases created in period" },
+    { label: "Enhanced Report payments", count: confirmed, note: "orders confirmed in period" },
   ]);
 }
 

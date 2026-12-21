@@ -61,7 +61,7 @@ export default async function CasePage({ params, searchParams }: { params: Promi
           {!c.enhanced && (
             <div className="panel p-5">
               <h2 className="display text-base font-semibold">Enhanced Report</h2>
-              <p className="mt-2 text-sm text-mute">A deeper public-account summary, structured evidence sections, a downloadable private case file and 90 days of private public-ban monitoring. It does not change how Valve treats your report.</p>
+              <p className="mt-2 text-sm text-mute">A deeper public-account summary, structured evidence sections, a downloadable private case file and {await getSetting("premium.monitoring_days")} days of monitoring of public ban records. It does not change how Valve treats your report.</p>
               {premium ? <Link href={`/checkout?case=${c.publicId}`} className="btn btn-primary mt-3 w-full" rel="nofollow">Get Enhanced Report — ${(cents / 100).toFixed(2)}</Link> : <p className="mt-3 rounded-lg border border-dashed border-line-2 p-3 text-sm text-mute">Not on sale yet. Payments are switched off until launch approval is complete.</p>}
             </div>
           )}

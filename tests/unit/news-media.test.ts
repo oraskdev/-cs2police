@@ -18,7 +18,8 @@ const publishedAt = new Date("2026-12-12T09:00:00Z");
 const n = { slug: "example-story", title: "News & more", description: "Analysis", publishedAt, createdAt: publishedAt, updatedAt: publishedAt, category: "analysis" };
 
 it("includes every archived story with a separate large and small WebP", async () => {
-  expect(new Set(archive).size).toBe(96);
+  expect(archive.length).toBeGreaterThanOrEqual(126);
+  expect(new Set(archive).size).toBe(archive.length);
   for (const slug of archive) {
     for (const thumb of [false, true]) {
       const path = newsImage(slug, thumb);

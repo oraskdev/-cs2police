@@ -6,7 +6,6 @@ import { db } from "@/lib/db";
 import { Crumbs, Notice } from "@/components/ui";
 import { OrderRefresh } from "@/components/account/OrderRefresh";
 import { ORDER_STATUS, PRODUCT_LABEL } from "@/components/account/orderStatus";
-import { MassReportRun } from "@/components/MassReportRun";
 
 export const metadata = { title: "Order status" };
 
@@ -30,6 +29,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
     st.detail = "Your prepaid month has been credited. See your prediction dashboard for access dates.";
   }
   if (pass && o.status === "REFUNDED") st.detail = "This payment was refunded and its prediction pass was revoked.";
+  const period = !pass && c ? await db.entitlement.findFirst({ where: { orderId: o.id, caseId: c.id, userId: user.id } }) : null;
   const paid = o.status === "CONFIRMED";
   // Only link out to the payment provider's own hosted invoice.
   const invoice = st.payable && o.invoiceUrl && /^https:\/\/(sandbox\.)?nowpayments\.io\//.test(o.invoiceUrl) ? o.invoiceUrl : null;
@@ -46,7 +46,10 @@ export default async function OrderPage({ params }: { params: Promise<{ orderId:
 
       {paid && c && (
         <div className="mt-6">
-          <MassReportRun steamId={c.targetSteamId} reason={c.reason} name={c.targetName} />
+          <p>Enhanced Report · Private case <Link className="underline" href={`/cases/${c.publicId}`}>{c.publicId}</Link></p>
+          {period && <p>Monitoring period in UTC · {fmtDT(period.startsAt)} – {period.expiresAt ? fmtDT(period.expiresAt) : "No end date"}</p>}
+          <p>Payment does not send a report. You submit it in CS2 or on Steam.</p>
+          <a className="btn btn-ghost mt-3" href={`https://steamcommunity.com/profiles/${c.targetSteamId}`} rel="noreferrer" target="_blank">Open Steam profile</a>
         </div>
       )}
 

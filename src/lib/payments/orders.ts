@@ -1,3 +1,5 @@
+import { fetchBans } from "../steam/api";
+import { banFingerprint } from "../watchlist";
 import { PASS, ULTIMATE, isPass, passPrice, type Pass, passPeriod } from "../predictions/plan";
 import { lockAccount, nextStart } from "../predictions/access";
 import { canSell, schedule } from "../predictions/guessfc";
@@ -37,9 +39,13 @@ export async function checkoutOptions(product: typeof PRODUCT | Pass = PRODUCT):
 
 export function resetCheckoutCache() { minCache = null; }
 
-export async function createOrder(user: User, casePublicId: string): Promise<Order> {
+export async function createOrder(user: User, casePublicId: string, quote?: { priceCents: number; days: number }): Promise<Order> {
   if (user.restrictCheckout) throw new HttpError(403, "Checkout is restricted on your account. Contact support to appeal.", "restricted");
   const opts = await checkoutOptions();
+  const monitoringDays = await getSetting("premium.monitoring_days");
+  if (quote && (quote.priceCents !== opts.priceCents || quote.days !== monitoringDays)) {
+    throw new HttpError(409, "The offer has changed. Reload checkout to review the new price and duration.", "offer_changed");
+  }
   if (!opts.enabled) throw new HttpError(503, opts.reason ?? "Checkout is unavailable.", "checkout_disabled");
   const c = await db.case.findFirst({ where: { publicId: casePublicId, reporterId: user.id, removedAt: null } });
   if (!c) throw new HttpError(404, "Case not found.", "not_found");
@@ -48,7 +54,7 @@ export async function createOrder(user: User, casePublicId: string): Promise<Ord
   if (!rl.ok) throw new HttpError(429, "Too many checkout attempts. Try again later.", "rate_limited");
 
   // Price is decided here, on the server, from settings — never from the client.
-  const order = await db.order.create({ data: { publicId: publicId("ORD"), userId: user.id, product: PRODUCT, caseId: c.id, priceUsdCents: opts.priceCents, payCurrency: null, channel: user.acquisitionChannel, country: user.country } });
+  const order = await db.order.create({ data: { publicId: publicId("ORD"), userId: user.id, product: PRODUCT, monitoringDays, caseId: c.id, priceUsdCents: opts.priceCents, payCurrency: null, channel: user.acquisitionChannel, country: user.country } });
   try {
     const inv = await createInvoice({ priceUsd: opts.priceCents / 100, orderId: order.publicId, description: "CS2Police Enhanced Report (one-time)" });
     return await db.order.update({ where: { id: order.id }, data: { status: "INVOICED", providerInvoiceId: inv.id, invoiceUrl: inv.invoiceUrl } });
@@ -193,7 +199,13 @@ export async function handleIpn(raw: unknown, signature: string | null, confirm:
 
 /** Fulfilment is transactional and idempotent (unique entitlement per order+product). */
 export async function fulfil(orderId: string, extra: Prisma.OrderUpdateInput = {}): Promise<void> {
-  const days = await getSetting("premium.monitoring_days");
+  const pending = await db.order.findUniqueOrThrow({ where: { id: orderId } });
+  const days = pending.monitoringDays ?? await getSetting("premium.monitoring_days");
+  const target = pending.caseId && !pending.confirmedAt ? await db.case.findUnique({ where: { id: pending.caseId }, select: { targetSteamId: true } }) : null;
+  // An unavailable provider leaves the watch due immediately, never invent a clean baseline.
+  const snapshot = target && env.steamApiKey ? await fetchBans([target.targetSteamId]).catch(() => []) : [];
+  const initial = banFingerprint(snapshot.find(b => b.steamId === target?.targetSteamId));
+  const baseline = initial ? { lastBans: initial, lastCheckedAt: new Date() } : {};
   await db.$transaction(async (tx) => {
     const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
     if (isPass(order.product)) {
@@ -220,11 +232,15 @@ export async function fulfil(orderId: string, extra: Prisma.OrderUpdateInput = {
       const c = await tx.case.update({ where: { id: order.caseId }, data: { enhanced: true } });
       await tx.watchlistItem.upsert({
         where: { userId_targetSteamId: { userId: order.userId, targetSteamId: c.targetSteamId } },
-        create: { userId: order.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt, notify: true },
-        update: { source: "enhanced", expiresAt, notify: true },
+        create: { ...baseline, userId: order.userId, targetSteamId: c.targetSteamId, targetName: c.targetName, source: "enhanced", expiresAt, notify: true },
+        update: { source: "enhanced" },
+      });
+      await tx.watchlistItem.updateMany({
+        where: { userId: order.userId, targetSteamId: c.targetSteamId, OR: [{ expiresAt: null }, { expiresAt: { lt: expiresAt } }] },
+        data: { expiresAt },
       });
     }
-    await tx.notification.create({ data: { userId: order.userId, type: "order_confirmed", subject: "Mass report saved — 90-day ban follow-up is on", body: `Payment for order ${order.publicId} was confirmed. The case is saved. We will check this player's public Steam ban record for ${days} days and notify you if a ban appears.`, status: "SENT", sentAt: new Date() } });
+    await tx.notification.create({ data: { userId: order.userId, type: "order_confirmed", subject: `Enhanced Report · ${days} days of monitoring`, body: `Payment of USD ${(order.priceUsdCents / 100).toFixed(2)} for ${order.publicId} was confirmed. Monitoring ends ${expiresAt.toISOString()}. See your dashboard for changes to public Steam ban records. No report was sent.`, status: "SENT", sentAt: new Date() } });
     await audit({ action: "order.fulfilled", subjectType: "Order", subjectId: orderId, after: { product: PRODUCT, caseId: order.caseId }, reason: "payment confirmed" }, tx);
   });
 }

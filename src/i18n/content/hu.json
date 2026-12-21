@@ -6,7 +6,7 @@
     "eyebrow": "CS2-eszközök",
     "h1a": "CS2-játékos",
     "h1b": "ellenőrzése",
-    "lead": "Illeszd be a Steam-profil címét vagy a SteamID-t. Ellenőrizd a nyilvános adatokat és tiltásokat, mielőtt bejelentést teszel.",
+    "lead": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
     "popularSearches": "Gyakori keresések",
     "links": {
       "reportTool": "Bejelentés előkészítése",
@@ -16,8 +16,8 @@
       "guide": "Hogyan jelenthetsz csalást a CS2-ben?"
     },
     "bullets": [
-      "Fizetős követésnél az ügy mentésre kerül",
-      "90 napos utánkövetés",
+      "Vázlat készítése",
+      "Ügy ingyenes mentése",
       "Steam-jelszót soha nem kérünk",
       "Csak azt jelentsd, amit magad is láttál"
     ],
@@ -50,36 +50,36 @@
           "d": "Illeszd be a profilcímet vagy a SteamID-t. A Steam hivatalos webes API-jával ellenőrizzük a fiókot, és megmutatjuk a nyilvános tiltásokat."
         },
         {
-          "t": "Küldd el a bejelentést",
-          "d": "A játékban vagy a Steam-profilon te magad küldöd el a bejelentést. Írd le, amit láttál."
+          "t": "Vázlat készítése",
+          "d": "2. Válaszd ki, mit láttál"
         },
         {
-          "t": "Kövesd az ügyet",
-          "d": "Fizetős követésnél az ügy a fiókodba kerül. A nyilvános tiltásokat 90 napig figyeljük, és jelezzük, ha új tiltás jelenik meg."
+          "t": "Küldd el te a bejelentést",
+          "d": "Azt válaszd, amit magad is láttál. Egy régi kitiltás nem bizonyít csalást."
         }
       ],
-      "note": "A Mass Report lehetőséggel mentheted az ügyet, és 90 napig követheted a tiltások változását.",
+      "note": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
       "noteLink": "Bejelentési oldal megnyitása"
     },
     "mass": {
-      "eyebrow": "Mass Report",
-      "title": "Ügykövetés és nyilvános tiltások",
-      "lead": "A választható fizetős ügykövetés 90 napig figyeli a nyilvános Steam-tiltások változását.",
+      "eyebrow": "Enhanced Report",
+      "title": "Bejelentés előkészítése",
+      "lead": "Belépés után ingyen mentheted a privát ügyet. A fizetős Enhanced Report letölthető összefoglalót kínál és követi a nyilvános Steam-kitiltásokat.",
       "cards": [
         {
-          "t": "Küldd el a bejelentést a Steamen",
-          "d": "A bejelentést te küldöd el. A CS2Police nem ígérhet konkrét eredményt. A döntést a Valve vagy a játék fejlesztője hozza meg."
+          "t": "Profil ellenőrzése",
+          "d": "Illeszd be a Steam-profilt vagy SteamID-t, majd ellenőrizd a nevet és az avatárt."
         },
         {
-          "t": "Az ügy megmarad a fiókodban",
-          "d": "Az ügy indításakor elmentjük a játékost, a SteamID-t és az indokot, így később is megtalálod őket."
+          "t": "Vázlat készítése",
+          "d": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást."
         },
         {
-          "t": "90 napos utánkövetés",
-          "d": "Fizetés után 90 napig ellenőrizzük a nyilvános tiltásokat, és jelezzük, ha VAC-, játék- vagy közösségi tiltás jelenik meg."
+          "t": "Enhanced Report",
+          "d": "A változásokat a vezérlőpulton láthatod. E-mailhez igazolt cím és bekapcsolt értesítések kellenek. A változás nem bizonyítja az okot."
         }
       ],
-      "cta": "Ügykövetés megnyitása"
+      "cta": "Vázlat készítése"
     },
     "guides": {
       "eyebrow": "Útmutatók",
@@ -90,12 +90,12 @@
     "faqHead": {
       "eyebrow": "Gyakori kérdések",
       "title": "Kérdések és válaszok",
-      "lead": "Tudd meg, hol tehetsz bejelentést, és hogyan működik a nyilvános tiltások követése."
+      "lead": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást."
     },
     "faq": [
       {
         "q": "A CS2Police egy bejelentőbot?",
-        "a": "A CS2Police segít az ügy előkészítésében. A bejelentést a játékban vagy a Steamen te küldöd el."
+        "a": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást."
       },
       {
         "q": "Ki dönt a tiltásról?",
@@ -103,7 +103,7 @@
       },
       {
         "q": "Kapok értesítést az új tiltásról?",
-        "a": "Fizetős követésnél 90 napig ellenőrizzük a nyilvános adatokat, és értesítünk új VAC-, játék- vagy közösségi tiltás esetén. Az ingyenes bejelentéshez külön igényelhető a követés."
+        "a": "Belépés után ingyen mentheted a privát ügyet. A fizetős Enhanced Report letölthető összefoglalót kínál és követi a nyilvános Steam-kitiltásokat. A változásokat a vezérlőpulton láthatod. E-mailhez igazolt cím és bekapcsolt értesítések kellenek. A változás nem bizonyítja az okot."
       },
       {
         "q": "Kapcsolatban áll a CS2Police a Valve-val, a Steammel vagy a rendőrséggel?",
@@ -1115,5 +1115,137 @@
     "title": "Miért számít a döntőbe jutás mindkét Amerikában",
     "description": "Az ESL Challenger League 53. szezonjában a kupadöntő vesztese is bejut a regionális döntőbe. Más a tét az elődöntőben, mint a címért vívott mérkőzésen.",
     "body": "Egy csapat elveszítheti a Challenger League Kupa utolsó párharcát Észak-Amerikában vagy Dél-Amerikában, és mégis megszerezheti régiója döntőjében a helyét. ESL a győztesnek és a második helyezettnek is továbbjutást kínál minden Kupából. Ezért ha hétvégére tervez egy edző, az elődöntő az a párharc, amely biztosítja a továbbjutást ezen a Kupán keresztül.\n\nMindkét régióban három Kupa vezet a saját, nyolccsapatos döntőjébe. A három győztes és három második helyezett adja a hat helyet. A fennmaradó két hely mindkét régióban a ESEA Ligán keresztül jön. A közzétett bontásban a harmadik helyezett nem kap külön helyet.\n\n## Így jut végig egy csapat egy Kupán keresztül\n\nVegyünk egy észak-amerikai felállást egy négycsapatos csoportban. A csoport dupla kieséses rendszerrel működik, és két csapat jut tovább. Egy vereség után még mindig lehet második esély. Az így megmaradó nyolc csapat ezután egyenes kieséses rájátszásba kerül. A csoportkör védelme eddig tart.\n\nA negyeddöntő behúzása után még egy akadály áll a csapat előtt a meghívásig. Ha nyeri az elődöntőt, mindkét döntős teljesíti a ranglistás feltételt. A kupa győzelem még mindig pénzügyi különbséget jelent. Észak-Amerikában ESL nyolcezer dollárt ad a győztesnek és négyezer dollárt a másodiknak.\n\n## Külön sorsolások és naptárak\n\nAz észak-amerikai regionális döntőt 2027. június 15. és 17. között rendezik. Dél-Amerika június 18. és 20. között következik. Mindkét régióban két vereség után esnek ki a csapatok, a nagydöntőt pedig három megnyert pályáig játsszák. Mindkét régió győztese külön meghívót kap az ESL Pro League 26. szezonjára.\n\nHa egy csapatot több eseményen át követünk, mindig tüntessük fel a régiót és a fázist is. Egy Kupa-döntőbeli vereség és egy régiós végső vereség a meccsek listáján azonosnak tűnhet. Csak az előbbi biztosít meghívót a vesztesnek ezek szerint a szabályok szerint."
+  },
+  "/report-now": {
+    "title": "CS2-játékos bejelentése ingyen",
+    "description": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
+    "crumb": "Bejelentés előkészítése",
+    "eyebrow": "Bejelentés előkészítése",
+    "h1": "CS2-játékos bejelentése",
+    "step1": "1. Profil ellenőrzése",
+    "step1Lead": "Illeszd be a Steam-profilt vagy SteamID-t, majd ellenőrizd a nevet és az avatárt.",
+    "step2": "2. Válaszd ki, mit láttál",
+    "categories": [
+      {
+        "t": "Célzássegítő csalás",
+        "d": "A célkereszt ismételten természetellenesen ugrik az ellenfélre."
+      },
+      {
+        "t": "Falhack",
+        "d": "A játékos látható vagy hallható jel nélkül követi a fal mögötti ellenfelet."
+      },
+      {
+        "t": "Egyéb csalás",
+        "d": "Például tiltott mozgássegítő program gyanúja."
+      },
+      {
+        "t": "Szándékos akadályozás",
+        "d": "Csapattársak szándékos blokkolása vagy sebzése."
+      },
+      {
+        "t": "Sértő kommunikáció",
+        "d": "Sértő hangüzenet, csevegés, név vagy avatár."
+      }
+    ],
+    "step3": "3. Küldd el te a bejelentést",
+    "inGameTitle": "Meccs közben",
+    "inGame": [
+      "Tartsd lenyomva a Tab gombot az eredményjelző megnyitásához.",
+      "Kattints jobb gombbal a kurzor megjelenítéséhez.",
+      "Kattints a játékos nevére, majd a jelentésre.",
+      "Válaszd ki a megfelelő kategóriát és küldd el egyszer."
+    ],
+    "profileTitle": "Steam-profilról",
+    "profile": [
+      "Nyisd meg a játékos hivatalos Steam-profilját.",
+      "Kattints a három pontra a jobb felső sarokban.",
+      "Válaszd a játékos jelentését.",
+      "Csalás esetén válaszd a játékbeli csalást és kérd a fiók vizsgálatát.",
+      "Add meg a CS2-t, a dátumot, a pályát és az érintett köröket, majd küldd el."
+    ],
+    "honesty": "Azt válaszd, amit magad is láttál. Egy régi kitiltás nem bizonyít csalást.",
+    "faqTitle": "Gyakori kérdések",
+    "faqIntro": "Segítség a bejelentéshez – {guide}. További információ – {bots}.",
+    "faqGuideLink": "Hogyan jelenthetsz csalást a CS2-ben?",
+    "faqBotsLink": "Mik azok a bejelentőbotok?",
+    "faq": [
+      {
+        "q": "Ingyenes az eszköz?",
+        "a": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást. Belépés után ingyen mentheted a privát ügyet. A fizetős Enhanced Report letölthető összefoglalót kínál és követi a nyilvános Steam-kitiltásokat."
+      },
+      {
+        "q": "Hogyan jelenthetek egy játékost?",
+        "a": "Tartsd lenyomva a Tab gombot az eredményjelző megnyitásához. Kattints jobb gombbal a kurzor megjelenítéséhez. Kattints a játékos nevére, majd a jelentésre. Válaszd ki a megfelelő kategóriát és küldd el egyszer."
+      },
+      {
+        "q": "Elég a SteamID?",
+        "a": "Igen. Írd be a SteamID64-et, majd ellenőrizd a nevet és a profilt."
+      },
+      {
+        "q": "Biztos a kitiltás?",
+        "a": "Nem. VAC-kitiltást csak a Valve adhat."
+      },
+      {
+        "q": "Melyik kategóriát válasszam?",
+        "a": "Azt válaszd, amit magad is láttál. Egy régi kitiltás nem bizonyít csalást."
+      },
+      {
+        "q": "Használtok bejelentőbotot?",
+        "a": "Nem. Csak vázlatot készítünk, semmit sem küldünk el helyetted."
+      }
+    ],
+    "lead": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
+    "massTitle": "Enhanced Report",
+    "massBody": "Belépés után ingyen mentheted a privát ügyet. A fizetős Enhanced Report letölthető összefoglalót kínál és követi a nyilvános Steam-kitiltásokat.",
+    "massCta": "Vázlat készítése"
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Hogyan jelenthetsz csalást a CS2-ben?",
+    "description": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
+    "summary": "A meccs közben az eredményjelzőről válaszd ki a játékost, így kisebb az esélye a téves azonosításnak. Jegyezd fel az érintett kört.",
+    "sections": [
+      {
+        "heading": "1. Profil ellenőrzése",
+        "body": "Illeszd be a Steam-profilt vagy SteamID-t, majd ellenőrizd a nevet és az avatárt. Igen. Írd be a SteamID64-et, majd ellenőrizd a nevet és a profilt."
+      },
+      {
+        "heading": "Meccs közben",
+        "body": "Tartsd lenyomva a Tab gombot az eredményjelző megnyitásához.\n\nKattints jobb gombbal a kurzor megjelenítéséhez.\n\nKattints a játékos nevére, majd a jelentésre.\n\nVálaszd ki a megfelelő kategóriát és küldd el egyszer."
+      },
+      {
+        "heading": "Steam-profilról",
+        "body": "Nyisd meg a játékos hivatalos Steam-profilját.\n\nKattints a három pontra a jobb felső sarokban.\n\nVálaszd a játékos jelentését.\n\nCsalás esetén válaszd a játékbeli csalást és kérd a fiók vizsgálatát.\n\nAdd meg a CS2-t, a dátumot, a pályát és az érintett köröket, majd küldd el."
+      },
+      {
+        "heading": "Melyik kategóriát válasszam?",
+        "body": "**Célzássegítő csalás** — A célkereszt ismételten természetellenesen ugrik az ellenfélre.\n\n**Falhack** — A játékos látható vagy hallható jel nélkül követi a fal mögötti ellenfelet.\n\n**Egyéb csalás** — Például tiltott mozgássegítő program gyanúja.\n\n**Szándékos akadályozás** — Csapattársak szándékos blokkolása vagy sebzése.\n\n**Sértő kommunikáció** — Sértő hangüzenet, csevegés, név vagy avatár."
+      },
+      {
+        "heading": "Biztos a kitiltás?",
+        "body": "Nem. VAC-kitiltást csak a Valve adhat. A változásokat a vezérlőpulton láthatod. E-mailhez igazolt cím és bekapcsolt értesítések kellenek. A változás nem bizonyítja az okot."
+      },
+      {
+        "heading": "Használtok bejelentőbotot?",
+        "body": "Nem. Csak vázlatot készítünk, semmit sem küldünk el helyetted. Ne ossz meg SteamID-t vagy vádakat a csevegésben. Egy pontos bejelentés elég."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ingyenes az eszköz?",
+        "a": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást. Belépés után ingyen mentheted a privát ügyet. A fizetős Enhanced Report letölthető összefoglalót kínál és követi a nyilvános Steam-kitiltásokat."
+      },
+      {
+        "q": "Hogyan jelenthetek egy játékost?",
+        "a": "Tartsd lenyomva a Tab gombot az eredményjelző megnyitásához. Kattints jobb gombbal a kurzor megjelenítéséhez. Kattints a játékos nevére, majd a jelentésre. Válaszd ki a megfelelő kategóriát és küldd el egyszer."
+      },
+      {
+        "q": "Elég a SteamID?",
+        "a": "Igen. Írd be a SteamID64-et, majd ellenőrizd a nevet és a profilt."
+      },
+      {
+        "q": "Biztos a kitiltás?",
+        "a": "Nem. VAC-kitiltást csak a Valve adhat."
+      }
+    ]
   }
 }

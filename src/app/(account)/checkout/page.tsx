@@ -60,7 +60,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
               <li><strong className="text-silver">Deeper public-account report.</strong> Account age, Steam level, CS2 playtime where the profile shares it, visibility, every SteamID format and the public ban record with any changes we have observed — from the official Steam Web API only.</li>
               <li><strong className="text-silver">Evidence organiser (optional).</strong> Structured entries for rounds, ticks or timestamps and short descriptions, stored encrypted.</li>
               <li><strong className="text-silver">Downloadable private case summary.</strong> One Markdown file with your case details, notes, organised evidence and the report snapshot.</li>
-              <li><strong className="text-silver">{days}-day private public-ban monitoring.</strong> We watch the account’s public ban record for {days} days. Notifications are opt-in and off by default.</li>
+              <li><strong className="text-silver">{days}-day private public-ban monitoring.</strong> We watch the account’s public ban record for {days} days. Updates appear in your dashboard. Email requires a verified address and enabled alerts.</li>
             </ul>
           </section>
 
@@ -77,13 +77,13 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
                 <div className="mt-4 flex flex-wrap gap-2"><Link href={`/cases/${c.publicId}`} className="btn btn-ghost">Back to your case</Link><Link href="/contact" className="btn btn-ghost">Contact support</Link></div>
               </div>
             ) : (
-              <div className="mt-4"><CheckoutForm caseId={c.publicId} priceUsd={price} currencies={opts.currencies.map((x) => ({ currency: x.currency, available: x.ok }))} /></div>
+              <div className="mt-4"><CheckoutForm days={days} caseId={c.publicId} priceUsd={price} currencies={opts.currencies.map((x) => ({ currency: x.currency, available: x.ok }))} /></div>
             )}
           </section>
         </div>
 
         <aside className="min-w-0 space-y-4">
-          <Notice tone="warn" title="What you get">A paid mass report saves this case and watches the public ban record for 90 days. We notify you if a ban appears. Only Valve issues the ban.</Notice>
+          <Notice tone="warn" title="What you get">Your case is already saved. No reports are sent. A change in public records cannot be attributed to this case.</Notice>
           <div className="panel p-4 sm:p-5">
             <h2 className="display text-base font-semibold">Delivery</h2>
             <p className="mt-2 text-sm leading-relaxed text-mute">Delivered automatically to this case after your payment is confirmed on-chain — typically within minutes, but it can take longer when a network is busy. Until then the order shows as pending, not paid.</p>

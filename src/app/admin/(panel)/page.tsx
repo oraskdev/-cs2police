@@ -72,7 +72,7 @@ export default async function AdminOverview() {
           {has("cases.read") && <Kpi label="Cases prepared today" value={casesToday} href={`/admin/cases?from=${today}`} sub="Since 00:00 UTC" />}
           {has("finance.read") && <Kpi label="Confirmed revenue (30 days)" value={revenue ? usd(revenue._sum.priceUsdCents ?? 0) : null} href="/admin/finance/orders?status=CONFIRMED" sub={revenue ? `${revenue._count._all} confirmed order${revenue._count._all === 1 ? "" : "s"} · list price in USD` : undefined} />}
           {has("finance.read") && <Kpi label="Pending orders" value={pendingOrders} href="/admin/finance/orders?status=PENDING" sub="Created, invoiced or awaiting confirmation" />}
-          {has("analytics.read") && <Kpi label="Report simulation clicks" value={simulationTotal} href="/admin/analytics#reporting-activity" sub={`${simulationToday ?? "Unavailable"} today (UTC) · retained events, not Steam reports`} />}
+          {has("analytics.read") && <Kpi label="Legacy simulation clicks" value={simulationTotal} href="/admin/analytics#reporting-activity" sub={`${simulationToday ?? "Unavailable"} today (UTC) · retained events, not Steam reports`} />}
           {has("analytics.read") && <Kpi label="ChutmarikaIL lookups" value={trackedTotal} href="/admin/analytics#reporting-activity" sub={`${trackedToday ?? "Unavailable"} today (UTC) · successful lookup requests, not unique people`} />}
           {has("analytics.read") && <Kpi label="Real-time visitors" value={rt} href="/admin/analytics?range=today" sub={`Active window: ${REALTIME_WINDOW_MIN} min · bots and staff excluded`} />}
           {has("content.read") && <Kpi label="Content awaiting review" value={review} href="/admin/content?status=REVIEW" />}

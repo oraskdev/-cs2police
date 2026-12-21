@@ -6,7 +6,7 @@
     "eyebrow": "Instrumente pentru CS2",
     "h1a": "Verifică profilul",
     "h1b": "unui jucător de CS2",
-    "lead": "Lipește linkul profilului Steam sau un SteamID pentru a vedea datele publice ale contului și interdicțiile înregistrate.",
+    "lead": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări.",
     "popularSearches": "Căutări populare",
     "links": {
       "reportTool": "Pregătește o raportare",
@@ -16,8 +16,8 @@
       "guide": "Cum să raportezi un fraudator în CS2"
     },
     "bullets": [
-      "Cazul a fost salvat pe raportul de masă",
-      "90 de zile interzicerea urmăririi",
+      "Pregătește schița",
+      "Salvează cazul gratuit",
       "Nu există parolă Steam – niciodată",
       "Nu raportați prietenii pentru o glumă"
     ],
@@ -50,36 +50,36 @@
           "d": "Puneți un link de profil sau SteamID. confirmăm contul prin intermediul API-ului oficial Steam Web și afișăm înregistrarea interdicției sale publice."
         },
         {
-          "t": "3.Să trimiteți raportul singur",
-          "d": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+          "t": "Pregătește schița",
+          "d": "2. alege ce ai văzut"
         },
         {
-          "t": "Urmăm interdicția",
-          "d": "Un raport de masă plătită salvează cazul la contul dvs. Vă monitorizăm înregistrarea interdicției publice timp de 90 de zile și vă notificăm dacă apare o interdicție."
+          "t": "Să trimiteți raportul singur",
+          "d": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
         }
       ],
-      "note": "Verifică datele și trimite personal raportarea prin Steam sau din joc.",
+      "note": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări.",
       "noteLink": "Pregătește o raportare"
     },
     "mass": {
-      "eyebrow": "Raportul de masă",
-      "title": "Raportul de masă și urmărirea cazului",
-      "lead": "Raportul de masă plătit, cazurile salvate și urmărirea interdicției de 90 de zile sunt disponibile în prezent pe pagina de raport engleză.",
+      "eyebrow": "Enhanced Report",
+      "title": "Pregătește o raportare",
+      "lead": "Conectează-te pentru a salva gratuit cazul privat. Serviciul plătit Enhanced Report oferă un rezumat descărcabil și urmărește suspendările publice pe Steam.",
       "cards": [
         {
-          "t": "3.Să trimiteți raportul singur",
-          "d": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+          "t": "Verifică profilul",
+          "d": "Puneți link-ul de profil Steam sau SteamID și verificați că avatarul și numele corespund jucătorului pe care l-ați văzut."
         },
         {
-          "t": "Casul rămâne pe contul tău",
-          "d": "Player, SteamID și motiv sunt salvate atunci când începeți raportul de masă."
+          "t": "Pregătește schița",
+          "d": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări."
         },
         {
-          "t": "90 de zile interzicerea urmăririi",
-          "d": "După plată, vom revizui înregistrarea publică a interdicției de Steam timp de 90 de zile și vă vom notifica dacă apare o interdicție VAC, joc sau comunitate."
+          "t": "Enhanced Report",
+          "d": "Schimbările apar în panoul tău. Mesajele necesită o adresă verificată și alerte activate. O schimbare nu dovedește cauza."
         }
       ],
-      "cta": "Agenți de raportare"
+      "cta": "Pregătește schița"
     },
     "guides": {
       "eyebrow": "Ghiduri",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Răspunsuri drepte",
-      "lead": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+      "lead": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări."
     },
     "faq": [
       {
         "q": "CS2Police este un bot de raportare?",
-        "a": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat."
+        "a": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări."
       },
       {
         "q": "Este CS2 un instrument de raportare gratuit?",
-        "a": "Verificările de profil public și interfața de pregătire a raportului sunt gratuite. puteți trimite un raport pentru dvs. gratuit prin intermediul interfaței oficiale Steam sau in-game de raportare. Serviciile plătite opționale sunt separate, iar o referință generată local nu verifică depunerea Steam."
+        "a": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări. Conectează-te pentru a salva gratuit cazul privat. Serviciul plătit Enhanced Report oferă un rezumat descărcabil și urmărește suspendările publice pe Steam."
       },
       {
         "q": "Va fi spus dacă sunt interzise?",
-        "a": "Da, pe un raport de masă plătită. re-checăm înregistrarea interdicției publice timp de 90 de zile și vă notificăm dacă apare o interdicție VAC, interdicția jocurilor sau interdicția comunității."
+        "a": "Conectează-te pentru a salva gratuit cazul privat. Serviciul plătit Enhanced Report oferă un rezumat descărcabil și urmărește suspendările publice pe Steam. Schimbările apar în panoul tău. Mesajele necesită o adresă verificată și alerte activate. O schimbare nu dovedește cauza."
       },
       {
         "q": "CS2Police este afiliată cu Valve, Steam sau poliția?",
@@ -129,7 +129,7 @@
     "crumb": "Agenți de raportare",
     "eyebrow": "Free CS2 Raport preparare instrument",
     "h1": "Afișează un jucător CS2",
-    "lead": "Selectați jucătorul, alegeți ceea ce ați văzut și aruncați raportul. Raportul de masă este opțiunea mai puternică atunci când doriți ca cazul să fie salvat și o urmărire interzisă de 90 de zile.",
+    "lead": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări.",
     "step1": "1. găsiți jucătorul",
     "step1Lead": "Puneți link-ul de profil Steam sau SteamID și verificați că avatarul și numele corespund jucătorului pe care l-ați văzut.",
     "step2": "2. alege ce ai văzut",
@@ -172,9 +172,9 @@
       "Numele jocului, descrierea ceea ce s-a întâmplat (mapă, dată, runde) și depune."
     ],
     "honesty": "CS2Police nu vă transmite niciodată rapoarte și nu poate promite niciun rezultat.",
-    "massTitle": "Raportul de masă și urmărirea cazului",
-    "massBody": "Raportul de masă plătit, cazurile salvate și urmărirea interdicției de 90 de zile sunt disponibile în prezent pe pagina de raport engleză.",
-    "massCta": "A se deschide pagina de raport engleză",
+    "massTitle": "Enhanced Report",
+    "massBody": "Conectează-te pentru a salva gratuit cazul privat. Serviciul plătit Enhanced Report oferă un rezumat descărcabil și urmărește suspendările publice pe Steam.",
+    "massCta": "Pregătește schița",
     "faqTitle": "CS2 raportare: întrebări frecvente",
     "faqIntro": "Pentru Counter-Strike 2 și jucătorii CS:GO anumiți, raportarea exactă începe cu contul Steam corect și o descriere reală a ceea ce s-a întâmplat. {guide} pentru pașii oficiali de prezentare, sau citiți {bots}.",
     "faqGuideLink": "CS2 Cheater Ghidul de raportare",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Este CS2 un instrument de raportare gratuit?",
-        "a": "Verificările de profil public și interfața de pregătire a raportului sunt gratuite. puteți trimite un raport pentru dvs. gratuit prin intermediul interfaței oficiale Steam sau in-game de raportare. Serviciile plătite opționale sunt separate, iar o referință generată local nu verifică depunerea Steam."
+        "a": "Creează gratuit o schiță privată. Trimite personal raportul pe Steam sau în CS2. CS2Police nu trimite rapoarte și nu garantează suspendări. Conectează-te pentru a salva gratuit cazul privat. Serviciul plătit Enhanced Report oferă un rezumat descărcabil și urmărește suspendările publice pe Steam."
       },
       {
         "q": "Cum să raport un jucător CS2?",

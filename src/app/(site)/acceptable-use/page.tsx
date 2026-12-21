@@ -28,7 +28,7 @@ export default async function Page() {
         </ul>
         <h3>Mass reports</h3>
         <ul>
-          <li>Mass Report on this site is the paid option for one player: it saves that case and watches the public ban record for 90 days.</li>
+          <li>Coordinated reporting is prohibited. Enhanced Report organises evidence and monitors public records without sending any reports.</li>
           <li>Do not use it on friends, as a joke, or against someone you do not believe broke the rules.</li>
           <li>Do not use several accounts to get around limits, and never send anyone your Steam password.</li>
         </ul>

@@ -11,7 +11,6 @@ import { playerCount } from "@/lib/metrics";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
-import { BanCounter } from "@/components/BanCounter";
 import { GiveawayHomeSection } from "@/components/giveaway/HomeSection";
 import { withAlternates } from "@/lib/i18n-seo";
 
@@ -20,7 +19,7 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const count = (await visibleTools()).length;
   return withAlternates(pageMeta({
-    title: `${SITE_NAME} — CS2 Mass Report, Free Tools & Steam Checks`,
+    title: `${SITE_NAME} — CS2 Report Tool, Free Tools & Steam Checks`,
     absoluteTitle: true,
     ogTitle: "CS2 report tools and Steam name skin rewards",
     description: `Use ${count} free CS2 tools to check Steam profiles and VAC bans or prepare a cheater report. Earn recurring skin rewards with CS2Police.com in your Steam name.`,
@@ -33,9 +32,9 @@ const POPULAR = ["steam-profile-checker", "vac-ban-checker", "steamid-finder", "
 const RANK_TOOLS = ["cs2-map-rank-checker", "cs2-premier-rating-checker", "cs2-wingman-rank-checker", "cs2-win-rate-checker", "cs2-aim-stats-checker", "cs2-player-rank-compare"];
 
 const FAQ = [
-  { q: "Is CS2Police a report bot?", a: "Report Now files one report. Mass Report ($2.99) includes twenty reports on the same player, a saved case on your account, and a 90-day follow-up. If a public Steam ban appears in that window, we notify you. Do not report someone unless you believe they broke the rules, and do not mass-report friends as a joke." },
+  { q: "Is CS2Police a report bot?", a: "No. CS2Police helps you prepare a private draft. You submit it yourself on Steam or in CS2. We never send reports or promise bans." },
   { q: "Can a CS2 mass report guarantee a ban?", a: "No. Only Valve can issue a VAC ban. Report counts alone do not prove misconduct, and a later public ban does not establish which report led to it." },
-  { q: "Will I be told if they get banned?", a: "Yes, on a paid mass report. We re-check the public ban record for 90 days and notify you if a VAC ban, game ban or community ban appears. A single free report does not include that follow-up." },
+  { q: "Will I be told if they get banned?", a: "Enhanced Report tracks changes to the public Steam ban record. Check your dashboard for updates. Email requires a verified address and enabled alerts. A change does not prove which game or report caused it." },
   { q: "How do Steam name rewards work?", a: "Enroll with CS2Police.com in your Steam display name. CS2Police checks your name automatically, even when the game is closed. Each verified hour earns $0.01 in skin credit. After 168 verified hours, you can redeem $1.68 in credit for a CS2 skin sent through Steam. Keep the tag to start earning toward the next reward after each completed cycle. A confirmed missing tag resets unfinished progress." },
   { q: "Is CS2Police affiliated with Valve, Steam or the police?", a: "No. It is an independent community service. The name is a nod to fair play, not a claim of authority." },
   { q: "Do I need to sign in?", a: "No. Profile checks, report preparation and every calculator work without an account. Signing in with Steam is only needed to enroll in Steam name rewards, save private cases, use the ban-change watchlist or buy the optional Enhanced Report." },
@@ -63,7 +62,7 @@ export default async function Home() {
               Report a<br /><span className="text-blue">CS2 cheater.</span>
             </h1>
             <p className="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-[#cdd8ea]">
-              Paste a Steam profile or SteamID. Check VAC and game bans, then file the report.
+              Paste a Steam profile or SteamID. Check VAC and game bans, then submit your own report in Steam or CS2.
             </p>
             <div className="rise rise-3 mt-6 max-w-2xl"><HeroForm /></div>
           </div>
@@ -77,7 +76,7 @@ export default async function Home() {
               <Link className="text-blue-2 underline underline-offset-4" href="/guides/how-to-report-a-cheater-in-cs2">How to report a cheater in CS2</Link>
             </nav>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute">
-              {["Case saved on mass report", "90-day ban follow-up", "No Steam password — ever", "Don’t report friends for a joke"].map((t) => (
+              {["Free private drafts", "Optional ban monitoring", "No Steam password — ever", "Don’t report friends for a joke"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-blue" />{t}</li>
               ))}
             </ul>
@@ -91,7 +90,7 @@ export default async function Home() {
 
       {/* Real numbers only */}
       <section className="border-b border-line bg-ink-2" aria-label="Live figures">
-        <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-3 xl:grid-cols-5">
+        <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-4">
           {[
             { k: "CS2 players online now", v: players ? nf.format(players.value) : "Unavailable", s: players ? "Steam Web API, refreshed every 5 min" : "Steam did not return a count", href: "/cs2-player-count" },
             { k: "Working free tools", v: String(tools.length), s: "Each with tests and sources", href: "/tools" },
@@ -104,7 +103,6 @@ export default async function Home() {
               <p className="text-xs text-dim">{x.s}</p>
             </Link>
           ))}
-          <BanCounter compact />
         </div>
       </section>
 
@@ -129,8 +127,8 @@ export default async function Home() {
           <ol className="grid gap-4 md:grid-cols-3">
             {[
               ["01", "Verify the account", "Paste a profile link or SteamID. We confirm the account through the official Steam Web API and show its public ban record."],
-              ["02", "File the report", "Report Now sends one report. Mass Report includes twenty reports on the same player, five at a time, for $2.99."],
-              ["03", "We follow the ban", "A paid mass report saves the case to your account. We watch the public ban record for 90 days and notify you if a ban appears."],
+              ["02", "Prepare your draft", "Choose a category and record what you saw, including the map and round."],
+              ["03", "Submit it yourself", "Use the scoreboard in CS2 or open the player’s Steam profile and choose Report Player."],
             ].map(([n, t, d]) => (
               <li key={n} className="panel relative overflow-hidden p-6">
                 <span className="mono absolute -right-2 -top-4 text-[5.5rem] font-bold leading-none text-[rgba(66,141,255,.1)]" aria-hidden="true">{n}</span>
@@ -140,17 +138,17 @@ export default async function Home() {
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-sm text-mute">Mass Report is the option to use when you want the case saved and a 90-day ban follow-up. <Link className="text-blue-2 underline underline-offset-4" href="/report-now">Open the report page</Link>.</p>
+          <p className="mt-5 text-sm text-mute">Save a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records. <Link className="text-blue-2 underline underline-offset-4" href="/report-now">Open the report page</Link>.</p>
         </section>
 
         <section className="pt-20" aria-labelledby="mass-h">
-          <SectionHead eyebrow="Mass Report" title="What does a CS2 mass report include?" lead="Compare the free report with the paid case and 90-day follow-up. Report volume cannot guarantee a ban." />
-          <h2 id="mass-h" className="sr-only">Why mass report</h2>
+          <SectionHead eyebrow="Enhanced Report" title="What does Enhanced Report include?" lead="The optional upgrade helps document a case. Only Valve can issue a VAC ban." />
+          <h2 id="mass-h" className="sr-only">Enhanced Report benefits</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              ["Twenty reports, not one", "Mass Report files the same player twenty times, five at a time, so the case is not a one-off."],
-              ["The case stays on your account", "Player, SteamID and reason are saved when you start the mass report. You can come back to it."],
-              ["90-day ban follow-up", "After payment we re-check the public Steam ban record for 90 days and notify you if a VAC, game or community ban appears."],
+              ["Private case summary", "Download the profile details and the evidence you chose to save."],
+              ["The case stays on your account", "Saving the case is free. You can return to it from your dashboard."],
+              ["Public ban monitoring", "Enhanced Report tracks changes to the public Steam ban record. Check your dashboard for updates. Email requires a verified address and enabled alerts. A change does not prove which game or report caused it."],
             ].map(([t, d]) => (
               <div key={t} className="panel p-6">
                 <h3 className="text-xl font-bold">{t}</h3>
@@ -158,7 +156,7 @@ export default async function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-5"><Link href="/report-now" className="btn btn-primary">Mass report a player</Link></p>
+          <p className="mt-5"><Link href="/report-now" className="btn btn-primary">Prepare a free report</Link></p>
         </section>
 
         {guides.length > 0 && (
@@ -181,7 +179,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow">FAQ</p>
               <h2 id="faq-h" className="mt-2 text-2xl font-bold md:text-3xl">Straight answers</h2>
-              <p className="mt-3 text-mute">One report records what you saw. Mass Report includes a saved case and 90 days of public ban checks.</p>
+              <p className="mt-3 text-mute">CS2Police helps you prepare a private draft. You submit it yourself on Steam or in CS2. We never send reports or promise bans.</p>
             </div>
             <div>
               {FAQ.map((f) => (

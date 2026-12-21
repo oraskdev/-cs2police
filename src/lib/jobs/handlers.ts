@@ -64,25 +64,30 @@ export const handlers: Record<string, Handler> = {
       for (const b of bans) {
         const fp = banFingerprint(b);
         const watchers = due.filter((d) => d.targetSteamId === b.steamId);
-        const prev = watchers.find((w) => w.lastBans)?.lastBans as ReturnType<typeof banFingerprint>;
-        const changes = diffBans(prev, fp);
-        if (changes) {
-          changed++;
-          await db.banObservation.create({ data: { steamId: b.steamId, bans: fp as never, changes: changes as never } });
-          for (const w of watchers) {
-            const rose = (["vac", "game"] as const).some((k) => changes[k] && Number(changes[k].to) > Number(changes[k].from)) || changes.community?.to === true;
-            await db.notification.create({
-              data: {
-                userId: w.userId, type: "ban_change", channel: w.notify ? "email" : "inapp", status: w.notify ? "PENDING" : "SENT", sentAt: w.notify ? null : new Date(),
-                subject: rose ? "Ban follow-up: this player now shows a ban" : "Public ban record changed for a watched account",
-                body: rose
-                  ? `Follow-up for ${w.targetName ?? b.steamId} (${b.steamId}): a public Steam ban appeared (${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}). This is the watch from your mass report. We keep checking until it ends.`
-                  : `The public Steam ban record for ${w.targetName ?? b.steamId} (${b.steamId}) changed: ${Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ")}.`,
-              },
+        const observed = new Date();
+        // Advance only the snapshots we read. Competing workers cannot deliver the same transition twice.
+        let recorded = false;
+        for (const w of watchers) {
+          const changes = diffBans(w.lastBans as ReturnType<typeof banFingerprint>, fp);
+          const saved = await db.$transaction(async (tx) => {
+            const advanced = await tx.watchlistItem.updateMany({
+              where: { id: w.id, lastCheckedAt: w.lastCheckedAt, OR: [{ expiresAt: null }, { expiresAt: { gt: observed } }] },
+              data: { lastBans: fp as never, lastCheckedAt: observed },
             });
-          }
+            if (!advanced.count || !changes) return false;
+            if (!recorded) await tx.banObservation.create({ data: { steamId: b.steamId, bans: fp as never, changes: changes as never } });
+            const label = w.source === "enhanced" ? "Enhanced Report" : "Watchlist";
+            const delta = Object.entries(changes).map(([k, v]) => `${k} ${v.from} → ${v.to}`).join(", ");
+            await tx.notification.create({ data: {
+              userId: w.userId, type: "ban_change", channel: w.notify ? "email" : "inapp",
+              status: w.notify ? "PENDING" : "SENT", sentAt: w.notify ? null : observed,
+              subject: `${label} · Public Steam ban record changed`,
+              body: `Steam Web API · ${b.steamId} · ${w.lastCheckedAt?.toISOString() ?? "previous check"} → ${observed.toISOString()} · ${delta}. This does not identify a specific game or establish the cause of a change.`,
+            } });
+            return true;
+          });
+          if (saved && !recorded) { changed++; recorded = true; }
         }
-        await db.watchlistItem.updateMany({ where: { targetSteamId: b.steamId }, data: { lastBans: fp as never, lastCheckedAt: new Date() } });
       }
       if (i + 100 < ids.length) await new Promise((r) => setTimeout(r, 1000));
     }
@@ -93,8 +98,8 @@ export const handlers: Record<string, Handler> = {
     const pending = await db.notification.findMany({ where: { status: "PENDING", channel: "email" }, take: 50, include: { user: true } });
     let sent = 0, skipped = 0, failed = 0;
     for (const n of pending) {
-      const prefs = (n.user.notifyPrefs ?? {}) as { email?: boolean };
-      if (!n.user.email || !n.user.emailVerifiedAt || prefs.email === false) {
+      const prefs = (n.user.notifyPrefs ?? {}) as { email?: boolean; banChanges?: boolean };
+      if ((n.type === "ban_change" && (prefs.email !== true || prefs.banChanges !== true)) || !n.user.email || !n.user.emailVerifiedAt || prefs.email === false) {
         await db.notification.update({ where: { id: n.id }, data: { status: "SENT", channel: "inapp", sentAt: new Date(), error: "No verified email / opted out: shown in dashboard only" } });
         skipped++; continue;
       }

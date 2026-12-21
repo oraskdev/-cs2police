@@ -7,7 +7,7 @@ const NAMES: Record<string, string> = {
   usdtmatic: "Tether USDT — Polygon", trx: "TRON (TRX)", sol: "Solana (SOL)", xrp: "XRP", ton: "Toncoin (TON)", doge: "Dogecoin (DOGE)",
 };
 
-export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string; priceUsd: string; currencies: { currency: string; available: boolean }[] }) {
+export function CheckoutForm({ days, caseId, priceUsd, currencies }: { days: number; caseId: string; priceUsd: string; currencies: { currency: string; available: boolean }[] }) {
   const router = useRouter();
   const [accept, setAccept] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -18,9 +18,10 @@ export function CheckoutForm({ caseId, priceUsd, currencies }: { caseId: string;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!accept) { setErr({ field: "terms", text: "Please confirm that you have read and accept the terms to continue." }); terms.current?.focus(); return; }
+    if (busy) return;
     setBusy(true); setErr(null);
     try {
-      const r = await fetch("/api/checkout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case: caseId, acceptTerms: true }) });
+      const r = await fetch("/api/checkout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case: caseId, acceptTerms: accept, priceCents: Math.round(Number(priceUsd) * 100), days }) });
       const j = (await r.json().catch(() => ({}))) as { error?: string; invoiceUrl?: string; order?: string };
       if (!r.ok || !j.invoiceUrl || !j.order) throw new Error(j.error ?? "The invoice could not be created. You have not been charged.");
       // Only ever leave for the payment provider's own hosted invoice page.

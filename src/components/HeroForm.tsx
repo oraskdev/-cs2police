@@ -8,8 +8,6 @@ import { localizedPath } from "@/i18n/pages";
 export function HeroForm() {
   const router = useRouter();
   const [v, setV] = useState("");
-  const [preview, setPreview] = useState<{ name: string; avatar: string | null; steamId: string } | null>(null);
-  const [loading, setLoading] = useState(false);
   const t = useT();
   const locale = useLocale();
 
@@ -18,35 +16,12 @@ export function HeroForm() {
     router.push(`${localizedPath(locale, path)}?${path.includes("report") ? "id" : "q"}=${encodeURIComponent(v.trim())}`);
   };
 
-  async function prepareReport() {
-    if (!v.trim()) return;
-    setLoading(true);
-    setPreview(null);
-    try {
-      const r = await fetch(`/api/lookup?q=${encodeURIComponent(v.trim())}`).catch(() => null);
-      if (r && r.ok) {
-        const j = await r.json();
-        if (j.summary) {
-          setPreview({
-            name: j.summary.personaName || t("hero.unknown", "Unknown"),
-            avatar: j.summary.avatar || null,
-            steamId: j.steamId || v.trim(),
-          });
-        }
-      }
-    } catch {
-      // ignore
-    }
-    setLoading(false);
-    setTimeout(() => go("/report-now"), 600);
-  }
-
   return (
     <form
       className="cut relative bg-[linear-gradient(135deg,#33507d,#24385a_40%,#428dff)] p-px"
       onSubmit={(e) => {
         e.preventDefault();
-        prepareReport();
+        go("/report-now");
       }}
     >
       <div className="cut bg-ink-2 p-4 md:p-5">
@@ -64,27 +39,13 @@ export function HeroForm() {
             maxLength={200}
             required
           />
-          <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base" disabled={loading}>
-            {loading ? t("hero.loading", "Looking up…") : t("hero.prepare", "Prepare report")}
+          <button type="submit" className="btn btn-primary !min-h-[52px] !px-6 !text-base">
+            {t("hero.prepare", "Prepare draft")}
           </button>
           <button type="button" className="btn btn-ghost !min-h-[52px]" onClick={() => go("/steam-profile-checker")}>
             {t("hero.check", "Check player")}
           </button>
         </div>
-
-        {preview && (
-          <div className="mt-4 flex items-center gap-3 rounded-lg border border-white/10 bg-black/20 p-3">
-            {preview.avatar ? (
-              <img src={preview.avatar} alt="" className="h-12 w-12 rounded" />
-            ) : (
-              <div className="h-12 w-12 rounded bg-white/10" />
-            )}
-            <div>
-              <p className="font-semibold">{preview.name}</p>
-              <p className="mono text-xs text-dim">{preview.steamId}</p>
-            </div>
-          </div>
-        )}
 
         <p className="mt-2.5 text-sm text-dim">{t("hero.note", "Free. No account needed. You submit the report yourself in Steam — we never do it for you.")}</p>
       </div>

@@ -88,7 +88,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <section id="reporting-activity" className="mt-5 scroll-mt-6">
         <Card title="Reporting activity">
           <dl className="grid gap-3 sm:grid-cols-2">
-            <div><dt className="text-sm text-mute">Report simulation clicks</dt><dd className="mono mt-1 text-2xl font-bold">{reportClicks === null ? "Unavailable" : reportClicks.toLocaleString("en-US")}</dd></div>
+            <div><dt className="text-sm text-mute">Legacy simulation clicks</dt><dd className="mono mt-1 text-2xl font-bold">{reportClicks === null ? "Unavailable" : reportClicks.toLocaleString("en-US")}</dd></div>
             <div><dt className="text-sm text-mute">ChutmarikaIL lookups</dt><dd className="mono mt-1 text-2xl font-bold">{featuredLookups === null ? "Unavailable" : featuredLookups.toLocaleString("en-US")}</dd></div>
           </dl>
           <Note>Selected date range. Counts measured clicks and successful explicit website lookup requests, not unique people or Steam submissions. Privacy opt-outs and bots are excluded at ingestion; staff may be included in these two raw aggregate counters. No searcher identities are stored for the featured profile metric.</Note>
@@ -158,7 +158,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           )}
           <Note>Completion rate = tool_complete events ÷ page views of the tool page. “—” means no page views (rate unavailable), not 0%. A rate can exceed 100% when a visitor completes a tool several times on one view.</Note>
         </Card>
-        <Card title="Report funnel"><FunnelTable caption="Report funnel" rows={report} /><Note>The last step counts saved cases marked as submitted in the period; it is not limited to visitors who entered the funnel in the same period.</Note></Card>
+        <Card title="Report funnel"><FunnelTable caption="Report funnel" rows={report} /><Note>Steps are independent totals. Cases and payments include all sources. Steam does not confirm submissions to us.</Note></Card>
         <Card title="Checkout funnel" actions={<Link className="text-xs font-semibold text-blue-2" href="/admin/finance/orders">Orders →</Link>}><FunnelTable caption="Checkout funnel" rows={checkout} /><Note>Cohort of orders created in the period.</Note></Card>
         <div className="grid gap-4 xl:grid-cols-2">
           <Card title="API & server errors by kind" actions={more("errors")}><BarTable caption="Errors by kind" rows={errKinds.map((e) => ({ label: e.kind, value: e.n }))} labelHead="Kind" valueHead="Count" empty="No errors logged in this period." /><Note>Error log entries are kept for 60 days.</Note></Card>

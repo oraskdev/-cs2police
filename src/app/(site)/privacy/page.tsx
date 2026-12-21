@@ -61,6 +61,7 @@ export default async function Page() {
           <li><strong>Your notes and organised evidence entries are encrypted</strong> (AES-256-GCM) before they are stored, and are removed automatically {evidenceDays} days after you add them.</li>
           <li>Cases are visible only to you. Staff can open a case only for moderation — for example after an abuse report — and that access is recorded in an audit log.</li>
           <li>We never send a case to Valve or Steam. Only you can submit a report.</li>
+          <li>If you choose to sign in to save a draft, this tab uses session storage to restore your notes once within 15 minutes. We clear the obsolete reporting consent cookie on the report page.</li>
         </ul>
 
         <h3>Watchlists and ban monitoring</h3>

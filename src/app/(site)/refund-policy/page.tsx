@@ -20,8 +20,8 @@ export default async function Page() {
         <h2 className="!mt-0">What you are buying</h2>
         <ul>
           <li><strong>One Enhanced Report for one case</strong>, priced at {price} USD. It is a one-time payment — no subscription, no renewal, no stored payment method.</li>
-          <li>It includes a deeper public-account report, an optional evidence organiser, a downloadable private case summary and {days} days of private monitoring of the account’s public ban record with opt-in notifications.</li>
-          <li><strong>A paid mass report saves the case and watches the public ban record for 90 days.</strong> We notify you if a ban appears. Only Valve issues the ban.</li>
+          <li>It includes a deeper public-account report, an optional evidence organiser, a downloadable private case summary and {days} days of private monitoring of the account’s public ban record.</li>
+          <li>Enhanced Report tracks changes to the public Steam ban record. Check your dashboard for updates. Email requires a verified address and enabled alerts. A change does not prove which game or report caused it. Payment never buys a filing or enforcement action.</li>
           <li>Prediction passes cost US$29.99 for Premium (20 predictions per UTC day) or US$49.99 for Ultimate (unlimited available predictions). Each confirmed payment adds one calendar month after any existing access. Renewal is manual. No payment method is stored. Forecast availability varies with match schedules and team history.</li>
           <li>If access is missing, contact support with your order ID. Refunding a pass revokes the period associated with that payment.</li>
         </ul>

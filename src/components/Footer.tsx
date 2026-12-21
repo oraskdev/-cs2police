@@ -30,7 +30,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
               {t("footer.independent", "CS2Police is an independent community service. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency. Counter-Strike and Steam are trademarks of Valve Corporation.")}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "CS2Police helps you prepare a report. Submit it through Steam or in the game. Valve decides on VAC bans.")}</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{t("footer.massReport", "Prepare a free private draft. Submit it yourself on Steam or in CS2. CS2Police never sends reports or guarantees bans.")}</p>
           </div>
           <nav aria-label={t("footer.nav", "Footer")} className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-5">
             {COLS.map((c) => (

@@ -36,5 +36,6 @@ export const ADMIN_NAV: { href: string; label: string; perm: Permission; group: 
   { href: "/admin/system", label: "System health", perm: "system.read", group: "Operations" },
   { href: "/admin/integrations", label: "Integrations", perm: "system.read", group: "Operations" },
   { href: "/admin/settings", label: "Settings & flags", perm: "settings.read", group: "Operations" },
+  { href: "/admin/reporting-release", label: "Reporting rollback", perm: "reporting.release", group: "Operations" },
   { href: "/admin/audit", label: "Audit log", perm: "audit.read", group: "Operations" },
 ];

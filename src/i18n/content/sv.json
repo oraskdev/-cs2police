@@ -6,7 +6,7 @@
     "eyebrow": "CS2-verktyg",
     "h1a": "Kontrollera",
     "h1b": "en CS2-spelare",
-    "lead": "Klistra in en Steam-profillänk eller ett SteamID för att se offentliga kontouppgifter och avstängningar.",
+    "lead": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar.",
     "popularSearches": "Populära sökningar",
     "links": {
       "reportTool": "Förbered en anmälan",
@@ -16,8 +16,8 @@
       "guide": "Hur man rapporterar en bedrägerier i CS2"
     },
     "bullets": [
-      "Saken räddades på massrapporten",
-      "90 dagar förbud efterföljande",
+      "Skapa utkast",
+      "Spara ärende gratis",
       "Inga Steam lösenord - aldrig",
       "Rapportera inte vänner för ett skämt"
     ],
@@ -50,36 +50,36 @@
           "d": "Passera en profil länk eller SteamID. Vi bekräftar kontot via den officiella Steam Web API och visar dess offentliga förbjudande register."
         },
         {
-          "t": "3) Skicka in rapporten själv",
-          "d": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat."
+          "t": "Skapa utkast",
+          "d": "2 Välj vad du såg"
         },
         {
-          "t": "Vi följer förbudet",
-          "d": "En betald massrapport sparar fallet till ditt konto. Vi övervakar den offentliga förbudsregistret i 90 dagar och meddelar dig om ett förbud uppträder."
+          "t": "3) Skicka in rapporten själv",
+          "d": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat."
         }
       ],
-      "note": "Kontrollera uppgifterna och skicka själv din anmälan via Steam eller i spelet.",
+      "note": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar.",
       "noteLink": "Förbered en anmälan"
     },
     "mass": {
-      "eyebrow": "Massrapporter",
-      "title": "Massrapporter och fallsföljande",
-      "lead": "Den betalda massrapporten, räddade fall och 90-dagars förbudsföljande finns för närvarande på den engelska rapporten.",
+      "eyebrow": "Enhanced Report",
+      "title": "Förbered en anmälan",
+      "lead": "Logga in för att spara ärendet privat utan kostnad. Betaltjänsten Enhanced Report ger en nedladdningsbar sammanfattning och följer offentliga avstängningar på Steam.",
       "cards": [
         {
-          "t": "3) Skicka in rapporten själv",
-          "d": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat."
+          "t": "Kontrollera profil",
+          "d": "Passera Steam profil länken eller SteamID och se till att avatar och namn matchar den spelare du såg."
         },
         {
-          "t": "Fallet stannar på ditt konto",
-          "d": "Spelare, SteamID och skäl sparas när du startar massrapporten."
+          "t": "Skapa utkast",
+          "d": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar."
         },
         {
-          "t": "90 dagar förbud efterföljande",
-          "d": "Efter betalning kontrollerar vi om den offentliga Steam-förbudsregistret i 90 dagar och meddelar dig om ett VAC, spel eller gemenskapsbegränsning visas."
+          "t": "Enhanced Report",
+          "d": "Ändringar visas på din översikt. E-post kräver en verifierad adress och aktiverade aviseringar. En ändring bevisar inte orsaken."
         }
       ],
-      "cta": "Rapport Agent"
+      "cta": "Skapa utkast"
     },
     "guides": {
       "eyebrow": "guider",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Rätt svar",
-      "lead": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat."
+      "lead": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar."
     },
     "faq": [
       {
         "q": "Är CS2Police en rapportbot?",
-        "a": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat."
+        "a": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar."
       },
       {
         "q": "Är CS2 rapporteringsverktyget gratis?",
-        "a": "Public profil kontroller och rapportberedningsgränssnitt är gratis. Du kan lämna in en rapport själv gratis via den officiella Steam eller i-game rapportering gränssnitt. Optionell betalda tjänster är separata, och en lokal genererad referens verifierar inte Steam-ansökan."
+        "a": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar. Logga in för att spara ärendet privat utan kostnad. Betaltjänsten Enhanced Report ger en nedladdningsbar sammanfattning och följer offentliga avstängningar på Steam."
       },
       {
         "q": "Kommer jag att bli beredd om de förbjuds?",
-        "a": "Ja, på en betald massrapport. Vi kontrollerar om public förbudsregistret i 90 dagar och meddelar dig om ett VAC-förbud, spelförbud eller gemenskapsförbud visas."
+        "a": "Logga in för att spara ärendet privat utan kostnad. Betaltjänsten Enhanced Report ger en nedladdningsbar sammanfattning och följer offentliga avstängningar på Steam. Ändringar visas på din översikt. E-post kräver en verifierad adress och aktiverade aviseringar. En ändring bevisar inte orsaken."
       },
       {
         "q": "Är CS2Police ansluten till Valve, Steam eller polisen?",
@@ -129,7 +129,7 @@
     "crumb": "Rapport Agent",
     "eyebrow": "Gratis CS2 rapport förberedelse verktyg",
     "h1": "Lämna en CS2 spelare",
-    "lead": "Välj spelaren, välj vad du såg och filera rapporten. Massrapporten är det starkaste alternativet när du vill att fallet sparas och en 90-dagars förbjudande uppföljning.",
+    "lead": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar.",
     "step1": "1.Hitta spelaren",
     "step1Lead": "Passera Steam profil länken eller SteamID och se till att avatar och namn matchar den spelare du såg.",
     "step2": "2 Välj vad du såg",
@@ -172,9 +172,9 @@
       "Namn på spelet, beskriv vad som hände (mappa, datum, rundor) och lämna in."
     ],
     "honesty": "CS2Police skickar aldrig rapporter för dig och kan inte lovar några resultat.",
-    "massTitle": "Massrapporter och fallsföljande",
-    "massBody": "Den betalda massrapporten, räddade fall och 90-dagars förbudsföljande finns för närvarande på den engelska rapporten.",
-    "massCta": "Öppna den engelska rapporten",
+    "massTitle": "Enhanced Report",
+    "massBody": "Logga in för att spara ärendet privat utan kostnad. Betaltjänsten Enhanced Report ger en nedladdningsbar sammanfattning och följer offentliga avstängningar på Steam.",
+    "massCta": "Skapa utkast",
     "faqTitle": "CS2 rapportering: Ofta ställda frågor",
     "faqIntro": "För Counter-Strike 2 och tidigare CS:GO spelare börjar korrekt rapportering med rätt Steam-konto och en faktisk beskrivning av vad som hände. {guide} för officiella inlämningssteg, eller läs {bots}.",
     "faqGuideLink": "CS2 Cheater rapportering guide",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Är CS2 rapporteringsverktyget gratis?",
-        "a": "Public profil kontroller och rapportberedningsgränssnitt är gratis. Du kan lämna in en rapport själv gratis via den officiella Steam eller i-game rapportering gränssnitt. Optionell betalda tjänster är separata, och en lokal genererad referens verifierar inte Steam-ansökan."
+        "a": "Skapa ett privat utkast gratis. Skicka själv anmälan via Steam eller CS2. CS2Police skickar aldrig anmälningar och garanterar inga avstängningar. Logga in för att spara ärendet privat utan kostnad. Betaltjänsten Enhanced Report ger en nedladdningsbar sammanfattning och följer offentliga avstängningar på Steam."
       },
       {
         "q": "Hur rapporterar jag en CS2 spelare?",

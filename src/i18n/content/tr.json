@@ -6,7 +6,7 @@
     "eyebrow": "Adil oyna. Hilecilerle mücadele et.",
     "h1a": "Bir CS2 hilecisini",
     "h1b": "raporlayın.",
-    "lead": "Bir Steam profili veya SteamID yapıştırın. VAC ve oyun yasaklarını kontrol edin, ardından raporu gönderin.",
+    "lead": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez.",
     "popularSearches": "Popüler aramalar",
     "links": {
       "reportTool": "CS2 rapor aracı",
@@ -16,8 +16,8 @@
       "guide": "CS2'de hileci nasıl raporlanır"
     },
     "bullets": [
-      "Toplu raporda vaka kaydedilir",
-      "90 günlük yasak takibi",
+      "Taslak hazırla",
+      "Dosyayı ücretsiz kaydet",
       "Asla Steam şifresi istemeyiz",
       "Arkadaşlarınızı şaka olsun diye raporlamayın"
     ],
@@ -50,36 +50,36 @@
           "d": "Bir profil bağlantısı veya SteamID yapıştırın. Hesabı resmi Steam Web API üzerinden doğrular ve herkese açık yasak kaydını gösteririz."
         },
         {
-          "t": "3. Raporu kendiniz gönderin",
-          "d": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+          "t": "Taslak hazırla",
+          "d": "2. Ne gördüğünüzü seçin"
         },
         {
-          "t": "Yasağı takip ederiz",
-          "d": "Ücretli bir toplu rapor vakayı hesabınıza kaydeder. Herkese açık yasak kaydını 90 gün boyunca izler ve bir yasak görünürse sizi bilgilendiririz."
+          "t": "Raporu kendiniz gönderin",
+          "d": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
         }
       ],
-      "note": "Vakanın kaydedilmesini ve 90 günlük yasak takibini istediğinizde kullanmanız gereken seçenek Toplu Rapor'dur.",
+      "note": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez.",
       "noteLink": "Rapor sayfasını açın"
     },
     "mass": {
-      "eyebrow": "Toplu Rapor",
-      "title": "Toplu Rapor ve vaka takibi",
-      "lead": "Ücretli Toplu Rapor, kayıtlı vakalar ve 90 günlük yasak takibi şu anda İngilizce rapor sayfasında sunulmaktadır.",
+      "eyebrow": "Enhanced Report",
+      "title": "CS2 rapor aracı",
+      "lead": "Özel dosyanı ücretsiz kaydetmek için giriş yap. Ücretli Enhanced Report indirilebilir bir özet sunar ve herkese açık Steam yasaklama kayıtlarını izler.",
       "cards": [
         {
-          "t": "3. Raporu kendiniz gönderin",
-          "d": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+          "t": "Profili kontrol et",
+          "d": "Steam profil bağlantısını veya SteamID'yi yapıştırın ve avatar ile adın gördüğünüz oyuncuyla eşleştiğini kontrol edin."
         },
         {
-          "t": "Vaka hesabınızda kalır",
-          "d": "Toplu raporu başlattığınızda oyuncu, SteamID ve sebep kaydedilir. Daha sonra geri dönebilirsiniz."
+          "t": "Taslak hazırla",
+          "d": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez."
         },
         {
-          "t": "90 günlük yasak takibi",
-          "d": "Ödemeden sonra herkese açık Steam yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC, oyun veya topluluk yasağı görünürse sizi bilgilendiririz."
+          "t": "Enhanced Report",
+          "d": "Değişiklikler panelinde görünür. E-posta için adresini doğrula ve uyarıları aç. Değişiklik, nedeni kanıtlamaz."
         }
       ],
-      "cta": "Rapor"
+      "cta": "Taslak hazırla"
     },
     "guides": {
       "eyebrow": "Rehberler",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "SSS",
       "title": "Net yanıtlar",
-      "lead": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+      "lead": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez."
     },
     "faq": [
       {
         "q": "CS2Police bir rapor botu mu?",
-        "a": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir."
+        "a": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez."
       },
       {
         "q": "CS2 rapor aracı ücretsiz mi?",
-        "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz."
+        "a": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez. Özel dosyanı ücretsiz kaydetmek için giriş yap. Ücretli Enhanced Report indirilebilir bir özet sunar ve herkese açık Steam yasaklama kayıtlarını izler."
       },
       {
         "q": "Yasaklanırlarsa bana haber verilecek mi?",
-        "a": "Evet, ücretli bir toplu raporda. Herkese açık yasak kaydını 90 gün boyunca yeniden kontrol eder ve bir VAC yasağı, oyun yasağı veya topluluk yasağı görünürse sizi bilgilendiririz. Tek bir ücretsiz rapor bu takibi içermez."
+        "a": "Özel dosyanı ücretsiz kaydetmek için giriş yap. Ücretli Enhanced Report indirilebilir bir özet sunar ve herkese açık Steam yasaklama kayıtlarını izler. Değişiklikler panelinde görünür. E-posta için adresini doğrula ve uyarıları aç. Değişiklik, nedeni kanıtlamaz."
       },
       {
         "q": "CS2Police'in Valve, Steam veya polisle bir bağlantısı var mı?",
@@ -129,7 +129,7 @@
     "crumb": "Rapor",
     "eyebrow": "Ücretsiz CS2 rapor hazırlama aracı",
     "h1": "Bir CS2 oyuncusunu raporlayın",
-    "lead": "Oyuncuyu seçin, ne gördüğünüzü belirleyin ve raporu gönderin. Vakanın kaydedilmesini ve 90 günlük yasak takibini istediğinizde Toplu Rapor daha güçlü seçenektir.",
+    "lead": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez.",
     "step1": "1. Oyuncuyu bulun",
     "step1Lead": "Steam profil bağlantısını veya SteamID'yi yapıştırın ve avatar ile adın gördüğünüz oyuncuyla eşleştiğini kontrol edin.",
     "step2": "2. Ne gördüğünüzü seçin",
@@ -172,9 +172,9 @@
       "Oyunun adını yazın, ne olduğunu anlatın (harita, tarih, raundlar) ve gönderin."
     ],
     "honesty": "CS2Police raporları asla sizin yerinize göndermez ve hiçbir sonucu garanti edemez. Yasaklara yalnızca Valve karar verir.",
-    "massTitle": "Toplu Rapor ve vaka takibi",
-    "massBody": "Ücretli Toplu Rapor, kayıtlı vakalar ve 90 günlük yasak takibi şu anda İngilizce rapor sayfasında sunulmaktadır.",
-    "massCta": "İngilizce rapor sayfasını açın",
+    "massTitle": "Enhanced Report",
+    "massBody": "Özel dosyanı ücretsiz kaydetmek için giriş yap. Ücretli Enhanced Report indirilebilir bir özet sunar ve herkese açık Steam yasaklama kayıtlarını izler.",
+    "massCta": "Taslak hazırla",
     "faqTitle": "CS2 raporlama: sık sorulan sorular",
     "faqIntro": "Counter-Strike 2 ve eski CS:GO oyuncuları için doğru raporlama, doğru Steam hesabıyla ve olanların gerçeklere dayalı bir anlatımıyla başlar. Resmi gönderim adımları için {guide} izleyin veya {bots} okuyun.",
     "faqGuideLink": "CS2 hileci raporlama rehberini",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "CS2 rapor aracı ücretsiz mi?",
-        "a": "Herkese açık profil kontrolleri ve rapor hazırlama arayüzü ücretsizdir. Raporu resmi Steam veya oyun içi raporlama arayüzünden kendiniz ücretsiz gönderebilirsiniz. İsteğe bağlı ücretli hizmetler ayrıdır ve yerel olarak oluşturulan bir referans, Steam'e gönderildiğini doğrulamaz."
+        "a": "Ücretsiz özel bir taslak hazırla. Bildirimi Steam veya CS2 üzerinden kendin gönder. CS2Police bildirim göndermez ve yasaklama garantisi vermez. Özel dosyanı ücretsiz kaydetmek için giriş yap. Ücretli Enhanced Report indirilebilir bir özet sunar ve herkese açık Steam yasaklama kayıtlarını izler."
       },
       {
         "q": "Bir CS2 oyuncusunu nasıl raporlarım?",

@@ -6,7 +6,7 @@
     "eyebrow": "CS2-työkalut",
     "h1a": "Tarkista",
     "h1b": "CS2-pelaajan profiili",
-    "lead": "Liitä Steam-profiilin osoite tai SteamID, niin näet tilin julkiset tiedot ja pelikiellot.",
+    "lead": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja.",
     "popularSearches": "Suosittuja etsimyksiä",
     "links": {
       "reportTool": "Valmistele ilmoitus",
@@ -16,8 +16,8 @@
       "guide": "Miten raportoida petos CS2: ssä"
     },
     "bullets": [
-      "Tapaus pelastettiin massaportilla",
-      "90 päivän kiellon seuranta",
+      "Luo luonnos",
+      "Tallenna tapaus maksutta",
       "Ei Steam-salasana - koskaan",
       "Älä raportoi ystäviä vitseistä"
     ],
@@ -50,36 +50,36 @@
           "d": "Pidä profiilin linkki tai SteamID. Me vahvistamme tilin virallisen Steam Web API: n kautta ja näytämme sen julkisen kiellon rekisterin."
         },
         {
-          "t": "3. Lähetä raportti itse",
-          "d": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+          "t": "Luo luonnos",
+          "d": "2. Valitse mitä näet"
         },
         {
-          "t": "Seuraamme kiellon",
-          "d": "Maksettu joukkoraportti tallentaa tapauksen tilillesi. tarkkailemme julkista kiellon rekisteriä 90 päivää ja ilmoitamme sinulle, jos kielto ilmenee."
+          "t": "Lähetä raportti itse",
+          "d": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
         }
       ],
-      "note": "Tarkista tiedot ja lähetä ilmoitus itse Steamin kautta tai pelissä.",
+      "note": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja.",
       "noteLink": "Valmistele ilmoitus"
     },
     "mass": {
-      "eyebrow": "Massan raportti",
-      "title": "Mass Report ja tapauksen seuranta",
-      "lead": "Maksettu Mass Report, säästettyjä tapauksia ja 90-päivän kiellon seuranta ovat tällä hetkellä saatavilla Englannin raportin sivuilla.",
+      "eyebrow": "Enhanced Report",
+      "title": "Valmistele ilmoitus",
+      "lead": "Kirjaudu sisään tallentaaksesi yksityisen tapauksen maksutta. Maksullinen Enhanced Report tarjoaa ladattavan yhteenvedon ja seuraa Steamin julkisia pelikieltoja.",
       "cards": [
         {
-          "t": "3. Lähetä raportti itse",
-          "d": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+          "t": "Tarkista profiili",
+          "d": "Paina Steam-profiilisi linkki tai SteamID ja varmista, että avatar ja nimi vastaavat näkemääsi pelaajia."
         },
         {
-          "t": "Tapaus pysyy tilillesi",
-          "d": "Pelaaja, SteamID ja syy tallennetaan, kun aloitat massaportin."
+          "t": "Luo luonnos",
+          "d": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja."
         },
         {
-          "t": "90 päivän kiellon seuranta",
-          "d": "Maksun jälkeen tarkastamme uudelleen julkisen Steam-kiellon rekisterin 90 päivän ajan ja ilmoitamme sinulle, jos VAC, peli tai yhteisön kiellon ilmenee."
+          "t": "Enhanced Report",
+          "d": "Muutokset näkyvät hallintapaneelissa. Sähköposti vaatii vahvistetun osoitteen ja käytössä olevat ilmoitukset. Muutos ei todista syytä."
         }
       ],
-      "cta": "Raportti agentti"
+      "cta": "Luo luonnos"
     },
     "guides": {
       "eyebrow": "Ohjeet",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Oikeat vastaukset",
-      "lead": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+      "lead": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja."
     },
     "faq": [
       {
         "q": "Onko CS2Police raportti bot?",
-        "a": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta."
+        "a": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja."
       },
       {
         "q": "Onko CS2 raportti työkalu ilmainen?",
-        "a": "Julkiset profiilin tarkastukset ja raportin valmistelu-yhteys ovat ilmaisia. Voit lähettää raportin itse ilmaiseksi virallisen Steam- tai pelisivun kautta. Valinnaiset maksulliset palvelut ovat erillisiä, ja paikallisesti luotu viittaus ei vahvista Steam-yhteys."
+        "a": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja. Kirjaudu sisään tallentaaksesi yksityisen tapauksen maksutta. Maksullinen Enhanced Report tarjoaa ladattavan yhteenvedon ja seuraa Steamin julkisia pelikieltoja."
       },
       {
         "q": "Kerrotaanko, jos niitä kielletään?",
-        "a": "Kyllä, maksullisessa massaportissa. tarkastamme uudelleen julkisen kiellon rekisterin 90 päivän ajan ja ilmoitamme sinulle, jos VAC-kielto, pelisäädös tai yhteisön kielto ilmestyy."
+        "a": "Kirjaudu sisään tallentaaksesi yksityisen tapauksen maksutta. Maksullinen Enhanced Report tarjoaa ladattavan yhteenvedon ja seuraa Steamin julkisia pelikieltoja. Muutokset näkyvät hallintapaneelissa. Sähköposti vaatii vahvistetun osoitteen ja käytössä olevat ilmoitukset. Muutos ei todista syytä."
       },
       {
         "q": "Onko CS2Police liittyy Valve, Steam tai poliisi?",
@@ -129,7 +129,7 @@
     "crumb": "Raportti agentti",
     "eyebrow": "Ilmainen CS2 raportin valmistelu työkalu",
     "h1": "Tutustu CS2 pelaajalle",
-    "lead": "Valitse pelaaja, valitse mitä näet ja tallenna raportti. Mass Report on vahvempi vaihtoehto, kun haluat tapauksen säästetty ja 90-päivän kiellon seuranta.",
+    "lead": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja.",
     "step1": "1. Löydä pelaaja",
     "step1Lead": "Paina Steam-profiilisi linkki tai SteamID ja varmista, että avatar ja nimi vastaavat näkemääsi pelaajia.",
     "step2": "2. Valitse mitä näet",
@@ -172,9 +172,9 @@
       "Nimi peli, kuvaile mitä tapahtui (kartta, päivämäärä, kierrokset) ja lähetä."
     ],
     "honesty": "CS2Police ei koskaan lähetä sinulle raportointeja eikä voi lupaa tulosta.",
-    "massTitle": "Mass Report ja tapauksen seuranta",
-    "massBody": "Maksettu Mass Report, säästettyjä tapauksia ja 90-päivän kiellon seuranta ovat tällä hetkellä saatavilla Englannin raportin sivuilla.",
-    "massCta": "Avaa englannin raportti sivu",
+    "massTitle": "Enhanced Report",
+    "massBody": "Kirjaudu sisään tallentaaksesi yksityisen tapauksen maksutta. Maksullinen Enhanced Report tarjoaa ladattavan yhteenvedon ja seuraa Steamin julkisia pelikieltoja.",
+    "massCta": "Luo luonnos",
     "faqTitle": "CS2 raportointi: usein kysyttyjä kysymyksiä",
     "faqIntro": "Counter-Strike 2 ja entiset CS:GO -pelaajat aloittavat tarkkaan raportoinnin oikealla Steam-tilillä ja tosiasiallisella kuvauksella tapahtuneesta. {guide} virallisten toimenpiteiden tai lukemisen {bots}.",
     "faqGuideLink": "CS2 Cheater raportointiopas",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Onko CS2 raportti työkalu ilmainen?",
-        "a": "Julkiset profiilin tarkastukset ja raportin valmistelu-yhteys ovat ilmaisia. Voit lähettää raportin itse ilmaiseksi virallisen Steam- tai pelisivun kautta. Valinnaiset maksulliset palvelut ovat erillisiä, ja paikallisesti luotu viittaus ei vahvista Steam-yhteys."
+        "a": "Luo yksityinen luonnos maksutta. Lähetä ilmoitus itse Steamissa tai CS2:ssa. CS2Police ei lähetä ilmoituksia eikä takaa pelikieltoja. Kirjaudu sisään tallentaaksesi yksityisen tapauksen maksutta. Maksullinen Enhanced Report tarjoaa ladattavan yhteenvedon ja seuraa Steamin julkisia pelikieltoja."
       },
       {
         "q": "Miten voin ilmoittaa CS2 pelaajalle?",

@@ -4,7 +4,9 @@ import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { Crumbs } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
-import { ProfileChecker } from "@/tools/steam/SteamLookup";
+import { ReportFlow } from "@/components/ReportFlow";
+import words from "@/i18n/reporting.json";
+import { flag, getSetting } from "@/lib/settings";
 import { REPORT_EN } from "@/i18n/sources/home";
 import { linker, pageContent } from "@/i18n/content";
 import { getT } from "@/i18n/messages";
@@ -22,15 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return localizedMeta({ locale, path: PATH, title: c.title, description: c.description });
 }
 
-/**
- * Localized report preparation: identify the account, pick the category that matches what you saw, then submit
- * the report yourself in CS2 or on Steam. The paid Mass Report flow stays on the English page for now.
- */
 export default async function LocalizedReport({ params }: { params: Promise<{ locale: string }> }) {
   const locale = requirePage((await params).locale, PATH);
   const c = pageContent(locale, PATH, REPORT_EN);
   const t = getT(locale);
   const L = linker(locale);
+  const w = words[locale];
+  const [enabled, price, days] = await Promise.all([flag("flag.premium_checkout"), getSetting("price.enhanced_report_cents"), getSetting("premium.monitoring_days")]);
+  const offer = enabled ? `USD ${(price / 100).toFixed(2)} · ${days} ${w.days}` : null;
   const [before, mid] = c.faqIntro.split("{guide}");
   const [between, after] = (mid ?? "").split("{bots}");
   return (
@@ -43,23 +44,7 @@ export default async function LocalizedReport({ params }: { params: Promise<{ lo
         <TranslationNotice locale={locale} path={PATH} />
       </header>
 
-      <section className="panel mt-8 p-4 md:p-6" aria-labelledby="rp-step1">
-        <h2 id="rp-step1" className="text-xl font-bold">{c.step1}</h2>
-        <p className="mt-1 text-sm text-mute">{c.step1Lead}</p>
-        <div className="mt-4"><ProfileChecker /></div>
-      </section>
-
-      <section className="mt-8" aria-labelledby="rp-step2">
-        <h2 id="rp-step2" className="text-xl font-bold">{c.step2}</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {c.categories.map((x) => (
-            <li key={x.t} className="panel p-4">
-              <p className="font-semibold text-silver">{x.t}</p>
-              <p className="mt-1 text-sm text-mute">{x.d}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ReportFlow c={c} w={w} offer={offer} />
 
       <section className="mt-8" aria-labelledby="rp-step3">
         <h2 id="rp-step3" className="text-xl font-bold">{c.step3}</h2>
@@ -79,7 +64,8 @@ export default async function LocalizedReport({ params }: { params: Promise<{ lo
       <section className="panel mt-8 p-5" aria-labelledby="rp-mass">
         <h2 id="rp-mass" className="text-xl font-bold">{c.massTitle}</h2>
         <p className="mt-2 text-sm text-mute">{c.massBody}</p>
-        <p className="mt-4"><Link href="/report-now" hrefLang="en" className="btn btn-ghost">{c.massCta}</Link></p>
+        <p className="mt-2 text-sm text-mute">{w.alert}</p>
+        {offer && <p className="mt-3 font-semibold">{offer}</p>}
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="reporting-faq">

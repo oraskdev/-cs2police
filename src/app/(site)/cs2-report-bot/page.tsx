@@ -76,7 +76,7 @@ export default function Page() {
           </ul>
         </article>
         <aside className="space-y-4">
-          <Notice title="Our position">Mass Report saves the case and watches for a ban for 90 days. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>
+          <Notice title="Our position">Save a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>
           <div className="panel p-5">
             <h2 className="display text-base font-semibold">Related</h2>
             <ul className="mt-2 space-y-1 text-sm">

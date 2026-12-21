@@ -14,11 +14,11 @@ export const metadata = docMeta({
 export default function Page() {
   return (
     <DocPage path={PATH} crumb="About & methodology" eyebrow="About" h1="About CS2Police and our methodology"
-      lead={<p>CS2Police is an independent community project for Counter-Strike 2 players. Report a cheater once, or use Mass Report when you want the case saved and a 90-day ban follow-up.</p>}
-      aside={<Notice title="Our position" tone="info">Mass Report saves the case and watches for a ban for 90 days. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>}>
+      lead={<p>CS2Police is an independent community project for Counter-Strike 2 players. CS2Police helps you prepare a private draft. You submit it yourself on Steam or in CS2. We never send reports or promise bans.</p>}
+      aside={<Notice title="Our position" tone="info">Save a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records. No Steam password. No public accusations. Don’t report friends as a joke.</Notice>}>
       <article className="prose-cs">
         <h2 className="!mt-0">Who we are</h2>
-        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started because reporting a cheater was scattered and easy to drop. <Link href="/report-now">Report a player</Link> files one report. Mass Report repeats it, saves the case, and tells you if a public ban appears within 90 days.</p>
+        <p>CS2Police is run as an independent community project by people who play Counter-Strike. It started because reporting a cheater was scattered and easy to drop. <Link href="/report-now">Report a player</Link> helps you identify the account, choose a category and open the official Steam profile.</p>
         <p><strong>We are not affiliated with, endorsed by or connected to Valve Corporation, Steam or any law-enforcement agency.</strong> The name is a figure of speech about fair play. We hold no official status, we cannot ban anyone, and we do not know what Valve does with a report. Counter-Strike and Steam are trademarks of Valve Corporation.</p>
 
         <h2>What we will not do</h2>
@@ -60,7 +60,7 @@ export default function Page() {
           <li><strong>Sources are linked</strong>, with preference for primary sources: Valve’s announcements, Steam Support and the Steamworks documentation.</li>
           <li><strong>We separate fact from opinion</strong> and say when something is unknown — for example, how Valve weighs reports.</li>
           <li><strong>No accusations.</strong> We do not name individual players as cheaters, and we do not publish content designed to direct reports at anyone.</li>
-          <li><strong>No paid placement.</strong> We do not publish sponsored articles or sell rankings. The only thing we sell is the optional Enhanced Report, described on the <Link href="/refund-policy">payments page</Link>.</li>
+          <li><strong>No paid placement.</strong> We do not publish sponsored articles or sell rankings. We sell Enhanced Reports and prediction passes, described on the <Link href="/refund-policy">payments page</Link>.</li>
         </ul>
 
         <h3>AI-assisted drafts</h3>

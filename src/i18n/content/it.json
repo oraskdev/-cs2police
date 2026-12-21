@@ -6,7 +6,7 @@
     "eyebrow": "Strumenti per CS2",
     "h1a": "Controlla il profilo",
     "h1b": "di un giocatore di CS2",
-    "lead": "Incolla il link a un profilo Steam o uno SteamID per consultare i dati pubblici e i ban associati all’account.",
+    "lead": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban.",
     "popularSearches": "La ricerca popolare",
     "links": {
       "reportTool": "Prepara una segnalazione",
@@ -16,8 +16,8 @@
       "guide": "Come segnalare un truffatore in CS2"
     },
     "bullets": [
-      "Il caso è stato salvato in relazione a massa",
-      "90 giorni di divieto di follow-up",
+      "Prepara bozza",
+      "Salva il caso gratis",
       "Nessuna password di Steam - mai",
       "Non segnalare amici per una brutta scherza"
     ],
@@ -50,36 +50,36 @@
           "d": "Passare un link di profilo o SteamID. Confirmamo l'account attraverso l'API ufficiale di Steam Web e mostriamo il suo registro pubblico di divieto."
         },
         {
-          "t": "3 – Invia il rapporto da te stesso",
-          "d": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+          "t": "Prepara bozza",
+          "d": "2 – Scegli quello che hai visto"
         },
         {
-          "t": "Seguiremo il divieto",
-          "d": "Un rapporto di massa pagato salva il caso sul tuo account.Vediamo il registro pubblico di divieto per 90 giorni e ti avvertiamo se un divieto appare."
+          "t": "– Invia il rapporto da te stesso",
+          "d": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
         }
       ],
-      "note": "Controlla i dati e invia personalmente la segnalazione su Steam o nel gioco.",
+      "note": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban.",
       "noteLink": "Prepara una segnalazione"
     },
     "mass": {
-      "eyebrow": "Rapporto di massa",
-      "title": "Rapporto di massa e caso di follow-up",
-      "lead": "Il rapporto di massa pagato, i casi salvati e il seguimento della proibizione di 90 giorni sono attualmente disponibili sulla pagina di rapporto inglese.",
+      "eyebrow": "Enhanced Report",
+      "title": "Prepara una segnalazione",
+      "lead": "Accedi per salvare gratis il caso privato. Enhanced Report è a pagamento e include un riepilogo scaricabile e il monitoraggio dei ban pubblici su Steam.",
       "cards": [
         {
-          "t": "3 – Invia il rapporto da te stesso",
-          "d": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+          "t": "Verifica profilo",
+          "d": "Passare il link di profilo Steam o SteamID e verificare che l'avatar e il nome corrispondano al giocatore che hai visto."
         },
         {
-          "t": "Il caso rimane sul tuo account",
-          "d": "Il giocatore, SteamID e ragione sono salvate quando si inizia il rapporto di massa."
+          "t": "Prepara bozza",
+          "d": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban."
         },
         {
-          "t": "90 giorni di divieto di follow-up",
-          "d": "Dopo il pagamento, controlleremo nuovamente l'annuncio pubblico di divieto di Steam per 90 giorni e vi avvertiremo se appare un divieto VAC, gioco o comunità."
+          "t": "Enhanced Report",
+          "d": "Le modifiche appaiono nel pannello. Per le email servono un indirizzo verificato e avvisi attivi. Una modifica non dimostra la causa."
         }
       ],
-      "cta": "Agente di Rapporto"
+      "cta": "Prepara bozza"
     },
     "guides": {
       "eyebrow": "Guida",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Risposte rigide",
-      "lead": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+      "lead": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban."
     },
     "faq": [
       {
         "q": "CS2Police è un bot di report?",
-        "a": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato."
+        "a": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban."
       },
       {
         "q": "Il CS2 è gratuito?",
-        "a": "I controlli di profilo pubblico e l'interfaccia di preparazione del rapporto sono gratuiti. Puoi inviare un rapporto da te stesso gratuitamente attraverso l'interfaccia ufficiale di Steam o in-game reporting. Servizi opzionali pagati sono separati, e una riferimento generata localmente non verifica la presentazione di Steam."
+        "a": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban. Accedi per salvare gratis il caso privato. Enhanced Report è a pagamento e include un riepilogo scaricabile e il monitoraggio dei ban pubblici su Steam."
       },
       {
         "q": "Mi verrà detto se sono vietati?",
-        "a": "Siamo in grado di controllare il registro pubblico per 90 giorni e vi avvertiamo se si verifica un divieto VAC, un divieto di gioco o un divieto comunitario."
+        "a": "Accedi per salvare gratis il caso privato. Enhanced Report è a pagamento e include un riepilogo scaricabile e il monitoraggio dei ban pubblici su Steam. Le modifiche appaiono nel pannello. Per le email servono un indirizzo verificato e avvisi attivi. Una modifica non dimostra la causa."
       },
       {
         "q": "CS2Police è affiliato a Valve, Steam o la polizia?",
@@ -129,7 +129,7 @@
     "crumb": "Agente di Rapporto",
     "eyebrow": "Trattamento di CS2 gratuito",
     "h1": "Il gioco di CS2",
-    "lead": "Selezionare il giocatore, scegliere quello che hai visto e file il rapporto. Mass Report è l'opzione più forte quando si vuole il caso salvo e un 90 giorni di divieto di follow-up.",
+    "lead": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban.",
     "step1": "1 - Trova il giocatore",
     "step1Lead": "Passare il link di profilo Steam o SteamID e verificare che l'avatar e il nome corrispondano al giocatore che hai visto.",
     "step2": "2 – Scegli quello che hai visto",
@@ -172,9 +172,9 @@
       "Nome del gioco, descrive quello che è successo (mappa, data, giri) e inviare."
     ],
     "honesty": "CS2Police non fornisce mai rapporti per voi e non può prometterne alcun risultato.",
-    "massTitle": "Rapporto di massa e caso di follow-up",
-    "massBody": "Il rapporto di massa pagato, i casi salvati e il seguimento della proibizione di 90 giorni sono attualmente disponibili sulla pagina di rapporto inglese.",
-    "massCta": "Apri la pagina del rapporto inglese",
+    "massTitle": "Enhanced Report",
+    "massBody": "Accedi per salvare gratis il caso privato. Enhanced Report è a pagamento e include un riepilogo scaricabile e il monitoraggio dei ban pubblici su Steam.",
+    "massCta": "Prepara bozza",
     "faqTitle": "CS2 reporting: domande frequenti",
     "faqIntro": "Per Counter-Strike 2 e ex giocatori CS:GO, la segnalazione accurata inizia con il giusto account Steam e una descrizione facoltativa di ciò che è successo. {guide} per le fasi di presentazione ufficiale, o leggere {bots}.",
     "faqGuideLink": "CS2 Cheater Guida per la comunicazione",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Il CS2 è gratuito?",
-        "a": "I controlli di profilo pubblico e l'interfaccia di preparazione del rapporto sono gratuiti. Puoi inviare un rapporto da te stesso gratuitamente attraverso l'interfaccia ufficiale di Steam o in-game reporting. Servizi opzionali pagati sono separati, e una riferimento generata localmente non verifica la presentazione di Steam."
+        "a": "Prepara una bozza privata gratuita. Invia tu la segnalazione su Steam o in CS2. CS2Police non invia segnalazioni né garantisce ban. Accedi per salvare gratis il caso privato. Enhanced Report è a pagamento e include un riepilogo scaricabile e il monitoraggio dei ban pubblici su Steam."
       },
       {
         "q": "Come faccio a segnalare un giocatore CS2?",

@@ -1,3 +1,4 @@
+import { misleadingReporting } from "./reporting-copy";
 /**
  * SEO autopilot. Three background jobs keep a live picture of how Google sees cs2police.com and turn it into work:
  *
@@ -278,6 +279,7 @@ const BANNED = /guarantee|100%|instant ban|ban (?:them|anyone)|get (?:them|cheat
 
 /** Pure: accepts an AI title/description proposal only if it is the right length and makes no forbidden claim. */
 export function vetProposal(p: { title?: unknown; description?: unknown }): { title: string; description: string } | null {
+  if (misleadingReporting.test(String(p.title) + " " + String(p.description))) return null;
   const title = typeof p.title === "string" ? p.title.trim() : "";
   const description = typeof p.description === "string" ? p.description.trim() : "";
   if (title.length < 25 || title.length > 62 || description.length < 90 || description.length > 160) return null;
@@ -287,7 +289,7 @@ export function vetProposal(p: { title?: unknown; description?: unknown }): { ti
 
 async function propose(a: DesiredAction): Promise<{ title: string; description: string } | null> {
   const d = a.data ?? {};
-  const system = "You write search titles and meta descriptions for CS2Police.com, a free, independent Counter-Strike 2 companion site (report preparation, Steam profile and VAC ban checks, tools, guides). Rules: describe only what the page offers; no promises of bans or outcomes; no claims of Valve affiliation; no clickbait; natural language. Answer with JSON only: {\"title\": \"25-60 chars\", \"description\": \"110-155 chars\"}.";
+  const system = "You write search titles and meta descriptions for CS2Police.com, a free, independent Counter-Strike 2 companion site (report preparation, Steam profile and VAC ban checks, tools, guides). Users submit their own reports. Enhanced Report adds a downloadable case summary and public ban monitoring. Never offer filings, volume boosts or causal ban claims. Rules: describe only what the page offers; no promises of bans or outcomes; no claims of Valve affiliation; no clickbait; natural language. Answer with JSON only: {\"title\": \"25-60 chars\", \"description\": \"110-155 chars\"}.";
   const user = JSON.stringify({ page: a.path, currentTitle: d.currentTitle ?? null, searchQueries: d.queries ?? (d.query ? [d.query] : []), problem: a.title });
   try {
     const text = await aiComplete(system, user, 300);

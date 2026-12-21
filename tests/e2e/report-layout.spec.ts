@@ -7,7 +7,7 @@ test("report form is visible in the initial HTML before any client scripts run",
   try {
     await page.goto("/report-now");
     await expect(page.locator("#report-steam-profile")).toBeVisible();
-    await expect(page.getByText("Report category", { exact: true })).toBeVisible();
+    await expect(page.getByText("2. Choose what you saw", { exact: true })).toBeVisible();
     await expect(page.locator("#reporting-faq")).not.toBeInViewport();
   } finally {
     await page.close();
@@ -22,17 +22,17 @@ test("profile links survive hydration and a slow result keeps the categories in 
   const pending = new Promise<void>((resolve) => { release = resolve; });
   await page.route("**/api/lookup", async (route) => {
     await pending;
-    await route.fulfill({ json: { ok: true, profile: {
+    await route.fulfill({ json: { ok: true, steamId: target, profile: {
       summary: { steamId: target, personaName: "Example player", visibility: 3, timeCreated: 1500000000 },
     } } });
   });
   await page.goto(`/report-now?id=${target}&reason=Abusive%20Communication`);
   const profile = page.locator("#report-steam-profile");
   await expect(profile).toHaveValue(target);
-  await expect(page.getByRole("button", { name: /SELECTED Abusive Communication/i })).toBeVisible();
-  await page.getByRole("button", { name: "Check Profile" }).click();
-  await expect(page.getByText("Checking public Steam profile…")).toBeVisible();
-  const top = () => page.getByText("Report category", { exact: true }).evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  await expect(page.locator("input[name=category]:checked")).toHaveCount(0);
+  await page.getByRole("button", { name: "Check profile" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Check profile…" })).toBeVisible();
+  const top = () => page.getByText("2. Choose what you saw", { exact: true }).evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   const before = await top();
   release();
   await expect(page.getByText("Example player")).toBeVisible();

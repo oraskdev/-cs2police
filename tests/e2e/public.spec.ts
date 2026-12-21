@@ -101,11 +101,12 @@ test.describe("public site", () => {
 test.describe("report flow and account isolation", () => {
   test("anonymous user can look up a profile; labels are neutral and sourced", async ({ page }) => {
     await page.goto("/report-cs2-player");
-    await page.locator("#ra-in").fill("https://evil.example/profiles/" + TARGET);
-    await page.getByRole("button", { name: "Find player" }).click();
-    await expect(page.locator("#ra-msg")).toHaveAttribute("role", "alert");
-    await page.locator("#ra-in").fill(TARGET);
-    await page.getByRole("button", { name: "Find player" }).click();
+    await page.locator("#report-steam-profile").fill("https://evil.example/profiles/" + TARGET);
+    await page.getByRole("button", { name: "Check profile" }).click();
+    await expect(page.getByText("Check the details and try again.")).toHaveAttribute("role", "alert");
+    await page.route("**/api/lookup", route => route.fulfill({ json: { ok: true, steamId: TARGET, profile: { summary: { steamId: TARGET, personaName: "Matched player" } } } }));
+    await page.locator("#report-steam-profile").fill(TARGET);
+    await page.getByRole("button", { name: "Check profile" }).click();
     await expect(page.getByText(/Steam Web API/).first()).toBeVisible({ timeout: 20_000 });
     await expect(page.locator("main")).not.toContainText(/is a cheater|confirmed cheater|will be banned/i);
   });
@@ -126,25 +127,27 @@ test.describe("report flow and account isolation", () => {
     await login(a.request, ALICE);
     const page = await a.newPage();
     // This flow starts with a resolved profile. CI has no Steam API key.
-    await page.route("**/api/lookup", (route) => route.fulfill({ json: {
+    await page.route("**/api/lookup", (route) => route.fulfill({ json: { ok: true, steamId: TARGET,
       profile: {
         steamId: TARGET, summary: { steamId: TARGET, personaName: "Test player", profileUrl: `https://steamcommunity.com/profiles/${TARGET}`, avatar: null, visibility: 3, timeCreated: null, countryCode: null },
         bans: null, fetchedAt: new Date().toISOString(), fromCache: true, unavailable: null,
       },
     } }));
     await page.goto(`/report-cs2-player?id=${TARGET}`);
-    await page.locator("#ra-in").fill(TARGET);
-    await page.getByRole("button", { name: "Find player" }).click();
-    await page.getByText("Add match details").click({ timeout: 20_000 });
-    await page.locator("#ra-ev").fill("Synthetic E2E note: round 9, tick 41200.");
+    await page.locator("#report-steam-profile").fill(TARGET);
+    await page.getByRole("button", { name: "Check profile" }).click();
+    await page.getByText("This is the right player").click();
+    await page.getByRole("radio", { name: /Wall hacking/ }).check();
+    await page.locator("textarea:not([readonly])").fill("Synthetic E2E note: round 9, tick 41200.");
     // The Steam tab is intercepted so the test never loads steamcommunity.com.
     await a.route(/steamcommunity\.com/, (r) => r.fulfill({ status: 200, body: "stub" }));
-    // One click on the reason copies the report and opens Steam.
+    await page.getByRole("button", { name: "Prepare draft" }).click();
     const popup = page.waitForEvent("popup");
-    await page.getByRole("button", { name: /Wall hacking/ }).click();
+    await page.getByRole("link", { name: "Open Steam profile" }).click();
     expect((await popup).url()).toContain(`steamcommunity.com/profiles/${TARGET}`);
-    await expect(page.locator("#ra-text")).toHaveValue(/suspected wall hacking[\s\S]*round 9, tick 41200/);
-    await expect(page.getByText("Not submitted yet")).toBeVisible();
+    await expect(page.locator("textarea[readonly]")).toHaveValue(/Wall hacking[\s\S]*round 9, tick 41200/);
+    await expect(page.getByText("Draft ready. Nothing was sent.")).toBeVisible();
+    await page.getByRole("button", { name: "Save free case" }).click();
     await expect(page.getByText(/CSP-[A-Z0-9]{10}/).first()).toBeVisible({ timeout: 20_000 });
     const pid = /CSP-[A-Z0-9]{10}/.exec(await page.locator("main").innerText())![0];
 

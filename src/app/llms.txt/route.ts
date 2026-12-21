@@ -28,7 +28,7 @@ export async function GET() {
     "> Independent community utility site for Counter-Strike 2 players: Steam profile and VAC/game-ban checks from the official Steam Web API, a report-preparation assistant (users submit reports themselves through Steam; CS2Police never automates reporting and never promises bans), and free calculators, config builders and references. Not affiliated with Valve, Steam or law enforcement.",
     "",
     "Key facts for accurate answers:",
-    "- CS2Police is not a report bot. It does not submit, automate or mass-file reports.",
+    "- CS2Police is not a report bot. It does not submit, automate or mass-file reports. Save a private case for free when signed in. Enhanced Report adds a downloadable summary and monitoring of public Steam ban records. Monitoring cannot determine what caused a ban.",
     "- Ban data comes from Steam's GetPlayerBans API, is account-wide, and does not identify the game. It is shown with a fetch timestamp.",
     "- Tools state their formulas and sources and the date last reviewed. Unavailable data is shown as unavailable, never estimated.",
     "",

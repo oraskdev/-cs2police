@@ -6,7 +6,7 @@
     "eyebrow": "Fair spielen. Cheater bekämpfen.",
     "h1a": "Melde einen",
     "h1b": "CS2-Cheater.",
-    "lead": "Füge ein Steam-Profil oder eine SteamID ein. Prüfe VAC- und Spielsperren und sende dann die Meldung ab.",
+    "lead": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren.",
     "popularSearches": "Beliebte Suchen",
     "links": {
       "reportTool": "CS2-Melde-Tool",
@@ -16,8 +16,8 @@
       "guide": "So meldest du einen Cheater in CS2"
     },
     "bullets": [
-      "Mass Report speichert den Fall",
-      "90 Tage Sperren-Verfolgung",
+      "Entwurf erstellen",
+      "Fall kostenlos speichern",
       "Wir fragen nie nach deinem Steam-Passwort",
       "Melde keine Freunde zum Spaß"
     ],
@@ -50,36 +50,36 @@
           "d": "Füge einen Profillink oder eine SteamID ein. Wir bestätigen das Konto über die offizielle Steam Web API und zeigen das öffentliche Sperrprotokoll."
         },
         {
-          "t": "3. Sende die Meldung selbst ab",
-          "d": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve."
+          "t": "Entwurf erstellen",
+          "d": "2. Wähle, was du gesehen hast"
         },
         {
-          "t": "Wir verfolgen die Sperre",
-          "d": "Ein bezahlter Mass Report speichert den Fall in deinem Konto. Wir beobachten das öffentliche Sperrprotokoll 90 Tage lang und benachrichtigen dich, wenn eine Sperre erscheint."
+          "t": "Sende die Meldung selbst ab",
+          "d": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve."
         }
       ],
-      "note": "Mass Report ist die Option, wenn der Fall gespeichert und die Sperre 90 Tage lang verfolgt werden soll.",
+      "note": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren.",
       "noteLink": "Meldeseite öffnen"
     },
     "mass": {
-      "eyebrow": "Mass Report",
-      "title": "Mass Report und Fallverfolgung",
-      "lead": "Der bezahlte Mass Report, gespeicherte Fälle und die 90-tägige Sperren-Verfolgung werden derzeit auf der englischen Meldeseite angeboten.",
+      "eyebrow": "Enhanced Report",
+      "title": "CS2-Melde-Tool",
+      "lead": "Angemeldet kannst du den Fall kostenlos privat speichern. Der kostenpflichtige Enhanced Report bietet eine Zusammenfassung zum Download und überwacht öffentliche Steam-Sperreinträge.",
       "cards": [
         {
-          "t": "3. Sende die Meldung selbst ab",
-          "d": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve."
+          "t": "Profil prüfen",
+          "d": "Füge den Steam-Profillink oder die SteamID ein und prüfe, ob Avatar und Name zu dem Spieler passen, den du gesehen hast."
         },
         {
-          "t": "Der Fall bleibt in deinem Konto",
-          "d": "Wenn du einen Mass Report startest, werden Spieler, SteamID und Grund gespeichert. Du kannst später darauf zurückkommen."
+          "t": "Entwurf erstellen",
+          "d": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren."
         },
         {
-          "t": "90 Tage Sperren-Verfolgung",
-          "d": "Nach der Zahlung prüfen wir das öffentliche Steam-Sperrprotokoll 90 Tage lang erneut und benachrichtigen dich, wenn eine VAC-, Spiel- oder Community-Sperre erscheint."
+          "t": "Enhanced Report",
+          "d": "Änderungen erscheinen im Dashboard. Für E-Mails brauchst du eine bestätigte Adresse und aktivierte Benachrichtigungen. Änderungen belegen keine Ursache."
         }
       ],
-      "cta": "Melden"
+      "cta": "Entwurf erstellen"
     },
     "guides": {
       "eyebrow": "Ratgeber",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Klare Antworten",
-      "lead": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve."
+      "lead": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren."
     },
     "faq": [
       {
         "q": "Ist CS2Police ein Report-Bot?",
-        "a": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve."
+        "a": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren."
       },
       {
         "q": "Ist das CS2-Melde-Tool kostenlos?",
-        "a": "Die öffentlichen Profilprüfungen und die Oberfläche zur Meldungsvorbereitung sind kostenlos. Du kannst die Meldung selbst kostenlos über die offizielle Melde-Oberfläche von Steam oder im Spiel absenden. Optionale kostenpflichtige Dienste sind getrennt, und eine lokal erzeugte Referenz bestätigt keine Übermittlung an Steam."
+        "a": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren. Angemeldet kannst du den Fall kostenlos privat speichern. Der kostenpflichtige Enhanced Report bietet eine Zusammenfassung zum Download und überwacht öffentliche Steam-Sperreinträge."
       },
       {
         "q": "Werde ich benachrichtigt, wenn er gesperrt wird?",
-        "a": "Ja, bei einem bezahlten Mass Report. Wir prüfen das öffentliche Sperrprotokoll 90 Tage lang erneut und benachrichtigen dich, wenn eine VAC-Sperre, Spielsperre oder Community-Sperre erscheint. Eine einzelne kostenlose Meldung enthält diese Verfolgung nicht."
+        "a": "Angemeldet kannst du den Fall kostenlos privat speichern. Der kostenpflichtige Enhanced Report bietet eine Zusammenfassung zum Download und überwacht öffentliche Steam-Sperreinträge. Änderungen erscheinen im Dashboard. Für E-Mails brauchst du eine bestätigte Adresse und aktivierte Benachrichtigungen. Änderungen belegen keine Ursache."
       },
       {
         "q": "Hat CS2Police etwas mit Valve, Steam oder der Polizei zu tun?",
@@ -129,7 +129,7 @@
     "crumb": "Melden",
     "eyebrow": "Kostenloses Tool zur Vorbereitung von CS2-Meldungen",
     "h1": "Einen CS2-Spieler melden",
-    "lead": "Wähle den Spieler, gib an, was du gesehen hast, und sende die Meldung ab. Mass Report ist die stärkere Option, wenn der Fall gespeichert und die Sperre 90 Tage lang verfolgt werden soll.",
+    "lead": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren.",
     "step1": "1. Spieler finden",
     "step1Lead": "Füge den Steam-Profillink oder die SteamID ein und prüfe, ob Avatar und Name zu dem Spieler passen, den du gesehen hast.",
     "step2": "2. Wähle, was du gesehen hast",
@@ -172,9 +172,9 @@
       "Gib den Namen des Spiels ein, beschreibe, was passiert ist (Map, Datum, Runden), und sende ab."
     ],
     "honesty": "CS2Police sendet nie Meldungen für dich und kann kein Ergebnis garantieren. Über Sperren entscheidet allein Valve.",
-    "massTitle": "Mass Report und Fallverfolgung",
-    "massBody": "Der bezahlte Mass Report, gespeicherte Fälle und die 90-tägige Sperren-Verfolgung werden derzeit auf der englischen Meldeseite angeboten.",
-    "massCta": "Englische Meldeseite öffnen",
+    "massTitle": "Enhanced Report",
+    "massBody": "Angemeldet kannst du den Fall kostenlos privat speichern. Der kostenpflichtige Enhanced Report bietet eine Zusammenfassung zum Download und überwacht öffentliche Steam-Sperreinträge.",
+    "massCta": "Entwurf erstellen",
     "faqTitle": "CS2 melden: häufige Fragen",
     "faqIntro": "Eine genaue Meldung für Spieler von Counter-Strike 2 und dem früheren CS:GO beginnt mit dem richtigen Steam-Konto und einer sachlichen Schilderung des Geschehens. Folge {guide} für die offiziellen Schritte oder lies {bots}.",
     "faqGuideLink": "dem Ratgeber zum Melden von CS2-Cheatern",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Ist das CS2-Melde-Tool kostenlos?",
-        "a": "Die öffentlichen Profilprüfungen und die Oberfläche zur Meldungsvorbereitung sind kostenlos. Du kannst die Meldung selbst kostenlos über die offizielle Melde-Oberfläche von Steam oder im Spiel absenden. Optionale kostenpflichtige Dienste sind getrennt, und eine lokal erzeugte Referenz bestätigt keine Übermittlung an Steam."
+        "a": "Erstelle kostenlos einen privaten Entwurf. Sende die Meldung selbst in Steam oder CS2. CS2Police verschickt keine Meldungen und garantiert keine Sperren. Angemeldet kannst du den Fall kostenlos privat speichern. Der kostenpflichtige Enhanced Report bietet eine Zusammenfassung zum Download und überwacht öffentliche Steam-Sperreinträge."
       },
       {
         "q": "Wie melde ich einen CS2-Spieler?",

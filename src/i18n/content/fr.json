@@ -6,7 +6,7 @@
     "eyebrow": "Jouez fair-play. Combattez les tricheurs.",
     "h1a": "Signalez un",
     "h1b": "tricheur CS2.",
-    "lead": "Collez un profil Steam ou un SteamID. Vérifiez les bannissements VAC et de jeu, puis envoyez le signalement.",
+    "lead": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement.",
     "popularSearches": "Recherches populaires",
     "links": {
       "reportTool": "Outil de signalement CS2",
@@ -16,8 +16,8 @@
       "guide": "Comment signaler un tricheur dans CS2"
     },
     "bullets": [
-      "Le signalement massif enregistre le dossier",
-      "Suivi du bannissement pendant 90 jours",
+      "Préparer le brouillon",
+      "Enregistrer le dossier gratuitement",
       "Nous ne demandons jamais votre mot de passe Steam",
       "Ne signalez pas vos amis pour rire"
     ],
@@ -50,36 +50,36 @@
           "d": "Collez un lien de profil ou un SteamID. Nous confirmons le compte via la Steam Web API officielle et affichons son registre public de bannissements."
         },
         {
-          "t": "3. Envoyez le signalement vous-même",
-          "d": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements."
+          "t": "Préparer le brouillon",
+          "d": "2. Choisissez ce que vous avez vu"
         },
         {
-          "t": "Nous suivons le bannissement",
-          "d": "Un signalement massif payant enregistre le dossier sur votre compte. Nous surveillons le registre public des bannissements pendant 90 jours et vous prévenons si un bannissement apparaît."
+          "t": "Envoyez le signalement vous-même",
+          "d": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements."
         }
       ],
-      "note": "Le Signalement massif est l'option à utiliser quand vous voulez que le dossier soit enregistré et le bannissement suivi pendant 90 jours.",
+      "note": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement.",
       "noteLink": "Ouvrir la page de signalement"
     },
     "mass": {
-      "eyebrow": "Signalement massif",
-      "title": "Signalement massif et suivi du dossier",
-      "lead": "Le Signalement massif payant, les dossiers enregistrés et le suivi du bannissement pendant 90 jours sont proposés pour l'instant sur la page de signalement en anglais.",
+      "eyebrow": "Enhanced Report",
+      "title": "Outil de signalement CS2",
+      "lead": "Connectez-vous pour enregistrer gratuitement un dossier privé. L’option payante Enhanced Report inclut un résumé téléchargeable et le suivi des bannissements publics sur Steam.",
       "cards": [
         {
-          "t": "3. Envoyez le signalement vous-même",
-          "d": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements."
+          "t": "Vérifier le profil",
+          "d": "Collez le lien du profil Steam ou le SteamID et vérifiez que l'avatar et le nom correspondent au joueur que vous avez vu."
         },
         {
-          "t": "Le dossier reste sur votre compte",
-          "d": "Quand vous lancez un signalement massif, le joueur, le SteamID et le motif sont enregistrés. Vous pouvez y revenir plus tard."
+          "t": "Préparer le brouillon",
+          "d": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement."
         },
         {
-          "t": "Suivi du bannissement pendant 90 jours",
-          "d": "Après le paiement, nous revérifions le registre public des bannissements Steam pendant 90 jours et vous prévenons si un bannissement VAC, de jeu ou de la communauté apparaît."
+          "t": "Enhanced Report",
+          "d": "Les changements apparaissent dans le tableau de bord. Les courriels exigent une adresse vérifiée et les alertes activées. Un changement ne prouve pas sa cause."
         }
       ],
-      "cta": "Signaler"
+      "cta": "Préparer le brouillon"
     },
     "guides": {
       "eyebrow": "Guides",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Des réponses claires",
-      "lead": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements."
+      "lead": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement."
     },
     "faq": [
       {
         "q": "CS2Police est-il un bot de signalement ?",
-        "a": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements."
+        "a": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement."
       },
       {
         "q": "L'outil de signalement CS2 est-il gratuit ?",
-        "a": "Les vérifications publiques de profil et l'interface de préparation des signalements sont gratuites. Vous pouvez envoyer le signalement gratuitement vous-même via l'interface officielle de Steam ou du jeu. Les services payants optionnels sont distincts, et une référence générée localement ne confirme pas un envoi à Steam."
+        "a": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement. Connectez-vous pour enregistrer gratuitement un dossier privé. L’option payante Enhanced Report inclut un résumé téléchargeable et le suivi des bannissements publics sur Steam."
       },
       {
         "q": "Serai-je prévenu s'il est banni ?",
-        "a": "Oui, avec un signalement massif payant. Nous revérifions le registre public des bannissements pendant 90 jours et vous prévenons si un bannissement VAC, de jeu ou de la communauté apparaît. Un seul signalement gratuit n'inclut pas ce suivi."
+        "a": "Connectez-vous pour enregistrer gratuitement un dossier privé. L’option payante Enhanced Report inclut un résumé téléchargeable et le suivi des bannissements publics sur Steam. Les changements apparaissent dans le tableau de bord. Les courriels exigent une adresse vérifiée et les alertes activées. Un changement ne prouve pas sa cause."
       },
       {
         "q": "CS2Police est-il lié à Valve, Steam ou la police ?",
@@ -129,7 +129,7 @@
     "crumb": "Signaler",
     "eyebrow": "Outil gratuit de préparation de signalement CS2",
     "h1": "Signaler un joueur CS2",
-    "lead": "Choisissez le joueur, indiquez ce que vous avez vu et envoyez le signalement. Le Signalement massif est l'option la plus forte quand vous voulez que le dossier soit enregistré et le bannissement suivi pendant 90 jours.",
+    "lead": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement.",
     "step1": "1. Trouvez le joueur",
     "step1Lead": "Collez le lien du profil Steam ou le SteamID et vérifiez que l'avatar et le nom correspondent au joueur que vous avez vu.",
     "step2": "2. Choisissez ce que vous avez vu",
@@ -172,9 +172,9 @@
       "Saisissez le nom du jeu, décrivez ce qui s'est passé (carte, date, manches) et envoyez."
     ],
     "honesty": "CS2Police n'envoie jamais de signalement à votre place et ne peut garantir aucun résultat. Seul Valve décide des bannissements.",
-    "massTitle": "Signalement massif et suivi du dossier",
-    "massBody": "Le Signalement massif payant, les dossiers enregistrés et le suivi du bannissement pendant 90 jours sont proposés pour l'instant sur la page de signalement en anglais.",
-    "massCta": "Ouvrir la page de signalement en anglais",
+    "massTitle": "Enhanced Report",
+    "massBody": "Connectez-vous pour enregistrer gratuitement un dossier privé. L’option payante Enhanced Report inclut un résumé téléchargeable et le suivi des bannissements publics sur Steam.",
+    "massCta": "Préparer le brouillon",
     "faqTitle": "Signaler sur CS2 : questions fréquentes",
     "faqIntro": "Un signalement précis pour les joueurs de Counter-Strike 2 et de l'ancien CS:GO commence par le bon compte Steam et un récit factuel de ce qui s'est passé. Suivez {guide} pour les étapes officielles ou lisez {bots}.",
     "faqGuideLink": "le guide pour signaler un tricheur dans CS2",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "L'outil de signalement CS2 est-il gratuit ?",
-        "a": "Les vérifications publiques de profil et l'interface de préparation des signalements sont gratuites. Vous pouvez envoyer le signalement gratuitement vous-même via l'interface officielle de Steam ou du jeu. Les services payants optionnels sont distincts, et une référence générée localement ne confirme pas un envoi à Steam."
+        "a": "Préparez gratuitement un brouillon privé. Envoyez vous-même le signalement sur Steam ou dans CS2. CS2Police n’envoie aucun signalement et ne garantit aucun bannissement. Connectez-vous pour enregistrer gratuitement un dossier privé. L’option payante Enhanced Report inclut un résumé téléchargeable et le suivi des bannissements publics sur Steam."
       },
       {
         "q": "Comment signaler un joueur CS2 ?",

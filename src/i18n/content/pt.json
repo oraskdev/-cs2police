@@ -6,7 +6,7 @@
     "eyebrow": "Jogue limpo. Combata os trapaceiros.",
     "h1a": "Denuncie um",
     "h1b": "trapaceiro de CS2.",
-    "lead": "Cole um perfil Steam ou SteamID. Verifique banimentos VAC e de jogo e depois envie a denúncia.",
+    "lead": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos.",
     "popularSearches": "Buscas populares",
     "links": {
       "reportTool": "Ferramenta de denúncia de CS2",
@@ -16,8 +16,8 @@
       "guide": "Como denunciar um trapaceiro no CS2"
     },
     "bullets": [
-      "A denúncia em massa salva o caso",
-      "Acompanhamento de banimento por 90 dias",
+      "Preparar rascunho",
+      "Salvar caso grátis",
       "Nunca pedimos sua senha da Steam",
       "Não denuncie amigos de brincadeira"
     ],
@@ -50,36 +50,36 @@
           "d": "Cole um link de perfil ou SteamID. Confirmamos a conta pela Steam Web API oficial e mostramos o registro público de banimentos."
         },
         {
-          "t": "3. Envie a denúncia você mesmo",
-          "d": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos."
+          "t": "Preparar rascunho",
+          "d": "2. Escolha o que você viu"
         },
         {
-          "t": "Acompanhamos o banimento",
-          "d": "Uma denúncia em massa paga salva o caso na sua conta. Monitoramos o registro público de banimentos por 90 dias e avisamos se um banimento aparecer."
+          "t": "Envie a denúncia você mesmo",
+          "d": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos."
         }
       ],
-      "note": "A Denúncia em massa é a opção a usar quando você quer o caso salvo e o banimento acompanhado por 90 dias.",
+      "note": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos.",
       "noteLink": "Abrir a página de denúncia"
     },
     "mass": {
-      "eyebrow": "Denúncia em massa",
-      "title": "Denúncia em massa e acompanhamento do caso",
-      "lead": "A Denúncia em massa paga, os casos salvos e o acompanhamento de banimento por 90 dias são oferecidos por enquanto na página de denúncia em inglês.",
+      "eyebrow": "Enhanced Report",
+      "title": "Ferramenta de denúncia de CS2",
+      "lead": "Entre para salvar seu caso privado grátis. O Enhanced Report é pago e inclui um resumo para baixar e monitoramento do histórico público de banimentos da Steam.",
       "cards": [
         {
-          "t": "3. Envie a denúncia você mesmo",
-          "d": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos."
+          "t": "Verificar perfil",
+          "d": "Cole o link do perfil Steam ou o SteamID e confira se o avatar e o nome correspondem ao jogador que você viu."
         },
         {
-          "t": "O caso fica na sua conta",
-          "d": "Ao iniciar uma denúncia em massa, o jogador, o SteamID e o motivo são salvos. Você pode voltar a ele depois."
+          "t": "Preparar rascunho",
+          "d": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos."
         },
         {
-          "t": "Acompanhamento de banimento por 90 dias",
-          "d": "Após o pagamento, verificamos de novo o registro público de banimentos da Steam por 90 dias e avisamos se aparecer um banimento VAC, de jogo ou da comunidade."
+          "t": "Enhanced Report",
+          "d": "As alterações aparecem no painel. Para receber e-mails, verifique seu endereço e ative os alertas. Uma alteração não comprova a causa."
         }
       ],
-      "cta": "Denunciar"
+      "cta": "Preparar rascunho"
     },
     "guides": {
       "eyebrow": "Guias",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "Perguntas frequentes",
       "title": "Respostas diretas",
-      "lead": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos."
+      "lead": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos."
     },
     "faq": [
       {
         "q": "O CS2Police é um bot de denúncia?",
-        "a": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos."
+        "a": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos."
       },
       {
         "q": "A ferramenta de denúncia de CS2 é gratuita?",
-        "a": "As verificações públicas de perfil e a interface de preparação de denúncias são gratuitas. Você pode enviar a denúncia de graça pela interface oficial de denúncia da Steam ou do jogo. Serviços pagos opcionais são separados, e uma referência gerada localmente não confirma um envio à Steam."
+        "a": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos. Entre para salvar seu caso privado grátis. O Enhanced Report é pago e inclui um resumo para baixar e monitoramento do histórico público de banimentos da Steam."
       },
       {
         "q": "Vou ser avisado se ele for banido?",
-        "a": "Sim, com uma denúncia em massa paga. Verificamos de novo o registro público de banimentos por 90 dias e avisamos se aparecer um banimento VAC, de jogo ou da comunidade. Uma única denúncia gratuita não inclui esse acompanhamento."
+        "a": "Entre para salvar seu caso privado grátis. O Enhanced Report é pago e inclui um resumo para baixar e monitoramento do histórico público de banimentos da Steam. As alterações aparecem no painel. Para receber e-mails, verifique seu endereço e ative os alertas. Uma alteração não comprova a causa."
       },
       {
         "q": "O CS2Police tem ligação com a Valve, a Steam ou a polícia?",
@@ -129,7 +129,7 @@
     "crumb": "Denunciar",
     "eyebrow": "Ferramenta grátis para preparar denúncias de CS2",
     "h1": "Denuncie um jogador de CS2",
-    "lead": "Escolha o jogador, indique o que você viu e envie a denúncia. A Denúncia em massa é a opção mais forte quando você quer o caso salvo e o banimento acompanhado por 90 dias.",
+    "lead": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos.",
     "step1": "1. Encontre o jogador",
     "step1Lead": "Cole o link do perfil Steam ou o SteamID e confira se o avatar e o nome correspondem ao jogador que você viu.",
     "step2": "2. Escolha o que você viu",
@@ -172,9 +172,9 @@
       "Digite o nome do jogo, descreva o que aconteceu (mapa, data, rodadas) e envie."
     ],
     "honesty": "O CS2Police nunca envia denúncias por você e não pode garantir nenhum resultado. Só a Valve decide banimentos.",
-    "massTitle": "Denúncia em massa e acompanhamento do caso",
-    "massBody": "A Denúncia em massa paga, os casos salvos e o acompanhamento de banimento por 90 dias são oferecidos por enquanto na página de denúncia em inglês.",
-    "massCta": "Abrir a página de denúncia em inglês",
+    "massTitle": "Enhanced Report",
+    "massBody": "Entre para salvar seu caso privado grátis. O Enhanced Report é pago e inclui um resumo para baixar e monitoramento do histórico público de banimentos da Steam.",
+    "massCta": "Preparar rascunho",
     "faqTitle": "Denúncias no CS2: perguntas frequentes",
     "faqIntro": "Uma denúncia precisa para jogadores de Counter-Strike 2 e do antigo CS:GO começa pela conta Steam certa e por um relato objetivo do que aconteceu. Siga {guide} para os passos oficiais de envio ou leia {bots}.",
     "faqGuideLink": "o guia de denúncia de trapaceiros no CS2",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "A ferramenta de denúncia de CS2 é gratuita?",
-        "a": "As verificações públicas de perfil e a interface de preparação de denúncias são gratuitas. Você pode enviar a denúncia de graça pela interface oficial de denúncia da Steam ou do jogo. Serviços pagos opcionais são separados, e uma referência gerada localmente não confirma um envio à Steam."
+        "a": "Crie um rascunho privado grátis. Envie você mesmo a denúncia pela Steam ou no CS2. O CS2Police nunca envia denúncias nem garante banimentos. Entre para salvar seu caso privado grátis. O Enhanced Report é pago e inclui um resumo para baixar e monitoramento do histórico público de banimentos da Steam."
       },
       {
         "q": "Como denuncio um jogador de CS2?",

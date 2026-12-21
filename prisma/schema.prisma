@@ -246,6 +246,7 @@ enum OrderStatus {
 }
 
 model Order {
+  monitoringDays    Int?
   id                String      @id @default(cuid())
   publicId          String      @unique
   userId            String

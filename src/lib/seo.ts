@@ -1,3 +1,4 @@
+import { misleadingReporting } from "./reporting-copy";
 import type { Metadata } from "next";
 import { env } from "./env";
 import seoOverrides from "@/generated/seo-overrides.json";
@@ -23,7 +24,7 @@ export function detailTitle(name: string, ...suffixes: string[]): string {
 /** Uniform metadata: self-referencing canonical, OG/Twitter cards with a unique generated preview image. */
 export function pageMeta(input: PageSeo): Metadata {
   const o = input.noindex ? undefined : OVERRIDES[input.path];
-  const p: PageSeo = o ? { ...input, title: o.title, description: o.description, absoluteTitle: true } : input;
+  const p: PageSeo = o && !misleadingReporting.test(o.title + " " + o.description) ? { ...input, title: o.title, description: o.description, absoluteTitle: true } : input;
   const url = abs(p.path);
   const og = `${ORIGIN}/og?title=${encodeURIComponent(p.ogTitle ?? p.title)}`;
   return {

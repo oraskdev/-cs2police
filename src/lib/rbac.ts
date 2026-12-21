@@ -12,6 +12,7 @@ export const PERMISSIONS = {
   "users.bulk": ["ADMIN", "OWNER"],
   "users.notify": ["SUPPORT", "ADMIN", "OWNER"],
   "roles.assign": ["OWNER"],
+  "reporting.release": ["OWNER"],
   "cases.read": ["SUPPORT", "ADMIN", "OWNER"],
   "cases.moderate": ["SUPPORT", "ADMIN", "OWNER"],
   "monitoring.read": ["SUPPORT", "ANALYST", "ADMIN", "OWNER"],
@@ -47,7 +48,7 @@ export function can(role: Role | null | undefined, perm: Permission): boolean {
 }
 
 /** Actions that require a fresh second-factor check (within the reauth window). */
-export const SENSITIVE: Permission[] = ["roles.assign", "users.delete", "users.export", "users.bulk", "users.entitle", "finance.manage", "settings.write", "audit.export", "staff.manage", "giveaway.manage"];
+export const SENSITIVE: Permission[] = ["reporting.release", "roles.assign", "users.delete", "users.export", "users.bulk", "users.entitle", "finance.manage", "settings.write", "audit.export", "staff.manage", "giveaway.manage"];
 
 export const STAFF_ROLES: Role[] = ["ANALYST", "CONTENT_EDITOR", "SUPPORT", "ADMIN", "OWNER"];
 export const ROLE_RANK: Record<Role, number> = { USER: 0, ANALYST: 1, CONTENT_EDITOR: 1, SUPPORT: 2, ADMIN: 3, OWNER: 4 };

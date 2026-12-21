@@ -6,7 +6,7 @@
     "eyebrow": "CS2-hulpmiddelen",
     "h1a": "Bekijk het profiel",
     "h1b": "van een CS2-speler",
-    "lead": "Plak een Steam-profiellink of SteamID om de openbare accountgegevens en blokkades te bekijken.",
+    "lead": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans.",
     "popularSearches": "Populaire zoekopdrachten",
     "links": {
       "reportTool": "Melding voorbereiden",
@@ -16,8 +16,8 @@
       "guide": "Hoe een scam in CS2 te melden"
     },
     "bullets": [
-      "Het geval is gered op het massale rapport",
-      "90 dagen verbod op follow-up",
+      "Concept maken",
+      "Dossier gratis opslaan",
       "Geen Steam wachtwoord - nooit",
       "Meld geen vrienden voor een grap"
     ],
@@ -50,36 +50,36 @@
           "d": "We bevestigen het account via de officiële Steam Web API en tonen het openbare verbodsprekord."
         },
         {
-          "t": "3. het verslag zelf indienen",
-          "d": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven."
+          "t": "Concept maken",
+          "d": "2 Kies wat je ziet"
         },
         {
-          "t": "We volgen het verbod",
-          "d": "Een betaalde massale verslag slaat de zaak op uw account. we houden de openbare verbodsprekord voor 90 dagen in de gaten en stellen u op de hoogte als een verbod verschijnt."
+          "t": "het verslag zelf indienen",
+          "d": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven."
         }
       ],
-      "note": "Controleer de gegevens en dien zelf een melding in via Steam of in het spel.",
+      "note": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans.",
       "noteLink": "Melding voorbereiden"
     },
     "mass": {
-      "eyebrow": "Massale verslag",
-      "title": "Mass Report en case follow-up",
-      "lead": "Het betaalde Mass Report, gereserveerde gevallen en de 90-daagse verbod opvolging zijn momenteel beschikbaar op de Engelse verslagpagina.",
+      "eyebrow": "Enhanced Report",
+      "title": "Melding voorbereiden",
+      "lead": "Log in om je privédossier gratis op te slaan. Het betaalde Enhanced Report biedt een downloadbare samenvatting en volgt openbare bans op Steam.",
       "cards": [
         {
-          "t": "3. het verslag zelf indienen",
-          "d": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven."
+          "t": "Profiel controleren",
+          "d": "Pas de Steam-profiellink of SteamID in en controleer of de avatar en naam overeenkomen met de speler die u heeft gezien."
         },
         {
-          "t": "De zaak blijft op uw account",
-          "d": "Speler, SteamID en reden worden opgeslagen wanneer u het massaverlag start."
+          "t": "Concept maken",
+          "d": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans."
         },
         {
-          "t": "90 dagen verbod op follow-up",
-          "d": "Na betaling controleren we de openbare steam verbod opnieuw voor 90 dagen en stellen we u in kennis van het verschijnen van een VAC, game of community verbod."
+          "t": "Enhanced Report",
+          "d": "Wijzigingen verschijnen op je dashboard. Voor e-mail zijn een bevestigd adres en ingeschakelde meldingen nodig. Een wijziging bewijst de oorzaak niet."
         }
       ],
-      "cta": "Berichten Agent"
+      "cta": "Concept maken"
     },
     "guides": {
       "eyebrow": "Gids",
@@ -90,20 +90,20 @@
     "faqHead": {
       "eyebrow": "FAQ",
       "title": "Rechte antwoorden",
-      "lead": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven."
+      "lead": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans."
     },
     "faq": [
       {
         "q": "Is CS2Police een rapportage bot?",
-        "a": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven."
+        "a": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans."
       },
       {
         "q": "Is het CS2 rapportage-tool gratis?",
-        "a": "Public profile checks en de rapportage voorbereiding interface zijn gratis. U kunt een rapport zelf gratis indienen via de officiële Steam of in-game rapportage interface. Optie betaalde diensten zijn afzonderlijk, en een lokaal generatie referentie verifieert niet Steam submission."
+        "a": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans. Log in om je privédossier gratis op te slaan. Het betaalde Enhanced Report biedt een downloadbare samenvatting en volgt openbare bans op Steam."
       },
       {
         "q": "Zal ik vertellen of ze verboden worden?",
-        "a": "Ja, op een betaalde massa-rapport. we herzien de publieke verbodsprekord voor 90 dagen en laten u weten of er een VAC-verbod, spelverbod of gemeenschapsverbod verschijnt."
+        "a": "Log in om je privédossier gratis op te slaan. Het betaalde Enhanced Report biedt een downloadbare samenvatting en volgt openbare bans op Steam. Wijzigingen verschijnen op je dashboard. Voor e-mail zijn een bevestigd adres en ingeschakelde meldingen nodig. Een wijziging bewijst de oorzaak niet."
       },
       {
         "q": "Is CS2Police geassocieerd met Valve, Steam of de politie?",
@@ -129,7 +129,7 @@
     "crumb": "Berichten Agent",
     "eyebrow": "Gratis CS2 rapportage voorbereiding tool",
     "h1": "Een CS2 speler",
-    "lead": "Kies de speler, kies wat je hebt gezien en bestel het rapport. Mass Report is de sterker optie wanneer je wilt dat de zaak wordt gered en een 90-daagse verbod op volgen.",
+    "lead": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans.",
     "step1": "1 - Vind de speler",
     "step1Lead": "Pas de Steam-profiellink of SteamID in en controleer of de avatar en naam overeenkomen met de speler die u heeft gezien.",
     "step2": "2 Kies wat je ziet",
@@ -172,9 +172,9 @@
       "Naam het spel, beschrijft wat er gebeurd (map, datum, ronden) en voert u."
     ],
     "honesty": "CS2Police geeft nooit berichten voor u en kan geen resultaat beloven.",
-    "massTitle": "Mass Report en case follow-up",
-    "massBody": "Het betaalde Mass Report, gereserveerde gevallen en de 90-daagse verbod opvolging zijn momenteel beschikbaar op de Engelse verslagpagina.",
-    "massCta": "Open de Engelse verslagpagina",
+    "massTitle": "Enhanced Report",
+    "massBody": "Log in om je privédossier gratis op te slaan. Het betaalde Enhanced Report biedt een downloadbare samenvatting en volgt openbare bans op Steam.",
+    "massCta": "Concept maken",
     "faqTitle": "CS2 rapportage: vaak gestelde vragen",
     "faqIntro": "Voor Counter-Strike 2 en voormalige CS:GO spelers begint nauwkeurige rapportage met het juiste Steam-account en een feitelijke beschrijving van wat er gebeurd is. {guide} voor de officiële indiening van stappen, of lees {bots}.",
     "faqGuideLink": "CS2 Cheater rapportage gids",
@@ -182,7 +182,7 @@
     "faq": [
       {
         "q": "Is het CS2 rapportage-tool gratis?",
-        "a": "Public profile checks en de rapportage voorbereiding interface zijn gratis. U kunt een rapport zelf gratis indienen via de officiële Steam of in-game rapportage interface. Optie betaalde diensten zijn afzonderlijk, en een lokaal generatie referentie verifieert niet Steam submission."
+        "a": "Maak gratis een privéconcept. Dien de melding zelf in via Steam of CS2. CS2Police verstuurt geen meldingen en garandeert geen bans. Log in om je privédossier gratis op te slaan. Het betaalde Enhanced Report biedt een downloadbare samenvatting en volgt openbare bans op Steam."
       },
       {
         "q": "Hoe kan ik een CS2 speler rapporteren?",

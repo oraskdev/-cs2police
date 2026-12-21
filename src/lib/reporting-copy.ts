@@ -1,0 +1,2 @@
+// Also applied when serving previously approved SEO overrides. Educational discussion of bots is fine.
+export const misleadingReporting = /\b(?:twenty|20) reports?\b|five at a time|already banned by us|report now (?:files|sends)|(?:we (?:file|send|submit)|cs2police (?:files|sends|submits)) (?:a |the |your )?reports?\b|mass report (?:saves|includes|files|repeats)|paid mass report|one report is easy to miss|finish (?:the )?report .{0,25}two clicks|report successful!/i;

@@ -40,8 +40,6 @@ export type ProfileResult = {
   unavailable: null | "no_api_key" | "provider_error" | "not_found";
   /** Extra public account data and the CS2Police Trust Score. Only attached by player lookups (see steam/insights.ts). */
   insights?: import("./insights").PlayerInsights | null;
-  /** Community-reported account note; not a Steam or esports verification. */
-  featuredProfile?: boolean;
 };
 
 export class SteamUnavailable extends Error {}

@@ -6,7 +6,7 @@
     "eyebrow": "Værktøjer til CS2",
     "h1a": "Tjek en",
     "h1b": "CS2-spiller",
-    "lead": "Indsæt et profillink eller et SteamID. Se spillerens offentlige oplysninger, før du eventuelt indsender en anmeldelse.",
+    "lead": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
     "popularSearches": "Populære søgninger",
     "links": {
       "reportTool": "Forbered en anmeldelse",
@@ -16,8 +16,8 @@
       "guide": "Sådan anmelder du snyd i CS2"
     },
     "bullets": [
-      "Sagen gemmes med betalt sagsopfølgning",
-      "Opfølgning i 90 dage",
+      "Lav kladde",
+      "Gem sag gratis",
       "Du skal aldrig oplyse din Steam-adgangskode",
       "Anmeld kun noget, du selv har observeret"
     ],
@@ -50,36 +50,36 @@
           "d": "Indsæt et profillink eller et SteamID. Vi bekræfter kontoen via Steams officielle web-API og viser offentlige udelukkelser."
         },
         {
-          "t": "Indsend din anmeldelse",
-          "d": "Indsend selv anmeldelsen i spillet eller på Steam-profilen. Beskriv det, du har set."
+          "t": "Lav kladde",
+          "d": "2. Vælg, hvad du så"
         },
         {
-          "t": "Følg sagen",
-          "d": "Med betalt sagsopfølgning gemmes sagen på din konto. I 90 dage følger vi offentlige ændringer og giver besked, hvis der registreres en udelukkelse."
+          "t": "Send selv anmeldelsen",
+          "d": "Vælg det, du selv så. En gammel udelukkelse er ikke bevis for snyd."
         }
       ],
-      "note": "Vælg Mass Report, hvis du vil gemme sagen og følge udviklingen i 90 dage.",
+      "note": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
       "noteLink": "Åbn anmeldelsessiden"
     },
     "mass": {
-      "eyebrow": "Mass Report",
-      "title": "Sagsopfølgning og offentlige udelukkelser",
-      "lead": "Med den valgfrie betalingstjeneste kan du følge ændringer i Steams offentlige oplysninger om udelukkelser i 90 dage.",
+      "eyebrow": "Enhanced Report",
+      "title": "Forbered en anmeldelse",
+      "lead": "Log ind for at gemme din private sag gratis. Den betalte Enhanced Report giver et resumé til download og følger offentlige udelukkelser på Steam.",
       "cards": [
         {
-          "t": "Indsend anmeldelsen på Steam",
-          "d": "Du indsender selv anmeldelsen. CS2Police kan ikke love et bestemt udfald. Afgørelsen ligger hos Valve eller spiludvikleren."
+          "t": "Tjek profil",
+          "d": "Indsæt en Steam-profil eller et SteamID, og tjek navn og avatar."
         },
         {
-          "t": "Sagen gemmes på din konto",
-          "d": "Spiller, SteamID og begrundelse gemmes, når du opretter sagen, så du kan finde oplysningerne igen."
+          "t": "Lav kladde",
+          "d": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser."
         },
         {
-          "t": "Opfølgning i 90 dage",
-          "d": "Efter betaling kontrollerer vi i 90 dage, om en VAC-, spil- eller fællesskabsudelukkelse bliver synlig, og giver dig besked ved en ændring."
+          "t": "Enhanced Report",
+          "d": "Ændringer vises på dit kontrolpanel. E-mail kræver en bekræftet adresse og aktiverede beskeder. En ændring beviser ikke årsagen."
         }
       ],
-      "cta": "Åbn sagsopfølgning"
+      "cta": "Lav kladde"
     },
     "guides": {
       "eyebrow": "Vejledninger",
@@ -90,12 +90,12 @@
     "faqHead": {
       "eyebrow": "Ofte stillede spørgsmål",
       "title": "Spørgsmål og svar",
-      "lead": "Læs om anmeldelse af spillere og opfølgning på offentlige udelukkelser."
+      "lead": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser."
     },
     "faq": [
       {
         "q": "Er CS2Police en anmeldelsesbot?",
-        "a": "CS2Police hjælper med at forberede sagen. Du indsender selv anmeldelsen i spillet eller på Steam."
+        "a": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser."
       },
       {
         "q": "Hvem træffer afgørelsen?",
@@ -103,7 +103,7 @@
       },
       {
         "q": "Får jeg besked, hvis spilleren bliver udelukket?",
-        "a": "Med betalt opfølgning kontrollerer vi de offentlige oplysninger i 90 dage og giver besked ved en ny VAC-, spil- eller fællesskabsudelukkelse. Opfølgningen er en betalt funktion."
+        "a": "Log ind for at gemme din private sag gratis. Den betalte Enhanced Report giver et resumé til download og følger offentlige udelukkelser på Steam. Ændringer vises på dit kontrolpanel. E-mail kræver en bekræftet adresse og aktiverede beskeder. En ændring beviser ikke årsagen."
       },
       {
         "q": "Er CS2Police tilknyttet Valve, Steam eller politiet?",
@@ -1090,5 +1090,137 @@
     "title": "HLTV åbner afstemning om Årets Event med to Majors i opløbet",
     "description": "Fællesafstemningen tæller Köln og Singapore. Se, hvem der kan stemme, hvornår feltet snævres ind, og hvordan man sammenligner events ud over selve finalen.",
     "body": "Begge årets Counter-Strike Majors er med på åbningslisten til HLTV fællesskabets pris for Årets Event. Turneringen i Köln og den nyligt afsluttede konkurrence i Singapore er blandt de ti valgmuligheder i en afstemning, der åbnede den 16. december.\n\nFeltet tæller også stop i Porto, Krakow, Rio og Astana. Nomineringen markerer Rio og Esports World Cup som udvalgt af fællesskabet. Den særlige status forklarer, hvordan de fandt vej til listen. Nu står alle nominerede over for den samme første udskillelse.\n\n## Hvem vælger finalisterne\n\nHLTV begrænser afstemningen til aktive brugere, der meldte sig ind før nomineringerne blev offentliggjort. Opretter man en konto efter at have læst listen, er man ikke blandt de valgbare. Eksisterende medlemmer kan logge ind og finde stemmemodulet på den officielle afstemningsside nedenfor.\n\nFørste runde løber til og med 21. december og skærer feltet ned til tre. Anden stemmerunde foregår fra 27. december til månedens udgang. Tjek finalisterne, når afstemningen åbner igen – også selvom din favorit lå lunt i svinget i første runde. Anden runde afgør vinderen.\n\nResultatet offentliggøres ved prisuddelingen i Beograd den 9. januar. Indtil da viser en plads på shortlisten, at en turnering har klaret første afstemningsrunde. Det siger dog ikke meget om, hvor tilhængerne af de udgåede events vælger at lægge deres stemme.\n\n## Prøv at sammenligne en almindelig kamp\n\nEn tæt finale har tydelige fordele i highlights. For at udfordre formatet kan du vælge en gruppespilskamp fra hver af dine yndlingsevents og se nogle runder med stillingen skjult mellem klippene.\n\nKunne du følge en rotation før det første duelopgør? Forklarede replayet et afgørende spil, du missede, mens kameraet fulgte en anden spiller? Da udsendelsen returnerede efter en pause, kunne du så se, hvad hvert hold behøvede for at komme videre?\n\nDet er nyttige spørgsmål for seere, der stemmer hjemmefra. En tilskuer i arenaen lægger måske mere vægt på udsyn og stemning. Afstemningen lader den vurdering være op til hver enkelt stemme."
+  },
+  "/report-now": {
+    "title": "Anmeld en CS2-spiller – gratis værktøj",
+    "description": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
+    "crumb": "Forbered en anmeldelse",
+    "eyebrow": "Forbered en anmeldelse",
+    "h1": "Anmeld en CS2-spiller",
+    "step1": "1. Tjek profil",
+    "step1Lead": "Indsæt en Steam-profil eller et SteamID, og tjek navn og avatar.",
+    "step2": "2. Vælg, hvad du så",
+    "categories": [
+      {
+        "t": "Sigtelås",
+        "d": "Sigtet låser gentagne gange unaturligt på en modstander."
+      },
+      {
+        "t": "Vægsnyd",
+        "d": "Spilleren følger en skjult modstander uden synlige eller hørbare spor."
+      },
+      {
+        "t": "Andet snyd",
+        "d": "Mistanke om f.eks. ulovlig hjælp til bevægelse."
+      },
+      {
+        "t": "Sabotage",
+        "d": "Bevidst blokering eller skade på holdkammerater."
+      },
+      {
+        "t": "Krænkende kommunikation",
+        "d": "Krænkende tale, beskeder, navn eller avatar."
+      }
+    ],
+    "step3": "3. Send selv anmeldelsen",
+    "inGameTitle": "I kampen",
+    "inGame": [
+      "Hold Tab nede for at åbne resultattavlen.",
+      "Højreklik for at vise markøren.",
+      "Vælg spillerens navn og derefter anmeldelse.",
+      "Vælg den relevante kategori, og send anmeldelsen én gang."
+    ],
+    "profileTitle": "Fra Steam-profilen",
+    "profile": [
+      "Åbn spillerens officielle Steam-profil.",
+      "Tryk på de tre prikker øverst til højre.",
+      "Vælg at anmelde spilleren.",
+      "Ved snyd skal du vælge snyd i et spil og sende kontoen til gennemgang.",
+      "Angiv CS2, dato, bane og relevante runder, og send."
+    ],
+    "honesty": "Vælg det, du selv så. En gammel udelukkelse er ikke bevis for snyd.",
+    "faqTitle": "Ofte stillede spørgsmål",
+    "faqIntro": "Se {guide}, og læs om {bots}.",
+    "faqGuideLink": "Sådan anmelder du snyd i CS2",
+    "faqBotsLink": "Om anmeldelsesbots i CS2",
+    "faq": [
+      {
+        "q": "Er det gratis?",
+        "a": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser. Log ind for at gemme din private sag gratis. Den betalte Enhanced Report giver et resumé til download og følger offentlige udelukkelser på Steam."
+      },
+      {
+        "q": "Hvordan anmelder jeg en spiller?",
+        "a": "Hold Tab nede for at åbne resultattavlen. Højreklik for at vise markøren. Vælg spillerens navn og derefter anmeldelse. Vælg den relevante kategori, og send anmeldelsen én gang."
+      },
+      {
+        "q": "Kan jeg bruge et SteamID?",
+        "a": "Ja. Indsæt et SteamID64, og bekræft navn og profil."
+      },
+      {
+        "q": "Kan en anmeldelse garantere en udelukkelse?",
+        "a": "Nej. Kun Valve kan udstede en VAC-udelukkelse."
+      },
+      {
+        "q": "Hvilken kategori skal jeg vælge?",
+        "a": "Vælg det, du selv så. En gammel udelukkelse er ikke bevis for snyd."
+      },
+      {
+        "q": "Bruger I bots til anmeldelser?",
+        "a": "Nej. Vi forbereder kun en kladde og sender aldrig noget for dig."
+      }
+    ],
+    "lead": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
+    "massTitle": "Enhanced Report",
+    "massBody": "Log ind for at gemme din private sag gratis. Den betalte Enhanced Report giver et resumé til download og følger offentlige udelukkelser på Steam.",
+    "massCta": "Lav kladde"
+  },
+  "/guides/how-to-report-a-cheater-in-cs2": {
+    "title": "Sådan anmelder du snyd i CS2",
+    "description": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
+    "summary": "Brug resultattavlen under kampen, så du vælger spilleren fra den rigtige kamp. Notér runden, før du glemmer den.",
+    "sections": [
+      {
+        "heading": "1. Tjek profil",
+        "body": "Indsæt en Steam-profil eller et SteamID, og tjek navn og avatar. Ja. Indsæt et SteamID64, og bekræft navn og profil."
+      },
+      {
+        "heading": "I kampen",
+        "body": "Hold Tab nede for at åbne resultattavlen.\n\nHøjreklik for at vise markøren.\n\nVælg spillerens navn og derefter anmeldelse.\n\nVælg den relevante kategori, og send anmeldelsen én gang."
+      },
+      {
+        "heading": "Fra Steam-profilen",
+        "body": "Åbn spillerens officielle Steam-profil.\n\nTryk på de tre prikker øverst til højre.\n\nVælg at anmelde spilleren.\n\nVed snyd skal du vælge snyd i et spil og sende kontoen til gennemgang.\n\nAngiv CS2, dato, bane og relevante runder, og send."
+      },
+      {
+        "heading": "Hvilken kategori skal jeg vælge?",
+        "body": "**Sigtelås** — Sigtet låser gentagne gange unaturligt på en modstander.\n\n**Vægsnyd** — Spilleren følger en skjult modstander uden synlige eller hørbare spor.\n\n**Andet snyd** — Mistanke om f.eks. ulovlig hjælp til bevægelse.\n\n**Sabotage** — Bevidst blokering eller skade på holdkammerater.\n\n**Krænkende kommunikation** — Krænkende tale, beskeder, navn eller avatar."
+      },
+      {
+        "heading": "Kan en anmeldelse garantere en udelukkelse?",
+        "body": "Nej. Kun Valve kan udstede en VAC-udelukkelse. Ændringer vises på dit kontrolpanel. E-mail kræver en bekræftet adresse og aktiverede beskeder. En ændring beviser ikke årsagen."
+      },
+      {
+        "heading": "Bruger I bots til anmeldelser?",
+        "body": "Nej. Vi forbereder kun en kladde og sender aldrig noget for dig. Del aldrig SteamID eller anklager i chatten. Én præcis anmeldelse er nok."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Er det gratis?",
+        "a": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser. Log ind for at gemme din private sag gratis. Den betalte Enhanced Report giver et resumé til download og følger offentlige udelukkelser på Steam."
+      },
+      {
+        "q": "Hvordan anmelder jeg en spiller?",
+        "a": "Hold Tab nede for at åbne resultattavlen. Højreklik for at vise markøren. Vælg spillerens navn og derefter anmeldelse. Vælg den relevante kategori, og send anmeldelsen én gang."
+      },
+      {
+        "q": "Kan jeg bruge et SteamID?",
+        "a": "Ja. Indsæt et SteamID64, og bekræft navn og profil."
+      },
+      {
+        "q": "Kan en anmeldelse garantere en udelukkelse?",
+        "a": "Nej. Kun Valve kan udstede en VAC-udelukkelse."
+      }
+    ]
   }
 }

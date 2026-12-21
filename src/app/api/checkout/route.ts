@@ -11,7 +11,7 @@ export const GET = route(async () => {
 
 export const POST = route(async (req) => {
   const { user } = await requireUser();
-  const b = await body(req, z.object({ case: z.string().regex(/^CSP-[A-Z0-9]{6,16}$/), acceptTerms: z.literal(true) }));
-  const order = await createOrder(user, b.case);
+  const b = await body(req, z.object({ case: z.string().regex(/^CSP-[A-Z0-9]{6,16}$/), acceptTerms: z.literal(true), priceCents: z.number().int().positive(), days: z.number().int().positive() }));
+  const order = await createOrder(user, b.case, b);
   return json({ order: order.publicId, invoiceUrl: order.invoiceUrl }, 201);
 });
