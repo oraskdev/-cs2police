@@ -18,7 +18,7 @@ export default async function TranslationsPage({ searchParams }: { searchParams:
     <>
       <PageHead
         title="Translations"
-        lead="Localized pages by language. Machine translations are shown to visitors but are noindex, left out of hreflang and the languages sitemap. Mark a page reviewed only after a fluent person has checked it against the English page."
+        lead="Daily news can pass automated editorial review and remain labelled as machine translated. Staff decisions override automation. Mark a page reviewed only after a fluent person checks the full text."
       />
       <Card title="Coverage by language">
         <div className="table-wrap">

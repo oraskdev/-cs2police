@@ -238,7 +238,16 @@ export const handlers: Record<string, Handler> = {
     return { submitted: r.submitted.length + completed.length, failed: r.failed.length };
   },
 
-  "seo.inspect": async (payload) => payload.release ? runInspection({ release: true }) : runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 }),
+  "seo.inspect": async (payload) => {
+    if (Array.isArray(payload.news)) {
+      if (!await db.jobSchedule.count({ where: { enabled: true, type: "seo.inspect" } })) return { skipped: "disabled" };
+      const targets = payload.news.filter((u): u is string => typeof u === "string").slice(0, 25);
+      const result = await runInspection({ targets });
+      console.info("News inspection", payload.phase, JSON.stringify(result));
+      return result;
+    }
+    return payload.release ? runInspection({ release: true }) : runInspection({ limit: typeof payload?.limit === "number" ? Math.min(Math.max(1, payload.limit), 200) : 30 });
+  },
   "seo.audit": async (payload) => {
     if (!payload.release) return runAudit();
     const urls = Array.isArray(payload.changed) ? payload.changed.filter((u): u is string => typeof u === "string") : [];

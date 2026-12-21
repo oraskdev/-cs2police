@@ -1,4 +1,4 @@
-import { readyNews } from "./news-translations";
+import { readyNews, activeEditorialReviews } from "./news-translations";
 /**
  * Translation review status (spec section 30).
  *
@@ -14,7 +14,7 @@ import { hasPage } from "@/i18n/content";
 
 export const REVIEW_STATUSES = ["machine", "reviewed"] as const;
 export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
-export type ReviewEntry = { status: ReviewStatus; source: "database" | "manifest"; note?: string | null; reviewerName?: string | null; updatedAt?: Date | null };
+export type ReviewEntry = { automated?: boolean; status: ReviewStatus; source: "database" | "manifest"; note?: string | null; reviewerName?: string | null; updatedAt?: Date | null };
 
 const key = (locale: string, path: string) => `${locale} ${path}`;
 
@@ -37,17 +37,35 @@ export async function reviewMap(): Promise<Map<string, ReviewEntry>> {
   const map = new Map<string, ReviewEntry>();
   for (const l of PREFIXED_LOCALES) for (const p of LOCALIZED_PATHS) map.set(key(l, p), { status: manifestStatus(l, p), source: "manifest" });
   const rows = await db.translationReview.findMany().catch(() => null);
+  // Never infer editorial clearance if we could not read staff overrides.
+  if (rows) {
+    for (const r of await activeEditorialReviews().catch(() => { console.warn("Editorial decisions unavailable"); return []; })) {
+      const path = "/news/" + r.slug;
+      const id = key(r.locale, path);
+      if (map.get(id)?.status === "reviewed") continue;
+      map.set(id, { status: "reviewed", automated: true, source: "database", reviewerName: "Automated editorial review",
+        note: r.note, updatedAt: r.reviewedAt });
+    }
+  }
   const dynamic = (rows ?? []).filter(r => r.path.startsWith("/news/") && isPrefixedLocale(r.locale) && !hasPage(r.locale, r.path));
   const ready = new Map((await readyNews(undefined, dynamic.map(r => r.path.slice(6))).catch(() => []))
     .map(r => [key(r.locale, "/news/" + r.slug), r.readyAt]));
   for (const r of rows ?? []) {
     const generated = ready.get(key(r.locale, r.path));
+    if (r.status !== "reviewed" && map.get(key(r.locale, r.path))?.automated) {
+      map.set(key(r.locale, r.path), { status: "machine", source: "database", note: r.note, reviewerName: r.reviewerName, updatedAt: r.updatedAt });
+      continue;
+    }
     if (!isPrefixedLocale(r.locale) || (!hasPage(r.locale, r.path) && (!generated || generated > r.updatedAt))) continue;
     map.set(key(r.locale, r.path), { status: r.status === "reviewed" ? "reviewed" : "machine", source: "database", note: r.note, reviewerName: r.reviewerName, updatedAt: r.updatedAt });
   }
   // A failed read is not cached for long, so a database blip does not hide approvals for 30 seconds.
   cache = { at: rows ? Date.now() : Date.now() - TTL + 2_000, map };
   return map;
+}
+
+export async function reviewEntry(locale: PrefixedLocale, path: string) {
+  return (await reviewMap()).get(key(locale, path));
 }
 
 export async function reviewStatus(locale: PrefixedLocale, path: string): Promise<ReviewStatus> {

@@ -2015,3 +2015,20 @@ model EmailLoginCode {
 
   @@index([expiresAt])
 }
+
+/// Automated daily editorial pass. Originals stay intact and staff decisions take precedence.
+model NewsLanguageReview {
+  slug        String
+  locale      String
+  sourceHash  String
+  draftHash   String
+  status      String    @default("PENDING")
+  attempts    Int       @default(0)
+  runAt       DateTime  @default(now())
+  corrected   Json?
+  note        String?
+  reviewedAt  DateTime?
+
+  @@id([slug, locale, sourceHash, draftHash])
+  @@index([status, runAt])
+}

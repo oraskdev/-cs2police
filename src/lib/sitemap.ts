@@ -32,17 +32,21 @@ export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 /** Skin and sticker reference pages are listed in numbered chunks (skins-1, skins-2 … stickers-1 …). */
 export const CATALOG_CHUNK = 5000;
+const LANGUAGE_CHUNK = 10000;
+const LANGUAGE_NAME = /^languages(?:-([2-9]|[1-9]\d{1,3}))?$/;
 const CHUNK_RE = /^(skins|stickers)-([1-9]\d{0,3})$/;
 
 /** Every child sitemap that currently exists: the fixed sections plus one per catalogue chunk with at least one URL. */
 export async function sitemapChildren(): Promise<string[]> {
   const cat = await indexableCatalog();
   const chunks = (prefix: string, n: number) => Array.from({ length: Math.ceil(n / CATALOG_CHUNK) }, (_, i) => `${prefix}-${i + 1}`);
-  return [...SITEMAP_NAMES, ...chunks("skins", cat.skin.length), ...chunks("stickers", cat.sticker.length)];
+  const parts = Math.ceil((await reviewedPages()).length / LANGUAGE_CHUNK);
+  const extra = Array.from({ length: Math.max(0, parts - 1) }, (_, i) => "languages-" + (i + 2));
+  return [...SITEMAP_NAMES, ...extra, ...chunks("skins", cat.skin.length), ...chunks("stickers", cat.sticker.length)];
 }
 
 export function isSitemapName(name: string): boolean {
-  return (SITEMAP_NAMES as readonly string[]).includes(name) || CHUNK_RE.test(name);
+  return (SITEMAP_NAMES as readonly string[]).includes(name) || LANGUAGE_NAME.test(name) || CHUNK_RE.test(name);
 }
 
 const STATIC_PAGES: [string, string][] = [
@@ -56,6 +60,18 @@ const STATIC_PAGES: [string, string][] = [
 /** Every provider uses the same eligibility and canonical URL rules as the public XML. */
 async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDiscovery>>): Promise<(SitemapUrl & SourceUrl)[]> {
   const o = env.origin;
+  const languages = LANGUAGE_NAME.exec(name);
+  if (languages) {
+    const start = (Number(languages[1] ?? 1) - 1) * LANGUAGE_CHUNK;
+    const pages = (await reviewedPages()).sort((a, b) =>
+      (a.updatedAt?.getTime() ?? 0) - (b.updatedAt?.getTime() ?? 0) ||
+      a.path.localeCompare(b.path) || a.locale.localeCompare(b.locale));
+    return pages.slice(start, start + LANGUAGE_CHUNK).map(p => ({
+      loc: o + localizedPath(p.locale, p.path), revision: [CONTENT[p.locale][p.path], p.updatedAt],
+      ...(p.path.startsWith("/news/") ? { image: o + newsImage(p.path.slice(6)) } : {}),
+      ...(p.updatedAt ? { lastmod: p.updatedAt.toISOString().slice(0, 10) } : {}),
+    }));
+  }
   const chunk = CHUNK_RE.exec(name);
   if (chunk) {
     const kind = chunk[1] === "skins" ? "skin" : "sticker";
@@ -151,9 +167,6 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
       ];
     }
     // Sections that exist in the plan but have no quality-passed pages yet stay valid and empty.
-    // Localized pages (spec section 30): only translations a person has reviewed. Machine translations are noindex.
-    case "languages":
-      return (await reviewedPages()).map((p) => ({ loc: `${o}${localizedPath(p.locale, p.path)}`, revision: [CONTENT[p.locale][p.path], p.updatedAt], ...(p.updatedAt ? { lastmod: p.updatedAt.toISOString().slice(0, 10) } : {}) }));
     case "settings":
       return [];
     default:

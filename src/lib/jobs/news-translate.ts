@@ -1,3 +1,4 @@
+import { scheduleReviews } from "./news-review";
 import type { NewsTranslation } from "@prisma/client";
 import { LOCALE_INFO, isPrefixedLocale, type PrefixedLocale } from "@/i18n/config";
 import { db } from "../db";
@@ -192,6 +193,9 @@ async function translate(job: NewsTranslation) {
     const text = restore(JSON.parse(raw));
     await db.newsTranslation.updateMany({ where, data: { ...text, status: "READY", lastError: null, readyAt: new Date() } });
     console.info("Daily translation ready", locale, slug);
+    const info = item.provenance;
+    if (info && typeof info === "object" && !Array.isArray(info) && typeof info.edition === "string")
+      await scheduleReviews(info.edition, [item], locale).catch(() => console.warn("Editorial scheduling failed", locale, slug));
   } catch (err) {
     const message = err instanceof Error ? err.message : "";
     const reason = /^(HTTP \d{3}|missing text or token s\d+|unexpected markup or number s\d+|incomplete unit s\d+|wrong language script|changed links|English fallback|empty translation)$/.test(message) ? message : "translation unavailable";

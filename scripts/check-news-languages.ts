@@ -7,9 +7,11 @@ import { NEWS_AUTHOR, newsImage } from "../src/lib/news-media";
 
 const origin = "https://cs2police.com";
 const day = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const requireReview = process.argv.includes("--require-reviewed");
 async function get(path: string) {
   const response = await fetch(origin + path, { redirect: "error", signal: AbortSignal.timeout(25000) });
   if (!response.ok) throw new Error("HTTP " + response.status);
+  if (requireReview) assert(!/noindex|\bnone\b/i.test(response.headers.get("x-robots-tag") ?? ""), "robots header");
   return response.text();
 }
 async function main() {
@@ -18,7 +20,19 @@ async function main() {
   const stories: { slug: string; title: string; description: string; body: string; sourceUrl: string }[] =
     (await Promise.all([day + ".json", ...files].map(async file => JSON.parse(await readFile("content/news/" + file, "utf8"))))).flat();
   const queue = [...LOCALES];
-  let passed = 0;
+  let passed = 0, approved = 0;
+  const listed = new Set<string>();
+  if (requireReview) {
+    const index = await get("/sitemap.xml");
+    const sections = [...index.matchAll(/<loc>https:\/\/cs2police\.com(\/sitemaps\/languages(?:-\d+)?\.xml)<\/loc>/g)];
+    assert(sections.length, "missing languages sitemap");
+    for (const [, section] of sections) {
+      for (const [, url] of (await get(section)).matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        assert(!listed.has(url), "duplicate sitemap URL " + url);
+        listed.add(url);
+      }
+    }
+  }
   const failures: string[] = [];
   async function worker() {
     for (let l = queue.shift(); l; l = queue.shift()) {
@@ -42,7 +56,20 @@ async function main() {
           assert(body.replace(/<[^>]*>/g, "").length > story.body.length * 0.16, "short or missing body");
           if (locale !== "en") {
             assert(ld.headline !== story.title && ld.description !== story.description, "English fallback");
-            if (article.includes('data-translation="machine"')) assert(/name="robots" content="[^"]*noindex/.test(html), "review policy");
+            const reviewed = !article.includes('data-translation="machine"') || article.includes('data-editorial-review="approved"');
+            const blocked = /name="(?:robots|googlebot)" content="[^"]*(?:noindex|\bnone\b)/i.test(html);
+            assert(reviewed !== blocked, "review policy");
+            if (requireReview) assert(reviewed && listed.has(origin + path), "pending review or absent from sitemap");
+            if (reviewed) approved++;
+          }
+          if (requireReview) {
+            const alternatives = [...html.matchAll(/<link [^>]+hreflang="[^"]+"[^>]*>/gi)].map(([tag]) =>
+              [tag.match(/hreflang="([^"]+)"/i)?.[1], tag.match(/href="([^"]+)"/)?.[1]] as const);
+            const cluster = new Map(alternatives);
+            assert(cluster.get("x-default") === origin + original, "missing default");
+            for (const lang of LOCALES) {
+              assert(cluster.get(LOCALE_INFO[lang].hreflang) === origin + localizedPath(lang, original), "missing hreflang " + lang);
+            }
           }
           for (const lang of LOCALES) assert(article.includes('href="' + localizedPath(lang, original) + '"'), "missing switch link " + lang);
           passed++;
@@ -51,7 +78,7 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: 3 }, worker));
-  console.log({ day, articles: stories.length, languages: LOCALES.length, passed, missing: failures.length });
+  console.log({ day, articles: stories.length, languages: LOCALES.length, passed, approved, missing: failures.length });
   if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }
 }
 void main();

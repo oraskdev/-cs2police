@@ -71,5 +71,43 @@ export async function translatedStories(locale: PrefixedLocale, items: Original[
       if (title && description && body && missing.get(slug) === sourceHash) texts.set(slug, { title, description, body });
     }
   }
+  if (texts.size) {
+    const edits = await db.newsLanguageReview.findMany({
+      where: { locale, status: "APPROVED", slug: { in: [...texts.keys()] }, corrected: { not: Prisma.DbNull } },
+      select: { slug: true, sourceHash: true, draftHash: true, corrected: true },
+    });
+    const hashes = new Map(items.map(item => [item.slug, storyHash(item)]));
+    for (const edit of edits) {
+      const draft = texts.get(edit.slug);
+      if (draft && edit.sourceHash === hashes.get(edit.slug) && edit.draftHash === storyHash(draft)) {
+        texts.set(edit.slug, edit.corrected as StoryText);
+      }
+    }
+  }
   return texts;
+}
+
+// An approval applies only to the exact source and effective draft seen by the editor.
+// Dictionary copies take precedence over generated copies, including after a repair.
+export async function activeEditorialReviews() {
+  const rows = await db.$queryRaw<{
+    slug: string; locale: string; sourceHash: string; draftHash: string;
+    generatedHash: string | null; reviewedAt: Date; note: string | null;
+  }[]>(Prisma.sql`
+    SELECT r.slug, r.locale, r."sourceHash", r."draftHash", r."reviewedAt", r.note,
+      encode(sha256(convert_to(t.title || chr(31) || t.description || chr(31) || t.body, 'UTF8')), 'hex') AS "generatedHash"
+    FROM "NewsLanguageReview" r
+    JOIN "ContentItem" c ON c.slug=r.slug AND c.type='NEWS' AND c.locale='en'
+    LEFT JOIN "NewsTranslation" t ON t.slug=r.slug AND t.locale=r.locale
+      AND t.status='READY' AND t."sourceHash"=r."sourceHash"
+    WHERE r.status='APPROVED' AND c.status='PUBLISHED' AND c."outdatedFlag" IS NULL AND NOT c.noindex
+      AND (c."canonicalOverride" IS NULL OR c."canonicalOverride"='/news/' || c.slug)
+      AND r."sourceHash"=encode(sha256(convert_to(c.title || chr(31) || c.description || chr(31) || c.body, 'UTF8')), 'hex')
+  `);
+  return rows.filter(r => {
+    if (!isPrefixedLocale(r.locale)) return false;
+    const source = newsSource(r.slug);
+    const draft = source && storyHash(source) === r.sourceHash && dictionaryStory({ ...source, slug: r.slug }, r.locale);
+    return r.draftHash === (draft ? storyHash(draft) : r.generatedHash);
+  });
 }

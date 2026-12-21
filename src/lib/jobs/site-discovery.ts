@@ -82,6 +82,20 @@ export async function discoverSite(job: Job) {
   if (enabled.has("seo.inspect") && job.idempotencyKey?.startsWith("discovery:")) {
     await enqueue("seo.inspect", { release: true }, { idempotencyKey: group + ":inspect" });
   }
+  if (enabled.has("seo.inspect")) {
+    // One immediate sample per changed language. Give Google time to crawl before
+    // checking the entire batch in small groups alongside the normal rotation.
+    const news = urls.filter(url => /^\/[a-z]{2}\/news\/[a-z0-9-]+$/.test(new URL(url).pathname));
+    const sample = [...new Map(news.map(url => [new URL(url).pathname.split("/")[1], url])).values()];
+    if (sample.length) {
+      await enqueue("seo.inspect", { news: sample, phase: "initial" }, { idempotencyKey: group + ":news" });
+      for (let i = 0; i < Math.min(news.length, 450); i += 25) {
+        await enqueue("seo.inspect", { news: news.slice(i, i + 25), phase: "follow-up" }, {
+          idempotencyKey: group + ":news:" + i, runAt: new Date(now.getTime() + 48 * 3600000 + i * 2400),
+        });
+      }
+    }
+  }
   console.info("Search discovery scan", JSON.stringify(summary));
   return summary;
 }

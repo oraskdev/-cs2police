@@ -27,7 +27,7 @@ export function revise<T extends SourceUrl>(name: string, rows: T[], origin: str
       throw new Error("Invalid canonical sitemap URL in " + name);
     }
     const key = digest(path);
-    const signature = digest([templateFor(path, name === "languages"), applied[path], row.lastmod, row.revision]);
+    const signature = digest([templateFor(path, name.startsWith("languages")), applied[path], row.lastmod, row.revision]);
     const last = previous?.[key];
     const same = last?.slice(0,24) === signature;
     if (previous && !same) changed.push(path);

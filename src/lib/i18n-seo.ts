@@ -4,7 +4,7 @@
  * Rules:
  * - Reviewed translation: indexable, self-referencing canonical, full reciprocal hreflang cluster (English, every
  *   reviewed locale, x-default → English), localized title/description and og:locale.
- * - Machine translation: rendered for people, but noindex,follow, no hreflang, not in any sitemap.
+ * - Pending or held translation: rendered for people, but noindex,follow, no hreflang, not in any sitemap.
  * - English pages keep their canonical; their hreflang list gains only the reviewed locales.
  */
 import type { Metadata } from "next";
