@@ -30,6 +30,14 @@ it("binds automatic approval, sitemap presence and corrections to the exact copi
   await scheduleReviews(file, [source]);
   expect(await db.newsLanguageReview.count({ where: { slug } })).toBe(1);
   expect(await reviewedLocales(path)).toEqual([]);
+  await db.newsLanguageReview.updateMany({ where: { slug }, data: { status: "STALE", note: "draft changed" } });
+  await db.newsTranslation.updateMany({ where: { slug }, data: { title: "Edición diferente" } });
+  await scheduleReviews(file, [source]);
+  expect(await db.newsLanguageReview.count({ where: { slug, status: "STALE" } })).toBe(1);
+  await db.newsTranslation.updateMany({ where: { slug }, data: draft });
+  await scheduleReviews(file, [source]);
+  expect(await db.newsLanguageReview.count({ where: { slug, status: "PENDING", note: "revision:" } })).toBe(1);
+  await db.newsLanguageReview.deleteMany({ where: { slug, draftHash: { not: storyHash(draft) } } });
   await db.newsLanguageReview.updateMany({ where: { slug }, data: { status: "APPROVED", corrected, reviewedAt: new Date() } });
   clearReviewCache();
   expect(await reviewEntry(locale, path)).toMatchObject({ automated: true, status: "reviewed" });

@@ -41,6 +41,22 @@ export async function scheduleReviews(file: string, articles: (StoryText & { slu
   if (!jobs.length) return;
   const { count } = await db.newsLanguageReview.createMany({ data: jobs, skipDuplicates: true });
   if (count) console.info("Editorial reviews queued", file, count);
+  // A draining server can see a job for a newer dictionary before it exits.
+  // Resume only mismatches whose exact drafts are now available. No staff
+  // holds, editorial holds, active claims or completed approvals are changed.
+  if (!only) {
+    const stale = await db.newsLanguageReview.findMany({
+      where: { status: "STALE", slug: { in: [...originals.keys()] }, note: { in: ["draft unavailable", "draft changed"] } },
+      select: { slug: true, locale: true, sourceHash: true, draftHash: true, attempts: true },
+    });
+    for (const row of stale) {
+      if (!jobs.some(j => j.slug === row.slug && j.locale === row.locale
+          && j.sourceHash === row.sourceHash && j.draftHash === row.draftHash)) continue;
+      const resumed = await db.newsLanguageReview.updateMany({ where: { ...row, status: "STALE" },
+        data: { status: "PENDING", attempts: 1, note: "revision:", runAt: new Date() } });
+      if (resumed.count) console.info("Editorial review resumed", row.locale, row.slug);
+    }
+  }
 }
 
 const format = { type: "json_schema", name: "editorial_pass", strict: true, schema: {
@@ -103,9 +119,17 @@ async function review(job: NewsLanguageReview) {
   const text = dictionaryStory(item, locale) ?? await db.newsTranslation.findFirst({
     where: { slug, locale, sourceHash, status: "READY" },
   });
-  if (!text?.title || !text.description || !text.body) return finish("STALE", "draft unavailable");
+  const mismatch = (reason: string) => {
+    if (attempts > 3) return finish("STALE", reason);
+    // Preserve the review stage and allow the new release time to take over.
+    // The failed match made no provider request.
+    return db.newsLanguageReview.updateMany({ where, data: {
+      status: "PENDING", runAt: new Date(Date.now() + 180000), note: job.note,
+    } });
+  };
+  if (!text?.title || !text.description || !text.body) return mismatch("draft unavailable");
   const draft = { title: text.title, description: text.description, body: text.body };
-  if (storyHash(draft) !== draftHash) return finish("STALE", "draft changed");
+  if (storyHash(draft) !== draftHash) return mismatch("draft changed");
   let copy: StoryText;
   try {
     copy = await edit(item, draft, job);
