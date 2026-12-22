@@ -13,7 +13,7 @@ const illustrationLabel: Record<string, string> = {
   da: "AI-illustration", hu: "MI-illusztráció",
 };
 
-function Stamp({ date, lang }: { date: Date; lang: string }) {
+export function Stamp({ date, lang }: { date: Date; lang: string }) {
   const text = date.toLocaleString(lang, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC", hourCycle: "h23" });
   return <time dateTime={date.toISOString()} dir="auto">{text} UTC</time>;
 }
@@ -42,7 +42,7 @@ export function NewsHeader({ item, lang = "en", label = "Published" }: { item: S
   </>;
 }
 
-export function NewsCard({ item, href, lang = "en" }: { item: Story; href: string; lang?: string }) {
+export function NewsCard({ item, href, lang = "en", sharedByline = false }: { item: Story; href: string; lang?: string; sharedByline?: boolean }) {
   const category = item.category === "explainer" ? "Explainer" : item.category === "analysis" ? "Analysis" : "";
   return <Link href={href} prefetch={false} className="panel panel-hover flex h-full min-w-0 flex-col overflow-hidden">
     <Image unoptimized loading="lazy" src={newsImage(item.slug, true)} alt="" width={480} height={270} className="aspect-video w-full object-cover object-top" />
@@ -50,10 +50,10 @@ export function NewsCard({ item, href, lang = "en" }: { item: Story; href: strin
       {lang === "en" && category && <span className="eyebrow mb-2">{category}</span>}
       <h2 className="display text-lg font-semibold leading-snug">{item.title}</h2>
       <p className="mt-2 grow text-sm text-mute">{item.description}</p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-line pt-3 text-xs text-mute">
+      {!sharedByline && <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-line pt-3 text-xs text-mute">
         <span className="font-semibold text-blue-2">{NEWS_AUTHOR}</span>
         <Stamp date={item.publishedAt ?? item.createdAt} lang={lang} />
-      </div>
+      </div>}
     </div>
   </Link>;
 }

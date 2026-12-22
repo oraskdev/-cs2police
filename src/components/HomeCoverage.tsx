@@ -5,35 +5,47 @@ import { getT } from "@/i18n/messages";
 import { localizedPath } from "@/i18n/pages";
 import { predictionText } from "@/i18n/predictions";
 import { NEWS_INDEX } from "@/i18n/sources";
-import { publishedNews } from "@/lib/content";
+import { homeHighlights, sharedPublication } from "@/lib/home-news";
+import { NEWS_AUTHOR } from "@/lib/news-media";
 import { db } from "@/lib/db";
 import { readyNews, translatedStories } from "@/lib/news-translations";
 import { HUB } from "@/lib/predictions/plan";
-import { NewsCard } from "./News";
+import { NewsCard, Stamp } from "./News";
 import { SectionHead } from "./ui";
 
-async function localizedNews(locale: PrefixedLocale) {
+async function newsSlugs(locale: PrefixedLocale) {
   const slugs = availablePaths(locale)
     .filter((path) => path.startsWith("/news/"))
     .map((path) => path.slice(6));
   for (const row of await readyNews(locale)) slugs.push(row.slug);
+  return slugs;
+}
+
+async function highlights(locale: Locale) {
+  const slugs = locale === "en" ? undefined : await newsSlugs(locale);
   const items = await db.contentItem.findMany({
-    where: { type: "NEWS", status: "PUBLISHED", locale: "en", outdatedFlag: null, slug: { in: slugs } },
+    where: { type: "NEWS", status: "PUBLISHED", locale: "en", outdatedFlag: null, slug: slugs ? { in: slugs } : undefined },
     orderBy: [{ publishedAt: "desc" }, { slug: "asc" }],
-    take: 6,
+    take: 36,
+    select: { id: true, slug: true, category: true, title: true, description: true, publishedAt: true, createdAt: true, updatedAt: true, body: locale !== "en" },
   });
+  const covers = await db.newsImage.findMany({
+    where: { slug: { in: items.map(item => item.slug) } },
+    select: { slug: true, createdAt: true },
+  });
+  if (locale === "en") return homeHighlights(items, covers);
   const translations = await translatedStories(locale, items);
-  return items
+  return homeHighlights(items
     .flatMap((item) => {
       const text = translations.get(item.slug);
       return text ? [{ ...item, title: text.title, description: text.description }] : [];
-    })
-    .slice(0, 3);
+    }), covers);
 }
 
 export async function HomeCoverage({ locale = "en" }: { locale?: Locale }) {
   const en = locale === "en";
-  const news = en ? await publishedNews(3) : await localizedNews(locale).catch(() => []);
+  const news = await highlights(locale).catch(() => []);
+  const publication = sharedPublication(news);
   const copy = en ? NEWS_INDEX : pageContent(locale, "/news", NEWS_INDEX);
   const t = getT(locale);
   const label = t("nav:/news", "News");
@@ -54,15 +66,25 @@ export async function HomeCoverage({ locale = "en" }: { locale?: Locale }) {
           {label}
         </h2>
         {news.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-3">
-            {news.map((item) => (
-              <NewsCard
-                key={item.id}
-                href={localizedPath(locale, "/news/" + item.slug)}
-                item={item}
-                lang={locale}
-              />
-            ))}
+          <div>
+            {publication && (
+              <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-mute">
+                <span className="font-semibold text-blue-2">{NEWS_AUTHOR}</span>
+                <span aria-hidden="true">·</span>
+                <Stamp date={publication} lang={locale} />
+              </div>
+            )}
+            <div className="grid gap-3 md:grid-cols-3">
+              {news.map((item) => (
+                <NewsCard
+                  key={item.id}
+                  href={localizedPath(locale, "/news/" + item.slug)}
+                  item={item}
+                  lang={locale}
+                  sharedByline={!!publication}
+                />
+              ))}
+            </div>
           </div>
         ) : (
           <p className="panel p-5 text-mute">
