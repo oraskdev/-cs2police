@@ -44,6 +44,30 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
   const path = usePathname();
   const me = useMe();
   const btn = useRef<HTMLButtonElement>(null);
+  // Keep every primary link in server HTML. On wide screens with longer translations,
+  // move trailing links into the existing menu when the actual font no longer fits.
+  useEffect(() => {
+    const menu = btn.current?.parentElement;
+    const primary = menu?.closest("header")?.querySelector<HTMLElement>("[data-header-nav]");
+    const list = primary?.querySelector("ul");
+    if (!menu || !primary || !list) return;
+    const links = Array.from(list.children) as HTMLElement[];
+    const fit = () => {
+      menu.style.display = "";
+      for (const link of links) link.hidden = false;
+      if (!primary.clientWidth || list.offsetWidth <= primary.clientWidth) return;
+      menu.style.display = "block";
+      for (const link of [...links].reverse()) {
+        if (list.offsetWidth <= primary.clientWidth) break;
+        link.hidden = true;
+      }
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(primary);
+    observer.observe(list);
+    fit();
+    return () => observer.disconnect();
+  }, [nav]);
   const t = useT();
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {

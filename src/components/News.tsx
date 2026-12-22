@@ -43,7 +43,8 @@ export function NewsHeader({ item, lang = "en", label = "Published" }: { item: S
 }
 
 export function NewsCard({ item, href, lang = "en", sharedByline = false }: { item: Story; href: string; lang?: string; sharedByline?: boolean }) {
-  const category = item.category === "explainer" ? "Explainer" : item.category === "analysis" ? "Analysis" : "";
+  const category = item.category === "explainer" ? "Explainer" : item.category === "analysis" ? "Analysis"
+    : item.category === "tournament-news" ? "Esports" : item.category === "patch-notes" ? "Patch notes" : "News";
   return <Link href={href} prefetch={false} className="panel panel-hover flex h-full min-w-0 flex-col overflow-hidden">
     <Image unoptimized loading="lazy" src={newsImage(item.slug, true)} alt="" width={480} height={270} className="aspect-video w-full object-cover object-top" />
     <div className="flex grow flex-col p-5">

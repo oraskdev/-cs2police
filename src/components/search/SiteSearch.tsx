@@ -191,8 +191,8 @@ export function SiteSearch({ renderIcon }: { renderIcon?: (doc: SearchDoc) => Re
     <>
       <button type="button" onClick={() => setOpen(true)} onMouseEnter={prefetch} onFocus={prefetch} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" className="btn btn-ghost btn-sm !min-h-11 !px-3" data-testid="site-search-button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <span className="sr-only sm:not-sr-only">{t("search.button", "Search")}</span>
-        <kbd aria-hidden="true" className="mono hidden rounded border border-line-2 px-1.5 text-[.7rem] text-dim xl:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <span className="sr-only">{t("search.button", "Search")}</span>
+        <kbd aria-hidden="true" className="mono hidden rounded border border-line-2 px-1.5 text-[.7rem] text-mute xl:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
       {open && createPortal(
         <div className="fixed inset-0 z-[60] flex items-start justify-center bg-[rgba(5,9,16,.74)] p-3 pt-[7vh] backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
