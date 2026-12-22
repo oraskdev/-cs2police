@@ -44,6 +44,7 @@ export const env = {
   get anthropicApiKey() { return opt("ANTHROPIC_API_KEY"); },
   get openaiApiKey() { return opt("OPENAI_API_KEY"); },
   get pandaScoreToken() { return opt("PANDASCORE_API_TOKEN"); },
+  get ownerAlertEmail() { return opt("CS2POLICE_ALERT_EMAIL"); },
   get resendApiKey() { return opt("RESEND_API_KEY"); },
   get emailFrom() { return opt("EMAIL_FROM") ?? "CS2Police <notices@cs2police.com>"; },
   /** Web Push (VAPID). The public key is not secret (browsers need it); the private key is. All three must be set. */

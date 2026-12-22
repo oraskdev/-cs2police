@@ -115,6 +115,33 @@ Schedules that came due during the pause run once after resuming, not once per m
 
 ## Monitoring and alerts
 
+### Owner health checks
+
+The in-process production worker starts the monitor when `CS2POLICE_ALERT_EMAIL` is set.
+Set this service-only variable to one private owner mailbox, then redeploy. Remove it and
+redeploy to stop the direct checks and email. Configure `RESEND_API_KEY` and a verified
+`EMAIL_FROM`. No address belongs in the source tree. The admin job pause and marketing
+preferences do not pause these operational checks. They use independent timers so queue
+backlogs and database outages cannot block the alert loop.
+
+- The database check runs every ten seconds with a four-second timeout. After a failure
+  it waits 1.5 seconds and tries again. Two failures trigger an email. The running process
+  suppresses further notices for the same outage once accepted and sends a recovery notice.
+  A restart resets the in-memory incident state. Render failure notifications and the
+  independent ChatGPT incident task cover gaps when the process itself is down.
+- Every 15 minutes the worker reads finalized Google web property totals and sitemap
+  health. It compares one day and three days with the same weekdays one week earlier.
+  The thresholds are a 50% fall in impressions (baseline at least 100) or clicks (at
+  least 20), or a five-place worsening in average position (at least 100 impressions
+  in both periods). Missing days do not count as zero. Missing or over-four-day-old
+  reports, sitemap errors and access failures also trigger notices. Identical Google
+  warnings use a per-day idempotency key and may repeat on a new UTC day.
+- Check private Render application logs for `CS2Police monitor started`,
+  `CS2Police search health`, `CS2Police database down`, `CS2Police database recovered`
+  and `CS2Police owner alert`. An accepted email means the provider accepted the
+  request. Check delivery events separately if mail is missing. Search logs are
+  aggregate only. Never copy credentials, email addresses or raw logs into reports.
+
 ### What the application records
 
 - **Error log** (`ErrorLog`, shown redacted on `/admin/system`, kept 60 days). Kinds: `api` (unhandled error in a

@@ -1,3 +1,4 @@
+import { startHealthMonitor } from "./health-monitor";
 import { startEditorialReviews } from "./news-review";
 import { startNewsTranslations } from "./news-translate";
 import { randomUUID } from "node:crypto";
@@ -145,6 +146,7 @@ let started = false;
 export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: number } = {}) {
   if (started) return;
   started = true;
+  const stopHealthMonitor = startHealthMonitor();
   const pollMs = opts.pollMs ?? 5000;
   let stopping = false;
   startNewsTranslations(() => stopping);
@@ -170,5 +172,5 @@ export function startWorker(handlers: Record<string, Handler>, opts: { pollMs?: 
     }
   };
   void loop();
-  process.once("SIGTERM", () => { stopping = true; clearInterval(timer); });
+  process.once("SIGTERM", () => { stopping = true; stopHealthMonitor(); clearInterval(timer); });
 }
