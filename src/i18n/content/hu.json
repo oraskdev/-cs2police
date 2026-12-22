@@ -1201,12 +1201,12 @@
   },
   "/guides/how-to-report-a-cheater-in-cs2": {
     "title": "Hogyan jelenthetsz csalást a CS2-ben?",
-    "description": "Készíts ingyenes privát vázlatot. A bejelentést te küldöd el a Steamen vagy a CS2-ben. A CS2Police nem küld bejelentést és nem garantál kitiltást.",
+    "description": "Így jelenthetsz egy játékost a CS2 eredményjelzőjén, választhatsz megfelelő kategóriát, és jegyezheted fel a kör adatait a Steam-bejelentéshez.",
     "summary": "A meccs közben az eredményjelzőről válaszd ki a játékost, így kisebb az esélye a téves azonosításnak. Jegyezd fel az érintett kört.",
     "sections": [
       {
         "heading": "1. Profil ellenőrzése",
-        "body": "Illeszd be a Steam-profilt vagy SteamID-t, majd ellenőrizd a nevet és az avatárt. Igen. Írd be a SteamID64-et, majd ellenőrizd a nevet és a profilt."
+        "body": "Hasonlítsd össze a játékos SteamID64 azonosítóját a meccsen megnyitott profil adataival. Több játékosnak is lehet azonos neve és profilképe."
       },
       {
         "heading": "Meccs közben",

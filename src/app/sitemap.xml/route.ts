@@ -12,6 +12,7 @@ export async function GET() {
   const parts = [];
   for (const n of await sitemapChildren()) {
     const urls = await sitemapUrls(n);
+    if (!urls.length) continue;
     parts.push({ n, last: urls.map((u) => u.lastmod).filter(Boolean).sort().pop() });
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts

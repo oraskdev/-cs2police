@@ -152,11 +152,10 @@ async function buildReport(siteUrl: string): Promise<GscResult> {
 
 export type SubmitRecord = { at: string; trigger: "auto" | "manual"; submitted: string[]; failed: { path: string; error: string }[] };
 
-/** Our sitemap index plus every sitemap already registered in Search Console for our host (max 10). */
-function sitemapTargets(existing: SitemapInfo[]): string[] {
-  const host = new URL(env.origin).host;
-  const own = existing.map((s) => s.path).filter((p) => { try { return new URL(p).host === host; } catch { return false; } });
-  return [...new Set([`${env.origin}/sitemap.xml`, ...own])].slice(0, 10);
+/** The live index is authoritative. Old registrations can outlive a retired catalogue. */
+export function submissionPaths(sections: string[], completed: string[], origin: string) {
+  return ["/sitemap.xml", ...new Set(sections.map(n => "/sitemaps/" + n + ".xml"))]
+    .filter(p => !completed.includes(p)).map(p => origin + p);
 }
 
 /** Daily fallback has a cooldown. Change batches submit only the index and affected sections. */
@@ -168,11 +167,17 @@ export async function submitSitemaps(trigger: "auto" | "manual", directory: bool
     if (last && Date.now() - Date.parse(last.at) < 23 * 3600_000) return { skipped: "submitted less than a day ago" };
   }
   const siteUrl = gscSiteUrl();
-  const targets = Array.isArray(directory)
-    ? ["/sitemap.xml", ...new Set(directory.map((n) => `/sitemaps/${n}.xml`))].filter((p) => !completed.includes(p)).map((p) => env.origin + p)
-    : directory
-    ? ["/sitemap.xml", "/sitemaps/pages.xml", "/sitemaps/tools.xml"].map((path) => env.origin + path)
-    : sitemapTargets(await listSitemaps(sa, siteUrl).catch(() => [] as SitemapInfo[]));
+  // The index alone covers the full inventory on routine and manual refreshes.
+  // Change jobs can also name specific sections, including ones retired since enqueue.
+  const requested = Array.isArray(directory) ? directory : directory ? ["pages", "tools"] : [];
+  const active: string[] = [];
+  if (requested.length) {
+    const { isSitemapName, sitemapUrls } = await import("../sitemap");
+    for (const n of new Set(requested)) {
+      if (isSitemapName(n) && !completed.includes("/sitemaps/" + n + ".xml") && (await sitemapUrls(n)).length) active.push(n);
+    }
+  }
+  const targets = submissionPaths(active, completed, env.origin);
   const rec: SubmitRecord = { at: new Date().toISOString(), trigger, submitted: [], failed: [] };
   for (const path of targets) {
     try { await call(sa, "PUT", `${site(siteUrl)}/sitemaps/${encodeURIComponent(path)}`); rec.submitted.push(path); }

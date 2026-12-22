@@ -13,7 +13,7 @@ const KIND_LABEL: Record<string, string> = {
   broken_url: "Broken URL", noindex_in_sitemap: "Noindex in sitemap", canonical_mismatch: "Canonical", google_canonical: "Google canonical", robots_blocked: "robots.txt",
   google_fetch_error: "Fetch error", crawled_not_indexed: "Crawled, not indexed", not_discovered: "Not indexed yet", title_length: "Title length", title_missing: "Missing title",
   description_length: "Description length", description_missing: "Missing description", h1_count: "H1", duplicate_title: "Duplicate title", duplicate_description: "Duplicate description",
-  low_ctr: "Low CTR", striking_distance: "Striking distance", query_not_in_title: "Query vs title", auto_indexnow: "IndexNow", auto_sitemap: "Sitemap",
+  visibility_drop: "Search visibility", low_ctr: "Low CTR", striking_distance: "Striking distance", query_not_in_title: "Query vs title", auto_indexnow: "IndexNow", auto_sitemap: "Sitemap",
 };
 
 type Search = OverviewFilter;

@@ -7,7 +7,11 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 const routes: Record<string, string> = {};
 function collect(file: string, files: Map<string,string>) {
   if (files.has(file)) return;
-  const source = readFileSync(file, "utf8");
+  // FieldNote renders only for selected paths. Its content and renderer are signed
+  // separately so an edit to one worked example does not redate the archive.
+  const source = readFileSync(file, "utf8")
+    .replace(/^import \{ FieldNote \} from "@\/components\/FieldNote";\n/m, "")
+    .replace(/^ +<FieldNote path=\{\w+\} \/>\n/m, "");
   files.set(file, source);
   for (const [, spec] of source.matchAll(/(?:from\s*|import\(\s*)["']((?:\.|@\/)[^"']+)["']/g)) {
     const base = spec.startsWith("@/") ? resolve("src", spec.slice(2)) : resolve(dirname(file), spec);
@@ -28,4 +32,7 @@ for (const group of ["(site)", "intl"]) {
     routes["/" + name.split(sep).slice(0,-1).join("/")] = hash.digest("hex").slice(0,24);
   }
 }
+const noteFiles = new Map<string,string>();
+collect(resolve("src/components/FieldNote.tsx"), noteFiles);
+routes["#field-note"] = createHash("sha256").update([...noteFiles.values()].join("\0")).digest("hex").slice(0,24);
 writeFileSync("src/generated/page-revisions.json", JSON.stringify(routes, null, 2) + "\n");

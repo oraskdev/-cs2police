@@ -10,6 +10,34 @@ function latestReportingDay(days: GscRow[]) {
     .sort((a, b) => b.keys![0].localeCompare(a.keys![0]))[0];
 }
 
+/** Compare exactly three finalized days to the same weekdays one week earlier.
+ * Missing date rows cannot safely be treated as zero traffic. */
+export function visibilityChange(days: GscRow[]) {
+  const end = latestReportingDay(days)?.keys?.[0];
+  if (!end || !Number.isFinite(Date.parse(end))) return null;
+  const byDay = new Map(days.map(r => [r.keys?.[0], r]));
+  function period(offset: number) {
+    const dates = [2, 1, 0].map(i => new Date(Date.parse(end!) - (offset + i) * dayMs).toISOString().slice(0, 10));
+    let impressions = 0, clicks = 0, weighted = 0;
+    for (const day of dates) {
+      const row = byDay.get(day);
+      if (!row) return null;
+      impressions += row.impressions;
+      clicks += row.clicks;
+      weighted += row.position * row.impressions;
+    }
+    return { start: dates[0], end: dates[2], impressions, clicks, position: impressions ? weighted / impressions : null };
+  }
+  const current = period(0), previous = period(7);
+  if (!current || !previous) return null;
+  const alerts: string[] = [];
+  if (previous.impressions >= 100 && current.impressions <= previous.impressions * 0.5) alerts.push("Impressions down at least 50%");
+  if (previous.clicks >= 20 && current.clicks <= previous.clicks * 0.5) alerts.push("Clicks down at least 50%");
+  if (Math.min(previous.impressions, current.impressions) >= 100 && previous.position !== null && current.position !== null
+    && current.position - previous.position >= 5) alerts.push("Average position worsened by at least five places");
+  return { current, previous, alerts };
+}
+
 export function dailySearchSummary(days: GscRow[], pages: GscRow[], checkedAt: string) {
   const current = latestReportingDay(days);
   if (!current) return null;
@@ -20,7 +48,7 @@ export function dailySearchSummary(days: GscRow[], pages: GscRow[], checkedAt: s
   const opportunities = pages.filter((p) => p.keys?.[0] && p.clicks === 0 && p.impressions > 0)
     .sort((a, b) => b.impressions - a.impressions || a.keys![0].localeCompare(b.keys![0]))
     .slice(0, 5).map((p) => ({ url: p.keys![0], impressions: p.impressions, position: p.position }));
-  return { date, checkedAt, current: totals(current), previous: previous ? totals(previous) : null, opportunities };
+  return { date, checkedAt, comparison: visibilityChange(days), current: totals(current), previous: previous ? totals(previous) : null, opportunities };
 }
 
 export async function refreshDailySearchSummary() {

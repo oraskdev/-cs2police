@@ -1,3 +1,4 @@
+import { FieldNote } from "@/components/FieldNote";
 import { neighbours } from "@/lib/neighbours";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -144,6 +145,7 @@ export default async function CommandPage({ params }: { params: Promise<{ slug: 
             {c.details.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
+          <FieldNote path={path} />
           <section aria-labelledby="examples-h" className="mt-8">
             <h2 id="examples-h" className="text-2xl font-bold">Examples</h2>
             <ul className="mt-4 space-y-4">

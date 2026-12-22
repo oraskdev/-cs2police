@@ -78,9 +78,19 @@ export default async function SearchConsolePage() {
       <PageHead
         title="Search Console"
         lead="Google Search performance for the 28 days up to yesterday (the last two or three days are preliminary and can still change), turned into prioritized, data-driven SEO actions. Our sitemaps are resubmitted to Google automatically once a day."
-        actions={<ResultAction label="Resubmit sitemaps" url="/api/admin/seo/gsc-sitemaps" confirm="Submit our sitemap index (and any of our sitemaps already registered) to Google Search Console now?" small disabled={!!blocked} disabledReason={blocked} />}
+        actions={<ResultAction label="Resubmit sitemaps" url="/api/admin/seo/gsc-sitemaps" confirm="Submit our current sitemap index to Google Search Console now?" small disabled={!!blocked} disabledReason={blocked} />}
       />
 
+      {digest?.comparison && <Card title="Search visibility · matched weekdays">
+        {digest.comparison.alerts.length > 0 && <div role="alert" className="mb-3 rounded-lg border border-red-400/40 p-3 text-red-200">
+          <strong>{digest.comparison.alerts.join(" · ")}</strong>
+          <p>Check affected pages and queries, then review Manual Actions and Security Issues in Search Console.</p>
+        </div>}
+        {[digest.comparison.current, digest.comparison.previous].map(w => <p key={w.start} className="text-sm">
+          {w.start} – {w.end} · {n(w.impressions)} impressions · {n(w.clicks)} clicks · avg. position {w.position?.toFixed(1) ?? "—"}
+        </p>)}
+        <p className="mt-2 text-sm text-mute">Finalized Google data, Pacific time. Average position depends on which searches still show the site.</p>
+      </Card>}
       {(digest || res.state === "ok") && <Card title="Daily search summary">
         {digest ? <>
           <p className="text-sm text-mute">Google’s latest finalized reporting day was {digest.date} (Pacific time) when the worker checked on {fmtDT(digest.checkedAt)}. Refreshes daily.</p>

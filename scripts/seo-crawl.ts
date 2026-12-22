@@ -76,6 +76,7 @@ async function main() {
     const x = await r.text();
     if (r.status !== 200 || !x.includes("<urlset")) { err(`child sitemap ${c}: invalid (status ${r.status})`); continue; }
     const l = locs(x);
+    if (!l.length) err("Empty child sitemap in the index: " + c);
     for (const [, day] of x.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) ||
           new Date(day).toISOString().slice(0,10) !== day || day > new Date().toISOString().slice(0,10)) err("Invalid lastmod in " + c);
@@ -98,7 +99,7 @@ async function main() {
     "/esports/schedule/[country]", "/esports/teams/[slug]", "/esports/tournaments/[slug]", "/skins/[slug]", "/stickers/[slug]"]);
   const inventory = urls.map((u) => u.slice(CANON.length));
   for (const pattern of Object.keys(templates)) {
-    if (pattern.startsWith("/[locale]") || conditional.has(pattern)) continue;
+    if (pattern === "#field-note" || pattern.startsWith("/[locale]") || conditional.has(pattern)) continue;
     const matches = new RegExp("^" + pattern.replace(/\[[^\]]+\]/g, "[^/]+") + "$");
     if (!inventory.some((path) => matches.test(path))) err("New route needs sitemap coverage or an explicit exclusion: " + pattern);
   }

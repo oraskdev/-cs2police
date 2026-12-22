@@ -1,3 +1,4 @@
+import { FieldNote } from "@/components/FieldNote";
 import Link from "next/link";
 import { pageMeta, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import { Crumbs, Notice } from "@/components/ui";
@@ -7,7 +8,7 @@ import { HeroForm } from "@/components/HeroForm";
 const PATH = "/cs2-report-bot";
 const TITLE = "Does a CS2 Report Bot Work? Mass Reporting Risks";
 const DESC = "A Steam report bot cannot guarantee a VAC ban. Learn how to document a CS2 incident, avoid account scams and submit a report through the game.";
-export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-15" });
+export const metadata = pageMeta({ title: TITLE, description: DESC, path: PATH, type: "article", publishedTime: "2026-12-06", modifiedTime: "2026-12-22" });
 
 const FAQ = [
   { q: "What is a CS2 cheater report bot or CS reportbot?", a: "These are common names for automated reporting services. A locally generated report reference is not a verified Steam receipt. Use the official in-game or Steam reporting interface for a genuine report." },
@@ -26,7 +27,7 @@ export default function Page() {
         <p className="eyebrow">Reporting, honestly</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight md:text-[2.6rem]">CS2 report bots: what they are and why they don’t work</h1>
         <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">A “CS2 report bot” is a service that uses many Steam accounts to file automated reports against one player. They break Steam’s rules, there is no evidence that report volume produces bans, and nobody outside Valve can verify a result. One accurate report that you submit yourself is the legitimate route — and it is free.</p>
-        <p className="mt-2 text-sm text-dim">Last updated <time dateTime="2026-12-15">15 December 2026</time></p>
+        <p className="mt-2 text-sm text-dim">Last updated <time dateTime="2026-12-22">22 December 2026</time></p>
       </header>
 
       <div className="mt-8 max-w-2xl"><HeroForm /></div>
@@ -54,6 +55,7 @@ export default function Page() {
             <li><strong>Phishing.</strong> Sites that ask you to “sign in” on a look-alike Steam page, or to hand over an API key, trade link or Steam Guard code, are after your account and inventory. The real Steam sign-in happens only on steamcommunity.com and never asks a third-party site for your password.</li>
           </ul>
 
+          <FieldNote path={PATH} />
           <h2>What actually helps</h2>
           <ol>
             <li><strong>Report in-game, once, with the right category.</strong> Open the scoreboard, select the player and choose Report. The report is attached to the match.</li>
@@ -86,7 +88,7 @@ export default function Page() {
         </aside>
       </div>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "CS2 report bots explained", path: PATH }])} />
-      <JsonLd data={articleLd({ title: TITLE, description: DESC, path: PATH, published: "2026-12-06", modified: "2026-12-15" })} />
+      <JsonLd data={articleLd({ title: TITLE, description: DESC, path: PATH, published: "2026-12-06", modified: "2026-12-22" })} />
       <JsonLd data={faqLd(FAQ)} />
     </div>
   );

@@ -1176,12 +1176,12 @@
   },
   "/guides/how-to-report-a-cheater-in-cs2": {
     "title": "Sådan anmelder du snyd i CS2",
-    "description": "Lav en gratis privat kladde. Send selv anmeldelsen på Steam eller i CS2. CS2Police sender aldrig anmeldelser og garanterer ikke udelukkelser.",
+    "description": "Sådan anmelder du en spiller fra resultattavlen i CS2, vælger den rette kategori og gemmer oplysninger om runden til en anmeldelse på Steam.",
     "summary": "Brug resultattavlen under kampen, så du vælger spilleren fra den rigtige kamp. Notér runden, før du glemmer den.",
     "sections": [
       {
         "heading": "1. Tjek profil",
-        "body": "Indsæt en Steam-profil eller et SteamID, og tjek navn og avatar. Ja. Indsæt et SteamID64, og bekræft navn og profil."
+        "body": "Sammenlign spillerens SteamID64 med profilen fra kampen. Flere spillere kan bruge samme navn og profilbillede."
       },
       {
         "heading": "I kampen",

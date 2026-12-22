@@ -1,3 +1,4 @@
+import { fieldNotes } from "@/content/field-notes";
 import { createHash } from "node:crypto";
 import routes from "@/generated/page-revisions.json";
 import overrides from "@/generated/seo-overrides.json";
@@ -27,7 +28,8 @@ export function revise<T extends SourceUrl>(name: string, rows: T[], origin: str
       throw new Error("Invalid canonical sitemap URL in " + name);
     }
     const key = digest(path);
-    const signature = digest([templateFor(path, name.startsWith("languages")), applied[path], row.lastmod, row.revision]);
+    const signature = digest([templateFor(path, name.startsWith("languages")), applied[path], row.lastmod, row.revision,
+      ...(fieldNotes[path] ? [templates["#field-note"], fieldNotes[path]] : [])]);
     const last = previous?.[key];
     const same = last?.slice(0,24) === signature;
     if (previous && !same) changed.push(path);

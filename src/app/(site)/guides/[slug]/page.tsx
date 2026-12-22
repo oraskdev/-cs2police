@@ -1,3 +1,4 @@
+import { FieldNote } from "@/components/FieldNote";
 import { PredictionLink } from "@/components/predictions/PredictionLink";
 import { neighbours } from "@/lib/neighbours";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="mt-4 text-lg leading-relaxed text-[#cdd8ea]">{g.summary}</p>
             <p className="mt-3 text-sm text-dim">By the CS2Police editorial team · Last reviewed <time dateTime={g.updated}>{g.updated}</time></p>
           </header>
+          <FieldNote path={path} />
           <div className="prose-cs mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(g.body) }} />
           {g.faq && g.faq.length > 0 && (
             <section className="mt-10">

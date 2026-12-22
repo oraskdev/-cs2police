@@ -1,3 +1,5 @@
+import { fieldNotes } from "@/content/field-notes";
+import { latestDailySearch } from "./admin/daily-search";
 import { misleadingReporting } from "./reporting-copy";
 /**
  * SEO autopilot. Three background jobs keep a live picture of how Google sees cs2police.com and turn it into work:
@@ -23,6 +25,7 @@ import { Prisma, type SeoAction, type SeoUrlStatus } from "@prisma/client";
 
 /** Pages that matter most to the business: re-inspected daily and treated as high priority when not indexed. */
 export const IMPORTANT_PATHS = [
+  ...Object.keys(fieldNotes).filter(path => path !== "/cs2-report-bot"),
   "/", "/report-now", "/steam-profile-checker", "/vac-ban-checker", "/tools", "/cs2-report-bot",
   "/guides/how-to-report-a-cheater-in-cs2", "/esports", "/training", "/match-prep",
 ];
@@ -340,6 +343,15 @@ export async function runAutopilot(opts: { maxProposals?: number } = {}): Promis
 
   const rows = await db.seoUrlStatus.findMany({ omit: { links: true } });
   const desired = buildActions(rows, pages, queries, env.origin);
+  const comparison = (await latestDailySearch())?.comparison;
+  if (comparison?.alerts.length) {
+    const { current, previous } = comparison;
+    desired.unshift({
+      key: "search:visibility", kind: "visibility_drop", severity: "high", path: "/",
+      title: comparison.alerts.join(" · "),
+      detail: `Finalized Google data for ${current.start} to ${current.end} shows ${current.impressions} impressions and ${current.clicks} clicks. The same weekdays a week earlier had ${previous.impressions} impressions and ${previous.clicks} clicks. Check queries, indexing and crawl errors before editing pages.`,
+    });
+  }
   const now = new Date();
   const existing = await db.seoAction.findMany({ where: { auto: false }, select: { id: true, key: true, status: true, data: true, resolvedAt: true } });
   const byKey = new Map(existing.map((a) => [a.key, a]));

@@ -1,3 +1,4 @@
+import { FieldNote } from "@/components/FieldNote";
 import type { ReactNode } from "react";
 import type { ToolMeta } from "@/tools/types";
 import { DEPARTMENT_LABEL } from "@/tools/types";
@@ -58,6 +59,7 @@ export function ToolPage({ tool, children, notice, locale = "en", before }: { to
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="prose-cs min-w-0">
+          <FieldNote path={selfPath} />
           {tool.howTo.length > 0 && (
             <>
               <h2 className="!mt-0">{t("tool.howTo", "How to use the {name}", { name: tool.name })}</h2>

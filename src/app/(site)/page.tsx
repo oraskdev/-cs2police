@@ -162,6 +162,12 @@ export default async function Home() {
         {guides.length > 0 && (
           <section className="pt-20" aria-labelledby="guides-h">
             <SectionHead eyebrow="Guides" title="Fix it, tune it, understand it" action={<Link href="/guides" className="btn btn-ghost">All guides</Link>} />
+            <nav aria-label="CS2 troubleshooting" className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-blue-2">
+              <Link className="underline underline-offset-4" href="/guides/nvidia-reflex-and-amd-anti-lag-in-cs2">Test Reflex and Boost</Link>
+              <Link className="underline underline-offset-4" href="/guides/best-cs2-settings-for-fps">Compare FPS settings</Link>
+              <Link className="underline underline-offset-4" href="/guides/vac-ban-vs-game-ban">VAC ban or game ban?</Link>
+              <Link className="underline underline-offset-4" href="/cs2-crosshair-generator">Build a crosshair</Link>
+            </nav>
             <h2 id="guides-h" className="sr-only">Guides</h2>
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {guides.map((g) => (
