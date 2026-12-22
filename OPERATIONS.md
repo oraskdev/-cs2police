@@ -9,10 +9,10 @@ the code as it is. Deployment steps are in [DEPLOYMENT.md](DEPLOYMENT.md); the a
 | Item | Value |
 |---|---|
 | Host | Render, Frankfurt |
-| Web service | `cs2police` (starter plan), auto-deploys from branch `claude/magical-edison-qsx6fb` |
+| Web service | `cs2police` (`1c-2g` plan), auto-deploys from branch `claude/magical-edison-qsx6fb` |
 | Build command | `npm ci --include=dev && npm run build` |
 | Start command | `npm run start:prod` (`prisma migrate deploy`, then `next start`) |
-| Database | Render Postgres 16 `cs2police-db` (basic, 256 MB), reachable only on the private network |
+| Database | Render Postgres 16 `cs2police-db` (`0.5c-1g`, 1 GB RAM), reachable only on the private network |
 | Worker | In the web process (`WORKER_INPROCESS=1`) |
 | Domain | cs2police.com, registered at Spaceship with DNS there: `A @ → 216.24.57.1`, `CNAME www → cs2police.onrender.com` |
 | Email | Resend, sending domain cs2police.com |
@@ -230,12 +230,15 @@ for 15 seconds at a time. During a database outage, flags behave as their defaul
 1. Check the status of `cs2police-db` in the Render dashboard and Render's status page.
 2. Check that `DATABASE_URL` on the web service is the database's **internal** connection string. The database
    accepts connections only from the private network.
-3. Check disk and connection limits on the database's metrics page. The instance is small (256 MB).
+3. Check memory, disk and active connections on the database metrics page. On December 22, 2026,
+   repeated signal 9 exits and database recovery on the 256 MB plan prompted an upgrade to 1 GB RAM.
+   Keep the Prisma pool cap. If this recurs, correlate process exits with jobs and memory peaks.
    `/admin/system` shows database size and row counts when it is reachable.
 4. Do not redeploy repeatedly: the start command needs the database, so the service will not come up until the
    database is back.
 5. When the database is back, confirm `/api/ready`, then the worker heartbeat. Jobs left in `RUNNING` are claimed
-   again after 15 minutes.
+   again after 15 minutes. After the five-minute homepage cache refresh, check the news cards, the current
+   giveaway if open and the Steam sample timestamp.
 6. If data is damaged or lost, follow [Restore](#restore).
 
 ### Suspected abuse campaign
