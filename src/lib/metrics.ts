@@ -15,6 +15,18 @@ export function playerCount() {
   return cached<number>("cs2.players", 300, fetchCs2PlayerCount);
 }
 
+/** ISR homepages must never do a no-store Steam fetch, even on a cold cache.
+ * The metrics worker samples every ten minutes. Allow five minutes for scheduling delays. */
+export async function homePlayerCount() {
+  const row = await db.metricSnapshot.findFirst({
+    where: { key: "cs2.players", ts: { gte: new Date(Date.now() - 15 * 60_000) } },
+    orderBy: { ts: "desc" },
+    select: { ts: true, value: true },
+  });
+  if (!row || typeof row.value !== "number" || !Number.isSafeInteger(row.value) || row.value < 0) return null;
+  return { value: row.value, ts: row.ts.toISOString() };
+}
+
 export function serverStatus() {
   return cached<Cs2ServerStatus>("cs2.status", 120, fetchCs2ServerStatus);
 }

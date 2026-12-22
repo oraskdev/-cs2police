@@ -11,7 +11,7 @@ import { SectionHead } from "@/components/ui";
 import { HomeReward } from "@/components/name-rewards/HomeReward";
 import { TranslationNotice } from "@/components/i18n/TranslationNotice";
 import { visibleTools } from "@/lib/visible-tools";
-import { playerCount } from "@/lib/metrics";
+import { homePlayerCount } from "@/lib/metrics";
 import { getGuide } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
@@ -43,7 +43,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
   const c = pageContent(locale, PATH, HOME_EN);
   const L = linker(locale);
   const nf = new Intl.NumberFormat(LOCALE_INFO[locale].htmlLang);
-  const [tools, players, giveaway] = await Promise.all([visibleTools(), playerCount().catch(() => null), promoGiveaway()]);
+  const [tools, players, giveaway] = await Promise.all([visibleTools(), homePlayerCount().catch(() => null), promoGiveaway()]);
   const t = getT(locale);
   const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = LOCALIZED_GUIDES.flatMap((slug) => {
@@ -96,7 +96,7 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
       <section className="border-b border-line bg-ink-2" aria-label={c.figures.label}>
         <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-4">
           {[
-            { k: c.figures.players, v: players ? nf.format(players.value) : c.figures.unavailable, s: players ? c.figures.playersSource : c.figures.playersMissing, href: "/cs2-player-count" },
+            { k: c.figures.players, v: players ? nf.format(players.value) : c.figures.unavailable, s: players ? <time dateTime={players.ts}>Steam Web API · {players.ts.slice(11, 16)} UTC</time> : c.figures.playersMissing, href: "/cs2-player-count" },
             { k: c.figures.tools, v: nf.format(tools.length), s: c.figures.toolsSub, href: L("/tools") },
             { k: c.figures.commands, v: nf.format(COMMANDS.length), s: c.figures.commandsSub, href: "/commands" },
             { k: c.figures.maps, v: nf.format(MAPS.length), s: c.figures.mapsSub, href: "/maps" },

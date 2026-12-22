@@ -7,7 +7,7 @@ import { ToolCard } from "@/components/ToolCard";
 import { SectionHead } from "@/components/ui";
 import { HomeReward } from "@/components/name-rewards/HomeReward";
 import { visibleTools } from "@/lib/visible-tools";
-import { playerCount } from "@/lib/metrics";
+import { homePlayerCount } from "@/lib/metrics";
 import { GUIDES } from "@/content/guides";
 import { COMMANDS } from "@/content/commands";
 import { MAPS } from "@/content/maps";
@@ -45,7 +45,7 @@ const FAQ = [
 const nf = new Intl.NumberFormat("en-US");
 
 export default async function Home() {
-  const [tools, players] = await Promise.all([visibleTools(), playerCount().catch(() => null)]);
+  const [tools, players] = await Promise.all([visibleTools(), homePlayerCount().catch(() => null)]);
   const rankTools = RANK_TOOLS.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const popular = POPULAR.map((slug) => tools.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && t.status === "live");
   const guides = GUIDES.slice(0, 6);
@@ -92,7 +92,7 @@ export default async function Home() {
       <section className="border-b border-line bg-ink-2" aria-label="Live figures">
         <div className="container-x grid grid-cols-2 gap-px py-0 md:grid-cols-4">
           {[
-            { k: "CS2 players online now", v: players ? nf.format(players.value) : "Unavailable", s: players ? "Steam Web API, refreshed every 5 min" : "Steam did not return a count", href: "/cs2-player-count" },
+            { k: "CS2 players online now", v: players ? nf.format(players.value) : "Unavailable", s: players ? <time dateTime={players.ts}>Steam Web API · {players.ts.slice(11, 16)} UTC</time> : "Steam did not return a count", href: "/cs2-player-count" },
             { k: "Working free tools", v: String(tools.length), s: "Each with tests and sources", href: "/tools" },
             { k: "Console commands documented", v: String(COMMANDS.length), s: "Verified for CS2", href: "/commands" },
             { k: "Maps with callouts", v: String(MAPS.length), s: "Original schematics", href: "/maps" },
