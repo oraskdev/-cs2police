@@ -33,7 +33,8 @@
     "/news/big-academy-dach-cs-masters-title-hamburg-portugal": "machine",
     "/news/hltv-event-of-year-community-ballot-december-finalists": "machine",
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/cs2-demo-rewind-sound-ui-evidence": "machine"
   },
   "pt": {
     "/": "machine",
@@ -71,7 +72,10 @@
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
-    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine"
+    "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine",
+    "/news/rush-cs2-team-damage-kick-review": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine"
   },
   "ru": {
     "/": "machine",
@@ -114,7 +118,8 @@
     "/news/cs2-rush-end-room-countdown-convoy": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine"
   },
   "de": {
     "/": "machine",
@@ -189,7 +194,8 @@
     "/news/hltv-december-prospects-syph0-eligibility-graduates": "machine",
     "/news/north-south-america-cup-semifinals-esl-challenger-league-53": "machine",
     "/news/hltv-creator-award-ballot-nadeking-phy-fan-nominees": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine"
   },
   "tr": {
     "/": "machine",
@@ -262,7 +268,16 @@
     "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine",
     "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine",
     "/news/cs2-major-best-of-one-last-ban-starting-side": "machine",
-    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine"
+    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine",
+    "/news/cs2-demo-rewind-sound-ui-evidence": "machine",
+    "/news/rush-cs2-team-damage-kick-review": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine",
+    "/news/hooxi-astralis-free-agent-december-departure": "machine",
+    "/news/sashi-anlelele-sale-singapore-stand-in-record": "machine",
+    "/news/fissure-playground-five-china-qualification-prize-split": "machine",
+    "/news/blast-rivals-hong-kong-november-2027-calendar": "machine",
+    "/news/cs2-dropped-bomb-recovery-drill-cobblestone": "machine"
   },
   "pl": {
     "/": "machine",
@@ -346,7 +361,11 @@
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
-    "/news/cs2-major-best-of-one-last-ban-starting-side": "machine"
+    "/news/cs2-major-best-of-one-last-ban-starting-side": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine",
+    "/news/cs2-demo-rewind-sound-ui-evidence": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine",
+    "/news/fissure-playground-five-china-qualification-prize-split": "machine"
   },
   "zh": {
     "/": "machine",
@@ -402,7 +421,11 @@
     "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
     "/news/cs2-classic-dynamic-crosshair-negative-gap-opacity": "machine",
     "/news/cs2-amd-iron-sights-corruption-windows-10-performance": "machine",
-    "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine"
+    "/news/cs2-boost-stack-limit-ladder-inaccuracy-test": "machine",
+    "/news/rush-cs2-team-damage-kick-review": "machine",
+    "/news/fissure-playground-five-china-qualification-prize-split": "machine",
+    "/news/blast-rivals-hong-kong-november-2027-calendar": "machine",
+    "/news/cs2-dropped-bomb-recovery-drill-cobblestone": "machine"
   },
   "he": {
     "/": "machine",
@@ -444,7 +467,8 @@
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
     "/news/hltv-top-20-cs2-2026-countdown-calendar-event-tiers": "machine",
     "/news/hltv-top-20-predictions-2026-scoring-deadline-close-picks": "machine",
-    "/news/cache-window-grating-bullet-block-test-cs2": "machine"
+    "/news/cache-window-grating-bullet-block-test-cs2": "machine",
+    "/news/blast-rivals-hong-kong-november-2027-calendar": "machine"
   },
   "ar": {
     "/": "machine",
@@ -508,7 +532,8 @@
     "/report-now": "machine",
     "/": "machine",
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/sashi-anlelele-sale-singapore-stand-in-record": "machine"
   },
   "sv": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -532,7 +557,8 @@
     "/": "machine",
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
-    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine"
+    "/news/cs2-spectator-xray-outline-target-switch-evidence": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine"
   },
   "fi": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -554,7 +580,10 @@
     "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
     "/news/bc-game-tyloo-extremesland-final-inferno-cache": "machine",
     "/news/brazil-poland-iesf-women-cs2-world-final-banten": "machine",
-    "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine"
+    "/news/cs2-c4-shockwave-map-compiled-damage-test": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine",
+    "/news/hooxi-astralis-free-agent-december-departure": "machine",
+    "/news/fissure-playground-five-china-qualification-prize-split": "machine"
   },
   "el": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -572,7 +601,8 @@
     "/news/blast-las-vegas-cs2-major-2028-dates-ballpark": "machine",
     "/report-now": "machine",
     "/": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/heroic-b8-draculan-season-eight-final-bucharest": "machine"
   },
   "cs": {
     "/news/after-fut-sweep-navi-reach-singapore-major-semifinals": "machine",
@@ -662,7 +692,8 @@
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
     "/report-now": "machine",
     "/": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/faze-up-next-burmylov-k0rdy-gade-academy": "machine"
   },
   "hu": {
     "/guides/csgo-inventory-worth": "reviewed",
@@ -685,6 +716,7 @@
     "/guides/how-to-report-a-cheater-in-cs2": "machine",
     "/report-now": "machine",
     "/": "machine",
-    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine"
+    "/news/americas-vrs-legacy-liquid-mibr-december-standings": "machine",
+    "/news/cs2-dropped-bomb-recovery-drill-cobblestone": "machine"
   }
 }
