@@ -37,6 +37,7 @@ export default function Page() {
     </section>
     <section className="mx-auto max-w-3xl py-10">
       <h2 className="text-2xl font-bold">Reading the evidence</h2>
+      <p className="mt-3 text-mute">Each kill shows the round, elapsed time and tick. When recorded, the review includes teammate damage, gunfire, possible sound cues, penetration, spray patterns, horizontal pre-aim and the interval from alignment to firing. It cannot establish when an opponent became visible or which sounds the shooter heard.</p>
       <p className="mt-3 text-mute">For example, a player spraying through a smoke after hearing a reload may already know where to aim. Check the radar, teammate vision and sound before deciding what a clip shows.</p>
       {questions.map(({q,a}) => <div className="mt-6" key={q}><h3 className="text-lg font-bold">{q}</h3><p className="mt-1 text-mute">{a}</p></div>)}
       <Link href="/guides/how-to-review-your-own-cs2-demos" className="mt-6 inline-block text-blue-2 underline">Read the CS2 demo review guide</Link>

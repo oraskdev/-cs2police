@@ -11,6 +11,43 @@ export function killReasons(k: KillRow, tickRate: number) {
   return reasons;
 }
 
+export function killTime(k: KillRow) {
+  if (k.sec === null || k.sec < 0) return "Round time unavailable";
+  return Math.floor(k.sec / 60) + ":" + (k.sec % 60).toFixed(1).padStart(4, "0") + " into round";
+}
+
+export function explainContext(k: KillRow, tickRate: number): [string,string][] {
+  const c = k.context;
+  const lines: [string,string][] = [];
+  const timing = (ms:number) => ms >= 1000 ? (ms/1000).toFixed(2)+" s" : ms+" ms";
+  if (k.trade) lines.push(["Trade","The victim just killed a teammate. The death location could have given away the position."]);
+  if (k.assister) lines.push(["Assist",k.assister + (k.flashAssist ? " received a flash assist." : " assisted this kill.")]);
+  if (!c) return [...lines, ["Context","This older analysis lacks shot, position and sound data. Upload the demo again for a fresh analysis."]];
+  const anchor = c.fireLagMs === null ? "the kill" : "the matched shot";
+  if (c.teammateHitMs !== null) lines.push(["Team information","A teammate damaged the victim " + timing(c.teammateHitMs) + " before " + anchor + ". A callout was possible."]);
+  if (c.ownHitMs !== null) lines.push(["Prior contact","The shooter already damaged this opponent " + timing(c.ownHitMs) + " earlier."]);
+  if (c.victimShotMs !== null) lines.push(["Gunfire","The victim fired " + timing(c.victimShotMs) + " before " + anchor + "."]);
+  if (c.victimSoundMs !== null) lines.push(["Sound","A movement or sound event was recorded for the victim " + timing(c.victimSoundMs) + " before " + anchor + "."]);
+  if (!lines.length) lines.push(["Information","No supporting event found in the preceding five seconds. The replay may omit audio or team information."]);
+  if (c.penetrationCount) lines.push(["Penetration", c.penetrationCount + " recorded. The demo flag alone cannot tell whether the victim was hidden."]);
+  if (c.burstShots) lines.push(["Spray",c.burstShots + " earlier shot(s) with this weapon in the preceding half-second. Check for a continuing burst."]);
+  if (c.preAimDegrees !== null) lines.push(["Pre-aim", timing(Math.round(16000/tickRate)) + " before firing, the shooter faced " + c.preAimDegrees + "° away from the victim’s horizontal direction. " +
+    (c.preAimDegrees <= 3 ? "They were already lined up horizontally, possibly holding an angle." : "Their view was offset at that sample.")]);
+  else lines.push(["Pre-aim","No usable position and view sample before the shot."]);
+  lines.push(["Time to shoot", c.alignmentMs === null ? "No measurable run of aligned samples immediately before firing." :
+    "The last observed stretch within 3° horizontally began " + timing(c.alignmentMs) + " before firing. Sampled every four ticks over half a second."]);
+  if (c.fireLagMs !== null) lines.push(["Shot to kill", c.fireLagMs ? timing(c.fireLagMs) + " from the nearest matching weapon fire event." : "Fire and death were recorded on the same tick."]);
+  return lines;
+}
+
+// Context can explain a signal without establishing that the shooter used it.
+// Preserve the raw rate. Give contextualised events less influence on outlier review.
+function contextual(k: KillRow) {
+  const c = k.context;
+  return k.trade || !!k.assister || !!(c && (c.teammateHitMs !== null || c.ownHitMs !== null ||
+    c.victimShotMs !== null || c.victimSoundMs !== null || c.burstShots >= 2));
+}
+
 // A descriptive score is available even in short games. Only fit the k-nearest
 // neighbours model when enough comparable players have meaningful samples.
 export function reviewPlayers(result: DemoResult) {
@@ -22,12 +59,14 @@ export function reviewPlayers(result: DemoResult) {
     const shots = enemy.filter(k => k.weapon && !/knife|bayonet|hegrenade|inferno|molotov|taser|world|unknown|c4|decoy/i.test(k.weapon));
     const events = shots.filter(k => killReasons(k,result.tickRate).length > 0);
     const rounds = new Set(events.map(k => k.round)).size;
+    const supported = events.filter(contextual).length;
     const features = [
-      events.length / (shots.length + 8),
+      (events.length - supported / 2) / (shots.length + 8),
       events.filter(k => k.headshot).length / (shots.length + 8),
       rounds / (p.roundsPlayed + 8),
     ];
-    return { events, rounds, features, comparable:p.roundsPlayed>=10 && shots.length>=8,
+    const other = shots.filter(k => !events.includes(k));
+    return { events, other, rounds, supported, features, comparable:p.roundsPlayed>=10 && shots.length>=8,
       kills:shots.length, aimSamples:shots.filter(k=>k.turn4!==undefined).length,
       rate:shots.length ? events.length / shots.length : null };
   });
@@ -41,8 +80,8 @@ export function reviewPlayers(result: DemoResult) {
   return samples.map(s => {
     if (!s) return null;
     const baseline = s.comparable && pool.length >= 6 ? median(pool.filter(p => p !== s).map(p => p.rate!)) : null;
-    const flagged = baseline !== null && s.rounds >= 3 && s.rate! >= baseline + 0.15 && distances[pool.indexOf(s)] > cutoff;
-    return { flagged, baseline, events:s.events, kills:s.kills, aimSamples:s.aimSamples,
+    const flagged = baseline !== null && s.rounds >= 3 && s.events.length - s.supported >= 2 && s.rate! >= baseline + 0.15 && distances[pool.indexOf(s)] > cutoff;
+    return { flagged, baseline, supported:s.supported, events:s.events, other:s.other, kills:s.kills, aimSamples:s.aimSamples,
       percent:s.rate === null ? null : Math.round(s.rate * 1000) / 10 };
   });
 }

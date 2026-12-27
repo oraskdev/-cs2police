@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { reviewPlayers, killReasons } from "@/lib/demo/review";
+import { reviewPlayers, killReasons, killTime, explainContext } from "@/lib/demo/review";
 import type { DemoResult, PlayerStats, TeamKey } from "@/lib/demo/analyze";
 import { MODES } from "@/lib/match-review";
 import { STATUS_LABEL, mapName } from "../DemoUploads";
@@ -85,6 +85,7 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
         <p className="eyebrow">Free · Private AI review</p>
         <h2 className="text-xl font-bold" id="dr-review">Player suspicion scores</h2>
         <p className="text-sm text-mute">Each percentage is the share of firearm kills with at least one review signal. It measures unusual events, not the probability of cheating. Expand any player to see each kill.</p>
+        <p className="hint">Times run from the round start marker. Sound events cannot confirm what was heard or said. Horizontal alignment does not establish visibility, vertical aim or human reaction time.</p>
         {res.players.map((p, i) => {
           const r = reviews[i];
           return <details key={i} className="rounded-xl border border-line bg-ink-2 p-3">
@@ -96,17 +97,27 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
             </summary>
             {!r ? <p className="hint mt-3">This replay cannot reliably attribute the kills to a single player.</p> : <>
               <p className="hint mt-3">{r.baseline !== null && "Peer median " + Math.round(r.baseline*100) + "%. "}
+                {r.events.length > 0 && <>{r.supported} of {r.events.length} flagged kills had a possible team, contact, sound or spray explanation. </>}
                 Aim samples available for {r.aimSamples} of {r.kills} firearm kills. {r.kills === 0 ? "No firearm kills to score." : !r.events.length && "No review signals in the available data."}</p>
               {r.events.map((k,j) => <article key={j} className="mt-3 border-t border-line pt-3 text-sm">
-                <h3 className="font-bold">Round {k.round} · Tick {k.tick} · {k.weapon} → {k.victim}{k.headshot && " · Headshot"}</h3>
+                <h3 className="font-bold">Round {k.round} · {killTime(k)} · Tick {k.tick} · {k.weapon} → {k.victim}{k.headshot && " · Headshot"}</h3>
                 {killReasons(k,res.tickRate).map(reason => <p key={reason} className="my-2 text-mute">{reason}</p>)}
+                <dl className="my-3 grid gap-2">{explainContext(k,res.tickRate).map(([label,line]) =>
+                  <div key={label} className="grid gap-1 sm:grid-cols-[9rem_1fr]"><dt className="font-bold text-blue-2">{label}</dt><dd>{line}</dd></div>)}</dl>
                 {k.turn4 === undefined && <p className="hint">Aim movement unavailable for this kill.</p>}
                 <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => { setRound(k.round); document.getElementById("dr-kills")?.scrollIntoView(); }}>View round {k.round}</button>
               </article>)}
+              {r.other.length > 0 && <details className="mt-3 text-sm">
+                <summary className="cursor-pointer text-blue-2">Other firearm kills ({r.other.length})</summary>
+                {r.other.map((k,j) => <details className="mt-2 border-t border-line pt-2" key={j}>
+                  <summary className="cursor-pointer">Round {k.round} · {killTime(k)} · Tick {k.tick} · {k.weapon} → {k.victim}</summary>
+                  {explainContext(k,res.tickRate).map(([label,line]) => <p className="mt-1" key={label}><strong>{label}</strong> · {line}</p>)}
+                </details>)}
+              </details>}
             </>}
           </details>;
         })}
-        <p className="hint">The nearest-neighbour model compares rates, headshots in those events and repetition across rounds. It needs at least six players with ten rounds and eight firearm kills each. Single events and small samples can mislead. Watch the replay before drawing conclusions. This cannot prove or rule out cheating.</p>
+        <p className="hint">The nearest-neighbour model compares rates, headshots and repetition across rounds. It discounts events with possible information cues or a continuing spray when recommending review. The raw percentage still includes them. It needs at least six players with ten rounds and eight firearm kills each. Single events and small samples can mislead. Watch the replay before drawing conclusions. This cannot prove or rule out cheating.</p>
       </section>
 
       {me && (

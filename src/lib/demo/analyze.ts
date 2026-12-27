@@ -51,6 +51,11 @@ export type PlayerStats = {
 
 export type KillRow = {
   attackerSlot?: number; turn4?: number;
+  context?: {
+    teammateHitMs: number | null; victimShotMs: number | null; victimSoundMs: number | null;
+    ownHitMs: number | null; fireLagMs: number | null; alignmentMs: number | null;
+    preAimDegrees: number | null; penetrationCount: number; burstShots: number;
+  };
   round: number; tick: number; sec: number | null;
   attacker: string | null; victim: string; assister: string | null; flashAssist: boolean;
   attackerTeam: TeamKey | null; victimTeam: TeamKey | null;
@@ -200,6 +205,9 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
   const kills: KillRow[] = [];
   const deaths = after("player_death");
   const hurts = after("player_hurt");
+  const shots = after("weapon_fire");
+  const sounds = [...after("player_footstep"), ...after("player_sound")].sort((a,b)=>tickOf(a)-tickOf(b));
+  const millis = (ticks:number) => Math.round(ticks * 1000 / tickRate);
 
   let prevScore: Record<TeamKey, number> = { A: 0, B: 0 };
   const tradeTicks = Math.round(TRADE_WINDOW_SEC * tickRate);
@@ -226,6 +234,7 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
 
     // Kills and deaths.
     const rd = deaths.filter(inR);
+    const roundShots = shots.filter(inR), roundSounds = sounds.filter(inR), roundHurts = hurts.filter(inR);
     const killsThisRound = new Map<string, number>();
     const involved = new Set<string>(); // KAST: K, A or T
     const died = new Set<string>();
@@ -249,7 +258,49 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
         if (asKey && asKey !== aKey && side(e.assister_team_num) !== vSide) { const as = P(asKey); if (bool(e.assistedflash)) as.flashAssists++; else as.assists++; involved.add(asKey); }
       } else if (teamKill && aKey) P(aKey).teamKills++;
       const asName = sid(e.assister_steamid) ? name(e.assister_name) : null;
+      const victim = sid(e.user_steamid);
+      const tick = tickOf(e);
+      const fire = num(e.fireTick);
+      const linked = fire !== null && fire >= start && fire <= tick && tick-fire <= 2;
+      const anchor = linked ? fire : tick;
+      const prior = (rows:RawEvent[], matches:(row:RawEvent)=>boolean) => {
+        for (let i=rows.length-1; i>=0; i--) {
+          const dt = anchor-tickOf(rows[i]);
+          if (dt > 5*tickRate) break;
+          if (dt > 0 && matches(rows[i])) return millis(dt);
+        }
+        return null;
+      };
+      const angles = Array.isArray(e.bearings) && e.bearings.length === 9 ? e.bearings : [];
+      const angle = (i:number) => {
+        const v = num(angles[i]);
+        return linked && anchor-(8-i)*4 >= start && v !== null && v>=0 && v<=180 ? v : null;
+      };
+      // Last uninterrupted run of near-bearing samples before the shot.
+      // Exclude the fire tick itself so recoil does not fabricate alignment.
+      let alignmentMs:number|null = null;
+      for (let i=7; i>=0; i--) {
+        const offset = angle(i);
+        if (offset === null || offset > 3) break;
+        alignmentMs = millis((8-i)*4);
+      }
+      const context:KillRow["context"] = {
+        teammateHitMs: prior(roundHurts, h => !!victim && sid(h.user_steamid) === victim &&
+          !!sid(h.attacker_steamid) && sid(h.attacker_steamid) !== aSteam && !!aSide &&
+          side(h.attacker_team_num) === aSide && (num(h.dmg_health) ?? 0)>0),
+        ownHitMs: prior(roundHurts, h => !!victim && !!aSteam && sid(h.user_steamid) === victim &&
+          sid(h.attacker_steamid)===aSteam && (num(h.dmg_health)??0)>0),
+        victimShotMs: prior(roundShots, h => !!victim && sid(h.user_steamid)===victim &&
+          !/knife|grenade|molotov|flashbang|decoy|c4|bayonet/i.test(String(h.weapon))),
+        victimSoundMs: prior(roundSounds, h => !!victim && sid(h.user_steamid)===victim),
+        fireLagMs: linked ? millis(tick-anchor) : null, alignmentMs,
+        preAimDegrees: angle(4), penetrationCount: Math.max(0, Math.floor(num(e.penetrated) ?? 0)),
+        burstShots: roundShots.filter(h => !!aSteam && sid(h.user_steamid)===aSteam &&
+          tickOf(h) < anchor && anchor-tickOf(h) <= tickRate/2 &&
+          String(h.weapon).replace(/^weapon_/,"") === String(e.weapon).replace(/^weapon_/,"")).length,
+      };
       roundKills.push({
+        context,
         round: r, tick: tickOf(e), sec: r1((tickOf(e) - start) / tickRate),
         ...(aKey && !self ? { attackerSlot: slot(aKey) } : {}),
         ...(typeof e.turn4 === "number" && e.turn4 >= 0 && e.turn4 <= 180 ? { turn4:e.turn4 } : {}),

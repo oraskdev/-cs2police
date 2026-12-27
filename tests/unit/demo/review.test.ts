@@ -32,6 +32,11 @@ describe("private demo review", () => {
     expect(reviewPlayers(m)[0]).toMatchObject({percent:60,aimSamples:2});
     expect(reviewPlayers(m)[1]).toMatchObject({percent:0,aimSamples:0});
   });
+  it("distinguishes supporting information from an unexplained outlier", () => {
+    const m = match();
+    m.kills.forEach(k => { k.trade = true; });
+    expect(reviewPlayers(m)[0]).toMatchObject({percent:50,supported:5,flagged:false});
+  });
   it("ignores a single round and common patterns", () => {
     const m = match();
     m.kills.forEach(k => { k.round = 1; });

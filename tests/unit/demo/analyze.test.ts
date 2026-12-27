@@ -79,6 +79,21 @@ function demo(events: Record<string, RawEvent[]>, rounds = 1): RawDemo {
 }
 
 describe("demo statistics maths", () => {
+  it("anchors teammate, sound and pre-aim evidence before the shot and inside the round", () => {
+    const r = analyzeDemo(demo({
+      player_death:[kill(2001,A1,B1,{penetrated:1,fireTick:2000,bearings:[20,16,12,9,3,2,1,0,5]})],
+      weapon_fire:[{tick:1904,user_steamid:B1,weapon:"ak47"},{tick:1990,user_steamid:A1,weapon:"ak47"},{tick:2000,user_steamid:A1,weapon:"ak47"}],
+      player_sound:[{tick:1968,user_steamid:B1},{tick:2001,user_steamid:B1}],
+      player_hurt:[hurt(1936,A2,B1,10,90),hurt(1992,A1,B1,15,75),hurt(2001,A1,B1,75,0)],
+    }),null);
+    expect(r.kills[0]).toMatchObject({round:1,sec:15.6,context:{teammateHitMs:1000,ownHitMs:125,
+      victimShotMs:1500,victimSoundMs:500,preAimDegrees:3,alignmentMs:250,fireLagMs:16,burstShots:1,penetrationCount:1}});
+    expect(JSON.stringify(r)).not.toContain(A1);
+  });
+  it("never invents reaction times or carries a teammate hit across rounds", () => {
+    const r=analyzeDemo(demo({player_death:[kill(11004,A1,B1)],player_hurt:[hurt(10999,A2,B1,20,80)]},2),null);
+    expect(r.kills[0].context).toMatchObject({teammateHitMs:null,preAimDegrees:null,alignmentMs:null,fireLagMs:null});
+  });
   it("caps damage at the victim's remaining health and ignores team and self damage (ADR)", () => {
     const r = analyzeDemo(demo({ player_hurt: [hurt(1100, A1, B1, 90, 10), hurt(1200, A1, B1, 120, 0), hurt(1300, A2, A1, 30, 70), hurt(1400, B2, B2, 40, 60)] }), null);
     const a1 = r.players.find((x) => x.name === "a1")!;

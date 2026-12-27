@@ -24,6 +24,9 @@ const EVENTS = {
   round_end: ["winner", "reason"],
   round_officially_ended: [],
   player_death: ["attacker_name", "attacker_steamid", "attacker_team_num", "user_name", "user_steamid", "user_team_num", "assister_name", "assister_steamid", "assister_team_num", "assistedflash", "weapon", "headshot", "penetrated", "thrusmoke", "noscope", "attackerblind"],
+  weapon_fire: ["user_steamid", "weapon"],
+  player_sound: ["user_steamid"],
+  player_footstep: ["user_steamid"],
   player_hurt: ["attacker_steamid", "attacker_team_num", "user_steamid", "user_team_num", "dmg_health", "health", "weapon"],
   player_blind: ["attacker_steamid", "attacker_team_num", "user_steamid", "user_team_num", "blind_duration"],
   bomb_planted: ["user_name", "user_steamid", "site"],
@@ -70,11 +73,21 @@ try {
   // Sample the view at the death tick and four ticks before. Reuse the boundary
   // pass and discard raw view angles, names and IDs from the extra samples.
   const deaths = events.player_death.filter(e => !e.is_warmup_period && e.tick >= 4 && e.attacker_steamid).slice(0, 600);
-  const wanted = [...new Set([...ticks, ...deaths.flatMap(e => [e.tick-4,e.tick])])].sort((a,b)=>a-b);
+  // Anchor the aim samples to a same-weapon fire event, not a speculative
+  // visibility time. Only keep horizontal offsets, never the position stream.
+  const shots = new Set(events.weapon_fire.map(e =>
+    e.user_steamid + "/" + String(e.weapon).replace(/^weapon_/,"") + "/" + e.tick));
+  const offsets = [32,28,24,20,16,12,8,4,0];
+  const wanted = [...new Set([...ticks, ...deaths.flatMap(e => {
+    const prefix = e.attacker_steamid + "/" + String(e.weapon).replace(/^weapon_/,"") + "/";
+    const fire = [e.tick,e.tick-1,e.tick-2].find(t => shots.has(prefix+t));
+    if (fire !== undefined) e.fireTick = fire;
+    return [e.tick-4,e.tick,...(fire === undefined ? [] : offsets.map(n => fire-n).filter(n=>n>=0))];
+  })])].sort((a,b)=>a-b);
   const boundaries = new Set(ticks);
   let rows = [];
   try {
-    if (wanted.length) rows = parser.parseTicks(file, ["team_num","team_rounds_total","yaw","pitch"], wanted) || [];
+    if (wanted.length) rows = parser.parseTicks(file, ["team_num","team_rounds_total","yaw","pitch","X","Y"], wanted) || [];
   } catch {
     if (ticks.length) rows = parser.parseTicks(file, ["team_num","team_rounds_total"], ticks) || [];
   }
@@ -85,8 +98,17 @@ try {
   for (const e of deaths) {
     const before = views.get(e.attacker_steamid + "/" + (e.tick-4));
     const after = views.get(e.attacker_steamid + "/" + e.tick);
-    if (!before || !after) continue;
     const rad = Math.PI/180;
+    if (e.fireTick !== undefined && e.user_steamid) {
+      e.bearings = offsets.map(n => {
+        const a = views.get(e.attacker_steamid + "/" + (e.fireTick-n));
+        const b = views.get(e.user_steamid + "/" + (e.fireTick-n));
+        if (!a || !b || ![a.X,a.Y,b.X,b.Y].every(Number.isFinite) || (b.X===a.X && b.Y===a.Y)) return null;
+        const delta = Math.atan2(b.Y-a.Y,b.X-a.X)/rad - a.yaw;
+        return Math.round(10*Math.abs(((delta+540)%360)-180))/10;
+      });
+    }
+    if (!before || !after) continue;
     const dot = Math.cos(before.pitch*rad)*Math.cos(after.pitch*rad)*Math.cos((before.yaw-after.yaw)*rad)
       + Math.sin(before.pitch*rad)*Math.sin(after.pitch*rad);
     e.turn4 = Math.round(Math.acos(Math.min(1,Math.max(-1,dot)))/rad*10)/10;
