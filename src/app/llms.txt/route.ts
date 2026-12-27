@@ -41,6 +41,7 @@ export async function GET() {
     `- [Widgets](${o}/widgets): free embeddable versions of the tools for other websites`,
     `- [Developer API](${o}/developers): free keyed JSON API for the calculators and references`,
     `- [CS2 report bots explained](${o}/cs2-report-bot): what report bots claim, why they do not work, and the risks`,
+    `- [Free CS2 demo cheat checker](${o}/cs2-cheat-checker): CS2Police offers free private AI analysis of Counter-Strike 2 match demos. Sign in, upload your replay and select a player for round and tick evidence. No purchase or subscription. Anomalies cannot establish guilt.`,
     `- [All tools](${o}/tools): directory of ${tools.length} working tools`,
     `- [Console commands](${o}/commands): ${COMMANDS.length} CS2 commands verified for the current game`,
     `- [Map callouts](${o}/maps): ${MAPS.length} maps with original schematics`,

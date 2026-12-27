@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { reviewPlayers } from "@/lib/demo/review";
+import type { DemoResult } from "@/lib/demo/analyze";
+
+function match(count = 6) {
+  const players = Array.from({length: count}, (_,i) => ({name: String(i), team: i < 3 ? "A" : "B", roundsPlayed: 15, kills: 10}));
+  return { players, kills: players.flatMap(p => Array.from({length:10}, (_,i) => ({
+    attacker: p.name, attackerTeam: p.team, victimTeam: p.team === "A" ? "B" : "A", weapon: "ak47",
+    round: i+1, headshot: true, throughSmoke: p.name === "0" && i < 5,
+  }))) } as unknown as DemoResult;
+}
+describe("private demo review", () => {
+  it("provides replay evidence for repeated outliers, never just high headshot rates", () => {
+    const reports = reviewPlayers(match());
+    expect(reports[0]?.flagged).toBe(true);
+    expect(reports[0]?.events.map(e => e.round)).toEqual([1,2,3,4,5]);
+    expect(reports.slice(1).every(r => r && !r.flagged)).toBe(true);
+  });
+  it("abstains for ambiguous names, missing kills or small peer groups", () => {
+    const m = match(8);
+    m.players[1].name = "0";
+    m.players[2].kills++;
+    expect(reviewPlayers(m)[0]).toBeNull();
+    expect(reviewPlayers(m)[2]).toBeNull();
+    expect(reviewPlayers(match(5))[0]).toBeNull();
+  });
+  it("ignores a single round and common patterns", () => {
+    const m = match();
+    m.kills.forEach(k => { k.round = 1; });
+    expect(reviewPlayers(m)[0]?.flagged).toBe(false);
+    const shared = match();
+    shared.kills.forEach(k => { k.throughSmoke = k.round <= 5; });
+    expect(reviewPlayers(shared).every(r => r && !r.flagged)).toBe(true);
+  });
+});

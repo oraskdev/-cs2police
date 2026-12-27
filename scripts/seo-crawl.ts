@@ -200,7 +200,7 @@ async function main() {
   if (!(ts.status === 308 || ts.status === 301)) err(`/tools/: expected permanent redirect, got ${ts.status}`);
 
   // feeds and AI-readable files
-  for (const [p, re] of [["/llms.txt", /^# /], ["/news/rss.xml", /<rss/], ["/manifest.webmanifest", /"name"/]] as const) {
+  for (const [p, re] of [["/cs2-cheat-checker", /Upload a demo for free/], ["/llms.txt", /cs2-cheat-checker/], ["/news/rss.xml", /<rss/], ["/manifest.webmanifest", /"name"/]] as const) {
     const r = await get(p); const t = await r.text();
     if (r.status !== 200 || !re.test(t)) err(`${p}: status ${r.status} or unexpected body`);
   }

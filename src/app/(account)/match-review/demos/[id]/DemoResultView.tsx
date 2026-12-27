@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { reviewPlayers } from "@/lib/demo/review";
 import type { DemoResult, PlayerStats, TeamKey } from "@/lib/demo/analyze";
 import { MODES } from "@/lib/match-review";
 import { STATUS_LABEL, mapName } from "../DemoUploads";
@@ -47,6 +48,9 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
   }
 
   const res = d.result;
+  const reviews = useMemo(() => res ? reviewPlayers(res) : [], [res]);
+  const [selected, select] = useState(0);
+  const report = reviews[selected];
   const youTeam = res?.you?.team ?? null;
   const teamName = useCallback((k: TeamKey | null) => (k === null ? "—" : youTeam ? (k === youTeam ? "Your team" : "Opponents") : `Team ${k} (started ${k === "A" ? "CT" : "T"})`), [youTeam]);
   const kills = useMemo(() => (res ? res.kills.filter((k) => round === "all" || k.round === round) : []), [res, round]);
@@ -75,9 +79,31 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
           {res.rounds} rounds · {d.fileName}
           {d.fileModifiedAt ? ` · file date ${new Date(d.fileModifiedAt).toLocaleDateString()}` : ""} · analysed {new Date(d.finishedAt ?? d.createdAt).toLocaleString()}
         </p>
-        <p className="hint mt-2">Statistics read from the demo file. Names are as recorded in the demo. This is a match review for you, not cheat detection: nothing here judges or labels other players.</p>
+        <p className="hint mt-2">Statistics read from the demo file. Names are as recorded in the demo. Your analysis is private. No reports or bans are triggered.</p>
         {res.notes.length > 0 && <ul className="mt-2 list-disc pl-5 text-sm text-mute">{res.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
       </header>
+
+      <section className="panel space-y-4 p-5" aria-labelledby="dr-review">
+        <p className="eyebrow">Free · Private AI review</p>
+        <h2 className="text-xl font-bold" id="dr-review">Check a player for unusual kills</h2>
+        <label className="block text-sm">Player
+          <select className="select mt-1" value={selected} onChange={e => select(Number(e.target.value))}>
+            {res.players.map((p,i) => <option key={i} value={i}>{p.name} · Team {p.team}{reviews[i]?.flagged ? " · Review suggested" : ""}</option>)}
+          </select>
+        </label>
+        <div aria-live="polite">
+          {!report ? <p>Inconclusive. We need six identifiable players with at least ten rounds and eight firearm kills each, including the selected player.</p> : <>
+            <h3 className="font-bold text-silver">{report.flagged ? "Possible cheating signals · Review suggested" : "No strong anomaly detected"}</h3>
+            <p className="mt-1 text-sm">{report.events.length} of {report.kills} firearm kills involved penetration, smoke or a blinded attacker ({Math.round(100 * report.events.length / report.kills)}%). The median for other qualifying players was {Math.round(100 * report.baseline)}%.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {report.events.map((k,i) => <button key={i} type="button" className="btn btn-ghost btn-sm" onClick={() => { setRound(k.round); document.getElementById("dr-kills")?.scrollIntoView(); }}>
+                R{k.round} · Tick {k.tick} · {[k.wallbang && "Wall", k.throughSmoke && "Smoke", k.attackerBlind && "Flashed", k.headshot && "HS"].filter(Boolean).join(" + ")}
+              </button>)}
+            </div>
+          </>}
+        </div>
+        <p className="hint">The nearest-neighbour model compares rates, headshots in those events and repetition across rounds. Common spam spots, sound and team calls can explain these kills. Review the ticks in CS2. This cannot prove or rule out cheating.</p>
+      </section>
 
       {me && (
         <section aria-labelledby="dr-you" className="panel p-5">

@@ -52,7 +52,7 @@ export function isSitemapName(name: string): boolean {
 const STATIC_PAGES: [string, string][] = [
   ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
   ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", "2026-12-17"], ["/terms", "2026-12-17"], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", "2026-12-17"], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
-  ["/giveaway", LAUNCH], ["/giveaway/rules", LAUNCH], ["/rp", LAUNCH],
+  ["/cs2-cheat-checker", "2026-12-27"], ["/giveaway", "2026-12-27"], ["/giveaway/rules", "2026-12-27"], ["/rp", LAUNCH],
   ["/training", "2026-12-09"],
   ["/match-prep", "2026-12-09"],
 ];
