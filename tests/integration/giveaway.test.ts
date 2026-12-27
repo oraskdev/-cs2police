@@ -610,14 +610,27 @@ describe("giveaway mail", () => {
       expect(campaignCopy(false,source.endsAt,new Date()).subject).toContain("5 days");
       await stopGiveawayMail(mails[0].id);
       expect((await db.giveawayEntry.findUniqueOrThrow({where:{id:mails[0].entryId}})).marketingOptIn).toBe(false);
+      vi.setSystemTime(new Date("2026-12-27T23:12:00Z"));
+      const late = await mkUser(97);
+      await enter(late,97,{marketingOptIn:true});
+      await db.giveawayEntry.updateMany({where:{userId:late.id},data:{createdAt:new Date("2026-12-27T23:05:00Z")}});
+      await runGiveawayCampaign();
+      await runGiveawayCampaign();
+      expect(send).toHaveBeenCalledTimes(2);
+      const extra = JSON.parse(String(send.mock.calls[1][2]?.body));
+      expect(extra.to).toEqual([emailOf(97)]);
+      expect(extra.text).toContain("once per day");
+      expect(extra.subject).toContain("5 days");
+      const lateMail = await db.giveawayMail.findFirstOrThrow({where:{entry:{userId:late.id}}});
+      await stopGiveawayMail(lateMail.id);
       // One new consent after the reminder, before the invitation snapshot.
       await db.giveawayEntry.updateMany({where:{giveawayId:source.id, userId:(await db.user.findUniqueOrThrow({where:{steamId:SID(96)}})).id},data:{marketingOptIn:true}});
       vi.setSystemTime(source.endsAt);
       expect((await publicGiveaway())?.id).toBe(next.id);
       await runGiveawayCampaign();
       await runGiveawayCampaign();
-      expect(send).toHaveBeenCalledTimes(2);
-      const invitation = JSON.parse(String(send.mock.calls[1][2]?.body));
+      expect(send).toHaveBeenCalledTimes(3);
+      const invitation = JSON.parse(String(send.mock.calls[2][2]?.body));
       expect(invitation.to).toEqual([emailOf(96)]);
       expect(invitation.html).toContain("Enter the new giveaway");
     } finally {

@@ -11,6 +11,8 @@ const january = "january-2027-knife-gloves";
 const end = new Date("2027-01-31T23:59:00Z");
 const day = 86400000;
 const reminder = "december-daily-2026";
+// One catch-up for eligible entries at the owner's second request, in the same delivery ledger.
+const reminderCutoff = new Date("2026-12-27T23:10:54Z");
 const invite = "january-invite-2027";
 
 export function campaignToken(id: string, action: "go" | "stop") {
@@ -41,7 +43,7 @@ export function campaignCopy(launch: boolean, endsAt: Date, now: Date) {
     closing,
   } : {
     subject: (finalFive ? "Final 5 days" : "Giveaway reminder") + " — claim another free CS2Police entry",
-    body: "Your entry is in. Sign in with Steam now and click “Claim one more entry” for an extra ticket. Come back each day until closing. The daily ticket resets at 00:00 UTC. No purchase needed.",
+    body: "Your entry is in. Sign in with Steam now and click “Claim one more entry” for an extra ticket. Claim once per day until closing. The daily ticket resets at 00:00 UTC. No purchase needed.",
     button: "Claim today’s ticket",
     closing,
   };
@@ -52,9 +54,13 @@ function recipient(enc: string) {
 }
 
 async function snapshot(giveawayId: string, campaign: string, cutoff: Date, queuedAt: Date) {
-  if (await db.giveawayMail.findFirst({where:{campaign}, select:{id:true}})) return;
+  const catchUp = campaign === reminder && queuedAt >= reminderCutoff && queuedAt.getTime() < reminderCutoff.getTime() + 45 * 60_000;
+  const key = "giveaway.reminderCheck." + giveawayId;
+  if (catchUp) {
+    if (await db.setting.findUnique({where:{key},select:{key:true}})) return;
+  } else if (await db.giveawayMail.findFirst({where:{campaign}, select:{id:true}})) return;
   const entries = await db.giveawayEntry.findMany({
-    where:{giveawayId, marketingOptIn:true, disqualifiedAt:null, emailEnc:{not:""}, createdAt:{lte:cutoff}},
+    where:{giveawayId, marketingOptIn:true, disqualifiedAt:null, emailEnc:{not:""}, createdAt:{lte:catchUp ? reminderCutoff : cutoff}, campaigns:{none:{campaign}}},
     orderBy:{id:"asc"}, select:{id:true,emailEnc:true},
   });
   const suppressed = new Set((await db.giveawayMail.findMany({where:{unsubscribedAt:{not:null}},select:{recipientHash:true}})).map(m=>m.recipientHash));
@@ -63,7 +69,15 @@ async function snapshot(giveawayId: string, campaign: string, cutoff: Date, queu
     const recipientHash = hmac(email,"giveaway-recipient");
     return email && !suppressed.has(recipientHash) ? [{entryId:e.id,campaign,recipientHash,createdAt:queuedAt,nextAttempt:queuedAt}] : [];
   });
-  if (data.length) await db.giveawayMail.createMany({data,skipDuplicates:true});
+  // Unique constraints on both entry and recipient protect concurrent runs and shared addresses.
+  const added = data.length ? (await db.giveawayMail.createMany({data,skipDuplicates:true})).count : 0;
+  if (catchUp) {
+    const eligibleEntries = await db.giveawayEntry.count({where:{giveawayId,disqualifiedAt:null,createdAt:{lte:reminderCutoff}}});
+    const accepted = await db.giveawayMail.count({where:{campaign,sentAt:{not:null}}});
+    const summary = { entries:eligibleEntries, added, accepted };
+    await db.setting.upsert({where:{key},create:{key,value:summary},update:{}});
+    console.info("Giveaway reminder check",JSON.stringify(summary));
+  }
 }
 
 async function dispatch(id: string, to: string, launch: boolean, deadline: Date, createdAt: Date) {
