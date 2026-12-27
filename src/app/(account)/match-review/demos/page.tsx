@@ -13,7 +13,7 @@ export default async function Page() {
       <h1 className="mt-1 text-2xl font-bold md:text-3xl">Free CS2 demo analysis and AI cheat review</h1>
       <p className="mt-2 max-w-3xl text-mute">
         Upload one of your own CS2 demos and get a round timeline, kills, damage, utility, opening duels, trades and K/D, ADR and KAST for every player.
-        Choose any player to review unusual kills by round and tick. Only you can see the results. <Link href="/match-review" className="text-blue-2 underline">Back to Match Review</Link>
+        See the whole roster, then expand each player to review unusual kills by round and tick. Only you can see the results. <Link href="/match-review" className="text-blue-2 underline">Back to Match Review</Link>
       </p>
       <DemoUploads />
     </div>

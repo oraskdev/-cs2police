@@ -487,7 +487,7 @@ async function eligibleEntries(tx: Tx | typeof db, giveawayId: string): Promise<
 
 /**
  * Re-verifies the name bonus against live Steam display names for every non-disqualified entry that holds a bonus.
- * An entry whose name no longer contains the tag falls back to its base ticket. Steam calls are batched (100 ids).
+ * A failed name check removes only the name bonus. Steam calls are batched (100 ids).
  * If Steam cannot be reached, throws a 503 and changes nothing that matters to a draw (no draw happens).
  */
 export async function reverifyBonuses(giveawayId: string): Promise<{ checked: number; removed: number }> {

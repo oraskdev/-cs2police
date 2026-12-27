@@ -72,7 +72,7 @@ export default async function GiveawayPage() {
       {crumbs}
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
         <div className="min-w-0 lg:col-start-1">
-          <header className="relative overflow-hidden">
+          <header data-daily-giveaway={g.open ? g.slug : undefined} className="relative overflow-hidden">
             {isSeasonal(g.title) && <Snowflakes />}
             <p className="flex flex-wrap items-center gap-3"><span className="eyebrow">Giveaway · free to enter</span>{stateBadge}</p>
             <h1 className="mt-3 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">{g.title}</h1>

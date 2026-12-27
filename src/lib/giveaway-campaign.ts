@@ -24,8 +24,11 @@ export function checkCampaignToken(token: string, action: "go" | "stop") {
 }
 
 export async function stopGiveawayMail(id: string) {
-  const mail = await db.giveawayMail.findUnique({ where: { id }, select: { entry: { select: { userId: true } } } });
-  if (mail) await db.giveawayEntry.updateMany({where: {userId: mail.entry.userId, marketingOptIn:true}, data:{marketingOptIn:false}});
+  const mail = await db.giveawayMail.findUnique({ where: { id }, select: { recipientHash:true, entry: { select: { userId: true } } } });
+  if (mail) await db.$transaction([
+    db.giveawayEntry.updateMany({where:{userId:mail.entry.userId,marketingOptIn:true}, data:{marketingOptIn:false}}),
+    db.giveawayMail.updateMany({where:{recipientHash:mail.recipientHash,unsubscribedAt:null},data:{unsubscribedAt:new Date()}}),
+  ]);
 }
 
 export function campaignCopy(launch: boolean, endsAt: Date, now: Date) {
@@ -48,15 +51,17 @@ function recipient(enc: string) {
   try { return decrypt(enc).trim().toLowerCase(); } catch { return ""; }
 }
 
-async function snapshot(giveawayId: string, campaign: string, cutoff: Date) {
+async function snapshot(giveawayId: string, campaign: string, cutoff: Date, queuedAt: Date) {
   if (await db.giveawayMail.findFirst({where:{campaign}, select:{id:true}})) return;
   const entries = await db.giveawayEntry.findMany({
     where:{giveawayId, marketingOptIn:true, disqualifiedAt:null, emailEnc:{not:""}, createdAt:{lte:cutoff}},
     orderBy:{id:"asc"}, select:{id:true,emailEnc:true},
   });
+  const suppressed = new Set((await db.giveawayMail.findMany({where:{unsubscribedAt:{not:null}},select:{recipientHash:true}})).map(m=>m.recipientHash));
   const data = entries.flatMap(e => {
     const email = recipient(e.emailEnc);
-    return email ? [{entryId:e.id, campaign, recipientHash:hmac(email,"giveaway-recipient")}] : [];
+    const recipientHash = hmac(email,"giveaway-recipient");
+    return email && !suppressed.has(recipientHash) ? [{entryId:e.id,campaign,recipientHash,createdAt:queuedAt,nextAttempt:queuedAt}] : [];
   });
   if (data.length) await db.giveawayMail.createMany({data,skipDuplicates:true});
 }
@@ -86,29 +91,42 @@ export async function runGiveawayCampaign() {
   if (now >= end) return {done:true};
   const source = await db.giveaway.findUnique({where:{slug:previous}});
   if (!source || source.status === "DRAFT" || source.endsAt >= end) return {skipped:"no source"};
-  const next = await db.giveaway.findUnique({where:{slug:january}}) ?? await db.giveaway.upsert({where:{slug:january}, update:{}, create:{
+  const existing = await db.giveaway.findUnique({where:{slug:january}});
+  if (!existing && (await currentGiveaway())?.id !== source.id) return {skipped:"another active draw"};
+  const next = existing ?? await db.giveaway.upsert({where:{slug:january}, update:{}, create:{
     slug:january, title:"January CS2 giveaway · Knife and gloves", winnersCount:2,
     prizeText:"Two winners. The first drawn receives one CS2 knife. The second receives one pair of CS2 gloves. CS2Police selects the exact items and contacts each winner privately.",
     startsAt:source.endsAt, endsAt:end, status:"LIVE", bonusTickets:source.bonusTickets, bonusNameTag:source.bonusNameTag,
   }});
+  if (!existing) console.info("Giveaway scheduled",JSON.stringify({startsAt:next.startsAt, endsAt:next.endsAt, winners:next.winnersCount}));
   const launch = now >= source.endsAt;
   const target = launch ? next : source;
   if (!isOpen(target, now) || (await currentGiveaway())?.id !== target.id ||
       (!launch && source.endsAt.getTime() - now.getTime() > 5*day) ||
       (launch && now.getTime()-next.startsAt.getTime() > 2*day)) return {skipped:"outside window"};
   const campaign = launch ? invite : reminder;
-  await snapshot(source.id,campaign,launch ? source.endsAt : now);
-  const pending = {campaign, sentAt:null, stoppedAt:null};
+  await snapshot(source.id,campaign,launch ? source.endsAt : now,now);
+  const pending = {campaign, sentAt:null, stoppedAt:null, unsubscribedAt:null};
   const batch = await db.giveawayMail.findMany({where:{...pending, nextAttempt:{lte:now}},orderBy:{nextAttempt:"asc"},take:20});
   if (!batch.length) return {idle:true};
+  // A new worker can start before Render routes traffic to its web release.
+  // Fail closed until the public form advertises this exact open draw.
+  if (env.isProd) {
+    const ready = await fetch(env.origin+"/giveaway", {redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)})
+      .then(async r => r.ok && (await r.text()).includes('data-daily-giveaway="' + target.slug + '"')).catch(()=>false);
+    if (!ready) {
+      console.info("Giveaway campaign", JSON.stringify({campaign,waitingForPage:true}));
+      return {waitingForPage:true};
+    }
+  }
   if (!env.resendApiKey || !(await flag("flag.email_notifications"))) {
-    console.info("Giveaway campaign", JSON.stringify({campaign,blocked:true}));
+    console.info("Giveaway campaign", JSON.stringify({campaign,blocked:true,configured:!!env.resendApiKey,endsAt:target.endsAt.toISOString()}));
     return {blocked:"email disabled"};
   }
   let accepted=0, failed=0, skipped=0;
   for (const row of batch) {
     const at = new Date();
-    if (!isOpen(target,at)) break;
+    if (!isOpen(target,at) || !(await flag("flag.email_notifications"))) break;
     const lock = await db.giveawayMail.updateMany({where:{...pending,id:row.id,nextAttempt:{lte:at}},
       data:{attempts:{increment:1},nextAttempt:new Date(at.getTime()+300000)}});
     if (!lock.count) continue;
@@ -136,7 +154,9 @@ export async function runGiveawayCampaign() {
     await new Promise(resolve=>setTimeout(resolve,550));
   }
   const pendingCount = await db.giveawayMail.count({where:pending});
-  const result = {campaign,accepted,failed,skipped,pending:pendingCount,endsAt:target.endsAt.toISOString()};
+  const result = {campaign,accepted,failed,skipped,pending:pendingCount,endsAt:target.endsAt.toISOString(),
+    totalAccepted: await db.giveawayMail.count({where:{campaign,sentAt:{not:null}}}),
+    totalStopped: await db.giveawayMail.count({where:{campaign,stoppedAt:{not:null}}})};
   console.info("Giveaway campaign",JSON.stringify(result));
   return result;
 }

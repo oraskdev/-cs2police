@@ -730,6 +730,7 @@ model GiveawayMail {
   attempts Int @default(0)
   sentAt DateTime?
   clickedAt DateTime?
+  unsubscribedAt DateTime?
   stoppedAt DateTime?
   @@unique([campaign, entryId])
   @@unique([campaign, recipientHash])

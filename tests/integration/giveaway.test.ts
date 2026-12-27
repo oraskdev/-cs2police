@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as usage from "@/lib/usage";
+import * as settings from "@/lib/settings";
 import { runGiveawayCampaign, campaignToken, checkCampaignToken, campaignCopy, stopGiveawayMail } from "@/lib/giveaway-campaign";
 import { sendWinnerNotice } from "@/lib/email";
 vi.mock("@/lib/email", () => ({ sendWinnerNotice: vi.fn(async () => false) }));
@@ -576,6 +578,9 @@ describe("giveaway mail", () => {
   beforeEach(wipe);
   it("queues one follow-up, deduplicates addresses, honors opt-outs and scopes links", async () => {
     vi.useFakeTimers({toFake:["Date"]});
+    vi.stubEnv("RESEND_API_KEY","test-only");
+    const send = vi.spyOn(usage,"providerFetch").mockImplementation(async () => Response.json({id:"receipt"}));
+    const enabled = vi.spyOn(settings,"flag").mockResolvedValue(true);
     try {
       vi.setSystemTime(new Date("2026-12-27T12:00:00Z"));
       const source = await mkGiveaway({slug:"christmas-gloves",endsAt:new Date("2026-12-31T23:59:00Z")});
@@ -593,14 +598,33 @@ describe("giveaway mail", () => {
       expect((await publicGiveaway())?.id).toBe(source.id);
       const mails = await db.giveawayMail.findMany();
       expect(mails).toHaveLength(1);
+      expect(send).toHaveBeenCalledTimes(1);
+      expect(mails[0].sentAt).toBeInstanceOf(Date);
+      const mail = JSON.parse(String(send.mock.calls[0][2]?.body));
+      expect(mail.html).toContain("Claim today’s ticket");
+      expect(mail.headers["List-Unsubscribe"]).toContain("/api/giveaway/mail/stop");
+      expect(mail.text).toContain("/api/giveaway/mail/go");
       const token = campaignToken(mails[0].id,"stop");
       expect(checkCampaignToken(token,"go")).toBeNull();
       expect(checkCampaignToken(token,"stop")).toBe(mails[0].id);
       expect(campaignCopy(false,source.endsAt,new Date()).subject).toContain("5 days");
       await stopGiveawayMail(mails[0].id);
       expect((await db.giveawayEntry.findUniqueOrThrow({where:{id:mails[0].entryId}})).marketingOptIn).toBe(false);
+      // One new consent after the reminder, before the invitation snapshot.
+      await db.giveawayEntry.updateMany({where:{giveawayId:source.id, userId:(await db.user.findUniqueOrThrow({where:{steamId:SID(96)}})).id},data:{marketingOptIn:true}});
       vi.setSystemTime(source.endsAt);
       expect((await publicGiveaway())?.id).toBe(next.id);
-    } finally { vi.useRealTimers(); }
+      await runGiveawayCampaign();
+      await runGiveawayCampaign();
+      expect(send).toHaveBeenCalledTimes(2);
+      const invitation = JSON.parse(String(send.mock.calls[1][2]?.body));
+      expect(invitation.to).toEqual([emailOf(96)]);
+      expect(invitation.html).toContain("Enter the new giveaway");
+    } finally {
+      send.mockRestore();
+      enabled.mockRestore();
+      vi.unstubAllEnvs();
+      vi.useRealTimers();
+    }
   });
 });

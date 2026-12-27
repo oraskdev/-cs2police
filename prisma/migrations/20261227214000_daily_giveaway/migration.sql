@@ -7,7 +7,7 @@ CREATE TABLE "GiveawayMail" (
   "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "nextAttempt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "attempts" INTEGER NOT NULL DEFAULT 0,
-  "sentAt" TIMESTAMP(3), "clickedAt" TIMESTAMP(3), "stoppedAt" TIMESTAMP(3)
+  "sentAt" TIMESTAMP(3), "clickedAt" TIMESTAMP(3), "unsubscribedAt" TIMESTAMP(3), "stoppedAt" TIMESTAMP(3)
 );
 CREATE UNIQUE INDEX "GiveawayMail_campaign_entryId_key" ON "GiveawayMail"("campaign","entryId");
 CREATE UNIQUE INDEX "GiveawayMail_campaign_recipientHash_key" ON "GiveawayMail"("campaign","recipientHash");
