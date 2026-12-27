@@ -60,6 +60,7 @@ export default function Page() {
           <ol>
             <li><strong>Report in-game, once, with the right category.</strong> Open the scoreboard, select the player and choose Report. The report is attached to the match.</li>
             <li><strong>Be specific if you add detail.</strong> From the player’s Steam profile you can add a written description. Mention the map, date and the rounds worth reviewing.</li>
+            <li><strong>Review the replay first.</strong> Use the <Link href="/cs2-cheat-checker">free CS2 demo checker</Link> to find the round and tick. Rewatch the play with sound and check whether a teammate spotted the opponent. If you decide to report, the <Link href="/chrome-extension">Chrome helper</Link> can fill in your draft for you to review on Steam.</li>
             <li><strong>Keep your own notes.</strong> Our <Link href="/report-now">report assistant</Link> verifies the profile and stores a private case with the details, and the <Link href="/cs2-demo-bookmarks">demo bookmark tool</Link> keeps round and tick references together.</li>
             <li><strong>Let it go.</strong> You will not be told the result. If you want to know whether the public ban record changes, the <Link href="/cs2-ban-tracker">ban change tracker</Link> can watch privately — remembering that a later ban does not prove your report caused it.</li>
           </ol>

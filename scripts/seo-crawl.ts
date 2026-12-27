@@ -117,6 +117,12 @@ async function main() {
     const html = await r.text();
     const head = html.slice(0, html.indexOf("</head>") + 7);
     if (path === "/" && !/<link[^>]+rel="icon"[^>]+href="\/brand\/icon-192\.png"/i.test(head)) err("Homepage lost its stable favicon link");
+    if (path === "/" || path === "/tools") {
+      for (const dest of ["/cs2-cheat-checker", "/chrome-extension", "/report-now"]) {
+        if (!html.includes('href="' + dest + '"')) err(path + " missing link to " + dest);
+      }
+    }
+    if (path === "/cs2-cheat-checker" && !["Browse local files", "Your Matches", "replays", ".dem.info"].every(t => html.includes(t))) err("Missing replay download instructions");
     const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
     const metas = [...html.matchAll(/<meta\s[^>]*>/g)].map((m) => m[0]);
     const desc = decode(attr(metas.find((m) => /name="description"/.test(m)) ?? "", "content") ?? "");

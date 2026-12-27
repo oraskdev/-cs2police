@@ -1,5 +1,6 @@
 "use client";
 
+import { DemoDownloadGuide } from "@/components/DemoDownloadGuide";
 import Link from "next/link";
 import { track } from "@/components/client-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -88,10 +89,14 @@ export function DemoUploads() {
       <section aria-labelledby="dm-up" className="panel p-5">
         <h2 id="dm-up" className="text-lg font-bold">Upload a demo</h2>
         <p className="hint">
-          Your own match demos only: in CS2, Watch → Your Matches → download, then find the .dem file in <span className="mono">game/csgo/replays</span>.
+          Choose a replay from your own match.
           .dem, .dem.gz and .dem.bz2 work{limits ? `, up to ${mb(limits.maxBytes)}` : ""}.
         </p>
         <p className="hint">The report shortcut is available for 24 hours after analysis. Check the player and review the replay before reporting.</p>
+        <details className="mt-3">
+          <summary className="cursor-pointer font-semibold text-blue-2 underline">Where do I find my demo? Show download steps</summary>
+          <DemoDownloadGuide />
+        </details>
         {limits && !limits.enabled && <p className="mt-3 rounded-lg border border-line p-3 text-sm text-mute">{limits.reason}</p>}
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label htmlFor="dm-file" className="sr-only">Demo file</label>

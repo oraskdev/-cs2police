@@ -71,6 +71,7 @@ export default async function Home() {
             <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Popular searches">
               <Link className="text-blue-2 underline underline-offset-4" href="/cs2-cheat-checker">Free CS2 demo cheat checker</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/report-now">CS2 report tool</Link>
+              <Link className="text-blue-2 underline underline-offset-4" href="/chrome-extension">Free Chrome report helper</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/cs2-report-bot">CS2 report bots explained</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/vac-ban-checker">CS2 VAC ban checker</Link>
               <Link className="text-blue-2 underline underline-offset-4" href="/steam-profile-checker">Steam profile checker</Link>

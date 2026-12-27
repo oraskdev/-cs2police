@@ -42,7 +42,7 @@ export async function discoverSite(job: Job) {
     }
   }
   const urls = [...changed].map((p) => env.origin + p);
-  const switches = await db.jobSchedule.findMany({ where: { enabled: true, type: { in: ["seo.gsc_sitemaps", "seo.audit", "seo.indexnow", "seo.inspect"] } }, select: { type: true } });
+  const switches = await db.jobSchedule.findMany({ where: { enabled: true, type: { in: ["seo.daily_search", "seo.gsc_sitemaps", "seo.audit", "seo.indexnow", "seo.inspect"] } }, select: { type: true } });
   const enabled = new Set(switches.map((s) => s.type));
   const group = "discovery:" + job.id;
   // Queue Google independently of Bing availability. The same scan retry cannot enqueue a second copy.
@@ -78,6 +78,13 @@ export async function discoverSite(job: Job) {
   ]);
   if (enabled.has("seo.audit") && (urls.length || job.idempotencyKey?.startsWith("discovery:"))) {
     await enqueue("seo.audit", { changed: urls.slice(0,60), release: true }, { idempotencyKey: group + ":audit" });
+  }
+  // Refresh once on rollout when migrating from a digest without matched segments.
+  if (enabled.has("seo.daily_search") && job.idempotencyKey?.startsWith("discovery:")) {
+    const { latestDailySearch } = await import("../admin/daily-search");
+    if (!(await latestDailySearch())?.breakdown) {
+      await enqueue("seo.daily_search", {}, { idempotencyKey: "search-segments:v1:" + now.toISOString().slice(0,10) });
+    }
   }
   if (enabled.has("seo.inspect") && job.idempotencyKey?.startsWith("discovery:")) {
     await enqueue("seo.inspect", { release: true }, { idempotencyKey: group + ":inspect" });

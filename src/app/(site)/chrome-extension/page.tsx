@@ -27,6 +27,14 @@ export default function ExtensionPage() {
       <p className="mt-2">On the inventory checker, “Read with my Chrome helper” reads public items from Steam using your browser. To install this build manually on desktop Chrome, download and unzip the package, open chrome://extensions, turn on Developer mode, then choose Load unpacked and select the extracted folder.</p>
       <a className="mt-2 inline-block text-blue-2 underline" href="/downloads/cs2police-helper-1.5.0.zip" download>Download Chrome helper (.zip)</a>
     </details>
+    <section className="panel space-y-3 p-5">
+      <h2 className="text-xl font-bold">If the Steam report form stays empty</h2>
+      <p>Use the same desktop Chrome profile for CS2Police and Steam. Check that the extension is enabled in Chrome and that you are signed in on the Steam Community website. Reopen your draft and confirm the Steam profile before filling the form.</p>
+      <p>If the account differs, stop and recheck the original match. If the form layout has changed, enter your evidence manually. Never send a second report just to test the extension.</p>
+    </section>
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CS2Police Chrome report helper",
+      applicationCategory: "BrowserApplication", operatingSystem: "Desktop Chrome", softwareVersion: "1.5.0",
+      isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }} />
     <Link href="/dashboard?tab=rewards" className="text-blue-2 underline">Open my rewards dashboard</Link>
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Chrome extension", path: "/chrome-extension" }])} />
   </div>;

@@ -88,14 +88,16 @@ export async function runInspection(opts: { limit?: number; delayMs?: number; re
   const pick = opts.targets
     ? rows.filter(r => r.inSitemap && opts.targets?.includes(r.url)).map(r => r.url)
     : opts.release
-    ? rows.filter((r) => r.inSitemap && (r.url === env.origin + "/" || r.url === env.origin + "/tools" || (!r.inspectedAt && ["/cs2-cheat-checker","/report-now","/giveaway","/chrome-extension"].includes(pathOf(r.url))))).map((r) => r.url)
+    ? rows.filter((r) => r.inSitemap && (r.url === env.origin + "/" || r.url === env.origin + "/tools" || (!r.inspectedAt && ["/cs2-cheat-checker","/report-now","/giveaway","/chrome-extension","/cs2-report-bot","/guides/nvidia-reflex-and-amd-anti-lag-in-cs2"].includes(pathOf(r.url))))).map((r) => r.url)
     : pickForInspection(rows, Date.now(), opts.limit ?? 30);
   const out = { inspected: 0, indexed: 0, notIndexed: 0, errors: 0, stopped: "" };
   for (const url of pick) {
     try {
       const r = await inspectUrl(c, url);
-      if (opts.release) console.info("Search discovery inspection", JSON.stringify({
+      if (opts.release || (!opts.targets && IMPORTANT_PATHS.includes(pathOf(url)))) console.info("Search discovery inspection", JSON.stringify({
         path: pathOf(url), verdict: r?.verdict, lastCrawl: r?.lastCrawlTime, fetch: r?.pageFetchState,
+        coverage: r?.coverageState, robots: r?.robotsTxtState, indexing: r?.indexingState,
+        canonicalMatches: r?.googleCanonical ? r.googleCanonical === url : null,
       }));
       out.inspected++;
       if (r?.verdict === "PASS") out.indexed++; else out.notIndexed++;
@@ -114,6 +116,26 @@ export async function runInspection(opts: { limit?: number; delayMs?: number; re
       if (/quota|rate|429|permission|403/i.test(msg)) { out.stopped = msg.slice(0, 200); break; }
     }
     if (opts.delayMs !== 0) await new Promise((r) => setTimeout(r, opts.delayMs ?? 400));
+  }
+  if (opts.release) {
+    const status = await db.seoUrlStatus.findMany({ where: { inSitemap: true }, select: {
+      path: true, inspectedAt: true, inspectError: true, verdict: true, coverageState: true, auditedAt: true, noindex: true,
+    } });
+    const totals = new Map<string, Record<string,number>>();
+    for (const row of status) {
+      const section = row.path.match(/^\/(skins|news|lineups|guides|commands|esports)\//)?.[1]
+        ?? (/^\/[a-z]{2}\//.test(row.path) ? "languages" : "other");
+      const counts = totals.get(section) ?? { total: 0, indexed: 0, discovered: 0, crawled: 0, other: 0, unknown: 0, audited: 0, noindex: 0 };
+      counts.total++;
+      if (!row.inspectedAt || row.inspectError || !row.verdict) counts.unknown++;
+      else if (row.verdict === "PASS") counts.indexed++;
+      else if (row.coverageState?.startsWith("Discovered")) counts.discovered++;
+      else if (row.coverageState?.startsWith("Crawled")) counts.crawled++;
+      else counts.other++;
+      if (row.auditedAt && row.noindex !== null) { counts.audited++; if (row.noindex) counts.noindex++; }
+      totals.set(section, counts);
+    }
+    console.info("Search coverage snapshot", JSON.stringify(Object.fromEntries(totals)));
   }
   return out;
 }
@@ -149,7 +171,7 @@ export function auditHtml(html: string): PageAudit {
   for (const tag of head.match(/<meta\b[^>]*>/gi) ?? []) {
     const name = (attr(tag, "name") ?? "").toLowerCase();
     if (name === "description") description = attr(tag, "content");
-    if (name === "robots" && /noindex/i.test(attr(tag, "content") ?? "")) noindex = true;
+    if ((name === "robots" || name === "googlebot") && /\b(noindex|none)\b/i.test(attr(tag, "content") ?? "")) noindex = true;
   }
   for (const tag of head.match(/<link\b[^>]*>/gi) ?? []) if ((attr(tag, "rel") ?? "").toLowerCase() === "canonical") canonical = attr(tag, "href");
   const h1Count = (html.match(/<h1[\s>]/gi) ?? []).length;

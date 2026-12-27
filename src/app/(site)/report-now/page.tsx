@@ -34,6 +34,13 @@ export default async function Page() {
 
       <ReportFlow c={c} w={w} offer={offer} />
 
+      <section className="panel mt-6 space-y-3 p-5" aria-labelledby="report-example">
+        <h2 id="report-example" className="text-xl font-bold">What to put in a CS2 cheating report</h2>
+        <p>Match the Steam profile to the scoreboard first. A display name alone can identify the wrong player. Give the map, round, time and what you saw from the player’s perspective.</p>
+        <blockquote className="border-l-2 border-blue-2 pl-4 text-mute">Example · Mirage, round 12, 34 seconds after the round began. The player fired through the smoke at the A ramp exit twice. A teammate had just fired toward the same spot.</blockquote>
+        <p>Include context that could explain the play. Leave out private details and guesses about software. <Link className="text-blue-2 underline" href="/cs2-cheat-checker#download-demo">Find the match replay</Link> if you need to check the timing.</p>
+      </section>
+
       <section className="mt-8" aria-labelledby="rp-step3">
         <h2 id="rp-step3" className="text-xl font-bold">{c.step3}</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">

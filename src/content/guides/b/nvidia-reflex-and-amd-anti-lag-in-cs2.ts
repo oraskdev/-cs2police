@@ -6,7 +6,15 @@ export const guide: Guide = {
   description: "Looking for Reflex 2 in CS2? Find the NVIDIA Reflex Low Latency and AMD Anti-Lag 2 settings and decide when to use Enabled or Enabled + Boost.",
   category: "optimization",
   summary: "If you’re looking for NVIDIA Reflex 2 in CS2, check the exact label under Settings > Video > Advanced Video. The NVIDIA Reflex Low Latency control manages the render queue. Selecting Enabled + Boost alone does not confirm that Reflex 2 Frame Warp is active. On supported AMD cards, look for AMD Anti-Lag 2.",
-  body: `## What these settings are for
+  body: `## Does Enabled + Boost turn on Reflex 2 in CS2?
+
+No. **Enabled + Boost** is a setting for Reflex Low Latency. Boost changes how the GPU manages its clock speed. NVIDIA calls the additional feature in Reflex 2 **Frame Warp**. It uses a newer sample of mouse movement to adjust the rendered view just before display.
+
+To check your setup, open **Settings > Video > Advanced Video** and read the full option name. If the only choices under NVIDIA Reflex Low Latency are Disabled, Enabled and Enabled + Boost, those choices tell you about render pacing and clocks. Check the release notes for your game build for explicit Frame Warp support before assuming it is active. An FPS counter cannot distinguish the two.
+
+For example, two setups can both run at 250 FPS, one frame every 4 ms, while using mouse input sampled at different moments. A demo records the match and cannot reproduce the timing of a physical mouse movement on your display.
+
+## What these settings are for
 
 Between a mouse click and the picture changing on your monitor, several things happen in sequence: the game reads the input, the CPU simulates and prepares a frame, the graphics card renders it, and the display shows it. The total is usually called system latency.
 
@@ -81,6 +89,7 @@ For the wider picture of frame caps and video options, continue with [best CS2 s
     { q: "Do I need Reflex if I already cap my FPS?", a: "A cap and a latency mode do different jobs. A cap keeps frame times steady; Reflex or Anti-Lag 2 stops rendered frames from queueing behind the graphics card. They can be used together." },
   ],
   sources: [
+    { label: "NVIDIA explains Reflex 2 and Frame Warp", url: "https://www.nvidia.com/en-us/geforce/news/reflex-2-even-lower-latency-gameplay-with-frame-warp/" },
     { label: "Steam Support: CS2 Video Settings Recommendations (G-Sync, V-Sync and Reflex)", url: "https://help.steampowered.com/en/faqs/view/418E-7A04-B0DA-9032" },
     { label: "CS2 release notes, 22 May 2024: added support for AMD Anti-Lag 2", url: "https://store.steampowered.com/news/app/730/view/4177730135013203179" },
     { label: "CS2 release notes, 19 October 2023: startup check for incompatible AMD drivers, VAC bans to be reversed", url: "https://store.steampowered.com/news/app/730/view/3717217413231124446" },
@@ -92,5 +101,5 @@ For the wider picture of frame caps and video options, continue with [best CS2 s
   relatedTools: ["cs2-frame-time-calculator", "cs2-fps-optimizer", "cs2-hardware-settings-advisor", "reaction-time-test"],
   relatedGuides: ["best-cs2-settings-for-fps", "cs2-video-settings-explained", "how-to-show-fps-and-network-stats-in-cs2"],
   published: "2026-12-06",
-  updated: "2026-12-15",
+  updated: "2026-12-27",
 };

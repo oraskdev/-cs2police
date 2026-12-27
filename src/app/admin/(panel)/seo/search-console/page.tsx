@@ -91,6 +91,19 @@ export default async function SearchConsolePage() {
         </p>)}
         <p className="mt-2 text-sm text-mute">Finalized Google data, Pacific time. Average position depends on which searches still show the site.</p>
       </Card>}
+      {digest?.comparison && <Card title="Where visibility changed">
+        <p className="text-sm text-mute">Previous week vs current period above. Each cell shows impressions, clicks and average position. A dash means no row was returned. Google hides some searches. Page counts can overlap and should never be added to estimate site totals.</p>
+        {!digest.breakdown && <Empty>Waiting for the next successful comparison.</Empty>}
+        {digest.breakdown?.map(group => <details key={group.dimension} className="mt-4" open={group.dimension === "page"}>
+          <summary className="cursor-pointer font-semibold">{({page:"Selected landing pages", country:"Top markets in the earlier period", device:"Devices", query:"Disclosed search topics"})[group.dimension]} · {group.previousRows} → {group.currentRows} reported rows</summary>
+          <div className="table-wrap"><table className="table">
+            <thead><tr><th>Segment</th><th>Previous</th><th>Current</th></tr></thead>
+            <tbody>{group.items.map(item => <tr key={item.name}><th scope="row" className="break-all">{item.name}</th>
+              {[item.previous,item.current].map((m,i) => <td key={i}>{m ? [n(m.impressions),n(m.clicks),m.position.toFixed(1)].join(" / ") : "—"}</td>)}
+            </tr>)}</tbody>
+          </table></div>
+        </details>)}
+      </Card>}
       {(digest || res.state === "ok") && <Card title="Daily search summary">
         {digest ? <>
           <p className="text-sm text-mute">Google’s latest finalized reporting day was {digest.date} (Pacific time) when the worker checked on {fmtDT(digest.checkedAt)}. Refreshes daily.</p>

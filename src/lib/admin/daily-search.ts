@@ -1,3 +1,4 @@
+import { searchBreakdown } from "./search-breakdown";
 import { db } from "@/lib/db";
 import { gscClient, gscSiteUrl, searchRange } from "./gsc";
 import type { GscRow } from "./gsc-core";
@@ -68,8 +69,10 @@ export async function refreshDailySearchSummary() {
       .map((r) => ({ term: r.keys![0], impressions: r.impressions, position: r.position }));
     return { ...page, queries };
   }));
-  const report = { ...summary, opportunities };
+  const breakdown = summary.comparison ? await searchBreakdown(c, summary.comparison).catch(() => null) : null;
+  const report = { ...summary, opportunities, breakdown };
   await db.setting.upsert({ where: { key: key(c.siteUrl) }, create: { key: key(c.siteUrl), value: report }, update: { value: report } });
+  if (breakdown) for (const group of breakdown) console.info("Search visibility segments", JSON.stringify({ date, ...group }));
   return { date, pagesReported: pages.length };
 }
 
@@ -77,5 +80,5 @@ export async function latestDailySearch() {
   const record = await db.setting.findUnique({ where: { key: key(gscSiteUrl()) }, select: { value: true } });
   type Summary = NonNullable<ReturnType<typeof dailySearchSummary>>;
   type Opportunity = Summary["opportunities"][number] & { queries?: { term: string; impressions: number; position: number }[] };
-  return record?.value as (Omit<Summary, "opportunities"> & { opportunities: Opportunity[] }) | undefined;
+  return record?.value as (Omit<Summary, "opportunities"> & { opportunities: Opportunity[]; breakdown?: Awaited<ReturnType<typeof searchBreakdown>> | null }) | undefined;
 }
