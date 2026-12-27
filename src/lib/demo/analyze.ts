@@ -123,7 +123,7 @@ type Acc = Omit<PlayerStats, "adr" | "kd" | "hsPct" | "kast" | "isYou" | "team">
  * Full analysis. `ownSteamId` is the uploader's SteamID64 (from their account); it is used only to mark their own
  * player row and is not stored in the result.
  */
-export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult {
+export function analyzeDemo(raw: RawDemo, ownSteamId: string | null, onSlot?: (slot:number, key:string)=>void): DemoResult {
   const notes: string[] = [];
   const tickRate = num(raw.tickRate) && num(raw.tickRate)! > 0 ? num(raw.tickRate)! : 64;
   const ev = (n: string): RawEvent[] => (Array.isArray(raw.events?.[n]) ? raw.events[n] : []).filter((e) => e && typeof e === "object" && !bool(e.is_warmup_period) && num(e.tick) !== null);
@@ -186,7 +186,7 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
   // Match-local slots disambiguate duplicate display names without exposing Steam IDs.
   const slots = new Map<string,number>();
   function slot(key:string) {
-    if (!slots.has(key)) slots.set(key,slots.size);
+    if (!slots.has(key)) { slots.set(key,slots.size); onSlot?.(slots.size-1,key); }
     return slots.get(key)!;
   }
   const acc = new Map<string, Acc>();

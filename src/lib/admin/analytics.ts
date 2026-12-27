@@ -199,6 +199,20 @@ async function eventVisitors(name: string, w: Win, o: Opts): Promise<number> {
   return r[0]?.n ?? 0;
 }
 
+export async function demoFunnel(w:Win,o:Opts) {
+  const [landing,uploads,reviews,drafts,helper] = await Promise.all([
+    db.$queryRaw<{ n: number }[]>`SELECT count(DISTINCT "visitorHash")::int AS n FROM "PageView" WHERE "path" = '/cs2-cheat-checker' AND ${pvWhere(w,o)}`,
+    ...["demo_upload_accepted","demo_review_open","demo_report_review","report_extension_open"].map(name=>eventVisitors(name,w,o)),
+  ] as const);
+  return funnel([
+    {label:"Demo checker landing page",count:landing[0]?.n ?? 0},
+    {label:"Upload accepted",count:uploads},
+    {label:"Private analysis opened",count:reviews},
+    {label:"Draft opened from demo",count:drafts},
+    {label:"Chrome helper opened",count:helper,note:"all report sources"},
+  ]);
+}
+
 export async function reportFunnel(w: Win, o: Opts): Promise<FunnelRow[]> {
   const [views, found, prepared, opened, saved, confirmed] = await Promise.all([
     db.$queryRaw<{ n: number }[]>`SELECT count(DISTINCT "visitorHash")::int AS n FROM "PageView" WHERE "path" ~ '^(/[a-z]{2})?/report-now$' AND ${pvWhere(w, o)}`,

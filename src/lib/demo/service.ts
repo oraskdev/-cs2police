@@ -1,3 +1,6 @@
+import { encrypt, decrypt } from "../crypto";
+import { isSteamId64 } from "../steam/ids";
+import { reportTargets, prepareDemoReport, TARGET_TTL } from "./report";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { DemoAnalysis, Prisma } from "@prisma/client";
@@ -112,9 +115,12 @@ export async function processDemo(id: string): Promise<Record<string, unknown>> 
     // The file is no longer needed: delete it before the (pure, fast) statistics step.
     await removeFile(plain); if (plain !== upload) await removeFile(upload);
     await db.demoAnalysis.updateMany({ where: { id, status: "parsing" }, data: { progress: 80, tmpPath: null } });
-    const result = analyzeDemo(raw, row.user.steamId);
+    const slots = new Map<number,string>();
+    const result = analyzeDemo(raw, row.user.steamId, (slot,key)=>slots.set(slot,key));
+    const targets = reportTargets(result,slots,row.user.steamId);
     if (result.rounds === 0) throw new DemoError("invalid", "No rounds were found in this demo (it may be a warm-up or practice recording).");
     const ok = await transition(id, "parsing", "done", {
+      reportTargetsEnc: Object.keys(targets).length ? encrypt(JSON.stringify(targets)) : null,
       result: result as unknown as Prisma.InputJsonValue, map: result.map, rounds: result.rounds, scoreOwn: result.score?.you ?? null, scoreOpp: result.score?.opponents ?? null,
       ownFound: !!result.you, parseMs: ms, finishedAt: new Date(), progress: 100, tmpPath: null, error: null,
     });
@@ -131,6 +137,7 @@ export async function processDemo(id: string): Promise<Record<string, unknown>> 
 
 /** Scheduled cleanup ("demo.cleanup"): fails analyses stuck for an hour and deletes orphaned temp files. */
 export async function cleanupDemos(now = Date.now()): Promise<{ staleFailed: number; filesRemoved: number }> {
+  await db.demoAnalysis.updateMany({where:{reportTargetsEnc:{not:null},finishedAt:{lte:new Date(now-TARGET_TTL)}},data:{reportTargetsEnc:null}});
   const stale = await db.demoAnalysis.findMany({ where: { status: { in: ["queued", "parsing"] }, createdAt: { lt: new Date(now - STALE_AFTER_MS) } }, select: { id: true, status: true, tmpPath: true } });
   let staleFailed = 0;
   for (const s of stale) {
@@ -154,6 +161,17 @@ export function summary(r: DemoAnalysis): DemoSummary {
 export async function listDemos(userId: string): Promise<DemoSummary[]> {
   const rows = await db.demoAnalysis.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 50 });
   return rows.map(summary);
+}
+
+export async function demoReportDraft(userId:string, id:string, slot:number) {
+  const row = await db.demoAnalysis.findFirst({where:{id,userId,status:"done",finishedAt:{gt:new Date(Date.now()-TARGET_TTL)}},
+    select:{reportTargetsEnc:true,result:true,user:{select:{steamId:true,restrictReporting:true,state:true}}}});
+  if (!row?.reportTargetsEnc || !row.result || !isSteamId64(row.user.steamId) || row.user.restrictReporting || row.user.state !== "ACTIVE")
+    throw new HttpError(404,"No report link available. Upload a recent demo using your Steam account.","not_found");
+  const targets = JSON.parse(decrypt(row.reportTargetsEnc)) as Record<number,string>;
+  const draft = prepareDemoReport(row.result as unknown as DemoResult,slot,targets);
+  if (!draft || draft.id === row.user.steamId) throw new HttpError(404,"No verified target in this demo.","not_found");
+  return draft;
 }
 
 /** One analysis of the caller. Another user's id is answered exactly like a missing one (404). */

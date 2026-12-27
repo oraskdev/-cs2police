@@ -30,6 +30,8 @@ export default async function Page() {
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#cdd8ea]">{c.lead}</p>
       </header>
 
+      <p className="mt-4">Have a match replay? <Link href="/cs2-cheat-checker" className="text-blue-2 underline">Check your demo for free</Link> or <Link href="/chrome-extension" className="text-blue-2 underline">install the Chrome report helper</Link>.</p>
+
       <ReportFlow c={c} w={w} offer={offer} />
 
       <section className="mt-8" aria-labelledby="rp-step3">

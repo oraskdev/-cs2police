@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { track } from "@/components/client-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAP_LABEL } from "@/lib/match-review";
 
@@ -63,6 +64,7 @@ export function DemoUploads() {
       let msg: string | null = null;
       try { msg = (JSON.parse(xhr.responseText) as { error?: string }).error ?? null; } catch { /* not JSON */ }
       if (xhr.status >= 400) setErr(msg ?? `Upload failed (${xhr.status}).`);
+      if (xhr.status >= 200 && xhr.status < 300) track("demo_upload_accepted","cs2-cheat-checker");
       void load();
     };
     xhr.onerror = () => { setPct(null); setErr("The upload was interrupted. Check your connection and try again."); };
@@ -106,7 +108,7 @@ export function DemoUploads() {
           <summary className="cursor-pointer font-semibold text-silver">What happens to my file?</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>The file is saved to the server&apos;s temporary disk, analysed in a separate, time- and memory-limited process, and deleted as soon as the analysis finishes (or fails). Leftovers are removed by an hourly cleanup.</li>
-            <li>Only the derived statistics are stored, in your account. Other players appear by the in-game name in the demo; their Steam IDs are not stored.</li>
+            <li>Your private results show player names and statistics. For players above 50%, encrypted Steam IDs support report preparation for 24 hours, then expire and are removed at hourly cleanup. Deleting the analysis removes them immediately.</li>
             <li>You can delete any analysis at any time, and it is removed with your account. It is included in your data export.</li>
             <li>Free AI review highlights unusual kills for replay. You get private evidence to check, never an automatic verdict or report.</li>
           </ul>

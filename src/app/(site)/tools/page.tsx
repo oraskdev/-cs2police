@@ -32,6 +32,7 @@ export default async function ToolsPage() {
         <h1 className="mt-2 text-3xl font-bold md:text-[2.6rem]">Free CS2 tools</h1>
         <p className="mt-4 text-lg text-[#cdd8ea]">{tools.length} working tools for Counter-Strike 2 players, organised into eight departments. No account needed, no ads pretending to be buttons. Every tool lists its formula or data source and the date it was last reviewed.</p>
       </header>
+      <p className="mt-4">Also available with free sign-in · <Link href="/cs2-cheat-checker" className="text-blue-2 underline">CS2 demo cheat checker</Link> · <Link href="/chrome-extension" className="text-blue-2 underline">Chrome report helper</Link></p>
       <PredictionLink />
 
       <section className="mt-8" aria-labelledby="depts-h">

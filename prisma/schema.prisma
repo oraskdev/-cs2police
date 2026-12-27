@@ -1452,6 +1452,8 @@ model DemoAnalysis {
   ownFound       Boolean   @default(false)
   /// Derived results (src/lib/demo/analyze.ts DemoResult). Never the raw demo.
   result         Json?
+  /// Encrypted match-local slot map for user-initiated report drafts, expires after 24h.
+  reportTargetsEnc String?
   parseMs        Int?
   /// After Match Review record created from this analysis, if any.
   matchRecordId  String?

@@ -51,7 +51,7 @@ export function isSitemapName(name: string): boolean {
 
 const STATIC_PAGES: [string, string][] = [
   ["/cs2-report-bot", "2026-12-09"], ["/guides", LAUNCH], ["/news", LAUNCH], ["/maps", LAUNCH], ["/commands", LAUNCH], ["/research", LAUNCH],
-  ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", "2026-12-17"], ["/terms", "2026-12-17"], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", "2026-12-17"], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
+  ["/about", "2026-12-11"], ["/contact", LAUNCH], ["/report-abuse", LAUNCH], ["/privacy", "2026-12-27"], ["/terms", "2026-12-17"], ["/acceptable-use", LAUNCH], ["/disclaimer", LAUNCH], ["/refund-policy", "2026-12-17"], ["/security", LAUNCH], ["/media-kit", LAUNCH], ["/embed", LAUNCH], ["/widgets", LAUNCH], ["/developers", LAUNCH],
   ["/cs2-cheat-checker", "2026-12-27"], ["/giveaway", "2026-12-27"], ["/giveaway/rules", "2026-12-27"], ["/rp", LAUNCH],
   ["/training", "2026-12-09"],
   ["/match-prep", "2026-12-09"],
@@ -96,7 +96,7 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         "/giveaway": promo, "/giveaway/rules": promo,
       };
       const revisions: Record<string, unknown> = {
-        "/": [snapshot["/"].digest, news.slice(0, 3), promo, GUIDES.slice(0, 6)], "/tools": snapshot["/tools"].digest,
+        "/": [snapshot["/"].digest, news.slice(0, 3), promo, GUIDES.slice(0, 6)], "/tools": [snapshot["/tools"].digest,"demo-review-2026-12-27"],
       };
       return [
         ...["/", "/tools"].map((path) => ({ loc: o + path, lastmod: snapshot[path].lastmod, revision: revisions[path] })),
@@ -104,7 +104,7 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         ...(!snapshot["/report-now"] ? [{ loc: o + "/report-now", lastmod: "2026-12-09" }] : []),
         { loc: `${o}/cs2-predictions`, lastmod: "2026-12-17", revision: [predictionText.en, enabled(), salesEnabled(), (await fixtures()).map(m=>[m.id,m.date,m.event,m.format,m.teams])] },
         { loc: `${o}/supporter` },
-        { loc: `${o}/chrome-extension` },
+        { loc: `${o}/chrome-extension`, lastmod: "2026-12-27", revision: "report-helper-1.5.0" },
         ...STATIC_PAGES.map(([p, d]) => ({ loc: `${o}${p === "/" ? "/" : p}`, lastmod: d, revision: hubs[p] })),
         // Tool department landing pages (/tools/{department}).
         ...DEPARTMENTS.map((d) => ({ loc: `${o}${departmentPath(d.slug)}`, lastmod: snapshot[departmentPath(d.slug)].lastmod, revision: snapshot[departmentPath(d.slug)].digest })),
@@ -124,7 +124,7 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         .map(([path, entry]) => ({ loc: o + path, lastmod: entry.lastmod, revision: entry.digest }));
     }
     case "guides":
-      return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated, revision: g }));
+      return GUIDES.map((g) => ({ loc: `${o}/guides/${g.slug}`, lastmod: g.updated, revision: ["how-to-report-a-cheater-in-cs2","how-to-review-your-own-cs2-demos","how-to-watch-and-download-cs2-demos"].includes(g.slug) ? [g,"demo-review-2026-12-27"] : g }));
     case "news": {
       const rows = await db.contentItem.findMany({
         where: { type: "NEWS", status: "PUBLISHED", noindex: false, locale: "en" },

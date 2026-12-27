@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { track } from "@/components/client-ui";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { reviewPlayers, killReasons, killTime, explainContext } from "@/lib/demo/review";
@@ -16,6 +17,34 @@ export type DemoView = {
 
 const fmt = (v: number | null | undefined, suffix = "") => (v == null ? "—" : `${v}${suffix}`);
 const util = (p: PlayerStats) => p.utility.flash + p.utility.he + p.utility.smoke + p.utility.molotov;
+
+function ReportPlayer({ id,slot,name }: {id:string;slot:number;name:string}) {
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState("");
+  async function prepare() {
+    setBusy(true); setError("");
+    try {
+      const res = await fetch("/api/me/demos/"+encodeURIComponent(id)+"/report", {
+        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({slot}),
+      });
+      if (!res.ok) throw new Error();
+      const draft = await res.json();
+      sessionStorage.setItem("cs2p:private-draft:v1", JSON.stringify({...draft,fromDemo:true,until:Date.now()+900000}));
+      track("demo_report_review","cs2-cheat-checker");
+      window.location.assign("/report-now?restore=1");
+    } catch {
+      setError("No direct link available. Links expire after 24 hours and need a verified Steam player and browser storage.");
+      setBusy(false);
+    }
+  }
+  return <div className="mt-4 space-y-2">
+    <p className="hint">Review the replay first. Proceed only if you personally observed a possible violation.</p>
+    <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void prepare()}>
+      {busy ? "Opening draft…" : "Review report for "+name}
+    </button>
+    {error && <p role="alert" className="text-sm text-mute">{error} <Link href="/report-now" className="underline">Open report tool</Link></p>}
+  </div>;
+}
 
 export function DemoResultView({ initial }: { initial: DemoView }) {
   const [d, setD] = useState(initial);
@@ -49,6 +78,7 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
 
   const res = d.result;
   const reviews = useMemo(() => res ? reviewPlayers(res) : [], [res]);
+  useEffect(() => { if (res) track("demo_review_open","cs2-cheat-checker"); },[res]);
   const youTeam = res?.you?.team ?? null;
   const teamName = useCallback((k: TeamKey | null) => (k === null ? "—" : youTeam ? (k === youTeam ? "Your team" : "Opponents") : `Team ${k} (started ${k === "A" ? "CT" : "T"})`), [youTeam]);
   const kills = useMemo(() => (res ? res.kills.filter((k) => round === "all" || k.round === round) : []), [res, round]);
@@ -81,7 +111,7 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
         {res.notes.length > 0 && <ul className="mt-2 list-disc pl-5 text-sm text-mute">{res.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
       </header>
 
-      <section className="panel space-y-4 p-5" aria-labelledby="dr-review">
+      <section data-clarity-mask="true" className="panel space-y-4 p-5" aria-labelledby="dr-review">
         <p className="eyebrow">Free · Private AI review</p>
         <h2 className="text-xl font-bold" id="dr-review">Player suspicion scores</h2>
         <p className="text-sm text-mute">Each percentage is the share of firearm kills with at least one review signal. It measures unusual events, not the probability of cheating. Expand any player to see each kill.</p>
@@ -99,6 +129,9 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
               <p className="hint mt-3">{r.baseline !== null && "Peer median " + Math.round(r.baseline*100) + "%. "}
                 {r.events.length > 0 && <>{r.supported} of {r.events.length} flagged kills had a possible team, contact, sound or spray explanation. </>}
                 Aim samples available for {r.aimSamples} of {r.kills} firearm kills. {r.kills === 0 ? "No firearm kills to score." : !r.events.length && "No review signals in the available data."}</p>
+              {!p.isYou && (r.percent ?? 0) > 50 && (p.slot !== undefined ?
+                <ReportPlayer id={d.id} slot={p.slot} name={p.name} /> :
+                <p className="hint">Upload the original replay again for a verified profile link.</p>)}
               {r.events.map((k,j) => <article key={j} className="mt-3 border-t border-line pt-3 text-sm">
                 <h3 className="font-bold">Round {k.round} · {killTime(k)} · Tick {k.tick} · {k.weapon} → {k.victim}{k.headshot && " · Headshot"}</h3>
                 {killReasons(k,res.tickRate).map(reason => <p key={reason} className="my-2 text-mute">{reason}</p>)}

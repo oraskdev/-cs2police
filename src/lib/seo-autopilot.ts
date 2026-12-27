@@ -26,7 +26,7 @@ import { Prisma, type SeoAction, type SeoUrlStatus } from "@prisma/client";
 /** Pages that matter most to the business: re-inspected daily and treated as high priority when not indexed. */
 export const IMPORTANT_PATHS = [
   ...Object.keys(fieldNotes).filter(path => path !== "/cs2-report-bot"),
-  "/", "/report-now", "/steam-profile-checker", "/vac-ban-checker", "/tools", "/cs2-report-bot",
+  "/", "/report-now", "/cs2-cheat-checker", "/chrome-extension", "/giveaway", "/steam-profile-checker", "/vac-ban-checker", "/tools", "/cs2-report-bot",
   "/guides/how-to-report-a-cheater-in-cs2", "/esports", "/training", "/match-prep",
 ];
 

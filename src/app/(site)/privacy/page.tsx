@@ -94,6 +94,8 @@ export default async function Page() {
           : <p>Because these cookies are needed for a feature you ask for (signing in), there is no cookie banner.</p>}
 
         <h2>Data about other players</h2>
+        <p>When you upload your own CS2 match, the demo is parsed on our server and the temporary file is removed after processing. Your private report contains player names, match statistics and replay evidence. For players with review signals on more than half their firearm kills, we temporarily keep the Steam account identifier encrypted to open the correct profile if you choose to prepare a report. Access expires after 24 hours and hourly cleanup removes these identifiers. You can delete the whole analysis at any time.</p>
+        <p>The free Chrome report helper passes the reviewed draft in the Steam profile link fragment. Avoid including private details. You control whether to submit on Steam.</p>
         <p>Lookups, cases and watchlists involve Steam accounts that belong to other people. We only process information that Steam itself makes public through its official Web API — profile name, avatar, visibility, account creation date, level, playtime where shared, and ban counts — plus what a user writes in their own private case. We do not publish lists of reported or suspected players, and we never present any of this as proof of cheating. If you believe CS2Police is being used to target you, tell us through <Link href="/report-abuse">Report abuse</Link>.</p>
 
         <h2>Who processes data for us</h2>

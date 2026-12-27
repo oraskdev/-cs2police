@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { prepareDemoReport, reportTargets } from "@/lib/demo/report";
 import { reviewPlayers } from "@/lib/demo/review";
 import type { DemoResult } from "@/lib/demo/analyze";
 
@@ -36,6 +37,25 @@ describe("private demo review", () => {
     const m = match();
     m.kills.forEach(k => { k.trade = true; });
     expect(reviewPlayers(m)[0]).toMatchObject({percent:50,supported:5,flagged:false});
+  });
+  it("binds only over-50% reviews to the exact non-self slot and builds evidence without an accusation", () => {
+    const m=match();
+    const id="76561198000100001";
+    const slots=new Map([[7,id]]);
+    m.map="de_nuke";
+    m.players[0].slot=7;
+    m.kills.filter(k=>k.attacker==="0").forEach(k=>{ k.attackerSlot=7; k.sec=5; k.tick=1320; });
+    expect(reportTargets(m,slots,"other")).toEqual({});
+    m.kills[5].wallbang=true;
+    expect(reportTargets(m,slots,id)).toEqual({});
+    expect(reportTargets(m,new Map([[7,"bot:alias"]]),"other")).toEqual({});
+    const targets=reportTargets(m,slots,"other");
+    const draft=prepareDemoReport(m,7,targets);
+    expect(draft).toMatchObject({id,reason:"wall_hacking"});
+    expect(draft?.notes).toContain("Round 6 · 0:05.0 into round · tick 1320");
+    expect(prepareDemoReport(m,8,targets)).toBeNull();
+    m.players[0].isYou=true;
+    expect(prepareDemoReport(m,7,targets)).toBeNull();
   });
   it("ignores a single round and common patterns", () => {
     const m = match();

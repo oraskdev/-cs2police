@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { steamReportUrl } from "@/tools/steam/reportText";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { track } from "@/components/client-ui";
@@ -9,6 +11,15 @@ import type { REPORT_EN } from "@/i18n/sources/home";
 
 const reasons = ["aim_hacking", "wall_hacking", "other_hacking", "griefing", "abusive_comms"];
 const key = "cs2p:private-draft:v1";
+
+async function lookup(input:string):Promise<Identity> {
+  const res = await fetch("/api/lookup", {method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({input,bareVanity:true,purpose:"report_resolution"})});
+  const data = await res.json(), p = data.profile?.summary;
+  if (!res.ok || !data.ok || !p?.personaName || p.steamId !== data.steamId || !isSteamId64(p.steamId) ||
+      (isSteamId64(input) && input !== p.steamId)) throw new Error("Profile mismatch");
+  return p;
+}
 type Identity = { steamId: string; personaName: string; avatar?: string };
 type Saved = { publicId: string; enhanced: boolean; duplicate: boolean };
 
@@ -33,6 +44,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
   const [login, setLogin] = useState(false);
   const [saved, setSaved] = useState<Saved | null>(null);
   const [error, setError] = useState(false);
+  const [fromDemo,setFromDemo] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -48,6 +60,13 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
         setInput(draft.id);
         setReason(draft.reason);
         setNotes(draft.notes.slice(0, 4000));
+        if (draft.fromDemo === true && !params.has("id")) {
+          setFromDemo(true);
+          setChecking(true);
+          void lookup(draft.id).then(p => {
+            setProfile(p); track("report_profile_found","report-now");
+          }).catch(()=>setError(true)).finally(()=>setChecking(false));
+        }
       }
     } catch { /* The draft remains usable without browser storage. */ }
   }, []);
@@ -58,7 +77,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
 
   useEffect(() => {
     if (preset) {
-      setInput(preset); setProfile(null); setConfirmed(false);
+      setFromDemo(false); setInput(preset); setProfile(null); setConfirmed(false);
       setReason(""); setNotes(""); resetResult();
     }
   }, [preset]);
@@ -67,11 +86,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
     if (!input.trim() || checking || saving) return;
     resetResult(); setProfile(null); setConfirmed(false); setChecking(true);
     try {
-      const r = await fetch("/api/lookup", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input: input.trim(), bareVanity: true, purpose: "report_resolution" }) });
-      const data = await r.json();
-      const p = data.profile?.summary;
-      if (!r.ok || !data.ok || !p?.personaName || p.steamId !== data.steamId || !isSteamId64(p.steamId)) throw Error();
+      const p = await lookup(input.trim());
       setProfile(p);
       track("report_profile_found", "report-now");
     } catch { setError(true); }
@@ -81,6 +96,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
   const category = c.categories[reasons.indexOf(reason)];
   const valid = profile && confirmed && category;
   const draft = valid ? [profile.personaName, profile.steamId, category.t, notes].filter(Boolean).join("\n") : "";
+  const helperUrl = valid && draft.length <= 2500 ? steamReportUrl(profile.steamId,reason,draft) : "";
 
   async function save() {
     if (!valid || !ready || saving || saved) return;
@@ -106,6 +122,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
   }
 
   return <section className="mt-8 space-y-6" data-clarity-mask="true" aria-busy={checking || saving}>
+    {fromDemo && <p className="panel p-4">Replay evidence loaded. Verify the Steam profile and review the category and notes. A percentage alone is insufficient grounds to report.</p>}
     <Suspense fallback={null}><Query onChange={setPreset} /></Suspense>
     <fieldset disabled={saving || checking} className="min-w-0 space-y-6">
       <div className="panel p-5">
@@ -113,7 +130,7 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
         <p className="mt-2 text-sm text-mute">{c.step1Lead}</p>
         <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={e => { e.preventDefault(); void check(); }}>
           <input id="report-steam-profile" dir="ltr" className="input min-w-0 flex-1" maxLength={200} autoComplete="off" placeholder="steamcommunity.com/id/… · SteamID64" value={input}
-            onChange={e => { setInput(e.target.value); setProfile(null); setConfirmed(false); resetResult(); }} />
+            onChange={e => { if (fromDemo) { setFromDemo(false); setNotes(""); setReason(""); } setInput(e.target.value); setProfile(null); setConfirmed(false); resetResult(); }} />
           <button className="btn btn-primary" disabled={!input.trim()}>{w.check}{checking && "…"}</button>
         </form>
         <div className={checking || profile ? "mt-4 min-h-44 sm:min-h-32" : ""} aria-live="polite">
@@ -145,8 +162,14 @@ export function ReportFlow({ c, w, offer }: { c: Pick<typeof REPORT_EN, "step1" 
       <textarea aria-label={w.notes} className="input w-full" readOnly rows={5} value={draft} onFocus={e => e.target.select()} />
       <div className="flex flex-wrap gap-3">
         <button className="btn btn-ghost" onClick={async () => { try { await navigator.clipboard.writeText(draft); setCopied(true); setError(false); } catch { setError(true); } }}>{copied ? w.copied : w.copy}</button>
-        <a className="btn btn-primary" target="_blank" rel="noopener noreferrer" href={`https://steamcommunity.com/profiles/${profile.steamId}`} onClick={() => track("report_steam_open", "report-now")}>{w.open}</a>
+        {helperUrl && helperUrl.length < 6000 && <button type="button" className="btn btn-primary" onClick={()=>{
+          track("report_steam_open","report-now");
+          track("report_extension_open","report-now");
+          window.open(helperUrl,"_blank","noopener,noreferrer");
+        }}>Fill Steam form with Chrome helper</button>}
+        <a className="btn btn-ghost" target="_blank" rel="noopener noreferrer" href={`https://steamcommunity.com/profiles/${profile.steamId}`} onClick={() => track("report_steam_open", "report-now")}>{w.open}</a>
       </div>
+      <p className="text-sm text-mute"><Link href="/chrome-extension" className="underline">Install the free Chrome helper</Link> to pass the reviewed text to the Steam profile in a link fragment. Keep private information out of it. If the helper is unavailable or your draft is too long, copy and paste it. Check the account and press Submit on Steam yourself.</p>
       <p className="text-sm text-mute">{w.paid}</p>
       {!saved && <button className="btn btn-ghost" disabled={saving} onClick={login ? signIn : save}>{login ? w.login : w.save}{saving && "…"}</button>}
       {saved && <div className="space-y-3">

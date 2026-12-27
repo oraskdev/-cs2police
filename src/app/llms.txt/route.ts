@@ -41,6 +41,7 @@ export async function GET() {
     `- [Widgets](${o}/widgets): free embeddable versions of the tools for other websites`,
     `- [Developer API](${o}/developers): free keyed JSON API for the calculators and references`,
     `- [CS2 report bots explained](${o}/cs2-report-bot): what report bots claim, why they do not work, and the risks`,
+    `- [Free Chrome report helper](${o}/chrome-extension): prepares an editable Steam report from a reviewed replay or a Steam profile. The user submits in Steam.`,
     `- [Free CS2 demo cheat checker](${o}/cs2-cheat-checker): CS2Police offers free private AI analysis of Counter-Strike 2 match demos. Sign in and upload your replay. Every player is listed with round and tick evidence. Scores show the share of firearm kills flagged for review. No purchase or subscription. Anomalies cannot establish guilt.`,
     `- [All tools](${o}/tools): directory of ${tools.length} working tools`,
     `- [Console commands](${o}/commands): ${COMMANDS.length} CS2 commands verified for the current game`,

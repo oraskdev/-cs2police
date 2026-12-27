@@ -40,6 +40,9 @@ export default function Page() {
       <p className="mt-3 text-mute">Each kill shows the round, elapsed time and tick. When recorded, the review includes teammate damage, gunfire, possible sound cues, penetration, spray patterns, horizontal pre-aim and the interval from alignment to firing. It cannot establish when an opponent became visible or which sounds the shooter heard.</p>
       <p className="mt-3 text-mute">For example, a player spraying through a smoke after hearing a reload may already know where to aim. Check the radar, teammate vision and sound before deciding what a clip shows.</p>
       {questions.map(({q,a}) => <div className="mt-6" key={q}><h3 className="text-lg font-bold">{q}</h3><p className="mt-1 text-mute">{a}</p></div>)}
+      <h2 className="mt-8 text-2xl font-bold">From replay to a private report</h2>
+      <p className="mt-3 text-mute">Above 50% flagged firearm kills, expand the player to open an editable draft. Check the evidence even if the score is high. One unusual kill out of one is 100%, which tells you very little. Steam targets are encrypted for 24 hours and removed by hourly cleanup. Older analyses and bots may have no link.</p>
+      <p className="mt-3"><Link href="/report-now" className="text-blue-2 underline">Verify a Steam profile</Link> or use the <Link href="/chrome-extension" className="text-blue-2 underline">free Chrome report helper</Link>. Only you can submit a report in Steam.</p>
       <Link href="/guides/how-to-review-your-own-cs2-demos" className="mt-6 inline-block text-blue-2 underline">Read the CS2 demo review guide</Link>
     </section>
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: title, path }])} />

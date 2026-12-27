@@ -56,6 +56,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         </article>
         <aside className="space-y-6">
+      {["how-to-report-a-cheater-in-cs2","how-to-review-your-own-cs2-demos","how-to-watch-and-download-cs2-demos"].includes(g.slug) &&
+        <p className="panel my-5 p-4">Review your own replay with the <Link className="text-blue-2 underline" href="/cs2-cheat-checker">free CS2 demo checker</Link>. Compare round timings and possible information cues before <Link className="text-blue-2 underline" href="/report-now">preparing a report</Link>.</p>}
       <PredictionLink topic={g.slug} />
           <div className="panel p-5"><Share title={g.title} path={path} /></div>
           {related.length > 0 && (
