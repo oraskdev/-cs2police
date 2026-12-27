@@ -10,13 +10,13 @@ const description = "Upload a Counter-Strike 2 demo to CS2Police for free AI rev
 export const metadata = pageMeta({ path, title, description });
 const questions = [
   { q: "Is the CS2Police demo checker free?", a: "Yes. Sign in and upload your own match demo. There is no subscription, card, credit purchase or per-player fee. Upload size and daily limits are shown before you choose a file." },
-  { q: "What does the AI check?", a: "A nearest-neighbour model compares each player with others in that match. It looks for repeated kills through smoke or surfaces, or while blinded, and headshots under those conditions. It flags unusual patterns for you to replay." },
+  { q: "What does the AI check?", a: "A nearest-neighbour model compares each player with others in that match. It looks for repeated kills through smoke or surfaces, or while blinded, and headshots under those conditions. Where angle data is available it also highlights turns of at least 35 degrees in four ticks ending in a headshot. Each player’s percentage shows the share of firearm kills with review signals, counted once per kill. It cannot estimate guilt." },
   { q: "Does a flag prove someone cheated?", a: "No. Sound cues, common angles, team calls and luck can explain a kill. The tool cannot see installed software, read intent or rule out cheating. It never issues a ban or submits a report." },
   { q: "Why did I get an inconclusive result?", a: "For a comparison, at least six identifiable players including your selection need ten rounds and eight firearm kills each. Short matches, duplicate names and incomplete data can prevent scoring." },
   { q: "Who can see my results?", a: "The site processes your upload on its server and keeps the match statistics in your account. The model runs in your browser on those statistics. Your report stays private and you can delete it." },
 ];
 export default function Page() {
-  return <main className="container-x py-8">
+  return <div className="container-x py-8">
     <Crumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
     <section className="panel mt-6 grid gap-8 p-6 md:grid-cols-2 md:p-10">
       <div>
@@ -30,7 +30,7 @@ export default function Page() {
         <h2 className="text-xl font-bold">How to check a player</h2>
         <ol className="mt-4 list-decimal space-y-4 pl-5">
           <li>In CS2, download a replay from Watch → Your Matches. Find it in <code>game/csgo/replays</code>.</li>
-          <li>Upload your .dem, .dem.gz or .dem.bz2 file. Open the analysis and choose a player by name and team.</li>
+          <li>Upload your .dem, .dem.gz or .dem.bz2 file. Open the analysis and expand any player on the roster.</li>
           <li>Select a round in the report. In the replay, jump to the listed tick and watch the seconds before the kill from the player’s perspective.</li>
         </ol>
       </div>
@@ -46,5 +46,5 @@ export default function Page() {
     <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "CS2Police Free CS2 Demo Cheat Checker",
       description, url: env.origin + path, applicationCategory: "GameApplication", operatingSystem: "Web browser",
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }} />
-  </main>;
+  </div>;
 }

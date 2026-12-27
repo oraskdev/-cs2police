@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 type Entry = {
+  dailyTickets: number; claimedToday: boolean;
   tickets: number; bonusTickets: number; bonusCheckedAt: string | null; personaChecked: string;
   email: string | null; tradeUrl: string | null; marketingOptIn: boolean; createdAt: string;
   claimBy: string | null; canClaim: boolean;
   disqualified: boolean; won: boolean; winnerRank: number | null;
 };
-type Me = { signedIn: boolean; name?: string; entry: Entry | null; ineligible: string | null };
+type PastClaim = { id: string; title: string; deadline: string };
+type Me = { claims?: PastClaim[]; signedIn: boolean; name?: string; entry: Entry | null; ineligible: string | null };
 type Props = { open: boolean; endsAt: string; status: "DRAFT" | "LIVE" | "CLOSED" | "DRAWN"; notStarted: boolean; bonusNameTag: string; bonusTickets: number };
 
 type EntryEvent = "signin" | "form_ready" | "submit" | "error" | "confirmed";
@@ -98,6 +100,25 @@ function Check({ id, checked, onChange, children, required }: { id: string; chec
 }
 
 /** Entry form and the entrant's own status. Loaded client-side so the giveaway page itself stays cacheable. */
+function PrizeClaim({ claim }: { claim: PastClaim }) {
+  const [url, setUrl] = useState("");
+  const [state, setState] = useState("");
+  return <form className="mb-5 space-y-3 rounded-xl border border-line p-4" onSubmit={async event => {
+    event.preventDefault();
+    setState("Saving…");
+    const r = await api("/api/giveaway/entry/claim", "POST", { entryId: claim.id, tradeUrl: url });
+    setState(r.ok ? "Link saved" : r.error);
+  }}>
+    <strong>Congratulations! You won in {claim.title}.</strong>
+    {state !== "Link saved" && <>
+      <p>Claim by {new Date(claim.deadline).toUTCString()}</p>
+      <TradeInput id={"past-" + claim.id} value={url} set={setUrl} required />
+      <button className="btn btn-primary" disabled={state === "Saving…"}>Claim previous prize</button>
+    </>}
+    <p role="status">{state}</p>
+  </form>;
+}
+
 export function EntryPanel(props: Props) {
   const t = useT();
   // The page is cached for a minute: close the form on the visitor's clock the moment the end date passes.
@@ -119,6 +140,12 @@ export function EntryPanel(props: Props) {
     return () => clearTimeout(timer);
   }, [claimBy]);
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!me?.entry?.claimedToday || !p.open) return;
+    const now = Date.now();
+    const timer = setTimeout(() => setAttempt(n => n+1), 86400000 - now % 86400000 + 1000);
+    return () => clearTimeout(timer);
+  }, [me?.entry?.claimedToday, p.open, attempt]);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
   const [tradeUrl, setTradeUrl] = useState("");
@@ -190,7 +217,7 @@ export function EntryPanel(props: Props) {
     setMsg({ ok: true, text: t("gw.removed", "Your entry and contact details were deleted.") });
   });
 
-  const closedText = p.notStarted ? t("gw.early", "Entries have not opened yet.") : p.status === "DRAWN" ? t("gw.drawn", "The winners have been drawn.") : t("gw.closed", "Entries are closed. Winners will be announced here.");
+  const closedText = p.notStarted ? t("gw.early", "Entries have not opened yet.") : p.status === "DRAWN" ? t("gw.drawn", "The winners have been drawn.") : "Entries are closed. Winners will be contacted privately.";
   const note = msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-ok" : "text-danger"}`}>{msg.text}</p>;
 
   let content: React.ReactNode;
@@ -232,6 +259,17 @@ export function EntryPanel(props: Props) {
           <div className="rounded-xl border border-line-2 bg-[#0c1524] p-3"><dt className="text-xs font-semibold uppercase tracking-wider text-dim">{t("gw.nameBonus", "Name bonus")}</dt><dd className="mt-1 text-sm font-semibold">{en.bonusTickets > 0 ? <span className="text-ok">{t("gw.bonusActive", "Active (+{tickets})", { tickets: en.bonusTickets })}</span> : <span className="text-mute">{t("gw.inactive", "Not active")}</span>}</dd></div>
         </dl>
         {en.tradeUrl && !en.disqualified && <p className="text-sm text-ok">{t("gw.savedLink", "Trade link saved. No reply needed if you win.")}</p>}
+        {p.open && !en.disqualified && !en.won && <div className="space-y-2 rounded-xl border border-line-2 bg-ink-2 p-4">
+          <p className="eyebrow">Daily bonus · {en.dailyTickets} collected</p>
+          <button type="button" className="btn btn-primary w-full" disabled={busy !== null || en.claimedToday}
+            onClick={() => void run("daily", async () => {
+              const r = await api<{ entry: Entry }>("/api/giveaway/entry/daily", "POST");
+              if (!r.ok) return setMsg({ok:false, text:r.error});
+              setMe(m => m ? {...m, entry:r.data.entry} : m);
+              setMsg({ok:true, text:"Today’s extra ticket is in the draw."});
+            })}>{en.claimedToday ? "Claimed today ✓" : busy === "daily" ? "Claiming…" : "Claim one more entry"}</button>
+          <p className="hint">One extra ticket per UTC day. Resets at 00:00 UTC while entries are open.</p>
+        </div>}
         {!en.tradeUrl && !en.won && !en.disqualified && <LinkPolicy />}
         {p.bonusTickets > 0 && !en.disqualified && !en.won && (
           <div className="text-sm text-mute">
@@ -293,6 +331,7 @@ export function EntryPanel(props: Props) {
 
   return (
     <section id="enter" aria-labelledby="gw-enter-h" className="panel min-w-0 scroll-mt-24 p-5 md:p-6 [overflow-wrap:anywhere] [&_.btn]:!whitespace-normal [&_.btn]:!leading-snug [&_.btn]:text-center [&_.btn]:py-2 [&_.btn_svg]:shrink-0">
+      {me?.claims?.map(c => <PrizeClaim key={c.id} claim={c} />)}
       <h2 id="gw-enter-h" className="display text-xl font-bold">{me?.entry ? t("gw.yourEntry", "Your entry") : t("gw.enter", "Enter the giveaway")}</h2>
       <div className="mt-4 min-h-[12rem]">{content}</div>
     </section>

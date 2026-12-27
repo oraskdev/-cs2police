@@ -9,6 +9,7 @@ import { sendEmail, sendNotificationEmail } from "../email";
 import { PREFERENCES_PATH, oneClickUrl, scopeLabel, unsubscribeUrl } from "../notify/unsubscribe";
 import { providerFetch, logError } from "../usage";
 import { enqueue, type Handler } from "./queue";
+import { runGiveawayCampaign } from "../giveaway-campaign";
 import { purgeGiveawayContactData } from "../giveaway";
 import { validateDraft, slugify } from "../news";
 import { refreshPrices } from "../prices";
@@ -297,6 +298,7 @@ export const handlers: Record<string, Handler> = {
 
   /** Parse one uploaded demo in an isolated child process (time and memory limited); see src/lib/demo/service.ts. */
   "demo.parse": async (payload) => (typeof payload?.id === "string" ? processDemo(payload.id) : { skipped: "no id" }),
+  "giveaway.campaign": async () => runGiveawayCampaign(),
   "demo.cleanup": async () => cleanupDemos(),
 
   /** Rate-limited discovery of public inventories from seed accounts and public friend lists. */

@@ -22,7 +22,15 @@ describe("private demo review", () => {
     m.players[2].kills++;
     expect(reviewPlayers(m)[0]).toBeNull();
     expect(reviewPlayers(m)[2]).toBeNull();
-    expect(reviewPlayers(match(5))[0]).toBeNull();
+    expect(reviewPlayers(match(5))[0]).toMatchObject({ baseline:null, flagged:false, percent:50 });
+  });
+  it("counts overlapping signals just once and distinguishes absent aim samples", () => {
+    const m=match();
+    m.kills[0].turn4=45;
+    m.kills[0].wallbang=true;
+    m.kills[5].turn4=40;
+    expect(reviewPlayers(m)[0]).toMatchObject({percent:60,aimSamples:2});
+    expect(reviewPlayers(m)[1]).toMatchObject({percent:0,aimSamples:0});
   });
   it("ignores a single round and common patterns", () => {
     const m = match();

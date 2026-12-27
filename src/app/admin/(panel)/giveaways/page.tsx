@@ -19,19 +19,27 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
 
   await ensureDefaultGiveaway();
   const all = await db.giveaway.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
+  all.sort((a,b) => Number(a.startsAt > new Date()) - Number(b.startsAt > new Date()));
   const g = all.find((x) => x.id === get("g")) ?? all[0];
   const base = "/admin/giveaways";
   const gq = g.id === all[0].id ? "" : `g=${g.id}&`;
   const href = (qs = "") => `${base}${gq || qs ? `?${gq}${qs}` : ""}`.replace(/[?&]$/, "");
 
   const bonus = get("bonus") === "yes" || get("bonus") === "no" ? (get("bonus") as "yes" | "no") : undefined;
-  const state = ["active", "disqualified", "winners", "delivered"].includes(get("state") ?? "") ? (get("state") as EntryFilters["state"]) : undefined;
+  const state = g.status === "DRAWN" && !get("state") ? "winners" : ["active", "disqualified", "winners", "delivered"].includes(get("state") ?? "") ? (get("state") as EntryFilters["state"]) : undefined;
   const today = get("today") === "1";
   const filters: EntryFilters = { q: q || undefined, bonus, state, today };
 
   const [stats, list] = await Promise.all([giveawayStats(g.id), listEntries(g.id, filters, { skip, take })]);
   const now = new Date();
   const open = isOpen(g, now);
+  const campaign = g.slug === "january-2027-knife-gloves" ? "january-invite-2027" : g.slug === "christmas-gloves" ? "december-daily-2026" : null;
+  const counts = campaign && manage ? await Promise.all([
+    db.giveawayMail.count({where:{campaign}}),
+    db.giveawayMail.count({where:{campaign,sentAt:{not:null}}}),
+    db.giveawayMail.count({where:{campaign,clickedAt:{not:null}}}),
+    db.giveawayMail.count({where:{campaign,stoppedAt:{not:null}}}),
+  ]) : null;
   const ended = g.endsAt <= now;
   const canDraw = g.status === "CLOSED" || (g.status === "LIVE" && ended);
   const noManage = manage ? undefined : "Needs the giveaway.manage permission (admin or owner)";
@@ -42,6 +50,11 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
       <PageHead title="Giveaways" lead="Entries, tickets and the draw. Email addresses and trade links are stored encrypted and are shown only through “Reveal contact details” or the CSV export, both of which need a reason and are written to the audit log."
         actions={<><Link className="btn btn-ghost btn-sm" href="/giveaway">Public page</Link><Link className="btn btn-ghost btn-sm" href="/giveaway/rules">Official rules</Link></>} />
 
+      {counts && <p className="panel mb-4 p-4 text-sm">
+        <strong>{g.slug === "christmas-gloves" ? "Daily ticket reminder" : "New giveaway invitation"}</strong>
+        {" · "}{counts[0]} queued · {counts[1]} accepted by provider · {counts[2]} unique link opens · {counts[3]} skipped or stopped
+        <span className="mt-1 block text-dim">Email scanners can open links. An open is separate from an entry.</span>
+      </p>}
       {all.length > 1 && (
         <nav aria-label="Giveaways" className="mb-4 flex flex-wrap gap-2">
           {all.map((x) => <Link key={x.id} href={x.id === all[0].id ? base : `${base}?g=${x.id}`} aria-current={x.id === g.id ? "page" : undefined} className={`btn btn-sm ${x.id === g.id ? "btn-primary" : "btn-ghost"}`}>{x.title.slice(0, 40)}</Link>)}
@@ -49,8 +62,8 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
       )}
 
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <Kpi label="Entries" value={stats.entries} href={href()} sub="All entries, including disqualified" />
-        <Kpi label="Total tickets" value={stats.totalTickets} href={href("state=active")} sub="1 per eligible entry + name bonuses" />
+        <Kpi label="Entries" value={stats.entries} href={href("state=all")} sub="All entries, including disqualified" />
+        <Kpi label="Total tickets" value={stats.totalTickets} href={href("state=active")} sub="Base, daily and name tickets" />
         <Kpi label="With name bonus" value={stats.withBonus} href={href("bonus=yes")} sub={`Name contained “${g.bonusNameTag}” at the last check`} />
         <Kpi label="Disqualified" value={stats.disqualified} href={href("state=disqualified")} sub="Excluded from the draw" />
         <Kpi label="Entries today" value={stats.today} href={href("today=1")} sub="Since 00:00 UTC" />
@@ -80,11 +93,11 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
           <div className="mt-4 flex flex-wrap items-start gap-2">
             <ActionButton small tone="danger" label="Close entries" url={`${api}/close`} reason confirm="Stops new entries and changes immediately and removes the announcement bar from the site. Entrants keep their entries. You can reopen by setting the status back to LIVE before drawing." disabled={!manage || g.status !== "LIVE"} disabledReason={noManage ?? (g.status === "DRAWN" ? "Already drawn" : "Not live")} successText="Entries closed" />
             <ActionButton small tone="primary" label="Draw winners" url={`${api}/draw`} reason
-              confirm={`Draws ${g.winnersCount} winner${g.winnersCount === 1 ? "" : "s"} at random, weighted by tickets, from entries that are not disqualified. Steam display names are re-checked first: an entry that no longer contains “${g.bonusNameTag}” falls back to 1 ticket, and if Steam is unavailable nothing is drawn. This can be done only once and publishes the winners’ Steam names and avatars on the giveaway page.`}
+              confirm={`Draws ${g.winnersCount} winner${g.winnersCount === 1 ? "" : "s"} at random, weighted by tickets, from entries that are not disqualified. Steam display names are re-checked first: an entry that no longer contains “${g.bonusNameTag}” loses only its name bonus, and if Steam is unavailable nothing is drawn. This private draw runs once. It sends no emails. Click Congratulate winner individually to send each notice.`}
               disabled={!manage || !canDraw} disabledReason={noManage ?? (g.status === "DRAWN" ? "Already drawn" : "Close entries first (or wait for the end date)")} successText="Winners drawn" />
             {manage && <ExportEntries giveawayId={g.id} filters={{ q: filters.q, bonus, state, today }} />}
           </div>
-          <p className="mt-3 text-xs text-dim">To replace a winner who is disqualified or does not respond, filter the table to winners and use “Redraw one” on that row. Draw, redraw, disqualify, reveal and export need admin or owner and a fresh authenticator check. Contact details are erased automatically {CONTACT_RETENTION_DAYS} days after the end date (emails of marketing opt-ins are kept).</p>
+          <p className="mt-3 text-xs text-dim">The draw is private. Only Congratulate winner sends a winner email. To replace a winner who is disqualified or does not respond, filter the table to winners and use “Redraw one” on that row. Draw, redraw, disqualify, reveal and export need admin or owner and a fresh authenticator check. Contact details are erased automatically {CONTACT_RETENTION_DAYS} days after the end date (emails of marketing opt-ins are kept).</p>
         </Card>
       </div>
 
@@ -92,7 +105,7 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
         {gq && <input type="hidden" name="g" value={g.id} />}
         <F label="Search" name="q"><input id="f-q" name="q" type="search" className="input" defaultValue={q} placeholder="Steam name or SteamID64" /></F>
         <F label="Name bonus" name="bonus"><select id="f-bonus" name="bonus" className="select" defaultValue={bonus ?? ""}><option value="">All</option><option value="yes">With bonus</option><option value="no">Without bonus</option></select></F>
-        <F label="Entry state" name="state"><select id="f-state" name="state" className="select" defaultValue={state ?? ""}><option value="">All</option><option value="active">Not disqualified</option><option value="disqualified">Disqualified</option><option value="winners">Winners</option><option value="delivered">Prize delivered</option></select></F>
+        <F label="Entry state" name="state"><select id="f-state" name="state" className="select" defaultValue={state ?? ""}><option value="all">All</option><option value="active">Not disqualified</option><option value="disqualified">Disqualified</option><option value="winners">Winners</option><option value="delivered">Prize delivered</option></select></F>
         <F label="Entered" name="today"><select id="f-today" name="today" className="select" defaultValue={today ? "1" : ""}><option value="">Any time</option><option value="1">Today (UTC)</option></select></F>
       </FilterBar>
 
@@ -118,7 +131,7 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
                       {e.disqualifiedAt ? <><span className="badge badge-danger">Disqualified</span><span className="mt-1 block max-w-[240px] text-xs text-dim">{e.disqualifiedReason}</span></> : winner ? <span className="badge badge-ok">Winner #{e.winnerRank}</span> : <span className="badge">Entered</span>}
                       <span className="mt-1 block text-xs text-mute">{e.hasLink ? "Trade link saved" : "No trade link"}</span>
                       {winner && !e.deliveredAt && <span className="mt-1 block text-xs">
-                        {e.notifiedAt ? <>Emailed {fmtDT(e.notifiedAt)}</> : "Email the winner"}
+                        {e.notifiedAt ? <>Emailed {fmtDT(e.notifiedAt)}</> : "Private · not yet contacted"}
                         {e.claimBy && <strong className={expired ? "block text-danger" : "block text-blue-2"}>{expired ? "Expired" : "Link due"} {fmtDT(e.claimBy)}</strong>}
                       </span>}
                       {e.deliveredAt ? <span className="mt-1 block text-xs text-mute">Delivered {fmtDT(e.deliveredAt)}{e.deliveryNote ? ` · ${e.deliveryNote}` : ""}</span> : null}
@@ -132,7 +145,7 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
                             ? <ActionButton small label="Reinstate" url={`${eapi}/reinstate`} reason confirm="Puts this entry back into the giveaway. It does not restore a winner position." />
                             : !winner && <ActionButton small tone="danger" label="Disqualify" url={`${eapi}/disqualify`} reason confirm="Excludes this entry from the draw. The entrant sees that the entry is disqualified." />}
                           {winner && !e.deliveredAt && !e.notifiedAt && <>
-                            <ActionButton small tone="primary" label="Email winner" url={`${eapi}/notice`} payload={{ mode: "send" }}
+                            <ActionButton small tone="primary" label="Congratulate winner" url={`${eapi}/notice`} payload={{ mode: "send" }}
                               confirm={pending ? "Send the winner email now? The 24-hour link deadline starts when the provider accepts the email." : "Send the winner email now? The link is already saved and no reply is required."}
                               successText="Winner email accepted" />
                             <ActionButton small label="Record manual email" url={`${eapi}/notice`} payload={{ mode: "manual" }}

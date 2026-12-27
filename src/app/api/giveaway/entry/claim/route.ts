@@ -5,6 +5,6 @@ import { claimPrize, viewOwnEntry } from "@/lib/giveaway";
 
 export const POST = route(async req => {
   const { user } = await requireUser();
-  const { tradeUrl } = await body(req, z.object({ tradeUrl: z.string().trim().min(1).max(200) }).strict());
-  return json({ entry: viewOwnEntry(await claimPrize(user, tradeUrl)) });
+  const { tradeUrl, entryId } = await body(req, z.object({ entryId: z.string().min(1).max(100).optional(), tradeUrl: z.string().trim().min(1).max(200) }).strict());
+  return json({ entry: viewOwnEntry(await claimPrize(user, tradeUrl, entryId)) });
 });

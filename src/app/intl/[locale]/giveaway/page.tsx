@@ -36,6 +36,11 @@ export default async function Giveaway({ params }: Props) {
         <p>{t("gw.summary", "One entry per person and Steam account. You must meet the age and local eligibility requirements in the official rules. No purchase is necessary.")}</p>
         <Link href="/giveaway/rules" hrefLang="en" className="text-blue-2 underline">{t("gw.rulesEnglish", "Official rules (English)")}</Link>
       </div>
+          {g.slug === "january-2027-knife-gloves" && <figure className="my-5 overflow-hidden rounded-2xl border border-line-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/giveaway/january-2027.svg" width={1200} height={520} className="block h-auto w-full" alt="January CS2Police giveaway with a knife and gloves" />
+            <figcaption className="p-3 text-xs text-mute">Illustration only. Actual items may differ.</figcaption>
+          </figure>}
       <EntryPanel open={g.open} endsAt={g.endsAt} status={g.status} notStarted={g.status === "LIVE" && Date.parse(g.startsAt) > Date.now()} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
     </div> : <p className="mt-4">{t("gw.noDraw", "There is no giveaway open right now.")}</p>}
     <p className="mt-4"><Link href="/supporter" hrefLang="en" className="text-blue-2 underline">{t("supporter.nav", "Steam name perks")} (EN)</Link></p>

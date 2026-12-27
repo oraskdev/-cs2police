@@ -697,6 +697,9 @@ model GiveawayEntry {
   tradeUrlEnc        String
   marketingOptIn     Boolean   @default(false)
   bonusTickets       Int       @default(0)
+  dailyTickets       Int       @default(0)
+  dailyClaimedAt     DateTime?
+  campaigns          GiveawayMail[]
   bonusCheckedAt     DateTime?
   personaAtEntry     String
   ipHash             String?
@@ -713,6 +716,24 @@ model GiveawayEntry {
   @@index([giveawayId, createdAt])
   @@index([giveawayId, ipHash])
   @@index([userId])
+}
+
+/// Single-use delivery ledger. No email addresses or Steam IDs in links.
+model GiveawayMail {
+  id String @id @default(cuid())
+  entryId String
+  entry GiveawayEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  campaign String
+  recipientHash String
+  createdAt DateTime @default(now())
+  nextAttempt DateTime @default(now())
+  attempts Int @default(0)
+  sentAt DateTime?
+  clickedAt DateTime?
+  stoppedAt DateTime?
+  @@unique([campaign, entryId])
+  @@unique([campaign, recipientHash])
+  @@index([entryId])
 }
 
 /// Skinport listing prices (USD cents) per market_hash_name. Refreshed by the prices.refresh job.

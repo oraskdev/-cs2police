@@ -30,13 +30,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function faq(g: PublicGiveaway) {
   return [
-    { q: "When does it end?", a: `Entries close on ${fmtEnd(g.endsAt)}. All times on this page are in UTC. After that the page shows that entries are closed, and the winners are announced here once they have been drawn.` },
+    { q: "When does it end?", a: `Entries close on ${fmtEnd(g.endsAt)}. All times on this page are in UTC. Winners are contacted privately after the draw.` },
     { q: "Is it really free?", a: "Yes. There is nothing to buy and no payment of any kind. Enter with your Steam account and email. Adding your Steam trade link is optional and does not change your odds." },
     { q: "Why do you need my trade link?", a: "The prize is sent as a Steam trade offer, and a trade link is how Steam lets someone send you an offer without being on your friends list. A trade link cannot be used to sign in to your account or to take items: every trade still needs your own confirmation. We never ask for your Steam password, Steam Guard codes or an API key, and winners never have to send us an item." },
     { q: "Where do I find my trade link?", a: "In Steam, open Inventory, then Trade Offers, then “Who can send me trade offers”. The link is under “Third-party sites”. It must be the link of the Steam account you signed in with here; a link that belongs to another account is rejected." },
-    ...(g.bonusTickets > 0 ? [{ q: `How do the ${g.bonusTickets} extra tickets work?`, a: `Everyone who enters gets 1 ticket. If your Steam display name contains “${g.bonusNameTag}” (upper or lower case does not matter) you get ${g.bonusTickets} more, ${1 + g.bonusTickets} in total. Change your name in Steam, then press “Re-check my name” on this page. The name must still contain it when the winners are drawn: names are checked again at the draw, and an entry without it counts as 1 ticket.` }] : []),
+    ...(g.bonusTickets > 0 ? [{ q: `How do the ${g.bonusTickets} extra tickets work?`, a: `Everyone who enters gets 1 ticket. If your Steam display name contains “${g.bonusNameTag}” (upper or lower case does not matter) you get ${g.bonusTickets} more, ${1 + g.bonusTickets} before daily tickets. Change your name in Steam, then press “Re-check my name” on this page. The name must still contain it when the winners are drawn: names are checked again at the draw, and an entry without it keeps its base and daily tickets.` }] : []),
+    { q: "Can I enter again tomorrow?", a: "Yes. Enter once, then sign in each day and click Claim one more entry for a free extra ticket. Each day resets at 00:00 UTC. Daily tickets stay in the draw even if you change your Steam name." },
     { q: "How are winners chosen?", a: `After entries close, ${g.winnersCount} different winners are drawn at random by our server using a cryptographically secure random number generator. Each ticket has the same chance, and one account can win only once.` },
-    { q: "How will I know if I won?", a: `We email winners within 7 days of the draw at the address they entered, and winners’ Steam display names and avatars are published on this page. If your trade link is already saved, no reply is needed. Otherwise, add it here or reply with it within 24 hours of our email. If you miss the deadline, we draw a replacement.` },
+    { q: "How will I know if I won?", a: `We email winners within 7 days of the draw at the address they entered. The winner list stays private. If your trade link is already saved, no reply is needed. Otherwise, add it here or reply with it within 24 hours of our email. If you miss the deadline, we draw a replacement.` },
     { q: "Can I change my details or leave?", a: "Yes. Until entries close you can update your email and trade link on this page. You can withdraw at any time before you win, which deletes your entry together with your email and trade link." },
     { q: "Is this run by Valve or Steam?", a: "No. This giveaway is organised by CS2Police.com alone. It is not sponsored, endorsed or administered by Valve Corporation or Steam." },
   ];
@@ -89,7 +90,7 @@ export default async function GiveawayPage() {
           <div className="panel min-w-0 lg:col-start-1 lg:row-start-2 grid gap-5 p-5 sm:grid-cols-2">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-dim">{g.open ? "Entries close in" : notStarted ? "Entries open" : "Entry period"}</p>
-              <div className="mt-2">{g.open ? <Countdown endsAt={g.endsAt} /> : <p className="mono text-sm font-semibold text-mute">{notStarted ? <time dateTime={g.startsAt}>{fmtEnd(g.startsAt)}</time> : "Entries are closed. Winners will be announced here."}</p>}</div>
+              <div className="mt-2">{g.open ? <Countdown endsAt={g.endsAt} /> : <p className="mono text-sm font-semibold text-mute">{notStarted ? <time dateTime={g.startsAt}>{fmtEnd(g.startsAt)}</time> : "Entries are closed. Winners will be contacted privately."}</p>}</div>
               <p className="mt-3 text-sm text-mute">{g.open || notStarted ? "Ends" : "Ended"} <time dateTime={g.endsAt}>{fmtEnd(g.endsAt)}</time></p>
             </div>
             <dl className="grid grid-cols-2 gap-3 self-start">
@@ -103,6 +104,11 @@ export default async function GiveawayPage() {
           </div>
 
         <div className="min-w-0 lg:col-start-1">
+          {g.slug === "january-2027-knife-gloves" && <figure className="my-5 overflow-hidden rounded-2xl border border-line-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/giveaway/january-2027.svg" width={1200} height={520} className="block h-auto w-full" alt="January CS2Police giveaway with a knife and gloves" />
+            <figcaption className="p-3 text-xs text-mute">Illustration only. Actual items may differ.</figcaption>
+          </figure>}
           {isSeasonal(g.title) && (
             <figure className="mt-5 overflow-hidden rounded-2xl border border-line-2 bg-[#0c1524]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,7 +124,7 @@ export default async function GiveawayPage() {
               {[
                 ["01", "Sign in with Steam", "Sign-in happens on Steam’s own website. We receive only your public SteamID, never your password."],
                 ["02", "Enter your email", "Add your trade link now or skip it. If you win without a saved link, send it within 24 hours of our email or lose the prize."],
-                ["03", "Wait for the draw", `After entries close, ${g.winnersCount} winners are drawn at random and emailed within 7 days.`],
+                ["03", "Claim a daily ticket", "Sign in and click Claim one more entry for an extra ticket every day until closing. Resets at midnight UTC."],
               ].map(([n, t, d]) => (
                 <li key={n} className="panel relative overflow-hidden p-5">
                   <span className="mono absolute -right-1 -top-3 text-[4.5rem] font-bold leading-none text-[rgba(66,141,255,.1)]" aria-hidden="true">{n}</span>
@@ -135,10 +141,10 @@ export default async function GiveawayPage() {
               <div className="rounded-2xl border border-[#2f5fae] bg-[linear-gradient(120deg,rgba(66,141,255,.14),rgba(20,34,56,.9))] p-5 md:p-6">
                 <p className="eyebrow">Bonus tickets</p>
                 <h2 id="gw-bonus-h" className="mt-2 text-2xl font-bold">{g.bonusTickets} extra tickets for your Steam name</h2>
-                <p className="mt-3 leading-relaxed text-[#cdd8ea]">Every entry is 1 ticket. If your Steam display name contains <strong className="mono break-all text-silver">{g.bonusNameTag}</strong> you get {g.bonusTickets} more, for {1 + g.bonusTickets} tickets in total. Upper or lower case does not matter.</p>
+                <p className="mt-3 leading-relaxed text-[#cdd8ea]">Every entry is 1 ticket. If your Steam display name contains <strong className="mono break-all text-silver">{g.bonusNameTag}</strong> you get {g.bonusTickets} more, for {1 + g.bonusTickets} tickets before daily bonuses. Upper or lower case does not matter.</p>
                 <ul className="mt-3 grid gap-2 text-sm text-mute">
                   <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />Change it in Steam: Edit Profile → Profile Name. Then press “Re-check my name” in your entry.</li>
-                  <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />The name must still contain it when the winners are drawn. Names are checked again at the draw; an entry without it counts as 1 ticket.</li>
+                  <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />The name must still contain it when the winners are drawn. Names are checked again at the draw; only the name bonus can be lost.</li>
                   <li className="flex gap-2"><span aria-hidden="true" className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-blue" />The bonus is optional. You can enter and win without it.</li>
                 </ul>
               </div>
@@ -149,17 +155,6 @@ export default async function GiveawayPage() {
             <section className="pt-12" aria-labelledby="gw-winners-h">
               <p className="eyebrow">Results</p>
               <h2 id="gw-winners-h" className="mt-2 text-2xl font-bold md:text-3xl">Winners</h2>
-              {g.winners.length === 0 ? <p className="mt-3 text-mute">No winners were drawn because there were no eligible entries.</p> : (
-                <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {g.winners.map((w) => (
-                    <li key={w.rank} className="panel flex min-w-0 items-center gap-3 p-3">
-                      <span className="mono w-8 shrink-0 text-center text-sm font-bold text-dim">#{w.rank}</span>
-                      {w.avatar ? <img src={w.avatar} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded-lg" /> : <span aria-hidden="true" className="h-10 w-10 shrink-0 rounded-lg bg-[#0c1524]" />}
-                      <span className="min-w-0 truncate font-semibold text-silver">{w.name}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
               <p className="mt-3 text-sm text-mute">Drawn {g.drawnAt ? <time dateTime={g.drawnAt}>{fmtEnd(g.drawnAt)}</time> : null}. Winners are contacted by email. Winners without a saved trade link have 24 hours from our email to provide it or a replacement is drawn.</p>
             </section>
           )}

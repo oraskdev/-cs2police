@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="title">
+<title id="title">CS2Police January 2027. One knife, one pair of gloves, two winners.</title>
+<defs>
+<linearGradient id="night" x2="1" y2=".5"><stop stop-color="#081327"/><stop offset=".56" stop-color="#102445"/><stop offset="1" stop-color="#173857"/></linearGradient>
+<linearGradient id="ice" x2=".2" y2="1"><stop stop-color="#bcfaff"/><stop offset=".38" stop-color="#49c9ff"/><stop offset=".76" stop-color="#4775f8"/><stop offset="1" stop-color="#613ada"/></linearGradient>
+<linearGradient id="copper" x2=".4" y2="1"><stop stop-color="#fffca2"/><stop offset=".45" stop-color="#ffb343"/><stop offset="1" stop-color="#dc4428"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#80dfff" opacity=".25"/></pattern>
+<g id="glove" stroke="#0b1427" stroke-width="5" stroke-linejoin="round">
+<path fill="#152441" d="M12 199L2 146 -26 91Q-30 73 -12 79L6 100 1 31Q3 11 21 19L27 77 29 10Q39 -9 51 10L56 77 60 19Q71 4 82 22L82 84 92 42Q105 34 112 50L107 133 92 194Z"/>
+<path fill="url(#copper)" d="M9 103L27 80 89 84 103 112 84 153 30 155Z"/>
+<path fill="#283553" d="M27 109L41 96 81 99 87 111 73 137 45 137Z"/>
+<path d="M38 116L50 126 75 110" stroke="#ffbe4c" fill="none"/>
+<path d="M11 33L16 69M40 18L43 67M71 25L70 69M101 53L99 78M-14 94L-1 117" fill="none" stroke="#fa993f" stroke-width="11" stroke-linecap="round"/>
+<path fill="#31456b" d="M9 161L98 159 94 203 15 206Z"/><path fill="url(#copper)" d="M12 168L90 167 82 192 14 193Z"/>
+<path d="M31 172L26 188M47 172L42 188" stroke="#432947"/>
+</g>
+</defs>
+<rect width="1200" height="520" fill="url(#night)"/><rect width="1200" height="520" fill="url(#dots)"/>
+<path d="M810 0H980L704 520H534Z" fill="#508cff" opacity=".13"/>
+<circle cx="882" cy="262" r="226" stroke="#78dfff" fill="none" opacity=".3"/><circle cx="882" cy="262" r="200" stroke="#78dfff" stroke-dasharray="3 14" stroke-width="9" fill="none" opacity=".45"/>
+<g transform="translate(623 393) rotate(-51)">
+<path fill="#0a1326" stroke="#476294" stroke-width="5" d="M0 0L16 -27 152 -21 154 24 17 32Z"/>
+<path d="M22 -17L39 21M53 -16L70 20M84 -15L101 19M115 -14L132 18" stroke="#528df2" stroke-width="10"/>
+<path fill="url(#ice)" stroke="#b4eeff" stroke-width="4" d="M158 -25L325 -31 476 -9Q366 65 209 41L158 21Z"/>
+<path d="M167 9L364 6 476 -9Q349 45 205 32Z" fill="#b9f8ff" opacity=".66"/>
+<path fill="#3c547d" stroke="#0a162b" stroke-width="6" d="M135 -45H170L166 58H142Z"/>
+</g>
+<use href="#glove" transform="translate(826 204) rotate(-20) scale(1.13)"/>
+<use href="#glove" transform="translate(1092 168) rotate(18) scale(-1.2 1.2)"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="900">
+<text x="58" y="78" font-size="30" fill="#f3f8ff">CS2<tspan fill="#59a6ff">POLICE</tspan></text>
+<text x="58" y="153" font-size="25" letter-spacing="5" fill="#83d8ff">JANUARY 2027</text>
+<text x="53" y="247" font-size="86" letter-spacing="-3" fill="#f4f8ff">KNIFE +</text>
+<text x="53" y="337" font-size="96" letter-spacing="-3" fill="url(#copper)">GLOVES</text>
+<rect x="59" y="388" width="424" height="66" rx="8" fill="#c4f4ff"/>
+<text x="79" y="431" font-size="27" fill="#0a1a32">2 WINNERS · FREE ENTRY</text></g></svg>

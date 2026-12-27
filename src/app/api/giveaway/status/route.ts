@@ -2,7 +2,7 @@ import { json, route } from "@/lib/http";
 import { publicGiveaway, type PublicGiveaway } from "@/lib/giveaway";
 
 /**
- * Public giveaway state: info, the real entry count and (after the draw) winners' Steam name + avatar.
+ * Public giveaway state: giveaway info and the real entry count.
  * Never contains contact details. Memoised in-process for a few seconds so polling pages cannot load the database.
  */
 let memo: { at: number; data: PublicGiveaway | null } | null = null;

@@ -156,6 +156,7 @@ export const reading: Record<string, [string, string][]> = {
     ]
   ],
   "cs2-demo-metadata-parser": [
+    ["/cs2-cheat-checker", "Free AI demo cheat review"],
     [
       "/guides/how-to-review-your-own-cs2-demos",
       "Review your own demos"

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { reviewPlayers } from "@/lib/demo/review";
+import { reviewPlayers, killReasons } from "@/lib/demo/review";
 import type { DemoResult, PlayerStats, TeamKey } from "@/lib/demo/analyze";
 import { MODES } from "@/lib/match-review";
 import { STATUS_LABEL, mapName } from "../DemoUploads";
@@ -49,8 +49,6 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
 
   const res = d.result;
   const reviews = useMemo(() => res ? reviewPlayers(res) : [], [res]);
-  const [selected, select] = useState(0);
-  const report = reviews[selected];
   const youTeam = res?.you?.team ?? null;
   const teamName = useCallback((k: TeamKey | null) => (k === null ? "—" : youTeam ? (k === youTeam ? "Your team" : "Opponents") : `Team ${k} (started ${k === "A" ? "CT" : "T"})`), [youTeam]);
   const kills = useMemo(() => (res ? res.kills.filter((k) => round === "all" || k.round === round) : []), [res, round]);
@@ -85,24 +83,30 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
 
       <section className="panel space-y-4 p-5" aria-labelledby="dr-review">
         <p className="eyebrow">Free · Private AI review</p>
-        <h2 className="text-xl font-bold" id="dr-review">Check a player for unusual kills</h2>
-        <label className="block text-sm">Player
-          <select className="select mt-1" value={selected} onChange={e => select(Number(e.target.value))}>
-            {res.players.map((p,i) => <option key={i} value={i}>{p.name} · Team {p.team}{reviews[i]?.flagged ? " · Review suggested" : ""}</option>)}
-          </select>
-        </label>
-        <div aria-live="polite">
-          {!report ? <p>Inconclusive. We need six identifiable players with at least ten rounds and eight firearm kills each, including the selected player.</p> : <>
-            <h3 className="font-bold text-silver">{report.flagged ? "Possible cheating signals · Review suggested" : "No strong anomaly detected"}</h3>
-            <p className="mt-1 text-sm">{report.events.length} of {report.kills} firearm kills involved penetration, smoke or a blinded attacker ({Math.round(100 * report.events.length / report.kills)}%). The median for other qualifying players was {Math.round(100 * report.baseline)}%.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {report.events.map((k,i) => <button key={i} type="button" className="btn btn-ghost btn-sm" onClick={() => { setRound(k.round); document.getElementById("dr-kills")?.scrollIntoView(); }}>
-                R{k.round} · Tick {k.tick} · {[k.wallbang && "Wall", k.throughSmoke && "Smoke", k.attackerBlind && "Flashed", k.headshot && "HS"].filter(Boolean).join(" + ")}
-              </button>)}
-            </div>
-          </>}
-        </div>
-        <p className="hint">The nearest-neighbour model compares rates, headshots in those events and repetition across rounds. Common spam spots, sound and team calls can explain these kills. Review the ticks in CS2. This cannot prove or rule out cheating.</p>
+        <h2 className="text-xl font-bold" id="dr-review">Player suspicion scores</h2>
+        <p className="text-sm text-mute">Each percentage is the share of firearm kills with at least one review signal. It measures unusual events, not the probability of cheating. Expand any player to see each kill.</p>
+        {res.players.map((p, i) => {
+          const r = reviews[i];
+          return <details key={i} className="rounded-xl border border-line bg-ink-2 p-3">
+            <summary className="cursor-pointer">
+              <span className="float-right ml-2 font-bold text-blue-2">{r?.percent == null ? "N/A" : r.percent + "%"}</span>
+              <strong className="break-all">{p.name}</strong> · Team {p.team} {p.isYou && " · You"}
+              <span className="mt-1 block text-sm text-mute">{r ? r.events.length + " / " + r.kills + " firearm kills · " : ""}
+                {r?.baseline == null ? "Insufficient data for comparison" : r.flagged ? "Unusual pattern · Review suggested" : "No strong outlier"}</span>
+            </summary>
+            {!r ? <p className="hint mt-3">This replay cannot reliably attribute the kills to a single player.</p> : <>
+              <p className="hint mt-3">{r.baseline !== null && "Peer median " + Math.round(r.baseline*100) + "%. "}
+                Aim samples available for {r.aimSamples} of {r.kills} firearm kills. {r.kills === 0 ? "No firearm kills to score." : !r.events.length && "No review signals in the available data."}</p>
+              {r.events.map((k,j) => <article key={j} className="mt-3 border-t border-line pt-3 text-sm">
+                <h3 className="font-bold">Round {k.round} · Tick {k.tick} · {k.weapon} → {k.victim}{k.headshot && " · Headshot"}</h3>
+                {killReasons(k,res.tickRate).map(reason => <p key={reason} className="my-2 text-mute">{reason}</p>)}
+                {k.turn4 === undefined && <p className="hint">Aim movement unavailable for this kill.</p>}
+                <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => { setRound(k.round); document.getElementById("dr-kills")?.scrollIntoView(); }}>View round {k.round}</button>
+              </article>)}
+            </>}
+          </details>;
+        })}
+        <p className="hint">The nearest-neighbour model compares rates, headshots in those events and repetition across rounds. It needs at least six players with ten rounds and eight firearm kills each. Single events and small samples can mislead. Watch the replay before drawing conclusions. This cannot prove or rule out cheating.</p>
       </section>
 
       {me && (

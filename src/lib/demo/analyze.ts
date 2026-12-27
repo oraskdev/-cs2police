@@ -38,6 +38,7 @@ export type TeamKey = "A" | "B";
 export type Side = "T" | "CT";
 
 export type PlayerStats = {
+  slot?: number;
   name: string; team: TeamKey; isYou: boolean; roundsPlayed: number;
   kills: number; deaths: number; assists: number; flashAssists: number; teamKills: number;
   damage: number; adr: number | null; kd: number | null; headshots: number; hsPct: number | null;
@@ -49,6 +50,7 @@ export type PlayerStats = {
 };
 
 export type KillRow = {
+  attackerSlot?: number; turn4?: number;
   round: number; tick: number; sec: number | null;
   attacker: string | null; victim: string; assister: string | null; flashAssist: boolean;
   attackerTeam: TeamKey | null; victimTeam: TeamKey | null;
@@ -176,6 +178,12 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
   };
 
   // ——— per-player accumulators ———
+  // Match-local slots disambiguate duplicate display names without exposing Steam IDs.
+  const slots = new Map<string,number>();
+  function slot(key:string) {
+    if (!slots.has(key)) slots.set(key,slots.size);
+    return slots.get(key)!;
+  }
   const acc = new Map<string, Acc>();
   const P = (key: string): Acc => {
     let a = acc.get(key);
@@ -243,6 +251,8 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
       const asName = sid(e.assister_steamid) ? name(e.assister_name) : null;
       roundKills.push({
         round: r, tick: tickOf(e), sec: r1((tickOf(e) - start) / tickRate),
+        ...(aKey && !self ? { attackerSlot: slot(aKey) } : {}),
+        ...(typeof e.turn4 === "number" && e.turn4 >= 0 && e.turn4 <= 180 ? { turn4:e.turn4 } : {}),
         attacker: aKey && !self ? names.get(aKey) ?? name(e.attacker_name) : null, victim: v.name, assister: asName, flashAssist: !!asName && bool(e.assistedflash),
         attackerTeam: aKey && !self ? teamOf.get(aKey) ?? null : null, victimTeam: teamOf.get(vKey) ?? null,
         weapon: typeof e.weapon === "string" ? e.weapon.slice(0, 40) : "unknown", headshot: bool(e.headshot), wallbang: (num(e.penetrated) ?? 0) > 0,
@@ -312,7 +322,7 @@ export function analyzeDemo(raw: RawDemo, ownSteamId: string | null): DemoResult
   const players: PlayerStats[] = [...acc.values()]
     .filter((a) => a.team !== null || a.kills + a.deaths + a.damage > 0)
     .map((a) => ({
-      name: a.name, team: a.team ?? "A", isYou: a.key === own, roundsPlayed: a.roundsPlayed,
+      slot: slot(a.key), name: a.name, team: a.team ?? "A", isYou: a.key === own, roundsPlayed: a.roundsPlayed,
       kills: a.kills, deaths: a.deaths, assists: a.assists, flashAssists: a.flashAssists, teamKills: a.teamKills,
       damage: a.damage, adr: ADR(a.damage, a.roundsPlayed), kd: a.deaths > 0 ? r2(a.kills / a.deaths) : null,
       headshots: a.headshots, hsPct: PCT(a.headshots, a.kills), kastRounds: a.kastRounds, kast: PCT(a.kastRounds, a.roundsPlayed),

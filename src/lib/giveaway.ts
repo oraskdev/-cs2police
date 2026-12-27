@@ -20,7 +20,7 @@ import { isSteamId64, steamId64ToAccountId } from "./steam/ids";
  *  - email and trade link are stored encrypted and are returned only to the entrant (own entry) or to staff
  *    through the explicit, audited `revealContact` / `exportEntries` functions;
  *  - audit records carry ids and counts only, never an email address or a trade link;
- *  - the public view is giveaway info, the real entry count and (after the draw) winners' Steam name + avatar.
+ *  - the public view is giveaway info, the real entry count and no winner identities.
  */
 
 export const GIVEAWAY_STATUSES: GiveawayStatus[] = ["DRAFT", "LIVE", "CLOSED", "DRAWN"];
@@ -59,8 +59,8 @@ export function hasBonusTag(persona: string | null | undefined, tag: string): bo
   return !!t && (persona ?? "").toLowerCase().includes(t);
 }
 
-export function ticketsOf(e: { bonusTickets: number }): number {
-  return 1 + Math.max(0, e.bonusTickets);
+export function ticketsOf(e: { bonusTickets: number; dailyTickets?: number }): number {
+  return 1 + Math.max(0, e.bonusTickets) + Math.max(0, e.dailyTickets ?? 0);
 }
 
 /** Open for entries: status LIVE and inside the entry period. */
@@ -104,7 +104,7 @@ export async function ensureDefaultGiveaway(): Promise<Giveaway> {
 /** The giveaway shown on the public site: the newest one that is not a draft. */
 export async function currentGiveaway(): Promise<Giveaway | null> {
   await ensureDefaultGiveaway();
-  return db.giveaway.findFirst({ where: { status: { not: "DRAFT" } }, orderBy: { createdAt: "desc" } });
+  return db.giveaway.findFirst({ where: { status: { not: "DRAFT" }, NOT: { slug: "january-2027-knife-gloves", startsAt: { gt: new Date() } } }, orderBy: { createdAt: "desc" } });
 }
 
 export type PublicWinner = { rank: number; name: string; avatar: string | null };
@@ -126,17 +126,7 @@ export async function publicGiveaway(): Promise<PublicGiveaway | null> {
     db.giveawayEntry.count({ where: { giveawayId: g.id, disqualifiedAt: null } }),
     g.milestoneStartEntries === null ? 0 : getSetting("giveaway.social_joined"),
   ]);
-  let winners: PublicWinner[] = [];
-  if (g.status === "DRAWN") {
-    const rows = await db.giveawayEntry.findMany({ where: { giveawayId: g.id, wonAt: { not: null }, disqualifiedAt: null }, orderBy: { winnerRank: "asc" }, select: { userId: true, winnerRank: true, personaAtEntry: true } });
-    const users = await db.user.findMany({ where: { id: { in: rows.map((r) => r.userId) } }, select: { id: true, personaName: true, avatarUrl: true, state: true } });
-    const byId = new Map(users.map((u) => [u.id, u]));
-    winners = rows.map((r) => {
-      const u = byId.get(r.userId);
-      const active = u?.state === "ACTIVE";
-      return { rank: r.winnerRank ?? 0, name: active ? u!.personaName : r.personaAtEntry, avatar: active ? u!.avatarUrl : null };
-    });
-  }
+  const winners: PublicWinner[] = [];
   return {
     id: g.id, slug: g.slug, title: g.title, prizeText: g.prizeText, winnersCount: g.winnersCount,
     startsAt: g.startsAt.toISOString(), endsAt: g.endsAt.toISOString(), status: g.status, open: isOpen(g),
@@ -175,6 +165,7 @@ export const ENTRY_UPDATE_SCHEMA = z.object({
 export type EntryUpdateInput = z.infer<typeof ENTRY_UPDATE_SCHEMA>;
 
 export type OwnEntryView = {
+  dailyTickets: number; claimedToday: boolean;
   tickets: number; bonusTickets: number; bonusCheckedAt: string | null; personaChecked: string;
   email: string | null; tradeUrl: string | null; marketingOptIn: boolean; createdAt: string;
   claimBy: string | null; canClaim: boolean;
@@ -188,11 +179,12 @@ function open(enc: string): string | null {
 
 export function viewOwnEntry(e: GiveawayEntry): OwnEntryView {
   return {
+    dailyTickets: e.dailyTickets, claimedToday: !!e.dailyClaimedAt && e.dailyClaimedAt >= startOfUtcDay(),
     tickets: ticketsOf(e), bonusTickets: e.bonusTickets, bonusCheckedAt: e.bonusCheckedAt?.toISOString() ?? null, personaChecked: e.personaAtEntry,
     email: open(e.emailEnc), tradeUrl: open(e.tradeUrlEnc), marketingOptIn: e.marketingOptIn, createdAt: e.createdAt.toISOString(),
-    canClaim: !!e.wonAt && !e.disqualifiedAt && !e.deliveredAt && !e.tradeUrlEnc && !!e.emailEnc,
+    canClaim: !!e.winnerNotifiedAt && !!e.wonAt && !e.disqualifiedAt && !e.deliveredAt && !e.tradeUrlEnc && !!e.emailEnc,
     claimBy: claimDeadline(e)?.toISOString() ?? null,
-    disqualified: !!e.disqualifiedAt, won: !!e.wonAt && !e.disqualifiedAt, winnerRank: e.wonAt && !e.disqualifiedAt ? e.winnerRank : null,
+    disqualified: !!e.disqualifiedAt, won: !!e.winnerNotifiedAt && !!e.wonAt && !e.disqualifiedAt, winnerRank: e.winnerNotifiedAt && e.wonAt && !e.disqualifiedAt ? e.winnerRank : null,
   };
 }
 
@@ -265,6 +257,23 @@ async function ownEditableEntry(user: User): Promise<{ g: Giveaway; entry: Givea
   if (!entry) throw new HttpError(404, "You have not entered this giveaway.", "not_found");
   if (entry.disqualifiedAt) throw new HttpError(409, "This entry has been disqualified. Contact support if you think this is a mistake.", "disqualified");
   return { g, entry };
+}
+
+/** Compare and increment in one statement. Duplicate clicks return the same balance. */
+export async function claimDailyTicket(user: User): Promise<GiveawayEntry> {
+  const denied = ineligibleReason(user);
+  if (denied) throw new HttpError(denied.status, denied.message, denied.code);
+  const { entry, g } = await ownEditableEntry(user);
+  const now = new Date();
+  const where = { id: entry.id, giveawayId: g.id, userId: user.id, disqualifiedAt: null, wonAt: null,
+    giveaway: { status: "LIVE" as const, startsAt: { lte: now }, endsAt: { gt: now } } };
+  await db.giveawayEntry.updateMany({
+    where: { ...where, OR: [{ dailyClaimedAt: null }, { dailyClaimedAt: { lt: startOfUtcDay(now) } }] },
+    data: { dailyClaimedAt: now, dailyTickets: { increment: 1 } },
+  });
+  const refreshed = await db.giveawayEntry.findFirst({ where });
+  if (!refreshed) throw new HttpError(409, "Entry no longer available.", "entry_changed");
+  return refreshed;
 }
 
 /** Email, trade link and the marketing choice can be changed until entries close. */
@@ -379,12 +388,13 @@ async function saveWinnerLink(e: GiveawayEntry, user: User, raw: string, receive
   });
 }
 
-export async function claimPrize(user: User, tradeUrl: string) {
+export async function claimPrize(user: User, tradeUrl: string, entryId?: string) {
   const received = new Date();
   const rl = await rateLimit(`gw:claim:u:${user.id}`, 10, 3600);
   if (!rl.ok) throw new HttpError(429, "Too many attempts. Please try again later.", "rate_limited");
-  const own = await ownEntry(user);
+  const own = entryId ? { entry: await db.giveawayEntry.findFirst({ where: { id: entryId, userId: user.id } }) } : await ownEntry(user);
   if (!own?.entry) throw new HttpError(404, "No giveaway entry found.", "not_found");
+  if (!own.entry.winnerNotifiedAt) throw new HttpError(409, "No claim is open.", "not_claimable");
   return saveWinnerLink(own.entry, user, tradeUrl, received);
 }
 
@@ -511,7 +521,7 @@ export async function reverifyBonuses(giveawayId: string): Promise<{ checked: nu
 export type DrawResult = { winners: number; eligibleEntries: number; totalTickets: number; bonusChecked: number; bonusRemoved: number };
 
 /**
- * Draws the winners: weighted by tickets (1 + name bonus), without replacement, using crypto.randomInt.
+ * Draws the winners: weighted by tickets (1 + name bonus + daily tickets), without replacement, using crypto.randomInt.
  * Allowed once, and only after entries have closed (status CLOSED, or LIVE with the end date passed).
  */
 export async function drawWinners(actor: Actor, id: string, reason: string): Promise<DrawResult> {
@@ -686,11 +696,11 @@ export async function giveawayStats(giveawayId: string) {
     db.giveawayEntry.count({ where: { giveawayId, disqualifiedAt: { not: null } } }),
     db.giveawayEntry.count({ where: { giveawayId, bonusTickets: { gt: 0 } } }),
     db.giveawayEntry.count({ where: { giveawayId, createdAt: { gte: startOfUtcDay() } } }),
-    db.giveawayEntry.aggregate({ where: { giveawayId, disqualifiedAt: null }, _sum: { bonusTickets: true }, _count: { _all: true } }),
+    db.giveawayEntry.aggregate({ where: { giveawayId, disqualifiedAt: null }, _sum: { bonusTickets: true, dailyTickets: true }, _count: { _all: true } }),
     db.giveawayEntry.count({ where: { giveawayId, wonAt: { not: null } } }),
     db.giveawayEntry.count({ where: { giveawayId, deliveredAt: { not: null } } }),
   ]);
-  return { entries, disqualified, withBonus, today, totalTickets: sum._count._all + (sum._sum.bonusTickets ?? 0), winners, delivered };
+  return { entries, disqualified, withBonus, today, totalTickets: sum._count._all + (sum._sum.bonusTickets ?? 0) + (sum._sum.dailyTickets ?? 0), winners, delivered };
 }
 
 export const EXPORT_ROW_CAP = 50_000;

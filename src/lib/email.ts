@@ -79,7 +79,7 @@ export function notificationEmailPayload(to: string, subject: string, text: stri
 export async function sendWinnerNotice(to: string, entryId: string, wonAt: Date, hasLink: boolean): Promise<boolean> {
   if (!env.resendApiKey || !(await flag("flag.email_notifications"))) return false;
   const text = [
-    "You won a CS2Police giveaway prize!",
+    "Congratulations! You won a CS2Police giveaway prize!",
     hasLink ? "Your Steam trade link is already saved. No reply is needed. Keep your link working for delivery."
       : "Within 24 hours of this email, sign in at https://cs2police.com/giveaway#enter to add your Steam trade link or reply with the link for the winning Steam account. If we do not receive a valid link in time, you lose the prize and we draw another winner.",
     "Never send a password, Steam Guard code, payment or item. We will never ask for any of these.",

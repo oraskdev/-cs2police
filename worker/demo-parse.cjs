@@ -67,9 +67,30 @@ try {
   // demo has no round_end events (some FACEIT demos), and handles half-time and overtime side swaps.
   const boundary = ["round_end", "round_officially_ended", "cs_win_panel_match", "round_freeze_end", "begin_new_match"];
   const ticks = [...new Set(boundary.flatMap((n) => events[n].filter((e) => !e.is_warmup_period).map((e) => e.tick)))].sort((a, b) => a - b);
-  const roundTeams = ticks.length
-    ? (parser.parseTicks(file, ["team_num", "team_rounds_total"], ticks) || []).map((r) => ({ tick: r.tick, steamid: String(r.steamid ?? ""), name: String(r.name ?? ""), team_num: Number(r.team_num ?? 0), score: Number(r.team_rounds_total ?? 0) }))
-    : [];
+  // Sample the view at the death tick and four ticks before. Reuse the boundary
+  // pass and discard raw view angles, names and IDs from the extra samples.
+  const deaths = events.player_death.filter(e => !e.is_warmup_period && e.tick >= 4 && e.attacker_steamid).slice(0, 600);
+  const wanted = [...new Set([...ticks, ...deaths.flatMap(e => [e.tick-4,e.tick])])].sort((a,b)=>a-b);
+  const boundaries = new Set(ticks);
+  let rows = [];
+  try {
+    if (wanted.length) rows = parser.parseTicks(file, ["team_num","team_rounds_total","yaw","pitch"], wanted) || [];
+  } catch {
+    if (ticks.length) rows = parser.parseTicks(file, ["team_num","team_rounds_total"], ticks) || [];
+  }
+  const roundTeams = rows.filter(r => boundaries.has(r.tick)).map(r => ({
+    tick:r.tick, steamid:String(r.steamid ?? ""), name:String(r.name ?? ""), team_num:Number(r.team_num ?? 0), score:Number(r.team_rounds_total ?? 0)
+  }));
+  const views = new Map(rows.filter(r => Number.isFinite(r.pitch) && Number.isFinite(r.yaw)).map(r => [r.steamid + "/" + r.tick, r]));
+  for (const e of deaths) {
+    const before = views.get(e.attacker_steamid + "/" + (e.tick-4));
+    const after = views.get(e.attacker_steamid + "/" + e.tick);
+    if (!before || !after) continue;
+    const rad = Math.PI/180;
+    const dot = Math.cos(before.pitch*rad)*Math.cos(after.pitch*rad)*Math.cos((before.yaw-after.yaw)*rad)
+      + Math.sin(before.pitch*rad)*Math.sin(after.pitch*rad);
+    e.turn4 = Math.round(Math.acos(Math.min(1,Math.max(-1,dot)))/rad*10)/10;
+  }
 
   const out = {
     v: 1,

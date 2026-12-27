@@ -63,10 +63,10 @@ export default async function RulesPage() {
         <h2>6. Tickets and the name bonus</h2>
         <ul>
           <li>Every valid entry counts as <strong>1 ticket</strong>.</li>
-          {bonus > 0 && <li>If your Steam display name contains <strong>{tag}</strong> (upper or lower case does not matter), your entry receives <strong>{bonus} extra tickets</strong>, for {1 + bonus} tickets in total. This is optional and free.</li>}
+          {bonus > 0 && <li>If your Steam display name contains <strong>{tag}</strong> (upper or lower case does not matter), your entry receives <strong>{bonus} extra tickets</strong>, for {1 + bonus} tickets before daily bonuses. This is optional and free.</li>}
           {bonus > 0 && <li>We read your display name from Steam when you enter and whenever you press “Re-check my name”.</li>}
-          {bonus > 0 && <li><strong>The name must still contain {tag} when the winners are drawn.</strong> Immediately before the draw we read the display names again from Steam. An entry whose name no longer contains it, or whose profile Steam does not return, takes part with its 1 base ticket.</li>}
-          <li>There is no other way to get more tickets.</li>
+          {bonus > 0 && <li><strong>The name must still contain {tag} when the winners are drawn.</strong> Immediately before the draw we read the display names again from Steam. An entry whose name no longer contains it, or whose profile Steam does not return, retains its base ticket and any daily tickets.</li>}
+          <li>After entering, sign in and click Claim one more entry once per UTC calendar day for one extra ticket, including the day you enter. Daily tickets accumulate until closing. Days reset at 00:00 UTC. Withdrawing removes all tickets.</li>
         </ul>
 
         <h2>7. The draw</h2>
@@ -109,8 +109,8 @@ export default async function RulesPage() {
         </ul>
         <p>To detect multiple entries we store a keyed hash of the IP address used to enter, not the address itself. A disqualified winner forfeits the prize and a replacement is drawn.</p>
 
-        <h2>12. Publishing winners</h2>
-        <p>By entering you agree that, if you win, <strong>your Steam display name and avatar are published</strong> on the giveaway page. We do not publish your email address, trade link or SteamID.</p>
+        <h2>12. Private draw</h2>
+        <p>Only authorised staff can see the winner list. Staff contact winners individually. We do not publish your email address, trade link or SteamID.</p>
 
         <h2>13. Your data</h2>
         <ul>
@@ -118,7 +118,7 @@ export default async function RulesPage() {
           <li><strong>Why:</strong> the email address is used to contact winners; the trade link is used to deliver the prize; the SteamID, display name and IP hash are used to run the giveaway fairly (one entry per person, the name bonus, the draw).</li>
           <li><strong>How it is stored:</strong> the email address and trade link are stored encrypted and are visible only to the CS2Police staff who run the giveaway. Each time staff view or export them it is recorded in our audit log.</li>
           <li><strong>How long:</strong> the email address and trade link are <strong>deleted {CONTACT_RETENTION_DAYS} days after the giveaway ends</strong>. The only exception is the email address of entrants who ticked the separate, optional box to receive CS2Police email: it is kept for that purpose until they unsubscribe or ask us to delete it.</li>
-          <li><strong>Marketing email is optional.</strong> The box is unticked by default and has no effect on your chances.</li>
+          <li><strong>Marketing email is optional.</strong> The box is unticked by default and has no effect on your chances. Giveaway emails include an unsubscribe link. We record the first click on each invitation to measure campaign engagement.</li>
           <li><strong>Your choices:</strong> you can withdraw your entry on the giveaway page, which deletes it together with your email address and trade link. Deleting your CS2Police account also deletes your entry. For anything else, use the <Link href="/contact">contact form</Link> (category “Privacy”). See also the <Link href="/privacy">privacy notice</Link>.</li>
           <li>We do not sell this data or share it with third parties, except service providers that host the website and send our email.</li>
         </ul>

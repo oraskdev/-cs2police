@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { runGiveawayCampaign, campaignToken, checkCampaignToken, campaignCopy, stopGiveawayMail } from "@/lib/giveaway-campaign";
 import { sendWinnerNotice } from "@/lib/email";
 vi.mock("@/lib/email", () => ({ sendWinnerNotice: vi.fn(async () => false) }));
 
@@ -21,7 +22,7 @@ import { HttpError } from "@/lib/session";
 import { decrypt } from "@/lib/crypto";
 import { steamId64ToAccountId } from "@/lib/steam/ids";
 import {
-  claimPrize, notifyWinner, recordWinnerReply, claimDeadline, ENTRY_SCHEMA, closeGiveaway, disqualifyEntry, drawWinners, ensureDefaultGiveaway, enterGiveaway, exportEntries, giveawayStats, hasBonusTag, isOpen,
+  claimDailyTicket, claimPrize, notifyWinner, recordWinnerReply, claimDeadline, ENTRY_SCHEMA, closeGiveaway, disqualifyEntry, drawWinners, ensureDefaultGiveaway, enterGiveaway, exportEntries, giveawayStats, hasBonusTag, isOpen,
   listEntries, markDelivered, parseTradeUrl, publicGiveaway, purgeGiveawayContactData, recheckBonus, redrawOne, reinstateEntry, revealContact, ticketsOf, updateEntry,
   updateGiveaway, viewOwnEntry, weightedDraw, withdrawEntry, type Actor,
 } from "@/lib/giveaway";
@@ -336,17 +337,16 @@ describe("giveaway: draw", () => {
     expect(text).not.toContain("token=");
   });
 
-  it("shows the public only the count and the winners' names", async () => {
+  it("keeps the winner list private even after a draw", async () => {
     const pub = (await publicGiveaway())!;
     expect(pub.status).toBe("DRAWN");
     expect(pub.open).toBe(false);
     expect(pub.entryCount).toBe(5);
-    expect(pub.winners).toHaveLength(3);
+    expect(pub.winners).toEqual([]);
     const text = JSON.stringify(pub);
     expect(text).not.toContain("example.test");
     expect(text).not.toContain("tradeoffer");
     expect(text).not.toContain("7656119800008");
-    for (const w of pub.winners) expect(Object.keys(w).sort()).toEqual(["avatar", "name", "rank"]);
   });
 
   it("replaces one winner with a new draw that takes the same rank", async () => {
@@ -492,6 +492,8 @@ describe("optional giveaway trade links", () => {
     const {entry} = await enter(u,73,{tradeUrl:""});
     await closeGiveaway(ADMIN,g.id,R);
     await drawWinners(ADMIN,g.id,R);
+    expect(viewOwnEntry(await db.giveawayEntry.findUniqueOrThrow({where:{id:entry.id}}))).toMatchObject({won:false, winnerRank:null, canClaim:false});
+    await rejects(claimPrize(u,tradeUrl(u.steamId)),409,"not_claimable");
     await rejects(markDelivered(ADMIN,entry.id,""),409,"missing_link");
     await rejects(redrawOne(ADMIN,g.id,entry.id,R),409,"claim_pending");
     await rejects(notifyWinner({...ADMIN,role:"USER"},entry.id,true),403,"forbidden");
@@ -538,5 +540,67 @@ describe("optional giveaway trade links", () => {
     await db.giveawayEntry.update({where:{id:old.id},data:{winnerNotifiedAt:new Date(Date.now()-86400010)}});
     const r=await redrawOne(ADMIN,g.id,old.id,R,true);
     expect(await db.giveawayEntry.findUniqueOrThrow({where:{id:r.newWinnerEntryId}})).toMatchObject({winnerRank:1,winnerNotifiedAt:null});
+  });
+});
+
+describe("daily giveaway tickets and rollover", () => {
+  beforeEach(wipe);
+  it("counts once per UTC date even on simultaneous clicks and includes the total in a private draw", async () => {
+    const g = await mkGiveaway({ winnersCount:1 });
+    const u = await mkUser(91);
+    const {entry} = await enter(u,91);
+    await Promise.all([claimDailyTicket(u), claimDailyTicket(u)]);
+    expect((await giveawayStats(g.id)).totalTickets).toBe(2);
+    await db.giveawayEntry.update({where:{id:entry.id}, data:{dailyClaimedAt:new Date(Date.now()-86400000)}});
+    expect((await claimDailyTicket(u)).dailyTickets).toBe(2);
+    await closeGiveaway(ADMIN,g.id,R);
+    await rejects(claimDailyTicket(u),409,"closed");
+    vi.mocked(sendWinnerNotice).mockClear();
+    expect((await drawWinners(ADMIN,g.id,R)).totalTickets).toBe(3);
+    expect(sendWinnerNotice).not.toHaveBeenCalled();
+  });
+  it("accepts only the notified winner's prior prize after the next draw opens", async () => {
+    const g = await mkGiveaway({winnersCount:1});
+    const u = await mkUser(92);
+    const {entry} = await enter(u,92,{tradeUrl:""});
+    await closeGiveaway(ADMIN,g.id,R);
+    await drawWinners(ADMIN,g.id,R);
+    await notifyWinner(ADMIN,entry.id,true);
+    await mkGiveaway();
+    await rejects(claimPrize(await mkUser(93),tradeUrl(u.steamId),entry.id),404);
+    expect((await claimPrize(u,tradeUrl(u.steamId),entry.id)).id).toBe(entry.id);
+  });
+});
+
+describe("giveaway mail", () => {
+  beforeEach(wipe);
+  it("queues one follow-up, deduplicates addresses, honors opt-outs and scopes links", async () => {
+    vi.useFakeTimers({toFake:["Date"]});
+    try {
+      vi.setSystemTime(new Date("2026-12-27T12:00:00Z"));
+      const source = await mkGiveaway({slug:"christmas-gloves",endsAt:new Date("2026-12-31T23:59:00Z")});
+      const a = await mkUser(94);
+      await enter(a,94,{marketingOptIn:true});
+      await enter(await mkUser(95),95,{marketingOptIn:true,email:emailOf(94)});
+      await enter(await mkUser(96),96);
+      await db.giveawayEntry.updateMany({where:{giveawayId:source.id},data:{createdAt:new Date("2026-12-27T11:50:00Z")}});
+      await runGiveawayCampaign();
+      await runGiveawayCampaign();
+      expect(await db.giveaway.count()).toBe(2);
+      const next = await db.giveaway.findUniqueOrThrow({where:{slug:"january-2027-knife-gloves"}});
+      expect(next.startsAt).toEqual(source.endsAt);
+      expect(next.winnersCount).toEqual(2);
+      expect((await publicGiveaway())?.id).toBe(source.id);
+      const mails = await db.giveawayMail.findMany();
+      expect(mails).toHaveLength(1);
+      const token = campaignToken(mails[0].id,"stop");
+      expect(checkCampaignToken(token,"go")).toBeNull();
+      expect(checkCampaignToken(token,"stop")).toBe(mails[0].id);
+      expect(campaignCopy(false,source.endsAt,new Date()).subject).toContain("5 days");
+      await stopGiveawayMail(mails[0].id);
+      expect((await db.giveawayEntry.findUniqueOrThrow({where:{id:mails[0].entryId}})).marketingOptIn).toBe(false);
+      vi.setSystemTime(source.endsAt);
+      expect((await publicGiveaway())?.id).toBe(next.id);
+    } finally { vi.useRealTimers(); }
   });
 });

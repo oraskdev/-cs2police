@@ -87,7 +87,7 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         select: { slug: true, updatedAt: true }, take: 61,
       });
       const giveaway = await db.giveaway.findFirst({
-        where: { status: { not: "DRAFT" } }, orderBy: { createdAt: "desc" },
+        where: { status: { not: "DRAFT" }, NOT: { slug: "january-2027-knife-gloves", startsAt: { gt: new Date() } } }, orderBy: { createdAt: "desc" },
         select: { title: true, prizeText: true, winnersCount: true, startsAt: true, endsAt: true, status: true, bonusNameTag: true, bonusTickets: true, rulesExtra: true },
       });
       const promo = giveaway ? [giveaway, giveaway.startsAt <= new Date(), giveaway.endsAt <= new Date()] : null;
