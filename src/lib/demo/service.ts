@@ -118,6 +118,7 @@ export async function processDemo(id: string): Promise<Record<string, unknown>> 
     const slots = new Map<number,string>();
     const result = analyzeDemo(raw, row.user.steamId, (slot,key)=>slots.set(slot,key));
     const targets = reportTargets(result,slots,row.user.steamId);
+    for (const player of result.players) player.reportable = player.slot !== undefined && !!targets[player.slot];
     if (result.rounds === 0) throw new DemoError("invalid", "No rounds were found in this demo (it may be a warm-up or practice recording).");
     const ok = await transition(id, "parsing", "done", {
       reportTargetsEnc: Object.keys(targets).length ? encrypt(JSON.stringify(targets)) : null,

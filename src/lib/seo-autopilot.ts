@@ -88,7 +88,7 @@ export async function runInspection(opts: { limit?: number; delayMs?: number; re
   const pick = opts.targets
     ? rows.filter(r => r.inSitemap && opts.targets?.includes(r.url)).map(r => r.url)
     : opts.release
-    ? rows.filter((r) => r.inSitemap && (r.url === env.origin + "/" || r.url === env.origin + "/tools")).map((r) => r.url)
+    ? rows.filter((r) => r.inSitemap && (r.url === env.origin + "/" || r.url === env.origin + "/tools" || (!r.inspectedAt && ["/cs2-cheat-checker","/report-now","/giveaway","/chrome-extension"].includes(pathOf(r.url))))).map((r) => r.url)
     : pickForInspection(rows, Date.now(), opts.limit ?? 30);
   const out = { inspected: 0, indexed: 0, notIndexed: 0, errors: 0, stopped: "" };
   for (const url of pick) {

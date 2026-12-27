@@ -38,7 +38,7 @@ export type TeamKey = "A" | "B";
 export type Side = "T" | "CT";
 
 export type PlayerStats = {
-  slot?: number;
+  slot?: number; reportable?: boolean;
   name: string; team: TeamKey; isYou: boolean; roundsPlayed: number;
   kills: number; deaths: number; assists: number; flashAssists: number; teamKills: number;
   damage: number; adr: number | null; kd: number | null; headshots: number; hsPct: number | null;

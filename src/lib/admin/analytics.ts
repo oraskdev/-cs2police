@@ -199,6 +199,10 @@ async function eventVisitors(name: string, w: Win, o: Opts): Promise<number> {
   return r[0]?.n ?? 0;
 }
 
+export async function previousDemoReviews(w:Win, o:Opts) {
+  return eventVisitors("demo_review_open",w,o);
+}
+
 export async function demoFunnel(w:Win,o:Opts) {
   const [landing,uploads,reviews,drafts,helper] = await Promise.all([
     db.$queryRaw<{ n: number }[]>`SELECT count(DISTINCT "visitorHash")::int AS n FROM "PageView" WHERE "path" = '/cs2-cheat-checker' AND ${pvWhere(w,o)}`,

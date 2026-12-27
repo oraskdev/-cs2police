@@ -83,3 +83,27 @@ test.describe("browser extension report helper", () => {
     await expect(page.locator("#dlg")).toBeHidden();
   });
 });
+
+test("demo draft matches the Steam ID, requires confirmation and hands off reviewed notes", async ({ page }) => {
+  const id = "76561198000100001";
+  await page.route("**/api/lookup", route => route.fulfill({json:{ok:true,steamId:id,profile:{summary:{steamId:id,personaName:"Demo player"}}}}));
+  await page.addInitScript(steamId => {
+    sessionStorage.setItem("cs2p:private-draft:v1", JSON.stringify({
+      id:steamId,reason:"wall_hacking",notes:"Round 4 · tick 1204",fromDemo:true,until:Date.now()+60000,
+    }));
+  }, id);
+  await page.goto("/report-now?restore=1");
+  await expect(page.locator("#report-steam-profile")).toHaveValue(id);
+  await expect(page.getByRole("button",{name:"Prepare draft"})).toBeDisabled();
+  await expect(page.locator('input[value="wall_hacking"]')).toBeChecked();
+  await page.getByText("This is the right player").click();
+  await page.getByRole("button",{name:"Prepare draft"}).click();
+  await expect(page.locator("textarea[readonly]")).toHaveValue(/Round 4 · tick 1204/);
+  await page.evaluate(() => { window.open = url => { document.title=String(url); return null; }; });
+  await page.getByRole("button",{name:"Fill Steam form with Chrome helper"}).click();
+  const href=await page.title();
+  expect(href.startsWith("https://steamcommunity.com/profiles/"+id+"#cs2p=")).toBe(true);
+  const payload=JSON.parse(Buffer.from(href.split("#cs2p=")[1],"base64url").toString());
+  expect(payload.r).toBe("wall_hacking");
+  expect(payload.t).toContain("tick 1204");
+});

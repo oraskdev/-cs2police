@@ -8,7 +8,7 @@ import { CATEGORY_LABEL, type ToolCategory } from "@/tools/types";
 import { SIMULATION_CLICK_EVENT, TRACKED_LOOKUP_EVENT } from "@/lib/steam/tracked-profile";
 import {
   REALTIME_WINDOW_MIN, SESSION_GAP_MIN, breakdown, checkoutFunnel, dailySeries, errorsByKind, fmtDelta, fmtPct, localDate, parseRange, pctChange, rangeQuery,
-  realtimeVisitors, registrationsSeries, demoFunnel, reportFunnel, summary, toolUsage, topSearches, type Dimension, type Table,
+  realtimeVisitors, registrationsSeries, demoFunnel, previousDemoReviews, reportFunnel, summary, toolUsage, topSearches, type Dimension, type Table,
 } from "@/lib/admin/analytics";
 import { Card, Empty, Kpi, PageHead } from "@/components/admin/ui";
 import { RangeBar } from "@/components/admin/analytics/RangeBar";
@@ -26,7 +26,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const prevFrom = localDate(r.prev.start, r.tz);
   const top = (dim: Dimension) => breakdown(dim, r.cur, r, 1, 8);
 
-  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, demos, report, checkout, searches, errKinds, notFound, reportClicks, featuredLookups, noResultSearches, favTools, favOther] = await Promise.all([
+  const [rt, cur, prev, series, prevSeries, regs, prevRegs, pages, referrers, utm, landing, devices, locales, countries, tools, demos, priorReviews, report, checkout, searches, errKinds, notFound, reportClicks, featuredLookups, noResultSearches, favTools, favOther] = await Promise.all([
     realtimeVisitors(r, now).catch(() => null),
     summary(r.cur, r),
     r.compare ? summary(r.prev, r) : null,
@@ -36,7 +36,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     r.compare ? registrationsSeries(r.prev, r, prevFrom, r.days) : null,
     top("pages"), top("referrers"), top("utm"), top("landing"), top("devices"), top("locales"), top("countries"),
     toolUsage(r.cur, r),
-    demoFunnel(r.cur, r),
+    demoFunnel(r.cur, r), previousDemoReviews(r.prev, r),
     reportFunnel(r.cur, r),
     checkoutFunnel(r.cur),
     topSearches(r.cur, r),
@@ -159,7 +159,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           )}
           <Note>Completion rate = tool_complete events ÷ page views of the tool page. “—” means no page views (rate unavailable), not 0%. A rate can exceed 100% when a visitor completes a tool several times on one view.</Note>
         </Card>
-        <Card title="Free demo engagement"><FunnelTable caption="Demo checker" rows={demos} /><Note>Independent visitor totals. Use private analysis opens to measure free engagement. A handoff does not confirm submission.</Note></Card>
+        <Card title="Free demo engagement"><FunnelTable caption="Demo checker" rows={demos} /><Note>Independent visitor totals. {priorReviews > 0 ? <>Private analysis opens {fmtDelta(pctChange(demos[2].count,priorReviews))}. The 3× target is {3*priorReviews}.</> : "No previous review baseline yet."} A handoff does not confirm submission.</Note></Card>
         <Card title="Report funnel"><FunnelTable caption="Report funnel" rows={report} /><Note>Steps are independent totals. Cases and payments include all sources. Steam does not confirm submissions to us.</Note></Card>
         <Card title="Checkout funnel" actions={<Link className="text-xs font-semibold text-blue-2" href="/admin/finance/orders">Orders →</Link>}><FunnelTable caption="Checkout funnel" rows={checkout} /><Note>Cohort of orders created in the period.</Note></Card>
         <div className="grid gap-4 xl:grid-cols-2">

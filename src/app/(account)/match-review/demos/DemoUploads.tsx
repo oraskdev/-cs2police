@@ -91,6 +91,7 @@ export function DemoUploads() {
           Your own match demos only: in CS2, Watch → Your Matches → download, then find the .dem file in <span className="mono">game/csgo/replays</span>.
           .dem, .dem.gz and .dem.bz2 work{limits ? `, up to ${mb(limits.maxBytes)}` : ""}.
         </p>
+        <p className="hint">The report shortcut is available for 24 hours after analysis. Check the player and review the replay before reporting.</p>
         {limits && !limits.enabled && <p className="mt-3 rounded-lg border border-line p-3 text-sm text-mute">{limits.reason}</p>}
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label htmlFor="dm-file" className="sr-only">Demo file</label>

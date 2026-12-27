@@ -79,6 +79,13 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
   const res = d.result;
   const reviews = useMemo(() => res ? reviewPlayers(res) : [], [res]);
   useEffect(() => { if (res) track("demo_review_open","cs2-cheat-checker"); },[res]);
+  const [expired,setExpired] = useState(false);
+  useEffect(()=>{
+    if (!d.finishedAt) return;
+    const remaining = Date.parse(d.finishedAt)+86400000-Date.now();
+    const timer = setTimeout(()=>setExpired(true),Math.max(0,remaining));
+    return ()=>clearTimeout(timer);
+  },[d.finishedAt]);
   const youTeam = res?.you?.team ?? null;
   const teamName = useCallback((k: TeamKey | null) => (k === null ? "—" : youTeam ? (k === youTeam ? "Your team" : "Opponents") : `Team ${k} (started ${k === "A" ? "CT" : "T"})`), [youTeam]);
   const kills = useMemo(() => (res ? res.kills.filter((k) => round === "all" || k.round === round) : []), [res, round]);
@@ -129,9 +136,9 @@ export function DemoResultView({ initial }: { initial: DemoView }) {
               <p className="hint mt-3">{r.baseline !== null && "Peer median " + Math.round(r.baseline*100) + "%. "}
                 {r.events.length > 0 && <>{r.supported} of {r.events.length} flagged kills had a possible team, contact, sound or spray explanation. </>}
                 Aim samples available for {r.aimSamples} of {r.kills} firearm kills. {r.kills === 0 ? "No firearm kills to score." : !r.events.length && "No review signals in the available data."}</p>
-              {!p.isYou && (r.percent ?? 0) > 50 && (p.slot !== undefined ?
+              {!p.isYou && (r.percent ?? 0) > 50 && (p.slot !== undefined && p.reportable && !expired ?
                 <ReportPlayer id={d.id} slot={p.slot} name={p.name} /> :
-                <p className="hint">Upload the original replay again for a verified profile link.</p>)}
+                <p className="hint">No report link available. Only identified Steam players in a newly processed demo can be linked, for 24 hours.</p>)}
               {r.events.map((k,j) => <article key={j} className="mt-3 border-t border-line pt-3 text-sm">
                 <h3 className="font-bold">Round {k.round} · {killTime(k)} · Tick {k.tick} · {k.weapon} → {k.victim}{k.headshot && " · Headshot"}</h3>
                 {killReasons(k,res.tickRate).map(reason => <p key={reason} className="my-2 text-mute">{reason}</p>)}
