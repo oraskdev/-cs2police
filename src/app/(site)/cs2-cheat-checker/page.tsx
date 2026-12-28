@@ -1,3 +1,4 @@
+import { DemoWalkthrough } from "@/components/DemoWalkthrough";
 import { DemoDownloadGuide } from "@/components/DemoDownloadGuide";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -19,7 +20,7 @@ const questions = [
 export default function Page() {
   return <div className="container-x py-8">
     <Crumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
-    <section className="panel mt-6 grid gap-8 p-6 md:grid-cols-2 md:p-10">
+    <section className="panel mt-6 grid items-center gap-6 p-4 sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-10">
       <div>
         <p className="eyebrow">CS2Police · Free AI demo analysis</p>
         <h1 className="mt-3 text-4xl font-bold md:text-5xl">{title}</h1>
@@ -27,9 +28,10 @@ export default function Page() {
         <Link className="btn btn-primary" href="/match-review/demos">Upload a demo for free</Link>
         <p className="hint mt-3">Sign-in required · No card · No automatic accusations</p>
       </div>
-      <div className="rounded-xl border border-line bg-ink-2 p-6">
+      <DemoWalkthrough />
+      <div className="border-t border-line pt-5 lg:col-span-2">
         <h2 className="text-xl font-bold">How to check a player</h2>
-        <ol className="mt-4 list-decimal space-y-4 pl-5">
+        <ol className="mt-4 grid list-decimal gap-4 pl-5 text-mute marker:font-bold marker:text-blue-2 lg:grid-cols-3 lg:gap-10">
           <li><a href="#download-demo" className="text-blue-2 underline">Download and locate your CS2 demo</a> using the steps below.</li>
           <li>Upload your .dem, .dem.gz or .dem.bz2 file. Open the analysis and expand any player on the roster.</li>
           <li>Select a round in the report. In the replay, jump to the listed tick and watch the seconds before the kill from the player’s perspective.</li>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DemoWalkthrough } from "@/components/DemoWalkthrough";
 import { DemoDownloadGuide } from "@/components/DemoDownloadGuide";
 import Link from "next/link";
 import { track } from "@/components/client-ui";
@@ -110,6 +111,7 @@ export function DemoUploads() {
           </div>
         )}
         {err && <p role="alert" className="mt-3 text-sm text-danger">{err}</p>}
+        <DemoWalkthrough compact />
         <details className="mt-4 text-sm text-mute">
           <summary className="cursor-pointer font-semibold text-silver">What happens to my file?</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5">
