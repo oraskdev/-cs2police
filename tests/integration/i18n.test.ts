@@ -5,6 +5,7 @@ import { clearReviewCache, manifestStatus, reviewStatus, reviewedLocales, setRev
 import { localizedMeta, withAlternates } from "@/lib/i18n-seo";
 import { markTranslation, translationOverview } from "@/lib/admin/translations";
 import { sitemapUrls } from "@/lib/sitemap";
+import { GOOGLE_SECTIONS } from "@/lib/google-focus";
 import * as catalog from "@/i18n/content";
 import { PREFIXED_LOCALES } from "@/i18n/config";
 import { LOCALIZED_PATHS } from "@/i18n/pages";
@@ -54,7 +55,24 @@ describe("review status", () => {
   });
 });
 
+describe("translations hidden from Google", () => {
+  it("a reviewed page stays open to other search engines but leaves the sitemap and hreflang", async () => {
+    expect(GOOGLE_SECTIONS.translations).toBe(false);
+    await setReviewStatus({ locale: "tr", path: "/report-now", status: "reviewed", reviewerId: actor.id, reviewerName: actor.name });
+    const m = await localizedMeta({ locale: "tr", path: "/report-now", title: "T", description: "D" });
+    expect(m.robots).toMatchObject({ index: true, googleBot: { index: false, follow: true } });
+    expect(m.alternates).toEqual({ canonical: `${O}/tr/report-now` });
+    expect(await sitemapUrls("languages")).toEqual([]);
+    const en = pageMeta({ title: "T", description: "D", path: "/report-now" });
+    expect(await withAlternates(en, "/report-now")).toBe(en);
+  });
+});
+
 describe("sitemap and metadata follow review status", () => {
+  const offered = GOOGLE_SECTIONS.translations;
+  beforeAll(() => { GOOGLE_SECTIONS.translations = true; });
+  afterAll(() => { GOOGLE_SECTIONS.translations = offered; });
+
   it("the languages sitemap lists only reviewed pages", async () => {
     const guideUrls = PREFIXED_LOCALES.map((locale) => `${O}/${locale}/guides/csgo-inventory-worth`);
     expect((await sitemapUrls("languages")).map((u) => u.loc).sort()).toEqual([...guideUrls].sort());

@@ -11,7 +11,7 @@ vi.mock("@/lib/db", () => ({ db: {
   esportsTeam: { findMany: async () => [] },
   esportsMatch: { findMany: async () => [] },
   giveaway: { findFirst: async () => null },
-  seoUrlStatus: { updateMany: vi.fn() },
+  seoUrlStatus: { updateMany: vi.fn(), findMany: async () => [] },
   job: { create: mocks.jobs, update: mocks.updated },
   jobSchedule: { findMany: async () => ["seo.indexnow","seo.gsc_sitemaps","seo.audit"].map(type => ({ type })) },
   $transaction: mocks.transaction,

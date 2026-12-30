@@ -21,6 +21,7 @@ import { LIBRARY_INDEX_MIN, indexableConfigs } from "./config-library/server";
 import { indexableCatalog } from "./skins/catalog";
 import { reviewedPages } from "./i18n-review";
 import { localizedPath } from "@/i18n/pages";
+import { hiddenFromGoogle, indexedNewsPaths, newsKept } from "./google-focus";
 
 export type SitemapUrl = { loc: string; lastmod?: string; image?: string; news?: { title: string; published: string } };
 const LAUNCH = "2026-12-06";
@@ -131,7 +132,8 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         select: { slug: true, updatedAt: true, title: true, publishedAt: true, createdAt: true, canonicalOverride: true },
         orderBy: { publishedAt: "desc" }, take: 45000,
       });
-      return rows.filter((r) => !r.canonicalOverride || r.canonicalOverride === `/news/${r.slug}`).map((r) => ({
+      const indexed = await indexedNewsPaths();
+      return rows.filter((r) => (!r.canonicalOverride || r.canonicalOverride === `/news/${r.slug}`) && newsKept(r, indexed.has(`/news/${r.slug}`))).map((r) => ({
         loc: `${o}/news/${r.slug}`, lastmod: r.updatedAt.toISOString().slice(0, 10), revision: r.updatedAt,
         image: o + newsImage(r.slug),
         news: { title: r.title, published: (r.publishedAt ?? r.createdAt).toISOString() },
@@ -175,7 +177,8 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
 }
 
 export async function sitemapSection(name: string, tools?: Awaited<ReturnType<typeof toolDiscovery>>, today = new Date().toISOString().slice(0, 10)) {
-  const rows = await sources(name, tools);
+  // Pages hidden from Google stay online but are never listed (src/lib/google-focus.ts).
+  const rows = (await sources(name, tools)).filter((r) => !hiddenFromGoogle(r.loc.slice(env.origin.length) || "/"));
   if (rows.length > 45000) throw new Error("Split oversized sitemap: " + name);
   const prior = await db.setting.findUnique({ where: { key: revisionKey(name) } });
   const previous = (prior?.value ?? null) as Revisions | null;

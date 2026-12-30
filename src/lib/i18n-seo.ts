@@ -12,6 +12,7 @@ import { abs, pageMeta } from "./seo";
 import { LOCALE_INFO, type Locale, type PrefixedLocale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/pages";
 import { reviewStatus, reviewedLocales } from "./i18n-review";
+import { GOOGLE_SECTIONS, newsForGoogle, withoutGoogle } from "./google-focus";
 
 /** hreflang → absolute URL for an English page and its reviewed translations. Pure: unit-tested. */
 export function hreflangCluster(path: string, reviewed: readonly PrefixedLocale[]): Record<string, string> {
@@ -45,7 +46,9 @@ export function buildLocalizedMeta(p: LocalizedSeo, reviewed: readonly PrefixedL
 export async function localizedMeta(p: LocalizedSeo): Promise<Metadata> {
   const status = await reviewStatus(p.locale, p.path);
   const reviewed = status === "reviewed" ? await reviewedLocales(p.path) : [];
-  return buildLocalizedMeta(p, reviewed);
+  const meta = buildLocalizedMeta(p, reviewed);
+  // hreflang must never point Google at pages it is asked not to index.
+  return GOOGLE_SECTIONS.translations || !reviewed.length ? meta : { ...withoutGoogle(meta), alternates: { canonical: meta.alternates?.canonical } };
 }
 
 /** English page metadata plus the reviewed translations in its hreflang list. Unchanged while none are reviewed. */
@@ -55,7 +58,8 @@ export function withAlternatesSync(meta: Metadata, path: string, reviewed: reado
 }
 
 export async function withAlternates(meta: Metadata, path: string): Promise<Metadata> {
-  return withAlternatesSync(meta, path, await reviewedLocales(path));
+  const kept = !path.startsWith("/news/") || await newsForGoogle(path.slice(6)) ? meta : withoutGoogle(meta);
+  return GOOGLE_SECTIONS.translations ? withAlternatesSync(kept, path, await reviewedLocales(path)) : kept;
 }
 
 /** schema.org inLanguage value for a locale. */

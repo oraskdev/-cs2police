@@ -329,7 +329,8 @@ describe("skin and sticker reference pages in the sitemaps", () => {
       expect(idx.sticker).toEqual([]);
       expect(await sitemapChildren()).toContain("skins-1");
       expect(await sitemapChildren()).not.toContain("stickers-1");
-      expect((await sitemapUrls("skins-1")).map((u) => u.loc)).toEqual(["http://localhost:3000/skins/ak-47-redline"]);
+      // Skin details are hidden from Google for now (src/lib/google-focus.ts); the hub stays listed.
+      expect(await sitemapUrls("skins-1")).toEqual([]);
       expect(await sitemapUrls("skins-2")).toEqual([]);
       expect((await sitemapUrls("pages")).map((u) => new URL(u.loc).pathname)).toContain("/skins");
       // The sticker hub is listed once the catalogue is imported, even while sticker detail pages are noindex.

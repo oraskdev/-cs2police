@@ -5,6 +5,7 @@ import { storyHash, translatedStories } from "@/lib/news-translations";
 import * as usage from "@/lib/usage";
 import { scheduleReviews, startEditorialReviews } from "@/lib/jobs/news-review";
 import { sitemapUrls } from "@/lib/sitemap";
+import { GOOGLE_SECTIONS } from "@/lib/google-focus";
 
 const slug = "test-daily-review";
 const locale = "es";
@@ -20,9 +21,12 @@ async function clean() {
   await db.contentItem.deleteMany({ where: { slug } });
   clearReviewCache();
 }
-afterAll(async () => { await clean(); await db.$disconnect(); });
+const offered = GOOGLE_SECTIONS.translations;
+afterAll(async () => { GOOGLE_SECTIONS.translations = offered; await clean(); await db.$disconnect(); });
 
 it("binds automatic approval, sitemap presence and corrections to the exact copies and respects staff", async () => {
+  // Review rules apply whenever translations are offered to Google (src/lib/google-focus.ts).
+  GOOGLE_SECTIONS.translations = true;
   await clean();
   await db.contentItem.create({ data: { ...source, type: "NEWS", status: "PUBLISHED", provenance: { edition: file } } });
   await db.newsTranslation.create({ data: { ...draft, slug, locale, readyAt: new Date(), status: "READY", sourceHash: storyHash(source) } });
@@ -44,6 +48,9 @@ it("binds automatic approval, sitemap presence and corrections to the exact copi
   expect((await translatedStories(locale, [source])).get(slug)).toEqual(corrected);
   const listed = async () => (await sitemapUrls("languages")).filter(x => x.loc.endsWith("/es" + path));
   expect(await listed()).toHaveLength(1);
+  GOOGLE_SECTIONS.translations = false;
+  expect(await listed()).toHaveLength(0);
+  GOOGLE_SECTIONS.translations = true;
   await db.newsTranslation.updateMany({ where: { slug }, data: { title: "Otra traducción" } });
   clearReviewCache();
   expect(await listed()).toHaveLength(0);

@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-09 · Live commit: `f951a6c` (check `/api/health`) · Site: https://cs2police.com
 
+## Pages offered to Google (30 December 2026)
+
+Google impressions fell from about 1,000 to 15 a day in mid-December, with 143 confirmed indexed pages out of 4,075 submitted.
+`src/lib/google-focus.ts` is the single place that decides what Google is offered:
+
+- Skin details, lineup details and all translations carry a `googlebot` noindex and are not in the sitemaps. They stay online and open to other search engines and assistants.
+- A news story is offered for 7 days, then only if Search Console reports it as indexed.
+- To bring a section back, change its switch in `GOOGLE_SECTIONS`. Do not re-add these pages to the sitemaps elsewhere.
+- Reviewing translations no longer makes them visible to Google while that switch is off.
+
 ## 1. Project at a glance
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript strict, Tailwind v4, Prisma 6.19, PostgreSQL 16.

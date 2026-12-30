@@ -5,6 +5,7 @@
  * sitemap index validity, noindex on private routes, 404 status and redirect behaviour.
  * Writes a machine-readable report to docs/seo-crawl-report.json.
  */
+import { hiddenFromGoogle } from "../src/lib/google-focus";
 import { writeFileSync, mkdirSync } from "node:fs";
 import templates from "../src/generated/page-revisions.json";
 import { LOCALE_INFO, localeFromPath } from "../src/i18n/config";
@@ -96,7 +97,7 @@ async function main() {
   const conditional = new Set(["/briefing", "/chrome-extension/connect", "/configs", "/esports", "/esports/tournaments",
     "/favorites", "/feedback", "/inventory-leaderboard", "/pro-settings", "/roadmap", "/search", "/signin", "/skins", "/stickers",
     "/c/[shareId]", "/lookup/[steamid]", "/share/[token]", "/news/[slug]", "/configs/[slug]", "/inventory-leaderboard/[code]",
-    "/esports/schedule/[country]", "/esports/teams/[slug]", "/esports/tournaments/[slug]", "/skins/[slug]", "/stickers/[slug]"]);
+    "/esports/schedule/[country]", "/esports/teams/[slug]", "/esports/tournaments/[slug]", "/skins/[slug]", "/stickers/[slug]", "/lineups/[map]/[slug]"]);
   const inventory = urls.map((u) => u.slice(CANON.length));
   for (const pattern of Object.keys(templates)) {
     if (pattern === "#field-note" || pattern.startsWith("/[locale]") || conditional.has(pattern)) continue;
@@ -138,6 +139,7 @@ async function main() {
       }
     }
     const robotsMeta = attr(metas.find((m) => /name="robots"/.test(m)) ?? "", "content") ?? "";
+    if (metas.some((m) => /name="googlebot"/.test(m) && /noindex/i.test(m))) err(`${path}: Google-only noindex on a sitemap URL`);
     const links = [...html.matchAll(/<link\s[^>]*>/g)].map((m) => m[0]);
     const canonical = attr(links.find((m) => /rel="canonical"/.test(m)) ?? "", "href");
     if (!title) err(`${path}: missing <title>`); else { if (titles.has(title)) err(`${path}: duplicate title with ${titles.get(title)}`); titles.set(title, path); if (title.length > 70) warn(`${path}: title ${title.length} chars`); }
@@ -187,6 +189,14 @@ async function main() {
 
   // orphan check: every sitemap URL has at least one inbound internal link
   for (const u of urls) { const p = u.replace(CANON, "") || "/"; if (p !== "/" && !inbound.get(p)) err(`${p}: orphan (no inbound internal links from sitemap pages)`); }
+
+  // Pages hidden from Google (src/lib/google-focus.ts) must stay online, open to other engines, and out of the sitemaps.
+  const hidden = [...linkTargets.keys()].filter((h) => hiddenFromGoogle(h));
+  if (hidden.some((h) => inventory.includes(h))) err("A page hidden from Google is listed in a sitemap");
+  for (const h of ["/lineups/", "/skins/"].flatMap((p) => hidden.filter((x) => x.startsWith(p)).slice(0, 2))) {
+    const html = await (await get(h)).text();
+    if (!/<meta[^>]+name="googlebot"[^>]+noindex/i.test(html)) err(`${h}: hidden page is missing its Google-only noindex`);
+  }
 
   // private routes: noindex + not in sitemap
   for (const p of ["/admin", "/dashboard", "/signin", "/checkout/CSP-TEST", "/lookup/76561197960287930", "/cases/CSP-TEST"]) {

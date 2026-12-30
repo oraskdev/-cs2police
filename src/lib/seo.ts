@@ -1,6 +1,7 @@
 import { misleadingReporting } from "./reporting-copy";
 import type { Metadata } from "next";
 import { env } from "./env";
+import { hiddenFromGoogle, withoutGoogle } from "./google-focus";
 import seoOverrides from "@/generated/seo-overrides.json";
 
 /** Reviewed title/description changes from /admin/seo/changes, exported at build time (scripts/seo-overrides-export.ts). */
@@ -27,7 +28,7 @@ export function pageMeta(input: PageSeo): Metadata {
   const p: PageSeo = o && !misleadingReporting.test(o.title + " " + o.description) ? { ...input, title: o.title, description: o.description, absoluteTitle: true } : input;
   const url = abs(p.path);
   const og = `${ORIGIN}/og?title=${encodeURIComponent(p.ogTitle ?? p.title)}`;
-  return {
+  const meta: Metadata = {
     title: p.absoluteTitle || p.title.length + SITE_NAME.length + 3 > 65 ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: { canonical: url, languages: { en: url, "x-default": url } },
@@ -45,6 +46,7 @@ export function pageMeta(input: PageSeo): Metadata {
     },
     twitter: { card: "summary_large_image", title: p.title, description: p.description, images: [og] },
   };
+  return hiddenFromGoogle(p.path) ? withoutGoogle(meta) : meta;
 }
 
 export const PRIVATE_META: Metadata = { robots: { index: false, follow: false, nocache: true } };

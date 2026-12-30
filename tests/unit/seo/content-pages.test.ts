@@ -5,6 +5,7 @@ import { WEAPONS } from "@/content/weapons";
 import { MAPS } from "@/content/maps";
 import { GUIDES } from "@/content/guides";
 import { sitemapUrls } from "@/lib/sitemap";
+import { GOOGLE_SECTIONS } from "@/lib/google-focus";
 import { LIVE_TOOLS } from "@/tools/registry";
 import { freeToolDescription, freeToolTitle, MAX_BASE_TITLE, MAX_DESCRIPTION } from "@/tools/free-seo";
 
@@ -59,9 +60,9 @@ describe("sitemaps", () => {
     expect(p).toContain("/weapons/ak-47");
   });
 
-  it("lists the lineup hub, map hubs and only page-eligible lineups", async () => {
+  it("lists the lineup hub and map hubs, and lineup details only while Google is offered them", async () => {
     const p = await paths("lineups");
-    expect(p.length).toBe(1 + LINEUP_PAGE_MAPS.length + PAGE_LINEUPS.length);
+    expect(p.length).toBe(1 + LINEUP_PAGE_MAPS.length + (GOOGLE_SECTIONS.lineupDetails ? PAGE_LINEUPS.length : 0));
     expect(new Set(p).size).toBe(p.length);
     for (const l of LINEUPS.filter((x) => !isPageEligible(x))) expect(p).not.toContain(lineupPath(l));
   });

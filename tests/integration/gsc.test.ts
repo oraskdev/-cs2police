@@ -55,8 +55,8 @@ describe("Search Console service (mocked Google)", () => {
 
   it("submits only affected files despite the fallback cooldown and skips accepted files on retries", async () => {
     const { submitSitemaps } = await import("@/lib/admin/gsc");
-    const result = await submitSitemaps("auto", ["pages","news","news"], ["/sitemap.xml","/sitemaps/pages.xml"]);
-    expect(result).toMatchObject({ submitted: ["http://localhost:3000/sitemaps/news.xml"], failed: [] });
+    const result = await submitSitemaps("auto", ["pages","guides","guides"], ["/sitemap.xml","/sitemaps/pages.xml"]);
+    expect(result).toMatchObject({ submitted: ["http://localhost:3000/sitemaps/guides.xml"], failed: [] });
   });
 
   it("reports not configured without a key", async () => {
