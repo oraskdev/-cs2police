@@ -1,3 +1,5 @@
+import { drawQuery } from "@/lib/giveaway-calendar";
+import { notFound } from "next/navigation";
 /*
  * LEGAL REVIEW REQUIRED.
  * These official rules were written in plain English by the development team and have NOT been reviewed by a
@@ -21,13 +23,17 @@ export const metadata: Metadata = pageMeta({
   path: PATH,
 });
 
-export default async function RulesPage() {
-  const g = await publicGiveaway();
+export default async function RulesPage({ searchParams }: { searchParams: Promise<{ draw?: string | string[] }> }) {
+  const { draw } = await searchParams;
+  if (Array.isArray(draw)) notFound();
+  const g = await publicGiveaway(draw);
+  if (draw !== undefined && !g) notFound();
+  const page = g ? "/giveaway" + drawQuery(g.slug) : "/giveaway";
   const tag = g?.bonusNameTag ?? "CS2Police.com";
   const bonus = g?.bonusTickets ?? 5;
   return (
     <DocPage path={PATH} crumb="Giveaway rules" eyebrow="Giveaway" h1="Giveaway official rules"
-      lead={<p>The rules for the CS2Police.com giveaway, in plain English. Entering is free. By entering you agree to these rules. <Link className="text-blue-2 underline underline-offset-4" href="/giveaway">Back to the giveaway</Link>.</p>}>
+      lead={<p>The rules for the CS2Police.com giveaway, in plain English. Entering is free. By entering you agree to these rules. <Link className="text-blue-2 underline underline-offset-4" href={page}>Back to the giveaway</Link>.</p>}>
       <article className="prose-cs">
         <h2 className="!mt-0">1. Organiser</h2>
         <p>The giveaway is organised by CS2Police.com (“CS2Police”, “we”, “us”), an independent community website. You can reach us through the <Link href="/contact">contact form</Link>.</p>
@@ -46,19 +52,20 @@ export default async function RulesPage() {
         </ul>
 
         <h2>4. Entry period</h2>
+        <p>Three separate draws run each month. Their usual opening dates are the first, eleventh and twenty-first at 00:00 UTC. The final round runs through the end of the month. The original January 2027 draw stays open alongside the shorter January rounds until its published deadline. Each draw has its own entries, daily tickets and two prizes. Tickets never transfer between draws.</p>
         {g ? (
-          <p>The giveaway “{g.title}” accepts entries from <time dateTime={g.startsAt}>{fmtEnd(g.startsAt)}</time> until <time dateTime={g.endsAt}>{fmtEnd(g.endsAt)}</time>. Entries received outside this period are not accepted. We may close entries early or extend the period; if we do, the new date is shown on the <Link href="/giveaway">giveaway page</Link>.</p>
+          <p>The giveaway “{g.title}” accepts entries from <time dateTime={g.startsAt}>{fmtEnd(g.startsAt)}</time> until <time dateTime={g.endsAt}>{fmtEnd(g.endsAt)}</time>. Entries received outside this period are not accepted. We may close entries early or extend the period; if we do, the new date is shown on the <Link href={page}>giveaway page</Link>.</p>
         ) : (
-          <p>The entry period of each giveaway is shown on the <Link href="/giveaway">giveaway page</Link>. No giveaway is open right now.</p>
+          <p>The entry period of each giveaway is shown on the <Link href={page}>giveaway page</Link>. No giveaway is open right now.</p>
         )}
 
         <h2>5. How to enter</h2>
         <ol>
-          <li>Sign in with Steam on the <Link href="/giveaway">giveaway page</Link>. Sign-in happens on Steam’s own website; we receive only your public SteamID.</li>
+          <li>Sign in with Steam on the <Link href={page}>giveaway page</Link>. Sign-in happens on Steam’s own website; we receive only your public SteamID.</li>
           <li>Enter your email address. You may also add your Steam trade link now or wait until you win. Your choice has no effect on your odds. A trade link that belongs to a different Steam account is rejected.</li>
           <li>Confirm that you accept these rules and that you meet the age and lawfulness conditions.</li>
         </ol>
-        <p><strong>One entry per person and per Steam account.</strong> You can update your email and trade link until entries close, and you can withdraw your entry on the giveaway page at any time before you win.</p>
+        <p><strong>One entry per person and Steam account per draw.</strong> You can update your email and trade link until entries close, and you can withdraw your entry on the giveaway page at any time before you win.</p>
 
         <h2>6. Tickets and the name bonus</h2>
         <ul>
@@ -85,7 +92,7 @@ export default async function RulesPage() {
         <ul>
           <li>We contact each winner by email, at the address given in the entry, within 7 days of the draw.</li>
           <li>If you already supplied your trade link, you do not have to reply. Keep the link valid for delivery.</li>
-          <li>If you win without a saved link, you have <strong>24 hours from the time we send your winner email</strong> to add a valid link on the <Link className="underline" href="/giveaway#enter">giveaway page</Link> or reply to that email with your link. Use the same Steam account you entered with. The deadline is shown in UTC on your signed-in entry. We count email replies by the time they arrive.</li>
+          <li>If you win without a saved link, you have <strong>24 hours from the time we send your winner email</strong> to add a valid link on the <Link className="underline" href={page + "#enter"}>giveaway page</Link> or reply to that email with your link. Use the same Steam account you entered with. The deadline is shown in UTC on your signed-in entry. We count email replies by the time they arrive.</li>
           <li>If a required link is missing at the deadline, or the winner declines or turns out to be ineligible, the prize is forfeited and <strong>a replacement winner is drawn at random</strong> from the remaining eligible entries.</li>
           <li>We will never ask for your Steam password, Steam Guard codes, an API key, a payment, or for you to send an item first.</li>
         </ul>

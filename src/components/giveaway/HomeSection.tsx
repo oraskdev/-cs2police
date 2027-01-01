@@ -1,3 +1,4 @@
+import { PrizeArt } from "./DrawCalendar";
 import Link from "next/link";
 import { promoGiveaway } from "./GiveawayBar";
 import { Countdown } from "./Countdown";
@@ -28,7 +29,8 @@ export async function GiveawayHomeSection() {
             <Link href="/giveaway/rules" className="btn btn-ghost">Official rules</Link>
           </div>
         </div>
-        <div className="panel min-w-0 p-5">
+        <div className="panel min-w-0 space-y-4 p-5">
+          <PrizeArt slug={g.slug} />
           <p className="flex items-baseline gap-3"><span className="mono text-5xl font-bold leading-none text-blue">{g.winnersCount}</span><span className="display text-lg font-semibold text-silver">{g.winnersCount === 1 ? "winner" : "winners"}</span></p>
           <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-dim">Entries close in</p>
           <div className="mt-2"><Countdown endsAt={g.endsAt} compact /></div>

@@ -474,3 +474,9 @@ as `provider` errors for `indexnow` and failed `seo.indexnow` jobs.
 - **Domain and email:** the domain registration at Spaceship is not close to expiry, DNS records are unchanged,
   and the sending domain is still verified in Resend.
 - **Alert path:** if a webhook or alert address is configured, confirm the channel still exists.
+
+### Recurring knife and glove giveaways
+
+The giveaway campaign worker stages this month and next month in UTC. Entry windows start on the 1st, 11th and 21st and close when the following window starts. January 2027 keeps its original month-long finale alongside the two shorter draws. Each draw has separate entries, daily tickets and two winners. Staff draw the winners and send congratulations manually. The worker only sends tracked invitations to eligible opted-in entrants from the preceding draw.
+
+Keep the original January finale record as the series template. To suspend a round set it to draft, keeping its slug and record so the scheduler respects the decision. For new artwork add three original 1024 × 504 WebP illustrations under `public/giveaway/YYYY-MM-1.webp`, `-2.webp` and `-3.webp` before the month starts. A missing cover temporarily uses a local color variation. Use `/giveaway?draw=knife-gloves-YYYY-MM-1` for a specific started draw, or `/giveaway` for the current draw.

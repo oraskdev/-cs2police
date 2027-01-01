@@ -1,3 +1,4 @@
+import { drawQuery, invitationKey } from "@/lib/giveaway-calendar";
 import Link from "next/link";
 import { adminPage, listParams } from "@/lib/admin";
 import { db } from "@/lib/db";
@@ -18,8 +19,10 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
   const { page, size, skip, take, q, get } = listParams(sp);
 
   await ensureDefaultGiveaway();
-  const all = await db.giveaway.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
-  all.sort((a,b) => Number(a.startsAt > new Date()) - Number(b.startsAt > new Date()));
+  const all = await db.giveaway.findMany({ orderBy: { startsAt: "desc" } });
+  const now = new Date();
+  const group = (item: typeof all[number]) => isOpen(item, now) ? 0 : item.startsAt > now ? 2 : 1;
+  all.sort((a,b) => group(a) - group(b) || (group(a) === 1 ? -1 : 1) * (a.endsAt.getTime() - b.endsAt.getTime()));
   const g = all.find((x) => x.id === get("g")) ?? all[0];
   const base = "/admin/giveaways";
   const gq = g.id === all[0].id ? "" : `g=${g.id}&`;
@@ -31,9 +34,8 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
   const filters: EntryFilters = { q: q || undefined, bonus, state, today };
 
   const [stats, list] = await Promise.all([giveawayStats(g.id), listEntries(g.id, filters, { skip, take })]);
-  const now = new Date();
   const open = isOpen(g, now);
-  const campaign = g.slug === "january-2027-knife-gloves" ? "january-invite-2027" : g.slug === "christmas-gloves" ? "december-daily-2026" : null;
+  const campaign = invitationKey(g.slug);
   const counts = campaign && manage ? await Promise.all([
     db.giveawayMail.count({where:{campaign}}),
     db.giveawayMail.count({where:{campaign,sentAt:{not:null}}}),
@@ -48,7 +50,7 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHead title="Giveaways" lead="Entries, tickets and the draw. Email addresses and trade links are stored encrypted and are shown only through “Reveal contact details” or the CSV export, both of which need a reason and are written to the audit log."
-        actions={<><Link className="btn btn-ghost btn-sm" href="/giveaway">Public page</Link><Link className="btn btn-ghost btn-sm" href="/giveaway/rules">Official rules</Link></>} />
+        actions={<><Link className="btn btn-ghost btn-sm" href={"/giveaway"+drawQuery(g.slug)}>Public page</Link><Link className="btn btn-ghost btn-sm" href={"/giveaway/rules"+drawQuery(g.slug)}>Official rules</Link></>} />
 
       {counts && <p className="panel mb-4 p-4 text-sm">
         <strong>{g.slug === "christmas-gloves" ? "Daily ticket reminder" : "New giveaway invitation"}</strong>
@@ -57,7 +59,7 @@ export default async function GiveawaysPage({ searchParams }: { searchParams: Pr
       </p>}
       {all.length > 1 && (
         <nav aria-label="Giveaways" className="mb-4 flex flex-wrap gap-2">
-          {all.map((x) => <Link key={x.id} href={x.id === all[0].id ? base : `${base}?g=${x.id}`} aria-current={x.id === g.id ? "page" : undefined} className={`btn btn-sm ${x.id === g.id ? "btn-primary" : "btn-ghost"}`}>{x.title.slice(0, 40)}</Link>)}
+          {all.map((x) => <Link key={x.id} href={x.id === all[0].id ? base : `${base}?g=${x.id}`} aria-current={x.id === g.id ? "page" : undefined} className={`btn btn-sm ${x.id === g.id ? "btn-primary" : "btn-ghost"}`}>{x.title.slice(0, 40)} · {isOpen(x, now) ? "Open" : x.status === "LIVE" ? (x.startsAt > now ? "Scheduled" : "Ready to draw") : x.status}</Link>)}
         </nav>
       )}
 

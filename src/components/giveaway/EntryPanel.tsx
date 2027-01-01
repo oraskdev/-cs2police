@@ -2,6 +2,7 @@
 import { useLocale, useT } from "@/i18n/client";
 import { localizedPath } from "@/i18n/pages";
 import Link from "next/link";
+import { drawQuery } from "@/lib/giveaway-calendar";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 type Entry = {
@@ -13,7 +14,7 @@ type Entry = {
 };
 type PastClaim = { id: string; title: string; deadline: string };
 type Me = { claims?: PastClaim[]; signedIn: boolean; name?: string; entry: Entry | null; ineligible: string | null };
-type Props = { open: boolean; endsAt: string; status: "DRAFT" | "LIVE" | "CLOSED" | "DRAWN"; notStarted: boolean; bonusNameTag: string; bonusTickets: number };
+type Props = { slug: string; open: boolean; endsAt: string; status: "DRAFT" | "LIVE" | "CLOSED" | "DRAWN"; notStarted: boolean; bonusNameTag: string; bonusTickets: number };
 
 type EntryEvent = "signin" | "form_ready" | "submit" | "error" | "confirmed";
 function entryEvent(step: EntryEvent) {
@@ -33,8 +34,8 @@ async function api<T>(url: string, method: string, body?: unknown): Promise<{ ok
   }
 }
 
-function SteamButton({ label }: { label: string }) {
-  const returnTo = localizedPath(useLocale(), "/giveaway") + "#enter";
+function SteamButton({ label, slug }: { label: string; slug: string }) {
+  const returnTo = localizedPath(useLocale(), "/giveaway") + drawQuery(slug) + "#enter";
   return (
     // eslint-disable-next-line @next/next/no-html-link-for-pages -- an API route that redirects to Steam: needs a full navigation
     <a className="btn btn-primary w-full !min-h-12 text-base" href={`/api/auth/steam/login?next=${encodeURIComponent(returnTo)}`} onClick={() => entryEvent("signin")} rel="nofollow">
@@ -121,6 +122,7 @@ function PrizeClaim({ claim }: { claim: PastClaim }) {
 
 export function EntryPanel(props: Props) {
   const t = useT();
+  const query = drawQuery(props.slug);
   // The page is cached for a minute: close the form on the visitor's clock the moment the end date passes.
   const [ended, setEnded] = useState(false);
   useEffect(() => {
@@ -164,7 +166,7 @@ export function EntryPanel(props: Props) {
 
   useEffect(() => {
     let on = true;
-    void api<Me>("/api/giveaway/entry", "GET").then((r) => {
+    void api<Me>("/api/giveaway/entry" + query, "GET").then((r) => {
       if (!on) return;
       if (!r.ok) return setLoadError(true);
       setMe(r.data);
@@ -172,7 +174,7 @@ export function EntryPanel(props: Props) {
       if (r.data.entry) { setEmail(r.data.entry.email ?? ""); setTradeUrl(r.data.entry.tradeUrl ?? ""); setMarketing(r.data.entry.marketingOptIn); }
     });
     return () => { on = false; };
-  }, [attempt, props.open]);
+  }, [attempt, props.open, query]);
 
   async function run(name: string, fn: () => Promise<void>) {
     setBusy(name); setMsg(null);
@@ -184,7 +186,7 @@ export function EntryPanel(props: Props) {
     e.preventDefault();
     void run("enter", async () => {
       entryEvent("submit");
-      const r = await api<{ entry: Entry; created: boolean }>("/api/giveaway/entry", "POST", { email, tradeUrl, acceptRules: rules, confirmEligible: eligible, marketingOptIn: marketing });
+      const r = await api<{ entry: Entry; created: boolean }>("/api/giveaway/entry" + query, "POST", { email, tradeUrl, acceptRules: rules, confirmEligible: eligible, marketingOptIn: marketing });
       if (!r.ok) {
         entryEvent("error");
         return setMsg({ ok: false, text: r.error });
@@ -197,20 +199,20 @@ export function EntryPanel(props: Props) {
   const save = (e: FormEvent) => {
     e.preventDefault();
     void run("save", async () => {
-      const r = await api<{ entry: Entry }>("/api/giveaway/entry", "PATCH", { email, tradeUrl, marketingOptIn: marketing });
+      const r = await api<{ entry: Entry }>("/api/giveaway/entry" + query, "PATCH", { email, tradeUrl, marketingOptIn: marketing });
       if (!r.ok) return setMsg({ ok: false, text: r.error });
       adopt(r.data.entry); setEditing(false);
       setMsg({ ok: true, text: t("gw.updated", "Your details were updated.") });
     });
   };
   const recheck = () => run("recheck", async () => {
-    const r = await api<{ entry: Entry }>("/api/giveaway/entry/recheck", "POST");
+    const r = await api<{ entry: Entry }>("/api/giveaway/entry/recheck" + query, "POST");
     if (!r.ok) return setMsg({ ok: false, text: r.error });
     adopt(r.data.entry);
     setMsg({ ok: true, text: r.data.entry.bonusTickets > 0 ? t("gw.foundTag", "Your Steam name qualifies. You have {tickets} tickets.", { tickets: r.data.entry.tickets }) : t("gw.missingTag", "We could not find {tag} in your Steam name. Steam may take a minute to update.", { tag: p.bonusNameTag }) });
   });
   const withdraw = () => run("withdraw", async () => {
-    const r = await api("/api/giveaway/entry", "DELETE");
+    const r = await api("/api/giveaway/entry" + query, "DELETE");
     if (!r.ok) return setMsg({ ok: false, text: r.error });
     setMe((m) => (m ? { ...m, entry: null } : m));
     setEmail(""); setTradeUrl(""); setRules(false); setEligible(false); setMarketing(false); setConfirmWithdraw(false); setEditing(false);
@@ -238,7 +240,7 @@ export function EntryPanel(props: Props) {
               <form className="space-y-3" onSubmit={e => {
                 e.preventDefault();
                 void run("claim", async () => {
-                  const r = await api<{ entry: Entry }>("/api/giveaway/entry/claim", "POST", { tradeUrl });
+                  const r = await api<{ entry: Entry }>("/api/giveaway/entry/claim" + query, "POST", { tradeUrl });
                   if (!r.ok) return setMsg({ ok: false, text: r.error });
                   adopt(r.data.entry);
                   setMsg({ ok: true, text: t("gw.updated", "Your details were updated.") });
@@ -263,7 +265,7 @@ export function EntryPanel(props: Props) {
           <p className="eyebrow">Daily bonus · {en.dailyTickets} collected</p>
           <button type="button" className="btn btn-primary w-full" disabled={busy !== null || en.claimedToday}
             onClick={() => void run("daily", async () => {
-              const r = await api<{ entry: Entry }>("/api/giveaway/entry/daily", "POST");
+              const r = await api<{ entry: Entry }>("/api/giveaway/entry/daily" + query, "POST");
               if (!r.ok) return setMsg({ok:false, text:r.error});
               setMe(m => m ? {...m, entry:r.data.entry} : m);
               setMsg({ok:true, text:"Today’s extra ticket is in the draw."});
@@ -302,12 +304,12 @@ export function EntryPanel(props: Props) {
       </div>
     );
   } else if (!p.open) {
-    content = <div className="space-y-3"><p className="text-sm text-[#cdd8ea]">{closedText}</p>{p.status === "DRAWN" && !me.signedIn && <SteamButton label={t("gw.checkWinner", "Sign in with Steam to check your prize")} />}{note}</div>;
+    content = <div className="space-y-3"><p className="text-sm text-[#cdd8ea]">{closedText}</p>{p.status === "DRAWN" && !me.signedIn && <SteamButton slug={p.slug} label={t("gw.checkWinner", "Sign in with Steam to check your prize")} />}{note}</div>;
   } else if (!me.signedIn) {
     content = (
       <div className="space-y-3">
         <LinkPolicy />
-        <SteamButton label={t("gw.signIn", "Sign in with Steam to enter")} />
+        <SteamButton slug={p.slug} label={t("gw.signIn", "Sign in with Steam to enter")} />
         <p className="text-sm text-mute">{t("gw.signinHelp", "Sign-in happens on Steam’s own website. We receive only your public SteamID. We never see or ask for your password or Steam Guard codes.")}</p>
       </div>
     );
@@ -319,7 +321,7 @@ export function EntryPanel(props: Props) {
         <p className="text-sm text-[#cdd8ea]">{t("gw.enterAs", "Entering as")} <strong className="text-silver">{me.name}</strong>.</p>
         <ContactFields email={email} setEmail={setEmail} tradeUrl={tradeUrl} setTradeUrl={setTradeUrl} idp="gw" />
         <div className="space-y-3">
-          <Check id="gw-rules" checked={rules} onChange={setRules} required>{t("gw.rulesAgree", "I have read and accept the")} <Link className="text-blue-2 underline underline-offset-2" href="/giveaway/rules" target="_blank">{t("gw.rules", "official rules")}</Link>.</Check>
+          <Check id="gw-rules" checked={rules} onChange={setRules} required>{t("gw.rulesAgree", "I have read and accept the")} <Link className="text-blue-2 underline underline-offset-2" href={"/giveaway/rules" + drawQuery(p.slug)} target="_blank">{t("gw.rules", "official rules")}</Link>.</Check>
           <Check id="gw-age" checked={eligible} onChange={setEligible} required>{t("gw.eligible", "I am 18 or older (or the age of majority where I live), and entering this giveaway is lawful where I live.")}</Check>
           <Check id="gw-mkt" checked={marketing} onChange={setMarketing}>{t("gw.marketing", "Email me occasional CS2Police news and future giveaways. Optional, and not needed to enter.")}</Check>
         </div>

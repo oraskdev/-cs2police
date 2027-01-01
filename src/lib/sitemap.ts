@@ -1,3 +1,4 @@
+import { selectGiveaway } from "./giveaway-selection";
 import { predictionText } from "@/i18n/predictions";
 import { fixtures } from "./predictions/fixtures";
 import { enabled, salesEnabled } from "./predictions/guessfc";
@@ -87,11 +88,8 @@ async function sources(name: string, tools?: Awaited<ReturnType<typeof toolDisco
         where: { type: "NEWS", status: "PUBLISHED", locale: "en" }, orderBy: [{ publishedAt: "desc" }, { slug: "asc" }],
         select: { slug: true, updatedAt: true }, take: 61,
       });
-      const giveaway = await db.giveaway.findFirst({
-        where: { status: { not: "DRAFT" }, NOT: { slug: "january-2027-knife-gloves", startsAt: { gt: new Date() } } }, orderBy: { createdAt: "desc" },
-        select: { title: true, prizeText: true, winnersCount: true, startsAt: true, endsAt: true, status: true, bonusNameTag: true, bonusTickets: true, rulesExtra: true },
-      });
-      const promo = giveaway ? [giveaway, giveaway.startsAt <= new Date(), giveaway.endsAt <= new Date()] : null;
+      const giveaway = await selectGiveaway();
+      const promo = giveaway ? [giveaway.slug, giveaway.updatedAt, giveaway.startsAt <= new Date(), giveaway.endsAt <= new Date()] : null;
       const hubs: Record<string, unknown> = {
         "/news": news, "/guides": GUIDES, "/maps": MAPS, "/commands": COMMANDS,
         "/giveaway": promo, "/giveaway/rules": promo,

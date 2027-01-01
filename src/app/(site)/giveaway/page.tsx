@@ -1,9 +1,13 @@
+import { DrawCalendar, artFor } from "@/components/giveaway/DrawCalendar";
+import { drawQuery } from "@/lib/giveaway-calendar";
+import { notFound } from "next/navigation";
+type DrawParams = { searchParams: Promise<{ draw?: string | string[] }> };
 import { cache } from "react";
 import { SaveSite } from "@/components/favorites/SaveSite";
 import { withAlternates } from "@/lib/i18n-seo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { abs, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { publicGiveaway, type PublicGiveaway } from "@/lib/giveaway";
 import { Crumbs, Notice } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -17,15 +21,23 @@ export const dynamic = "force-dynamic";
 
 const load = cache(publicGiveaway);
 
-export async function generateMetadata(): Promise<Metadata> {
-  const g = await load();
-  return withAlternates(pageMeta({
+export async function generateMetadata({ searchParams }: DrawParams): Promise<Metadata> {
+  const { draw } = await searchParams;
+  const g = await load(typeof draw === "string" ? draw : undefined);
+  const meta = await withAlternates(pageMeta({
     title: g ? (/giveaway/i.test(g.title) ? g.title : `${g.title}: Free CS2 Giveaway`) : "CS2Police Giveaway",
     description: g
       ? `Free CS2Police giveaway: ${g.winnersCount} winners, drawn at random. Enter with Steam and email. Trade link optional. No purchase needed. Ends ${fmtEnd(g.endsAt)}.`
       : "CS2Police giveaways: free to enter with a Steam sign-in, winners drawn at random, official rules published. No giveaway is open right now.",
     path: PATH,
   }), PATH);
+  const art = g && artFor(g.slug);
+  if (art && meta.openGraph && meta.twitter) {
+    const url = abs(art.path);
+    meta.openGraph.images = [{ url, width: 1024, height: 504, alt: "Knife and gloves prize illustration" }];
+    meta.twitter.images = [url];
+  }
+  return meta;
 }
 
 function faq(g: PublicGiveaway) {
@@ -43,8 +55,11 @@ function faq(g: PublicGiveaway) {
   ];
 }
 
-export default async function GiveawayPage() {
-  const g = await load();
+export default async function GiveawayPage({ searchParams }: DrawParams) {
+  const { draw } = await searchParams;
+  if (Array.isArray(draw)) notFound();
+  const g = await load(draw);
+  if (draw !== undefined && !g) notFound();
   const crumbs = <Crumbs items={[{ name: "Home", href: "/" }, { name: "Giveaway" }]} />;
   const ld = <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Giveaway", path: PATH }])} />;
 
@@ -78,12 +93,12 @@ export default async function GiveawayPage() {
             <h1 className="mt-3 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">{g.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#cdd8ea]">{g.prizeText}</p>
           </header>
-
+          <DrawCalendar slug={g.slug} />
         </div>
 
         <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <EntryPanel open={g.open} endsAt={g.endsAt} status={g.status} notStarted={notStarted} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
-          <Notice title="No purchase necessary">Free to enter. One entry per person and Steam account. 18+ or the age of majority where you live. Void where prohibited. See the <Link className="text-blue-2 underline underline-offset-2" href="/giveaway/rules">official rules</Link>.</Notice>
+          <EntryPanel key={g.id} slug={g.slug} open={g.open} endsAt={g.endsAt} status={g.status} notStarted={notStarted} bonusNameTag={g.bonusNameTag} bonusTickets={g.bonusTickets} />
+          <Notice title="No purchase necessary">Free to enter. One entry per person and Steam account per draw. 18+ or the age of majority where you live. Void where prohibited. See the <Link className="text-blue-2 underline underline-offset-2" href={"/giveaway/rules" + drawQuery(g.slug)}>official rules</Link>.</Notice>
           <p className="text-xs leading-relaxed text-dim">Not sponsored, endorsed or administered by Valve Corporation or Steam.</p>
         </div>
 
@@ -104,11 +119,7 @@ export default async function GiveawayPage() {
           </div>
 
         <div className="min-w-0 lg:col-start-1">
-          {g.slug === "january-2027-knife-gloves" && <figure className="my-5 overflow-hidden rounded-2xl border border-line-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/giveaway/january-2027.svg" width={1200} height={520} className="block h-auto w-full" alt="January CS2Police giveaway with a knife and gloves" />
-            <figcaption className="p-3 text-xs text-mute">Illustration only. Actual items may differ.</figcaption>
-          </figure>}
+
           {isSeasonal(g.title) && (
             <figure className="mt-5 overflow-hidden rounded-2xl border border-line-2 bg-[#0c1524]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,7 +184,7 @@ export default async function GiveawayPage() {
           <div>
             <p className="eyebrow">FAQ</p>
             <h2 id="gw-faq-h" className="mt-2 text-2xl font-bold md:text-3xl">Giveaway questions</h2>
-            <p className="mt-3 text-mute">The full terms are in the <Link className="text-blue-2 underline underline-offset-4" href="/giveaway/rules">official rules</Link>.</p>
+            <p className="mt-3 text-mute">The full terms are in the <Link className="text-blue-2 underline underline-offset-4" href={"/giveaway/rules" + drawQuery(g.slug)}>official rules</Link>.</p>
           </div>
           <div>{FAQ.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><div className="faq-a">{f.a}</div></details>)}</div>
         </div>

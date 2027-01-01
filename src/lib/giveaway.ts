@@ -1,3 +1,4 @@
+import { selectGiveaway } from "./giveaway-selection";
 import { sendWinnerNotice } from "./email";
 import { giveawayMilestone } from "./giveaway-milestone";
 import { getSetting } from "./settings";
@@ -101,10 +102,9 @@ export async function ensureDefaultGiveaway(): Promise<Giveaway> {
   }
 }
 
-/** The giveaway shown on the public site: the newest one that is not a draft. */
-export async function currentGiveaway(): Promise<Giveaway | null> {
+export async function currentGiveaway(slug?: string): Promise<Giveaway | null> {
   await ensureDefaultGiveaway();
-  return db.giveaway.findFirst({ where: { status: { not: "DRAFT" }, NOT: { slug: "january-2027-knife-gloves", startsAt: { gt: new Date() } } }, orderBy: { createdAt: "desc" } });
+  return selectGiveaway(slug);
 }
 
 export type PublicWinner = { rank: number; name: string; avatar: string | null };
@@ -119,8 +119,8 @@ export type PublicGiveaway = {
 };
 
 /** Everything the public may see. No contact details, no SteamIDs. */
-export async function publicGiveaway(): Promise<PublicGiveaway | null> {
-  const g = await currentGiveaway();
+export async function publicGiveaway(slug?: string): Promise<PublicGiveaway | null> {
+  const g = await currentGiveaway(slug);
   if (!g) return null;
   const [entryCount, social] = await Promise.all([
     db.giveawayEntry.count({ where: { giveawayId: g.id, disqualifiedAt: null } }),
@@ -136,11 +136,11 @@ export async function publicGiveaway(): Promise<PublicGiveaway | null> {
 }
 
 /** The giveaway for promotion slots (announcement bar, homepage): only while it is open for entries. Never throws. */
-export async function liveGiveawayForPromo(): Promise<Pick<PublicGiveaway, "id" | "title" | "prizeText" | "winnersCount" | "startsAt" | "endsAt" | "bonusNameTag" | "bonusTickets"> | null> {
+export async function liveGiveawayForPromo(): Promise<Pick<PublicGiveaway, "id" | "slug" | "title" | "prizeText" | "winnersCount" | "startsAt" | "endsAt" | "bonusNameTag" | "bonusTickets"> | null> {
   try {
     const g = await currentGiveaway();
     if (!g || !isOpen(g)) return null;
-    return { id: g.id, title: g.title, prizeText: g.prizeText, winnersCount: g.winnersCount, startsAt: g.startsAt.toISOString(), endsAt: g.endsAt.toISOString(), bonusNameTag: g.bonusNameTag, bonusTickets: g.bonusTickets };
+    return { id: g.id, slug: g.slug, title: g.title, prizeText: g.prizeText, winnersCount: g.winnersCount, startsAt: g.startsAt.toISOString(), endsAt: g.endsAt.toISOString(), bonusNameTag: g.bonusNameTag, bonusTickets: g.bonusTickets };
   } catch {
     return null;
   }
@@ -197,8 +197,8 @@ export function ineligibleReason(user: Pick<User, "steamId" | "state" | "restric
   return null;
 }
 
-async function openGiveawayOrThrow(): Promise<Giveaway> {
-  const g = await currentGiveaway();
+async function openGiveawayOrThrow(slug?: string): Promise<Giveaway> {
+  const g = await currentGiveaway(slug);
   if (!g) throw new HttpError(404, "There is no giveaway right now.", "no_giveaway");
   if (!isOpen(g)) throw new HttpError(409, g.status === "LIVE" && g.startsAt > new Date() ? "Entries have not opened yet." : "Entries are closed.", "closed");
   return g;
@@ -214,16 +214,16 @@ async function livePersona(steamId: string): Promise<string | null> {
   }
 }
 
-export async function ownEntry(user: Pick<User, "id">): Promise<{ giveaway: Giveaway; entry: GiveawayEntry | null } | null> {
-  const g = await currentGiveaway();
+export async function ownEntry(user: Pick<User, "id">, slug?: string): Promise<{ giveaway: Giveaway; entry: GiveawayEntry | null } | null> {
+  const g = await currentGiveaway(slug);
   if (!g) return null;
   return { giveaway: g, entry: await db.giveawayEntry.findUnique({ where: { giveawayId_userId: { giveawayId: g.id, userId: user.id } } }) };
 }
 
-export async function enterGiveaway(user: User, input: EntryInput, ipHashed: string): Promise<{ entry: GiveawayEntry; created: boolean }> {
+export async function enterGiveaway(user: User, input: EntryInput, ipHashed: string, slug?: string): Promise<{ entry: GiveawayEntry; created: boolean }> {
   const bad = ineligibleReason(user);
   if (bad) throw new HttpError(bad.status, bad.message, bad.code);
-  const g = await openGiveawayOrThrow();
+  const g = await openGiveawayOrThrow(slug);
   const tradeUrl = input.tradeUrl?.trim() ? parseTradeUrl(input.tradeUrl, user.steamId) : "";
 
   const existing = await db.giveawayEntry.findUnique({ where: { giveawayId_userId: { giveawayId: g.id, userId: user.id } } });
@@ -233,6 +233,9 @@ export async function enterGiveaway(user: User, input: EntryInput, ipHashed: str
   if (!byUser.ok || !byIp.ok) throw new HttpError(429, "Too many attempts. Please try again in an hour.", "rate_limited");
 
   const persona = await livePersona(user.steamId);
+  // The Steam request may span the rollover. Never apply this form to a successor.
+  const fresh = await db.giveaway.findUnique({ where: { id: g.id } });
+  if (!fresh || !isOpen(fresh)) throw new HttpError(409, "Entries are closed.", "closed");
   try {
     const entry = await db.giveawayEntry.create({
       data: {
@@ -251,8 +254,8 @@ export async function enterGiveaway(user: User, input: EntryInput, ipHashed: str
   }
 }
 
-async function ownEditableEntry(user: User): Promise<{ g: Giveaway; entry: GiveawayEntry }> {
-  const g = await openGiveawayOrThrow();
+async function ownEditableEntry(user: User, slug?: string): Promise<{ g: Giveaway; entry: GiveawayEntry }> {
+  const g = await openGiveawayOrThrow(slug);
   const entry = await db.giveawayEntry.findUnique({ where: { giveawayId_userId: { giveawayId: g.id, userId: user.id } } });
   if (!entry) throw new HttpError(404, "You have not entered this giveaway.", "not_found");
   if (entry.disqualifiedAt) throw new HttpError(409, "This entry has been disqualified. Contact support if you think this is a mistake.", "disqualified");
@@ -260,10 +263,10 @@ async function ownEditableEntry(user: User): Promise<{ g: Giveaway; entry: Givea
 }
 
 /** Compare and increment in one statement. Duplicate clicks return the same balance. */
-export async function claimDailyTicket(user: User): Promise<GiveawayEntry> {
+export async function claimDailyTicket(user: User, slug?: string): Promise<GiveawayEntry> {
   const denied = ineligibleReason(user);
   if (denied) throw new HttpError(denied.status, denied.message, denied.code);
-  const { entry, g } = await ownEditableEntry(user);
+  const { entry, g } = await ownEditableEntry(user, slug);
   const now = new Date();
   const where = { id: entry.id, giveawayId: g.id, userId: user.id, disqualifiedAt: null, wonAt: null,
     giveaway: { status: "LIVE" as const, startsAt: { lte: now }, endsAt: { gt: now } } };
@@ -277,8 +280,8 @@ export async function claimDailyTicket(user: User): Promise<GiveawayEntry> {
 }
 
 /** Email, trade link and the marketing choice can be changed until entries close. */
-export async function updateEntry(user: User, input: EntryUpdateInput): Promise<GiveawayEntry> {
-  const { entry } = await ownEditableEntry(user);
+export async function updateEntry(user: User, input: EntryUpdateInput, slug?: string): Promise<GiveawayEntry> {
+  const { entry } = await ownEditableEntry(user, slug);
   const tradeUrl = input.tradeUrl?.trim() ? parseTradeUrl(input.tradeUrl, user.steamId) : "";
   const rl = await rateLimit(`gw:update:u:${user.id}`, 10, 3600);
   if (!rl.ok) throw new HttpError(429, "Too many changes. Please try again in an hour.", "rate_limited");
@@ -292,8 +295,8 @@ export async function updateEntry(user: User, input: EntryUpdateInput): Promise<
 }
 
 /** "Re-check my name": reads the live Steam display name and sets the bonus accordingly. */
-export async function recheckBonus(user: User): Promise<GiveawayEntry> {
-  const { g, entry } = await ownEditableEntry(user);
+export async function recheckBonus(user: User, slug?: string): Promise<GiveawayEntry> {
+  const { g, entry } = await ownEditableEntry(user, slug);
   const rl = await rateLimit(`gw:recheck:u:${user.id}`, 3, 600);
   if (!rl.ok) throw new HttpError(429, "You can re-check your name three times every ten minutes. Steam can also take a minute to show a new name.", "rate_limited");
   let persona: string | null;
@@ -307,8 +310,8 @@ export async function recheckBonus(user: User): Promise<GiveawayEntry> {
 }
 
 /** Withdraw: deletes the entry and its contact details. Winners and disqualified entries go through support. */
-export async function withdrawEntry(user: Pick<User, "id">): Promise<void> {
-  const g = await currentGiveaway();
+export async function withdrawEntry(user: Pick<User, "id">, slug?: string): Promise<void> {
+  const g = await currentGiveaway(slug);
   const entry = g ? await db.giveawayEntry.findUnique({ where: { giveawayId_userId: { giveawayId: g.id, userId: user.id } } }) : null;
   if (!entry) throw new HttpError(404, "You have not entered this giveaway.", "not_found");
   if (entry.disqualifiedAt) throw new HttpError(409, "This entry has been disqualified and cannot be withdrawn here. Contact support.", "disqualified");
@@ -388,11 +391,11 @@ async function saveWinnerLink(e: GiveawayEntry, user: User, raw: string, receive
   });
 }
 
-export async function claimPrize(user: User, tradeUrl: string, entryId?: string) {
+export async function claimPrize(user: User, tradeUrl: string, entryId?: string, slug?: string) {
   const received = new Date();
   const rl = await rateLimit(`gw:claim:u:${user.id}`, 10, 3600);
   if (!rl.ok) throw new HttpError(429, "Too many attempts. Please try again later.", "rate_limited");
-  const own = entryId ? { entry: await db.giveawayEntry.findFirst({ where: { id: entryId, userId: user.id } }) } : await ownEntry(user);
+  const own = entryId ? { entry: await db.giveawayEntry.findFirst({ where: { id: entryId, userId: user.id } }) } : await ownEntry(user, slug);
   if (!own?.entry) throw new HttpError(404, "No giveaway entry found.", "not_found");
   if (!own.entry.winnerNotifiedAt) throw new HttpError(409, "No claim is open.", "not_claimable");
   return saveWinnerLink(own.entry, user, tradeUrl, received);

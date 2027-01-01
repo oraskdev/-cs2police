@@ -97,7 +97,7 @@ export const DEFAULT_SCHEDULES: { type: string; intervalSec: number; description
   { type: "rewards.names", intervalSec: 300, description: "Check pilot accounts due for hourly Steam name verification" },
   { type: "seo.daily_search", intervalSec: 86400, description: "Refresh the private daily search summary using finalized Google Search Console data" },
   { type: "seo.autopilot", intervalSec: 21600, description: "SEO autopilot: build the action list from inspections, the audit and Search Console data; IndexNow and sitemap fixes" },
-  { type: "giveaway.campaign", intervalSec: 60, description: "Schedule the January prize draw and send opted-in giveaway invitations" },
+  { type: "giveaway.campaign", intervalSec: 60, description: "Schedule three monthly knife and glove draws and send opted-in invitations" },
   { type: "demo.cleanup", intervalSec: 3600, description: "Demo analysis: fail uploads stuck for over an hour and delete orphaned temporary demo files" },
   { type: "prices.snapshot", intervalSec: 3600, description: "Record today's price snapshot from the cached Skinport prices (once per UTC day; later runs are no-ops). Also queued after each refresh" },
   { type: "prices.alerts", intervalSec: 3600, description: "Evaluate users' price alerts against cached prices (also queued after each refresh; never calls a provider)" },

@@ -1,3 +1,4 @@
+import { JANUARY_FINAL, monthDraws, SERIES_PRIZES } from "@/lib/giveaway-calendar";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as usage from "@/lib/usage";
@@ -639,5 +640,67 @@ describe("giveaway mail", () => {
       vi.unstubAllEnvs();
       vi.useRealTimers();
     }
+  });
+});
+
+describe("recurring giveaways", () => {
+  beforeEach(wipe);
+  it("keeps January tickets separate, preserves edits and never enters a successor from an expired form", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T12:00:00Z"));
+      const [first, second, final] = monthDraws(new Date());
+      const old = await mkGiveaway({slug:JANUARY_FINAL, startsAt:final.startsAt, endsAt:final.endsAt, winnersCount:2, prizeText:SERIES_PRIZES});
+      const u = await mkUser(101);
+      const saved = await enter(u,101);
+      await Promise.all([runGiveawayCampaign(), runGiveawayCampaign()]);
+      expect(await db.giveaway.count()).toBe(6);
+      expect(await db.giveaway.count({where:{winnersCount:2,prizeText:SERIES_PRIZES}})).toBe(6);
+      expect((await publicGiveaway())?.slug).toBe(first.slug);
+      expect(await publicGiveaway(second.slug)).toBeNull();
+      expect((await publicGiveaway(old.slug))?.endsAt).toBe(final.endsAt.toISOString());
+      const fast = await enter(u,101);
+      expect(fast.entry.giveawayId).not.toBe(old.id);
+      expect((await claimDailyTicket(u,old.slug)).id).toBe(saved.entry.id);
+      expect((await claimDailyTicket(u,first.slug)).id).toBe(fast.entry.id);
+      await withdrawEntry(u,first.slug);
+      expect(await db.giveawayEntry.count({where:{userId:u.id}})).toBe(1);
+      expect((await claimDailyTicket(u,old.slug)).dailyTickets).toBe(1);
+      vi.setSystemTime(second.startsAt);
+      expect((await publicGiveaway())?.slug).toBe(second.slug);
+      await rejects(enterGiveaway(u,ENTRY_SCHEMA.parse({email:emailOf(101),acceptRules:true,confirmEligible:true}),"test",first.slug),409);
+      await db.giveaway.update({where:{slug:second.slug},data:{status:"CLOSED"}});
+      await runGiveawayCampaign();
+      expect((await publicGiveaway())?.id).toBe(old.id);
+      expect((await publicGiveaway(second.slug))?.status).toBe("CLOSED");
+      vi.setSystemTime(new Date("2027-02-01T00:00:00Z"));
+      await runGiveawayCampaign();
+      expect((await publicGiveaway())?.slug).toBe("knife-gloves-2027-02-1");
+      expect(await db.giveaway.count()).toBe(9);
+      expect(await db.giveawayEntry.count({where:{userId:u.id}})).toBe(1);
+    } finally { vi.useRealTimers(); }
+  });
+  it("sends one opt-in invitation per new round and leaves winners to staff", async () => {
+    vi.useFakeTimers({toFake:["Date"]});
+    vi.stubEnv("RESEND_API_KEY","test-only");
+    const send = vi.spyOn(usage,"providerFetch").mockImplementation(async () => Response.json({id:"receipt"}));
+    const enabled = vi.spyOn(settings,"flag").mockResolvedValue(true);
+    try {
+      vi.setSystemTime(new Date("2027-01-07T00:00:00Z"));
+      await mkGiveaway({slug:JANUARY_FINAL, endsAt:new Date("2027-01-31T23:59:00Z")});
+      await runGiveawayCampaign();
+      await enter(await mkUser(105),105,{marketingOptIn:true});
+      await enter(await mkUser(106),106);
+      await db.giveawayEntry.updateMany({data:{createdAt:new Date()}});
+      vi.setSystemTime(new Date("2027-01-11T00:00:00Z"));
+      await runGiveawayCampaign();
+      await runGiveawayCampaign();
+      expect(send).toHaveBeenCalledTimes(1);
+      const row=await db.giveawayMail.findFirstOrThrow();
+      expect(row.campaign).toBe("invite-knife-gloves-2027-01-2");
+      expect(row.sentAt).toBeInstanceOf(Date);
+      expect(await db.giveaway.count({where:{status:"DRAWN"}})).toBe(0);
+      expect(await db.giveawayEntry.count({where:{winnerNotifiedAt:{not:null}}})).toBe(0);
+    } finally { send.mockRestore(); enabled.mockRestore(); vi.unstubAllEnvs(); vi.useRealTimers(); }
   });
 });

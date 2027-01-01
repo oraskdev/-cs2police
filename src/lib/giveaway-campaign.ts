@@ -1,3 +1,5 @@
+import { JANUARY_FINAL, SERIES_PRIZES, SERIES_START, drawQuery, invitationKey, monthDraws, slotAt } from "./giveaway-calendar";
+import type { Giveaway } from "@prisma/client";
 import { db } from "./db";
 import { decrypt, hmac, safeEqual } from "./crypto";
 import { env } from "./env";
@@ -7,13 +9,13 @@ import { providerFetch } from "./usage";
 import { currentGiveaway, isOpen, ineligibleReason } from "./giveaway";
 
 const previous = "christmas-gloves";
-const january = "january-2027-knife-gloves";
+const january = JANUARY_FINAL;
 const end = new Date("2027-01-31T23:59:00Z");
 const day = 86400000;
 const reminder = "december-daily-2026";
 // One catch-up for eligible entries at the owner's second request, in the same delivery ledger.
 const reminderCutoff = new Date("2026-12-27T23:10:54Z");
-const invite = "january-invite-2027";
+const invite = invitationKey(january)!;
 
 export function campaignToken(id: string, action: "go" | "stop") {
   return id + "." + hmac(id, "giveaway-mail-" + action);
@@ -99,10 +101,60 @@ async function dispatch(id: string, to: string, launch: boolean, deadline: Date,
   return res.ok && !!(await res.json() as {id?:string}).id;
 }
 
-// One follow-up only. Never draw winners or send winner notices from this job.
+// Pre-stage two calendar months. Unique slugs make overlapping workers safe.
+// Staff changes (including closed or unpublished rounds) are never overwritten.
+export async function scheduleGiveaways(now: Date, template: Giveaway) {
+  const month = monthDraws(now);
+  const plan = [...month, ...monthDraws(now, 1)].filter(slot => slot.endsAt > now);
+  const existing = await db.giveaway.findMany({
+    where: { slug: { in: plan.map(slot => slot.slug) } }, select: { slug: true },
+  });
+  const known = new Set(existing.map(g => g.slug));
+  const missing = plan.filter(slot => !known.has(slot.slug));
+  if (missing.length) {
+    const { count } = await db.giveaway.createMany({
+      data: missing.map(({ slug, title, startsAt, endsAt }) => ({
+        slug, title, startsAt: startsAt < now ? now : startsAt, endsAt,
+        status: "LIVE", winnersCount: 2, prizeText: SERIES_PRIZES,
+        bonusTickets: template.bonusTickets, bonusNameTag: template.bonusNameTag,
+      })),
+      skipDuplicates: true,
+    });
+    if (count) console.info("Giveaway calendar staged", JSON.stringify({ count, month: month[0].id.slice(0, 7) }));
+  }
+}
+
+// The January finale opened before the three-round calendar was introduced.
+// Honor its old invitation ledger and every existing ticket through January 31.
+async function runSeries(now: Date) {
+  const template = await db.giveaway.findUnique({ where: { slug: january } });
+  if (!template) return { skipped: "missing series template" };
+  await scheduleGiveaways(now, template);
+  const index = slotAt(now);
+  const slots = monthDraws(now);
+  const slot = slots[index];
+  if (slot.id === "2027-01-1") {
+    // December entrants already received the January invitation. Finish only that campaign.
+    if (!isOpen(template, now) || now.getTime() - template.startsAt.getTime() > 2 * day) return { idle: true };
+    const prior = await db.giveaway.findUnique({ where: { slug: previous } });
+    if (!prior || prior.status === "DRAFT" || prior.endsAt > now) return { idle: true };
+    return deliverCampaign(prior, template, invite, true, now);
+  }
+  if (slot.slug === january || now.getTime() - slot.startsAt.getTime() >= 2 * day) return { idle: true };
+  const priorSlot = index ? slots[index - 1] : monthDraws(now, -1)[2];
+  const [prior, target] = await Promise.all([
+    db.giveaway.findUnique({ where: { slug: priorSlot.slug } }),
+    db.giveaway.findUnique({ where: { slug: slot.slug } }),
+  ]);
+  if (!prior || prior.status === "DRAFT" || prior.endsAt > now || !target || !isOpen(target, now) ||
+      target.winnersCount !== 2 || target.prizeText !== SERIES_PRIZES) return { skipped: "draw not ready" };
+  return deliverCampaign(prior, target, invitationKey(target.slug)!, true, now);
+}
+
+// Scheduling and opted-in invitations only. Drawing and winner notices remain staff actions.
 export async function runGiveawayCampaign() {
   const now = new Date();
-  if (now >= end) return {done:true};
+  if (now.getTime() >= SERIES_START) return runSeries(now);
   const source = await db.giveaway.findUnique({where:{slug:previous}});
   if (!source || source.status === "DRAFT" || source.endsAt >= end) return {skipped:"no source"};
   const existing = await db.giveaway.findUnique({where:{slug:january}});
@@ -119,6 +171,10 @@ export async function runGiveawayCampaign() {
       (!launch && source.endsAt.getTime() - now.getTime() > 5*day) ||
       (launch && now.getTime()-next.startsAt.getTime() > 2*day)) return {skipped:"outside window"};
   const campaign = launch ? invite : reminder;
+  return deliverCampaign(source, target, campaign, launch, now);
+}
+
+async function deliverCampaign(source: Giveaway, target: Giveaway, campaign: string, launch: boolean, now: Date) {
   await snapshot(source.id,campaign,launch ? source.endsAt : now,now);
   const pending = {campaign, sentAt:null, stoppedAt:null, unsubscribedAt:null};
   const batch = await db.giveawayMail.findMany({where:{...pending, nextAttempt:{lte:now}},orderBy:{nextAttempt:"asc"},take:20});
@@ -126,7 +182,7 @@ export async function runGiveawayCampaign() {
   // A new worker can start before Render routes traffic to its web release.
   // Fail closed until the public form advertises this exact open draw.
   if (env.isProd) {
-    const ready = await fetch(env.origin+"/giveaway", {redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)})
+    const ready = await fetch(env.origin+"/giveaway"+drawQuery(target.slug), {redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)})
       .then(async r => r.ok && (await r.text()).includes('data-daily-giveaway="' + target.slug + '"')).catch(()=>false);
     if (!ready) {
       console.info("Giveaway campaign", JSON.stringify({campaign,waitingForPage:true}));
@@ -151,7 +207,7 @@ export async function runGiveawayCampaign() {
     if (!user || ineligibleReason(user) || !entry.marketingOptIn || entry.disqualifiedAt || !email ||
         hmac(email,"giveaway-recipient") !== row.recipientHash ||
         (row.attempts && at.getTime()-row.createdAt.getTime()>23*3600000) ||
-        (launch && await db.giveawayEntry.findUnique({where:{giveawayId_userId:{giveawayId:next.id,userId:entry.userId}}}))) {
+        (launch && await db.giveawayEntry.findUnique({where:{giveawayId_userId:{giveawayId:target.id,userId:entry.userId}}}))) {
       await db.giveawayMail.updateMany({where:{id:row.id},data:{stoppedAt:at}});
       skipped++;
       continue;
