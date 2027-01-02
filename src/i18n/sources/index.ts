@@ -28,6 +28,7 @@ import december28 from "../../../content/news/2026-12-28.json";
 import december29 from "../../../content/news/2026-12-29.json";
 import december30 from "../../../content/news/2026-12-30.json";
 import december31 from "../../../content/news/2026-12-31.json";
+import january02 from "../../../content/news/2027-01-02.json";
 import january01 from "../../../content/news/2027-01-01.json";
 import december20 from "../../../content/news/2026-12-20.json";
 import fairPlay from "../../../content/news/2026-12-15-fair-play.json";
@@ -76,7 +77,7 @@ export const NEWS_INDEX = {
   published: "Published",
   empty: "There are no published articles in this language yet.",
 };
-const newsEditions = [...december10, ...december11, ...december12, ...december13, ...december14, ...december15, ...december16, ...december17, ...december18, ...december19, ...december20, ...december21, ...december22, ...december23, ...december24, ...december25, ...december26, ...december27, ...december28, ...december29, ...december30, ...december31, ...january01, ...fairPlay, ...vacInventories];
+const newsEditions = [...december10, ...december11, ...december12, ...december13, ...december14, ...december15, ...december16, ...december17, ...december18, ...december19, ...december20, ...december21, ...december22, ...december23, ...december24, ...december25, ...december26, ...december27, ...december28, ...december29, ...december30, ...december31, ...january01, ...january02, ...fairPlay, ...vacInventories];
 
 export function newsSource(slug: string) {
   const item = newsEditions.find((article) => article.slug === slug);
